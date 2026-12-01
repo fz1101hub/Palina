@@ -83,3 +83,12 @@ fun fermataAbituale(storico: Map<String, List<Long>>, adessoMs: Long, escluse: S
 /** Il titolo della sezione: "Di solito a quest'ora" (con il nome dato alla fermata). */
 fun titoloAbituale(nome: String?): String =
     if (nome.isNullOrBlank()) tx("Di solito a quest'ora") else tx("Di solito a quest'ora") + " · " + nome
+
+/**
+ * Per le prove su emulatore e simulatore: [fermataId] aperta alla stessa ora nello
+ * stesso giorno della settimana delle tre settimane prima, cosi' adesso e' "di solito".
+ */
+fun abitudiniDiProva(fermataId: String, adessoMs: Long): Map<String, List<Long>> =
+    mapOf(fermataId to (3 downTo 1).map { settimane -> adessoMs / 1000 - settimane * 7 * 86_400L })
+
+fun abitudiniDiProvaTesto(fermataId: String, adessoMs: Long): String = CodificaAbitudini.scrivi(abitudiniDiProva(fermataId, adessoMs))

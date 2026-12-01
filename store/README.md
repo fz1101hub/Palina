@@ -1,0 +1,46 @@
+# Pubblicazione negli store
+
+Testi pronti per Google Play (`android/`) e App Store (`ios/`), nelle sei lingue
+dell'app, nel formato di [fastlane](https://docs.fastlane.tools) (`supply` per
+Google Play, `deliver` per l'App Store): si possono anche copiare a mano nella
+console.
+
+| | Google Play | App Store |
+|---|---|---|
+| Lingue | it-IT, en-US, fr-FR, es-ES, de-DE, pt-BR | it, en-US, fr-FR, es-ES, de-DE, pt-BR |
+| Nome | `title.txt` (max 30) | `name.txt` (max 30), `subtitle.txt` (max 30) |
+| Descrizione | `short_description.txt` (max 80), `full_description.txt` | `description.txt`, `promotional_text.txt` (max 170), `keywords.txt` (max 100) |
+| Novità | `changelogs/30.txt` (telefono) e `changelogs/1000030.txt` (orologio) | `release_notes.txt` |
+
+- **Pacchetto Android**: `app-release.aab` (telefono) e `orologio-release.aab`
+  (Wear OS, stesso applicationId `it.palinaroma`) nella release
+  [ultima](https://github.com/fz1101hub/Palina/releases/tag/ultima), firmati con
+  la chiave personale: su Google Play diventa la chiave di caricamento (Play App
+  Signing).
+- **iPhone**: l'IPA della release non è firmato; per l'App Store serve un account
+  Apple Developer e la firma in Xcode (o un workflow con i certificati come
+  segreti).
+- **Privacy**: <https://fz1101hub.github.io/Palina/privacy.html> (serve GitHub
+  Pages attivo sul ramo `gh-pages`).
+
+## Sicurezza dei dati (Google Play) e privacy (App Store)
+
+Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
+
+- Nessun account, nessuna pubblicità, nessuna analisi; nessun dato venduto.
+- **Posizione** (approssimativa e precisa): usata per le fermate vicine sul
+  dispositivo; inviata a Transitous solo per calcolare un tragitto da «La mia
+  posizione» o cercare un indirizzo vicino. Funzionalità dell'app, facoltativa,
+  non conservata, non collegata all'identità, trasmessa cifrata (HTTPS).
+- **Attività nell'app** («Di solito a quest'ora»): solo sul dispositivo, non
+  raccolta.
+- App Store, «Privacy nutrition label»: *Dati non collegati a te* → Posizione
+  (funzionalità dell'app). Nessun tracciamento.
+
+## Da fare a mano
+
+- Schermate: le prove su emulatore e simulatore le salvano nei rami
+  `prova-emulatore` e `ios-esito` (vanno scelte e, per Play, almeno 2 per tipo
+  di dispositivo; per l'App Store 6,9″ e 13″ iPad).
+- Questionario sui contenuti (PEGI 3 / 4+), categoria *Viaggi e info locali* /
+  *Navigazione*, contatto dello sviluppatore.

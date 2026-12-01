@@ -17,8 +17,10 @@ android {
         applicationId = "it.palinaroma"
         minSdk = 34
         targetSdk = 37
-        versionCode = 29
-        versionName = "0.28"
+        // diverso da quello del telefono (stesso applicationId): Google Play vuole un
+        // numero per pacchetto; 1.000.000 + quello del telefono
+        versionCode = 1_000_030
+        versionName = "0.29"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

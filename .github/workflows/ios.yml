@@ -295,6 +295,20 @@ jobs:
           sleep 16
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-33-en-home.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
+          # 17. «Di solito a quest'ora»: piazza Venezia aperta alla stessa ora nelle tre settimane prima
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -provaAbituale 70078
+          sleep 16
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-19-di-solito.png
+          xcrun simctl terminate "$dispositivo" it.palinaroma
+          # 18. Tragitti senza gradini (profilo sedia a rotelle di Transitous) e il primo, con le note dei mezzi
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "tragitto:$termini" -tragitti_senza_gradini YES
+          sleep 20
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-20-senza-gradini.png
+          xcrun simctl terminate "$dispositivo" it.palinaroma
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "tragitto:$termini" -tragitti_senza_gradini YES -apriPrimoTragitto YES
+          sleep 28
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-21-tragitto-senza-gradini.png
+          xcrun simctl terminate "$dispositivo" it.palinaroma
           # 16. iPad: la Home e una fermata, in orizzontale
           tavoletta=$(xcrun simctl create prova-ipad "iPad Air 11-inch (M3)" 2>/dev/null || xcrun simctl create prova-ipad "iPad (A16)" 2>/dev/null || xcrun simctl create prova-ipad "iPad Air 11-inch (M2)" 2>/dev/null || true)
           if [ -n "$tavoletta" ]; then

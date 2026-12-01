@@ -68,7 +68,7 @@ fun mostraTragitti() {
     var aspettoPosizione = false
 
     fun cerca(forza: Boolean) {
-        if (!forza && !motore.serveRicerca()) return
+        if (inCorso || (!forza && !motore.serveRicerca())) return
         if (motore.servePosizione()) {
             Posizione.avvia()
             if (Posizione.lat == null && !Posizione.negata) {
@@ -78,7 +78,6 @@ fun mostraTragitti() {
         }
         aspettoPosizione = false
         inCorso = true
-        sveglia.trySend(Unit)
         ambito.launch {
             runCatching { motore.cerca(Posizione.lat ?: Double.NaN, Posizione.lon ?: Double.NaN) }
             inCorso = false

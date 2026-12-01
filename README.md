@@ -15,7 +15,12 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **Avvisami** (la campanella accanto a una linea): l'app conta i minuti a piedi fino alla fermata e avvisa all'ora di uscire, o quando il mezzo è a 5 o a 2 minuti; se il prossimo non lo prendi in tempo propone il successivo. Sulla schermata di blocco c'è il conto alla rovescia con «Sto uscendo» e «Prendo il successivo»; a bordo si sceglie dove scendere e arriva «Scendi alla prossima»;
 - **widget**: la preferita a cui sei vicino con le sole linee fissate, la fermata più vicina, «esci tra» per il tragitto salvato. I tempi si ridisegnano ogni minuto a schermo acceso senza rete; i dati si chiedono al massimo ogni quarto d'ora, toccando «aggiorna» e uscendo da Palina;
 - **scorciatoie** tenendo premuta l'icona: fermata più vicina, i tragitti salvati, numero della palina;
-- **avvisi di Roma Mobilità** (deviazioni, lavori, fermate spostate) sulla linea, sulla fermata e sul tragitto che riguardano.
+- **avvisi di Roma Mobilità** (deviazioni, lavori, fermate spostate) sulla linea, sulla fermata e sul tragitto che riguardano;
+- **«Di solito a quest'ora»**: la fermata che apri sempre a quell'ora (in almeno tre giorni dello stesso tipo nelle ultime quattro settimane) compare in cima alla Home; le aperture restano solo sul telefono;
+- **quanto è pieno il bus** (dal GPS di Roma Mobilità) e **ritardo tipico** della linea a quell'ora, nel tabellone e nei tragitti;
+- **condividi il tuo arrivo** mentre segui un bus: «Prendo il 64 delle 18:31…», poi «Sono sul 64: arrivo verso le…»;
+- **tragitti senza gradini** (profilo per sedia a rotelle di Transitous), scelta che resta;
+- **la notte**: avviso quando la metro chiude e poi i bus notturni.
 
 ## Installare l'app
 
@@ -125,17 +130,25 @@ Palina c'è anche come sito, da aprire nel browser o da installare sul telefono 
 **https://fz1101hub.github.io/Palina/**. È lo stesso motore Kotlin compilato per il browser
 (`motore/src/jsMain`), con l'interfaccia scritta in Kotlin sul DOM (`web/`):
 
-- Home con la preferita a cui sei vicino, le altre preferite (con i nomi) e le fermate vicine;
+- Home con la preferita a cui sei vicino, «di solito a quest'ora», le altre preferite (con i nomi) e le fermate vicine;
 - ricerca per nome o numero di palina;
-- fermata con il tabellone, le linee fissate con la puntina, «ultima corsa» e le linee che ci passano.
+- fermata con il tabellone, le linee fissate con la puntina, «ultima corsa» e le linee che ci passano;
+- linea con la mappa (Leaflet e OpenStreetMap), le fermate e le vetture col GPS;
+- tragitti con partenza e arrivo, quando partire, senza gradini e il dettaglio con la mappa;
+- impostazioni con la lingua, i promemoria (notifiche Web Push) e la [privacy](https://fz1101hub.github.io/Palina/privacy.html).
 
 L'orario è lo stesso che scarica l'iPhone (circa 9 MB la prima volta), aperto con
 [sql.js](https://sql.js.org): poi resta nel browser e Palina si apre anche senza rete. Preferite,
-nomi e linee fissate restano nel browser. Il browser legge solo le fonti che lo permettono:
-i tempi arrivano da Transitous (che comprende il tempo reale di Roma), mentre il feed di Roma
-Mobilità (avvisi, posizione dei bus) e Cooltra per ora restano nelle app. Il sito si compila e si
-prova in Chromium a ogni modifica e si pubblica da `main` (`.github/workflows/web.yml`); ogni
-martedì si ripubblica con l'orario nuovo.
+nomi e linee fissate restano nel browser. Il browser legge da solo le fonti che lo permettono
+(Transitous, che comprende il tempo reale di Roma, BusOne e Bird); per le altre (tempo reale e
+avvisi di Roma Mobilità, Cooltra, ASTRAL) e per i promemoria c'è il **ponte** (`ponte/worker.js`,
+un Cloudflare Worker): legge solo quelle fonti, solo per il sito, e manda le notifiche dei
+promemoria. Si pubblica da solo (`.github/workflows/ponte.yml`) quando nel repository ci sono i
+segreti `CLOUDFLARE_API_TOKEN` (modello «Edit Cloudflare Workers») e `CLOUDFLARE_ACCOUNT_ID`;
+senza, il sito funziona come prima. Il sito si compila e si prova in Chromium a ogni modifica e si
+pubblica da `main` (`.github/workflows/web.yml`); ogni martedì si ripubblica con l'orario nuovo.
+
+I testi per Google Play e l'App Store, nelle sei lingue, sono in `store/`.
 
 ## Lingue
 

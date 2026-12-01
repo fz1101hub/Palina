@@ -367,6 +367,9 @@ enum Prova {
     /** `-provaAvvisami YES`: nella fermata aperta apre "Avvisami" per la prima linea. */
     static var avvisami: Bool { UserDefaults.standard.bool(forKey: "provaAvvisami") }
 
+    /** `-provaAbituale 70078`: "Di solito a quest'ora" con quella fermata. */
+    static var abituale: String? { UserDefaults.standard.string(forKey: "provaAbituale") }
+
     /** `-apriPrimoTragitto YES`: apre il primo tragitto appena c'e'. */
     static var apriPrimoTragitto: Bool { UserDefaults.standard.bool(forKey: "apriPrimoTragitto") }
 

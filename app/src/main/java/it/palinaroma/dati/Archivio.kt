@@ -403,6 +403,12 @@ object Archivio {
         impostazioni.edit().putString("abitudini", CodificaAbitudini.scrivi(nuove)).apply()
     }
 
+    /** Sostituisce le aperture ricordate (le prove; [registraApertura] le aggiunge una per volta). */
+    fun impostaAbitudini(storico: Map<String, List<Long>>) {
+        _abitudini.value = storico
+        impostazioni.edit().putString("abitudini", CodificaAbitudini.scrivi(storico)).apply()
+    }
+
     fun impostaSenzaGradini(si: Boolean) {
         _senzaGradini.value = si
         OpzioniTragitti.senzaGradini = si

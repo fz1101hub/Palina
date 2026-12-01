@@ -115,7 +115,8 @@ jobs:
         run: |
           set -o pipefail
           echo "firma=${FIRMA_PASSWORD:+presente}" >> "$GITHUB_OUTPUT"
-          ./gradlew --no-daemon --console=plain --warning-mode=all assembleRelease 2>&1 | tee -a compilazione.log
+          # gli APK da installare e gli AAB per Google Play (stessa firma)
+          ./gradlew --no-daemon --console=plain --warning-mode=all assembleRelease bundleRelease 2>&1 | tee -a compilazione.log
 
       # Salva l'esito nel ramo "esito", leggibile senza accedere a GitHub
       - name: Salva l'esito della compilazione
@@ -161,6 +162,8 @@ jobs:
           path: |
             app/build/outputs/apk/release/app-release.apk
             orologio/build/outputs/apk/release/orologio-release.apk
+            app/build/outputs/bundle/release/app-release.aab
+            orologio/build/outputs/bundle/release/orologio-release.aab
             note.txt
 
       # lo stesso orario per la prova sull'emulatore
@@ -330,6 +333,10 @@ jobs:
           gh release edit ultima --title "Ultima versione" --notes "$note" --latest
           gh release upload ultima "$apk" --clobber
           if [ -n "$orologio" ]; then gh release upload ultima "$orologio" --clobber; fi
+          # per Google Play (solo firmati con la chiave personale)
+          if [ -n "${{ needs.compila.outputs.firma }}" ]; then
+            for aab in $(find /tmp/apk -name "*-release.aab"); do gh release upload ultima "$aab" --clobber; done
+          fi
           # lo stesso orario per l'iPhone, gia' pronto e compresso: lo scarica da solo in Wi-Fi
           mkdir -p /tmp/asset /tmp/iphone
           unzip -o -j "$apk" 'assets/orario*' 'assets/reti*' -d /tmp/asset || true

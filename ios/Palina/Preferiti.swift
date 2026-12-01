@@ -23,6 +23,10 @@ final class Preferiti: ObservableObject {
         nomi = CodificaNomi.shared.leggi(json: memoria.string(forKey: "nomi_fermate"))
         if let prova = Prova.nomi { nomi = prova }
         abitudini = memoria.string(forKey: "abitudini")
+        // prove sul simulatore: la fermata aperta alla stessa ora nelle tre settimane prima
+        if let id = Prova.abituale {
+            abitudini = AbitudiniKt.abitudiniDiProvaTesto(fermataId: id, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
+        }
     }
 
     /** Si e' aperta la fermata [id]: il telefono lo ricorda (le ultime 4 settimane). */

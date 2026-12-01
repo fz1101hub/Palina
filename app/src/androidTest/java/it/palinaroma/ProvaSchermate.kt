@@ -5,6 +5,8 @@ import android.os.Build
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.abitudiniDiProva
+import java.util.regex.Pattern
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
@@ -401,6 +403,92 @@ class ProvaSchermate {
         attendi(1_500)
         schermata("37-scelta-widget")
         telefono.pressBack()
+    }
+
+    @Test
+    fun b3_diSolitoAQuestOra() {
+        // piazza Venezia aperta alla stessa ora nelle tre settimane prima
+        strumenti.runOnMainSync { Archivio.impostaAbitudini(abitudiniDiProva("70078", System.currentTimeMillis())) }
+        try {
+            // la Home segue le abitudini salvate: la sezione compare da sola
+            aspetta(By.text(Pattern.compile("(?i)di solito a quest.*")), 30_000, "«Di solito a quest'ora» in Home")
+            attendi(6_000)
+            schermata("38-home-di-solito")
+        } finally {
+            strumenti.runOnMainSync { Archivio.impostaAbitudini(emptyMap()) }
+        }
+    }
+
+    @Test
+    fun b4_tragittoSenzaGradini() {
+        tocca(By.res("come-arrivo"))
+        tocca(By.res("campo-a"))
+        scrivi("Colosseo")
+        aspettaUnoDi(30_000, "i luoghi trovati", By.text("FERMATE"), By.text("INDIRIZZI E LUOGHI"))
+        attendi(1_500)
+        premi(By.res("luogo"), 10_000, "un luogo da scegliere")
+        try {
+            tocca(By.res("senza-gradini"))
+            val esito = aspettaUnoDi(
+                90_000,
+                "i tragitti senza gradini",
+                By.res("tragitto"),
+                By.res("tragitto-a-piedi"),
+                By.textContains("Nessun tragitto"),
+                By.textContains("Transitous"),
+            )
+            attendi(1_500)
+            schermata("39-tragitti-senza-gradini")
+            if (esito == 0) {
+                telefono.findObject(By.res("tragitto"))?.click()
+                aspetta(By.textStartsWith("Parti da"), 20_000, "il dettaglio del tragitto")
+                attendi(3_000)
+                schermata("40-tragitto-senza-gradini")
+            }
+        } finally {
+            strumenti.runOnMainSync { Archivio.impostaSenzaGradini(false) }
+        }
+    }
+
+    @Test
+    fun b5_seguiECondividiIlTuoArrivo() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        apriFermataConITempi()
+        aspettaUnoDi(90_000, "i tempi d'attesa", By.textContains("Aggiornato"), By.textContains("Non riesco a leggere i passaggi"))
+        val pulsante = telefono.wait(Until.findObject(By.res("avvisami")), 20_000) ?: return
+        pulsante.click()
+        aspetta(By.res("foglio-avvisami"), 20_000, "il foglio Avvisami")
+        attendi(3_000)
+        val attiva = telefono.findObject(By.res("attiva-avviso"))
+        if (attiva == null || !attiva.isEnabled) return
+        attiva.click()
+        attendi(4_000)
+        tornaA(By.res("cerca"), "la Home")
+        aspetta(By.res("avviso-in-corso"), 20_000, "l'avviso in corso in Home")
+        // il messaggio per chi ti aspetta, con il menu di condivisione di Android
+        tocca(By.text("Condividi"))
+        attendi(2_500)
+        schermata("41-condividi-arrivo")
+        telefono.pressBack()
+        attendi(1_000)
+        telefono.findObject(By.text("Smetti"))?.click() ?: telefono.findObject(By.text("Fine viaggio"))?.click()
+    }
+
+    @Test
+    fun b6_promemoriaDelTragittoSalvato() {
+        // il tragitto salvato da b2: il suo menu ha "Promemoria…"
+        val menu = telefono.wait(Until.findObject(By.descStartsWith("Altro per")), 20_000) ?: return
+        menu.click()
+        tocca(By.text("Promemoria…"))
+        aspetta(By.res("foglio-promemoria"), 15_000, "il foglio del promemoria")
+        attendi(1_000)
+        schermata("42-promemoria")
+        tocca(By.res("salva-promemoria"))
+        attendi(1_500)
+        val salvati = Archivio.promemoria.value
+        if (salvati.isEmpty()) fail("il promemoria non si e' salvato")
+        // si toglie, per non lasciare notifiche sull'emulatore
+        strumenti.runOnMainSync { salvati.forEach { Archivio.togliPromemoria(it.id) } }
     }
 
     /** I widget non si possono aggiungere alla Home dalla prova: li si disegna in un'immagine con gli stessi dati. */
