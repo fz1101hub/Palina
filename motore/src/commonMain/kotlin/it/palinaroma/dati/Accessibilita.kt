@@ -37,8 +37,10 @@ internal fun testoCella(html: String): String {
     t = t.replace("&nbsp;", " ").replace("&rsquo;", "’").replace("&lsquo;", "‘").replace("&quot;", "\"")
         .replace("&agrave;", "à").replace("&egrave;", "è").replace("&eacute;", "é").replace("&igrave;", "ì")
         .replace("&ograve;", "ò").replace("&ugrave;", "ù").replace("&Agrave;", "À").replace("&Egrave;", "È")
+        .replace("&ndash;", "–").replace("&mdash;", "—").replace("&rdquo;", "”").replace("&ldquo;", "“")
         .replace("&lt;", "<").replace("&gt;", ">").replace("&#39;", "'").replace("&amp;", "&")
-    return t.replace(Regex("\\s+"), " ").trim()
+    // il link "Info qui" della pagina non dice niente fuori da li'
+    return t.replace(Regex("\\s+"), " ").replace(Regex("\\s*Info qui\\s*", RegexOption.IGNORE_CASE), " ").trim()
 }
 
 /** Le righe della tabella di ATAC; una riga senza la linea prende quella della riga prima. */
@@ -73,11 +75,28 @@ fun lettereMetro(nomiLinee: Collection<String>): Set<String> = nomiLinee.mapNotN
  * ("Ottaviano" per "Ottaviano - S. Pietro - Musei Vaticani").
  */
 fun statiDellaStazione(stati: List<StatoStazione>, nome: String, linee: Set<String>): List<StatoStazione> {
-    val n = normalizza(nome)
+    val n = paroleStazione(nome)
     return stati.filter { s ->
-        val a = normalizza(s.stazione)
         val stessaLinea = linee.isEmpty() || s.linea in linee || (s.linea.startsWith("B") && linee.any { it.startsWith("B") })
-        stessaLinea && a.isNotEmpty() && (n == a || n.startsWith("$a ") || a.startsWith("$n "))
+        stessaLinea && stessaStazione(paroleStazione(s.stazione), n)
+    }
+}
+
+/** Le parole di un nome di stazione, senza "(MC)", "MA", "MB" che dicono solo la linea. */
+private fun paroleStazione(nome: String): List<String> =
+    normalizza(nome).split(' ').filter { it.isNotEmpty() && it !in setOf("ma", "mb", "mc", "metro") }
+
+/**
+ * Lo stesso nome, anche se uno dei due e' piu' lungo ("Ottaviano" e "Ottaviano
+ * S. Pietro Musei Vaticani") o abbreviato ("S. Giovanni" e "San Giovanni").
+ */
+private fun stessaStazione(a: List<String>, b: List<String>): Boolean {
+    if (a.isEmpty() || b.isEmpty()) return false
+    val (corto, lungo) = if (a.size <= b.size) a to b else b to a
+    return corto.indices.all { i ->
+        val x = corto[i]
+        val y = lungo[i]
+        x == y || (x.length == 1 && y.startsWith(x)) || (y.length == 1 && x.startsWith(y))
     }
 }
 

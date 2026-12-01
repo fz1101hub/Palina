@@ -52,4 +52,24 @@ class AccessibilitaTest {
         // "Cornelia" non e' "Cornelia Nord"
         assertTrue(statiDellaStazione(stati, "Corneliano", setOf("A")).isEmpty())
     }
+
+    /** La pagina vera (campione del 1 dicembre 2026): tutte le stazioni, nomi abbreviati compresi. */
+    @Test
+    fun laPaginaVeraDiAtac() {
+        val html = javaClass.classLoader!!.getResource("atac-accessibilita.html")!!.readText()
+        val stati = leggiAccessibilitaAtac(html)
+        assertEquals(77, stati.size)
+        assertEquals(setOf("A", "B", "B1", "C"), stati.map { it.linea }.toSet())
+        // "Info qui" (il link della pagina) non resta nel testo
+        assertEquals("Accessibile su prenotazione.", stati.first { it.stazione == "OTTAVIANO" }.accessibilita)
+        assertEquals("Chiuso accesso lato via Barletta", stati.first { it.stazione == "OTTAVIANO" }.servizi)
+        // i nomi dell'orario trovano quelli di ATAC
+        assertEquals(1, statiDellaStazione(stati, "San Giovanni", setOf("C")).size)
+        assertEquals(1, statiDellaStazione(stati, "S. Agnese/Annibaliano", setOf("B1")).size)
+        assertEquals(1, statiDellaStazione(stati, "Colosseo", setOf("C")).size)
+        assertEquals(1, statiDellaStazione(stati, "Cinecittà", setOf("A")).size)
+        assertTrue(avvisiAccessibilita(statiDellaStazione(stati, "Lodi", setOf("C"))).single().testo.startsWith("Temporaneamente non accessibile"))
+        // tutto in ordine: nessun avviso
+        assertTrue(avvisiAccessibilita(statiDellaStazione(stati, "Bologna", setOf("B"))).isEmpty())
+    }
 }
