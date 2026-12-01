@@ -1,0 +1,209 @@
+package it.palinaroma.web
+
+import it.palinaroma.dati.FermataConTempi
+import it.palinaroma.dati.StatoHome
+import it.palinaroma.dati.VoceFermata
+import it.palinaroma.dati.adessoMs
+import it.palinaroma.dati.oraARoma
+import it.palinaroma.dati.titoloSeiVicino
+import it.palinaroma.dati.tx
+import kotlinx.browser.document
+import kotlinx.browser.window
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import org.w3c.dom.HTMLElement
+import org.w3c.dom.HTMLInputElement
+
+/*
+ * La Home: ricerca, la preferita a cui sei vicino, le altre preferite e le
+ * fermate vicine con i prossimi passaggi. Come sulle app, i tempi si chiedono
+ * ogni 30 secondi e i minuti si ricalcolano ogni 5.
+ */
+
+/** Il testo cercato resta tornando in Home. */
+private var testoCercato = ""
+
+/** Sveglia il ciclo della schermata aperta (posizione nuova, pagina tornata visibile). */
+val sveglia = Channel<Unit>(Channel.CONFLATED)
+
+/** Dove sei, dal browser (solo se l'hai permesso). */
+object Posizione {
+    var lat: Double? = null
+        private set
+    var lon: Double? = null
+        private set
+    var negata = false
+        private set
+    var attiva = false
+        private set
+
+    fun avvia() {
+        if (attiva) return
+        val geo: dynamic = window.navigator.asDynamic().geolocation
+        if (geo == undefined) {
+            negata = true
+            return
+        }
+        attiva = true
+        val opzioni: dynamic = js("({ enableHighAccuracy: true, maximumAge: 30000, timeout: 30000 })")
+        geo.watchPosition(
+            { p: dynamic ->
+                val nuovaLat = (p.coords.latitude as Number).toDouble()
+                val nuovaLon = (p.coords.longitude as Number).toDouble()
+                val primaLat = lat
+                val primaLon = lon
+                lat = nuovaLat
+                lon = nuovaLon
+                negata = false
+                Memoria.posizioneConcessa = true
+                // si ricalcolano le vicine solo se ti sei spostato di qualche decina di metri
+                if (primaLat == null || primaLon == null ||
+                    kotlin.math.abs(primaLat - nuovaLat) + kotlin.math.abs(primaLon - nuovaLon) > 0.0003
+                ) {
+                    sveglia.trySend(Unit)
+                }
+            },
+            { errore: dynamic ->
+                if ((errore.code as Number).toInt() == 1) {
+                    negata = true
+                    attiva = false
+                    Memoria.posizioneConcessa = false
+                }
+                sveglia.trySend(Unit)
+            },
+            opzioni,
+        )
+    }
+}
+
+fun mostraHome() {
+    val orologio = el("span", "ora", oraARoma(adessoMs()))
+    val testata = el("header", "testata") {
+        dentro("h1", testo = "Palina Roma")
+        appendChild(orologio)
+    }
+    val campo = el("input") as HTMLInputElement
+    campo.type = "search"
+    campo.placeholder = tx("Cerca una fermata o un codice")
+    campo.setAttribute("aria-label", tx("Cerca una fermata o un codice"))
+    campo.setAttribute("enterkeyhint", "search")
+    campo.setAttribute("autocomplete", "off")
+    campo.value = testoCercato
+    val cerca = el("label", "cerca") {
+        dentro("span") { icona(Icone.LENTE, 20) }
+        appendChild(campo)
+    }
+    val contenuto = el("main")
+    App.radice.sostituisci(testata, cerca, contenuto)
+
+    val home = App.home
+    home.impostaPreferiti(Memoria.preferite, Memoria.fissate)
+    var vicine: List<VoceFermata> = emptyList()
+    var stato: StatoHome? = null
+
+    fun disegna() {
+        orologio.textContent = oraARoma(adessoMs())
+        val testo = testoCercato.trim()
+        if (testo.isNotEmpty()) {
+            val trovate = home.cerca(testo)
+            contenuto.sostituisci(
+                el("div") {
+                    setAttribute("role", "list")
+                    if (trovate.isEmpty()) dentro("p", "messaggio vuoto", tx("Nessuna fermata trovata."))
+                    trovate.forEach { appendChild(voceFermata(it)) }
+                },
+            )
+        } else {
+            contenuto.sostituisci(*pagina(stato, vicine).toTypedArray())
+        }
+    }
+
+    var attesa = 0
+    campo.addEventListener("input", {
+        testoCercato = campo.value
+        // si cerca quando smetti di scrivere (l'orario e' grande)
+        window.clearTimeout(attesa)
+        attesa = window.setTimeout({ disegna() }, 150)
+    })
+
+    if (Memoria.posizioneConcessa) Posizione.avvia()
+    disegna()
+
+    App.lavoro = ambito.launch {
+        var ultimaRichiesta = 0.0
+        var dove: Pair<Double, Double>? = null
+        while (isActive) {
+            val lat = Posizione.lat
+            val lon = Posizione.lon
+            if (lat != null && lon != null && dove != Pair(lat, lon)) {
+                dove = lat to lon
+                home.posizione(lat, lon)
+                vicine = home.vicine(lat, lon)
+                stato = home.stato(vicine)
+                ultimaRichiesta = 0.0
+                disegna()
+            }
+            val adesso = adessoMs().toDouble()
+            val nascosta = document.asDynamic().hidden == true
+            if (!nascosta && adesso - ultimaRichiesta >= 30_000) {
+                ultimaRichiesta = adesso
+                stato = runCatching { home.aggiorna(vicine) }.getOrNull() ?: home.stato(vicine)
+            } else {
+                stato = home.stato(vicine)
+            }
+            // non si ridisegna mentre scrivi (resta la lista trovata)
+            if (testoCercato.isBlank()) disegna() else orologio.textContent = oraARoma(adessoMs())
+            withTimeoutOrNull(5_000) { sveglia.receive() }
+        }
+    }
+}
+
+/** La Home sotto la ricerca: preferite, fermate vicine, suggerimenti. */
+private fun pagina(stato: StatoHome?, vicine: List<VoceFermata>): List<HTMLElement> {
+    val parti = ArrayList<HTMLElement>()
+    stato?.avviso?.let { parti += el("p", "nota", it) }
+    stato?.evidenza?.let { evidenza ->
+        // come nel disegno: "SEI VICINO A · LAVORO" col nome che hai dato alla fermata
+        parti += sezione(titoloSeiVicino(Memoria.nome(evidenza.id)), stato?.aggiornato)
+        parti += schedaPreferita(evidenza, null)
+    }
+    val titolo = stato?.titoloPreferite
+    if (stato != null && titolo != null) {
+        parti += sezione(titolo, if (stato.evidenza == null) stato.aggiornato else null)
+        stato.preferite.forEach { parti += schedaPreferita(it, Memoria.nome(it.id)) }
+    }
+    parti += sezione(tx("Vicino a te"))
+    when {
+        Posizione.negata -> parti += el("p", "nota", tx("Per le fermate vicine serve la posizione: puoi permetterla nelle impostazioni del browser."))
+        !Posizione.attiva -> parti += el("div", "nota") {
+            dentro("p", testo = tx("Permetti la posizione per vedere le fermate qui intorno."))
+            appendChild(
+                el("button", "pulsante") {
+                    setAttribute("type", "button")
+                    dentro("span") { icona(Icone.POSIZIONE, 18) }
+                    dentro("span", testo = " " + tx("Mostra le fermate vicine"))
+                    alClic {
+                        Posizione.avvia()
+                        sveglia.trySend(Unit)
+                    }
+                },
+            )
+        }
+        Posizione.lat == null -> parti += el("p", "messaggio rientro", tx("Cerco dove sei…"))
+        vicine.isEmpty() -> parti += el("p", "messaggio rientro", tx("Nessuna fermata entro 700 metri."))
+    }
+    val righe = stato?.vicine?.takeIf { it.isNotEmpty() }
+        ?: vicine.map { FermataConTempi(it, emptyList(), 0, it.perVoce) }
+    righe.forEach { parti += fermataConTempi(it) }
+    stato?.suggerimento?.let { parti += el("p", "piede", it) }
+    parti += el("p", "piede") {
+        dentro("span", testo = tx("Palina sul web: i tempi arrivano da Transitous, con il tempo reale di Roma. Avvisi, deviazioni e notifiche sono nelle app per Android e iPhone.") + " ")
+        dentro("a", testo = tx("Scarica l'app")) {
+            setAttribute("href", "https://github.com/fz1101hub/Palina/releases/tag/ultima")
+            setAttribute("rel", "noopener")
+        }
+    }
+    return parti
+}

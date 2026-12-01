@@ -20,3 +20,5 @@ include(":app")
 include(":orologio")
 // il motore condiviso con l'app per iPhone e Apple Watch (Kotlin Multiplatform)
 include(":motore")
+// Palina sul web (PWA): il motore nel browser e l'interfaccia web
+include(":web")

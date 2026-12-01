@@ -1,9 +1,16 @@
 name: Palina sul web
 
 # La PWA (web/): il motore compilato per il browser e l'interfaccia web.
-# - "cors": quali fonti un browser puo' leggere direttamente (Access-Control-Allow-Origin)
-# - "web": compila, aggiunge l'orario (dall'ultimo APK Android) e prepara il sito
-# - "pubblica": su GitHub Pages, solo da main
+# - "web": compila, aggiunge sql.js e l'orario (gli stessi file che scarica
+#   l'iPhone, dalla release "ultima"), prova il sito in Chromium e mette le
+#   immagini nel ramo web-esito
+# - "pubblica": su GitHub Pages (ramo gh-pages), solo da main; ogni martedi'
+#   si ripubblica con l'orario nuovo dell'APK del lunedi'
+#
+# Cosa puo' leggere un browser (CORS, provato dal sito github.io): Transitous,
+# BusOne e Bird si'; Roma Mobilita' (tempo reale, mezzi, avvisi), Cooltra,
+# ASTRAL e le release di GitHub no. I tempi sul web arrivano da Transitous,
+# che comprende il tempo reale di Roma.
 on:
   push:
     branches: [ios, main]
@@ -13,42 +20,120 @@ on:
       - "build.gradle.kts"
       - "settings.gradle.kts"
       - "gradle/**"
+      - "strumenti/dati_web.py"
+      - "strumenti/prova_web.mjs"
       - ".github/workflows/web.yml"
+  schedule:
+    - cron: "17 5 * * 2"
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: web-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  cors:
+  web:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
-      - name: Prova le fonti con l'origine del sito
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Compila la PWA (motore e interfaccia per il browser)
+        run: ./gradlew --no-daemon --stacktrace :web:jsBrowserDistribution
+
+      - name: Aggiunge SQLite per il browser (sql.js) e l'orario
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          origine="https://fz1101hub.github.io"
-          prova() {
-            nome="$1"; url="$2"
-            intestazioni=$(curl -s -o /dev/null -D - --max-time 30 -L -H "Origin: $origine" "$url" | tr -d '\r')
-            codice=$(echo "$intestazioni" | grep -E "^HTTP/" | tail -1 | awk '{print $2}')
-            acao=$(echo "$intestazioni" | grep -i "^access-control-allow-origin:" | tail -1 | cut -d' ' -f2-)
-            echo "| $nome | $codice | ${acao:-nessuno} |" >> "$GITHUB_STEP_SUMMARY"
-            echo "$nome codice=$codice allow-origin=${acao:-nessuno}"
-          }
-          echo "| Fonte | HTTP | Access-Control-Allow-Origin |" >> "$GITHUB_STEP_SUMMARY"
-          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
-          prova "Roma Mobilità corse" "https://romamobilita.it/sites/default/files/rome_rtgtfs_trip_updates_feed.pb"
-          prova "Roma Mobilità mezzi" "https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb"
-          prova "Roma Mobilità avvisi" "https://romamobilita.it/sites/default/files/rome_rtgtfs_service_alerts_feed.pb"
-          prova "Transitous" "https://api.transitous.org/api/v5/stoptimes?center=41.8958,12.4826&radius=50&n=2"
-          prova "BusOne (Cotral)" "https://proxy.busone.app/cotral/gtfs-rt/vehicle-positions.pb"
-          prova "Astral" "https://gestionecorse.astralspa.it/api/"
-          prova "Bird" "https://mds.bird.co/gbfs/v2/public/rome/gbfs.json"
-          prova "Cooltra" "https://maas.zeus.cooltra.com/gbfs/rome/3.0/en/gbfs.json"
-          prova "Release GitHub" "https://github.com/fz1101hub/Palina/releases/download/ultima/affidabilita.json"
+          set -euo pipefail
+          sito="$GITHUB_WORKSPACE/web/build/dist/js/productionExecutable"
+          echo "SITO=$sito" >> "$GITHUB_ENV"
+          ( cd /tmp && npm pack -q sql.js@1.17.0 && tar xzf sql.js-1.17.0.tgz )
+          cp /tmp/package/dist/sql-wasm.js /tmp/package/dist/sql-wasm.wasm "$sito/"
+          mkdir -p "$sito/dati"
+          for nome in orario.db.deflate reti.db.deflate orari-iphone.json; do
+            id=$(gh api "repos/${{ github.repository }}/releases/tags/ultima" --jq ".assets[] | select(.name == \"$nome\") | .id")
+            gh api -H "Accept: application/octet-stream" "repos/${{ github.repository }}/releases/assets/$id" > "$sito/dati/$nome"
+          done
+          python3 strumenti/dati_web.py "$sito/dati"
+          touch "$sito/.nojekyll"
+          ls -la "$sito" "$sito/dati"
+          du -sh "$sito"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sito
+          path: ${{ env.SITO }}
+          include-hidden-files: true
+          retention-days: 7
+
+      - name: Prova il sito in Chromium
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/prova && cp strumenti/prova_web.mjs /tmp/prova/
+          cd /tmp/prova
+          npm init -y > /dev/null
+          npm i -q playwright@1 > /dev/null
+          npx playwright install --with-deps chromium > /dev/null
+          python3 -m http.server 8000 --directory "$SITO" > /tmp/server.log 2>&1 &
+          sleep 2
+          timeout 600 node prova_web.mjs http://localhost:8000/ /tmp/esito
+
+      - name: Immagini nel ramo web-esito
+        if: always()
+        run: |
+          [ -d /tmp/esito ] || exit 0
+          cd /tmp/esito
+          git init -q -b web-esito
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          echo "${GITHUB_SHA}" > commit.txt
+          git add -A
+          git commit -q -m "Prova del sito web ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" web-esito
+
+  pubblica:
+    needs: web
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: sito
+          path: sito
+
+      - name: Pubblica su GitHub Pages (ramo gh-pages, una sola versione)
+        run: |
+          cd sito
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Palina sul web ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+
+      - name: Controlla che il sito risponda
+        continue-on-error: true
+        run: |
+          for i in $(seq 1 20); do
+            codice=$(curl -s -o /dev/null -w "%{http_code}" "https://fz1101hub.github.io/Palina/dati/versione.json?prova=$i")
+            echo "tentativo $i: $codice"
+            [ "$codice" = "200" ] && curl -s "https://fz1101hub.github.io/Palina/dati/versione.json" && exit 0
+            sleep 30
+          done
+          echo "::warning::Il sito non risponde: va attivato GitHub Pages (Settings > Pages > Branch gh-pages)"

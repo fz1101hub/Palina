@@ -22,7 +22,7 @@ RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TSV = os.path.join(RADICE, "motore", "traduzioni.tsv")
 LINGUE = ["it", "en", "fr", "es", "de", "pt"]
 NOMI = {"en": "INGLESE", "fr": "FRANCESE", "es": "SPAGNOLO", "de": "TEDESCO", "pt": "PORTOGHESE"}
-CARTELLE = ["motore/src", "app/src/main", "orologio/src/main", "ios"]
+CARTELLE = ["web/src", "motore/src", "app/src/main", "orologio/src/main", "ios"]
 
 LETTERALE = r'"(?:[^"\\\n]|\\.)*"'
 CONCATENATI = LETTERALE + r'(?:\s*\+\s*' + LETTERALE + r')*'

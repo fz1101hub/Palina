@@ -1,8 +1,8 @@
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
-// Il motore di Palina condiviso tra Android, iPhone e Apple Watch: dati, fonti,
-// orario e quello che le schermate devono mostrare. Le schermate restano native
-// (Compose su Android, SwiftUI su iPhone e Apple Watch).
+// Il motore di Palina condiviso tra Android, iPhone, Apple Watch e web: dati,
+// fonti, orario e quello che le schermate devono mostrare. Le schermate restano
+// native (Compose su Android, SwiftUI su iPhone e Apple Watch, DOM sul web).
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
     id("com.android.kotlin.multiplatform.library")
@@ -29,7 +29,16 @@ kotlin {
         }
     }
 
+    // il web (la PWA in web/): il motore compilato per il browser
+    js {
+        browser()
+    }
+
     sourceSets {
+        jsMain.dependencies {
+            // i fusi orari per kotlinx-datetime nel browser (Europe/Rome), la versione che usa la libreria
+            implementation(npm("@js-joda/timezone", "2.3.0"))
+        }
         commonMain.dependencies {
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
             implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
