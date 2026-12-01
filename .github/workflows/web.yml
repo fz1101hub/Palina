@@ -1,0 +1,54 @@
+name: Palina sul web
+
+# La PWA (web/): il motore compilato per il browser e l'interfaccia web.
+# - "cors": quali fonti un browser puo' leggere direttamente (Access-Control-Allow-Origin)
+# - "web": compila, aggiunge l'orario (dall'ultimo APK Android) e prepara il sito
+# - "pubblica": su GitHub Pages, solo da main
+on:
+  push:
+    branches: [ios, main]
+    paths:
+      - "web/**"
+      - "motore/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Prova le fonti con l'origine del sito
+        run: |
+          origine="https://fz1101hub.github.io"
+          prova() {
+            nome="$1"; url="$2"
+            intestazioni=$(curl -s -o /dev/null -D - --max-time 30 -L -H "Origin: $origine" "$url" | tr -d '\r')
+            codice=$(echo "$intestazioni" | grep -E "^HTTP/" | tail -1 | awk '{print $2}')
+            acao=$(echo "$intestazioni" | grep -i "^access-control-allow-origin:" | tail -1 | cut -d' ' -f2-)
+            echo "| $nome | $codice | ${acao:-nessuno} |" >> "$GITHUB_STEP_SUMMARY"
+            echo "$nome codice=$codice allow-origin=${acao:-nessuno}"
+          }
+          echo "| Fonte | HTTP | Access-Control-Allow-Origin |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          prova "Roma Mobilità corse" "https://romamobilita.it/sites/default/files/rome_rtgtfs_trip_updates_feed.pb"
+          prova "Roma Mobilità mezzi" "https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb"
+          prova "Roma Mobilità avvisi" "https://romamobilita.it/sites/default/files/rome_rtgtfs_service_alerts_feed.pb"
+          prova "Transitous" "https://api.transitous.org/api/v5/stoptimes?center=41.8958,12.4826&radius=50&n=2"
+          prova "BusOne (Cotral)" "https://proxy.busone.app/cotral/gtfs-rt/vehicle-positions.pb"
+          prova "Astral" "https://gestionecorse.astralspa.it/api/"
+          prova "Bird" "https://mds.bird.co/gbfs/v2/public/rome/gbfs.json"
+          prova "Cooltra" "https://maas.zeus.cooltra.com/gbfs/rome/3.0/en/gbfs.json"
+          prova "Release GitHub" "https://github.com/fz1101hub/Palina/releases/download/ultima/affidabilita.json"
