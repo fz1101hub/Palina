@@ -67,3 +67,31 @@ self.addEventListener("fetch", (evento) => {
       });
   }));
 });
+
+// i promemoria (Web Push dal ponte di Palina): titolo, testo e cosa aprire
+self.addEventListener("push", (evento) => {
+  let dati = {};
+  try { dati = evento.data ? evento.data.json() : {}; } catch (e) { dati = {}; }
+  evento.waitUntil(self.registration.showNotification(dati.titolo || "Palina Roma", {
+    body: dati.testo || "",
+    icon: "icone/icona-192.png",
+    badge: "icone/icona-192.png",
+    tag: dati.id || "palina",
+    data: { apri: typeof dati.apri === "string" && dati.apri.startsWith("#/") ? dati.apri : "#/" },
+  }));
+});
+
+self.addEventListener("notificationclick", (evento) => {
+  evento.notification.close();
+  const indirizzo = new URL("./", self.registration.scope).href + ((evento.notification.data && evento.notification.data.apri) || "#/");
+  evento.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((finestre) => {
+      for (const finestra of finestre) {
+        if ("focus" in finestra) {
+          return finestra.focus().then((f) => (f && "navigate" in f ? f.navigate(indirizzo) : f));
+        }
+      }
+      return self.clients.openWindow(indirizzo);
+    }),
+  );
+});

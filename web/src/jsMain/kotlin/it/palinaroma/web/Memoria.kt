@@ -1,6 +1,8 @@
 package it.palinaroma.web
 
 import it.palinaroma.dati.CodificaNomi
+import it.palinaroma.dati.CodificaPromemoria
+import it.palinaroma.dati.Promemoria
 import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.conAperturaTesto
 import it.palinaroma.dati.conNomeFermata
@@ -67,4 +69,16 @@ object Memoria {
 
     /** La lingua scelta ("en"...), o null per quella del browser. */
     val lingua: String? get() = runCatching { localStorage.getItem("lingua") }.getOrNull()
+}
+
+/** I promemoria delle linee, salvati come sulle app (le notifiche le manda il ponte). */
+object PromemoriaSalvati {
+    var elenco: List<Promemoria> =
+        CodificaPromemoria.leggi(runCatching { localStorage.getItem("promemoria") }.getOrNull())
+        private set
+
+    fun salva(nuovo: List<Promemoria>) {
+        elenco = nuovo
+        runCatching { localStorage.setItem("promemoria", CodificaPromemoria.scrivi(nuovo)) }
+    }
 }

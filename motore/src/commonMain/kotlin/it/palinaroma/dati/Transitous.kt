@@ -245,7 +245,7 @@ fun urlTragitti(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boolean, curso
         "numItineraries" to "5",
         "language" to Lingue.perServizi,
     )
-    if (OpzioniTragitti.senzaGradini) parametri += "pedestrianProfile" to "WHEELCHAIR
+    if (OpzioniTragitti.senzaGradini) parametri += "pedestrianProfile" to "WHEELCHAIR"
     if (istante != null) parametri += "time" to testoIstante(istante / 1000 * 1000)
     if (arrivaEntro) parametri += "arriveBy" to "true"
     if (cursore != null) parametri += "pageCursor" to cursore

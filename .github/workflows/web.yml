@@ -23,8 +23,13 @@ on:
       - "strumenti/dati_web.py"
       - "strumenti/prova_web.mjs"
       - ".github/workflows/web.yml"
+      - "ponte/**"
   schedule:
     - cron: "17 5 * * 2"
+  # dopo la pubblicazione del ponte: il sito lo trova e lo usa
+  workflow_run:
+    workflows: ["Ponte del sito (Cloudflare)"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -62,6 +67,10 @@ jobs:
           echo "SITO=$sito" >> "$GITHUB_ENV"
           ( cd /tmp && npm pack -q sql.js@1.17.0 && tar xzf sql.js-1.17.0.tgz )
           cp /tmp/package/dist/sql-wasm.js /tmp/package/dist/sql-wasm.wasm "$sito/"
+          # la mappa delle linee e dei tragitti: Leaflet, caricato solo quando serve
+          mkdir -p /tmp/leaflet "$sito/leaflet"
+          ( cd /tmp/leaflet && npm pack -q leaflet@1.9.4 && tar xzf leaflet-1.9.4.tgz )
+          cp -r /tmp/leaflet/package/dist/leaflet.js /tmp/leaflet/package/dist/leaflet.css /tmp/leaflet/package/dist/images /tmp/leaflet/package/LICENSE "$sito/leaflet/"
           mkdir -p "$sito/dati"
           for nome in orario.db.deflate reti.db.deflate orari-iphone.json; do
             id=$(gh api "repos/${{ github.repository }}/releases/tags/ultima" --jq ".assets[] | select(.name == \"$nome\") | .id")
@@ -116,6 +125,27 @@ jobs:
         with:
           name: sito
           path: sito
+
+      # il ponte (Cloudflare, workflow ponte.yml): il sito lo usa solo se risponde
+      - name: Indirizzo del ponte
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Niente ponte: mancano i segreti di Cloudflare"
+            exit 0
+          fi
+          sotto=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -r '.result.subdomain // empty')
+          [ -n "$sotto" ] || { echo "::warning::Nessun sottodominio workers.dev: il ponte non e' pubblicato"; exit 0; }
+          ponte="https://palina-ponte.$sotto.workers.dev"
+          if [ "$(curl -s --max-time 20 "$ponte/salute")" = "ok" ]; then
+            printf '{"ponte":"%s"}\n' "$ponte" > sito/ponte.json
+            echo "Ponte: $ponte"
+          else
+            echo "::warning::Il ponte non risponde ($ponte): il sito resta senza"
+          fi
 
       - name: Pubblica su GitHub Pages (ramo gh-pages, una sola versione)
         run: |

@@ -356,6 +356,19 @@ fun vociPromemoria(elenco: List<Promemoria>, orario: Orario?, nomi: Map<String, 
         VocePromemoria(p.id, titoloPromemoria(p, nomeFermata, salvati), testoQuandoPromemoria(p), p.attivo)
     }
 
+/** Un promemoria per le notifiche del sito (le manda il ponte del web): giorni, ora e cosa dire. */
+data class PromemoriaWeb(val id: String, val giorni: List<Int>, val minuti: Int, val titolo: String, val testo: String, val apri: String)
+
+/** I promemoria accesi delle linee, come il ponte li manda: il tocco apre la fermata con i tempi. */
+fun promemoriaWeb(elenco: List<Promemoria>, orario: Orario?, nomi: Map<String, String>): List<PromemoriaWeb> =
+    elenco.filter { it.attivo && it.perLinea && it.giorni.isNotEmpty() }.map { p ->
+        val nome = nomi[p.fermataId] ?: orario?.fermata(p.fermataId)?.nome
+        PromemoriaWeb(
+            p.id, p.giorni.sorted(), p.minuti, titoloPromemoria(p, nome, emptyList()),
+            tx("Tocca per vedere quando passa il {0}.", p.nomeLinea), "#/fermata/" + p.fermataId,
+        )
+    }
+
 /** Per l'iPhone: il promemoria [p] con giorni, ora, scelta e stato nuovi. */
 fun promemoriaModificato(p: Promemoria, giorni: List<Int>, minuti: Int, quando: String, attivo: Boolean): Promemoria =
     p.copy(giorni = giorni.filter { it in 1..7 }.toSet(), minuti = minuti.coerceIn(0, 24 * 60 - 1), quando = quando, attivo = attivo)

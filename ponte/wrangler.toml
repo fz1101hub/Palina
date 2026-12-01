@@ -1,0 +1,14 @@
+# Il ponte di Palina sul web: lo pubblica .github/workflows/ponte.yml quando ci
+# sono i segreti CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. L'id del KV lo
+# mette il workflow (lo crea la prima volta).
+name = "palina-ponte"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "PROMEMORIA"
+id = "ID_DEL_KV"
+
+[triggers]
+crons = ["* * * * *"]

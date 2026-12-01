@@ -63,6 +63,67 @@ async function prova(tema) {
   await pagina.screenshot({ path: `${cartella}/fermata-${tema}.png`, fullPage: true });
   registro.push(`[${tema}] fermata: ${(await pagina.$$(".riga")).length} righe`);
 
+  // la linea dalla fermata: mappa, direzioni e fermate
+  const linea = await pagina.$(".voce.linea");
+  if (linea) {
+    await linea.click();
+    try {
+      await pagina.waitForSelector(".mappa.leaflet-container", { timeout: 30000 });
+      await pagina.waitForTimeout(6000);
+      registro.push(`[${tema}] linea: ${(await pagina.$$(".fermata-linea")).length} fermate, ${await pagina.title()}`);
+    } catch (e) {
+      fallita = true;
+      registro.push(`[${tema}] linea: la mappa non si apre (${e.message})`);
+    }
+    await pagina.screenshot({ path: `${cartella}/linea-${tema}.png`, fullPage: true });
+  } else {
+    fallita = true;
+    registro.push(`[${tema}] fermata: nessuna linea da aprire`);
+  }
+
+  // un tragitto da Termini al Colosseo: la scelta del luogo, i risultati e il dettaglio
+  await pagina.goto(indirizzo + "#/luogo/da/termini");
+  await pagina.waitForSelector(".voce.scegli", { timeout: 30000 });
+  await (await pagina.$$(".voce.scegli"))[0].click();
+  await pagina.goto(indirizzo + "#/luogo/a/colosseo");
+  await pagina.waitForTimeout(1500);
+  await pagina.screenshot({ path: `${cartella}/luogo-${tema}.png` });
+  await (await pagina.$$(".voce.scegli"))[0].click();
+  try {
+    await pagina.waitForSelector(".carta-tragitto", { timeout: 60000 });
+    registro.push(`[${tema}] tragitti: ${(await pagina.$$(".carta-tragitto")).length} carte`);
+    await pagina.screenshot({ path: `${cartella}/tragitti-${tema}.png`, fullPage: true });
+    // senza gradini: la ricerca riparte
+    await pagina.click(".interruttore input");
+    await pagina.waitForTimeout(500);
+    await pagina.waitForSelector(".carta-tragitto", { timeout: 60000 });
+    registro.push(`[${tema}] tragitti senza gradini: ${(await pagina.$$(".carta-tragitto")).length} carte`);
+    await (await pagina.$$(".carta-tragitto"))[0].click();
+    await pagina.waitForSelector(".dettaglio-tragitto", { timeout: 30000 });
+    await pagina.waitForTimeout(5000);
+    await pagina.screenshot({ path: `${cartella}/tragitto-${tema}.png`, fullPage: true });
+  } catch (e) {
+    // Transitous puo' non rispondere: si annota senza fermare la pubblicazione
+    registro.push(`[${tema}] tragitti: nessun risultato (${e.message})`);
+    await pagina.screenshot({ path: `${cartella}/tragitti-${tema}.png`, fullPage: true });
+  }
+
+  // impostazioni: la lingua cambia i testi
+  await pagina.goto(indirizzo + "#/impostazioni");
+  await pagina.waitForSelector("select.seleziona", { timeout: 30000 });
+  await pagina.screenshot({ path: `${cartella}/impostazioni-${tema}.png`, fullPage: true });
+  await pagina.selectOption("select.seleziona", "en");
+  await pagina.waitForSelector(".sezione h2", { timeout: 60000 });
+  await pagina.goto(indirizzo + "#/impostazioni");
+  await pagina.waitForSelector("select.seleziona", { timeout: 30000 });
+  const titolo = await pagina.textContent("h1");
+  if (titolo !== "Settings") {
+    fallita = true;
+    registro.push(`[${tema}] lingua: il titolo e' "${titolo}" invece di "Settings"`);
+  }
+  await pagina.selectOption("select.seleziona", "");
+  await pagina.waitForSelector(".sezione h2", { timeout: 60000 });
+
   // senza rete: la pagina e l'orario restano (service worker)
   await contesto.setOffline(true);
   await pagina.goto(indirizzo);

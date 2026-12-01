@@ -1,0 +1,83 @@
+name: Ponte del sito (Cloudflare)
+
+# Il ponte di Palina sul web (ponte/worker.js) su Cloudflare Workers: legge per
+# il sito le fonti che il browser non puo' leggere e manda i promemoria (Web
+# Push). Parte solo se ci sono i segreti CLOUDFLARE_API_TOKEN (modello "Edit
+# Cloudflare Workers") e CLOUDFLARE_ACCOUNT_ID; senza, non fa niente e il sito
+# funziona come prima (tempi da Transitous, niente promemoria).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ponte/**"
+      - ".github/workflows/ponte.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ponte
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Prova le funzioni del ponte (cifratura Web Push, orari di Roma)
+        run: |
+          mkdir -p /tmp/prova && cp ponte/worker.js /tmp/prova/worker.mjs && cp strumenti/prova_ponte.mjs /tmp/prova/
+          cd /tmp/prova && npm init -y > /dev/null && npm i -q http_ece@1 > /dev/null
+          node prova_ponte.mjs
+
+      - name: Segreti di Cloudflare
+        id: segreti
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::Mancano i segreti CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID: il ponte non si pubblica."
+            echo "ci_sono=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ci_sono=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepara il KV e il sottodominio workers.dev
+        if: steps.segreti.outputs.ci_sono == 'si'
+        run: |
+          set -euo pipefail
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          auth=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json")
+          id=$(curl -sf "${auth[@]}" "$api/storage/kv/namespaces?per_page=100" | jq -r '.result[] | select(.title == "palina-promemoria") | .id' | head -1)
+          if [ -z "$id" ]; then
+            id=$(curl -sf "${auth[@]}" -X POST "$api/storage/kv/namespaces" -d '{"title":"palina-promemoria"}' | jq -r '.result.id')
+          fi
+          [ -n "$id" ] && [ "$id" != "null" ]
+          sed -i "s/ID_DEL_KV/$id/" ponte/wrangler.toml
+          sotto=$(curl -s "${auth[@]}" "$api/workers/subdomain" | jq -r '.result.subdomain // empty')
+          if [ -z "$sotto" ]; then
+            nome="palina-$(echo -n "$CLOUDFLARE_ACCOUNT_ID" | sha256sum | cut -c1-8)"
+            sotto=$(curl -sf "${auth[@]}" -X PUT "$api/workers/subdomain" -d "{\"subdomain\":\"$nome\"}" | jq -r '.result.subdomain')
+          fi
+          echo "PONTE=https://palina-ponte.$sotto.workers.dev" >> "$GITHUB_ENV"
+
+      - name: Pubblica il Worker
+        if: steps.segreti.outputs.ci_sono == 'si'
+        working-directory: ponte
+        run: npx -y wrangler@4 deploy
+
+      - name: Controlla che risponda (e crea le chiavi VAPID)
+        if: steps.segreti.outputs.ci_sono == 'si'
+        run: |
+          for i in $(seq 1 12); do
+            if [ "$(curl -s "$PONTE/salute")" = "ok" ]; then
+              curl -sf "$PONTE/vapid" > /dev/null && echo "Ponte pronto: $PONTE" && exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Il ponte non risponde: $PONTE"
+          exit 1

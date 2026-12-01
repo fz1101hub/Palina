@@ -6,7 +6,6 @@ import it.palinaroma.dati.TabelloneFermata
 import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
-import kotlinx.browser.window
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -43,7 +42,8 @@ fun mostraFermata(fermataId: String) {
         if (elenco.isNotEmpty()) {
             appendChild(sezione(tx("Linee")))
             elenco.forEach { l ->
-                dentro("div", "voce linea") {
+                dentro("a", "voce linea") {
+                    setAttribute("href", indirizzoLinea(l.lineaId, l.direzione, fermataId))
                     setAttribute("aria-label", tx("Linea {0} verso {1}", l.nome, l.capolinea))
                     appendChild(bollino(l.nome, l.colore))
                     dentro("span", testo = "→ " + l.capolinea)
@@ -68,6 +68,14 @@ fun mostraFermata(fermataId: String) {
         val preferita = Memoria.ePreferita(fermataId)
         azioni.sostituisci(
             *listOfNotNull(
+                // un promemoria ogni settimana per una linea di questa fermata (con il ponte)
+                if (Notifiche.possibili) {
+                    bottoneIcona(Icone.CAMPANA, tx("Promemoria…")) {
+                        modulo.sostituisci(moduloPromemoria(fermataId, motore.linee()) { modulo.sostituisci() })
+                    }
+                } else {
+                    null
+                },
                 // una preferita si puo' chiamare "Casa", "Lavoro": la vedi in Home
                 if (preferita) bottoneIcona(Icone.MATITA, tx("Dai un nome alla fermata")) { apriRinomina() } else null,
                 bottoneIcona(
@@ -86,11 +94,11 @@ fun mostraFermata(fermataId: String) {
         Memoria.alternaFissata(motore.chiaveDaFissare(riga.lineaId))
         motore.impostaFissate(Memoria.fissate)
         tabellone = motore.tabellone()
-        disegnaTempi(tempi, piede, tabellone, caricando, ::fissa)
+        disegnaTempi(fermataId, tempi, piede, tabellone, caricando, ::fissa)
     }
 
     disegnaCapo()
-    disegnaTempi(tempi, piede, null, true, ::fissa)
+    disegnaTempi(fermataId, tempi, piede, null, true, ::fissa)
 
     App.lavoro = ambito.launch {
         var ultimaRichiesta = 0.0
@@ -104,7 +112,7 @@ fun mostraFermata(fermataId: String) {
             } else if (!caricando) {
                 tabellone = motore.tabellone()
             }
-            disegnaTempi(tempi, piede, tabellone, caricando, ::fissa)
+            disegnaTempi(fermataId, tempi, piede, tabellone, caricando, ::fissa)
             withTimeoutOrNull(5_000) { sveglia.receive() }
         }
     }
@@ -144,18 +152,10 @@ private var apriRinominaFermata: () -> Unit = {}
 
 private fun apriRinomina() = apriRinominaFermata()
 
-private fun indietro() {
-    // si torna indietro solo se ci sei arrivato da Palina (aperta da un link, si va in Home)
-    if (window.history.state.asDynamic()?.dentro == true) {
-        window.history.back()
-    } else {
-        window.history.replaceState(null, "", "#/")
-        mostra()
-    }
-}
 
 /** Il tabellone: le linee fissate, poi le altre; sotto il suggerimento e quando si e' aggiornato. */
 private fun disegnaTempi(
+    fermataId: String,
     tempi: HTMLElement,
     piede: HTMLElement,
     t: TabelloneFermata?,
@@ -168,7 +168,7 @@ private fun disegnaTempi(
         parti += el("div", "etichetta", tx("Le tue linee"))
         parti += el("div") {
             setAttribute("role", "list")
-            t.fissate.forEach { appendChild(rigaTabellone(it, fissa)) }
+            t.fissate.forEach { appendChild(rigaTabellone(it, fissa, indirizzoLinea(it.lineaId, it.direzione, it.fermataLinea.ifEmpty { fermataId }))) }
         }
         t.fissateSenzaPassaggi.forEach { nome ->
             parti += el("p", "messaggio", tx("{0} · non passa nei prossimi 90 minuti", nome))
@@ -180,7 +180,7 @@ private fun disegnaTempi(
     when {
         t != null && t.altre.isNotEmpty() -> parti += el("div") {
             setAttribute("role", "list")
-            t.altre.forEach { appendChild(rigaTabellone(it, fissa)) }
+            t.altre.forEach { appendChild(rigaTabellone(it, fissa, indirizzoLinea(it.lineaId, it.direzione, it.fermataLinea.ifEmpty { fermataId }))) }
         }
         caricando -> parti += el("p", "messaggio", tx("Leggo i tempi…"))
         t?.fissate.isNullOrEmpty() -> parti += el("p", "messaggio", tx("Nessun passaggio nei prossimi 90 minuti."))

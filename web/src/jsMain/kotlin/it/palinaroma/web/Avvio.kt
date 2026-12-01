@@ -32,11 +32,15 @@ object App {
 
     /** Il lavoro della schermata aperta (i tempi che si aggiornano): si ferma cambiando schermata. */
     var lavoro: Job? = null
+
+    /** Da fare lasciando la schermata (chiudere la mappa). */
+    var allaChiusura: (() -> Unit)? = null
 }
 
 fun main() {
     preparaMotoreWeb("PalinaRoma-web (+https://github.com/fz1101hub/Palina)", window.navigator.language, Memoria.lingua)
     document.documentElement?.setAttribute("lang", Lingue.attuale.codice)
+    StatoWeb.leggiOpzioni()
     registraServiceWorker()
     ambito.launch { avvia() }
 }
@@ -62,6 +66,8 @@ private suspend fun avvia() {
         App.radice.sostituisci(el("div", "caricamento") { dentro("p", testo = tx("Questo browser è troppo vecchio per Palina: aggiornalo, o usa l'app.")) })
         return
     }
+    // il ponte (se c'e'): tempo reale di Roma Mobilita', promemoria
+    Ponte.leggi()
     // prima la versione nuova (se c'e' rete); se non si scarica tutta, quella completa che c'e' gia'
     val rete = runCatching { leggiVersione(dallaRete = true) }.getOrNull()
     val locale = runCatching { leggiVersione(dallaRete = false) }.getOrNull()
@@ -107,23 +113,30 @@ private suspend fun avvia() {
     mostra()
 }
 
-/** Apre la schermata dell'indirizzo (#/, #/fermata/70078). */
+/**
+ * Apre la schermata dell'indirizzo: #/, #/fermata/70078, #/linea/64/1[/70078],
+ * #/tragitti, #/luogo/a, #/tragitto/0, #/impostazioni.
+ */
 fun mostra() {
     App.lavoro?.cancel()
     App.lavoro = null
+    App.allaChiusura?.invoke()
+    App.allaChiusura = null
     val percorso = window.location.hash.removePrefix("#")
     // un indirizzo rovinato (%E0) non blocca la pagina: si va in Home
-    val fermata = if (percorso.startsWith("/fermata/")) {
-        runCatching { decodeURIComponent(percorso.removePrefix("/fermata/")) }.getOrNull()
-    } else {
-        null
-    }
-    if (fermata != null) {
-        // la posizione serve solo in Home: il GPS non resta acceso sulle altre schermate
-        Posizione.ferma()
-        mostraFermata(fermata)
-    } else {
-        mostraHome()
+    val parti = runCatching { percorso.trim('/').split("/").map { decodeURIComponent(it) } }.getOrNull().orEmpty()
+    val schermata = parti.firstOrNull().orEmpty()
+    // la posizione serve in Home e per partire da dove sei: altrove il GPS non resta acceso
+    if (schermata != "" && schermata != "tragitti" && schermata != "luogo") Posizione.ferma()
+    when {
+        schermata == "fermata" && parti.size >= 2 -> mostraFermata(parti[1])
+        schermata == "linea" && parti.size >= 3 && parti[2].toIntOrNull() != null ->
+            mostraLinea(parti[1], parti[2].toInt(), parti.getOrNull(3))
+        schermata == "tragitti" -> mostraTragitti()
+        schermata == "luogo" && parti.size >= 2 -> mostraSceltaLuogo(parti[1], parti.getOrNull(2).orEmpty())
+        schermata == "tragitto" && parti.size >= 2 && parti[1].toIntOrNull() != null -> mostraDettaglioTragitto(parti[1].toInt())
+        schermata == "impostazioni" -> mostraImpostazioni()
+        else -> mostraHome()
     }
     // il lettore dello schermo parte dal titolo della schermata nuova
     (document.querySelector("h1") as? HTMLElement)?.let { titolo ->

@@ -94,7 +94,11 @@ fun mostraHome() {
     val orologio = el("span", "ora", oraARoma(adessoMs()))
     val testata = el("header", "testata") {
         dentro("h1", testo = "Palina Roma")
-        appendChild(orologio)
+        dentro("div", "azioni") {
+            appendChild(orologio)
+            appendChild(bottoneIcona(Icone.TRAGITTO, tx("Come arrivo…")) { vai("#/tragitti") })
+            appendChild(bottoneIcona(Icone.IMPOSTAZIONI, tx("Impostazioni")) { vai("#/impostazioni") })
+        }
     }
     val campo = el("input") as HTMLInputElement
     campo.type = "search"
@@ -123,9 +127,19 @@ fun mostraHome() {
             val trovate = home.cerca(testo)
             contenuto.aggiorna(
                 el("div") {
-                    setAttribute("role", "list")
-                    if (trovate.isEmpty()) dentro("p", "messaggio vuoto", tx("Nessuna fermata trovata."))
-                    trovate.forEach { appendChild(voceFermata(it)) }
+                    // come sulle app: cercare un luogo per arrivarci
+                    if (testo.length >= 3) {
+                        dentro("a", "voce come-arrivo") {
+                            setAttribute("href", "#/luogo/a/" + encodeURIComponent(testo))
+                            dentro("span", "nome", tx("Come arrivo a «{0}»", testo))
+                            dentro("span", "sotto", tx("cerca anche tra indirizzi e luoghi"))
+                        }
+                    }
+                    dentro("div") {
+                        setAttribute("role", "list")
+                        if (trovate.isEmpty()) dentro("p", "messaggio vuoto", tx("Nessuna fermata trovata."))
+                        trovate.forEach { appendChild(voceFermata(it)) }
+                    }
                 },
             )
         } else {
