@@ -151,7 +151,8 @@ final class DatiWidgetIphone {
             preferiti: preferiti.fermate, fissate: preferiti.fissate,
             conPosizione: punto != nil, lat: punto?.0 ?? 0, lon: punto?.1 ?? 0,
             salvati: salvati?.json ?? "", prima: memoria.string(forKey: "dati_widget") ?? "", forza: forza,
-            nomi: preferiti.nomi
+            nomi: preferiti.nomi,
+            abitudini: memoria.string(forKey: "abitudini")
         ) else { return }
         memoria.set(dati, forKey: "dati_widget")
         scriviVoci()

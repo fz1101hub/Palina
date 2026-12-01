@@ -10,6 +10,8 @@ import it.palinaroma.dati.ScriviJson
 import it.palinaroma.dati.TragittoSalvato
 import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.cartaTragittoSalvato
+import it.palinaroma.dati.fermataAbituale
+import it.palinaroma.dati.titoloAbituale
 import it.palinaroma.dati.comeOggetto
 import it.palinaroma.dati.lineeFissate
 import it.palinaroma.dati.luogoDaJson
@@ -49,6 +51,8 @@ data class DatiWidget(
     val automatico: String?,
     /** I nomi dati alle fermate ("Lavoro"): l'etichetta in cima al widget. */
     val nomi: Map<String, String> = emptyMap(),
+    /** La fermata che di solito apri a quest'ora: nel widget "automatico" al posto della preferita. */
+    val abituale: String? = null,
 )
 
 object CodificaWidget {
@@ -66,6 +70,7 @@ object CodificaWidget {
             "partenze" to d.partenze.mapValues { CodificaPartenze.inJson(it.value) },
             "automatico" to d.automatico,
             "nomi" to d.nomi,
+            "abituale" to d.abituale,
         ),
     )
 
@@ -89,6 +94,7 @@ object CodificaWidget {
                 }.toMap(),
                 automatico = o["automatico"] as? String,
                 nomi = o.oggetto("nomi").orEmpty().mapNotNull { (id, v) -> (v as? String)?.let { id to it } }.toMap(),
+                abituale = o["abituale"] as? String,
             )
         } catch (_: Exception) {
             null
@@ -114,8 +120,11 @@ suspend fun calcolaDatiWidget(
     fermateWidget: Collection<String> = emptyList(),
     tragittiWidget: Collection<String>? = null,
     nomi: Map<String, String> = emptyMap(),
+    abitudini: Map<String, List<Long>> = emptyMap(),
 ): DatiWidget = coroutineScope {
     val adesso = adessoMs()
+    // "di solito a quest'ora": la fermata va nel tabellone anche se non e' preferita
+    val abituale = fermataAbituale(abitudini, adesso)
     val automatico = tragittoPerWidget(salvati, posizione)?.id
     val quali = salvati.filter { tragittiWidget == null || it.id in tragittiWidget || it.id == automatico }.take(8)
     val partenze = quali.map { t ->
@@ -138,7 +147,7 @@ suspend fun calcolaDatiWidget(
         }
     }
     val tabellone = try {
-        calcolaTabelloneOrologio(orario, preferiti, fissate, posizione, adesso, sempre = fermateWidget, nomi = nomi)
+        calcolaTabelloneOrologio(orario, preferiti, fissate, posizione, adesso, sempre = (fermateWidget + listOfNotNull(abituale)).distinct(), nomi = nomi)
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {
@@ -152,6 +161,7 @@ suspend fun calcolaDatiWidget(
         partenze = partenze.awaitAll().mapNotNull { (id, p) -> p?.let { id to it } }.toMap(),
         automatico = automatico,
         nomi = nomi,
+        abituale = abituale,
     )
 }
 
@@ -213,10 +223,13 @@ private fun riga(r: RigaOrologio, adesso: Long): RigaWidgetTelefono? {
 fun widgetTabellone(d: DatiWidget?, adesso: Long, quante: Int = 3, fermataId: String? = null): WidgetTabellone {
     val t = d?.tabellone
     val scelta = !fermataId.isNullOrEmpty()
-    val f = if (scelta) {
-        t?.fermate?.firstOrNull { it.id == fermataId }
-    } else {
-        t?.fermate?.firstOrNull { it.preferita } ?: t?.fermate?.firstOrNull()
+    // la fermata di solito vale finche' i dati sono di meno di un'ora fa (poi l'abitudine e' passata)
+    val abituale = d?.abituale?.takeIf { !scelta && adesso * 1000 - d.creato < 60 * 60_000L }
+        ?.let { id -> t?.fermate?.firstOrNull { it.id == id } }
+    val f = when {
+        scelta -> t?.fermate?.firstOrNull { it.id == fermataId }
+        abituale != null -> abituale
+        else -> t?.fermate?.firstOrNull { it.preferita } ?: t?.fermate?.firstOrNull()
     }
     if (d == null || t == null || f == null) {
         return WidgetTabellone(
@@ -240,6 +253,7 @@ fun widgetTabellone(d: DatiWidget?, adesso: Long, quante: Int = 3, fermataId: St
     return WidgetTabellone(
         // come nel disegno: il nome che hai dato alla fermata ("LAVORO")
         etichetta = when {
+            f === abituale -> titoloAbituale(d.nomi[f.id]).uppercase()
             !d.nomi[f.id].isNullOrBlank() -> d.nomi.getValue(f.id).uppercase()
             scelta -> tx("FERMATA")
             f.preferita -> tx("PREFERITA")

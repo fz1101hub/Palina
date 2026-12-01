@@ -224,6 +224,7 @@ object Widget {
             fermateWidget = scelte(context, WidgetTabellone::class.java),
             tragittiWidget = scelte(context, WidgetTragitto::class.java),
             nomi = Archivio.nomi.value,
+            abitudini = Archivio.abitudini.value,
         )
         Archivio.salvaDatiWidget(CodificaWidget.scrivi(dati))
         disegnaTutti(context)

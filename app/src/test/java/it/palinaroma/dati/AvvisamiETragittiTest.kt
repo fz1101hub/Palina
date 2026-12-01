@@ -400,6 +400,13 @@ class AvvisamiETragittiTest {
         assertEquals("Plebiscito", plebiscito.nome)
         assertEquals(listOf("87"), plebiscito.righe.map { it.linea })
         assertEquals("Apri Palina per aggiornare", widgetTabellone(d, adesso, fermataId = "99999").nota)
+        // "di solito a quest'ora": il widget automatico mostra quella, quello con la fermata scelta no
+        val diSolito = CodificaWidget.leggi(CodificaWidget.scrivi(d.copy(abituale = "70001")))!!
+        assertEquals("Plebiscito", widgetTabellone(diSolito, adesso).nome)
+        assertEquals("DI SOLITO A QUEST'ORA", widgetTabellone(diSolito, adesso).etichetta)
+        assertEquals("P.za Venezia", widgetTabellone(diSolito, adesso, fermataId = "70078").nome)
+        // dopo un'ora l'abitudine e' passata: torna la preferita
+        assertEquals("P.za Venezia", widgetTabellone(diSolito, adesso + 3700).nome)
         // andata e ritorno in JSON
         val letto = CodificaWidget.leggi(CodificaWidget.scrivi(d))!!
         assertEquals(d.fissate, letto.fissate)

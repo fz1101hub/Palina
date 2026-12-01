@@ -1,5 +1,6 @@
 package it.palinaroma.ponte
 
+import it.palinaroma.dati.CodificaAbitudini
 import it.palinaroma.dati.CodificaTragittiSalvati
 import it.palinaroma.dati.Orario
 import it.palinaroma.dati.Punto
@@ -27,6 +28,7 @@ class MotoreWidgetTelefono(private val orario: Orario) {
         prima: String,
         forza: Boolean,
         nomi: Map<String, String>,
+        abitudini: String?,
     ): String = withContext(Dispatchers.Main) {
         // sull'iPhone l'app non sa quali fermate e tragitti hai scelto nei widget: tutte le preferite e tutti i tragitti
         val d = calcolaDatiWidget(
@@ -40,6 +42,7 @@ class MotoreWidgetTelefono(private val orario: Orario) {
             fermateWidget = preferiti.sorted().take(12),
             tragittiWidget = null,
             nomi = nomi,
+            abitudini = CodificaAbitudini.leggi(abitudini),
         )
         CodificaWidget.scrivi(d)
     }
