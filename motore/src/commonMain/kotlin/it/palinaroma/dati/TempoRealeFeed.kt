@@ -116,6 +116,8 @@ data class MezzoRT(
     val rotta: Float? = null,
     val rilevato: Long = 0L,
     val fermataId: String = "",
+    /** Quanto e' pieno (GTFS-RT occupancy_status: 0 vuoto ... 5 pieno), null se non si sa. */
+    val affollamento: Int? = null,
 )
 
 private class Descrittore(
@@ -289,10 +291,13 @@ object FeedTempoReale {
         var rotta: Float? = null
         var rilevato = 0L
         var fermata = ""
+        var affollamento: Int? = null
         while (!m.finito()) {
             val t = m.leggiTag()
             when (t) {
                 tag(1, LUNGHEZZA) -> d = leggiDescrittore(m.leggiMessaggio())
+                // occupancy_status (7 = "nessun dato": come non saperlo)
+                tag(9, VARINT) -> affollamento = m.leggiVarint().toInt().takeIf { it in 0..8 && it != 7 }
                 tag(2, LUNGHEZZA) -> {
                     val p = m.leggiMessaggio()
                     while (!p.finito()) {
@@ -312,6 +317,6 @@ object FeedTempoReale {
             }
         }
         if (lat.isNaN() || lon.isNaN()) return null
-        return MezzoRT(d.corsaId, d.lineaId, d.direzione, lat, lon, etichetta, rotta, rilevato, fermata)
+        return MezzoRT(d.corsaId, d.lineaId, d.direzione, lat, lon, etichetta, rotta, rilevato, fermata, affollamento)
     }
 }

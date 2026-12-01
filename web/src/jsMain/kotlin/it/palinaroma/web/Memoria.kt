@@ -1,6 +1,8 @@
 package it.palinaroma.web
 
 import it.palinaroma.dati.CodificaNomi
+import it.palinaroma.dati.adessoMs
+import it.palinaroma.dati.conAperturaTesto
 import it.palinaroma.dati.conNomeFermata
 import kotlinx.browser.localStorage
 
@@ -42,6 +44,18 @@ object Memoria {
     fun rinomina(id: String, nome: String) {
         nomi = conNomeFermata(nomi, id, nome)
         runCatching { localStorage.setItem("nomi_fermate", CodificaNomi.scrivi(nomi)) }
+    }
+
+    /** Quando si aprono le fermate (solo nel browser): per "Di solito a quest'ora". */
+    var abitudini: String? = runCatching { localStorage.getItem("abitudini") }.getOrNull()
+        private set
+
+    /** Si e' aperta la fermata [id]: il browser lo ricorda (le ultime 4 settimane). */
+    fun registraApertura(id: String) {
+        val nuove = conAperturaTesto(abitudini, id, adessoMs())
+        if (nuove == abitudini) return
+        abitudini = nuove
+        runCatching { localStorage.setItem("abitudini", nuove) }
     }
 
     /** Hai gia' detto si' alla posizione: le fermate vicine si cercano da sole. */

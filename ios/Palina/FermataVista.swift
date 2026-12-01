@@ -95,6 +95,8 @@ struct FermataVista: View {
         }
         // con l'orario nuovo (aggiornato mentre la schermata e' aperta) si riparte da quello
         .task(id: archivio.versione) { await segui() }
+        // per "Di solito a quest'ora" in Home: l'apertura resta sul telefono
+        .onAppear { preferiti.registraApertura(fermataId) }
         .task(id: archivio.versione) {
             if let orario = archivio.orario { avvisi = (try? await AvvisiServizioKt.avvisiPerFermata(orario: orario, fermataId: fermataId)) ?? [] }
         }

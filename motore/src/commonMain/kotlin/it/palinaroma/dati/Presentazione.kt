@@ -164,17 +164,18 @@ class RichiestaHome(val complete: List<Fermata>, val soloTempoReale: List<String
  *   vicine piu' vicine delle altre reti;
  * - senza il feed di Roma Mobilita' ([conFeedRoma] falso, nel browser) anche tutte
  *   le preferite e le 5 vicine di Roma piu' vicine;
- * - tutte le preferite e le vicine col tempo reale di Roma Mobilita'.
+ * - tutte le preferite e le vicine col tempo reale di Roma Mobilita';
+ * - la fermata che di solito apri a quest'ora ([abituale]) come una preferita.
  */
-fun richiestaHome(preferite: List<Fermata>, vicine: List<Fermata>, conFeedRoma: Boolean): RichiestaHome {
+fun richiestaHome(preferite: List<Fermata>, vicine: List<Fermata>, conFeedRoma: Boolean, abituale: Fermata? = null): RichiestaHome {
     val diRoma = { f: Fermata -> Rete.di(f.id) == Rete.ROMA }
-    val complete = preferite.take(4) +
+    val complete = listOfNotNull(abituale) + preferite.take(4) +
         preferite.filterNot(diRoma) +
         vicine.filterNot(diRoma).take(3) +
         (if (conFeedRoma) emptyList() else preferite + vicine.filter(diRoma).take(5))
     return RichiestaHome(
         complete = complete.distinctBy { it.id },
-        soloTempoReale = (preferite.map { it.id } + vicine.map { it.id }).distinct(),
+        soloTempoReale = (listOfNotNull(abituale?.id) + preferite.map { it.id } + vicine.map { it.id }).distinct(),
     )
 }
 
@@ -222,6 +223,8 @@ data class RigaArrivo(
     val capolineaChiave: String = "",
     /** La fermata della linea (nelle stazioni unite la banchina della sua rete): per Avvisami e i promemoria. */
     val fermataLinea: String = "",
+    /** Quanto e' pieno il primo mezzo: 0 non si sa, 1 posti liberi, 2 pochi posti, 3 in piedi, 4 pieno. */
+    val affollamento: Int = 0,
 )
 
 fun rigaArrivo(
@@ -231,6 +234,7 @@ fun rigaArrivo(
     stazione: String? = null,
     ultima: String = "",
     fermataLinea: String = "",
+    affidabilita: DatiAffidabilita? = null,
 ): RigaArrivo {
     val primo = arrivo.passaggi.first()
     val rete = Rete.di(arrivo.lineaId)
@@ -258,7 +262,7 @@ fun rigaArrivo(
         colore = coloreReteArgb(arrivo.lineaId),
         capolinea = arrivo.capolinea.ifEmpty { tx("Direzione non indicata") },
         capolineaNoto = arrivo.capolinea.isNotEmpty(),
-        poi = testoPoi(arrivo.passaggi.drop(1).take(2).map { minutiAttesa(it.orario, adesso) }),
+        poi = dettagliArrivo(arrivo, adesso, affidabilita),
         attesa = when {
             soppresso -> tx("soppresso")
             minuti < 1 -> tx("in arrivo")
@@ -274,7 +278,10 @@ fun rigaArrivo(
         },
         tempoReale = primo.tracciato,
         evidenzia = soppresso || primo.avviso != null,
-        perVoce = fraseArrivo(arrivo, adesso) + (if (ultima.isNotEmpty()) " ($ultima)." else ""),
+        perVoce = fraseArrivo(arrivo, adesso) +
+            (if (ultima.isNotEmpty()) " ($ultima)." else "") +
+            (testoAffollamento(arrivo.passaggi.firstOrNull()?.affollamento)?.let { " ($it)." } ?: ""),
+        affollamento = livelloAffollamento(arrivo.passaggi.firstOrNull()?.affollamento),
         ultima = ultima,
         capolineaChiave = arrivo.capolinea,
         fermataLinea = fermataLinea,
@@ -308,11 +315,16 @@ fun tabelloneFermata(
     ultime: Map<String, String> = emptyMap(),
     /** La fermata di ogni linea (nelle stazioni unite la sua banchina). */
     membroDi: (Arrivo) -> String = { fermataId },
+    /** Il ritardo tipico delle linee ("di solito +3′"), se ci sono i dati. */
+    affidabilita: DatiAffidabilita? = null,
 ): TabelloneFermata {
     val adesso = adessoMs / 1000
     val diviso = dividiArrivi(ancoraAttesi(arrivi.perFermata[fermataId].orEmpty(), adesso), fissate)
     val riga = { a: Arrivo, fissata: Boolean ->
-        rigaArrivo(a, adesso, fissata = fissata, stazione = stazioneDi(a), ultima = ultime[chiaveArrivo(a)].orEmpty(), fermataLinea = membroDi(a))
+        rigaArrivo(
+            a, adesso, fissata = fissata, stazione = stazioneDi(a), ultima = ultime[chiaveArrivo(a)].orEmpty(),
+            fermataLinea = membroDi(a), affidabilita = affidabilita,
+        )
     }
     return TabelloneFermata(
         fissate = diviso.fissate.map { riga(it, true) },
@@ -359,6 +371,10 @@ data class StatoHome(
     val aggiornato: String?,
     /** Il suggerimento quando non ci sono preferite. */
     val suggerimento: String?,
+    /** La fermata che di solito apri a quest'ora (titolo: [titoloAbituale] col suo nome). */
+    val abituale: SchedaPreferitaVista? = null,
+    /** "La metro chiude...", "Metro chiusa fino alle 5:30..." ([avvisoNotte]). */
+    val notte: String? = null,
 )
 
 fun statoHome(
@@ -368,10 +384,12 @@ fun statoHome(
     vicine: List<VoceFermata>,
     arrivi: ArriviFermate,
     adessoMs: Long,
+    abituale: Pair<Fermata, Double?>? = null,
 ): StatoHome {
     val adesso = adessoMs / 1000
     val evidenza = ordine.evidenza
-    val resto = ordine.ordinate.filter { it.first.id != evidenza?.first?.id }
+    // la fermata abituale non si ripete tra le preferite
+    val resto = ordine.ordinate.filter { it.first.id != evidenza?.first?.id && it.first.id != abituale?.first?.id }
     fun scheda(f: Fermata, d: Double?) =
         schedaPreferita(orario, f, d, arrivi.perFermata[f.id], lineeFissate(f.id, fissate), adesso).vista(adesso)
     val conRoma = ordine.ordinate.any { Rete.di(it.first.id) == Rete.ROMA } || vicine.any { Rete.di(it.id) == Rete.ROMA }
@@ -387,6 +405,8 @@ fun statoHome(
         avviso = avvisoArrivi(arrivi, conRoma),
         aggiornato = if (arrivi.aggiornatoAlle > 0) tx("aggiornato {0}", testoAggiornato(arrivi.aggiornatoAlle, adessoMs)) else null,
         suggerimento = if (ordine.ordinate.isEmpty()) tx("Tocca il cuore in una fermata: la ritrovi qui in cima, con i suoi tempi.") else null,
+        abituale = abituale?.let { scheda(it.first, it.second) },
+        notte = avvisoNotte(adessoMs),
     )
 }
 

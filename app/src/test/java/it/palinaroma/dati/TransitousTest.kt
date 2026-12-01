@@ -117,6 +117,34 @@ class TransitousTest {
     }
 
     @Test
+    fun senzaGradiniERitardoTipico() {
+        val da = Luogo("Casa", "", 41.9, 12.5, TipoLuogo.INDIRIZZO)
+        val a = Luogo("Colosseo", "", 41.89, 12.49, TipoLuogo.INDIRIZZO)
+        try {
+            assertFalse(urlTragitti(da, a, null, false, null).contains("pedestrianProfile"))
+            OpzioniTragitti.senzaGradini = true
+            assertTrue(urlTragitti(da, a, null, false, null).contains("pedestrianProfile=WHEELCHAIR"))
+            val json = RISPOSTA.replace(
+                "\"agencyName\": \"ATAC\",",
+                "\"agencyName\": \"ATAC\", \"wheelchairAccessible\": true, \"routeId\": \"it-Lazio-Rome_714\",",
+            )
+            val t = leggiTragitti(json, "Casa", "Colosseo").tragitti[0]
+            val bus = t.tratti[1]
+            assertEquals(true, bus.accessibile)
+            assertNull(t.tratti[2].accessibile)
+            // il 714 alle 20:20 di martedi' (fascia F17): di solito 3 minuti di ritardo
+            val d = leggiAffidabilita("""{"v":1,"aggiornato":1,"giorni":12,"linee":{"714":{"F17":[340,190,78,9]}}}""")
+            assertEquals("mezzo accessibile · di solito +3′", noteTratto(bus, d))
+            assertEquals("", noteTratto(t.tratti[2], d))
+            OpzioniTragitti.senzaGradini = false
+            assertEquals("di solito +3′", noteTratto(bus, d))
+            assertEquals("di solito +3′", dettaglioTragitto(t, d).blocchi[1].note)
+        } finally {
+            OpzioniTragitti.senzaGradini = false
+        }
+    }
+
+    @Test
     fun leggeITragitti() {
         val r = leggiTragitti(RISPOSTA, "Casa", "Colosseo")
         assertEquals(1, r.tragitti.size)

@@ -81,6 +81,9 @@ import it.palinaroma.dati.titoloSciopero
 import it.palinaroma.dati.scioperoInVista
 import it.palinaroma.dati.Sciopero
 import it.palinaroma.dati.titoloSeiVicino
+import it.palinaroma.dati.avvisoNotte
+import it.palinaroma.dati.titoloAbituale
+import it.palinaroma.dati.fermataAbituale
 import it.palinaroma.dati.cartaTragittoSalvato
 import it.palinaroma.dati.tragittoDiRitorno
 import it.palinaroma.dati.Archivio
@@ -107,7 +110,8 @@ import it.palinaroma.dati.ordinaPreferite
 import it.palinaroma.dati.schedaPreferita
 import it.palinaroma.dati.testoAggiornato
 import it.palinaroma.dati.testoMetri
-import it.palinaroma.dati.testoPoi
+import it.palinaroma.dati.dettagliArrivo
+import it.palinaroma.dati.testoAffollamento
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -350,9 +354,22 @@ private fun Tabellone(
     val ordine = remember(fermatePreferite, lat, lon) { ordinaPreferite(fermatePreferite, lat, lon) }
     val inEvidenza = ordine.evidenza
     val preferiteOrdinate: List<Pair<Fermata, Double?>> = ordine.ordinate
+    // la fermata che di solito apri a quest'ora (si riguarda ogni minuto), come sull'iPhone
+    val abitudini by Archivio.abitudini.collectAsStateWithLifecycle()
+    val minuto = adessoMs / 60_000
+    val idAbituale = remember(abitudini, inEvidenza, minuto) {
+        fermataAbituale(abitudini, adessoMs, setOfNotNull(inEvidenza?.first?.id))
+    }
+    val abituale by produceState<Pair<Fermata, Double?>?>(null, idAbituale, orario, lat, lon) {
+        value = idAbituale?.let { id ->
+            withContext(Dispatchers.IO) { orario.fermata(id) }?.let { f ->
+                f to if (lat != null && lon != null) distanzaMetri(lat, lon, f.lat, f.lon) else null
+            }
+        }
+    }
     // quali fermate chiedere (preferite e vicine): la regola e' nel motore, uguale sull'iPhone
-    val richiesta = remember(preferiteOrdinate, vicino.fermate) {
-        richiestaHome(preferiteOrdinate.map { it.first }, vicino.fermate.map { it.fermata }, conFeedRoma = true)
+    val richiesta = remember(preferiteOrdinate, vicino.fermate, abituale) {
+        richiestaHome(preferiteOrdinate.map { it.first }, vicino.fermate.map { it.fermata }, conFeedRoma = true, abituale = abituale?.first)
     }
     val arrivi = rememberArriviHome(
         orario,
@@ -420,10 +437,24 @@ private fun Tabellone(
             }
         }
 
+        // la notte: la metro chiude, poi i notturni
+        avvisoNotte(adessoMs)?.let { testo ->
+            item(key = "notte") { AvvisoFonte(testo, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+        }
+
+        // "DI SOLITO A QUEST'ORA · LAVORO": la fermata che apri di solito adesso
+        abituale?.let { (f, d) ->
+            item(key = "titolo-abituale") { TitoloConAggiornamento(titoloAbituale(nomi[f.id]), arrivi.aggiornatoAlle, adessoMs) }
+            item(key = "abituale-" + f.id) {
+                SchedaPreferita(f, null, d, arrivi.perFermata[f.id], lineeFissate(f.id, chiaviFissate), adesso) { apriFermata(f.id) }
+            }
+        }
+
         if (preferiteOrdinate.isNotEmpty()) {
             val evidenza = inEvidenza?.first
             val primaRiga: List<Pair<Fermata, Double?>> = inEvidenza?.let { listOf(it.first to it.second) } ?: emptyList()
-            val resto = preferiteOrdinate.filter { it.first.id != evidenza?.id }
+            // la fermata abituale non si ripete tra le preferite
+            val resto = preferiteOrdinate.filter { it.first.id != evidenza?.id && it.first.id != abituale?.first?.id }
             if (primaRiga.isNotEmpty()) {
                 // come nel disegno: "SEI VICINO A · LAVORO" col nome che hai dato alla fermata
                 item { TitoloConAggiornamento(titoloSeiVicino(evidenza?.let { nomi[it.id] }), arrivi.aggiornatoAlle, adessoMs) }
@@ -643,7 +674,7 @@ private fun SchedaPreferita(
 @Composable
 private fun RigaCompatta(arrivo: Arrivo, adesso: Long) {
     val primo = arrivo.passaggi.first()
-    val frase = fraseArrivo(arrivo, adesso)
+    val frase = fraseArrivo(arrivo, adesso) + (testoAffollamento(arrivo.passaggi.first().affollamento)?.let { " ($it)." } ?: "")
     Column {
         Row(
             Modifier
@@ -662,7 +693,8 @@ private fun RigaCompatta(arrivo: Arrivo, adesso: Long) {
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val poi = testoPoi(arrivo.passaggi.drop(1).take(2).map { minutiAttesa(it.orario, adesso) })
+                // "poi 9 · 17 min · pochi posti"
+                val poi = dettagliArrivo(arrivo, adesso)
                 if (poi.isNotEmpty()) {
                     Text(poi, style = MaterialTheme.typography.bodySmall, color = Secondario)
                 }

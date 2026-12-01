@@ -94,6 +94,8 @@ data class Tratto(
     /** La linea e la direzione per Transitous (routeId, directionId), se le da'. */
     val lineaId: String = "",
     val direzioneId: Int? = null,
+    /** Il mezzo e' accessibile con la sedia a rotelle (null: non si sa). */
+    val accessibile: Boolean? = null,
 ) {
     val aPiedi: Boolean get() = modo in MODI_STRADALI
 
@@ -230,6 +232,12 @@ fun urlLuoghi(testo: String, vicino: Punto): String =
         "&language=" + Lingue.perServizi + "&numResults=8&place=" +
         codifica(decimali(vicino.lat, 2) + "," + decimali(vicino.lon, 2))
 
+/** Le scelte per i tragitti, salvate da ogni app e impostate all'avvio (uguali su Android, iPhone e web). */
+object OpzioniTragitti {
+    /** Senza gradini: percorsi a piedi e mezzi per sedia a rotelle (o passeggino). */
+    var senzaGradini: Boolean = false
+}
+
 fun urlTragitti(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boolean, cursore: String?): String {
     val parametri = mutableListOf(
         "fromPlace" to da.coordinate,
@@ -237,6 +245,7 @@ fun urlTragitti(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boolean, curso
         "numItineraries" to "5",
         "language" to Lingue.perServizi,
     )
+    if (OpzioniTragitti.senzaGradini) parametri += "pedestrianProfile" to "WHEELCHAIR
     if (istante != null) parametri += "time" to testoIstante(istante / 1000 * 1000)
     if (arrivaEntro) parametri += "arriveBy" to "true"
     if (cursore != null) parametri += "pageCursor" to cursore
@@ -462,6 +471,7 @@ private fun leggiTratto(m: Map<String, Any?>, primo: Boolean, ultimo: Boolean, n
         numero = m.testo("tripShortName").orEmpty(),
         lineaId = m.testo("routeId").orEmpty(),
         direzioneId = m.testo("directionId")?.toIntOrNull() ?: m.numero("directionId")?.toInt(),
+        accessibile = m["wheelchairAccessible"] as? Boolean,
     )
 }
 

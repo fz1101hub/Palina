@@ -4,8 +4,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /*
- * I tragitti visti dall'iPhone: la stessa ricerca, gli stessi testi e gli
- * stessi errori dell'app Android (Tragitti.kt); SwiftUI disegna soltanto.
+ * I tragitti visti dall'iPhone e dal web: la stessa ricerca, gli stessi testi e
+ * gli stessi errori dell'app Android (Tragitti.kt); SwiftUI e il web disegnano soltanto.
  */
 
 /** La schermata dei tragitti in un momento. */
@@ -31,6 +31,8 @@ data class StatoTragitti(
     val ordine: String,
     val ordini: List<String>,
     val nomiOrdini: List<String>,
+    /** Senza gradini: percorsi e mezzi per sedia a rotelle (scelta che resta). */
+    val senzaGradini: Boolean = false,
 )
 
 /** Un pezzo della mappa del tragitto: a piedi (tratteggiato) o con un mezzo. */
@@ -91,7 +93,16 @@ class MotoreTragitti(private val orario: Orario) {
         this.istante = istante
     }
 
-    private fun chiave(): String = listOf(da?.inRiga(), a?.inRiga(), quando.toString(), istante.toString()).joinToString("#")
+    private fun chiave(): String =
+        listOf(da?.inRiga(), a?.inRiga(), quando.toString(), istante.toString(), OpzioniTragitti.senzaGradini.toString()).joinToString("#")
+
+    /** Senza gradini (l'app la salva e la reimposta all'avvio): la prossima ricerca ne tiene conto. */
+    fun impostaSenzaGradini(si: Boolean) {
+        OpzioniTragitti.senzaGradini = si
+    }
+
+    /** Il ritardo tipico delle linee di Roma, per il dettaglio (si legge dopo i risultati). */
+    private var affidabilita: DatiAffidabilita? = null
 
     /** Serve la posizione per cercare (partenza o arrivo "La mia posizione"). */
     fun servePosizione(): Boolean = da?.tipo == TipoLuogo.POSIZIONE || a?.tipo == TipoLuogo.POSIZIONE
@@ -173,6 +184,7 @@ class MotoreTragitti(private val orario: Orario) {
                 emptyMap()
             }
             ultime = ultime + trovate
+            if (affidabilita == null) affidabilita = Affidabilita.dati()
         }
         stato()
     }
@@ -232,6 +244,7 @@ class MotoreTragitti(private val orario: Orario) {
             ordine = ordine,
             ordini = ordiniTragitti().map { it.first },
             nomiOrdini = ordiniTragitti().map { it.second },
+            senzaGradini = OpzioniTragitti.senzaGradini,
         )
     }
 
@@ -241,7 +254,7 @@ class MotoreTragitti(private val orario: Orario) {
         return if (indice < 0) r.soloAPiedi else ordinati().getOrNull(indice)
     }
 
-    fun dettaglio(indice: Int): DettaglioTragitto? = tragitto(indice)?.let { dettaglioTragitto(it) }
+    fun dettaglio(indice: Int): DettaglioTragitto? = tragitto(indice)?.let { dettaglioTragitto(it, affidabilita) }
 
     /** Le linee del tragitto sulla mappa, dalla partenza all'arrivo. */
     fun mappa(indice: Int): List<PezzoMappa> = tragitto(indice)?.tratti.orEmpty().map { t ->

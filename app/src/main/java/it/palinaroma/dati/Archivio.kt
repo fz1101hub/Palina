@@ -108,6 +108,14 @@ object Archivio {
     private val _nomi = MutableStateFlow<Map<String, String>>(emptyMap())
     val nomi: StateFlow<Map<String, String>> = _nomi.asStateFlow()
 
+    /** Quando si aprono le fermate (solo sul telefono): per "Di solito a quest'ora" in Home. */
+    private val _abitudini = MutableStateFlow<Map<String, List<Long>>>(emptyMap())
+    val abitudini: StateFlow<Map<String, List<Long>>> = _abitudini.asStateFlow()
+
+    /** Le scelte dei tragitti: senza gradini (sedia a rotelle, passeggino). */
+    private val _senzaGradini = MutableStateFlow(false)
+    val senzaGradini: StateFlow<Boolean> = _senzaGradini.asStateFlow()
+
     /** Chi deve sapere che preferiti, linee fissate o tragitti sono cambiati (widget e scorciatoie). */
     var quandoCambia: ((Context) -> Unit)? = null
 
@@ -125,6 +133,9 @@ object Archivio {
         _salvati.value = CodificaTragittiSalvati.leggi(impostazioni.getString("tragitti_salvati", null))
         _nomi.value = CodificaNomi.leggi(impostazioni.getString("nomi_fermate", null))
         _promemoria.value = CodificaPromemoria.leggi(impostazioni.getString("promemoria", null))
+        _abitudini.value = CodificaAbitudini.leggi(impostazioni.getString("abitudini", null))
+        _senzaGradini.value = impostazioni.getBoolean("tragitti_senza_gradini", false)
+        OpzioniTragitti.senzaGradini = _senzaGradini.value
         impostaLingua(app, _lingua.value)
         ambito.launch {
             pulisciAvanzi()
@@ -382,6 +393,20 @@ object Archivio {
         _promemoria.value = nuovi
         impostazioni.edit().putString("promemoria", CodificaPromemoria.scrivi(nuovi)).apply()
         quandoCambianoPromemoria?.invoke(app)
+    }
+
+    /** Si e' aperta la fermata [id]: il telefono lo ricorda (le ultime 4 settimane). */
+    fun registraApertura(id: String) {
+        val nuove = conApertura(_abitudini.value, id, System.currentTimeMillis())
+        if (nuove == _abitudini.value) return
+        _abitudini.value = nuove
+        impostazioni.edit().putString("abitudini", CodificaAbitudini.scrivi(nuove)).apply()
+    }
+
+    fun impostaSenzaGradini(si: Boolean) {
+        _senzaGradini.value = si
+        OpzioniTragitti.senzaGradini = si
+        impostazioni.edit().putBoolean("tragitti_senza_gradini", si).apply()
     }
 
     /** Il nome della fermata [id] ("Lavoro"); vuoto lo toglie. */

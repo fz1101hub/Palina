@@ -47,3 +47,44 @@ private fun puntina(piena: Boolean): ImageVector =
 
 val PuntinaPiena: ImageVector = puntina(piena = true)
 val PuntinaVuota: ImageVector = puntina(piena = false)
+
+/** La sedia a rotelle per "Senza gradini" (a tratti, il colore lo decide chi la usa). */
+val SediaARotelle: ImageVector =
+    ImageVector.Builder(
+        name = "SediaARotelle",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f,
+    ).apply {
+        // la testa
+        path(fill = SolidColor(Color.Black)) {
+            moveTo(13.8f, 4f)
+            arcTo(1.9f, 1.9f, 0f, true, true, 10f, 4f)
+            arcTo(1.9f, 1.9f, 0f, true, true, 13.8f, 4f)
+            close()
+        }
+        // il busto, il sedile e la gamba
+        path(
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        ) {
+            moveTo(11.9f, 7.5f)
+            lineTo(11.9f, 13.5f)
+            lineTo(16.5f, 13.5f)
+            lineTo(18.5f, 19f)
+            moveTo(11.9f, 10.5f)
+            lineTo(16f, 10.5f)
+        }
+        // la ruota
+        path(
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2f,
+            strokeLineCap = StrokeCap.Round,
+        ) {
+            moveTo(8.2f, 12.4f)
+            arcTo(4.6f, 4.6f, 0f, true, false, 14.6f, 18.4f)
+        }
+    }.build()

@@ -66,6 +66,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import android.content.Intent
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.IconButton
+import it.palinaroma.dati.DatiAffidabilita
+import it.palinaroma.dati.Affidabilita
+import it.palinaroma.dati.noteTratto
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.SchedaAvviso
 import it.palinaroma.dati.avvisiPerTragitto
@@ -318,6 +321,7 @@ private fun BloccoMezzo(t: Tratto, vettura: MezzoRT?, adesso: Long, apriFermata:
     }
     var aperto by remember { mutableStateOf(false) }
     val colore = t.colore?.let { Color(it) } ?: Porpora
+    val affidabilita by produceState<DatiAffidabilita?>(initialValue = null) { value = Affidabilita.dati() }
 
     Row(
         Modifier
@@ -355,6 +359,11 @@ private fun BloccoMezzo(t: Tratto, vettura: MezzoRT?, adesso: Long, apriFermata:
                     )
                     if (t.gestore.isNotEmpty()) {
                         Text(t.gestore, style = MaterialTheme.typography.bodySmall, color = Secondario)
+                    }
+                    // "mezzo accessibile · di solito +3′"
+                    val note = noteTratto(t, affidabilita)
+                    if (note.isNotEmpty()) {
+                        Text(note, style = MaterialTheme.typography.bodySmall, color = Secondario)
                     }
                 }
             }

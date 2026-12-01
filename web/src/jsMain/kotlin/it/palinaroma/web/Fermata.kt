@@ -22,6 +22,8 @@ fun mostraFermata(fermataId: String) {
     val motore = MotoreFermata(App.orario, fermataId)
     motore.impostaFissate(Memoria.fissate)
     val voce = motore.intestazione()
+    // per "Di solito a quest'ora" in Home: l'apertura resta nel browser
+    if (voce != null) Memoria.registraApertura(fermataId)
     val azioni = el("div", "azioni")
     val testata = el("header", "testata") {
         appendChild(bottoneIcona(Icone.INDIETRO, tx("Indietro"), "indietro") { indietro() })

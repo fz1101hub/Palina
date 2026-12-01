@@ -8,6 +8,8 @@ final class Preferiti: ObservableObject {
     @Published private(set) var fissate: Set<String>
     /** I nomi dati alle fermate ("Casa", "Lavoro"), come su Android. */
     @Published private(set) var nomi: [String: String]
+    /** Quando si aprono le fermate (solo sul telefono): per "Di solito a quest'ora" in Home. */
+    @Published private(set) var abitudini: String?
 
     private let memoria = UserDefaults.standard
 
@@ -20,6 +22,15 @@ final class Preferiti: ObservableObject {
         fissate = Set(memoria.stringArray(forKey: "linee_fissate") ?? [])
         nomi = CodificaNomi.shared.leggi(json: memoria.string(forKey: "nomi_fermate"))
         if let prova = Prova.nomi { nomi = prova }
+        abitudini = memoria.string(forKey: "abitudini")
+    }
+
+    /** Si e' aperta la fermata [id]: il telefono lo ricorda (le ultime 4 settimane). */
+    func registraApertura(_ id: String) {
+        let nuove = AbitudiniKt.conAperturaTesto(testo: abitudini, fermataId: id, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
+        guard nuove != abitudini else { return }
+        abitudini = nuove
+        memoria.set(nuove, forKey: "abitudini")
     }
 
     func nome(_ id: String) -> String? { nomi[id] }

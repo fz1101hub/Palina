@@ -37,6 +37,11 @@ fun istanteARoma(anno: Int, mese: Int, giorno: Int, ore: Int, minuti: Int, giorn
 @OptIn(ExperimentalTime::class)
 fun oraDelGiornoARoma(millisecondi: Long): Int = Instant.fromEpochMilliseconds(millisecondi).toLocalDateTime(FUSO_ROMA).hour
 
+/** I minuti dalla mezzanotte di Roma (0..1439) nell'istante [millisecondi]. */
+@OptIn(ExperimentalTime::class)
+fun minutiDelGiornoARoma(millisecondi: Long): Int =
+    Instant.fromEpochMilliseconds(millisecondi).toLocalDateTime(FUSO_ROMA).let { it.hour * 60 + it.minute }
+
 /** "07:42": l'ora di Roma di un istante in millisecondi. */
 @OptIn(ExperimentalTime::class)
 fun oraARoma(millisecondi: Long): String {

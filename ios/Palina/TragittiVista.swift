@@ -14,6 +14,19 @@ final class Tragitti: ObservableObject {
     private var orario: Orario?
     private let memoria = UserDefaults.standard
 
+    init() {
+        // senza gradini resta scelto, come su Android
+        OpzioniTragitti.shared.senzaGradini = memoria.bool(forKey: "tragitti_senza_gradini")
+    }
+
+    /** Senza gradini: percorsi e mezzi per sedia a rotelle (o passeggino); si salva. */
+    func impostaSenzaGradini(_ si: Bool) {
+        motore?.impostaSenzaGradini(si: si)
+        OpzioniTragitti.shared.senzaGradini = si
+        memoria.set(si, forKey: "tragitti_senza_gradini")
+        aggiorna()
+    }
+
     /** Con l'orario aperto (o con quello nuovo, dopo un aggiornamento). */
     func prepara(orario: Orario) {
         guard self.orario !== orario else { return }
@@ -116,6 +129,12 @@ struct TragittiVista: View {
                     })
                     .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                     .listRowBackground(Color.clear)
+                    // senza scale, con mezzi accessibili: resta scelto
+                    Toggle(isOn: Binding(get: { stato.senzaGradini }, set: { tragitti.impostaSenzaGradini($0) })) {
+                        Label(tx("Senza gradini"), systemImage: "figure.roll")
+                    }
+                    .tint(Tavolozza.oro)
+                    .accessibilityIdentifier("senza-gradini")
                 }
                 if tragitti.motore?.servePosizione() == true && posizione.negata {
                     Section {
@@ -191,7 +210,7 @@ struct TragittiVista: View {
     /** Ricerca di nuovo quando cambiano luoghi, orario o arriva la posizione. */
     private var chiave: String {
         guard let s = tragitti.stato else { return "" }
-        return "\(s.da?.inRigaSwift ?? "")#\(s.a?.inRigaSwift ?? "")#\(s.quando)#\(s.quando == 0 ? 0 : s.istante)#\(posizione.lat != nil)"
+        return "\(s.da?.inRigaSwift ?? "")#\(s.a?.inRigaSwift ?? "")#\(s.quando)#\(s.quando == 0 ? 0 : s.istante)#\(posizione.lat != nil)#\(s.senzaGradini)"
     }
 
     @ViewBuilder
@@ -802,6 +821,8 @@ private struct BloccoMezzo: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(blocco.titolo).font(.body.weight(.semibold)).lineLimit(2)
                         if !blocco.gestore.isEmpty { Text(blocco.gestore).font(.footnote).foregroundStyle(.secondary) }
+                        // "mezzo accessibile · di solito +3′"
+                        if !blocco.note.isEmpty { Text(blocco.note).font(.footnote).foregroundStyle(.secondary) }
                     }
                 }
                 if blocco.soppresso {

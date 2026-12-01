@@ -5,6 +5,7 @@ import it.palinaroma.dati.StatoHome
 import it.palinaroma.dati.VoceFermata
 import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.oraARoma
+import it.palinaroma.dati.titoloAbituale
 import it.palinaroma.dati.titoloSeiVicino
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
@@ -111,6 +112,7 @@ fun mostraHome() {
 
     val home = App.home
     home.impostaPreferiti(Memoria.preferite, Memoria.fissate)
+    home.impostaAbitudini(Memoria.abitudini)
     var vicine: List<VoceFermata> = emptyList()
     var stato: StatoHome? = null
 
@@ -178,6 +180,13 @@ fun mostraHome() {
 private fun pagina(stato: StatoHome?, vicine: List<VoceFermata>): List<HTMLElement> {
     val parti = ArrayList<HTMLElement>()
     stato?.avviso?.let { parti += el("p", "nota", it) }
+    // la notte: la metro chiude, poi i notturni
+    stato?.notte?.let { parti += el("p", "nota", it) }
+    // "DI SOLITO A QUEST'ORA · LAVORO": la fermata che apri di solito adesso
+    stato?.abituale?.let { abituale ->
+        parti += sezione(titoloAbituale(Memoria.nome(abituale.id)), stato.aggiornato)
+        parti += schedaPreferita(abituale, null)
+    }
     stato?.evidenza?.let { evidenza ->
         // come nel disegno: "SEI VICINO A · LAVORO" col nome che hai dato alla fermata
         parti += sezione(titoloSeiVicino(Memoria.nome(evidenza.id)), stato?.aggiornato)

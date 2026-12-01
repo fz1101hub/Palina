@@ -24,6 +24,21 @@ class MotoreHome(private val orario: Orario) {
     private var fissate: Set<String> = emptySet()
     private var lat: Double? = null
     private var lon: Double? = null
+    private var abitudini: Map<String, List<Long>> = emptyMap()
+
+    /** Le aperture delle fermate salvate sul telefono ([CodificaAbitudini]): per "Di solito a quest'ora". */
+    fun impostaAbitudini(testo: String?) {
+        abitudini = CodificaAbitudini.leggi(testo)
+    }
+
+    /** La fermata abituale di adesso (non quella a cui sei gia' vicino), con la distanza. */
+    private fun abituale(ordine: PreferiteOrdinate): Pair<Fermata, Double?>? {
+        val id = fermataAbituale(abitudini, adessoMs(), setOfNotNull(ordine.evidenza?.first?.id)) ?: return null
+        val f = orario.fermata(id) ?: return null
+        val la = lat
+        val lo = lon
+        return f to if (la != null && lo != null) distanzaMetri(la, lo, f.lat, f.lon) else null
+    }
 
     /** Le preferite salvate (id) e le linee fissate ("fermata|linea"), come sull'app Android. */
     fun impostaPreferiti(preferiti: Set<String>, fissate: Set<String>) {
@@ -47,20 +62,26 @@ class MotoreHome(private val orario: Orario) {
             val trovate = orario.fermate(vicine.map { it.id })
             vicine.mapNotNull { trovate[it.id] }
         }
-        val richiesta = richiestaHome(ordine.ordinate.map { it.first }, fermateVicine, Collegamento.http.puoLeggere(TempoReale.URL_CORSE))
+        val richiesta = richiestaHome(
+            ordine.ordinate.map { it.first }, fermateVicine, Collegamento.http.puoLeggere(TempoReale.URL_CORSE),
+            abituale = abituale(ordine)?.first,
+        )
         arrivi = caricatore.aggiorna(orario, richiesta.complete, richiesta.soloTempoReale, arrivi)
         stato(vicine)
     }
 
     /** La Home con i tempi gia' letti, ricalcolata per adesso (i minuti scendono da soli). */
-    fun stato(vicine: List<VoceFermata>): StatoHome =
-        statoHome(orario, ordinaPreferite(preferite, lat, lon), fissate, vicine, arrivi, adessoMs())
+    fun stato(vicine: List<VoceFermata>): StatoHome {
+        val ordine = ordinaPreferite(preferite, lat, lon)
+        return statoHome(orario, ordine, fissate, vicine, arrivi, adessoMs(), abituale(ordine))
+    }
 }
 
 /** La schermata di una fermata: intestazione, linee, tabellone con le linee fissate. */
 class MotoreFermata(private val orario: Orario, private val fermataId: String) {
     private val caricatore = CaricatoreArrivi()
     private var arrivi = ArriviFermate()
+    private var affidabilita: DatiAffidabilita? = null
     private var fissate: Set<String> = emptySet()
     private val nomiLinee: Map<String, String> by lazy { lineeDellaFermata(orario, fermataId).associate { it.lineaId to it.nome } }
 
@@ -84,8 +105,11 @@ class MotoreFermata(private val orario: Orario, private val fermataId: String) {
         if (fermata != null) {
             coroutineScope {
                 val ultime = async { corseRimasteFermata(fermata, orario) }
+                // il ritardo tipico delle linee (scaricato una volta ogni 6 ore)
+                val tipici = async { if (affidabilita == null) Affidabilita.dati() else affidabilita }
                 arrivi = caricatore.aggiorna(orario, listOf(fermata), emptyList(), arrivi)
                 rimaste = ultime.await()
+                affidabilita = tipici.await()
             }
         }
         tabellone()
@@ -114,6 +138,7 @@ class MotoreFermata(private val orario: Orario, private val fermataId: String) {
             // sulle righe mostrate (senza i bus gia' passati), come su Android
             ultime = ultimeDelleRighe(rimaste, ancoraAttesi(arrivi.perFermata[fermataId].orEmpty(), adesso / 1000)),
             membroDi = ::membroDi,
+            affidabilita = affidabilita,
         )
     }
 }

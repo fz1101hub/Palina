@@ -94,6 +94,42 @@ fun testoAffidabilita(d: DatiAffidabilita?, lineaId: String, istanteMs: Long): S
     return tx("Di solito a quest'ora: in orario {0} corse su 10, {1}", dieci, medio)
 }
 
+/**
+ * Il breve per il tabellone e i tragitti: "di solito +3′", "di solito −2′" o
+ * "di solito puntuale" per la linea [lineaId] all'ora [istanteMs]; null senza dati.
+ */
+fun ritardoTipico(d: DatiAffidabilita?, lineaId: String, istanteMs: Long): String? {
+    if (Rete.di(lineaId) != Rete.ROMA) return null
+    val v = d?.linee?.get(idOriginale(lineaId))?.get(chiaveFascia(istanteMs)) ?: return null
+    val minuti = (v[1] / 60.0).roundToInt()
+    return when {
+        minuti == 0 -> tx("di solito puntuale")
+        minuti > 0 -> tx("di solito +{0}′", minuti)
+        else -> tx("di solito −{0}′", -minuti)
+    }
+}
+
+/** Il ritardo tipico della linea di un tratto di tragitto, alla sua ora di partenza ("di solito +3′"). */
+fun ritardoTipicoTratto(d: DatiAffidabilita?, t: Tratto): String? {
+    // solo le linee di Roma (i codici di Cotral senza prefisso sembrerebbero di Roma)
+    if (t.aPiedi || Rete.daTransitous(t.lineaId) != Rete.ROMA) return null
+    val linea = codiceDaTransitous(t.lineaId) ?: return null
+    return ritardoTipico(d, linea, t.partenza)
+}
+
+/**
+ * Sotto il mezzo di un tragitto: "mezzo accessibile · di solito +3′". L'accessibilita'
+ * si dice solo quando si cercano tragitti senza gradini (e Transitous la conosce).
+ */
+fun noteTratto(t: Tratto, d: DatiAffidabilita?): String = listOfNotNull(
+    when (t.accessibile) {
+        true -> tx("mezzo accessibile").takeIf { OpzioniTragitti.senzaGradini }
+        false -> tx("mezzo non accessibile").takeIf { OpzioniTragitti.senzaGradini }
+        null -> null
+    },
+    ritardoTipicoTratto(d, t),
+).joinToString(" · ")
+
 /** Da dove viene: "ultime 4 settimane, dal tempo reale di Roma Mobilità". */
 fun fonteAffidabilita(d: DatiAffidabilita): String =
     txn("ultimo giorno, dal tempo reale di Roma Mobilità", "ultimi {0} giorni, dal tempo reale di Roma Mobilità", d.giorni)

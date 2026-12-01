@@ -2,6 +2,7 @@
 
 package it.palinaroma.ui
 
+import it.palinaroma.dati.OpzioniTragitti
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -180,7 +181,8 @@ object StatoTragitto {
         a = vecchioDa
     }
 
-    private fun chiave(): String = listOf(da?.inRiga(), a?.inRiga(), quando.toString()).joinToString("#")
+    private fun chiave(): String =
+        listOf(da?.inRiga(), a?.inRiga(), quando.toString(), OpzioniTragitti.senzaGradini.toString()).joinToString("#")
 
     /** Cerca solo se e' cambiato qualcosa o se i risultati hanno piu' di due minuti. */
     suspend fun cercaSeServe(context: Context) {
@@ -278,7 +280,8 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
     LaunchedEffect(permesso) {
         if (permesso && serveLaPosizione && stato.a == null) posizioneAttuale(context)
     }
-    LaunchedEffect(stato.da, stato.a, stato.quando, permesso) {
+    val senzaGradini by Archivio.senzaGradini.collectAsStateWithLifecycle()
+    LaunchedEffect(stato.da, stato.a, stato.quando, permesso, senzaGradini) {
         if (stato.da == null || stato.a == null) return@LaunchedEffect
         if (serveLaPosizione && !permesso) return@LaunchedEffect
         stato.cercaSeServe(context)
@@ -332,6 +335,22 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                 SceltaQuando(stato.quando, scegli = { arrivo ->
                     if (arrivo == null) stato.quando = Quando.Adesso else sceltaOrario = arrivo
                 })
+            }
+            item {
+                // senza scale, con mezzi accessibili (sedia a rotelle, passeggino): resta scelto
+                FilterChip(
+                    selected = senzaGradini,
+                    onClick = { Archivio.impostaSenzaGradini(!senzaGradini) },
+                    label = { Text(tx("Senza gradini")) },
+                    leadingIcon = { Icon(SediaARotelle, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = Oro,
+                        selectedLabelColor = Inchiostro,
+                        selectedLeadingIconColor = Inchiostro,
+                        containerColor = Superficie,
+                    ),
+                    modifier = Modifier.testTag("senza-gradini"),
+                )
             }
             if (serveLaPosizione && !permesso) {
                 item {

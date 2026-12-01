@@ -197,6 +197,8 @@ data class StatoSegui(
     /** A bordo: "Verso Labicana/Colosseo" e "arrivi 18:46" (vuoti prima di salire). */
     val verso: String,
     val arrivi: String,
+    /** Il messaggio da mandare a chi ti aspetta ([testoCondividi]). */
+    val condividi: String = "",
 )
 
 /** Il testo dell'avviso per uscire o per il mezzo vicino. [adesso] in secondi. */
@@ -331,7 +333,23 @@ fun statoSegui(s: Seguimento, adesso: Long, fermateMancanti: Int?): StatoSegui {
         aTesto = discesa?.let { it.nome + " · " + oraARoma(it.arrivo * 1000) }.orEmpty(),
         verso = discesa?.let { tx("Verso {0}", it.nome) }.orEmpty(),
         arrivi = discesa?.let { tx("arrivi {0}", oraARoma(it.arrivo * 1000)) }.orEmpty(),
+        condividi = testoCondividi(s),
     )
+}
+
+/**
+ * Il messaggio per chi ti aspetta: "Prendo il 64 delle 18:31 a P.za Venezia,
+ * verso Termini." prima di salire, "Sono sul 64 verso Termini: arrivo a Termini
+ * verso le 18:42." quando si sa dove scendi.
+ */
+fun testoCondividi(s: Seguimento): String {
+    val d = s.discesa
+    val capolinea = s.capolinea.ifEmpty { s.linea }
+    return if (d != null) {
+        tx("Sono sul {0} verso {1}: arrivo a {2} verso le {3}.", s.linea, capolinea, d.nome, oraARoma(d.arrivo * 1000))
+    } else {
+        tx("Prendo il {0} delle {1} a {2}, verso {3}.", s.linea, oraARoma(s.obiettivo * 1000), s.fermata, capolinea)
+    }
 }
 
 /**

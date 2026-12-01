@@ -186,6 +186,18 @@ struct HomeVista: View {
         if let sciopero {
             Section { SchedaSciopero(sciopero: sciopero) }
         }
+        // la notte: la metro chiude, poi i notturni
+        if let notte = stato?.notte {
+            Label(notte, systemImage: "moon.stars").font(.footnote).foregroundStyle(.secondary)
+        }
+        // "DI SOLITO A QUEST'ORA · LAVORO": la fermata che apri di solito adesso
+        if let abituale = stato?.abituale {
+            Section {
+                SchedaPreferitaVistaSwift(scheda: abituale, nome: nil)
+            } header: {
+                IntestazioneConAggiornamento(titolo: AbitudiniKt.titoloAbituale(nome: preferiti.nome(abituale.id)), aggiornato: stato?.aggiornato)
+            }
+        }
         if let evidenza = stato?.evidenza {
             Section {
                 SchedaPreferitaVistaSwift(scheda: evidenza, nome: nil)
@@ -239,13 +251,14 @@ struct HomeVista: View {
      * circa 100 metri (non a ogni passo: si ripartirebbe di continuo camminando).
      */
     private var chiave: String {
-        "\(archivio.versione)-\(posizioneArrotondata)-\(preferiti.fermate.sorted())-\(preferiti.fissate.sorted())"
+        "\(archivio.versione)-\(posizioneArrotondata)-\(preferiti.fermate.sorted())-\(preferiti.fissate.sorted())-\(preferiti.abitudini?.hashValue ?? 0)"
     }
 
     /** Preferite, vicine e tempi: i tempi si chiedono ogni 30 secondi, i minuti si ricalcolano ogni 5. */
     private func seguiTempi() async {
         guard let home = archivio.home else { return }
         home.impostaPreferiti(preferiti: preferiti.fermate, fissate: preferiti.fissate)
+        home.impostaAbitudini(testo: preferiti.abitudini)
         if let lat = posizione.lat, let lon = posizione.lon {
             home.posizione(lat: lat, lon: lon)
             vicine = home.vicine(lat: lat, lon: lon)

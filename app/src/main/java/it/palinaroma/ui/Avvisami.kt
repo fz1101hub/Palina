@@ -2,6 +2,7 @@
 
 package it.palinaroma.ui
 
+import android.content.ActivityNotFoundException
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -350,6 +351,16 @@ fun SchedaAvvisoInCorso(s: StatoSegui, apriScendi: () -> Unit, modifier: Modifie
                     Button(onClick = apriScendi, colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro)) {
                         Text(tx("Scegli dove scendi"), fontWeight = FontWeight.Bold)
                     }
+                }
+                // "Prendo il 64 delle 18:31...": a chi ti aspetta, con l'app che vuoi
+                if (s.condividi.isNotEmpty() && !s.mostraFine) {
+                    TextButton(onClick = {
+                        val invia = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s.condividi)
+                        try {
+                            context.startActivity(Intent.createChooser(invia, tx("Condividi il tuo arrivo")))
+                        } catch (_: ActivityNotFoundException) {
+                        }
+                    }) { Text(tx("Condividi"), color = Accento) }
                 }
                 TextButton(onClick = { Avvisatore.smetti(context) }) {
                     Text(if (s.mostraFine) tx("Fine viaggio") else tx("Smetti"), color = Secondario)

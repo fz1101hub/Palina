@@ -239,6 +239,8 @@ data class BloccoTragitto(
     val avvisi: List<String>,
     /** La corsa, per trovarne la vettura con il GPS. */
     val corsaId: String,
+    /** "mezzo accessibile · di solito +3′" ([noteTratto]). */
+    val note: String = "",
 )
 
 /** Il dettaglio di un tragitto: intestazione, estremi e blocchi. */
@@ -256,7 +258,7 @@ data class DettaglioTragitto(
     val blocchi: List<BloccoTragitto>,
 )
 
-fun dettaglioTragitto(t: Tragitto): DettaglioTragitto = DettaglioTragitto(
+fun dettaglioTragitto(t: Tragitto, affidabilita: DatiAffidabilita? = null): DettaglioTragitto = DettaglioTragitto(
     titolo = "${oraARoma(t.partenza)} – ${oraARoma(t.arrivo)}",
     sottotitolo = testoDurata(t.durata) + when (t.cambi) {
         0 -> " " + if (t.mezzi.isEmpty()) tx("a piedi") else "· " + tx("nessun cambio")
@@ -292,6 +294,7 @@ fun dettaglioTragitto(t: Tragitto): DettaglioTragitto = DettaglioTragitto(
                 passi = emptyList(),
                 avvisi = tr.avvisi,
                 corsaId = tr.corsaId,
+                note = noteTratto(tr, affidabilita),
             )
         }
     },

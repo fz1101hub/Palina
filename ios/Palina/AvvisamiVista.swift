@@ -232,6 +232,13 @@ struct SchedaSeguito: View {
                         .tint(Tavolozza.oro)
                         .foregroundStyle(Tavolozza.inchiostro)
                 }
+                // "Prendo il 64 delle 18:31...": a chi ti aspetta, con l'app che vuoi
+                if !stato.condividi.isEmpty && !stato.mostraFine {
+                    ShareLink(item: stato.condividi) { Image(systemName: "square.and.arrow.up") }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel(tx("Condividi il tuo arrivo"))
+                        .accessibilityIdentifier("condividi-arrivo")
+                }
                 Button(role: .destructive) { seguito.smetti() } label: {
                     Text(stato.mostraFine ? tx("Fine viaggio") : tx("Smetti"))
                 }

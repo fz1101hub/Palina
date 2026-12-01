@@ -20,7 +20,48 @@ fun arriviFermata(
     val inTempoReale = corse?.let { passaggiTempoReale(it, fermataId, orario, adesso, tracciate = tracciate) }.orEmpty()
     val programmati = partenze?.let { passaggiProgrammati(it, orario, adesso, mezzi = mezzi) }.orEmpty() + treni.orEmpty()
     val nelFeed = corse?.let { corseDelFeed(it, fermataId) }.orEmpty()
-    return raggruppa(uniscPassaggi(inTempoReale, programmati, nelFeed), orario)
+    return conAffollamento(raggruppa(uniscPassaggi(inTempoReale, programmati, nelFeed), orario), mezzi)
+}
+
+/** A ogni passaggio quanto e' pieno il suo mezzo, se il GPS lo dice. */
+fun conAffollamento(arrivi: List<Arrivo>, mezzi: List<MezzoRT>): List<Arrivo> {
+    val conDato = mezzi.filter { it.affollamento != null && it.corsaId.isNotEmpty() }
+    if (conDato.isEmpty()) return arrivi
+    return arrivi.map { a ->
+        a.copy(passaggi = a.passaggi.map { p -> p.copy(affollamento = mezzoDellaCorsa(conDato, p.corsaId)?.affollamento) })
+    }
+}
+
+/** Quanto e' pieno a parole ("posti liberi", "in piedi", "pieno"), o null se non si sa. */
+fun testoAffollamento(stato: Int?): String? = when (stato) {
+    0, 1 -> tx("posti liberi")
+    2 -> tx("pochi posti")
+    3 -> tx("in piedi")
+    4, 5 -> tx("pieno")
+    6, 8 -> tx("non fa salire")
+    else -> null
+}
+
+/** Il livello per il disegno: 0 non si sa, 1 posti liberi, 2 pochi posti, 3 in piedi, 4 pieno. */
+fun livelloAffollamento(stato: Int?): Int = when (stato) {
+    0, 1 -> 1
+    2 -> 2
+    3 -> 3
+    4, 5, 6, 8 -> 4
+    else -> 0
+}
+
+/**
+ * Sotto il capolinea: "poi 12′, 25′ · in piedi · di solito +3′" (le parti che ci
+ * sono). Uguale su Android, iPhone e web.
+ */
+fun dettagliArrivo(arrivo: Arrivo, adesso: Long, affidabilita: DatiAffidabilita? = null): String {
+    val primo = arrivo.passaggi.firstOrNull()
+    return listOfNotNull(
+        testoPoi(arrivo.passaggi.drop(1).take(2).map { minutiAttesa(it.orario, adesso) }).ifEmpty { null },
+        primo?.let { testoAffollamento(it.affollamento) },
+        primo?.let { ritardoTipico(affidabilita, arrivo.lineaId, it.orario * 1000) },
+    ).joinToString(" · ")
 }
 
 /** La chiave con cui si salva una linea fissata a una fermata. */

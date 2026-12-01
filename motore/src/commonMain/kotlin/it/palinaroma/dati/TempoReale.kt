@@ -25,6 +25,8 @@ data class Passaggio(
     val idTransitous: String? = null,
     /** Ritardo in secondi rispetto all'orario, quando la fonte lo dice a parte (ASTRAL). */
     val ritardo: Int? = null,
+    /** Quanto e' pieno il mezzo (GTFS-RT occupancy_status), dal suo GPS; null se non si sa. */
+    val affollamento: Int? = null,
 )
 
 /** Un gruppo di passaggi della stessa linea e direzione a una fermata. */

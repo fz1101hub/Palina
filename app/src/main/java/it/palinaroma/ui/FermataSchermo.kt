@@ -94,7 +94,10 @@ import it.palinaroma.dati.fraseArrivo
 import it.palinaroma.dati.lineeFissate
 import it.palinaroma.dati.minutiAttesa
 import it.palinaroma.dati.testoAggiornato
-import it.palinaroma.dati.testoPoi
+import it.palinaroma.dati.dettagliArrivo
+import it.palinaroma.dati.testoAffollamento
+import it.palinaroma.dati.Affidabilita
+import it.palinaroma.dati.DatiAffidabilita
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -168,6 +171,10 @@ fun FermataSchermo(
 
     // dalla sera: le corse rimaste oggi, per "ultima corsa" e "penultima corsa"
     var rimaste by remember(fermataId) { mutableStateOf<CorseRimaste?>(null) }
+    // il ritardo tipico delle linee di Roma ("di solito +3′"), dalle ultime 4 settimane
+    val affidabilita by produceState<DatiAffidabilita?>(initialValue = null) { value = Affidabilita.dati() }
+    // per "Di solito a quest'ora" in Home: l'apertura resta sul telefono
+    LaunchedEffect(fermataId) { Archivio.registraApertura(fermataId) }
 
     suspend fun componi(corse: List<CorsaRT>?, mezzi: List<MezzoRT>, fonti: Map<String, FontiFermata>?): List<Arrivo> =
         withContext(Dispatchers.IO) {
@@ -347,6 +354,7 @@ fun FermataSchermo(
                             nomiLinee = nomiLinee,
                             conFissate = fissate.isNotEmpty(),
                             adesso = adesso,
+                            affidabilita = affidabilita,
                             testoVuoto = when {
                                 errore != null || aggiornatoAlle == 0L -> null
                                 soloTempoReale -> tx("Nessun mezzo seguito in tempo reale nei prossimi 90 minuti.")
@@ -538,6 +546,7 @@ private fun TabelloneFermata(
     nomiLinee: Map<String, String>,
     conFissate: Boolean,
     adesso: Long,
+    affidabilita: DatiAffidabilita?,
     testoVuoto: String?,
     apri: (Arrivo) -> (() -> Unit)?,
     fissa: (String) -> Unit,
@@ -552,7 +561,7 @@ private fun TabelloneFermata(
         if (conFissate) {
             TitolettoTabellone(tx("Le tue linee"), Accento)
             diviso.fissate.forEach { a ->
-                RigaArrivo(a, adesso, fissata = true, ultima = ultime[chiaveArrivo(a)], apri = apri(a), fissa = { fissa(a.lineaId) }, avvisa = { avvisa(a) })
+                RigaArrivo(a, adesso, affidabilita, fissata = true, ultima = ultime[chiaveArrivo(a)], apri = apri(a), fissa = { fissa(a.lineaId) }, avvisa = { avvisa(a) })
             }
             diviso.senzaPassaggi.forEach { id ->
                 RigaFissataVuota(nomiLinee[id] ?: id, id, togli = { fissa(id) })
@@ -567,7 +576,7 @@ private fun TabelloneFermata(
             )
         }
         diviso.altre.forEach { a ->
-            RigaArrivo(a, adesso, fissata = false, ultima = ultime[chiaveArrivo(a)], apri = apri(a), fissa = { fissa(a.lineaId) }, avvisa = { avvisa(a) })
+            RigaArrivo(a, adesso, affidabilita, fissata = false, ultima = ultime[chiaveArrivo(a)], apri = apri(a), fissa = { fissa(a.lineaId) }, avvisa = { avvisa(a) })
         }
         if (diviso.fissate.isEmpty() && diviso.altre.isEmpty() && testoVuoto != null) {
             Text(testoVuoto, color = Secondario, modifier = Modifier.padding(vertical = 16.dp))
@@ -585,6 +594,7 @@ private fun TitolettoTabellone(testo: String, colore: androidx.compose.ui.graphi
 private fun RigaArrivo(
     arrivo: Arrivo,
     adesso: Long,
+    affidabilita: DatiAffidabilita?,
     fissata: Boolean,
     ultima: String?,
     apri: (() -> Unit)?,
@@ -592,7 +602,8 @@ private fun RigaArrivo(
     avvisa: () -> Unit,
 ) {
     val primo = arrivo.passaggi.first()
-    val frase = fraseArrivo(arrivo, adesso) + (ultima?.let { " ($it)." } ?: "")
+    val frase = fraseArrivo(arrivo, adesso) + (ultima?.let { " ($it)." } ?: "") +
+        (testoAffollamento(primo.affollamento)?.let { " ($it)." } ?: "")
     val reteLinea = Rete.di(arrivo.lineaId)
     Column {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -627,7 +638,8 @@ private fun RigaArrivo(
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    val poi = testoPoi(arrivo.passaggi.drop(1).take(2).map { minutiAttesa(it.orario, adesso) })
+                    // "poi 9 · 17 min · pochi posti · di solito +3′"
+                    val poi = dettagliArrivo(arrivo, adesso, affidabilita)
                     if (poi.isNotEmpty()) {
                         Text(poi, style = MaterialTheme.typography.bodySmall, color = Secondario)
                     }
