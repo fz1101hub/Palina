@@ -57,7 +57,20 @@ jobs:
           set -e
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q gtfs-realtime-bindings
-          gh release download ultima -p affidabilita-stato.json.gz -D /tmp --clobber -R "$GITHUB_REPOSITORY" || echo "nessuno stato precedente"
+          # lo stato dei giorni prima: se c'e' ma non si scarica (rete, release in
+          # aggiornamento) ci si ferma, invece di ricominciare da zero e perderlo
+          for i in 1 2 3; do
+            gh release download ultima -p affidabilita-stato.json.gz -D /tmp --clobber -R "$GITHUB_REPOSITORY" && break
+            sleep 30
+          done
+          if [ ! -s /tmp/affidabilita-stato.json.gz ]; then
+            if ! nomi=$(gh release view ultima -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'); then
+              echo "::error::release ultima non raggiungibile: lo stato resta com'e'"; exit 1
+            elif echo "$nomi" | grep -qx "affidabilita-stato.json.gz"; then
+              echo "::error::lo stato c'e' ma non si scarica: non lo sovrascrivo"; exit 1
+            fi
+            echo "nessuno stato precedente"
+          fi
           orario=/tmp/gtfs/gtfs.zip
           [ -s "$orario" ] || orario=-
           /tmp/venv/bin/python strumenti/affidabilita.py /tmp/affidabilita-stato.json.gz "$orario" /tmp/affidabilita.json
