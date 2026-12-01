@@ -23,10 +23,19 @@ object HttpAndroid : Http {
         attesa: Attesa,
         corpo: ByteArray?,
         tipoCorpo: String?,
+    ): RispostaHttp = richiediConMetodo(if (corpo != null) "POST" else "GET", url, intestazioni, attesa, corpo, tipoCorpo)
+
+    override suspend fun richiediConMetodo(
+        metodo: String,
+        url: String,
+        intestazioni: Map<String, String>,
+        attesa: Attesa,
+        corpo: ByteArray?,
+        tipoCorpo: String?,
     ): RispostaHttp {
         val richiesta = Request.Builder().url(url)
         intestazioni.forEach { (nome, valore) -> richiesta.header(nome, valore) }
-        if (corpo != null) richiesta.post(corpo.toRequestBody(tipoCorpo?.toMediaType()))
+        richiesta.method(metodo, corpo?.toRequestBody(tipoCorpo?.toMediaType()))
         val cliente = when (attesa) {
             Attesa.BREVE -> Archivio.httpBreve
             Attesa.MEDIA -> Archivio.httpMedio

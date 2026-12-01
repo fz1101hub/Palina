@@ -34,6 +34,12 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   non conservata, non collegata all'identità, trasmessa cifrata (HTTPS).
 - **Attività nell'app** («Di solito a quest'ora»): solo sul dispositivo, non
   raccolta.
+- **Backup e sincronizzazione**: i dati dell'utente (preferite, tragitti,
+  promemoria…) vanno solo dove sceglie lui (backup del telefono, file esportato,
+  il *suo* Google Drive con `drive.file`, il *suo* iCloud): lo sviluppatore non
+  li riceve, quindi per Play non sono «raccolti» né «condivisi». Nella verifica
+  dell'API di Google, `drive.file` non è un ambito sensibile: basta la schermata
+  di consenso con il link alla privacy.
 - App Store, «Privacy nutrition label»: *Dati non collegati a te* → Posizione
   (funzionalità dell'app). Nessun tracciamento.
 

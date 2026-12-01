@@ -1,4 +1,5 @@
 import BackgroundTasks
+import GoogleSignIn
 import SwiftUI
 import UIKit
 import Motore
@@ -77,6 +78,15 @@ struct PalinaApp: App {
                     }
                 }
                 .task { await seguito.ciclo() }
+                // Google Drive (se collegato): all'apertura, al ritorno in Palina e ogni minuto
+                // (si controlla solo l'elenco dei file: si scarica e si scrive solo cio' che cambia)
+                .task(id: fase) {
+                    guard fase == .active else { return }
+                    while !Task.isCancelled {
+                        await Sincronia.condivisa.sincronizzaGoogle()
+                        try? await Task.sleep(nanoseconds: 60_000_000_000)
+                    }
+                }
                 .alert(tx("Segui"), isPresented: Binding(get: { seguito.messaggio != nil }, set: { if !$0 { seguito.messaggio = nil } })) {
                     Button("OK", role: .cancel) { seguito.messaggio = nil }
                 } message: {
@@ -98,6 +108,7 @@ struct PalinaApp: App {
             await DatiWidgetIphone.condiviso.calcolaInSfondo()
             await DatiWidgetIphone.condiviso.avvisiInSfondo()
             await Seguito.chiudiSeFinito()
+            await Sincronia.condivisa.sincronizzaGoogle()
         }
     }
 
@@ -233,7 +244,14 @@ struct Principale: View {
         }
         .environmentObject(navigazione)
         .onOpenURL { url in
-            if AzioneSegui.da(url) != nil { seguito.apri(url) } else { richieste.da(url) }
+            // il ritorno dall'accesso a Google
+            if url.scheme?.hasPrefix("com.googleusercontent.apps") == true {
+                _ = GIDSignIn.sharedInstance.handle(url)
+            } else if AzioneSegui.da(url) != nil {
+                seguito.apri(url)
+            } else {
+                richieste.da(url)
+            }
         }
         .onChange(of: seguito.apriScendi) { _, apri in
             if apri {

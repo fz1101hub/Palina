@@ -26,6 +26,23 @@ interface Http {
         tipoCorpo: String? = null,
     ): RispostaHttp
 
+    /**
+     * Una richiesta con il metodo scelto (GET, POST, PATCH, DELETE): per Google
+     * Drive. Chi non la sa fare accetta solo GET e POST.
+     */
+    suspend fun richiediConMetodo(
+        metodo: String,
+        url: String,
+        intestazioni: Map<String, String>,
+        attesa: Attesa,
+        corpo: ByteArray? = null,
+        tipoCorpo: String? = null,
+    ): RispostaHttp = when {
+        metodo == "GET" && corpo == null -> richiedi(url, intestazioni, attesa)
+        metodo == "POST" && corpo != null -> richiedi(url, intestazioni, attesa, corpo, tipoCorpo)
+        else -> throw ErroreRete("$metodo non supportato")
+    }
+
     /** Falso se da qui [url] non si puo' proprio leggere (nel browser: le fonti che non lo permettono). */
     fun puoLeggere(url: String): Boolean = true
 }

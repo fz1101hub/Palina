@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Collegamento
 import it.palinaroma.dati.HttpAndroid
+import it.palinaroma.dati.Sincronia
 import it.palinaroma.sfondo.AvvisiLinee
 import it.palinaroma.sfondo.Promemorie
 import it.palinaroma.widget.Widget
@@ -41,6 +42,8 @@ class PalinaApp : Application() {
         }
         Promemorie.programma(this)
         AvvisiLinee.programma(this)
+        // Google Drive (se collegato): un giro ogni 15 minuti anche ad app chiusa
+        Sincronia.programma(this)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

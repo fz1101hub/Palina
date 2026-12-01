@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,9 +45,11 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.GoogleAndroid
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.TestiBackup
 import it.palinaroma.dati.VoceCopia
+import kotlinx.coroutines.launch
 import java.io.File
 
 /**
@@ -105,7 +109,7 @@ fun BackupSchermo(indietro: () -> Unit) {
                 }
                 HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                 Voce(TestiBackup.BACKUP_ANDROID, TestiBackup.BACKUP_ANDROID_SOTTO)
-                Voce(TestiBackup.GOOGLE, TestiBackup.GOOGLE_NON_DISPONIBILE)
+                RigaGoogle(versione) { messaggio = it }
             }
 
             Riquadro(null) {
@@ -169,6 +173,50 @@ fun BackupSchermo(indietro: () -> Unit) {
             },
             dismissButton = { TextButton(onClick = { daRipristinare = null }) { Text(TestiBackup.ANNULLA, color = Secondario) } },
         )
+    }
+}
+
+/** Google Drive: collega (con la schermata di Google se serve), stato, scollega. */
+@Composable
+private fun RigaGoogle(versione: Int, avvisa: (String) -> Unit) {
+    val context = LocalContext.current
+    val ambito = rememberCoroutineScope()
+    val errore by Sincronia.erroreGoogle.collectAsStateWithLifecycle()
+    val collegato = remember(versione) { Sincronia.googleCollegato }
+    val schermataGoogle = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { esito ->
+        if (GoogleAndroid.risposta(context, esito.data) != null) Sincronia.googleCollegato(true) else avvisa(TestiBackup.GOOGLE_NEGATO)
+    }
+    if (!GoogleAndroid.disponibile) {
+        Voce(TestiBackup.GOOGLE, TestiBackup.GOOGLE_NON_DISPONIBILE)
+        return
+    }
+    Voce(TestiBackup.GOOGLE, if (collegato) TestiBackup.GOOGLE_COLLEGATO else TestiBackup.GOOGLE_SOTTO)
+    if (collegato) errore?.let {
+        Text(it, style = MaterialTheme.typography.bodySmall, color = Accento, modifier = Modifier.padding(horizontal = 16.dp))
+    }
+    Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (!collegato || errore == TestiBackup.GOOGLE_PERMESSO) {
+            Button(
+                onClick = {
+                    ambito.launch {
+                        val (token, schermata) = GoogleAndroid.chiedi(context)
+                        when {
+                            token != null -> Sincronia.googleCollegato(true)
+                            schermata != null -> runCatching { schermataGoogle.launch(IntentSenderRequest.Builder(schermata.intentSender).build()) }
+                            else -> avvisa(TestiBackup.GOOGLE_NON_RISPONDE)
+                        }
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro),
+                modifier = Modifier.testTag("collega-google"),
+            ) { Text(TestiBackup.GOOGLE_COLLEGA, fontWeight = FontWeight.Bold) }
+        }
+        if (collegato) {
+            OutlinedButton(onClick = { ambito.launch { Sincronia.sincronizzaGoogle()?.errore?.let(avvisa) } }) {
+                Text(TestiBackup.SINCRONIZZA_ORA, color = Accento)
+            }
+            TextButton(onClick = { Sincronia.googleCollegato(false) }) { Text(TestiBackup.GOOGLE_SCOLLEGA, color = Secondario) }
+        }
     }
 }
 

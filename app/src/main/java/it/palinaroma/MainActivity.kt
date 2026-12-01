@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -33,6 +35,7 @@ import it.palinaroma.ui.FermataSchermo
 import it.palinaroma.ui.HomeSchermo
 import it.palinaroma.ui.LineaSchermo
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.rispostaQuantoManca
 import it.palinaroma.dati.fermataDaNome
 import it.palinaroma.dati.leggiRichiestaAvvisami
@@ -58,6 +61,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
 class MainActivity : ComponentActivity() {
@@ -67,6 +71,16 @@ class MainActivity : ComponentActivity() {
         Archivio.linguaDelSistemaCambiata(this)
         // da una scorciatoia, da un widget o da una notifica
         if (savedInstanceState == null) Richieste.da(intent, this)
+        // Google Drive (se collegato): all'apertura, al ritorno in Palina e ogni minuto
+        // (si controlla solo l'elenco dei file: si scarica e si scrive solo cio' che cambia)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    Sincronia.sincronizzaGoogle()
+                    delay(60_000)
+                }
+            }
+        }
         enableEdgeToEdge()
         setContent {
             val aspetto by Archivio.aspetto.collectAsStateWithLifecycle()

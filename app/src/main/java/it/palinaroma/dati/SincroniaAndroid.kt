@@ -1,11 +1,25 @@
 package it.palinaroma.dati
 
+import android.app.job.JobInfo
+import android.app.job.JobScheduler
+import android.content.ComponentName
 import android.content.Context
 import android.os.Build
+import android.os.PersistableBundle
 import android.util.Log
+import it.palinaroma.sfondo.LavoroSfondo
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /*
@@ -70,17 +84,88 @@ object Sincronia {
     /** Dopo ogni modifica di preferite, nomi, tragitti, luoghi, promemoria o "senza gradini". */
     fun cambiati() {
         val m = motore ?: return
-        runCatching { if (m.registra(Archivio.vistaUtente(), System.currentTimeMillis())) _versione.value++ }
-            .onFailure { Log.e("Sincronia", "registra", it) }
+        runCatching {
+            if (m.registra(Archivio.vistaUtente(), System.currentTimeMillis())) {
+                _versione.value++
+                inviaTraPoco()
+            }
+        }.onFailure { Log.e("Sincronia", "registra", it) }
     }
+
+    // --- Google Drive
+
+    private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val drive by lazy { CanaleDrive({ GoogleAndroid.token(app) }, { GoogleAndroid.scaduto(app, it) }) }
+    private val unGiroAllaVolta = Mutex()
+    private var invio: Job? = null
+    private const val LAVORO = 4714
+
+    /** L'ultimo problema con Google Drive (null se l'ultimo giro e' andato bene). */
+    private val _erroreGoogle = MutableStateFlow<String?>(null)
+    val erroreGoogle: StateFlow<String?> = _erroreGoogle.asStateFlow()
+
+    /** Un giro con Google Drive, se e' collegato: sul thread principale, come le modifiche dell'utente. */
+    suspend fun sincronizzaGoogle(): EsitoCanale? {
+        val m = motore ?: return null
+        if (!GoogleAndroid.collegato(app)) return null
+        return unGiroAllaVolta.withLock {
+            withContext(Dispatchers.Main) {
+                val esito = drive.sincronizza(m, System.currentTimeMillis()) { Archivio.applicaVistaUtente(it) }
+                _erroreGoogle.value = esito.errore
+                _versione.value++
+                esito
+            }
+        }
+    }
+
+    /** Qualche secondo dopo l'ultima modifica: il file si scrive una volta sola. */
+    private fun inviaTraPoco() {
+        if (!GoogleAndroid.collegato(app)) return
+        invio?.cancel()
+        invio = ambito.launch {
+            delay(4_000)
+            sincronizzaGoogle()
+        }
+    }
+
+    /** Dopo "Collega Google Drive" (o "Scollega"). */
+    fun googleCollegato(collegato: Boolean) {
+        GoogleAndroid.impostaCollegato(app, collegato)
+        if (!collegato) _erroreGoogle.value = null
+        programma(app)
+        _versione.value++
+        if (collegato) ambito.launch { sincronizzaGoogle() }
+    }
+
+    /** Ad app chiusa: un giro ogni 15 minuti circa, quando c'e' rete (solo se Google e' collegato). */
+    fun programma(context: Context) {
+        val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
+        if (!GoogleAndroid.collegato(context)) {
+            pianificatore.cancel(LAVORO)
+            return
+        }
+        if (pianificatore.getPendingJob(LAVORO) != null) return
+        val lavoro = JobInfo.Builder(LAVORO, ComponentName(context, LavoroSfondo::class.java))
+            .setExtras(PersistableBundle().apply { putString("cosa", "sincronia") })
+            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+            .setPeriodic(15 * 60_000L, 5 * 60_000L)
+            .setPersisted(true)
+        runCatching { pianificatore.schedule(lavoro.build()) }
+    }
+
+    val googleCollegato: Boolean get() = ::app.isInitialized && GoogleAndroid.collegato(app)
+
+    /** I canali di questo telefono, per l'elenco dei dispositivi. */
+    private fun canali(): Set<String> = if (googleCollegato) setOf(CANALE_GOOGLE) else emptySet()
 
     fun stato(): String = motore?.stato(System.currentTimeMillis()).orEmpty()
 
-    fun dispositivi(): List<VoceDispositivo> = motore?.dispositivi(System.currentTimeMillis()).orEmpty()
+    fun dispositivi(): List<VoceDispositivo> = motore?.dispositivi(System.currentTimeMillis(), canali()).orEmpty()
 
     fun rimuoviDispositivo(id: String) {
         motore?.rimuoviDispositivo(id)
         _versione.value++
+        if (googleCollegato) ambito.launch { drive.rimuovi(id) }
     }
 
     fun copie(): List<VoceCopia> = motore?.copie().orEmpty()

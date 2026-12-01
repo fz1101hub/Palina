@@ -1,4 +1,5 @@
 import Foundation
+import GoogleSignIn
 import Security
 import UIKit
 import Motore
@@ -29,6 +30,11 @@ final class CartellaSwift: NSObject, CartellaUtente {
     func cancella(nome: String) { try? FileManager.default.removeItem(at: url.appendingPathComponent(nome)) }
 }
 
+/** Il token di Google per il motore: lo legge solo durante un giro, sul thread principale. */
+final class TokenGoogle: @unchecked Sendable {
+    var valore: String?
+}
+
 extension Notification.Name {
     /** I dati dell'utente sono cambiati da un altro dispositivo, da un file o da una copia. */
     static let datiUtenteCambiati = Notification.Name("PalinaDatiUtenteCambiati")
@@ -50,6 +56,21 @@ final class Sincronia: ObservableObject {
     @Published private(set) var iCloudAttivo = false
 
     private let cartella = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Utente")
+
+    /**
+     * Google Drive c'e' con il client iOS del progetto Google Cloud (PALINA_GOOGLE_ID
+     * nella build: la parte prima di ".apps.googleusercontent.com").
+     */
+    let googleInQuestaVersione: Bool = !((Bundle.main.object(forInfoDictionaryKey: "PalinaGoogleID") as? String) ?? "").isEmpty
+    @Published private(set) var googleCollegato = UserDefaults.standard.bool(forKey: "google_collegato")
+    @Published private(set) var erroreGoogle: String?
+    private let tokenGoogle = TokenGoogle()
+    private lazy var drive: CanaleDrive = {
+        let token = tokenGoogle
+        return GoogleDriveKt.canaleDriveConToken { token.valore }
+    }()
+    private var giroGoogle = false
+    private var invioGoogle: Task<Void, Never>?
 
     private init() {
         let dispositivo = InfoDispositivo(id: Sincronia.idDispositivo(), nome: UIDevice.current.model, sistema: "ios")
@@ -92,17 +113,104 @@ final class Sincronia: ObservableObject {
         if motore.registra(nuova: vistaDaChiavi(), adessoMs: Self.adesso) {
             versione += 1
             inviaICloud(subito: false)
+            inviaGoogleTraPoco()
         }
     }
 
     var stato: String { motore.stato(adessoMs: Self.adesso) }
-    var dispositivi: [VoceDispositivo] { motore.dispositivi(adessoMs: Self.adesso, canali: nil) }
+    var dispositivi: [VoceDispositivo] {
+        var canali: Set<String> = []
+        if iCloudInQuestaVersione { canali.insert("iCloud") }
+        if googleCollegato { canali.insert(GoogleDriveKt.CANALE_GOOGLE) }
+        return motore.dispositivi(adessoMs: Self.adesso, canali: canali)
+    }
     var copie: [VoceCopia] { motore.copie() }
 
     func rimuoviDispositivo(_ id: String) {
         motore.rimuoviDispositivo(id: id)
         if iCloudInQuestaVersione { cloud.removeObject(forKey: "dispositivo." + id) }
+        if googleCollegato { Task { try? await drive.rimuoviSulPrincipale(id: id) } }
         versione += 1
+    }
+
+    // --- Google Drive: la cartella "Palina" con un file per dispositivo (le chiamate sono nel motore)
+
+    /** Un giro con Google Drive, se e' collegato: all'apertura, ogni minuto, dopo le modifiche e in sottofondo. */
+    func sincronizzaGoogle() async {
+        guard googleInQuestaVersione, googleCollegato, !giroGoogle else { return }
+        giroGoogle = true
+        defer { giroGoogle = false }
+        tokenGoogle.valore = await Self.tokenGoogle()
+        if let esito = try? await drive.sincronizzaSulPrincipale(m: motore, adessoMs: Self.adesso, applica: { [weak self] v in self?.applica(v) }) {
+            erroreGoogle = esito.errore
+        }
+        versione += 1
+    }
+
+    /** "Collega Google Drive": accesso a Google con il solo permesso drive.file. */
+    func collegaGoogle() async {
+        guard googleInQuestaVersione, let schermata = Self.schermataInCima() else { return }
+        let accesso = GIDSignIn.sharedInstance
+        accesso.configuration = GIDConfiguration(clientID: Self.clientIdGoogle)
+        do {
+            var utente = accesso.currentUser
+            if utente == nil, accesso.hasPreviousSignIn() { utente = try? await accesso.restorePreviousSignIn() }
+            if let utente {
+                if !(utente.grantedScopes ?? []).contains(GoogleDriveKt.PERMESSO_DRIVE) {
+                    _ = try await utente.addScopes([GoogleDriveKt.PERMESSO_DRIVE], presenting: schermata)
+                }
+            } else {
+                _ = try await accesso.signIn(withPresenting: schermata, hint: nil, additionalScopes: [GoogleDriveKt.PERMESSO_DRIVE])
+            }
+            impostaGoogle(true)
+            await sincronizzaGoogle()
+        } catch {
+            erroreGoogle = TestiBackup.shared.GOOGLE_NEGATO
+            versione += 1
+        }
+    }
+
+    func scollegaGoogle() {
+        impostaGoogle(false)
+        erroreGoogle = nil
+        versione += 1
+    }
+
+    private func impostaGoogle(_ si: Bool) {
+        googleCollegato = si
+        memoria.set(si, forKey: "google_collegato")
+    }
+
+    /** Qualche secondo dopo l'ultima modifica: il file si scrive una volta sola. */
+    private func inviaGoogleTraPoco() {
+        guard googleCollegato else { return }
+        invioGoogle?.cancel()
+        invioGoogle = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            guard !Task.isCancelled else { return }
+            await self?.sincronizzaGoogle()
+        }
+    }
+
+    private static var clientIdGoogle: String {
+        ((Bundle.main.object(forInfoDictionaryKey: "PalinaGoogleID") as? String) ?? "") + ".apps.googleusercontent.com"
+    }
+
+    /** Il token di adesso (GoogleSignIn lo rinnova quando sta per scadere), senza chiedere nulla. */
+    private static func tokenGoogle() async -> String? {
+        let accesso = GIDSignIn.sharedInstance
+        if accesso.configuration == nil { accesso.configuration = GIDConfiguration(clientID: clientIdGoogle) }
+        var utente = accesso.currentUser
+        if utente == nil, accesso.hasPreviousSignIn() { utente = try? await accesso.restorePreviousSignIn() }
+        guard let utente, (utente.grantedScopes ?? []).contains(GoogleDriveKt.PERMESSO_DRIVE) else { return nil }
+        return (try? await utente.refreshTokensIfNeeded())?.accessToken.tokenString
+    }
+
+    private static func schermataInCima() -> UIViewController? {
+        let scena = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
+        var cima = scena?.windows.first { $0.isKeyWindow }?.rootViewController
+        while let sopra = cima?.presentedViewController { cima = sopra }
+        return cima
     }
 
     func ripristina(_ nome: String) -> Bool {

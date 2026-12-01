@@ -20,6 +20,7 @@ import it.palinaroma.MainActivity
 import it.palinaroma.Richieste
 import it.palinaroma.R
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.NotificaAvviso
 import it.palinaroma.dati.NotificaPromemoria
 import it.palinaroma.dati.controllaAvvisiPerTe
@@ -198,6 +199,7 @@ class LavoroSfondo : JobService() {
                 when (params.extras.getString("cosa")) {
                     "promemoria" -> Promemorie.esegui(applicationContext)
                     "avvisi" -> AvvisiLinee.esegui(applicationContext)
+                    "sincronia" -> Sincronia.sincronizzaGoogle()
                 }
             } finally {
                 jobFinished(params, false)

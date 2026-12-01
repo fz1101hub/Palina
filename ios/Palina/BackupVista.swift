@@ -45,9 +45,28 @@ struct BackupVista: View {
                     Text(testi.ICLOUD)
                     Text(statoICloud).font(.footnote).foregroundStyle(.secondary)
                 }
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 6) {
                     Text(testi.GOOGLE)
-                    Text(testi.GOOGLE_NON_DISPONIBILE).font(.footnote).foregroundStyle(.secondary)
+                    Text(statoGoogle).font(.footnote).foregroundStyle(.secondary)
+                    if sincronia.googleCollegato, let errore = sincronia.erroreGoogle {
+                        Text(errore).font(.footnote).foregroundStyle(Tavolozza.oro)
+                    }
+                    if sincronia.googleInQuestaVersione {
+                        HStack(spacing: 16) {
+                            if !sincronia.googleCollegato || sincronia.erroreGoogle == testi.GOOGLE_PERMESSO {
+                                Button(testi.GOOGLE_COLLEGA) { Task { await sincronia.collegaGoogle() } }
+                                    .buttonStyle(.borderedProminent)
+                                    .accessibilityIdentifier("collega-google")
+                            }
+                            if sincronia.googleCollegato {
+                                Button(testi.SINCRONIZZA_ORA) { Task { await sincronia.sincronizzaGoogle() } }
+                                    .buttonStyle(.borderless)
+                                Button(testi.GOOGLE_SCOLLEGA) { sincronia.scollegaGoogle() }
+                                    .buttonStyle(.borderless)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
                 }
             } header: {
                 Text(testi.DISPOSITIVI)
@@ -126,6 +145,11 @@ struct BackupVista: View {
         } message: {
             Text(testi.CONFERMA_RIPRISTINO)
         }
+    }
+
+    private var statoGoogle: String {
+        if !sincronia.googleInQuestaVersione { return testi.GOOGLE_NON_DISPONIBILE }
+        return sincronia.googleCollegato ? testi.GOOGLE_COLLEGATO : testi.GOOGLE_SOTTO
     }
 
     private var statoICloud: String {

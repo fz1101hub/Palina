@@ -15,6 +15,8 @@ android {
         versionCode = 30
         versionName = "0.29"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Google Drive solo con la firma registrata nel progetto Google Cloud
+        buildConfigField("boolean", "GOOGLE_DRIVE", "false")
     }
 
     // La chiave di firma (firma.p12) e' nel repository ma cifrata: la password
@@ -39,6 +41,7 @@ android {
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName(if (passwordFirma.isNotEmpty()) "personale" else "debug")
+            buildConfigField("boolean", "GOOGLE_DRIVE", passwordFirma.isNotEmpty().toString())
         }
     }
 
@@ -86,6 +89,8 @@ dependencies {
     implementation("org.osmdroid:osmdroid-android:6.1.20")
     // posizione rapida (Wi-Fi e rete) dai servizi di localizzazione di Google
     implementation("com.google.android.gms:play-services-location:21.4.0")
+    // il solo permesso per Google Drive (drive.file): le chiamate a Drive sono nel motore
+    implementation("com.google.android.gms:play-services-auth:22.0.0")
     // l'orologio Wear OS: il telefono gli calcola e gli manda i tabelloni
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")

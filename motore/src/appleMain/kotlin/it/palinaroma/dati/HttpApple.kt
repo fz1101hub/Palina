@@ -39,12 +39,22 @@ object HttpApple : Http {
         attesa: Attesa,
         corpo: ByteArray?,
         tipoCorpo: String?,
+    ): RispostaHttp = richiediConMetodo(if (corpo != null) "POST" else "GET", url, intestazioni, attesa, corpo, tipoCorpo)
+
+    override suspend fun richiediConMetodo(
+        metodo: String,
+        url: String,
+        intestazioni: Map<String, String>,
+        attesa: Attesa,
+        corpo: ByteArray?,
+        tipoCorpo: String?,
     ): RispostaHttp =
         // withTimeoutOrNull: solo il limite di qui diventa un errore di rete (non quello di chi chiama)
-        withTimeoutOrNull((secondi(attesa) * 1000).toLong()) { richiediSenzaLimite(url, intestazioni, attesa, corpo, tipoCorpo) }
+        withTimeoutOrNull((secondi(attesa) * 1000).toLong()) { richiediSenzaLimite(metodo, url, intestazioni, attesa, corpo, tipoCorpo) }
             ?: throw ErroreRete(tx("Rete non disponibile"))
 
     private suspend fun richiediSenzaLimite(
+        metodo: String,
         url: String,
         intestazioni: Map<String, String>,
         attesa: Attesa,
@@ -58,8 +68,8 @@ object HttpApple : Http {
         }
         val richiesta = NSMutableURLRequest(indirizzo, NSURLRequestReloadIgnoringLocalCacheData, secondi(attesa))
         intestazioni.forEach { (nome, valore) -> richiesta.setValue(valore, forHTTPHeaderField = nome) }
+        richiesta.setHTTPMethod(metodo)
         if (corpo != null) {
-            richiesta.setHTTPMethod("POST")
             richiesta.setHTTPBody(corpo.comeNSData())
             if (tipoCorpo != null) richiesta.setValue(tipoCorpo, forHTTPHeaderField = "Content-Type")
         }

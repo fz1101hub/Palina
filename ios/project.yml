@@ -15,7 +15,15 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.29"
     PALINA_ICLOUD: "NO"
+    # Google Drive: il client iOS del progetto Google Cloud, la parte prima di
+    # ".apps.googleusercontent.com" (vuoto: "Non disponibile in questa versione")
+    PALINA_GOOGLE_ID: ""
     CURRENT_PROJECT_VERSION: "30"
+# l'accesso a Google solo per il permesso su Google Drive (drive.file): le chiamate a Drive sono nel motore
+packages:
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    from: 9.0.0
 targets:
   Palina:
     type: application
@@ -33,6 +41,7 @@ targets:
       - framework: ../motore/build/XCFrameworks/debug/Motore.xcframework
         embed: false
       - sdk: libsqlite3.tbd
+      - package: GoogleSignIn
       # l'app per Apple Watch va dentro quella per iPhone
       - target: PalinaWatch
       # la Live Activity di "Segui" e i widget della schermata Home
@@ -50,6 +59,9 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: it.palinaroma
             CFBundleURLSchemes: [palina]
+          # il ritorno dall'accesso a Google (il client ID al contrario)
+          - CFBundleURLName: it.palinaroma.google
+            CFBundleURLSchemes: [com.googleusercontent.apps.$(PALINA_GOOGLE_ID)]
         # i widget si aggiornano anche con Palina chiusa, quando iOS lo permette
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [it.palinaroma.widget]
@@ -58,6 +70,7 @@ targets:
         # l'account sviluppatore (PALINA_ICLOUD: YES e, negli entitlement qui sopra,
         # com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier))
         PalinaICloud: $(PALINA_ICLOUD)
+        PalinaGoogleID: $(PALINA_GOOGLE_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}

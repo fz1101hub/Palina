@@ -20,7 +20,8 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **quanto è pieno il bus** (dal GPS di Roma Mobilità) e **ritardo tipico** della linea a quell'ora, nel tabellone e nei tragitti;
 - **condividi il tuo arrivo** mentre segui un bus: «Prendo il 64 delle 18:31…», poi «Sono sul 64: arrivo verso le…»;
 - **tragitti senza gradini** (profilo per sedia a rotelle di Transitous), scelta che resta;
-- **la notte**: avviso quando la metro chiude e poi i bus notturni.
+- **la notte**: avviso quando la metro chiude e poi i bus notturni;
+- **backup e sincronizzazione senza server** (Impostazioni → Backup e sincronizzazione): una copia di sicurezza al giorno per 7 giorni, «Esporta in un file» e «Importa», il backup del telefono e, se lo colleghi, Google Drive (cartella «Palina», permesso `drive.file`), anche tra Android e iPhone. Si allineano preferite, nomi delle fermate, linee fissate, tragitti salvati, luoghi recenti, promemoria e «senza gradini»; il resto (aspetto, lingua, abitudini, posizione) resta sul dispositivo. Le modifiche si uniscono voce per voce: vince la più recente, una cancellazione vince sulle modifiche fatte prima.
 
 ## Installare l'app
 
@@ -47,7 +48,20 @@ compilazione: per installare un aggiornamento bisogna prima disinstallare la ver
 (si perdono i preferiti). Aggiungendo il segreto gli aggiornamenti si installano
 sopra, ma solo a partire dalla prima versione firmata con la chiave.
 
-L'esito di ogni compilazione (errori, avvisi, test, ultime righe del log) viene salvato nel ramo `esito`.
+L'esito di ogni compilazione (errori, avvisi, test, ultime righe del log) viene salvato nel ramo `esito`,
+con l'impronta SHA-1 del certificato dell'APK.
+
+### Google Drive
+
+La sincronizzazione con Google Drive usa un progetto Google Cloud (uno solo per tutti: ognuno
+salva nel proprio Drive) con l'API di Drive, la schermata di consenso «In produzione» con il solo
+permesso `drive.file`, un client OAuth **Android** (pacchetto `it.palinaroma` e SHA-1 di
+`firma.p12`, scritto nel ramo `esito`; per Google Play anche lo SHA-1 della firma di Play) e un
+client **iOS** (bundle `it.palinaroma`), la cui parte prima di `.apps.googleusercontent.com` va in
+`PALINA_GOOGLE_ID` in `ios/project.yml`. Le versioni di prova (senza il segreto `FIRMA_PASSWORD`)
+mostrano «Non disponibile in questa versione». Le chiamate a Drive sono nel motore
+(`GoogleDrive.kt`); le app danno solo il permesso (AuthorizationClient su Android, GoogleSignIn
+sull'iPhone).
 
 ### Prova su telefoni simulati
 

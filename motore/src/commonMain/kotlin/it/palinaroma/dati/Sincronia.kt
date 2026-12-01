@@ -97,6 +97,14 @@ object TestiBackup {
     val BACKUP_ANDROID_SOTTO: String get() = tx("Con il backup del telefono attivo, i dati tornano da soli su un telefono nuovo.")
     val GOOGLE: String get() = tx("Google Drive")
     val GOOGLE_NON_DISPONIBILE: String get() = tx("Non disponibile in questa versione.")
+    val GOOGLE_SOTTO: String get() = tx("I dati in una cartella «Palina» del tuo Google Drive, anche tra Android e iPhone. Palina vede solo i file che crea lei.")
+    val GOOGLE_COLLEGA: String get() = tx("Collega Google Drive")
+    val GOOGLE_SCOLLEGA: String get() = tx("Scollega")
+    val GOOGLE_COLLEGATO: String get() = tx("Collegato: si allinea quando apri Palina e ogni 15 minuti.")
+    val GOOGLE_NON_RISPONDE: String get() = tx("Google Drive non risponde: riprovo più tardi.")
+    val GOOGLE_NON_SALVA: String get() = tx("Google Drive non ha salvato i dati: riprovo più tardi.")
+    val GOOGLE_PERMESSO: String get() = tx("Google Drive chiede di nuovo il permesso: tocca «Collega Google Drive».")
+    val GOOGLE_NEGATO: String get() = tx("Permesso non concesso: i dati restano su questo dispositivo.")
     val SOLO_QUI: String get() = tx("I dati sono su questo dispositivo e nelle sue copie di sicurezza.")
     val FILE_NON_VALIDO: String get() = tx("Questo file non contiene dati di Palina.")
     val FILE_VECCHIO: String get() = tx("Il file ha più di un anno: per non far ricomparire dati cancellati non si importa.")
@@ -268,6 +276,13 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
                 false,
             )
         }
+    }
+
+    /** I dispositivi di [canale] che non hanno piu' un file li' escono dall'elenco. */
+    fun soloDispositivi(canale: String, presenti: Set<String>) {
+        val prima = dispositivi
+        dispositivi = dispositivi.filter { (id, d) -> d.canale != canale || id in presenti }
+        if (dispositivi != prima) salvaStato()
     }
 
     /** "Rimuovi": il dispositivo esce dall'elenco (il canale cancella il suo file). */

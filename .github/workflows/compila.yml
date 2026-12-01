@@ -127,6 +127,13 @@ jobs:
           esito="${{ job.status }}"
           mkdir -p /tmp/esito
           { echo "commit: $GITHUB_SHA"; echo "esito: $esito"; echo "firma: $FIRMA"; grep -E "^(orario incluso|reti incluse)" orario.log || echo "orario incluso: passo non eseguito"; } > /tmp/esito/ESITO.txt
+          # l'impronta SHA-1 del certificato (pubblica, e' nell'APK): va nel client Android
+          # del progetto Google Cloud per "Sincronizza con Google Drive"
+          apk=$(ls app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)
+          strumenti=$(ls -d "$ANDROID_HOME"/build-tools/* 2>/dev/null | sort -V | tail -1)
+          if [ -n "$apk" ] && [ -x "$strumenti/apksigner" ]; then
+            "$strumenti/apksigner" verify --print-certs "$apk" | grep -E "certificate (DN|SHA-1 digest)" | sed 's/^/firma APK: /' >> /tmp/esito/ESITO.txt || true
+          fi
           { grep -E "^e: |error:|FAILED|BUILD (SUCCESSFUL|FAILED)|tests completed" compilazione.log | head -300; grep -A12 "What went wrong" compilazione.log | head -120; } > /tmp/esito/errori.txt || true
           grep -E -A3 "^w: |warning:|Problem found" compilazione.log | grep -E "^w: |warning:|Problem found|^ +Location:|^ {4}[^ ]" | head -300 > /tmp/esito/avvisi.txt || true
           tail -400 compilazione.log > /tmp/esito/coda.log || true
