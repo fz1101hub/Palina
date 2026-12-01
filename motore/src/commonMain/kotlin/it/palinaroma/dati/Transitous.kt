@@ -67,6 +67,23 @@ data class Passo(val svolta: String, val strada: String, val metri: Double) {
         }
 }
 
+/**
+ * Le indicazioni a piedi senza ripetizioni: un «prosegui» sulla stessa strada (o
+ * senza nome) si somma al passo prima, cosi' non compaiono dieci «Prosegui» di fila.
+ */
+fun passiUtili(passi: List<Passo>): List<Passo> {
+    val uniti = ArrayList<Passo>()
+    for (p in passi) {
+        val prima = uniti.lastOrNull()
+        if (prima != null && p.svolta == "CONTINUE" && (p.strada.isBlank() || p.strada == prima.strada)) {
+            uniti[uniti.lastIndex] = prima.copy(metri = prima.metri + p.metri)
+        } else {
+            uniti += p
+        }
+    }
+    return uniti
+}
+
 data class Tratto(
     val modo: String,
     val partenza: Long,
@@ -464,7 +481,7 @@ private fun leggiTratto(m: Map<String, Any?>, primo: Boolean, ultimo: Boolean, n
         forma = leggiForma(m.oggetto("legGeometry")),
         passi = m.oggetti("steps").map {
             Passo(it.testo("relativeDirection") ?: "CONTINUE", it.testo("streetName").orEmpty(), it.numero("distance") ?: 0.0)
-        }.filter { it.metri > 0 || it.svolta == "STAIRS" || it.svolta == "ELEVATOR" },
+        }.filter { it.metri > 0 || it.svolta == "STAIRS" || it.svolta == "ELEVATOR" }.let { passiUtili(it) },
         cancellato = m.vero("cancelled"),
         avvisi = m.oggetti("alerts").mapNotNull { it.testo("headerText") ?: it.testo("descriptionText") }.distinct(),
         corsaId = m.testo("tripId").orEmpty(),

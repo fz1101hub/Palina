@@ -524,8 +524,21 @@ class ProvaSchermate {
     private fun apriFermataConITempi() {
         aspetta(By.res("riga-fermata"), 60_000, "le fermate vicine")
         attendi(3_000)
-        val righe = telefono.findObjects(By.res("riga-fermata"))
-        (righe.getOrNull(1) ?: righe.first()).click()
+        // il pulsante «Come arrivo…» galleggia sopra la lista (con il testo grande copre
+        // le righe in basso): si tocca una riga che non copre, scorrendo se serve
+        repeat(4) {
+            val pulsante = telefono.findObject(By.res("come-arrivo"))?.visibleBounds
+            val libere = telefono.findObjects(By.res("riga-fermata"))
+                .filter { r -> pulsante == null || !android.graphics.Rect.intersects(r.visibleBounds, pulsante) }
+            val scelta = libere.getOrNull(1) ?: libere.firstOrNull()
+            if (scelta != null) {
+                scelta.click()
+                return
+            }
+            telefono.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 0.3f)
+            attendi(800)
+        }
+        telefono.findObjects(By.res("riga-fermata")).first().click()
     }
 
     private fun attendi(ms: Long) = Thread.sleep(ms)

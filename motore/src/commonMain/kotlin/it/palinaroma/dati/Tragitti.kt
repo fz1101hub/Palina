@@ -140,11 +140,13 @@ fun cartaTragitto(
     val primo = t.mezzi.firstOrNull()
     val testoPrimo = primo?.let {
         val tra = ((it.partenza - adessoMs) / 60_000).toInt()
+        // "Metro B", non "Metro Metro B"
+        val mezzo = if (it.linea.startsWith(it.nomeMezzo, ignoreCase = true)) "" else it.nomeMezzo
         when {
-            tra in 0..59 && tra < 1 -> tx("{0} {1} in partenza da {2}", it.nomeMezzo, it.linea, it.da.nome)
-            tra in 0..59 -> tx("{0} {1} tra {2} min da {3}", it.nomeMezzo, it.linea, tra, it.da.nome)
-            else -> tx("{0} {1} alle {2} da {3}", it.nomeMezzo, it.linea, oraARoma(it.partenza), it.da.nome)
-        }
+            tra in 0..59 && tra < 1 -> tx("{0} {1} in partenza da {2}", mezzo, it.linea, it.da.nome)
+            tra in 0..59 -> tx("{0} {1} tra {2} min da {3}", mezzo, it.linea, tra, it.da.nome)
+            else -> tx("{0} {1} alle {2} da {3}", mezzo, it.linea, oraARoma(it.partenza), it.da.nome)
+        }.trim().replace("  ", " ")
     }
     val cambi = when (t.cambi) {
         0 -> tx("Nessun cambio")

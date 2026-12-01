@@ -117,6 +117,29 @@ class TransitousTest {
     }
 
     @Test
+    fun indicazioniAPiediSenzaRipetizioni() {
+        val passi = listOf(
+            Passo("DEPART", "Via Marsala", 120.0),
+            Passo("CONTINUE", "", 30.0),
+            Passo("CONTINUE", "Via Marsala", 10.0),
+            Passo("RIGHT", "Via Cavour", 200.0),
+            Passo("CONTINUE", "Via Cavour", 40.0),
+            Passo("CONTINUE", "Piazza del Colosseo", 90.0),
+            Passo("CONTINUE", "", 5.0),
+            Passo("STAIRS", "", 0.0),
+        )
+        assertEquals(
+            listOf(
+                Passo("DEPART", "Via Marsala", 160.0),
+                Passo("RIGHT", "Via Cavour", 240.0),
+                Passo("CONTINUE", "Piazza del Colosseo", 95.0),
+                Passo("STAIRS", "", 0.0),
+            ),
+            passiUtili(passi),
+        )
+    }
+
+    @Test
     fun senzaGradiniERitardoTipico() {
         val da = Luogo("Casa", "", 41.9, 12.5, TipoLuogo.INDIRIZZO)
         val a = Luogo("Colosseo", "", 41.89, 12.49, TipoLuogo.INDIRIZZO)
