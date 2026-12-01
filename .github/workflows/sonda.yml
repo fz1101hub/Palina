@@ -1,0 +1,28 @@
+name: Sonda dei dati
+
+# Prove sui dati delle fonti, lanciate a mano o dal ramo di sviluppo: niente
+# compilazione, solo cosa rispondono le fonti (per decidere cosa si puo' fare).
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios]
+    paths:
+      - ".github/workflows/sonda.yml"
+      - "strumenti/sonda.py"
+
+permissions:
+  contents: read
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: strumenti
+      - name: Prova le fonti
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q gtfs-realtime-bindings==3.0.0
+          /tmp/venv/bin/python strumenti/sonda.py
