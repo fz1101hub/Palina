@@ -18,8 +18,9 @@ data class StatoStazione(val linea: String, val stazione: String, val accessibil
     val daSegnalare: Boolean get() = !normalizza(accessibilita).equals("accessibile") || servizi.isNotBlank()
 }
 
-private val RIGA = Regex("<tr\\b[^>]*>(.*?)</tr>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
-private val CELLA = Regex("<t[dh]\\b[^>]*>(.*?)</t[dh]>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+// [\\s\\S] e non "." con DOT_MATCHES_ALL, che c'e' solo sulla JVM
+private val RIGA = Regex("<tr\\b[^>]*>([\\s\\S]*?)</tr>", RegexOption.IGNORE_CASE)
+private val CELLA = Regex("<t[dh]\\b[^>]*>([\\s\\S]*?)</t[dh]>", RegexOption.IGNORE_CASE)
 private val A_CAPO = Regex("<br\\s*/?>|</p>|</div>|</li>", RegexOption.IGNORE_CASE)
 private val ETICHETTE = Regex("<[^>]+>")
 private val ENTITA_NUMERICA = Regex("&#(x?)([0-9a-fA-F]+);")
