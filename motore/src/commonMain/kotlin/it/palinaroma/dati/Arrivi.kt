@@ -85,14 +85,19 @@ class CaricatoreArrivi {
             // senza rete restano i tempi gia' letti, che si consumano da soli
             return precedente.copy(errore = true)
         }
+        // nel browser, nei giri senza letture nuove (si rilegge ogni minuto): se l'ultima volta
+        // la rete non rispondeva, l'avviso resta (non compare e scompare ogni 30 secondi)
+        if (lette.isEmpty() && corse == null && precedente.errore) return precedente
         val ids = (idComplete + soloTempoReale).distinct()
         val adesso = adessoMs() / 1000
+        // una fotografia delle fonti: il calcolo va su un altro thread, la mappa resta qui
+        val fontiOra = HashMap(fonti)
         val calcolati = withContext(dispatcherDati) {
             ids.associateWith { id ->
                 // il tempo reale di Roma Mobilita' vale solo per le sue fermate (lo filtra arriviStazione)
                 val membri = orario.stazioneUnita(id)
                 val dalleFonti = membri.associateWith { m ->
-                    fonti[m]?.takeIf { m in caricate || adessoMs - it.first <= FONTI_VALIDE_MS }?.second
+                    fontiOra[m]?.takeIf { m in caricate || adessoMs - it.first <= FONTI_VALIDE_MS }?.second
                 }
                 arriviStazione(membri, orario, corse, mezzi, dalleFonti, adesso)
             }

@@ -8,9 +8,8 @@ import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import platform.Foundation.NSData
 import platform.Foundation.NSHTTPURLResponse
 import platform.Foundation.NSMutableURLRequest
@@ -41,11 +40,9 @@ object HttpApple : Http {
         corpo: ByteArray?,
         tipoCorpo: String?,
     ): RispostaHttp =
-        try {
-            withTimeout((secondi(attesa) * 1000).toLong()) { richiediSenzaLimite(url, intestazioni, attesa, corpo, tipoCorpo) }
-        } catch (_: TimeoutCancellationException) {
-            throw ErroreRete(tx("Rete non disponibile"))
-        }
+        // withTimeoutOrNull: solo il limite di qui diventa un errore di rete (non quello di chi chiama)
+        withTimeoutOrNull((secondi(attesa) * 1000).toLong()) { richiediSenzaLimite(url, intestazioni, attesa, corpo, tipoCorpo) }
+            ?: throw ErroreRete(tx("Rete non disponibile"))
 
     private suspend fun richiediSenzaLimite(
         url: String,

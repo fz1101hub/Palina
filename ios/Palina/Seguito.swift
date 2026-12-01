@@ -22,8 +22,16 @@ final class Seguito: NSObject, ObservableObject {
 
     private var motore: MotoreSegui?
     private var orario: Orario?
-    private var avvisoProgrammato: Int64 = 0
-    private var discesaProgrammata: Int64 = 0
+    /**
+     * Quando sono stati programmati (o dati) i due avvisi: salvati, perche' riaprendo
+     * l'app dopo che iOS li ha gia' mostrati non si ripetano.
+     */
+    private var avvisoProgrammato: Int64 = Int64(UserDefaults.standard.double(forKey: "segui_avviso")) {
+        didSet { UserDefaults.standard.set(Double(avvisoProgrammato), forKey: "segui_avviso") }
+    }
+    private var discesaProgrammata: Int64 = Int64(UserDefaults.standard.double(forKey: "segui_discesa")) {
+        didSet { UserDefaults.standard.set(Double(discesaProgrammata), forKey: "segui_discesa") }
+    }
     private var ultimoMostrato: SeguiAttributi.ContentState?
     private let memoria = UserDefaults.standard
     private static let idAvviso = "segui-arrivo"

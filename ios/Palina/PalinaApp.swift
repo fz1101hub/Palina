@@ -155,7 +155,14 @@ final class Richieste: ObservableObject {
     func da(_ url: URL) {
         guard url.scheme == "palina", let host = url.host else { return }
         let resto = url.pathComponents.filter { $0 != "/" }.joined(separator: "/")
-        apri = resto.isEmpty ? host : host + ":" + resto
+        let cosa = resto.isEmpty ? host : host + ":" + resto
+        // "avvisami:" fa partire un avviso: da un link (anche di un'altra app) si apre solo la
+        // fermata, come su Android; l'avviso parte dalle notifiche dei promemoria di Palina
+        if let parti = PromemoriaKt.leggiRichiestaAvvisami(testo: cosa), let fermata = parti.first {
+            apri = "fermata:" + fermata
+            return
+        }
+        apri = cosa
     }
 }
 

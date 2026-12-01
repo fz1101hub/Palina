@@ -367,7 +367,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # da main accanto agli APK, nella release "ultima"; dagli altri rami in "ios-prova"
-          # (una release per ramo: due compilazioni insieme non si scrivono sopra a vicenda)
+          # (main e il ramo di sviluppo non scrivono piu' nella stessa release)
           if [ "$GITHUB_REF_NAME" = "main" ]; then
             if gh release view ultima > /dev/null 2>&1; then gh release upload ultima /tmp/ipa/PalinaRoma-iOS.ipa --clobber; fi
             exit 0

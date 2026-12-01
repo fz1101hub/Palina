@@ -77,9 +77,11 @@ private suspend fun avvia() {
             }
             val roma = scaricaDb("orario.db", versione, avanza)
             val reti = runCatching { scaricaDb("reti.db", versione, avanza) }.getOrNull()
-            App.orario = apriOrarioWeb(roma, reti)
-            // solo adesso (tutto scaricato e aperto) questa e' la versione da usare senza rete
-            if (versione === rete) salvaVersioneCompleta(versione)
+            App.orario = apriOrarioWeb(roma.dati, reti?.dati)
+            // solo adesso (tutto scaricato, aperto e messo da parte) questa e' la versione da
+            // usare senza rete; se il browser non tiene la copia (spazio, navigazione privata)
+            // Palina funziona lo stesso, solo non senza rete
+            if (versione === rete && roma.salvato && reti?.salvato != false) salvaVersioneCompleta(versione)
             aperto = true
             break
         } catch (e: Throwable) {
@@ -193,7 +195,10 @@ private suspend fun salvaVersioneCompleta(versione: Versione) {
  * l'iPhone), decompresso mentre arriva. Si scarica una volta per versione: poi
  * resta nel browser e le versioni vecchie si tolgono.
  */
-private suspend fun scaricaDb(nome: String, versione: Versione, avanza: (Int) -> Unit): Uint8Array {
+/** Un file dell'orario aperto, e se e' anche nella copia del browser. */
+private class FileOrario(val dati: Uint8Array, val salvato: Boolean)
+
+private suspend fun scaricaDb(nome: String, versione: Versione, avanza: (Int) -> Unit): FileOrario {
     val dimensione = versione.file[nome]?.db ?: error("manca $nome")
     val indirizzo = "dati/$nome.deflate?v=${versione.codice}"
     var salvataggio: Promise<Any?>? = null
@@ -222,8 +227,8 @@ private suspend fun scaricaDb(nome: String, versione: Versione, avanza: (Int) ->
         }
         if (posizione != dimensione) error("$nome: incompleto")
         // il file deve essere davvero nella copia prima di dire che la versione e' completa
-        salvataggio?.await()
-        return tutto
+        val salvato = salvataggio?.let { runCatching { it.await() }.isSuccess } ?: (copia != null)
+        return FileOrario(tutto, salvato)
     } catch (e: Throwable) {
         // una copia rovinata non si riusa: la prossima volta si riscarica
         val c: dynamic = cassetto()

@@ -13,7 +13,8 @@ permissions:
   actions: write # solo per tenere attiva la compilazione settimanale
 
 concurrency:
-  group: compila
+  # un gruppo per ramo: una compilazione lanciata da un altro ramo non ferma quella di main
+  group: compila-${{ github.ref }}
   # su main non si interrompe: a meta' della pubblicazione la release "ultima" resterebbe senza file
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 

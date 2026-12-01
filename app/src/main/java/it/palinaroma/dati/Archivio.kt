@@ -43,6 +43,9 @@ object Archivio {
         OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
+            // le richieste vanno in coda (enqueue): in Home ne partono molte insieme a Transitous,
+            // il limite di serie (5 per server) le farebbe aspettare
+            .dispatcher(okhttp3.Dispatcher().apply { maxRequestsPerHost = 16 })
             .build()
     }
 

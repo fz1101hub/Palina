@@ -75,7 +75,8 @@ object Promemorie {
 
     /** Fin dove si sono gia' guardati i promemoria (la sveglia puo' arrivare in ritardo o in anticipo). */
     private fun guardatiFino(context: Context): Long =
-        context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).getLong("promemoria_fino", 0L)
+        // mai oltre un minuto da adesso (l'ora del telefono messa avanti e poi corretta)
+        minOf(context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).getLong("promemoria_fino", 0L), System.currentTimeMillis() + 60_000)
 
     private fun salvaGuardatiFino(context: Context, ms: Long) {
         context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).edit().putLong("promemoria_fino", ms).apply()

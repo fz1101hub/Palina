@@ -59,10 +59,17 @@ final class Archivio: ObservableObject {
             }
             guard let orario = BaseIosKt.orarioDaFileOppureNull(roma: scelta.roma, reti: scelta.reti) else {
                 // un orario scaricato che non si apre: si torna a quello incluso nell'app
+                // si toglie solo il file che non si apre (l'altro, se buono, resta)
+                let romaRotto = !scelta.inclusoRoma && BaseIosKt.fermateNelFile(percorso: scelta.roma) <= 0
+                let retiRotte = scelta.reti.map { BaseIosKt.fermateNelFile(percorso: $0) <= 0 } ?? false
                 await MainActor.run {
-                    if !scelta.inclusoRoma || self.memoria.integer(forKey: "reti_scaricato") > 0 {
-                        self.memoria.removeObject(forKey: "orario_scaricato")
-                        self.memoria.removeObject(forKey: "reti_scaricato")
+                    let chiavi = ["orario_scaricato", "reti_scaricato"]
+                    let prima = chiavi.map { self.memoria.integer(forKey: $0) }
+                    if romaRotto || !retiRotte { self.memoria.removeObject(forKey: "orario_scaricato") }
+                    if retiRotte || !romaRotto { self.memoria.removeObject(forKey: "reti_scaricato") }
+                    // se non si e' tolto niente (il file rotto non era uno scaricato) si tolgono tutti e due
+                    if chiavi.map({ self.memoria.integer(forKey: $0) }) == prima { chiavi.forEach { self.memoria.removeObject(forKey: $0) } }
+                    if chiavi.map({ self.memoria.integer(forKey: $0) }) != prima {
                         self.apri(controlla: controlla)
                     } else {
                         self.errore = tx("Manca l'orario incluso nell'app.")
