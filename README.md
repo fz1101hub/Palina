@@ -21,6 +21,10 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **condividi il tuo arrivo** mentre segui un bus: «Prendo il 64 delle 18:31…», poi «Sono sul 64: arrivo verso le…»;
 - **tragitti senza gradini** (profilo per sedia a rotelle di Transitous), scelta che resta;
 - **la notte**: avviso quando la metro chiude e poi i bus notturni;
+- **arrivo stimato dal GPS**: se un bus è visto dal GPS ma la fonte non dà la previsione (corse di Roma Mobilità senza previsione, bus Cotral di BusOne), il tempo si stima dalla sua posizione lungo le fermate della linea («stimato dal GPS»);
+- **ascensori, scale mobili e accessi chiusi** nelle stazioni della metro, dalla pagina di ATAC sull'accessibilità, in cima alla stazione;
+- **«Di solito a quest'ora» anche nel widget** della fermata (se non ne hai scelta una) e sugli orologi, con quanto è pieno il bus e l'avviso della notte;
+- **avviso delle nuove versioni** (APK installato a mano, AltStore: c'è anche la sorgente `altstore.json` nella release «ultima») e **segnalazione degli errori**: se Palina si chiude per un errore, alla riapertura propone di segnalarlo su GitHub o di condividerlo, senza mandare niente da sola;
 - **backup e sincronizzazione senza server** (Impostazioni → Backup e sincronizzazione): una copia di sicurezza al giorno per 7 giorni, «Esporta in un file» e «Importa», il backup del telefono e, se lo colleghi, Google Drive (cartella «Palina», permesso `drive.file`), anche tra Android e iPhone. Si allineano preferite, nomi delle fermate, linee fissate, tragitti salvati, luoghi recenti, promemoria e «senza gradini»; il resto (aspetto, lingua, abitudini, posizione) resta sul dispositivo. Le modifiche si uniscono voce per voce: vince la più recente, una cancellazione vince sulle modifiche fatte prima.
 
 ## Installare l'app
@@ -117,7 +121,9 @@ Dopo la compilazione GitHub prova l'app anche su due orologi simulati, Wear OS 5
 Nella stessa release c'è `PalinaRoma-iOS.ipa`, con dentro anche l'app per Apple Watch. Non è
 firmato: si installa dal computer con [AltStore](https://altstore.io) o
 [Sideloadly](https://sideloadly.io) e un Apple ID (con un account gratuito va reinstallato ogni
-7 giorni). Le schermate sono in SwiftUI, ma dati, calcoli e testi vengono dallo stesso motore
+7 giorni). In AltStore si può aggiungere la sorgente
+`https://github.com/fz1101hub/Palina/releases/download/ultima/altstore.json`: avvisa delle
+versioni nuove e le installa. Le schermate sono in SwiftUI, ma dati, calcoli e testi vengono dallo stesso motore
 Kotlin dell'app Android (`motore/`): una modifica lì vale per tutte e due.
 
 - **iPhone**: fermate vicine e preferite, tabellone con le linee fissate, mappa delle linee con le
