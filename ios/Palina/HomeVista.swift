@@ -20,6 +20,7 @@ struct HomeVista: View {
     @State private var promemoriaAperto: PromemoriaAperto?
     @EnvironmentObject private var promemorie: Promemorie
     @ObservedObject private var nuovaVersione = NuovaVersione.condivisa
+    @ObservedObject private var segnalazioni = Segnalazioni.condivise
     /** Uno sciopero oggi o nei prossimi giorni (dagli avvisi di Roma Mobilita'). */
     @State private var sciopero: Sciopero?
     @State private var condivisione: RiquadroCondivisione?
@@ -186,6 +187,28 @@ struct HomeVista: View {
         }
         if let sciopero {
             Section { SchedaSciopero(sciopero: sciopero) }
+        }
+        // "Palina si e' chiusa per un errore": segnalarlo?
+        if let resoconto = segnalazioni.resoconto {
+            Section {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(TestiSegnalazione.shared.TITOLO).bold()
+                    Text(TestiSegnalazione.shared.TESTO).font(.footnote)
+                    HStack(spacing: 16) {
+                        if let url = URL(string: SegnalazioneKt.indirizzoSegnalazione(resoconto: resoconto)) {
+                            Link(TestiSegnalazione.shared.SEGNALA, destination: url)
+                                .buttonStyle(.borderedProminent)
+                                .simultaneousGesture(TapGesture().onEnded { segnalazioni.chiudi() })
+                        }
+                        ShareLink(item: resoconto) { Text(TestiSegnalazione.shared.CONDIVIDI) }
+                            .buttonStyle(.borderless)
+                        Button(TestiSegnalazione.shared.CHIUDI) { segnalazioni.chiudi() }
+                            .buttonStyle(.borderless)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityIdentifier("segnalazione")
+            }
         }
         // "E' uscita Palina 0.30" (app installata con AltStore o Sideloadly)
         if let v = nuovaVersione.avviso {

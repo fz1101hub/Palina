@@ -6,6 +6,7 @@ import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Collegamento
 import it.palinaroma.dati.HttpAndroid
 import it.palinaroma.dati.Sincronia
+import it.palinaroma.dati.Segnalazioni
 import it.palinaroma.sfondo.AvvisiLinee
 import it.palinaroma.sfondo.Promemorie
 import it.palinaroma.widget.Widget
@@ -15,6 +16,8 @@ import java.io.File
 class PalinaApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        // se Palina si chiude per un errore, alla riapertura si propone di segnalarlo
+        Segnalazioni.prepara(this)
         // la rete del motore condiviso con l'app per iPhone
         Collegamento.http = HttpAndroid
         Collegamento.agenteUtente = Archivio.agenteUtente

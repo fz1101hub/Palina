@@ -39,6 +39,8 @@ struct PalinaApp: App {
                 .environmentObject(promemorie)
                 .tint(Tavolozza.oro)
                 .onAppear {
+                    // se Palina si chiude per un errore, alla riapertura si propone di segnalarlo
+                    Segnalazioni.condivise.prepara()
                     // backup e sincronizzazione: la prima volta i dati di oggi diventano voci
                     Sincronia.condivisa.avvia()
                     if Prova.backup { Sincronia.condivisa.provaEsportaReinstallaImporta() }

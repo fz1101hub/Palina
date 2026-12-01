@@ -2,6 +2,9 @@
 
 package it.palinaroma.ui
 
+import it.palinaroma.dati.indirizzoSegnalazione
+import it.palinaroma.dati.TestiSegnalazione
+import it.palinaroma.dati.Segnalazioni
 import android.net.Uri
 import android.content.Intent
 import it.palinaroma.dati.TestiVersione
@@ -362,6 +365,7 @@ private fun Tabellone(
     // la fermata che di solito apri a quest'ora (si riguarda ogni minuto), come sull'iPhone
     val abitudini by Archivio.abitudini.collectAsStateWithLifecycle()
     val nuovaVersione by NuovaVersione.avviso.collectAsStateWithLifecycle()
+    val resoconto by Segnalazioni.resoconto.collectAsStateWithLifecycle()
     val minuto = adessoMs / 60_000
     val idAbituale = remember(abitudini, inEvidenza, minuto) {
         fermataAbituale(abitudini, adessoMs, setOfNotNull(inEvidenza?.first?.id))
@@ -441,6 +445,11 @@ private fun Tabellone(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
+        }
+
+        // "Palina si e' chiusa per un errore": segnalarlo?
+        resoconto?.let { r ->
+            item(key = "segnalazione") { SchedaSegnalazione(r, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
         }
 
         // "E' uscita Palina 0.30" (APK installato a mano)
@@ -942,6 +951,38 @@ private fun SchedaNuovaVersione(v: AvvisoVersione, modifier: Modifier = Modifier
                 colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro),
             ) { Text(v.azione, fontWeight = FontWeight.Bold) }
             TextButton(onClick = { NuovaVersione.chiudi(context) }) { Text(TestiVersione.CHIUDI, color = Secondario) }
+        }
+    }
+}
+
+/** L'errore dell'ultima volta: segnalarlo su GitHub (gia' compilato), condividerlo o chiudere. */
+@Composable
+private fun SchedaSegnalazione(resoconto: String, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(AccentoFondo, RoundedCornerShape(16.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .testTag("segnalazione"),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(TestiSegnalazione.TITOLO, fontWeight = FontWeight.Bold, color = Testo)
+        Text(TestiSegnalazione.TESTO, style = MaterialTheme.typography.bodyMedium, color = Testo)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(
+                onClick = {
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(indirizzoSegnalazione(resoconto)))) }
+                    Segnalazioni.chiudi(context)
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro),
+            ) { Text(TestiSegnalazione.SEGNALA, fontWeight = FontWeight.Bold) }
+            TextButton(onClick = {
+                val invia = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, resoconto).putExtra(Intent.EXTRA_SUBJECT, TestiSegnalazione.TITOLO)
+                runCatching { context.startActivity(Intent.createChooser(invia, TestiSegnalazione.CONDIVIDI)) }
+                Segnalazioni.chiudi(context)
+            }) { Text(TestiSegnalazione.CONDIVIDI, color = Accento) }
+            TextButton(onClick = { Segnalazioni.chiudi(context) }) { Text(TestiSegnalazione.CHIUDI, color = Secondario) }
         }
     }
 }
