@@ -119,6 +119,24 @@ Kotlin dell'app Android (`motore/`): una modifica lì vale per tutte e due.
 
 GitHub prova l'app sul simulatore di iPhone e di Apple Watch a ogni modifica (`.github/workflows/ios.yml`).
 
+## Sul web
+
+Palina c'è anche come sito, da aprire nel browser o da installare sul telefono come app (PWA):
+**https://fz1101hub.github.io/Palina/**. È lo stesso motore Kotlin compilato per il browser
+(`motore/src/jsMain`), con l'interfaccia scritta in Kotlin sul DOM (`web/`):
+
+- Home con la preferita a cui sei vicino, le altre preferite (con i nomi) e le fermate vicine;
+- ricerca per nome o numero di palina;
+- fermata con il tabellone, le linee fissate con la puntina, «ultima corsa» e le linee che ci passano.
+
+L'orario è lo stesso che scarica l'iPhone (circa 9 MB la prima volta), aperto con
+[sql.js](https://sql.js.org): poi resta nel browser e Palina si apre anche senza rete. Preferite,
+nomi e linee fissate restano nel browser. Il browser legge solo le fonti che lo permettono:
+i tempi arrivano da Transitous (che comprende il tempo reale di Roma), mentre il feed di Roma
+Mobilità (avvisi, posizione dei bus) e Cooltra per ora restano nelle app. Il sito si compila e si
+prova in Chromium a ogni modifica e si pubblica da `main` (`.github/workflows/web.yml`); ogni
+martedì si ripubblica con l'orario nuovo.
+
 ## Lingue
 
 Palina parla italiano, inglese, francese, spagnolo, tedesco e portoghese: segue la lingua del
@@ -181,11 +199,13 @@ app/src/test/   test del decodificatore, dell'orario, dei testi e del client Tra
                 GeneraOrarioIncluso prepara l'orario da includere nell'APK
 app/src/androidTest/   ProvaSchermate: prova dell'app intera sull'emulatore
 app/src/main/java/it/palinaroma/PerOrologio.kt   i tabelloni per l'orologio (ServizioOrologio)
-motore/         il motore condiviso (Kotlin Multiplatform) per Android, iPhone e Apple Watch:
+motore/         il motore condiviso (Kotlin Multiplatform) per Android, iPhone, Apple Watch e web:
                 dati, fonti, orario, tempo reale, tragitti, testi delle impostazioni e
                 cosa mostrano le schermate; in ponte/ cosa si scambiano telefono e
                 orologio (TabelloneOrologio, in JSON), "Segui" e il contenuto di
                 widget e complicazioni
+web/            Palina sul web (PWA): Home, ricerca e fermata in Kotlin sul DOM, con
+                pagina, stile, service worker e icone in src/jsMain/resources
 ios/            le app per iPhone e Apple Watch (SwiftUI) sopra il motore:
   Palina/            l'app per iPhone (Home, fermate, linee, treni, tragitti, impostazioni,
                      "Segui"); l'orario si aggiorna da solo dalla release "ultima"
