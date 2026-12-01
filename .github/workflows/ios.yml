@@ -309,6 +309,15 @@ jobs:
           sleep 28
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-21-tragitto-senza-gradini.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
+          # 19. Backup: due preferite esportate, l'app come reinstallata e il file reimportato; poi la schermata
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -provaBackup YES
+          sleep 14
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-22-backup-reimportato.png
+          xcrun simctl terminate "$dispositivo" it.palinaroma
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri backup:1
+          sleep 8
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-23-backup.png
+          xcrun simctl terminate "$dispositivo" it.palinaroma
           # 16. iPad: la Home e una fermata, in orizzontale
           tavoletta=$(xcrun simctl create prova-ipad "iPad Air 11-inch (M3)" 2>/dev/null || xcrun simctl create prova-ipad "iPad (A16)" 2>/dev/null || xcrun simctl create prova-ipad "iPad Air 11-inch (M2)" 2>/dev/null || true)
           if [ -n "$tavoletta" ]; then

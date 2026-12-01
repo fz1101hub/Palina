@@ -112,6 +112,10 @@ object Archivio {
     private val _abitudini = MutableStateFlow<Map<String, List<Long>>>(emptyMap())
     val abitudini: StateFlow<Map<String, List<Long>>> = _abitudini.asStateFlow()
 
+    /** I promemoria suonano su questo telefono (si sincronizzano: ogni dispositivo sceglie). */
+    private val _promemoriaQui = MutableStateFlow(true)
+    val promemoriaQui: StateFlow<Boolean> = _promemoriaQui.asStateFlow()
+
     /** Le scelte dei tragitti: senza gradini (sedia a rotelle, passeggino). */
     private val _senzaGradini = MutableStateFlow(false)
     val senzaGradini: StateFlow<Boolean> = _senzaGradini.asStateFlow()
@@ -136,7 +140,10 @@ object Archivio {
         _abitudini.value = CodificaAbitudini.leggi(impostazioni.getString("abitudini", null))
         _senzaGradini.value = impostazioni.getBoolean("tragitti_senza_gradini", false)
         OpzioniTragitti.senzaGradini = _senzaGradini.value
+        _promemoriaQui.value = impostazioni.getBoolean("promemoria_qui", true)
         impostaLingua(app, _lingua.value)
+        // backup e sincronizzazione: la prima volta i dati di oggi diventano voci
+        Sincronia.inizializza(app)
         ambito.launch {
             pulisciAvanzi()
             try {
@@ -350,6 +357,7 @@ object Archivio {
         _preferiti.value = nuovi
         impostazioni.edit().putStringSet("preferiti", nuovi).apply()
         quandoCambia?.invoke(app)
+        Sincronia.cambiati()
     }
 
     fun alternaLineaFissata(fermataId: String, lineaId: String) {
@@ -359,12 +367,14 @@ object Archivio {
         _fissate.value = nuove
         impostazioni.edit().putStringSet("linee_fissate", nuove).apply()
         quandoCambia?.invoke(app)
+        Sincronia.cambiati()
     }
 
     // --- tragitti salvati
 
     fun salvaTragitto(partenza: Luogo, arrivo: Luogo, nome: String) {
-        val nuovi = aggiungiTragittoSalvato(_salvati.value, partenza, arrivo, nome, "t" + System.currentTimeMillis().toString(36))
+        // l'id viene da partenza e arrivo: lo stesso tragitto salvato su due telefoni e' uno solo
+        val nuovi = aggiungiTragittoSalvato(_salvati.value, partenza, arrivo, nome, idTragittoSalvato(partenza, arrivo))
         scriviSalvati(nuovi)
     }
 
@@ -393,6 +403,14 @@ object Archivio {
         _promemoria.value = nuovi
         impostazioni.edit().putString("promemoria", CodificaPromemoria.scrivi(nuovi)).apply()
         quandoCambianoPromemoria?.invoke(app)
+        Sincronia.cambiati()
+    }
+
+    /** I promemoria suonano su questo telefono o no (la scelta resta qui). */
+    fun impostaPromemoriaQui(si: Boolean) {
+        _promemoriaQui.value = si
+        impostazioni.edit().putBoolean("promemoria_qui", si).apply()
+        quandoCambianoPromemoria?.invoke(app)
     }
 
     /** Si e' aperta la fermata [id]: il telefono lo ricorda (le ultime 4 settimane). */
@@ -413,6 +431,7 @@ object Archivio {
         _senzaGradini.value = si
         OpzioniTragitti.senzaGradini = si
         impostazioni.edit().putBoolean("tragitti_senza_gradini", si).apply()
+        Sincronia.cambiati()
     }
 
     /** Il nome della fermata [id] ("Lavoro"); vuoto lo toglie. */
@@ -421,6 +440,7 @@ object Archivio {
         _nomi.value = nuovi
         impostazioni.edit().putString("nomi_fermate", CodificaNomi.scrivi(nuovi)).apply()
         quandoCambia?.invoke(app)
+        Sincronia.cambiati()
     }
 
     fun rimuoviTragitto(id: String) {
@@ -432,6 +452,7 @@ object Archivio {
         _salvati.value = nuovi
         impostazioni.edit().putString("tragitti_salvati", CodificaTragittiSalvati.scrivi(nuovi)).apply()
         quandoCambia?.invoke(app)
+        Sincronia.cambiati()
     }
 
     /**
@@ -508,5 +529,42 @@ object Archivio {
         if (luogo.tipo == TipoLuogo.POSIZIONE || !luogo.haCoordinate) return
         val elenco = listOf(luogo) + luoghiRecenti().filter { it.nome != luogo.nome || it.dettaglio != luogo.dettaglio }
         impostazioni.edit().putString("luoghi_recenti", elenco.take(8).joinToString("\n") { it.inRiga() }).apply()
+        Sincronia.cambiati()
+    }
+
+    // --- backup e sincronizzazione
+
+    /** I dati dell'utente come sono adesso (le stesse chiavi dell'iPhone). */
+    fun vistaUtente(): VistaUtente = vistaDaChiavi(
+        preferiti = _preferiti.value.toList(),
+        fissate = _fissate.value.toList(),
+        nomi = CodificaNomi.scrivi(_nomi.value),
+        tragitti = CodificaTragittiSalvati.scrivi(_salvati.value),
+        luoghi = impostazioni.getString("luoghi_recenti", "").orEmpty(),
+        promemoria = CodificaPromemoria.scrivi(_promemoria.value),
+        senzaGradini = _senzaGradini.value,
+    )
+
+    /** I dati arrivati da un altro dispositivo, da un file o da una copia: si riscrivono le chiavi. */
+    fun applicaVistaUtente(v: VistaUtente) {
+        val c = chiaviDaVista(v)
+        impostazioni.edit()
+            .putStringSet("preferiti", c.preferiti.toSet())
+            .putStringSet("linee_fissate", c.fissate.toSet())
+            .putString("nomi_fermate", c.nomi)
+            .putString("tragitti_salvati", c.tragitti)
+            .putString("luoghi_recenti", c.luoghi)
+            .putString("promemoria", c.promemoria)
+            .putBoolean("tragitti_senza_gradini", c.senzaGradini)
+            .apply()
+        _preferiti.value = v.preferiti
+        _fissate.value = v.fissate
+        _nomi.value = v.nomi
+        _salvati.value = v.tragitti
+        _promemoria.value = v.promemoria
+        _senzaGradini.value = v.senzaGradini
+        OpzioniTragitti.senzaGradini = v.senzaGradini
+        quandoCambia?.invoke(app)
+        quandoCambianoPromemoria?.invoke(app)
     }
 }

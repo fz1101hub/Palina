@@ -25,6 +25,7 @@ final class Tragitti: ObservableObject {
         OpzioniTragitti.shared.senzaGradini = si
         memoria.set(si, forKey: "tragitti_senza_gradini")
         aggiorna()
+        Sincronia.condivisa.cambiati()
     }
 
     /** Con l'orario aperto (o con quello nuovo, dopo un aggiornamento). */
@@ -47,6 +48,7 @@ final class Tragitti: ObservableObject {
         memoria.set(motore.ricorda(salvati: memoria.string(forKey: "luoghi_recenti") ?? "", luogo: luogo), forKey: "luoghi_recenti")
         if campo == "da" { motore.scegliDa(luogo: luogo) } else { motore.scegliA(luogo: luogo) }
         aggiorna()
+        Sincronia.condivisa.cambiati()
     }
 
     var recenti: [Luogo] { motore?.recenti(salvati: memoria.string(forKey: "luoghi_recenti") ?? "") ?? [] }

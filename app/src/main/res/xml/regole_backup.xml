@@ -6,4 +6,7 @@
     <exclude domain="file" path="orario-nuovo.db" />
     <exclude domain="file" path="reti.db" />
     <exclude domain="sharedpref" path="osmdroid.xml" />
+    <!-- il telefono ripristinato e' un altro dispositivo per la sincronizzazione -->
+    <exclude domain="sharedpref" path="dispositivo.xml" />
+    <exclude domain="file" path="utente/stato-sincronia.json" />
 </full-backup-content>

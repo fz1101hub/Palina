@@ -15,6 +15,15 @@ final class Salvati: ObservableObject {
 
     init() {
         elenco = CodificaTragittiSalvati.shared.leggi(json: json)
+        // dati arrivati da un altro dispositivo, da un file o da una copia
+        NotificationCenter.default.addObserver(forName: .datiUtenteCambiati, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in
+                guard let self else { return }
+                self.elenco = CodificaTragittiSalvati.shared.leggi(json: self.json)
+                Scorciatoie.aggiorna(salvati: self.elenco)
+                DatiWidgetIphone.condiviso.chiedi(forza: true)
+            }
+        }
     }
 
     var json: String { memoria.string(forKey: "tragitti_salvati") ?? "" }
@@ -24,7 +33,8 @@ final class Salvati: ObservableObject {
     }
 
     func salva(da: Luogo, a: Luogo, nome: String) {
-        let id = "t" + String(Int64(Date().timeIntervalSince1970 * 1000), radix: 36)
+        // l'id viene da partenza e arrivo: lo stesso tragitto salvato su due telefoni e' uno solo
+        let id = VistaUtenteKt.idTragittoSalvato(partenza: da, arrivo: a)
         scrivi(TragittiSalvatiKt.aggiungiTragittoSalvato(elenco: elenco, partenza: da, arrivo: a, nome: nome, id: id))
     }
 
@@ -42,6 +52,7 @@ final class Salvati: ObservableObject {
         memoria.set(CodificaTragittiSalvati.shared.scrivi(elenco: nuovi), forKey: "tragitti_salvati")
         Scorciatoie.aggiorna(salvati: nuovi)
         DatiWidgetIphone.condiviso.chiedi(forza: true)
+        Sincronia.condivisa.cambiati()
     }
 
     /** Le partenze del tragitto [t]: si richiedono solo se vecchie di 2 minuti o finite. */

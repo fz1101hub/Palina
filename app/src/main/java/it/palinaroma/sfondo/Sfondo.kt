@@ -85,7 +85,8 @@ object Promemorie {
     /** Programma la prossima volta (una sola sveglia per tutti i promemoria). */
     fun programma(context: Context) {
         val allarmi = context.getSystemService(AlarmManager::class.java) ?: return
-        val elenco = promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value)
+        // i promemoria sono su tutti i dispositivi: suonano solo dove l'utente lo ha scelto
+        val elenco = if (Archivio.promemoriaQui.value) promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value) else emptyList()
         val prossima = prossimoPromemoria(elenco, maxOf(System.currentTimeMillis(), guardatiFino(context)))
         val intento = allarme(context)
         if (prossima == null) {
@@ -157,7 +158,8 @@ object Promemorie {
         // fino a un minuto da adesso (la sveglia puo' arrivare un po' prima): ognuno una volta
         val fino = adesso + 60_000
         val dal = maxOf(guardatiFino(context), adesso - 60 * 60_000)
-        val daMostrare = promemoriaTra(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), dal, fino)
+        val daMostrare = if (!Archivio.promemoriaQui.value) emptyList()
+        else promemoriaTra(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), dal, fino)
         if (orario != null) {
             for (p in daMostrare) {
                 val n = withTimeoutOrNull(25_000) {

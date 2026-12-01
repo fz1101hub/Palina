@@ -14,6 +14,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.29"
+    PALINA_ICLOUD: "NO"
     CURRENT_PROJECT_VERSION: "30"
 targets:
   Palina:
@@ -53,6 +54,10 @@ targets:
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [it.palinaroma.widget]
         CFBundleDisplayName: Palina
+        # iCloud chiave-valore per la sincronizzazione: si accende con l'app firmata con
+        # l'account sviluppatore (PALINA_ICLOUD: YES e, negli entitlement qui sopra,
+        # com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier))
+        PalinaICloud: $(PALINA_ICLOUD)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}

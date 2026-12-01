@@ -38,6 +38,7 @@ import it.palinaroma.dati.fermataDaNome
 import it.palinaroma.dati.leggiRichiestaAvvisami
 import it.palinaroma.dati.Aspetto
 import it.palinaroma.ui.OrarioSchermo
+import it.palinaroma.ui.BackupSchermo
 import it.palinaroma.ui.SceltaLuogoSchermo
 import it.palinaroma.ui.StatoTragitto
 import it.palinaroma.ui.TemaPalina
@@ -327,7 +328,10 @@ private fun Navigazione() {
             )
         }
         composable("orario") {
-            OrarioSchermo(indietro = indietro)
+            OrarioSchermo(indietro = indietro, apriBackup = { vai("backup") })
+        }
+        composable("backup") {
+            BackupSchermo(indietro = indietro)
         }
         composable("scendi") {
             SceltaDiscesaSchermo(indietro = indietro)

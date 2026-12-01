@@ -11,6 +11,7 @@ struct ImpostazioniVista: View {
     @EnvironmentObject private var promemorie: Promemorie
     @State private var promemoriaAperto: PromemoriaAperto?
     @State private var provato = false
+    @ObservedObject private var sincronia = Sincronia.condivisa
     private let testi = TestiImpostazioni.shared
 
     var body: some View {
@@ -52,6 +53,17 @@ struct ImpostazioniVista: View {
                 Text(testi.ASPETTO)
             } footer: {
                 Text(testi.grandezzaTesto(sistema: "iOS"))
+            }
+
+            // backup e sincronizzazione: lo stato in una riga, il resto nella sua schermata
+            Section {
+                NavigationLink(value: Destinazione.backup) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(TestiBackup.shared.TITOLO)
+                        Text(sincronia.stato).font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityIdentifier("apri-backup")
             }
 
             // notifiche anche ad app chiusa: avvisi sulle tue linee (e scioperi), promemoria ricorrenti

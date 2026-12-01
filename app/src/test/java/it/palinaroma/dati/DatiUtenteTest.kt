@@ -276,3 +276,77 @@ class DatiUtenteTest {
         }
     }
 }
+
+/** Il backup sul dispositivo: avvio, modifiche, esportazione e importazione, copie, file di altri dispositivi. */
+class MotoreSincroniaTest {
+    private class Cartella : CartellaUtente {
+        val file = LinkedHashMap<String, String>()
+        override fun leggi(nome: String) = file[nome]
+        override fun scrivi(nome: String, testo: String) {
+            file[nome] = testo
+        }
+        override fun elenco() = file.keys.toList()
+        override fun cancella(nome: String) {
+            file.remove(nome)
+        }
+    }
+
+    private val t0 = 1_793_700_000_000L
+    private val iniziale = VistaUtente(preferiti = setOf("70078", "05000"), nomi = mapOf("70078" to "Lavoro"))
+
+    @Test
+    fun esportaCancellaReimporta() {
+        val cartella = Cartella()
+        val m = MotoreSincronia(cartella, InfoDispositivo("aaaa", "Pixel 7", "android"))
+        m.avvia(iniziale, t0)
+        assertEquals(iniziale.firma, vista(m.dati).firma)
+        assertTrue(cartella.file.keys.any { it.startsWith("copia-giorno-") })
+        val esportato = m.esporta(t0 + 1000)
+        assertEquals("Palina-dati-2026-11-03.json", m.nomeEsportazione(t0))
+        // si cancellano le preferite...
+        m.registra(iniziale.copy(preferiti = emptySet()), t0 + 2000)
+        assertTrue(vista(m.dati).preferiti.isEmpty())
+        // ...e il file esportato prima non le riporta: le cancellazioni sono piu' recenti
+        val esito = m.importa(esportato, t0 + 3000)
+        assertTrue(esito.riuscita)
+        assertTrue(vista(m.dati).preferiti.isEmpty())
+        assertTrue(cartella.file.keys.any { it.startsWith("copia-importazione-") })
+        // per riaverle si ripristina la copia fatta prima dell'importazione... che non le ha:
+        // si ripristina la copia del giorno, che le ha
+        val copiaDelGiorno = cartella.file.keys.first { it.startsWith("copia-giorno-") }
+        val ripristinata = m.ripristinaCopia(copiaDelGiorno, t0 + 4000)!!
+        assertEquals(setOf("70078", "05000"), ripristinata.preferiti)
+        // un file di Palina su un telefono nuovo (dopo aver reinstallato l'app) le riporta
+        val nuovo = MotoreSincronia(Cartella(), InfoDispositivo("bbbb", "iPhone", "ios"))
+        nuovo.avvia(VistaUtente(), t0 + 5000)
+        val importato = nuovo.importa(m.esporta(t0 + 5000), t0 + 6000)
+        assertEquals(setOf("70078", "05000"), importato.vista?.preferiti)
+        assertEquals("Lavoro", importato.vista?.nomi?.get("70078"))
+        // file sbagliati
+        assertFalse(nuovo.importa("{}", t0).riuscita)
+        assertEquals(TestiBackup.FILE_VECCHIO, nuovo.importa(m.esporta(t0), t0 + 2 * UN_ANNO_MS).messaggio)
+    }
+
+    @Test
+    fun dueDispositiviAttraversoUnCanale() {
+        val a = MotoreSincronia(Cartella(), InfoDispositivo("aaaa", "Pixel 7", "android"))
+        val b = MotoreSincronia(Cartella(), InfoDispositivo("bbbb", "iPhone", "ios"))
+        a.avvia(iniziale, t0)
+        b.avvia(VistaUtente(preferiti = setOf("80000")), t0 + 100)
+        // ognuno scrive il proprio file con tutto e legge quello dell'altro
+        val vb = b.riceviTesti(listOf(a.fileDaInviare(t0 + 200)), "Google Drive", t0 + 200)
+        assertEquals(setOf("70078", "05000", "80000"), vb?.preferiti)
+        val va = a.riceviTesti(listOf(b.fileDaInviare(t0 + 300)), "Google Drive", t0 + 300)
+        assertEquals(setOf("70078", "05000", "80000"), va?.preferiti)
+        // niente di nuovo: nessuna vista da applicare
+        assertNull(a.riceviTesti(listOf(b.fileDaInviare(t0 + 400)), "Google Drive", t0 + 400))
+        val elenco = a.dispositivi(t0 + 60_000 * 3)
+        assertEquals(listOf("Pixel 7", "iPhone"), elenco.map { it.nome })
+        assertTrue(elenco[0].questo)
+        assertEquals("Google Drive · ultimo allineamento 2 minuti fa", elenco[1].sotto)
+        a.rimuoviDispositivo("bbbb")
+        assertEquals(1, a.dispositivi(t0).size)
+        // la cartella di a, riaperta, ha gli stessi dati
+        assertEquals("Allineato adesso", a.stato(t0 + 400))
+    }
+}

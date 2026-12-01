@@ -41,6 +41,9 @@ import it.palinaroma.dati.Aspetto
 import it.palinaroma.dati.ORIGINE_INCLUSA
 import it.palinaroma.dati.StatoAggiornamento
 import it.palinaroma.dati.TestiImpostazioni
+import it.palinaroma.dati.TestiBackup
+import it.palinaroma.dati.Sincronia
+import androidx.compose.foundation.clickable
 import it.palinaroma.dati.vociPromemoria
 import it.palinaroma.dati.titoloPromemoria
 import it.palinaroma.dati.Promemoria
@@ -54,7 +57,7 @@ import androidx.core.content.ContextCompat
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
-fun OrarioSchermo(indietro: () -> Unit) {
+fun OrarioSchermo(indietro: () -> Unit, apriBackup: () -> Unit = {}) {
     Scaffold(containerColor = Sfondo, topBar = { BarraSuperiore(TestiImpostazioni.TITOLO, indietro = indietro) }) { margini ->
         Column(
             Modifier
@@ -65,6 +68,7 @@ fun OrarioSchermo(indietro: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             PannelloAspetto()
+            PannelloBackup(apriBackup)
             PannelloNotifiche()
             PannelloLingua()
             PannelloOrario(Modifier.fillMaxWidth(), primaVolta = false)
@@ -75,6 +79,25 @@ fun OrarioSchermo(indietro: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = Secondario,
             )
+        }
+    }
+}
+
+/** "Backup e sincronizzazione": lo stato in una riga, il resto nella sua schermata. */
+@Composable
+private fun PannelloBackup(apri: () -> Unit) {
+    val versione by Sincronia.versione.collectAsStateWithLifecycle()
+    val stato = remember(versione) { Sincronia.stato() }
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Superficie),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = apri)
+            .testTag("apri-backup"),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(TestiBackup.TITOLO, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stato, style = MaterialTheme.typography.bodySmall, color = Secondario)
         }
     }
 }

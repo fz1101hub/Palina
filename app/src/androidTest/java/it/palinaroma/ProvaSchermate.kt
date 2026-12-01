@@ -5,6 +5,8 @@ import android.os.Build
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.Sincronia
+import it.palinaroma.dati.VistaUtente
 import it.palinaroma.dati.abitudiniDiProva
 import java.util.regex.Pattern
 import androidx.test.platform.app.InstrumentationRegistry
@@ -16,7 +18,9 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.Until
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.FixMethodOrder
@@ -489,6 +493,44 @@ class ProvaSchermate {
         if (salvati.isEmpty()) fail("il promemoria non si e' salvato")
         // si toglie, per non lasciare notifiche sull'emulatore
         strumenti.runOnMainSync { salvati.forEach { Archivio.togliPromemoria(it.id) } }
+    }
+
+    @Test
+    fun b7_esportaCancellaReimporta() {
+        // la schermata del backup, dalle impostazioni
+        tocca(By.desc("Impostazioni"))
+        tocca(By.res("apri-backup"))
+        aspetta(By.res("stato-backup"), 15_000, "lo stato del backup")
+        attendi(1_000)
+        schermata("43-backup")
+        tocca(By.res("esporta"))
+        attendi(2_500)
+        schermata("44-esporta")
+        telefono.pressBack()
+        attendi(1_000)
+
+        // i preferiti di adesso (almeno uno), esportati
+        val ctx = strumenti.targetContext
+        strumenti.runOnMainSync {
+            if (Archivio.preferiti.value.isEmpty()) Archivio.alternaPreferito("70078")
+            Archivio.rinominaFermata(Archivio.preferiti.value.first(), "Prova")
+        }
+        val prima = Archivio.preferiti.value
+        val (_, testo) = Sincronia.esporta() ?: error("niente da esportare")
+        // cancellati come dopo una reinstallazione dell'app: niente chiavi e niente cartella dei dati
+        // (cancellandoli a mano vince la cancellazione, piu' recente del file: per quella c'e' "Ripristina")
+        strumenti.runOnMainSync { Archivio.applicaVistaUtente(VistaUtente()) }
+        File(ctx.filesDir, "utente").deleteRecursively()
+        strumenti.runOnMainSync { Sincronia.inizializza(ctx) }
+        assertTrue("i preferiti non si sono cancellati", Archivio.preferiti.value.isEmpty())
+        // reimportati: tornano preferiti e nomi
+        val esito = Sincronia.importa(testo)
+        assertTrue(esito.messaggio, esito.riuscita)
+        assertEquals(prima, Archivio.preferiti.value)
+        assertEquals("Prova", Archivio.nomi.value[prima.first()])
+        tornaA(By.res("cerca"), "la Home")
+        attendi(4_000)
+        schermata("45-home-reimportata")
     }
 
     /** I widget non si possono aggiungere alla Home dalla prova: li si disegna in un'immagine con gli stessi dati. */

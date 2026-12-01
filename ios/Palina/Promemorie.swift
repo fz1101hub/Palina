@@ -22,6 +22,24 @@ final class Promemorie: ObservableObject {
 
     init() {
         elenco = CodificaPromemoria.shared.leggi(json: memoria.string(forKey: "promemoria"))
+        // promemoria arrivati da un altro dispositivo, da un file o da una copia
+        NotificationCenter.default.addObserver(forName: .datiUtenteCambiati, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in
+                guard let self else { return }
+                self.elenco = CodificaPromemoria.shared.leggi(json: self.memoria.string(forKey: "promemoria"))
+                await self.programma()
+            }
+        }
+    }
+
+    /** I promemoria sono su tutti i dispositivi: suonano solo dove l'utente lo ha scelto (la scelta resta qui). */
+    var suonanoQui: Bool {
+        get { memoria.object(forKey: "promemoria_qui") as? Bool ?? true }
+        set {
+            memoria.set(newValue, forKey: "promemoria_qui")
+            objectWillChange.send()
+            Task { await programma() }
+        }
     }
 
     func prepara(orario: Orario, preferiti: Preferiti, salvati: Salvati) {
@@ -42,6 +60,7 @@ final class Promemorie: ObservableObject {
         elenco = nuovi
         memoria.set(CodificaPromemoria.shared.scrivi(elenco: nuovi), forKey: "promemoria")
         Task { await programma() }
+        Sincronia.condivisa.cambiati()
     }
 
     /** Ogni programmazione ha il suo numero: una piu' vecchia che finisce dopo non rimette le sue notifiche. */
@@ -57,8 +76,9 @@ final class Promemorie: ObservableObject {
         programmatoAlle = Date()
         let centro = UNUserNotificationCenter.current()
         // prima si calcola (con la rete), poi si toglie e si mette tutto insieme, senza attese in mezzo
-        let notifiche = elenco.isEmpty ? [] : ((try? await PromemoriaKt.notifichePromemoria(
-            elenco: elenco, orario: orario, nomi: preferiti?.nomi ?? [:], salvati: salvati.elenco,
+        let qui = suonanoQui ? elenco : []
+        let notifiche = qui.isEmpty ? [] : ((try? await PromemoriaKt.notifichePromemoria(
+            elenco: qui, orario: orario, nomi: preferiti?.nomi ?? [:], salvati: salvati.elenco,
             adessoMs: Int64(Date().timeIntervalSince1970 * 1000), massimo: 48
         )) ?? [])
         // nel frattempo e' cambiato l'elenco (o e' partita un'altra programmazione): vale quella

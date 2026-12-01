@@ -6,11 +6,15 @@
         <exclude domain="file" path="orario-nuovo.db" />
         <exclude domain="file" path="reti.db" />
         <exclude domain="sharedpref" path="osmdroid.xml" />
+        <exclude domain="sharedpref" path="dispositivo.xml" />
+        <exclude domain="file" path="utente/stato-sincronia.json" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="orario.db" />
         <exclude domain="file" path="orario-nuovo.db" />
         <exclude domain="file" path="reti.db" />
         <exclude domain="sharedpref" path="osmdroid.xml" />
+        <exclude domain="sharedpref" path="dispositivo.xml" />
+        <exclude domain="file" path="utente/stato-sincronia.json" />
     </device-transfer>
 </data-extraction-rules>

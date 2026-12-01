@@ -27,6 +27,17 @@ final class Preferiti: ObservableObject {
         if let id = Prova.abituale {
             abitudini = AbitudiniKt.abitudiniDiProvaTesto(fermataId: id, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
         }
+        // dati arrivati da un altro dispositivo, da un file o da una copia
+        NotificationCenter.default.addObserver(forName: .datiUtenteCambiati, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.ricarica() }
+        }
+    }
+
+    private func ricarica() {
+        fermate = Set(memoria.stringArray(forKey: "preferiti") ?? [])
+        fissate = Set(memoria.stringArray(forKey: "linee_fissate") ?? [])
+        nomi = CodificaNomi.shared.leggi(json: memoria.string(forKey: "nomi_fermate"))
+        DatiWidgetIphone.condiviso.chiedi(forza: true)
     }
 
     /** Si e' aperta la fermata [id]: il telefono lo ricorda (le ultime 4 settimane). */
@@ -44,6 +55,7 @@ final class Preferiti: ObservableObject {
         nomi = NomiKt.conNomeFermata(nomi: nomi, id: id, nome: nome)
         memoria.set(CodificaNomi.shared.scrivi(nomi: nomi), forKey: "nomi_fermate")
         DatiWidgetIphone.condiviso.chiedi(forza: true)
+        Sincronia.condivisa.cambiati()
     }
 
     func eUnaPreferita(_ id: String) -> Bool { fermate.contains(id) }
@@ -51,11 +63,13 @@ final class Preferiti: ObservableObject {
     func alternaPreferita(_ id: String) {
         if fermate.contains(id) { fermate.remove(id) } else { fermate.insert(id) }
         memoria.set(Array(fermate), forKey: "preferiti")
+        Sincronia.condivisa.cambiati()
     }
 
     /** [chiave] viene dal motore (MotoreFermata.chiaveDaFissare). */
     func alternaFissata(_ chiave: String) {
         if fissate.contains(chiave) { fissate.remove(chiave) } else { fissate.insert(chiave) }
         memoria.set(Array(fissate), forKey: "linee_fissate")
+        Sincronia.condivisa.cambiati()
     }
 }

@@ -38,6 +38,9 @@ struct PalinaApp: App {
                 .environmentObject(promemorie)
                 .tint(Tavolozza.oro)
                 .onAppear {
+                    // backup e sincronizzazione: la prima volta i dati di oggi diventano voci
+                    Sincronia.condivisa.avvia()
+                    if Prova.backup { Sincronia.condivisa.provaEsportaReinstallaImporta() }
                     // l'Apple Watch chiede il tabellone all'iPhone
                     PonteWatch.condiviso.avvia(archivio: archivio, preferiti: preferiti, posizione: posizione)
                     posizione.avvia()
@@ -178,6 +181,8 @@ enum Destinazione: Hashable {
     /** Un tragitto dell'elenco (-1 = tutto a piedi). */
     case dettaglioTragitto(Int)
     case impostazioni
+    /** Backup e sincronizzazione (dalle impostazioni). */
+    case backup
     /** Dove scendi (da "Avvisami"). */
     case scendi
     /** Il numero della palina (dalla scorciatoia). */
@@ -220,6 +225,7 @@ struct Principale: View {
                     case .luogo(let campo, let testo): SceltaLuogoVista(campo: campo, testo: testo)
                     case .dettaglioTragitto(let indice): DettaglioTragittoVista(indice: indice)
                     case .impostazioni: ImpostazioniVista()
+                    case .backup: BackupVista()
                     case .scendi: ScendiVista()
                     case .cercaPalina: CercaPalinaVista()
                     }
@@ -331,6 +337,7 @@ enum Prova {
         case "tragitto": return [.tragitti]
         case "luogo": return [.tragitti, .luogo(campo: "a", testo: parti[1])]
         case "impostazioni": return [.impostazioni]
+        case "backup": return [.impostazioni, .backup]
         case "palina": return [.cercaPalina]
         case "linea":
             // la direzione a parte (-direzione 0): gli id Cotral hanno gia' i due punti ("C:12")
@@ -366,6 +373,9 @@ enum Prova {
 
     /** `-provaAvvisami YES`: nella fermata aperta apre "Avvisami" per la prima linea. */
     static var avvisami: Bool { UserDefaults.standard.bool(forKey: "provaAvvisami") }
+
+    /** `-provaBackup YES`: esporta due preferite, cancella tutto come una reinstallazione e reimporta. */
+    static var backup: Bool { UserDefaults.standard.bool(forKey: "provaBackup") }
 
     /** `-provaAbituale 70078`: "Di solito a quest'ora" con quella fermata. */
     static var abituale: String? { UserDefaults.standard.string(forKey: "provaAbituale") }
