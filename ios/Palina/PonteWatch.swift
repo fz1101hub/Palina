@@ -69,7 +69,8 @@ final class PonteWatch: NSObject, WCSessionDelegate {
             lat: lat ?? 0,
             lon: lon ?? 0,
             richiesta: richiesta,
-            nomi: scelte.nomi
+            nomi: scelte.nomi,
+            abitudini: UserDefaults.standard.string(forKey: "abitudini")
         )
     }
 

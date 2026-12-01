@@ -20,7 +20,7 @@ class PonteTest {
                 preferita = true,
                 distanza = 140,
                 righe = listOf(
-                    RigaOrologio("Metromare", 0xFF1D4F91.toInt(), "Cristoforo Colombo", listOf(adesso + 300, adesso + 1200), true),
+                    RigaOrologio("Metromare", 0xFF1D4F91.toInt(), "Cristoforo Colombo", listOf(adesso + 300, adesso + 1200), true, dettagli = "in piedi"),
                     RigaOrologio("MEB", 0xFF862633.toInt(), "Laurentina", listOf(adesso + 60), false, avviso = "soppresso"),
                 ),
             ),
@@ -32,6 +32,9 @@ class PonteTest {
     fun andataERitorno() {
         val letto = CodificaOrologio.leggi(CodificaOrologio.scrivi(tabellone))
         assertEquals(tabellone, letto)
+        // quanto e' pieno accanto al capolinea, come sul telefono
+        assertEquals("Cristoforo Colombo · in piedi", letto!!.fermate[0].righe[0].capolineaEDettagli)
+        assertEquals("Laurentina", letto.fermate[0].righe[1].capolineaEDettagli)
     }
 
     @Test

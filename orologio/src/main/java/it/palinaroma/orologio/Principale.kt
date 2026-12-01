@@ -346,6 +346,7 @@ private fun RigaPassaggi(r: RigaOrologio, adesso: Long, apri: () -> Unit) {
         append(prossimi.take(3).joinToString(", ") { minutiDaLeggere(it, adesso) })
         if (r.tempoReale) append(tx(", in tempo reale"))
         r.avviso?.let { append(", ").append(it) }
+        if (r.dettagli.isNotEmpty()) append(", ").append(r.dettagli)
     }
     Row(
         Modifier
@@ -359,7 +360,7 @@ private fun RigaPassaggi(r: RigaOrologio, adesso: Long, apri: () -> Unit) {
         Spacer(Modifier.width(6.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                r.capolinea,
+                r.capolineaEDettagli,
                 color = GrigioOrologio,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

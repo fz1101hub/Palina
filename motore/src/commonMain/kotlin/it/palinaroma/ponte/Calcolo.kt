@@ -23,6 +23,10 @@ import it.palinaroma.dati.nomeLineaCorsa
 import it.palinaroma.dati.testoAvviso
 import it.palinaroma.dati.testoFonte
 import it.palinaroma.dati.tx
+import it.palinaroma.dati.avvisoNotte
+import it.palinaroma.dati.fermataAbituale
+import it.palinaroma.dati.testoAffollamento
+import it.palinaroma.dati.titoloAbituale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -57,8 +61,11 @@ suspend fun calcolaTabelloneOrologio(
     sempre: Collection<String> = emptyList(),
     /** I nomi dati alle fermate ("Lavoro"): anche sull'orologio. */
     nomi: Map<String, String> = emptyMap(),
+    /** Le aperture delle fermate: quella di solito a quest'ora va in cima (sull'orologio). */
+    abitudini: Map<String, List<Long>> = emptyMap(),
 ): TabelloneOrologio {
     val adesso = adessoMs / 1000
+    val abituale = fermataAbituale(abitudini, adessoMs)
 
     // le fermate: preferite, poi vicine che non lo sono gia'
     val scelte: List<Triple<Fermata, Double?, Boolean>> = withContext(dispatcherDati) {
@@ -78,11 +85,12 @@ suspend fun calcolaTabelloneOrologio(
         // le fermate delle linee seguite sull'orologio ci sono sempre, anche se ci si e' allontanati
         val fin = preferite + vicine
         val presenti = fin.map { it.first.id }.toSet()
-        val seguiteFermate = (seguite.map { it.fermataId } + sempre).distinct().filter { it !in presenti }
+        val seguiteFermate = (seguite.map { it.fermataId } + sempre + listOfNotNull(abituale)).distinct().filter { it !in presenti }
         val trovateSeguite = orario.fermate(seguiteFermate)
         val inPiu = seguiteFermate.mapNotNull { id -> trovateSeguite[id]?.let { f -> orario.fermataUnita(id)?.copy(id = id) ?: f } }
             .map { f -> Triple(f, posizione?.let { distanzaMetri(it.lat, it.lon, f.lat, f.lon) }, f.id in preferiti) }
-        fin + inPiu
+        // "di solito a quest'ora" in cima
+        (fin + inPiu).sortedBy { it.first.id != abituale }
     }
     if (scelte.isEmpty()) {
         return TabelloneOrologio(adessoMs, emptyList(), tx("Aggiungi una fermata ai preferiti sul telefono, o attiva la posizione."))
@@ -118,7 +126,7 @@ suspend fun calcolaTabelloneOrologio(
             FermataOrologio(
                 id = f.id,
                 nome = f.nome,
-                sotto = descrizioneFermata(f, orario),
+                sotto = if (f.id == abituale) titoloAbituale(null) + " · " + descrizioneFermata(f, orario) else descrizioneFermata(f, orario),
                 preferita = preferita,
                 distanza = distanza?.toInt(),
                 righe = righeOrologio(arrivi, inCima, adesso) { a ->
@@ -128,7 +136,8 @@ suspend fun calcolaTabelloneOrologio(
             )
         }
     }
-    val nota = if (conRoma && TempoReale.fermo(corse)) tx("Roma Mobilità ora non pubblica il tempo reale: tempi da orario.") else null
+    // la notte (la metro chiude, poi i notturni) come sul telefono
+    val nota = if (conRoma && TempoReale.fermo(corse)) tx("Roma Mobilità ora non pubblica il tempo reale: tempi da orario.") else avvisoNotte(adessoMs)
     return TabelloneOrologio(adessoMs, fermate, nota)
 }
 
@@ -158,6 +167,11 @@ fun righeOrologio(
                 orari = prossimi.map { it.orario },
                 tempoReale = prossimi.first().tracciato,
                 avviso = prossimi.first().avviso?.let { testoAvviso(it) },
+                // quanto e' pieno e se il tempo e' stimato dal GPS, come sotto la riga del telefono
+                dettagli = listOfNotNull(
+                    prossimi.first().takeIf { it.stimaGps }?.let { tx("stimato dal GPS") },
+                    testoAffollamento(prossimi.first().affollamento),
+                ).joinToString(" · "),
                 lineaId = a.lineaId,
                 corse = prossimi.map { it.corsaId },
                 treni = if (stazione == null) {

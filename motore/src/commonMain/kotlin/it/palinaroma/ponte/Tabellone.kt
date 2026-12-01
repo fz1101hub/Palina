@@ -230,7 +230,12 @@ data class RigaOrologio(
     val treni: List<TrenoOrologio> = emptyList(),
     /** Le corse dei passaggi (come [orari]), per seguire lo stesso mezzo fino a dove si scende. */
     val corse: List<String> = emptyList(),
+    /** "in piedi · stimato dal GPS": accanto al capolinea, vuoto se niente. */
+    val dettagli: String = "",
 ) {
+    /** Il capolinea con i dettagli, per la riga piccola sopra i minuti. */
+    val capolineaEDettagli: String get() = listOf(capolinea, dettagli).filter { it.isNotEmpty() }.joinToString(" · ")
+
     /** E' una riga di treni: se ne possono vedere le fermate. */
     val diTreni: Boolean get() = treni.isNotEmpty()
 
@@ -292,6 +297,7 @@ object CodificaOrologio {
                                     if (r.lineaId.isNotEmpty()) put("lineaId", r.lineaId)
                                     if (r.treni.isNotEmpty()) put("treni", r.treni.map { it.json() })
                                     if (r.corse.any { it.isNotEmpty() }) put("corse", r.corse)
+                                    if (r.dettagli.isNotEmpty()) put("dettagli", r.dettagli)
                                 }
                             },
                         )
@@ -328,6 +334,7 @@ object CodificaOrologio {
                                 lineaId = r.testoO("lineaId"),
                                 treni = oggetti(r["treni"]).map { TrenoOrologio.da(it) },
                                 corse = (r["corse"] as? List<*>).orEmpty().map { it as? String ?: "" },
+                                dettagli = r.testoO("dettagli"),
                             )
                         },
                     )

@@ -100,5 +100,6 @@ suspend fun tabelloneOrologio(
         adessoMs,
         seguite,
         nomi = Archivio.nomi.value,
+        abitudini = Archivio.abitudini.value,
     )
 }

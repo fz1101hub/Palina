@@ -1,5 +1,6 @@
 package it.palinaroma.ponte
 
+import it.palinaroma.dati.CodificaAbitudini
 import it.palinaroma.dati.Orario
 import it.palinaroma.dati.ScriviJson
 import it.palinaroma.dati.tx
@@ -31,10 +32,15 @@ class MotorePerWatch(private val orario: Orario) {
         lon: Double,
         richiesta: String,
         nomi: Map<String, String>,
+        abitudini: String?,
     ): String = withContext(Dispatchers.Main) {
         val seguite = RichiestaOrologio.leggi(richiesta.encodeToByteArray())
         val posizione = if (conPosizione) Punto(lat, lon) else null
-        CodificaOrologio.scrivi(calcolaTabelloneOrologio(orario, preferiti, fissate, posizione, adessoMs(), seguite, nomi = nomi))
+        CodificaOrologio.scrivi(
+            calcolaTabelloneOrologio(
+                orario, preferiti, fissate, posizione, adessoMs(), seguite, nomi = nomi, abitudini = CodificaAbitudini.leggi(abitudini),
+            ),
+        )
     }
 
     /** Le fermate di un treno chiesto dall'orologio ([treno] in JSON). */
@@ -127,7 +133,7 @@ class MotoreWatch {
                     RigaWatch(
                         linea = r.linea,
                         colore = r.colore.toLong() and 0xFFFFFFFFL,
-                        capolinea = r.capolinea,
+                        capolinea = r.capolineaEDettagli,
                         passaggi = passaggi,
                         tempoReale = r.tempoReale,
                         avviso = r.avviso,
