@@ -2,7 +2,7 @@
 package it.palinaroma.dati
 
 internal val INGLESE: Map<String, String> by lazy {
-    HashMap<String, String>(1608).also {
+    HashMap<String, String>(1610).also {
         inglese1(it)
         inglese2(it)
         inglese3(it)
@@ -735,6 +735,7 @@ private fun inglese5(m: HashMap<String, String>) {
     m["soppressa"] = "cancelled"
     m["soppresso"] = "cancelled"
     m["stimato"] = "estimated"
+    m["stimato dal GPS"] = "estimated from GPS"
     m["tabellone nero, cifre oro"] = "black board, gold digits"
     m["tempi da aggiornare: apri Palina"] = "times need updating: open Palina"
     m["tempi delle {0}"] = "times from {0}"
@@ -774,10 +775,10 @@ private fun inglese5(m: HashMap<String, String>) {
     m["{0} mezzi"] = "{0} vehicles"
     m["{0} mezzo"] = "{0} vehicle"
     m["{0} min"] = "{0} min"
-    m["{0} min a piedi"] = "{0} min walk"
 }
 
 private fun inglese6(m: HashMap<String, String>) {
+    m["{0} min a piedi"] = "{0} min walk"
     m["{0} min di anticipo"] = "{0} min early"
     m["{0} min di ritardo"] = "{0} min late"
     m["{0} min fa"] = "{0} min ago"
@@ -835,7 +836,7 @@ private fun inglese6(m: HashMap<String, String>) {
 }
 
 internal val FRANCESE: Map<String, String> by lazy {
-    HashMap<String, String>(1608).also {
+    HashMap<String, String>(1610).also {
         francese1(it)
         francese2(it)
         francese3(it)
@@ -1568,6 +1569,7 @@ private fun francese5(m: HashMap<String, String>) {
     m["soppressa"] = "supprimée"
     m["soppresso"] = "supprimé"
     m["stimato"] = "estimé"
+    m["stimato dal GPS"] = "estimé par GPS"
     m["tabellone nero, cifre oro"] = "tableau noir, chiffres dorés"
     m["tempi da aggiornare: apri Palina"] = "horaires à actualiser : ouvrez Palina"
     m["tempi delle {0}"] = "horaires de {0}"
@@ -1607,10 +1609,10 @@ private fun francese5(m: HashMap<String, String>) {
     m["{0} mezzi"] = "{0} véhicules"
     m["{0} mezzo"] = "{0} véhicule"
     m["{0} min"] = "{0} min"
-    m["{0} min a piedi"] = "{0} min à pied"
 }
 
 private fun francese6(m: HashMap<String, String>) {
+    m["{0} min a piedi"] = "{0} min à pied"
     m["{0} min di anticipo"] = "{0} min d'avance"
     m["{0} min di ritardo"] = "{0} min de retard"
     m["{0} min fa"] = "il y a {0} min"
@@ -1668,7 +1670,7 @@ private fun francese6(m: HashMap<String, String>) {
 }
 
 internal val SPAGNOLO: Map<String, String> by lazy {
-    HashMap<String, String>(1608).also {
+    HashMap<String, String>(1610).also {
         spagnolo1(it)
         spagnolo2(it)
         spagnolo3(it)
@@ -2401,6 +2403,7 @@ private fun spagnolo5(m: HashMap<String, String>) {
     m["soppressa"] = "suprimida"
     m["soppresso"] = "suprimido"
     m["stimato"] = "estimado"
+    m["stimato dal GPS"] = "estimado por GPS"
     m["tabellone nero, cifre oro"] = "panel negro, cifras doradas"
     m["tempi da aggiornare: apri Palina"] = "tiempos por actualizar: abre Palina"
     m["tempi delle {0}"] = "tiempos de las {0}"
@@ -2440,10 +2443,10 @@ private fun spagnolo5(m: HashMap<String, String>) {
     m["{0} mezzi"] = "{0} vehículos"
     m["{0} mezzo"] = "{0} vehículo"
     m["{0} min"] = "{0} min"
-    m["{0} min a piedi"] = "{0} min a pie"
 }
 
 private fun spagnolo6(m: HashMap<String, String>) {
+    m["{0} min a piedi"] = "{0} min a pie"
     m["{0} min di anticipo"] = "{0} min de adelanto"
     m["{0} min di ritardo"] = "{0} min de retraso"
     m["{0} min fa"] = "hace {0} min"
@@ -2501,7 +2504,7 @@ private fun spagnolo6(m: HashMap<String, String>) {
 }
 
 internal val TEDESCO: Map<String, String> by lazy {
-    HashMap<String, String>(1608).also {
+    HashMap<String, String>(1610).also {
         tedesco1(it)
         tedesco2(it)
         tedesco3(it)
@@ -3234,6 +3237,7 @@ private fun tedesco5(m: HashMap<String, String>) {
     m["soppressa"] = "entfällt"
     m["soppresso"] = "fällt aus"
     m["stimato"] = "geschätzt"
+    m["stimato dal GPS"] = "per GPS geschätzt"
     m["tabellone nero, cifre oro"] = "schwarze Tafel, goldene Ziffern"
     m["tempi da aggiornare: apri Palina"] = "Zeiten veraltet: öffne Palina"
     m["tempi delle {0}"] = "Zeiten von {0}"
@@ -3273,10 +3277,10 @@ private fun tedesco5(m: HashMap<String, String>) {
     m["{0} mezzi"] = "{0} Fahrzeuge"
     m["{0} mezzo"] = "{0} Fahrzeug"
     m["{0} min"] = "{0} Min."
-    m["{0} min a piedi"] = "{0} Min. zu Fuß"
 }
 
 private fun tedesco6(m: HashMap<String, String>) {
+    m["{0} min a piedi"] = "{0} Min. zu Fuß"
     m["{0} min di anticipo"] = "{0} Min. zu früh"
     m["{0} min di ritardo"] = "{0} Min. Verspätung"
     m["{0} min fa"] = "vor {0} Min."
@@ -3334,7 +3338,7 @@ private fun tedesco6(m: HashMap<String, String>) {
 }
 
 internal val PORTOGHESE: Map<String, String> by lazy {
-    HashMap<String, String>(1608).also {
+    HashMap<String, String>(1610).also {
         portoghese1(it)
         portoghese2(it)
         portoghese3(it)
@@ -4067,6 +4071,7 @@ private fun portoghese5(m: HashMap<String, String>) {
     m["soppressa"] = "cancelada"
     m["soppresso"] = "cancelado"
     m["stimato"] = "estimado"
+    m["stimato dal GPS"] = "estimado pelo GPS"
     m["tabellone nero, cifre oro"] = "painel preto, dígitos dourados"
     m["tempi da aggiornare: apri Palina"] = "horários a atualizar: abra o Palina"
     m["tempi delle {0}"] = "horários das {0}"
@@ -4106,10 +4111,10 @@ private fun portoghese5(m: HashMap<String, String>) {
     m["{0} mezzi"] = "{0} veículos"
     m["{0} mezzo"] = "{0} veículo"
     m["{0} min"] = "{0} min"
-    m["{0} min a piedi"] = "{0} min a pé"
 }
 
 private fun portoghese6(m: HashMap<String, String>) {
+    m["{0} min a piedi"] = "{0} min a pé"
     m["{0} min di anticipo"] = "{0} min adiantado"
     m["{0} min di ritardo"] = "{0} min de atraso"
     m["{0} min fa"] = "há {0} min"

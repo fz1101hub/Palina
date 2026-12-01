@@ -18,7 +18,7 @@ fun arriviFermata(
 ): List<Arrivo> {
     val tracciate = mezzi.mapNotNull { it.corsaId.ifEmpty { null } }.toSet()
     val inTempoReale = corse?.let { passaggiTempoReale(it, fermataId, orario, adesso, tracciate = tracciate) }.orEmpty()
-    val programmati = partenze?.let { passaggiProgrammati(it, orario, adesso, mezzi = mezzi) }.orEmpty() + treni.orEmpty()
+    val programmati = partenze?.let { passaggiProgrammati(it, orario, adesso, mezzi = mezzi, fermataId = fermataId) }.orEmpty() + treni.orEmpty()
     val nelFeed = corse?.let { corseDelFeed(it, fermataId) }.orEmpty()
     return conAffollamento(raggruppa(uniscPassaggi(inTempoReale, programmati, nelFeed), orario), mezzi)
 }
@@ -59,8 +59,10 @@ fun dettagliArrivo(arrivo: Arrivo, adesso: Long, affidabilita: DatiAffidabilita?
     val primo = arrivo.passaggi.firstOrNull()
     return listOfNotNull(
         testoPoi(arrivo.passaggi.drop(1).take(2).map { minutiAttesa(it.orario, adesso) }).ifEmpty { null },
+        primo?.takeIf { it.stimaGps }?.let { tx("stimato dal GPS") },
         primo?.let { testoAffollamento(it.affollamento) },
-        primo?.let { ritardoTipico(affidabilita, arrivo.lineaId, it.orario * 1000) },
+        // con la stima dal GPS il ritardo e' gia' contato
+        primo?.takeIf { !it.stimaGps }?.let { ritardoTipico(affidabilita, arrivo.lineaId, it.orario * 1000) },
     ).joinToString(" · ")
 }
 

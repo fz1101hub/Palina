@@ -27,6 +27,8 @@ data class Passaggio(
     val ritardo: Int? = null,
     /** Quanto e' pieno il mezzo (GTFS-RT occupancy_status), dal suo GPS; null se non si sa. */
     val affollamento: Int? = null,
+    /** L'orario e' stimato dalla posizione GPS del mezzo (la fonte non dava una previsione). */
+    val stimaGps: Boolean = false,
 )
 
 /** Un gruppo di passaggi della stessa linea e direzione a una fermata. */
@@ -272,7 +274,10 @@ fun passaggiProgrammati(
     adesso: Long,
     orizzonteMinuti: Int = 90,
     mezzi: List<MezzoRT> = emptyList(),
+    fermataId: String? = null,
 ): List<PassaggioLinea> {
+    // le fermate di linea e direzione, per stimare dal GPS l'arrivo dei bus senza previsione
+    val percorsi = HashMap<Pair<String, Int>, List<Fermata>>()
     val utili = partenze.filter { p ->
         !p.cancellata && (p.orario / 1000 - adesso) in -30..(orizzonteMinuti * 60L)
     }
@@ -293,14 +298,25 @@ fun passaggiProgrammati(
             ?: p.linea
         // per le altre reti la corsa col prefisso dell'app ("C:..."), come nei loro feed GPS
         val corsa = locale ?: corsaApp(p.corsaId)?.takeIf { Rete.di(it) != Rete.ROMA } ?: p.corsaId
-        val gps = mezzoDellaCorsa(mezzi, corsa) != null
+        val mezzo = mezzoDellaCorsa(mezzi, corsa)
+        val gps = mezzo != null
         val tracciato = p.tempoReale || gps
+        val direzione = dati?.direzione ?: p.direzione
+        // visto dal GPS ma senza previsione: l'arrivo si stima dalla sua posizione
+        val stima = if (mezzo != null && !p.tempoReale && fermataId != null && orario != null && direzione != null) {
+            val percorso = percorsi.getOrPut(lineaId to direzione) { orario.fermateDelPercorso(lineaId, direzione) }
+            stimaArrivoGps(mezzo, percorso, fermataId, adesso, programmato = p.orario / 1000)
+        } else {
+            null
+        }
         PassaggioLinea(
             lineaId = lineaId,
             nomeLinea = p.linea.takeIf { orario?.linea(lineaId) == null },
-            direzione = dati?.direzione ?: p.direzione,
+            direzione = direzione,
             capolinea = dati?.capolinea?.takeIf { it.isNotEmpty() } ?: p.capolinea,
-            passaggio = Passaggio(p.orario / 1000, corsa, tracciato, gps = gps, idTransitous = p.corsaId.ifEmpty { null }),
+            passaggio = Passaggio(
+                stima ?: (p.orario / 1000), corsa, tracciato, gps = gps, idTransitous = p.corsaId.ifEmpty { null }, stimaGps = stima != null,
+            ),
         )
     }
 }
