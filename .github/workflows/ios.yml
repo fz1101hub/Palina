@@ -392,7 +392,14 @@ jobs:
           # da main accanto agli APK, nella release "ultima"; dagli altri rami in "ios-prova"
           # (main e il ramo di sviluppo non scrivono piu' nella stessa release)
           if [ "$GITHUB_REF_NAME" = "main" ]; then
-            if gh release view ultima > /dev/null 2>&1; then gh release upload ultima /tmp/ipa/PalinaRoma-iOS.ipa --clobber; fi
+            if gh release view ultima > /dev/null 2>&1; then
+              gh release upload ultima /tmp/ipa/PalinaRoma-iOS.ipa --clobber
+              # la sorgente di AltStore (per aggiornare dall'iPhone e per l'avviso "E' uscita Palina ...")
+              versione=$(grep -m1 -oE 'MARKETING_VERSION: "[^"]+"' ios/project.yml | cut -d'"' -f2)
+              build=$(grep -m1 -oE 'CURRENT_PROJECT_VERSION: "[^"]+"' ios/project.yml | cut -d'"' -f2)
+              python3 strumenti/sorgente_altstore.py /tmp/ipa/PalinaRoma-iOS.ipa "$versione" "$build" "$GITHUB_REPOSITORY" /tmp/altstore.json
+              gh release upload ultima /tmp/altstore.json --clobber
+            fi
             exit 0
           fi
           gh release view ios-prova > /dev/null 2>&1 || gh release create ios-prova --prerelease --target "$GITHUB_SHA" \

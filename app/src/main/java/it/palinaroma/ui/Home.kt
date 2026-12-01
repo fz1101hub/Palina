@@ -2,6 +2,11 @@
 
 package it.palinaroma.ui
 
+import android.net.Uri
+import android.content.Intent
+import it.palinaroma.dati.TestiVersione
+import it.palinaroma.dati.AvvisoVersione
+import it.palinaroma.dati.NuovaVersione
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -356,6 +361,7 @@ private fun Tabellone(
     val preferiteOrdinate: List<Pair<Fermata, Double?>> = ordine.ordinate
     // la fermata che di solito apri a quest'ora (si riguarda ogni minuto), come sull'iPhone
     val abitudini by Archivio.abitudini.collectAsStateWithLifecycle()
+    val nuovaVersione by NuovaVersione.avviso.collectAsStateWithLifecycle()
     val minuto = adessoMs / 60_000
     val idAbituale = remember(abitudini, inEvidenza, minuto) {
         fermataAbituale(abitudini, adessoMs, setOfNotNull(inEvidenza?.first?.id))
@@ -435,6 +441,11 @@ private fun Tabellone(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
+        }
+
+        // "E' uscita Palina 0.30" (APK installato a mano)
+        nuovaVersione?.let { v ->
+            item(key = "versione-" + v.codice) { SchedaNuovaVersione(v, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
         }
 
         // la notte: la metro chiude, poi i notturni
@@ -907,6 +918,30 @@ private fun SchedaCondivisione(c: RiquadroCondivisione, modifier: Modifier = Mod
                 }
             }
             Text(c.fonti, style = MaterialTheme.typography.labelSmall, color = Secondario)
+        }
+    }
+}
+
+/** La nuova versione: scarica l'APK (dal browser) o chiudi l'avviso fino alla prossima. */
+@Composable
+private fun SchedaNuovaVersione(v: AvvisoVersione, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(AccentoFondo, RoundedCornerShape(16.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .testTag("nuova-versione"),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(v.titolo, fontWeight = FontWeight.Bold, color = Testo)
+        Text(v.testo, style = MaterialTheme.typography.bodyMedium, color = Testo)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(
+                onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(v.indirizzo))) } },
+                colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro),
+            ) { Text(v.azione, fontWeight = FontWeight.Bold) }
+            TextButton(onClick = { NuovaVersione.chiudi(context) }) { Text(TestiVersione.CHIUDI, color = Secondario) }
         }
     }
 }

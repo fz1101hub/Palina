@@ -340,6 +340,13 @@ jobs:
           gh release edit ultima --title "Ultima versione" --notes "$note" --latest
           gh release upload ultima "$apk" --clobber
           if [ -n "$orologio" ]; then gh release upload ultima "$orologio" --clobber; fi
+          # "E' uscita Palina 0.30": l'app confronta questo numero con il suo (motore, Versione.kt)
+          codice=$(grep -m1 -oE 'versionCode = [0-9]+' app/build.gradle.kts | grep -oE '[0-9]+')
+          nome=$(grep -m1 -oE 'versionName = "[^"]+"' app/build.gradle.kts | cut -d'"' -f2)
+          firmata=$([ -n "${{ needs.compila.outputs.firma }}" ] && echo true || echo false)
+          printf '{"formato":"palina-versione","codice":%s,"nome":"%s","apk":"https://github.com/%s/releases/download/ultima/app-release.apk","firmata":%s,"commit":"%s"}\n' \
+            "$codice" "$nome" "$GITHUB_REPOSITORY" "$firmata" "$GITHUB_SHA" > /tmp/versione.json
+          gh release upload ultima /tmp/versione.json --clobber
           # per Google Play (solo firmati con la chiave personale)
           if [ -n "${{ needs.compila.outputs.firma }}" ]; then
             for aab in $(find /tmp/apk -name "*-release.aab"); do gh release upload ultima "$aab" --clobber; done

@@ -36,6 +36,7 @@ import it.palinaroma.ui.HomeSchermo
 import it.palinaroma.ui.LineaSchermo
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Sincronia
+import it.palinaroma.dati.NuovaVersione
 import it.palinaroma.dati.rispostaQuantoManca
 import it.palinaroma.dati.fermataDaNome
 import it.palinaroma.dati.leggiRichiestaAvvisami
@@ -71,6 +72,8 @@ class MainActivity : ComponentActivity() {
         Archivio.linguaDelSistemaCambiata(this)
         // da una scorciatoia, da un widget o da una notifica
         if (savedInstanceState == null) Richieste.da(intent, this)
+        // "E' uscita Palina 0.30" (per l'APK installato a mano)
+        lifecycleScope.launch { NuovaVersione.controlla(applicationContext) }
         // Google Drive (se collegato): all'apertura, al ritorno in Palina e ogni minuto
         // (si controlla solo l'elenco dei file: si scarica e si scrive solo cio' che cambia)
         lifecycleScope.launch {

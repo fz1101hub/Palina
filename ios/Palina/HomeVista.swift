@@ -19,6 +19,7 @@ struct HomeVista: View {
     /** Il tragitto a cui si sta dando un nome. */
     @State private var promemoriaAperto: PromemoriaAperto?
     @EnvironmentObject private var promemorie: Promemorie
+    @ObservedObject private var nuovaVersione = NuovaVersione.condivisa
     /** Uno sciopero oggi o nei prossimi giorni (dagli avvisi di Roma Mobilita'). */
     @State private var sciopero: Sciopero?
     @State private var condivisione: RiquadroCondivisione?
@@ -185,6 +186,24 @@ struct HomeVista: View {
         }
         if let sciopero {
             Section { SchedaSciopero(sciopero: sciopero) }
+        }
+        // "E' uscita Palina 0.30" (app installata con AltStore o Sideloadly)
+        if let v = nuovaVersione.avviso {
+            Section {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(v.titolo).bold()
+                    Text(v.testo).font(.footnote)
+                    HStack(spacing: 16) {
+                        if let url = URL(string: v.indirizzo) {
+                            Link(v.azione, destination: url).buttonStyle(.borderedProminent)
+                        }
+                        Button(TestiVersione.shared.CHIUDI) { nuovaVersione.chiudi() }
+                            .buttonStyle(.borderless)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityIdentifier("nuova-versione")
+            }
         }
         // la notte: la metro chiude, poi i notturni
         if let notte = stato?.notte {

@@ -78,6 +78,8 @@ struct PalinaApp: App {
                     }
                 }
                 .task { await seguito.ciclo() }
+                // "E' uscita Palina 0.30": al massimo un controllo al giorno
+                .task { await NuovaVersione.condivisa.controlla() }
                 // Google Drive (se collegato): all'apertura, al ritorno in Palina e ogni minuto
                 // (si controlla solo l'elenco dei file: si scarica e si scrive solo cio' che cambia)
                 .task(id: fase) {
