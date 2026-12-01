@@ -48,7 +48,10 @@ class MotoreHome(private val orario: Orario) {
             vicine.mapNotNull { trovate[it.id] }
         }
         val idTempoReale = (ordine.ordinate.map { it.first.id } + vicine.map { it.id }).distinct()
-        arrivi = caricatore.aggiorna(orario, fermateComplete(ordine.ordinate.map { it.first }, fermateVicine), idTempoReale, arrivi)
+        // senza il tempo reale di Roma Mobilita' (nel browser) le vicine di Roma piu' vicine
+        // si chiedono a Transitous e all'orario, come le preferite
+        val vicineRoma = if (Collegamento.http.puoLeggere(TempoReale.URL_CORSE)) 0 else 5
+        arrivi = caricatore.aggiorna(orario, fermateComplete(ordine.ordinate.map { it.first }, fermateVicine, vicineRoma), idTempoReale, arrivi)
         stato(vicine)
     }
 

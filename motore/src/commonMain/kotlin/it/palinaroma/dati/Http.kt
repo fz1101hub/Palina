@@ -14,8 +14,8 @@ enum class Attesa { BREVE, MEDIA, LUNGA }
 
 /**
  * Chi fa le richieste HTTP: OkHttp su Android, NSURLSession su iPhone e Apple
- * Watch. Lancia un'eccezione se la rete non risponde; i codici di errore HTTP
- * arrivano nella risposta.
+ * Watch, fetch nel browser. Lancia un'eccezione se la rete non risponde; i
+ * codici di errore HTTP arrivano nella risposta.
  */
 interface Http {
     suspend fun richiedi(
@@ -25,6 +25,9 @@ interface Http {
         corpo: ByteArray? = null,
         tipoCorpo: String? = null,
     ): RispostaHttp
+
+    /** Falso se da qui [url] non si puo' proprio leggere (nel browser: le fonti che non lo permettono). */
+    fun puoLeggere(url: String): Boolean = true
 }
 
 /** Rete, nome dell'app e thread per i dati: li sceglie ogni piattaforma all'avvio. */

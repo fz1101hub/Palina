@@ -154,8 +154,9 @@ fun fermateConTempi(voci: List<VoceFermata>, arrivi: ArriviFermate, adesso: Long
     }
 
 /** Le fermate per cui chiedere anche Transitous o ASTRAL: le prime 4 preferite e 3 vicine delle altre reti. */
-fun fermateComplete(preferite: List<Fermata>, vicine: List<Fermata>): List<Fermata> =
-    (preferite.take(4) + vicine.filter { Rete.di(it.id) != Rete.ROMA }.take(3)).distinctBy { it.id }
+fun fermateComplete(preferite: List<Fermata>, vicine: List<Fermata>, vicineRoma: Int = 0): List<Fermata> =
+    (preferite.take(4) + vicine.filter { Rete.di(it.id) != Rete.ROMA }.take(3) + vicine.filter { Rete.di(it.id) == Rete.ROMA }.take(vicineRoma))
+        .distinctBy { it.id }
 
 /** L'avviso sopra i tempi, se la rete non risponde o Roma Mobilita' e' ferma; null se va tutto bene. */
 fun avvisoArrivi(arrivi: ArriviFermate, conRoma: Boolean): String? = when {

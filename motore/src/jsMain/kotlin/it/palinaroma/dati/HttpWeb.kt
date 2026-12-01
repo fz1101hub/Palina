@@ -25,6 +25,8 @@ object HttpWeb : Http {
         "https://github.com/",
     )
 
+    override fun puoLeggere(url: String): Boolean = ponte.isNotEmpty() || senzaCors.none { url.startsWith(it) }
+
     /** Le sole intestazioni che non fanno partire la richiesta di permesso del browser (preflight). */
     private val semplici = setOf("accept", "accept-language", "content-type")
 
@@ -36,7 +38,7 @@ object HttpWeb : Http {
         tipoCorpo: String?,
     ): RispostaHttp {
         val bloccata = senzaCors.any { url.startsWith(it) }
-        if (bloccata && ponte.isEmpty()) throw ErroreRete(tx("Il browser non può leggere questa fonte."))
+        if (!puoLeggere(url)) throw ErroreRete(tx("Il browser non può leggere questa fonte."))
         val indirizzo = if (bloccata) ponte + encodeURIComponent(url) else url
         val testate: dynamic = js("({})")
         intestazioni.filterKeys { it.lowercase() in semplici }.forEach { (k, v) -> testate[k] = v }

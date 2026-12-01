@@ -14,6 +14,7 @@ import kotlinx.coroutines.await
 import kotlinx.coroutines.launch
 import org.khronos.webgl.Uint8Array
 import org.w3c.dom.HTMLElement
+import org.w3c.fetch.Response
 import kotlin.js.Promise
 
 /*
@@ -106,9 +107,33 @@ fun vai(indirizzo: String) {
 private class Versione(val codice: String, val file: Map<String, Dimensioni>)
 private class Dimensioni(val compresso: Int, val db: Int)
 
+/** Dove il browser tiene l'orario (Cache API): resta anche senza rete e senza service worker. */
+private const val CASSETTO = "palina-dati"
+
+private suspend fun cassetto(): dynamic {
+    val caches: dynamic = window.asDynamic().caches
+    if (caches == null) return null
+    return runCatching { caches.open(CASSETTO).unsafeCast<Promise<dynamic>>().await() }.getOrNull()
+}
+
+private suspend fun dallaCopia(indirizzo: String): Response? {
+    val c: dynamic = cassetto()
+    if (c == null) return null
+    return runCatching { c.match(indirizzo).unsafeCast<Promise<Response?>>().await() }.getOrNull()
+}
+
 private suspend fun leggiVersione(): Versione {
+    val indirizzo = "dati/versione.json"
     val init: dynamic = js("({ cache: 'no-cache' })")
-    val risposta = window.fetch("dati/versione.json", init).await()
+    val rete = runCatching { window.fetch(indirizzo, init).await() }.getOrNull()?.takeIf { it.ok }
+    val risposta = if (rete != null) {
+        val c: dynamic = cassetto()
+        if (c != null) runCatching { c.put(indirizzo, rete.clone()).unsafeCast<Promise<Any?>>().await() }
+        rete
+    } else {
+        // senza rete: la versione dell'orario che c'e' gia'
+        dallaCopia(indirizzo) ?: error("versione.json non raggiungibile")
+    }
     val j: dynamic = risposta.json().await()
     val file = HashMap<String, Dimensioni>()
     val elencaChiavi: dynamic = js("Object.keys")
@@ -118,14 +143,28 @@ private suspend fun leggiVersione(): Versione {
 }
 
 /**
- * Scarica un file dell'orario compresso (dati/orario.db.deflate, lo stesso che
- * scarica l'iPhone) e lo decomprime mentre arriva. Il service worker lo tiene:
- * la seconda volta non serve la rete.
+ * Un file dell'orario compresso (dati/orario.db.deflate, lo stesso che scarica
+ * l'iPhone), decompresso mentre arriva. Si scarica una volta per versione: poi
+ * resta nel browser e le versioni vecchie si tolgono.
  */
 private suspend fun scaricaDb(nome: String, versione: Versione, avanza: (Int) -> Unit): Uint8Array {
     val dimensione = versione.file[nome]?.db ?: error("manca $nome")
-    val risposta = window.fetch("dati/$nome.deflate?v=${versione.codice}").await()
-    if (!risposta.ok) error("$nome: ${risposta.status}")
+    val indirizzo = "dati/$nome.deflate?v=${versione.codice}"
+    var salvataggio: Promise<Any?>? = null
+    val risposta = dallaCopia(indirizzo) ?: run {
+        val rete = window.fetch(indirizzo).await()
+        if (!rete.ok) error("$nome: ${rete.status}")
+        val c: dynamic = cassetto()
+        if (c != null) {
+            // le versioni vecchie di questo file non servono piu'
+            runCatching {
+                val chiavi = c.keys().unsafeCast<Promise<Array<dynamic>>>().await()
+                chiavi.filter { (it.url as String).contains("/dati/$nome.deflate") }.forEach { c.delete(it) }
+            }
+            salvataggio = c.put(indirizzo, rete.clone()).unsafeCast<Promise<Any?>>()
+        }
+        rete
+    }
     val corpo: dynamic = risposta.body
     val flusso: dynamic = corpo.pipeThrough(js("new DecompressionStream('deflate-raw')"))
     val lettore: dynamic = flusso.getReader()
@@ -140,5 +179,6 @@ private suspend fun scaricaDb(nome: String, versione: Versione, avanza: (Int) ->
         posizione += arrivati.length
         avanza(arrivati.length)
     }
+    salvataggio?.let { runCatching { it.await() } }
     return if (posizione == dimensione) tutto else tutto.subarray(0, posizione)
 }

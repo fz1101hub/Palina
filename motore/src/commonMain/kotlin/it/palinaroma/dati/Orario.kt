@@ -7,6 +7,9 @@ import kotlin.math.cos
  * telefono), [reti] quello delle altre reti incluso nell'APK (Cotral, Trenitalia),
  * con le stesse tabelle e i codici con il prefisso della rete (vedi [Rete]).
  */
+/** Il pezzo dell'id che segna una banchina di stazione nell'orario di Trenitalia. */
+private const val BANCHINA = ":platform:"
+
 class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
 
     private val basi = listOfNotNull(db, reti)
@@ -139,12 +142,28 @@ class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
                 ).forEach { if (it.id !in risultati) risultati[it.id] = it }
             }
         }
-        return unisciScambi(risultati.values)
+        return unisciScambi(senzaBanchine(risultati.values.map { it to 0.0 }).map { it.first })
     }
 
     /** Fermate entro [raggio] metri, dalla piu' vicina. */
     fun fermateVicine(lat: Double, lon: Double, raggio: Double = 700.0): List<Pair<Fermata, Double>> =
-        basi.flatMap { vicineIn(it, lat, lon, raggio) }.sortedBy { it.second }.take(40)
+        senzaBanchine(basi.flatMap { vicineIn(it, lat, lon, raggio) }.sortedBy { it.second }).take(40)
+
+    /**
+     * Le banchine delle stazioni ("T:08409:platform:3131", senza linee: sono
+     * nell'orario di Trenitalia solo come posti) diventano la loro stazione
+     * ("T:08409", Roma Termini), una volta sola e alla distanza della piu' vicina.
+     */
+    private fun senzaBanchine(fermate: List<Pair<Fermata, Double>>): List<Pair<Fermata, Double>> {
+        if (fermate.none { BANCHINA in it.first.id }) return fermate
+        val stazioni = HashMap<String, Fermata?>()
+        val viste = HashSet<String>()
+        return fermate.mapNotNull { (f, distanza) ->
+            val padre = f.id.substringBefore(BANCHINA, "")
+            val stazione = if (padre.isEmpty()) f else stazioni.getOrPut(padre) { fermata(padre) } ?: f
+            if (viste.add(stazione.id)) stazione to distanza else null
+        }
+    }
 
     /** Come [fermateVicine], ma le fermate di una stazione di scambio diventano una sola. */
     fun fermateVicineUnite(lat: Double, lon: Double, raggio: Double = 700.0): List<Pair<Fermata, Double>> {

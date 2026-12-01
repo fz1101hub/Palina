@@ -1,8 +1,8 @@
 // Palina sul web: il service worker. La pagina e il motore si prendono dalla
 // rete quando c'e' (cosi' gli aggiornamenti arrivano subito) e dalla copia
-// quando manca; l'orario (dati/*.deflate?v=...) si scarica una volta per versione.
+// quando manca. L'orario (dati/) lo tiene la pagina stessa nella cache
+// "palina-dati": qui si usa solo quando manca la rete.
 const NUCLEO = "palina-nucleo";
-const DATI = "palina-dati";
 const FILE = [
   "./", "index.html", "stile.css", "palina.js", "sql-wasm.js", "sql-wasm.wasm",
   "Doto-Black.ttf", "manifest.webmanifest", "icone/icona-192.png",
@@ -25,42 +25,20 @@ self.addEventListener("fetch", (evento) => {
   const url = new URL(richiesta.url);
   // le fonti dei tempi (Transitous...) vanno sempre in rete
   if (url.origin !== self.location.origin) return;
-
-  if (url.pathname.includes("/dati/") && url.pathname.endsWith(".deflate")) {
-    evento.respondWith(orario(richiesta, url));
-    return;
-  }
+  const dati = url.pathname.includes("/dati/");
   evento.respondWith(
     fetch(richiesta)
       .then((risposta) => {
-        if (risposta.ok && !url.pathname.endsWith("versione.json")) {
+        if (risposta.ok && !dati) {
           const copia = risposta.clone();
           caches.open(NUCLEO).then((c) => c.put(richiesta, copia));
-        } else if (risposta.ok) {
-          const copia = risposta.clone();
-          caches.open(DATI).then((c) => c.put(url.pathname, copia));
         }
         return risposta;
       })
       .catch(() =>
-        caches.match(url.pathname.endsWith("versione.json") ? url.pathname : richiesta, { ignoreSearch: true })
-          .then((r) => r || caches.match("./")),
+        caches.match(richiesta, { ignoreSearch: !dati })
+          .then((r) => r || (richiesta.mode === "navigate" ? caches.match("./") : undefined))
+          .then((r) => r || Response.error()),
       ),
   );
 });
-
-/** L'orario: dalla copia se e' la stessa versione, altrimenti dalla rete (e si tolgono le vecchie). */
-async function orario(richiesta, url) {
-  const cassetto = await caches.open(DATI);
-  const salvata = await cassetto.match(richiesta);
-  if (salvata) return salvata;
-  const risposta = await fetch(richiesta);
-  if (risposta.ok) {
-    for (const vecchia of await cassetto.keys()) {
-      const u = new URL(vecchia.url);
-      if (u.pathname === url.pathname && u.search !== url.search) await cassetto.delete(vecchia);
-    }
-    await cassetto.put(richiesta, risposta.clone());
-  }
-  return risposta;
-}
