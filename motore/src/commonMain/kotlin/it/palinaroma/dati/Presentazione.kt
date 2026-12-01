@@ -143,7 +143,7 @@ fun fermateConTempi(voci: List<VoceFermata>, arrivi: ArriviFermate, adesso: Long
         val perVoce = if (presi.isEmpty()) v.perVoce else v.perVoceSenzaLinee + " " +
             presi.joinToString(" ") { a ->
                 val m = minutiAttesa(a.passaggi.first().orario, adesso)
-                if (m < 1) tx("{0} in arrivo.", a.nomeLinea) else tx("{0} tra {1} minuti.", a.nomeLinea, m)
+                if (m < 1) tx("{0} in arrivo.", a.nomeLinea) else txn("{1} tra {0} minuto.", "{1} tra {0} minuti.", m, a.nomeLinea)
             }
         FermataConTempi(
             voce = v,
@@ -153,10 +153,30 @@ fun fermateConTempi(voci: List<VoceFermata>, arrivi: ArriviFermate, adesso: Long
         )
     }
 
-/** Le fermate per cui chiedere anche Transitous o ASTRAL: le prime 4 preferite e 3 vicine delle altre reti. */
-fun fermateComplete(preferite: List<Fermata>, vicine: List<Fermata>, vicineRoma: Int = 0): List<Fermata> =
-    (preferite.take(4) + vicine.filter { Rete.di(it.id) != Rete.ROMA }.take(3) + vicine.filter { Rete.di(it.id) == Rete.ROMA }.take(vicineRoma))
-        .distinctBy { it.id }
+/** Le fermate da chiedere in Home: [complete] anche con Transitous o ASTRAL, le altre col solo tempo reale. */
+class RichiestaHome(val complete: List<Fermata>, val soloTempoReale: List<String>)
+
+/**
+ * Quali fermate chiedere in Home, uguale su Android, iPhone e web ([preferite]
+ * gia' in ordine, [vicine] dalla piu' vicina):
+ * - complete (orario e tempo reale di Transitous, o ASTRAL): le prime 4 preferite,
+ *   tutte le preferite di Cotral e Trenitalia (non hanno altre fonti) e le 3
+ *   vicine piu' vicine delle altre reti;
+ * - senza il feed di Roma Mobilita' ([conFeedRoma] falso, nel browser) anche tutte
+ *   le preferite e le 5 vicine di Roma piu' vicine;
+ * - tutte le preferite e le vicine col tempo reale di Roma Mobilita'.
+ */
+fun richiestaHome(preferite: List<Fermata>, vicine: List<Fermata>, conFeedRoma: Boolean): RichiestaHome {
+    val diRoma = { f: Fermata -> Rete.di(f.id) == Rete.ROMA }
+    val complete = preferite.take(4) +
+        preferite.filterNot(diRoma) +
+        vicine.filterNot(diRoma).take(3) +
+        (if (conFeedRoma) emptyList() else preferite + vicine.filter(diRoma).take(5))
+    return RichiestaHome(
+        complete = complete.distinctBy { it.id },
+        soloTempoReale = (preferite.map { it.id } + vicine.map { it.id }).distinct(),
+    )
+}
 
 /** L'avviso sopra i tempi, se la rete non risponde o Roma Mobilita' e' ferma; null se va tutto bene. */
 fun avvisoArrivi(arrivi: ArriviFermate, conRoma: Boolean): String? = when {
@@ -198,9 +218,20 @@ data class RigaArrivo(
     val perVoce: String,
     /** "ultima corsa", "penultima corsa" o vuoto. */
     val ultima: String = "",
+    /** Il capolinea com'e' nei dati (vuoto se non si sa): per Avvisami, Segui e i promemoria. */
+    val capolineaChiave: String = "",
+    /** La fermata della linea (nelle stazioni unite la banchina della sua rete): per Avvisami e i promemoria. */
+    val fermataLinea: String = "",
 )
 
-fun rigaArrivo(arrivo: Arrivo, adesso: Long, fissata: Boolean = false, stazione: String? = null, ultima: String = ""): RigaArrivo {
+fun rigaArrivo(
+    arrivo: Arrivo,
+    adesso: Long,
+    fissata: Boolean = false,
+    stazione: String? = null,
+    ultima: String = "",
+    fermataLinea: String = "",
+): RigaArrivo {
     val primo = arrivo.passaggi.first()
     val rete = Rete.di(arrivo.lineaId)
     val minuti = minutiAttesa(primo.orario, adesso)
@@ -245,6 +276,8 @@ fun rigaArrivo(arrivo: Arrivo, adesso: Long, fissata: Boolean = false, stazione:
         evidenzia = soppresso || primo.avviso != null,
         perVoce = fraseArrivo(arrivo, adesso) + (if (ultima.isNotEmpty()) " ($ultima)." else ""),
         ultima = ultima,
+        capolineaChiave = arrivo.capolinea,
+        fermataLinea = fermataLinea,
     )
 }
 
@@ -273,13 +306,18 @@ fun tabelloneFermata(
     stazioneDi: (Arrivo) -> String? = { null },
     /** Dalla sera, "ultima corsa" / "penultima corsa" per riga ([ultimeDelleRighe]). */
     ultime: Map<String, String> = emptyMap(),
+    /** La fermata di ogni linea (nelle stazioni unite la sua banchina). */
+    membroDi: (Arrivo) -> String = { fermataId },
 ): TabelloneFermata {
     val adesso = adessoMs / 1000
     val diviso = dividiArrivi(ancoraAttesi(arrivi.perFermata[fermataId].orEmpty(), adesso), fissate)
+    val riga = { a: Arrivo, fissata: Boolean ->
+        rigaArrivo(a, adesso, fissata = fissata, stazione = stazioneDi(a), ultima = ultime[chiaveArrivo(a)].orEmpty(), fermataLinea = membroDi(a))
+    }
     return TabelloneFermata(
-        fissate = diviso.fissate.map { rigaArrivo(it, adesso, fissata = true, stazione = stazioneDi(it), ultima = ultime[chiaveArrivo(it)].orEmpty()) },
+        fissate = diviso.fissate.map { riga(it, true) },
         fissateSenzaPassaggi = diviso.senzaPassaggi.map { nomiLinee[it] ?: it },
-        altre = diviso.altre.map { rigaArrivo(it, adesso, stazione = stazioneDi(it), ultima = ultime[chiaveArrivo(it)].orEmpty()) },
+        altre = diviso.altre.map { riga(it, false) },
         conFissate = fissate.isNotEmpty(),
         suggerimento = if (fissate.isEmpty() && diviso.altre.isNotEmpty()) tx("Tocca la puntina accanto a una linea: resta in cima qui e in Home.") else null,
         avviso = avvisoArrivi(arrivi, Rete.di(fermataId) == Rete.ROMA),

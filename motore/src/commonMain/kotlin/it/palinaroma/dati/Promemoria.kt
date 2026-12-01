@@ -120,6 +120,30 @@ fun promemoriaDaMostrare(elenco: List<Promemoria>, adessoMs: Long, tolleranzaMs:
         adessoMs - alle in -60_000..tolleranzaMs
     }
 
+/**
+ * I promemoria con un'ora scelta in (dalMs, alMs], anche di ieri (la sveglia
+ * delle 23:58 arrivata dopo mezzanotte). La sveglia di Android puo' arrivare in
+ * ritardo e due promemoria vicini non devono ripetersi: chi la usa ricorda fin
+ * dove ha gia' guardato e passa da li' in poi.
+ */
+fun promemoriaTra(elenco: List<Promemoria>, dalMs: Long, alMs: Long): List<Promemoria> {
+    if (alMs <= dalMs) return emptyList()
+    val primo = giornoARoma(dalMs).plus(DatePeriod(days = -1))
+    val ultimo = giornoARoma(alMs)
+    return elenco.filter { p ->
+        if (!p.attivo || p.giorni.isEmpty()) return@filter false
+        var giorno = primo
+        while (giorno <= ultimo) {
+            if (giornoSettimana(giorno) in p.giorni) {
+                val alle = secondiARoma(giorno, p.minuti / 60, p.minuti % 60) * 1000
+                if (alle > dalMs && alle <= alMs) return@filter true
+            }
+            giorno = giorno.plus(DatePeriod(days = 1))
+        }
+        false
+    }
+}
+
 /** Le scelte di "Avvisami" per un promemoria: codice -> etichetta (come nel foglio "Avvisami"). */
 fun sceltePromemoria(): List<Pair<String, String>> = listOf(
     QuandoAvvisare.USCIRE.codice to tx("Ora di uscire"),
@@ -192,17 +216,26 @@ private fun apriPromemoria(p: Promemoria) = if (p.perLinea) "fermata:" + p.ferma
 private fun avvisamiPromemoria(p: Promemoria) =
     if (p.perLinea) "avvisami:" + listOf(p.fermataId, p.lineaId, p.capolinea, p.quando).joinToString("|") else ""
 
-/** "avvisami:70078|64|Stazione S. Pietro|cinque" -> le quattro parti (null se non e' un avviso). */
+/**
+ * "avvisami:70078|64|Stazione S. Pietro|cinque" -> le quattro parti (null se non
+ * e' un avviso). Il capolinea puo' contenere "|" (alcuni di Cotral): e' tutto
+ * quello che sta tra la linea e l'ultima parte.
+ */
 fun leggiRichiestaAvvisami(testo: String): List<String>? {
     if (!testo.startsWith("avvisami:")) return null
     val parti = testo.removePrefix("avvisami:").split("|")
-    return if (parti.size == 4 && parti[0].isNotEmpty() && parti[1].isNotEmpty()) parti else null
+    if (parti.size < 4 || parti[0].isEmpty() || parti[1].isEmpty()) return null
+    return listOf(parti[0], parti[1], parti.subList(2, parti.size - 1).joinToString("|"), parti.last())
 }
 
 /** Il testo quando non si sanno ancora i tempi. */
 private fun testoSenzaTempi(p: Promemoria): String =
     if (p.perLinea) tx("Tocca per vedere quando passa il {0} e attivare l'avviso.", p.nomeLinea)
     else tx("Tocca per sapere quando uscire.")
+
+/** La notifica di [p] senza tempi (la rete non ha risposto in tempo): titolo e tocco come sempre. */
+fun notificaSenzaTempi(p: Promemoria, adessoMs: Long, salvati: List<TragittoSalvato>, nomeFermata: String? = null): NotificaPromemoria =
+    NotificaPromemoria(p.id, adessoMs, titoloPromemoria(p, nomeFermata, salvati), testoSenzaTempi(p), apriPromemoria(p), avvisamiPromemoria(p))
 
 /**
  * La notifica di [p] adesso, con i tempi veri: per una linea quando passa (tempo

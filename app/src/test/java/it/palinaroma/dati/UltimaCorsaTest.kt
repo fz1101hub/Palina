@@ -58,6 +58,26 @@ class UltimaCorsaTest {
         assertEquals("penultima corsa", scritte[chiaveArrivo(il64)])
     }
 
+    @Test
+    fun lineaConPiuCapolineaNellaStessaDirezione() {
+        // la 14 verso Termini e le corse limitate a Porta Maggiore hanno la stessa direzione
+        val t = alle(23, 0) / 1000
+        val rimaste = CorseRimaste(
+            0L,
+            listOf(
+                Arrivo("14", "14", 0, "P.za di Porta Maggiore", listOf(passaggio(t + 120, "lim"))),
+                Arrivo("14", "14", 0, "Termini", listOf(passaggio(t, "a"), passaggio(t + 600, "b"), passaggio(t + 1200, "c"))),
+            ),
+        )
+        // la corsa per Termini delle 23:00 ne ha ancora due dopo: nessuna scritta
+        assertNull(rimaste.per(Arrivo("14", "14", 0, "Termini", listOf(passaggio(t, "a")))))
+        // senza lo stesso codice non si prende la limitata a 2 minuti
+        assertNull(rimaste.per(Arrivo("14", "14", 0, "Termini", listOf(passaggio(t + 60, "x")))))
+        // capolinea scritto diversamente: valgono tutte le corse della direzione, solo per codice
+        assertEquals(UltimaCorsa.ULTIMA, rimaste.per(Arrivo("14", "14", 0, "TERMINI", listOf(passaggio(t + 1200, "c")))))
+        assertNull(rimaste.per(Arrivo("14", "14", 0, "TERMINI", listOf(passaggio(t + 1200, "zz")))))
+    }
+
     private fun tappa(nome: String, fermata: String?) = Tappa(nome, 41.9, 12.5, fermata, null, null, null, null)
 
     private fun tratto(linea: String, partenza: Long, direzione: String, routeId: String = "", direzioneId: Int? = null, corsa: String = "t1") = Tratto(

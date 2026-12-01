@@ -51,3 +51,27 @@ private class RigaIstruzione(private val s: SQLiteStatement) : Riga {
 /** L'orario dai file SQLite inclusi nell'app per iPhone. */
 fun orarioDaFile(roma: String, reti: String?): Orario =
     Orario(BaseIos(roma), reti?.let { BaseIos(it) }).also { it.preparaScambi() }
+
+/**
+ * Come [orarioDaFile], ma null se un file non si apre o non e' un orario (un
+ * file scaricato rovinato): un'eccezione di Kotlin che arriva a Swift chiude l'app.
+ */
+fun orarioDaFileOppureNull(roma: String, reti: String?): Orario? =
+    try {
+        orarioDaFile(roma, reti)
+    } catch (_: Throwable) {
+        null
+    }
+
+/** Quante fermate ha l'orario nel file (per provare quello scaricato): -1 se non si apre. */
+fun fermateNelFile(percorso: String): Int =
+    try {
+        val base = BaseIos(percorso)
+        try {
+            Orario(base).numeroFermate
+        } finally {
+            base.chiudi()
+        }
+    } catch (_: Throwable) {
+        -1
+    }

@@ -7,7 +7,7 @@ package it.palinaroma.dati
  */
 
 /** Il nome, ripulito e accorciato (vuoto = senza nome). */
-fun nomeFermataPulito(nome: String): String = nome.trim().replace(Regex("\\s+"), " ").take(24)
+fun nomeFermataPulito(nome: String): String = primiCaratteri(nome.trim().replace(Regex("\\s+"), " "), 24)
 
 object CodificaNomi {
     fun scrivi(nomi: Map<String, String>): String = ScriviJson.testo(nomi.filterValues { it.isNotBlank() })

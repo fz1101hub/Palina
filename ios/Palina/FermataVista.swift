@@ -103,7 +103,7 @@ struct FermataVista: View {
             Text(tx("Per esempio «Casa» o «Lavoro»: lo vedi in Home e nei widget. Lascia vuoto per toglierlo."))
         }
         .sheet(item: $avvisami) { r in
-            AvvisamiVista(fermataId: fermataId, lineaId: r.lineaId, capolinea: r.capolinea)
+            AvvisamiVista(fermataId: r.fermataId, lineaId: r.lineaId, capolinea: r.capolinea)
                 .presentationDetents([.large])
         }
         .onChange(of: preferiti.fissate) { _, nuove in
@@ -160,7 +160,7 @@ struct FermataVista: View {
             }
             .tint(Tavolozza.oro)
             Button {
-                avvisami = RigaDaAvvisare(lineaId: riga.lineaId, capolinea: riga.capolinea)
+                avvisami = RigaDaAvvisare(riga: riga, fermata: fermataId)
             } label: {
                 Label(tx("Avvisami"), systemImage: "bell")
             }
@@ -168,12 +168,12 @@ struct FermataVista: View {
         }
         .contextMenu {
             Button {
-                avvisami = RigaDaAvvisare(lineaId: riga.lineaId, capolinea: riga.capolinea)
+                avvisami = RigaDaAvvisare(riga: riga, fermata: fermataId)
             } label: {
                 Label(tx("Avvisami per il {0}", riga.nome), systemImage: "bell")
             }
             Button {
-                Task { await seguito.segui(fermataId: fermataId, lineaId: riga.lineaId, capolinea: riga.capolinea) }
+                Task { await seguito.segui(fermataId: riga.fermataLinea.isEmpty ? fermataId : riga.fermataLinea, lineaId: riga.lineaId, capolinea: riga.capolineaChiave) }
             } label: {
                 Label(tx("Segui il {0}: avviso 2 minuti prima", riga.nome), systemImage: "bell.badge")
             }
@@ -187,7 +187,7 @@ struct FermataVista: View {
             if let chiave = motore?.chiaveDaFissare(lineaId: riga.lineaId) { preferiti.alternaFissata(chiave) }
         }
         .accessibilityAction(named: tx("Avvisami per il {0}", riga.nome)) {
-            avvisami = RigaDaAvvisare(lineaId: riga.lineaId, capolinea: riga.capolinea)
+            avvisami = RigaDaAvvisare(riga: riga, fermata: fermataId)
         }
     }
 
@@ -210,11 +210,11 @@ struct FermataVista: View {
                 }
                 // prove: -provaAvvisami YES apre "Avvisami" per la prima linea del tabellone
                 if caricando, Prova.avvisami, let prima = ((tabellone?.fissate ?? []) + (tabellone?.altre ?? [])).first {
-                    avvisami = RigaDaAvvisare(lineaId: prima.lineaId, capolinea: prima.capolinea)
+                    avvisami = RigaDaAvvisare(riga: prima, fermata: fermataId)
                 }
                 // prove: -provaSegui YES segue la prima linea del tabellone
                 if caricando, Prova.segui, let prima = ((tabellone?.fissate ?? []) + (tabellone?.altre ?? [])).first {
-                    await seguito.avvisami(fermataId: fermataId, lineaId: prima.lineaId, capolinea: prima.capolinea, quando: "cinque", scendi: true, blocco: true, posizione: nil)
+                    await seguito.avvisami(fermataId: fermataId, lineaId: prima.lineaId, capolinea: prima.capolineaChiave, quando: "cinque", scendi: true, blocco: true, posizione: nil)
                 }
                 caricando = false
             } else {
@@ -227,9 +227,18 @@ struct FermataVista: View {
 
 /** La riga per cui si apre "Avvisami". */
 struct RigaDaAvvisare: Identifiable {
+    /** La fermata della linea (nelle stazioni unite la sua banchina), come su Android. */
+    let fermataId: String
     let lineaId: String
+    /** Il capolinea com'e' nei dati (vuoto se non si sa), non il testo mostrato. */
     let capolinea: String
-    var id: String { lineaId + "|" + capolinea }
+    var id: String { fermataId + "|" + lineaId + "|" + capolinea }
+
+    init(riga: RigaArrivo, fermata: String) {
+        fermataId = riga.fermataLinea.isEmpty ? fermata : riga.fermataLinea
+        lineaId = riga.lineaId
+        capolinea = riga.capolineaChiave
+    }
 }
 
 /** Una riga del tabellone: linea, direzione, "poi 12 · 25 min" e i minuti (in oro se in tempo reale). */

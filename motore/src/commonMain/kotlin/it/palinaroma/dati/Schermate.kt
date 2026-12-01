@@ -47,11 +47,8 @@ class MotoreHome(private val orario: Orario) {
             val trovate = orario.fermate(vicine.map { it.id })
             vicine.mapNotNull { trovate[it.id] }
         }
-        val idTempoReale = (ordine.ordinate.map { it.first.id } + vicine.map { it.id }).distinct()
-        // senza il tempo reale di Roma Mobilita' (nel browser) le vicine di Roma piu' vicine
-        // si chiedono a Transitous e all'orario, come le preferite
-        val vicineRoma = if (Collegamento.http.puoLeggere(TempoReale.URL_CORSE)) 0 else 5
-        arrivi = caricatore.aggiorna(orario, fermateComplete(ordine.ordinate.map { it.first }, fermateVicine, vicineRoma), idTempoReale, arrivi)
+        val richiesta = richiestaHome(ordine.ordinate.map { it.first }, fermateVicine, Collegamento.http.puoLeggere(TempoReale.URL_CORSE))
+        arrivi = caricatore.aggiorna(orario, richiesta.complete, richiesta.soloTempoReale, arrivi)
         stato(vicine)
     }
 
@@ -97,12 +94,28 @@ class MotoreFermata(private val orario: Orario, private val fermataId: String) {
     /** Nelle stazioni unite i treni si chiedono dalla banchina della loro rete. */
     private val membri: List<String> by lazy { orario.stazioneUnita(fermataId) }
 
+    private val lineePerMembro: Map<String, List<LineaFermata>> by lazy {
+        if (membri.size < 2) emptyMap() else membri.associateWith { orario.lineeAllaFermata(it) }
+    }
+
+    /** La fermata di una linea: nelle stazioni unite la banchina dove passa (come su Android). */
+    private fun membroDi(a: Arrivo): String =
+        if (membri.size < 2) fermataId
+        else membri.firstOrNull { id -> lineePerMembro[id].orEmpty().any { it.linea.id == a.lineaId && it.direzione == a.direzione } }
+            ?: membri.firstOrNull { Rete.di(it) == Rete.di(a.lineaId) }
+            ?: fermataId
+
     /** Il tabellone con i tempi gia' letti, per adesso. */
-    fun tabellone(): TabelloneFermata = tabelloneFermata(
-        fermataId, arrivi, adessoMs(), fissate, nomiLinee,
-        stazioneDi = { a -> membri.firstOrNull { Rete.di(it) == Rete.di(a.lineaId) } ?: fermataId },
-        ultime = ultimeDelleRighe(rimaste, arrivi.perFermata[fermataId].orEmpty()),
-    )
+    fun tabellone(): TabelloneFermata {
+        val adesso = adessoMs()
+        return tabelloneFermata(
+            fermataId, arrivi, adesso, fissate, nomiLinee,
+            stazioneDi = { a -> membri.firstOrNull { Rete.di(it) == Rete.di(a.lineaId) } ?: fermataId },
+            // sulle righe mostrate (senza i bus gia' passati), come su Android
+            ultime = ultimeDelleRighe(rimaste, ancoraAttesi(arrivi.perFermata[fermataId].orEmpty(), adesso / 1000)),
+            membroDi = ::membroDi,
+        )
+    }
 }
 
 /** Una direzione di una linea: "→ Casaletto". */
@@ -202,10 +215,13 @@ class MotoreLinea(
     suspend fun aggiorna(): StatoLinea = withContext(Dispatchers.Main) {
         if (lineaConVetture(lineaId)) {
             try {
-                vetture = leggiVettureLinea(
-                    orario, lineaId, linea?.nome, direzione, perDirezione,
+                val chiesta = direzione
+                val lette = leggiVettureLinea(
+                    orario, lineaId, linea?.nome, chiesta, perDirezione,
                     corsaEvidenziata, fermataEvidenziata, vetture,
                 )
+                // cambiata la direzione nel frattempo: queste sono dell'altra, si aspetta il giro dopo
+                if (chiesta == direzione) vetture = lette
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -330,7 +346,9 @@ fun statoCorsa(corsa: CorsaOrologio, adesso: Long): StatoCorsa = StatoCorsa(
             perVoce = buildString {
                 append(f.nome)
                 if (f.soppressa) append(tx(", fermata soppressa")) else append(tx(", alle {0}", ora))
-                if (ritardo != null) append(tx(", ritardo {0} minuti", ritardo))
+                f.ritardoMinuti?.takeIf { it != 0 }?.let { m ->
+                    append(if (m > 0) txn(", ritardo {0} minuto", ", ritardo {0} minuti", m) else txn(", in anticipo di {0} minuto", ", in anticipo di {0} minuti", -m))
+                }
                 f.binario?.let { append(tx(", binario {0}", it)) }
                 if (i == corsa.qui) append(tx(", la tua stazione"))
             },

@@ -47,3 +47,10 @@ fun testoIstante(millisecondi: Long): String = Instant.fromEpochMilliseconds(mil
 @OptIn(ExperimentalTime::class)
 fun istanteDaTesto(testo: String): Long? =
     runCatching { Instant.parse(testo).toEpochMilliseconds() }.getOrNull()
+
+/** I primi [n] caratteri di [testo] senza spezzare un'emoji o un altro carattere fatto di due unita' (surrogati). */
+fun primiCaratteri(testo: String, n: Int): String {
+    if (testo.length <= n) return testo
+    val fine = if (n > 0 && testo[n - 1].isHighSurrogate()) n - 1 else n
+    return testo.substring(0, fine)
+}

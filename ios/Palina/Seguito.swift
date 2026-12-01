@@ -144,9 +144,13 @@ final class Seguito: NSObject, ObservableObject, UNUserNotificationCenterDelegat
                 } else {
                     nuovo = motore.stato()
                 }
-                if let nuovo {
-                    stato = nuovo
-                    await mostra(nuovo)
+                if nuovo != nil {
+                    // gli avvisi di adesso, con le regole del motore (come su Android): una volta sola
+                    for avviso in motore.avvisiDaMostrare() { avvisaOra(avviso) }
+                }
+                if let aggiornato = nuovo != nil ? (motore.stato() ?? nuovo) : nil {
+                    stato = aggiornato
+                    await mostra(aggiornato)
                 } else {
                     // passato da un minuto, arrivati, o si segue da due ore: finito
                     stato = nil
@@ -209,13 +213,43 @@ final class Seguito: NSObject, ObservableObject, UNUserNotificationCenterDelegat
             }
         }
         programma(id: Self.idAvviso, alle: s.avvisoAlleMs, titolo: s.avvisoTitolo, testo: s.avvisoTesto, ultimo: &avvisoProgrammato)
-        if s.discesaAlleMs > 0 {
-            programma(id: Self.idDiscesa, alle: s.discesaAlleMs, titolo: s.discesaTitolo, testo: s.discesaTesto, ultimo: &discesaProgrammata)
-        }
+        programma(id: Self.idDiscesa, alle: s.discesaAlleMs, titolo: s.discesaTitolo, testo: s.discesaTesto, ultimo: &discesaProgrammata)
     }
 
-    /** Un avviso all'ora [alle]; si sposta se il mezzo ritarda o anticipa di almeno 20 secondi. */
+    /**
+     * Un avviso dovuto adesso (dal motore). Se quello programmato e' gia' scattato
+     * (o sta scattando) l'ha mostrato iOS; altrimenti (il mezzo ha anticipato, o l'ora
+     * era gia' passata quando si e' cominciato) si mostra subito.
+     */
+    private func avvisaOra(_ avviso: AvvisoOra) {
+        let discesa = avviso.id == "scendi"
+        let id = discesa ? Self.idDiscesa : Self.idAvviso
+        let programmato = discesa ? discesaProgrammata : avvisoProgrammato
+        let adessoMs = Int64(Date().timeIntervalSince1970 * 1000)
+        if programmato > 0 && programmato <= adessoMs + 2_000 { return }
+        let centro = UNUserNotificationCenter.current()
+        centro.removePendingNotificationRequests(withIdentifiers: [id])
+        let contenuto = UNMutableNotificationContent()
+        contenuto.title = avviso.titolo
+        contenuto.body = avviso.testo
+        contenuto.sound = .default
+        contenuto.interruptionLevel = .timeSensitive
+        centro.add(UNNotificationRequest(identifier: id, content: contenuto, trigger: nil))
+        if discesa { discesaProgrammata = adessoMs } else { avvisoProgrammato = adessoMs }
+    }
+
+    /**
+     * Un avviso all'ora [alle]; si sposta se il mezzo ritarda o anticipa di almeno
+     * 20 secondi. [alle] 0: non serve piu' (gia' dato, "Sto uscendo"): si toglie.
+     */
     private func programma(id: String, alle: Int64, titolo: String, testo: String, ultimo: inout Int64) {
+        if alle <= 0 {
+            if ultimo > Int64(Date().timeIntervalSince1970 * 1000) {
+                UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [id])
+                ultimo = 0
+            }
+            return
+        }
         let tra = Double(alle) / 1000 - Date().timeIntervalSince1970
         guard tra > 1, abs(alle - ultimo) >= 20_000 else { return }
         ultimo = alle

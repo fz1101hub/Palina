@@ -3,13 +3,11 @@ package it.palinaroma.ponte
 import it.palinaroma.dati.Json
 import it.palinaroma.dati.ScriviJson
 import it.palinaroma.dati.decimali
+import it.palinaroma.dati.oraARoma
+import it.palinaroma.dati.separatoreDecimale
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.txn
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import kotlin.math.roundToInt
-import kotlin.time.ExperimentalTime
-import kotlin.time.Instant
 
 /**
  * Cosa si scambiano telefono e orologio. L'orologio non scarica i dati di Roma
@@ -362,12 +360,11 @@ fun testoPassaggi(riga: RigaOrologio, adesso: Long, quanti: Int = 3): String =
 fun FermataOrologio.primoPassaggio(adesso: Long): Pair<RigaOrologio, Long>? =
     righe.mapNotNull { r -> r.prossimi(adesso).firstOrNull()?.let { r to it } }.minByOrNull { it.second }
 
-/** L'ora di un orario in millisecondi, nel fuso del dispositivo: "14:05". */
-@OptIn(ExperimentalTime::class)
-fun oraBreve(ms: Long): String {
-    val t = Instant.fromEpochMilliseconds(ms).toLocalDateTime(TimeZone.currentSystemDefault())
-    return t.hour.toString().padStart(2, '0') + ":" + t.minute.toString().padStart(2, '0')
-}
+/**
+ * L'ora di un orario in millisecondi: "14:05". E' l'ora di Roma, come in tutto il
+ * resto dell'app (orari e avvisi), anche con il telefono su un altro fuso.
+ */
+fun oraBreve(ms: Long): String = oraARoma(ms)
 
 /** Come si riconosce una riga tra un tabellone e il successivo: la linea (o il suo nome, nei tabelloni vecchi). */
 val RigaOrologio.chiaveLinea: String get() = lineaId.ifEmpty { linea }
@@ -379,9 +376,9 @@ fun TabelloneOrologio.riga(fermataId: String, chiaveLinea: String, capolinea: St
         ?: righe.firstOrNull { it.chiaveLinea == chiaveLinea }
 }
 
-/** "120 m", "1,2 km". */
+/** "120 m", "1,2 km" (in inglese "1.2 km"). */
 fun testoDistanza(metri: Int): String =
-    if (metri < 1000) "$metri m" else decimali(metri / 1000.0, 1, ',') + " km"
+    if (metri < 1000) "$metri m" else decimali(metri / 1000.0, 1, separatoreDecimale()) + " km"
 
 /** Un tabellone di esempio, per le prove e le anteprime. [adesso] in secondi. */
 fun tabelloneDiEsempio(adesso: Long): TabelloneOrologio = TabelloneOrologio(

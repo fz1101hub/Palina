@@ -35,7 +35,16 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 class ServizioOrologio : WearableListenerService() {
     override fun onMessageReceived(evento: MessageEvent) {
-        // qui siamo gia' fuori dal thread principale: si puo' aspettare il calcolo
+        // qui siamo gia' fuori dal thread principale: si puo' aspettare il calcolo. Un errore
+        // (per esempio l'orario chiuso perche' appena aggiornato) non deve far chiudere l'app
+        try {
+            rispondi(evento)
+        } catch (e: Exception) {
+            android.util.Log.w("ServizioOrologio", "Richiesta dell'orologio non riuscita", e)
+        }
+    }
+
+    private fun rispondi(evento: MessageEvent) {
         when (evento.path) {
             Ponte.RICHIESTA -> runBlocking {
                 val seguite = RichiestaOrologio.leggi(evento.data)
@@ -78,13 +87,16 @@ suspend fun tabelloneOrologio(
     seguite: List<LineaSeguita> = emptyList(),
 ): TabelloneOrologio? {
     val orario = withTimeoutOrNull(20_000) { Archivio.orario.filterNotNull().first() } ?: return null
-    val posizione = ultimaPosizioneNota()
-        ?: if (haPermessoPosizione(context)) runCatching { posizioneAttuale(context, 5_000) }.getOrNull() else null
+    // in sottofondo Android non da' la posizione nuova: prima quella che si conosce, poi quella
+    // ricordata dall'app (come i widget), solo alla fine si prova a chiederla
+    val qui = ultimaPosizioneNota()?.let { Punto(it.latitude, it.longitude) }
+        ?: Archivio.posizioneRicordata()
+        ?: if (haPermessoPosizione(context)) runCatching { posizioneAttuale(context, 5_000) }.getOrNull()?.let { Punto(it.latitude, it.longitude) } else null
     return calcolaTabelloneOrologio(
         orario,
         Archivio.preferiti.value,
         Archivio.fissate.value,
-        posizione?.let { Punto(it.latitude, it.longitude) },
+        qui,
         adessoMs,
         seguite,
         nomi = Archivio.nomi.value,

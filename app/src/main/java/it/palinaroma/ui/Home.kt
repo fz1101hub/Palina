@@ -88,6 +88,7 @@ import it.palinaroma.dati.tx
 import it.palinaroma.dati.Arrivo
 import it.palinaroma.dati.ArriviFermate
 import it.palinaroma.dati.CaricatoreArrivi
+import it.palinaroma.dati.richiestaHome
 import it.palinaroma.dati.Fermata
 import it.palinaroma.dati.Linea
 import it.palinaroma.dati.Orario
@@ -118,12 +119,6 @@ private fun Orario.conLinee(fermata: Fermata, distanza: Double?) =
 
 /** Spazio in fondo agli elenchi, perche' il pulsante tx("Come arrivo…") non copra le ultime righe. */
 private val SOTTO_IL_PULSANTE = PaddingValues(bottom = 96.dp)
-
-/** Le preferite con i passaggi completi (tempo reale e orario di Transitous): le altre solo tempo reale. */
-private const val PREFERITE_COMPLETE = 4
-
-/** Le fermate vicine di Cotral e Trenitalia con i passaggi (non sono nel tempo reale di Roma Mobilita'). */
-private const val VICINE_ALTRE_RETI = 3
 
 @Composable
 fun HomeSchermo(
@@ -294,11 +289,15 @@ private fun Tabellone(
     val avvisoInCorso by Avvisatore.stato.collectAsStateWithLifecycle()
     val salvati by Archivio.salvati.collectAsStateWithLifecycle()
     val partenze by Archivio.partenze.collectAsStateWithLifecycle()
-    // le partenze dei tragitti salvati: ogni minuto si guarda se servono di nuove (al massimo ogni 2 minuti)
+    // le partenze dei tragitti salvati: ogni minuto si guarda se servono di nuove (al massimo ogni 2 minuti),
+    // solo mentre la Home si vede (a schermo spento, con un "Avvisami" in corso, niente rete inutile)
+    val cicloVita = LocalLifecycleOwner.current
     LaunchedEffect(salvati) {
-        while (true) {
-            salvati.forEach { t -> runCatching { Archivio.aggiornaPartenze(t) } }
-            delay(60_000)
+        cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                salvati.forEach { t -> seRiesce { Archivio.aggiornaPartenze(t) } }
+                delay(60_000)
+            }
         }
     }
     val apriSalvato: (Luogo, Luogo) -> Unit = { da, a ->
@@ -310,9 +309,11 @@ private fun Tabellone(
     val nomi by Archivio.nomi.collectAsStateWithLifecycle()
     // gli scioperi dagli avvisi di Roma Mobilita' (ogni 30 minuti; il feed resta in memoria)
     val sciopero by produceState<Sciopero?>(initialValue = null) {
-        while (true) {
-            value = scioperoInVista()
-            delay(30 * 60_000L)
+        cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                value = scioperoInVista()
+                delay(30 * 60_000L)
+            }
         }
     }
     val chiaviFissate by Archivio.fissate.collectAsStateWithLifecycle()
@@ -323,9 +324,11 @@ private fun Tabellone(
     val condivisione by produceState<RiquadroCondivisione?>(initialValue = null, chiaveQui) {
         val la = vicino.lat ?: return@produceState
         val lo = vicino.lon ?: return@produceState
-        while (true) {
-            value = seRiesce { condivisioneVicino(la, lo) } ?: value
-            delay(120_000L)
+        cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                value = seRiesce { condivisioneVicino(la, lo) } ?: value
+                delay(120_000L)
+            }
         }
     }
     var riprova by remember { mutableIntStateOf(0) }
@@ -347,12 +350,14 @@ private fun Tabellone(
     val ordine = remember(fermatePreferite, lat, lon) { ordinaPreferite(fermatePreferite, lat, lon) }
     val inEvidenza = ordine.evidenza
     val preferiteOrdinate: List<Pair<Fermata, Double?>> = ordine.ordinate
-    val idVicine = vicino.fermate.map { it.fermata.id }
-    val vicineAltreReti = vicino.fermate.map { it.fermata }.filter { Rete.di(it.id) != Rete.ROMA }.take(VICINE_ALTRE_RETI)
+    // quali fermate chiedere (preferite e vicine): la regola e' nel motore, uguale sull'iPhone
+    val richiesta = remember(preferiteOrdinate, vicino.fermate) {
+        richiestaHome(preferiteOrdinate.map { it.first }, vicino.fermate.map { it.fermata }, conFeedRoma = true)
+    }
     val arrivi = rememberArriviHome(
         orario,
-        complete = (preferiteOrdinate.take(PREFERITE_COMPLETE).map { it.first } + vicineAltreReti).distinctBy { it.id },
-        soloTempoReale = idVicine,
+        complete = richiesta.complete,
+        soloTempoReale = richiesta.soloTempoReale,
         riprova = riprova,
     )
     val lineePerFermata = remember(vicino.fermate) { vicino.fermate.associate { it.fermata.id to it.linee } }

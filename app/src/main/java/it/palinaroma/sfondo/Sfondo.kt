@@ -17,6 +17,7 @@ import android.os.PersistableBundle
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import it.palinaroma.MainActivity
+import it.palinaroma.Richieste
 import it.palinaroma.R
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.NotificaAvviso
@@ -24,7 +25,8 @@ import it.palinaroma.dati.NotificaPromemoria
 import it.palinaroma.dati.controllaAvvisiPerTe
 import it.palinaroma.dati.leTueLinee
 import it.palinaroma.dati.notificaPromemoria
-import it.palinaroma.dati.promemoriaDaMostrare
+import it.palinaroma.dati.notificaSenzaTempi
+import it.palinaroma.dati.promemoriaTra
 import it.palinaroma.dati.promemoriaValidi
 import it.palinaroma.dati.prossimoPromemoria
 import it.palinaroma.dati.tx
@@ -71,11 +73,19 @@ object Promemorie {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.S || allarmi.canScheduleExactAlarms()
     }
 
+    /** Fin dove si sono gia' guardati i promemoria (la sveglia puo' arrivare in ritardo o in anticipo). */
+    private fun guardatiFino(context: Context): Long =
+        context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).getLong("promemoria_fino", 0L)
+
+    private fun salvaGuardatiFino(context: Context, ms: Long) {
+        context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).edit().putLong("promemoria_fino", ms).apply()
+    }
+
     /** Programma la prossima volta (una sola sveglia per tutti i promemoria). */
     fun programma(context: Context) {
         val allarmi = context.getSystemService(AlarmManager::class.java) ?: return
         val elenco = promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value)
-        val prossima = prossimoPromemoria(elenco, System.currentTimeMillis())
+        val prossima = prossimoPromemoria(elenco, maxOf(System.currentTimeMillis(), guardatiFino(context)))
         val intento = allarme(context)
         if (prossima == null) {
             allarmi.cancel(intento)
@@ -125,7 +135,11 @@ object Promemorie {
                 context, n.id.hashCode() + 1,
                 Intent(context, MainActivity::class.java)
                     .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                    .putExtra(MainActivity.APRI, n.avvisami),
+                    .putExtra(MainActivity.APRI, n.avvisami)
+                    // viene da Palina (le altre app non possono far partire un avviso) e la notifica si toglie
+                    .putExtra(Richieste.CHIAVE, Richieste.chiaveInterna(context))
+                    .putExtra(Richieste.NOTIFICA, "promemoria")
+                    .putExtra(Richieste.NOTIFICA_ID, n.id.hashCode()),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
             b.addAction(NotificationCompat.Action.Builder(null, tx("Avvisami"), avvisa).build())
@@ -138,7 +152,11 @@ object Promemorie {
         withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
         val orario = Archivio.orario.value
         val adesso = System.currentTimeMillis()
-        val daMostrare = promemoriaDaMostrare(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), adesso)
+        // da dove si era arrivati (al massimo un'ora fa: un promemoria di ieri non serve piu')
+        // fino a un minuto da adesso (la sveglia puo' arrivare un po' prima): ognuno una volta
+        val fino = adesso + 60_000
+        val dal = maxOf(guardatiFino(context), adesso - 60 * 60_000)
+        val daMostrare = promemoriaTra(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), dal, fino)
         if (orario != null) {
             for (p in daMostrare) {
                 val n = withTimeoutOrNull(25_000) {
@@ -146,8 +164,9 @@ object Promemorie {
                         notificaPromemoria(p, orario, Archivio.nomi.value, Archivio.salvati.value, Archivio.posizioneRicordata())
                     }
                 }
-                mostra(context, n ?: NotificaPromemoria(p.id, adesso, p.nomeLinea, tx("Tocca per vedere i tempi."), "fermata:" + p.fermataId, ""))
+                mostra(context, n ?: notificaSenzaTempi(p, adesso, Archivio.salvati.value, Archivio.nomi.value[p.fermataId]))
             }
+            salvaGuardatiFino(context, fino)
         }
         programma(context)
     }
@@ -228,6 +247,9 @@ object AvvisiLinee {
 
     suspend fun esegui(context: Context) {
         if (!Archivio.avvisiLinee.value) return
+        // senza il permesso per le notifiche non si legge niente (e niente diventa "gia' visto"):
+        // gli avvisi arriveranno quando il permesso c'e'
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
         val orario = Archivio.orario.value
         val tue = withContext(Dispatchers.IO) {

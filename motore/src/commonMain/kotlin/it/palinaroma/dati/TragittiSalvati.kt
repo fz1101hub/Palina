@@ -57,7 +57,7 @@ fun tragittoGiaSalvato(elenco: List<TragittoSalvato>, partenza: Luogo?, arrivo: 
 
 /** Aggiunge (in cima) il tragitto; se c'era gia' ne cambia solo il nome. Al massimo 8. */
 fun aggiungiTragittoSalvato(elenco: List<TragittoSalvato>, partenza: Luogo, arrivo: Luogo, nome: String, id: String): List<TragittoSalvato> {
-    val nomeFinale = nome.trim().ifEmpty { nomeTragittoSalvato(partenza, arrivo) }.take(40)
+    val nomeFinale = primiCaratteri(nome.trim().ifEmpty { nomeTragittoSalvato(partenza, arrivo) }, 40)
     val esistente = tragittoGiaSalvato(elenco, partenza, arrivo)
     if (esistente != null) return elenco.map { if (it.id == esistente.id) it.copy(nome = nomeFinale) else it }
     return (listOf(TragittoSalvato(id, nomeFinale, partenza, arrivo)) + elenco).take(8)
@@ -67,7 +67,7 @@ fun rimuoviTragittoSalvato(elenco: List<TragittoSalvato>, id: String): List<Trag
 
 /** Il tragitto [id] con il nome [nome] (vuoto: il nome dai due luoghi). */
 fun rinominaTragittoSalvato(elenco: List<TragittoSalvato>, id: String, nome: String): List<TragittoSalvato> =
-    elenco.map { if (it.id == id) it.copy(nome = nome.trim().ifEmpty { nomeTragittoSalvato(it.partenza, it.arrivo) }.take(40)) else it }
+    elenco.map { if (it.id == id) it.copy(nome = primiCaratteri(nome.trim().ifEmpty { nomeTragittoSalvato(it.partenza, it.arrivo) }, 40)) else it }
 
 /** Il ritorno: stessi luoghi al contrario (solo se la partenza non e' "La mia posizione"). */
 fun tragittoDiRitorno(t: TragittoSalvato): Pair<Luogo, Luogo>? =

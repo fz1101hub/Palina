@@ -103,11 +103,18 @@ class MotoreTragitti(private val orario: Orario) {
         return chiave() != chiaveUltima || adessoMs() - r.calcolatoAlle >= 120_000
     }
 
+    /**
+     * Ogni ricerca ha il suo numero: una ricerca vecchia che finisce dopo una nuova
+     * (da Swift la cancellazione non arriva fino a qui) non scrive i suoi risultati.
+     */
+    private var generazione = 0
+
     /** Cerca i tragitti; [lat] e [lon] sono la posizione (NaN se non la si conosce). */
     suspend fun cerca(lat: Double, lon: Double): StatoTragitti = withContext(Dispatchers.Main) {
         val daScelto = da
         val aScelto = a
         if (daScelto == null || aScelto == null) return@withContext stato()
+        val mia = ++generazione
         chiaveUltima = chiave()
         inCorso = true
         val qui = Luogo(tx("La mia posizione"), "", lat, lon, TipoLuogo.POSIZIONE)
@@ -117,6 +124,7 @@ class MotoreTragitti(private val orario: Orario) {
         ultime = emptyMap()
         condivisione = emptyMap()
         val r = cercaTragitti(partenza, arrivo, ist, quando == 2)
+        if (mia != generazione) return@withContext stato()
         risultato = r
         if (r.errore == null && partenza != null && arrivo != null) richiesta = Richiesta(partenza, arrivo, ist, quando == 2)
         inCorso = false
@@ -128,9 +136,12 @@ class MotoreTragitti(private val orario: Orario) {
         val r = risultato
         val q = richiesta
         if (r == null || q == null || r.errore != null) return@withContext stato()
+        val mia = generazione
         caricandoAltri = true
-        risultato = altriTragitti(r, q.da, q.a, q.istante, q.arrivaEntro, dopo)
+        val altri = altriTragitti(r, q.da, q.a, q.istante, q.arrivaEntro, dopo)
         caricandoAltri = false
+        // nel frattempo e' partita un'altra ricerca: questi sono di quella vecchia
+        if (mia == generazione) risultato = altri
         stato()
     }
 
@@ -295,7 +306,7 @@ class MotoreTragitti(private val orario: Orario) {
 
     /** Le fermate preferite come luoghi, per nome. */
     fun preferite(ids: Set<String>): List<Luogo> =
-        orario.fermate(ids.toList()).values.sortedBy { it.nome }.map { luogoDaFermata(it) }
+        orario.fermate(ids.toList()).values.sortedWith(compareBy({ it.nome }, { it.id })).map { luogoDaFermata(it) }
 
     /** I luoghi recenti salvati (uno per riga, come su Android). */
     fun recenti(salvati: String): List<Luogo> = salvati.lines().mapNotNull { luogoDaRiga(it) }

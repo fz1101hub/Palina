@@ -19,6 +19,9 @@ private val FUSO_ROMA = TimeZone.of("Europe/Rome")
 fun giornoARoma(millisecondi: Long): LocalDate =
     Instant.fromEpochMilliseconds(millisecondi).toLocalDateTime(FUSO_ROMA).date
 
+/** Il giorno dopo quello di Roma nell'istante [millisecondi] (anche nei giorni di 23 o 25 ore). */
+fun domaniARoma(millisecondi: Long): LocalDate = giornoARoma(millisecondi).plus(DatePeriod(days = 1))
+
 /** I secondi dal 1970 dell'ora [ore]:[minuti] di Roma nel [giorno] (piu' [giorniDopo]). */
 @OptIn(ExperimentalTime::class)
 fun secondiARoma(giorno: LocalDate, ore: Int, minuti: Int, giorniDopo: Int = 0): Long {

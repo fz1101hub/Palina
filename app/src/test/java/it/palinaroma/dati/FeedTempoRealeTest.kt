@@ -319,4 +319,17 @@ class FeedTempoRealeTest {
         }
         assertEquals("senza rete", errore?.message)
     }
+
+    @Test
+    fun unaCorsaCheIlFeedNonMostraNonRestaDaOrario() {
+        // il feed conosce la corsa X1 ma non la mostra (gia' passata, cancellata o che salta
+        // la fermata): Transitous non deve farla sembrare ancora in arrivo
+        fun p(corsa: String, secondi: Long) =
+            PassaggioLinea("64", null, 0, "Termini", Passaggio(t0 + secondi, corsa, tracciato = false))
+        val programmati = listOf(p("20261109_08:00_it-Lazio-Rome_X1", 120), p("20261109_08:10_it-Lazio-Rome_X2", 600))
+        val uniti = uniscPassaggi(emptyList(), programmati, nelFeed = setOf("X1"))
+        assertEquals(listOf("20261109_08:10_it-Lazio-Rome_X2"), uniti.map { it.passaggio.corsaId })
+        assertTrue("T714A" in corseDelFeed(FeedTempoReale.corse(corse), "70243"))
+        assertTrue(corseDelFeed(FeedTempoReale.corse(corse), "99999").isEmpty())
+    }
 }

@@ -77,7 +77,12 @@ fun mezziGbfs(json: String, operatore: String, tipi: Map<String, TipoMezzoCondiv
             lat = lat,
             lon = lon,
             autonomia = v.numero("current_range_meters")?.toInt(),
-            apri = uri?.testo("android") ?: uri?.testo("ios") ?: uri?.testo("web"),
+            // il collegamento per il sistema su cui gira l'app (quello per Android non va sull'iPhone)
+            apri = when (Collegamento.sistema) {
+                Sistema.IOS -> uri?.testo("ios") ?: uri?.testo("web")
+                Sistema.WEB -> uri?.testo("web")
+                Sistema.ANDROID -> uri?.testo("android") ?: uri?.testo("web")
+            },
         )
     }
 }
@@ -100,8 +105,10 @@ private suspend fun mezziDi(fonte: FonteCondivisione, adessoMs: Long): List<Mezz
     chiaveCondivisione.withLock { memoriaMezzi[fonte.nome] }?.let { if (adessoMs - it.quando < 120_000) return it.mezzi }
     val feed = chiaveCondivisione.withLock { memoriaFeed[fonte.nome] } ?: withContext(Dispatchers.Default) { feedGbfs(scaricaTesto(fonte.url)) }
         .also { f -> chiaveCondivisione.withLock { memoriaFeed[fonte.nome] = f } }
+    // i tipi si tengono solo se letti (un errore passeggero non fa diventare tutto "monopattino"
+    // per tutta la sessione); se non si leggono, l'operatore per ora resta fuori
     val tipi = chiaveCondivisione.withLock { memoriaTipi[fonte.nome] }
-        ?: (feed["vehicle_types"]?.let { url -> runCatching { withContext(Dispatchers.Default) { tipiGbfs(scaricaTesto(url)) } }.getOrNull() } ?: emptyMap())
+        ?: (feed["vehicle_types"]?.let { url -> withContext(Dispatchers.Default) { tipiGbfs(scaricaTesto(url)) } } ?: emptyMap())
             .also { t -> chiaveCondivisione.withLock { memoriaTipi[fonte.nome] = t } }
     val url = feed["vehicle_status"] ?: feed["free_bike_status"] ?: return emptyList()
     val mezzi = withContext(Dispatchers.Default) { mezziGbfs(scaricaTesto(url), fonte.nome, tipi) }

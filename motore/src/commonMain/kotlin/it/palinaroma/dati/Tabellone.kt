@@ -19,7 +19,8 @@ fun arriviFermata(
     val tracciate = mezzi.mapNotNull { it.corsaId.ifEmpty { null } }.toSet()
     val inTempoReale = corse?.let { passaggiTempoReale(it, fermataId, orario, adesso, tracciate = tracciate) }.orEmpty()
     val programmati = partenze?.let { passaggiProgrammati(it, orario, adesso, mezzi = mezzi) }.orEmpty() + treni.orEmpty()
-    return raggruppa(uniscPassaggi(inTempoReale, programmati), orario)
+    val nelFeed = corse?.let { corseDelFeed(it, fermataId) }.orEmpty()
+    return raggruppa(uniscPassaggi(inTempoReale, programmati, nelFeed), orario)
 }
 
 /** La chiave con cui si salva una linea fissata a una fermata. */

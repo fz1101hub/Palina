@@ -87,6 +87,14 @@ abstract class WidgetPalina : AppWidgetProvider() {
     override fun onDeleted(context: Context, ids: IntArray) {
         ids.forEach { Widget.salvaScelta(context, it, null) }
     }
+
+    /** Dopo un ripristino da backup i widget hanno numeri nuovi: le scelte passano a loro. */
+    override fun onRestored(context: Context, vecchi: IntArray, nuovi: IntArray) {
+        val scelte = vecchi.map { Widget.scelta(context, it) }
+        vecchi.forEach { Widget.salvaScelta(context, it, null) }
+        nuovi.forEachIndexed { i, id -> scelte.getOrNull(i)?.takeIf { it.isNotEmpty() }?.let { Widget.salvaScelta(context, id, it) } }
+        Widget.disegnaTutti(context)
+    }
 }
 
 /** Ogni minuto (a schermo acceso) e al tocco di "aggiorna". */
@@ -252,6 +260,9 @@ object Widget {
             context, codice,
             Intent(context, MainActivity::class.java)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                // un indirizzo diverso per ogni destinazione: due widget non si scambiano il tocco
+                // anche se i loro numeri coincidono (1000 + id di uno, 2000 + id dell'altro)
+                .setData(android.net.Uri.parse("palina-widget://" + codice + "/" + android.net.Uri.encode(cosa)))
                 .putExtra(MainActivity.APRI, cosa),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )

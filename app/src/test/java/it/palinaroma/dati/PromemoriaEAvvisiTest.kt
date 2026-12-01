@@ -28,6 +28,11 @@ class PromemoriaEAvvisiTest {
         assertEquals(listOf(il64), promemoriaDaMostrare(listOf(il64), alle(8, 12)))
         assertTrue(promemoriaDaMostrare(listOf(il64), alle(8, 40)).isEmpty())
         assertTrue(promemoriaDaMostrare(listOf(domenica), alle(8, 10)).isEmpty())
+        // da dove si e' guardato l'ultima volta: niente ripetizioni, anche a cavallo della mezzanotte
+        assertEquals(listOf(il64), promemoriaTra(listOf(il64), alle(8, 0), alle(8, 12)))
+        assertTrue(promemoriaTra(listOf(il64), alle(8, 12), alle(8, 30)).isEmpty())
+        val tardi = il64.copy(minuti = 23 * 60 + 58)
+        assertEquals(listOf(tardi), promemoriaTra(listOf(tardi), alle(23, 50), alle(0, 2, 1)))
     }
 
     @Test
@@ -43,6 +48,11 @@ class PromemoriaEAvvisiTest {
         assertEquals(listOf(il64), promemoriaValidi(elenco, emptyList()))
         assertEquals(listOf("70078", "64", "Stazione S. Pietro", "cinque"), leggiRichiestaAvvisami("avvisami:70078|64|Stazione S. Pietro|cinque"))
         assertNull(leggiRichiestaAvvisami("fermata:70078"))
+        // un capolinea di Cotral con "|" dentro
+        assertEquals(
+            listOf("C:1", "C:45", "Priverno · Terminal Bus | Ist. Rossi", "cinque"),
+            leggiRichiestaAvvisami("avvisami:C:1|C:45|Priverno · Terminal Bus | Ist. Rossi|cinque"),
+        )
         assertEquals(setOf(1, 3), promemoriaModificato(il64, listOf(3, 1, 9), 600, "due", true).giorni)
         assertEquals(485, minutiProposti(alle(8, 7)))
     }

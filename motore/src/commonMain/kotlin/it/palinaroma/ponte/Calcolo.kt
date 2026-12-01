@@ -66,7 +66,7 @@ suspend fun calcolaTabelloneOrologio(
         val trovate = orario.fermate(elenco)
         val preferite = elenco.mapNotNull { id -> trovate[id]?.let { f -> orario.fermataUnita(id)?.copy(id = id) ?: f } }
             .map { f -> Triple(f, posizione?.let { distanzaMetri(it.lat, it.lon, f.lat, f.lon) }, true) }
-            .sortedWith(compareBy({ it.second ?: Double.MAX_VALUE }, { it.first.nome }))
+            .sortedWith(compareBy({ it.second ?: Double.MAX_VALUE }, { it.first.nome }, { it.first.id }))
             .take(PREFERITE_OROLOGIO)
         val giaScelte = preferite.flatMap { orario.stazioneUnita(it.first.id) }.toSet()
         val vicine = posizione?.let { p ->

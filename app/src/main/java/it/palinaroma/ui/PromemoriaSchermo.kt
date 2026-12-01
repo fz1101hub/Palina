@@ -71,6 +71,10 @@ import it.palinaroma.dati.testoMinutiDelGiorno
 import it.palinaroma.dati.testoQuandoPromemoria
 import it.palinaroma.dati.tx
 import it.palinaroma.sfondo.Promemorie
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.runtime.LaunchedEffect
 
 /**
  * Il foglio di un promemoria ricorrente: i giorni, l'ora e, per una linea,
@@ -79,6 +83,16 @@ import it.palinaroma.sfondo.Promemorie
 @Composable
 fun FoglioPromemoria(iniziale: Promemoria, titolo: String, esistente: Boolean, chiudi: () -> Unit) {
     val context = LocalContext.current
+    // il permesso per le sveglie esatte si rilegge tornando dalle impostazioni (e la sveglia si rifa')
+    var oraEsatta by remember { mutableStateOf(Promemorie.oraEsatta(context)) }
+    val cicloVita = LocalLifecycleOwner.current
+    LaunchedEffect(cicloVita) {
+        cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            val ora = Promemorie.oraEsatta(context)
+            if (ora && !oraEsatta) Promemorie.programma(context)
+            oraEsatta = ora
+        }
+    }
     var giorni by remember { mutableStateOf(iniziale.giorni) }
     var minuti by remember { mutableStateOf(iniziale.minuti) }
     var quando by remember { mutableStateOf(iniziale.quando) }
@@ -187,7 +201,7 @@ fun FoglioPromemoria(iniziale: Promemoria, titolo: String, esistente: Boolean, c
                     color = Secondario,
                 )
             }
-            if (!Promemorie.oraEsatta(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (!oraEsatta && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 Column(
                     Modifier
                         .fillMaxWidth()

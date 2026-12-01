@@ -304,12 +304,27 @@ fun passaggiProgrammati(
 }
 
 /**
+ * Le corse che il feed di Roma Mobilita' conosce per [fermataId], anche quelle
+ * che non mostra: cancellate, che saltano la fermata, gia' passate o oltre i 90
+ * minuti. Per queste vale il feed, non l'orario di Transitous.
+ */
+fun corseDelFeed(corse: List<CorsaRT>, fermataId: String): Set<String> =
+    corse.filter { c -> c.corsaId.isNotEmpty() && c.fermate.any { stessoCodice(it.fermataId, fermataId) } }
+        .map { it.corsaId }.toSet()
+
+/**
  * Unisce i due elenchi: per le corse presenti in entrambi vale il tempo reale di
  * Roma Mobilita'; si scarta anche un programmato della stessa linea a meno di
- * 90 secondi da un passaggio in tempo reale (la stessa corsa con un altro codice).
+ * 90 secondi da un passaggio in tempo reale (la stessa corsa con un altro codice)
+ * e uno di una corsa che il feed conosce ma non mostra ([nelFeed]: gia' passata,
+ * cancellata o che salta la fermata), che altrimenti sembrerebbe ancora in arrivo.
  */
-fun uniscPassaggi(tempoReale: List<PassaggioLinea>, programmati: List<PassaggioLinea>): List<PassaggioLinea> {
-    val corseRT = tempoReale.map { it.passaggio.corsaId }.toSet()
+fun uniscPassaggi(
+    tempoReale: List<PassaggioLinea>,
+    programmati: List<PassaggioLinea>,
+    nelFeed: Set<String> = emptySet(),
+): List<PassaggioLinea> {
+    val corseRT = tempoReale.map { it.passaggio.corsaId }.toSet() + nelFeed
     val aggiunti = programmati.filter { p ->
         candidatiCorsa(p.passaggio.corsaId).none { it in corseRT } && tempoReale.none { r ->
             r.lineaId == p.lineaId &&

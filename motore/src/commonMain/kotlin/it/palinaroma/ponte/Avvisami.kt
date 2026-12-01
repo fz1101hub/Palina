@@ -149,7 +149,10 @@ data class StatoSegui(
     val testo: String,
     /** "tempo reale" o "da orario". */
     val fonte: String,
-    /** Il primo avviso (uscire, o il mezzo vicino): quando (millisecondi), titolo e testo. */
+    /**
+     * Il primo avviso (uscire, o il mezzo vicino): quando (millisecondi), titolo e
+     * testo. 0 se non va (piu') dato: l'iPhone allora toglie quello programmato.
+     */
     val avvisoAlleMs: Long,
     val avvisoTitolo: String,
     val avvisoTesto: String,
@@ -294,7 +297,8 @@ fun statoSegui(s: Seguimento, adesso: Long, fermateMancanti: Int?): StatoSegui {
         titolo = titoloSegui(s),
         testo = if (discesa != null || fase == "scegli") "${s.linea} · $titoloScheda" else testoSegui(s, adesso),
         fonte = fonte,
-        avvisoAlleMs = (s.obiettivo - s.anticipo) * 1000,
+        // 0 quando non serve piu': gia' avvisato, "Sto uscendo", o gia' a bordo (allora vale la discesa)
+        avvisoAlleMs = if (s.uscito || s.avvisato || discesa != null) 0L else (s.obiettivo - s.anticipo) * 1000,
         avvisoTitolo = titoloPrimoAvviso(avviso),
         avvisoTesto = testoPrimoAvviso(avviso, max(adesso, s.obiettivo - s.anticipo)),
         json = s.testoJson(),
@@ -315,7 +319,7 @@ fun statoSegui(s: Seguimento, adesso: Long, fermateMancanti: Int?): StatoSegui {
         mostraUscito = mostraUscito,
         mostraScegli = mostraScegli,
         mostraFine = mostraFine,
-        discesaAlleMs = discesa?.let { it.avvisoAlle * 1000 } ?: 0L,
+        discesaAlleMs = discesa?.takeIf { !it.avvisato }?.let { it.avvisoAlle * 1000 } ?: 0L,
         discesaTitolo = tx("Scendi alla prossima"),
         discesaTesto = discesa?.let { tx("{0} · prenota la fermata", it.nome) }.orEmpty(),
         discesa = discesa?.nome,

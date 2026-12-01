@@ -8,6 +8,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.os.PowerManager
 import android.graphics.drawable.Icon
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -238,6 +239,24 @@ class ServizioAvviso : Service() {
     private suspend fun segui() {
         val app = applicationContext
         val gestore = NotificationManagerCompat.from(app)
+        // a schermo spento il telefono si addormenta e le attese si allungano: "Esci ora" e
+        // "Scendi alla prossima" arriverebbero tardi. Il processore resta sveglio mentre si
+        // segue (al massimo due ore: poi Avvisami finisce comunque)
+        val sveglio = (getSystemService(POWER_SERVICE) as? PowerManager)
+            ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "palina:avvisami")
+            ?.apply { setReferenceCounted(false) }
+        runCatching { sveglio?.acquire(2 * 3600_000L) }
+        try {
+            seguiFinche(app, gestore)
+        } finally {
+            runCatching { if (sveglio?.isHeld == true) sveglio.release() }
+        }
+        Avvisatore.pubblica(app, null)
+        chiudi()
+    }
+
+    /** Il ciclo di "Avvisami": tempi ogni 30 secondi, avvisi all'ora giusta; finisce quando non c'e' piu' niente da seguire. */
+    private suspend fun seguiFinche(app: Context, gestore: NotificationManagerCompat) {
         var ultimaRichiesta = 0L
         while (true) {
             val motore = Avvisatore.motore(app) ?: break
@@ -265,8 +284,6 @@ class ServizioAvviso : Service() {
             if (s.fase != dopo.fase) continue
             delay(attesa)
         }
-        Avvisatore.pubblica(app, null)
-        chiudi()
     }
 
     private fun chiudi() {

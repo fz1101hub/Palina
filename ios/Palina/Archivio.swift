@@ -57,8 +57,20 @@ final class Archivio: ObservableObject {
                 await MainActor.run { self.errore = tx("Manca l'orario incluso nell'app.") }
                 return
             }
+            guard let orario = BaseIosKt.orarioDaFileOppureNull(roma: scelta.roma, reti: scelta.reti) else {
+                // un orario scaricato che non si apre: si torna a quello incluso nell'app
+                await MainActor.run {
+                    if !scelta.inclusoRoma || self.memoria.integer(forKey: "reti_scaricato") > 0 {
+                        self.memoria.removeObject(forKey: "orario_scaricato")
+                        self.memoria.removeObject(forKey: "reti_scaricato")
+                        self.apri(controlla: controlla)
+                    } else {
+                        self.errore = tx("Manca l'orario incluso nell'app.")
+                    }
+                }
+                return
+            }
             Self.pulisci(tenendo: [scelta.roma, scelta.reti].compactMap { $0 })
-            let orario = BaseIosKt.orarioDaFile(roma: scelta.roma, reti: scelta.reti)
             await MainActor.run {
                 self.orario = orario
                 self.home = MotoreHome(orario: orario)
@@ -74,7 +86,7 @@ final class Archivio: ObservableObject {
     /** L'orario per i widget quando l'app e' stata avviata in sottofondo (aggiornamento dei widget). */
     nonisolated static func orarioPerSfondo() -> Orario? {
         guard let scelta = scegliFile(memoria: UserDefaults.standard) else { return nil }
-        return BaseIosKt.orarioDaFile(roma: scelta.roma, reti: scelta.reti)
+        return BaseIosKt.orarioDaFileOppureNull(roma: scelta.roma, reti: scelta.reti)
     }
 
     /** I file da aprire: per Roma e per le reti, il piu' nuovo tra incluso e scaricato. */
@@ -182,9 +194,7 @@ final class Archivio: ObservableObject {
             let provvisorio = destinazione.appendingPathExtension("nuovo")
             try database.write(to: provvisorio, options: .atomic)
             // un database che non si apre o quasi vuoto non sostituisce quello buono
-            let prova = BaseIosKt.orarioDaFile(roma: provvisorio.path, reti: nil)
-            let fermate = prova.numeroFermate
-            prova.chiudi()
+            let fermate = BaseIosKt.fermateNelFile(percorso: provvisorio.path)
             guard fermate > 1000 else {
                 try? FileManager.default.removeItem(at: provvisorio)
                 throw ErroreOrario.incompleto

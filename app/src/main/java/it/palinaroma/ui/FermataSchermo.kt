@@ -44,6 +44,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -264,8 +265,9 @@ fun FermataSchermo(
     val visibili = remember(arrivi, adesso) { arrivi?.let { ancoraAttesi(it, adesso) } }
     val diviso = remember(visibili, fissate) { visibili?.let { dividiArrivi(it, fissate) } }
     // "Avvisami" per una riga: fermata (la banchina giusta negli scambi), linea e capolinea
-    var avvisami by remember { mutableStateOf<Triple<String, String, String>?>(null) }
-    var rinominando by remember { mutableStateOf(false) }
+    // (restano aperti anche ruotando il telefono)
+    var avvisami by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    var rinominando by rememberSaveable { mutableStateOf(false) }
     var nuovoPromemoria by remember { mutableStateOf<Promemoria?>(null) }
     val nomi by Archivio.nomi.collectAsStateWithLifecycle()
     val avvisiRoma by produceState(initialValue = emptyList<SchedaAvviso>(), o, fermataId) {
@@ -380,7 +382,7 @@ fun FermataSchermo(
                                 }
                             },
                             fissa = { lineaId -> Archivio.alternaLineaFissata(fermataId, lineaId) },
-                            avvisa = { a -> avvisami = Triple(membroDi(a), a.lineaId, a.capolinea) },
+                            avvisa = { a -> avvisami = listOf(membroDi(a), a.lineaId, a.capolinea) },
                         )
                     }
                     item {

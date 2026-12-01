@@ -153,7 +153,7 @@ fun giornoDellaSettimana(secondi: Long): String {
  */
 fun scioperi(avvisi: List<AvvisoServizio>, adesso: Long, giorni: Int = 3): List<Sciopero> {
     val oggi = giornoARoma(adesso * 1000)
-    val domani = giornoARoma((adesso + 24 * 3600) * 1000)
+    val domani = domaniARoma(adesso * 1000)
     return avvisi.filter { eUnoSciopero(it) }.mapNotNull { a ->
         val inizio = when {
             a.attivo(adesso) -> a.periodi.filter { (i, f) -> (i == 0L || i <= adesso) && (f == 0L || adesso <= f) }.minOfOrNull { it.first }?.takeIf { it > 0 } ?: adesso
@@ -193,10 +193,11 @@ fun titoloSciopero(s: Sciopero): String = when {
  */
 fun notificaSciopero(elenco: List<Sciopero>, visti: Set<String>, adesso: Long): NotificaAvviso? {
     val ora = oraDelGiornoARoma(adesso * 1000)
-    val s = elenco.firstOrNull { (it.domani && ora >= 17) || (it.oggi && ora in 5..10) } ?: return null
-    val id = "sciopero:" + s.id
-    if (id in visti) return null
-    return NotificaAvviso(id, titoloSciopero(s), listOfNotNull(s.titolo, s.fasce).joinToString(" · "), "home")
+    // il primo non ancora notificato (due scioperi la stessa sera: arrivano tutti e due, uno per volta)
+    val s = elenco.firstOrNull {
+        ((it.domani && ora >= 17) || (it.oggi && ora in 5..10)) && "sciopero:" + it.id !in visti
+    } ?: return null
+    return NotificaAvviso("sciopero:" + s.id, titoloSciopero(s), listOfNotNull(s.titolo, s.fasce).joinToString(" · "), "home")
 }
 
 /**

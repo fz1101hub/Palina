@@ -8,7 +8,9 @@ import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeout
 import platform.Foundation.NSData
 import platform.Foundation.NSHTTPURLResponse
 import platform.Foundation.NSMutableURLRequest
@@ -28,7 +30,24 @@ actual val dispatcherDati: CoroutineDispatcher = Dispatchers.IO
 
 /** Le richieste HTTP su iPhone e Apple Watch, con NSURLSession. */
 object HttpApple : Http {
+    /**
+     * Con un limite al tempo totale, come su Android: il limite di NSURLRequest
+     * vale solo per le pause, e una rete lenta ma viva potrebbe durare minuti.
+     */
     override suspend fun richiedi(
+        url: String,
+        intestazioni: Map<String, String>,
+        attesa: Attesa,
+        corpo: ByteArray?,
+        tipoCorpo: String?,
+    ): RispostaHttp =
+        try {
+            withTimeout((secondi(attesa) * 1000).toLong()) { richiediSenzaLimite(url, intestazioni, attesa, corpo, tipoCorpo) }
+        } catch (_: TimeoutCancellationException) {
+            throw ErroreRete(tx("Rete non disponibile"))
+        }
+
+    private suspend fun richiediSenzaLimite(
         url: String,
         intestazioni: Map<String, String>,
         attesa: Attesa,

@@ -62,16 +62,19 @@ fun chiaveArrivo(a: Arrivo): String = a.lineaId + "|" + (a.direzione ?: -1) + "|
  */
 fun CorseRimaste.per(arrivo: Arrivo): UltimaCorsa? {
     val primo = arrivo.passaggi.firstOrNull() ?: return null
-    val gruppo = arrivi.firstOrNull {
-        it.lineaId == arrivo.lineaId && it.direzione == arrivo.direzione &&
-            (arrivo.direzione != null || it.capolinea == arrivo.capolinea)
-    } ?: return null
-    val passaggi = gruppo.passaggi.sortedBy { it.orario }
+    // la stessa linea e direzione puo' avere piu' capolinea (le corse limitate): prima
+    // il gruppo con lo stesso capolinea; se non c'e', tutte le corse della linea in quella
+    // direzione insieme, e allora solo con lo stesso codice di corsa (mai "a 5 minuti",
+    // che potrebbe essere una corsa per un altro capolinea)
+    val stessaLinea = arrivi.filter { it.lineaId == arrivo.lineaId && it.direzione == arrivo.direzione }
+    val stesso = stessaLinea.firstOrNull { it.capolinea == arrivo.capolinea }
+    if (stesso == null && (arrivo.direzione == null || stessaLinea.isEmpty())) return null
+    val passaggi = (stesso?.passaggi ?: stessaLinea.flatMap { it.passaggi }).sortedBy { it.orario }
     var indice = passaggi.indexOfFirst {
         (primo.corsaId.isNotEmpty() && it.corsaId == primo.corsaId) ||
             (primo.idTransitous != null && it.idTransitous == primo.idTransitous)
     }
-    if (indice < 0) {
+    if (indice < 0 && stesso != null) {
         indice = passaggi.withIndex()
             .filter { kotlin.math.abs(it.value.orario - primo.orario) <= 5 * 60 }
             .minByOrNull { kotlin.math.abs(it.value.orario - primo.orario) }?.index ?: -1

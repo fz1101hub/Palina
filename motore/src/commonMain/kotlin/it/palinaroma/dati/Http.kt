@@ -30,9 +30,15 @@ interface Http {
     fun puoLeggere(url: String): Boolean = true
 }
 
+/** Su che cosa gira il motore (per i collegamenti che dipendono dal sistema, come quelli dei noleggi). */
+enum class Sistema { ANDROID, IOS, WEB }
+
 /** Rete, nome dell'app e thread per i dati: li sceglie ogni piattaforma all'avvio. */
 object Collegamento {
     lateinit var http: Http
+
+    /** Il sistema: Android se nessuno lo cambia (iPhone e web lo dicono all'avvio). */
+    var sistema: Sistema = Sistema.ANDROID
 
     /** "PalinaRoma-Android/0.20", "PalinaRoma-iOS/0.1": il contatto e' l'indirizzo del progetto, mai una email. */
     var agenteUtente: String = "PalinaRoma"

@@ -53,6 +53,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -62,7 +65,7 @@ class MainActivity : ComponentActivity() {
         // la lingua dei testi (del motore): quella del telefono o quella scelta in Palina
         Archivio.linguaDelSistemaCambiata(this)
         // da una scorciatoia, da un widget o da una notifica
-        if (savedInstanceState == null) Richieste.da(intent)
+        if (savedInstanceState == null) Richieste.da(intent, this)
         enableEdgeToEdge()
         setContent {
             val aspetto by Archivio.aspetto.collectAsStateWithLifecycle()
@@ -94,7 +97,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        Richieste.da(intent)
+        Richieste.da(intent, this)
     }
 
     override fun onStop() {
@@ -145,9 +148,10 @@ private fun Navigazione() {
         withTimeoutOrNull(30_000) { Archivio.orario.first { it != null } }
         runCatching { Avvisatore.riprendiSeServe(context) }
     }
-    LaunchedEffect(richiesta) {
-        val cosa = richiesta ?: return@LaunchedEffect
-        Richieste.fatta()
+    // il lavoro di una richiesta va avanti anche dopo Richieste.fatta() (che cambia la chiave
+    // dell'effetto e lo fermerebbe alla prima attesa: rete, posizione, orario)
+    val ambitoRichieste = rememberCoroutineScope()
+    suspend fun eseguiRichiesta(cosa: String) {
         when {
             cosa == "home" -> tornaAllaHome()
             cosa == "palina" -> {
@@ -198,7 +202,13 @@ private fun Navigazione() {
                 val parti = leggiRichiestaAvvisami(cosa)
                 if (parti != null) {
                     withTimeoutOrNull(30_000) { Archivio.orario.first { it != null } }
-                    val s = runCatching { Avvisatore.avvia(context, parti[0], parti[1], parti[2], parti[3], scendi = false) }.getOrNull()
+                    val s = try {
+                        Avvisatore.avvia(context, parti[0], parti[1], parti[2], parti[3], scendi = false)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        null
+                    }
                     if (s == null) apriFermata(parti[0])
                 }
             }
@@ -214,6 +224,11 @@ private fun Navigazione() {
                 if (vicina != null) apriFermata(vicina.id)
             }
         }
+    }
+    LaunchedEffect(richiesta) {
+        val cosa = richiesta ?: return@LaunchedEffect
+        Richieste.fatta()
+        ambitoRichieste.launch { eseguiRichiesta(cosa) }
     }
 
     NavHost(

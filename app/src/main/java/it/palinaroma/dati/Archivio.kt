@@ -243,8 +243,9 @@ object Archivio {
             val vecchio = _orario.value
             // le stazioni di scambio si calcolano qui, fuori dal thread dell'interfaccia
             _orario.value = Orario(db, reti).also { it.preparaScambi() }
-            // chiude il vecchio quando le schermate hanno finito di usarlo
-            if (vecchio != null) ambito.launch { delay(10_000); vecchio.chiudi() }
+            // chiude il vecchio quando le schermate hanno finito di usarlo: dopo piu' del tempo della
+            // richiesta piu' lunga che lo puo' avere in mano (rete fino a 45 s, poi il calcolo)
+            if (vecchio != null) ambito.launch { delay(120_000); vecchio.chiudi() }
         } catch (e: Exception) {
             Log.e("Archivio", "Orario non leggibile", e)
             file.delete()

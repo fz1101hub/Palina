@@ -45,6 +45,13 @@ import it.palinaroma.dati.vociPromemoria
 import it.palinaroma.dati.titoloPromemoria
 import it.palinaroma.dati.Promemoria
 import it.palinaroma.dati.tx
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun OrarioSchermo(indietro: () -> Unit) {
@@ -141,6 +148,17 @@ private fun PannelloNotifiche() {
     val nomi by Archivio.nomi.collectAsStateWithLifecycle()
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     var aperto by remember { mutableStateOf<Promemoria?>(null) }
+    val context = LocalContext.current
+    // accendendo gli avvisi si chiede il permesso per le notifiche (Android 13+), come per «Avvisami»
+    val permessoNotifiche = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    val accendiAvvisi: (Boolean) -> Unit = { acceso ->
+        Archivio.impostaAvvisiLinee(acceso)
+        if (acceso && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            permessoNotifiche.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
     aperto?.let { p ->
         FoglioPromemoria(
             iniziale = p,
@@ -161,7 +179,7 @@ private fun PannelloNotifiche() {
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
-                    .toggleable(value = avvisi, onValueChange = { Archivio.impostaAvvisiLinee(it) }, role = Role.Switch)
+                    .toggleable(value = avvisi, onValueChange = accendiAvvisi, role = Role.Switch)
                     .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

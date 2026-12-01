@@ -1,5 +1,6 @@
 package it.palinaroma.dati
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -50,8 +51,16 @@ object Astral {
         return testo
     }
 
+    /** Un elenco vuoto non si tiene: alla prossima richiesta si rilegge. */
     private suspend fun stazioniDi(percorso: String): List<StazioneAstral> =
-        stazioni[percorso] ?: leggiStazioni(chiedi("fermate/$percorso", "{}")).also { stazioni[percorso] = it }
+        stazioni[percorso] ?: leggiStazioni(chiedi("fermate/$percorso", "{}")).also { if (it.isNotEmpty()) stazioni[percorso] = it }
+
+    /** Com'e' andata con un percorso: letto, stazione non sua (o nessun treno), oppure errore. */
+    private sealed interface Esito {
+        class Letti(val passaggi: List<PassaggioLinea>) : Esito
+        object Assente : Esito
+        object Errore : Esito
+    }
 
     /**
      * I treni dei prossimi [orizzonteMinuti] alla stazione [nome], per le linee
@@ -69,20 +78,25 @@ object Astral {
         val risultati = coroutineScope {
             percorsi.map { p ->
                 async {
-                    // null: la stazione non e' di questo percorso (o il nome non si trova), oppure
+                    // Assente: la stazione non e' di questo percorso (o il nome non si trova), oppure
                     // ASTRAL non ha nessun treno per tutto il giorno (di notte, o se qualcosa non va)
-                    runCatching {
-                        val codice = codiceStazione(stazioniDi(p.codice), nome) ?: return@runCatching null
+                    try {
+                        val codice = codiceStazione(stazioniDi(p.codice), nome) ?: return@async Esito.Assente
                         val voci = leggiTransiti(chiedi("transit", "{\"percorso\":\"${p.codice}\",\"fermata\":\"$codice\"}"))
-                        if (voci.isEmpty()) return@runCatching null
-                        passaggiDaTransiti(voci, p, lineeGtfs.getValue(p.linea), adessoMs, orizzonteMinuti)
+                        if (voci.isEmpty()) Esito.Assente
+                        else Esito.Letti(passaggiDaTransiti(voci, p, lineeGtfs.getValue(p.linea), adessoMs, orizzonteMinuti))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        Esito.Errore
                     }
                 }
             }.awaitAll()
         }
-        // nessun percorso ha risposto per questa stazione: si passa all'orario di Transitous
-        val risposte = risultati.mapNotNull { it.getOrNull() }
-        if (risposte.isEmpty()) null else risposte.flatten()
+        // un percorso non ha risposto (si vedrebbero i treni di una sola direzione) o nessuno
+        // ha treni per questa stazione: si passa all'orario di Transitous
+        val letti = risultati.filterIsInstance<Esito.Letti>()
+        if (risultati.any { it is Esito.Errore } || letti.isEmpty()) null else letti.flatMap { it.passaggi }
     }
 }
 

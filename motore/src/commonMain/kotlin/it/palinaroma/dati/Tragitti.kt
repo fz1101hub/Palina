@@ -87,7 +87,7 @@ fun ricordaLuogo(recenti: List<Luogo>, luogo: Luogo): List<Luogo> {
 fun giornoEOra(istante: Long, adesso: Long = adessoMs()): String {
     val giorno = giornoARoma(istante)
     val oggi = giornoARoma(adesso)
-    val domani = giornoARoma(adesso + 24 * 3600 * 1000L)
+    val domani = domaniARoma(adesso)
     val prefisso = when (giorno) {
         oggi -> ""
         domani -> return tx("domani {0}", oraARoma(istante))
@@ -164,7 +164,7 @@ fun cartaTragitto(
         tempoReale = t.mezzi.any { it.tempoReale },
         perVoce = tx("Dalle {0} alle {1}, {2}.", oraARoma(t.partenza), oraARoma(t.arrivo), testoDurata(t.durata)) + " " +
             (testoPartiTra(t, adessoMs)?.let { "$it. " } ?: "") +
-            (testoPrimo?.let { "$it. " } ?: "") + tx("{0}, {1} minuti a piedi.", cambi, t.minutiAPiedi) +
+            (testoPrimo?.let { "$it. " } ?: "") + txn("{1}, {0} minuto a piedi.", "{1}, {0} minuti a piedi.", t.minutiAPiedi, cambi) +
             (if (t.mezzi.any { it.cancellato }) " " + tx("Corsa soppressa.") else "") +
             (ultime[t.chiave]?.let { " $it." } ?: ""),
         partiTra = testoPartiTra(t, adessoMs),
@@ -349,8 +349,11 @@ suspend fun vettureTragitto(t: Tragitto): Map<Int, MezzoRT> {
     }
     val grezzi = TempoReale.mezzi()
     val mezzi = withContext(Dispatchers.Default) { completaMezzi(grezzi, corse) } + cotral
+    // i codici delle corse si ripetono ogni giorno: la vettura vale solo per un tratto di
+    // adesso (che parte entro 2 ore o e' in corso), non per lo stesso tratto di domani
+    val adesso = adessoMs()
     return t.tratti.withIndex()
-        .filter { !it.value.aPiedi }
+        .filter { (_, tr) -> !tr.aPiedi && tr.partenza - adesso < 2 * 3600_000L && tr.arrivo > adesso - 30 * 60_000L }
         .mapNotNull { (i, tr) -> mezzoDellaCorsa(mezzi, tr.corsaId)?.let { i to it } }
         .toMap()
 }

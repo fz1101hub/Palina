@@ -1,12 +1,21 @@
 package it.palinaroma.dati
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.suspendCancellableCoroutine
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
+import java.io.IOException
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 
-/** Le richieste HTTP del motore con i client OkHttp dell'app (stessi tempi di prima). */
+/**
+ * Le richieste HTTP del motore con i client OkHttp dell'app (stessi tempi di
+ * prima). La richiesta si ferma davvero quando chi la aspetta smette (si chiude
+ * la schermata): non resta a scaricare un feed che nessuno usera'.
+ */
 object HttpAndroid : Http {
     override suspend fun richiedi(
         url: String,
@@ -14,7 +23,7 @@ object HttpAndroid : Http {
         attesa: Attesa,
         corpo: ByteArray?,
         tipoCorpo: String?,
-    ): RispostaHttp = withContext(Dispatchers.IO) {
+    ): RispostaHttp {
         val richiesta = Request.Builder().url(url)
         intestazioni.forEach { (nome, valore) -> richiesta.header(nome, valore) }
         if (corpo != null) richiesta.post(corpo.toRequestBody(tipoCorpo?.toMediaType()))
@@ -23,12 +32,25 @@ object HttpAndroid : Http {
             Attesa.MEDIA -> Archivio.httpMedio
             Attesa.LUNGA -> Archivio.http
         }
-        cliente.newCall(richiesta.build()).execute().use { risposta ->
-            RispostaHttp(
-                risposta.code,
-                risposta.body.bytes(),
-                risposta.headers.names().associateWith { risposta.header(it).orEmpty() },
-            )
+        val chiamata = cliente.newCall(richiesta.build())
+        return suspendCancellableCoroutine { continua ->
+            continua.invokeOnCancellation { chiamata.cancel() }
+            chiamata.enqueue(object : Callback {
+                override fun onFailure(call: Call, e: IOException) {
+                    continua.resumeWithException(e)
+                }
+
+                override fun onResponse(call: Call, response: Response) {
+                    try {
+                        val letta = response.use { r ->
+                            RispostaHttp(r.code, r.body.bytes(), r.headers.names().associateWith { r.header(it).orEmpty() })
+                        }
+                        continua.resume(letta)
+                    } catch (e: Exception) {
+                        continua.resumeWithException(e)
+                    }
+                }
+            })
         }
     }
 }

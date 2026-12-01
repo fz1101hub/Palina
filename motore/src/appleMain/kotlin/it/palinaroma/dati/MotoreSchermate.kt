@@ -11,5 +11,6 @@ package it.palinaroma.dati
 /** Da chiamare una volta all'avvio dell'app per iPhone (o Apple Watch): rete e nome dell'app. */
 fun preparaMotore(agenteUtente: String) {
     Collegamento.http = HttpApple
+    Collegamento.sistema = Sistema.IOS
     Collegamento.agenteUtente = agenteUtente
 }

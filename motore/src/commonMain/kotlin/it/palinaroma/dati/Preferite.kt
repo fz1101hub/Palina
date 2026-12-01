@@ -11,7 +11,9 @@ package it.palinaroma.dati
  */
 fun fermatePreferite(orario: Orario, preferiti: Set<String>): List<Fermata> {
     val trovate = orario.fermate(preferiti)
-    return preferiti.mapNotNull { id -> trovate[id]?.let { f -> orario.fermataUnita(id)?.copy(id = id) ?: f } }.sortedBy { it.nome }
+    return preferiti.mapNotNull { id -> trovate[id]?.let { f -> orario.fermataUnita(id)?.copy(id = id) ?: f } }
+        // a parita' di nome per codice: l'ordine resta lo stesso a ogni avvio (anche dall'insieme dell'iPhone)
+        .sortedWith(compareBy({ it.nome }, { it.id }))
 }
 
 /** Le preferite in Home: quella a cui sei vicino (entro 400 m) e tutte le altre dalla piu' vicina. */

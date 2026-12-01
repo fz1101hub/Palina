@@ -6,9 +6,12 @@ it	en	fr	es	de	pt
 , binario cambiato	, platform changed	, voie modifiée	, andén cambiado	, Gleis geändert	, plataforma alterada
 , binario {0}	, platform {0}	, voie {0}	, andén {0}	, Gleis {0}	, plataforma {0}
 , fermata soppressa	, stop cancelled	, arrêt supprimé	, parada suprimida	, Halt entfällt	, parada cancelada
+, in anticipo di {0} minuti	, {0} minutes early	, {0} minutes d'avance	, {0} minutos de adelanto	, {0} Minuten zu früh	, {0} minutos adiantado
+, in anticipo di {0} minuto	, {0} minute early	, {0} minute d'avance	, {0} minuto de adelanto	, {0} Minute zu früh	, {0} minuto adiantado
 , in tempo reale	, real time	, en temps réel	, en tiempo real	, in Echtzeit	, em tempo real
 , la tua stazione	, your station	, votre gare	, tu estación	, dein Bahnhof	, sua estação
 , ritardo {0} minuti	, {0} minutes late	, retard de {0} minutes	, retraso de {0} minutos	, {0} Minuten Verspätung	, atraso de {0} minutos
+, ritardo {0} minuto	, {0} minute late	, retard de {0} minute	, retraso de {0} minuto	, {0} Minute Verspätung	, atraso de {0} minuto
 , stimato	, estimated	, estimé	, estimado	, geschätzt	, estimado
 , {0} minuti di ritardo	, {0} minutes late	, {0} minutes de retard	, {0} minutos de retraso	, {0} Minuten Verspätung	, {0} minutos de atraso
 . Palina {0}.	. Stop {0}.	. Arrêt {0}.	. Parada {0}.	. Haltestelle {0}.	. Parada {0}.
@@ -569,7 +572,6 @@ Tocca il cuore in una fermata: la ritrovi qui in cima, con i suoi tempi.	Tap the
 Tocca la puntina accanto a una linea: resta in cima qui e in Home.	Tap the pin next to a line: it stays at the top here and on Home.	Touchez l'épingle à côté d'une ligne : elle reste en haut ici et sur l'accueil.	Toca la chincheta junto a una línea: se queda arriba aquí y en el inicio.	Tippe auf die Nadel neben einer Linie: Sie bleibt hier und auf der Startseite oben.	Toque no alfinete ao lado de uma linha: ela fica no topo aqui e na tela inicial.
 Tocca per cercare le prossime partenze.	Tap to find the next departures.	Touchez pour chercher les prochains départs.	Toca para buscar las próximas salidas.	Tippe, um die nächsten Abfahrten zu suchen.	Toque para buscar as próximas partidas.
 Tocca per sapere quando uscire.	Tap to find out when to leave.	Touchez pour savoir quand partir.	Toca para saber cuándo salir.	Tippe, um zu sehen, wann du losmusst.	Toque para saber quando sair.
-Tocca per vedere i tempi.	Tap to see the times.	Touchez pour voir les horaires.	Toca para ver los tiempos.	Tippe, um die Zeiten zu sehen.	Toque para ver os tempos.
 Tocca per vedere quando passa il {0} e attivare l'avviso.	Tap to see when the {0} is due and turn on the alert.	Touchez pour voir quand passe le {0} et activer l'alerte.	Toca para ver cuándo pasa el {0} y activar el aviso.	Tippe, um zu sehen, wann die {0} kommt, und die Erinnerung einzuschalten.	Toque para ver quando passa o {0} e ativar o aviso.
 Togli	Unpin	Retirer	Quitar	Lösen	Remover
 Togli dai preferiti	Remove from favourites	Retirer des favoris	Quitar de favoritos	Aus Favoriten entfernen	Remover dos favoritos
@@ -679,11 +681,14 @@ Widget «esci tra»	“Leave in” widget	Widget « partez dans »	Widget «sal 
 {0} · non passa nei prossimi 90 minuti	{0} · not running in the next 90 minutes	{0} · ne passe pas dans les 90 prochaines minutes	{0} · no pasa en los próximos 90 minutos	{0} · fährt in den nächsten 90 Minuten nicht	{0} · não passa nos próximos 90 minutos
 {0} · palina {1}	{0} · stop {1}	{0} · arrêt {1}	{0} · parada {1}	{0} · Haltestelle {1}	{0} · parada {1}
 {0} · prenota la fermata	{0} · request the stop	{0} · demandez l'arrêt	{0} · pide la parada	{0} · Haltewunsch drücken	{0} · solicite a parada
-{0}, {1} minuti a piedi.	{0}, {1} minutes on foot.	{0}, {1} minutes à pied.	{0}, {1} minutos a pie.	{0}, {1} Minuten zu Fuß.	{0}, {1} minutos a pé.
 {0}: la posizione dei mezzi non è disponibile, solo il percorso	{0}: vehicle positions aren't available, only the route	{0} : la position des véhicules n'est pas disponible, seulement le parcours	{0}: la posición de los vehículos no está disponible, solo el recorrido	{0}: keine Fahrzeugpositionen verfügbar, nur der Verlauf	{0}: a posição dos veículos não está disponível, só o percurso
 {0}: ora, verso {1}	{0}: now, towards {1}	{0} : maintenant, vers {1}	{0}: ahora, hacia {1}	{0}: jetzt, Richtung {1}	{0}: agora, sentido {1}
 {0}: tra {1}, verso {2}	{0}: in {1}, towards {2}	{0} : dans {1}, vers {2}	{0}: en {1}, hacia {2}	{0}: in {1}, Richtung {2}	{0}: em {1}, sentido {2}
 {0}: {1}	{0}: {1}	{0} : {1}	{0}: {1}	{0}: {1}	{0}: {1}
+{1} tra {0} minuti.	{1} in {0} minutes.	{1} dans {0} minutes.	{1} en {0} minutos.	{1} in {0} Minuten.	{1} em {0} minutos.
+{1} tra {0} minuto.	{1} in {0} minute.	{1} dans {0} minute.	{1} en {0} minuto.	{1} in {0} Minute.	{1} em {0} minuto.
+{1}, {0} minuti a piedi.	{1}, {0} minutes on foot.	{1}, {0} minutes à pied.	{1}, {0} minutos a pie.	{1}, {0} Minuten zu Fuß.	{1}, {0} minutos a pé.
+{1}, {0} minuto a piedi.	{1}, {0} minute on foot.	{1}, {0} minute à pied.	{1}, {0} minuto a pie.	{1}, {0} Minute zu Fuß.	{1}, {0} minuto a pé.
 «Esci ora», il mezzo in arrivo e «Scendi alla prossima»	“Leave now”, the vehicle arriving and “Get off at the next stop”	« Partez maintenant », le véhicule qui arrive et « Descendez au prochain arrêt »	«Sal ya», el vehículo que llega y «Bájate en la próxima»	„Jetzt los“, das ankommende Fahrzeug und „Nächste Haltestelle aussteigen“	“Saia agora”, o veículo chegando e “Desça na próxima”
 È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea.	It's {0} from the line's route: it may be on a diversion, at the depot or heading to the terminus.	Il est à {0} du parcours de la ligne : il est peut-être dévié, au dépôt ou en route vers le terminus.	Está a {0} del recorrido de la línea: quizá está desviado, en cocheras o yendo a la cabecera.	Es ist {0} vom Linienverlauf entfernt: vielleicht auf einer Umleitung, im Depot oder auf dem Weg zur Endhaltestelle.	Está a {0} do percurso da linha: talvez esteja em desvio, na garagem ou indo para o ponto final.
 è a {0} dalla fermata	is {0} from the stop	est à {0} de l'arrêt	está a {0} de la parada	ist {0} von der Haltestelle entfernt	está a {0} da parada

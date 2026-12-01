@@ -263,7 +263,11 @@ fun widgetVicina(d: DatiWidget?, adesso: Long): WidgetVicina {
     val f = vicine.firstOrNull { v -> v.distanza!! <= vicine.first().distanza!! + 150 && v.righe.any { it.prossimi(adesso).isNotEmpty() } }
         ?: vicine.firstOrNull()
         ?: return WidgetVicina("Palina", "", "", emptyList(), tx("Apri Palina con la posizione attiva"))
-    val righe = f.righe.mapNotNull { riga(it, adesso) }.sortedBy { r -> if (r.tra.endsWith("′")) r.tra.dropLast(1).toIntOrNull() ?: 0 else 0 }.take(2)
+    // in ordine di passaggio (non dal testo: "1 h 15′" non e' un numero)
+    val righe = f.righe.mapNotNull { r -> r.prossimi(adesso).firstOrNull()?.let { r to it } }
+        .sortedBy { it.second }
+        .mapNotNull { riga(it.first, adesso) }
+        .take(2)
     return WidgetVicina(
         nome = f.nome,
         fermataId = f.id,

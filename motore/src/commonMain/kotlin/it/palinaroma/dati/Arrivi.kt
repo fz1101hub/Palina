@@ -24,6 +24,9 @@ private suspend fun <T> seNonFallisce(blocco: suspend () -> T): T? =
         null
     }
 
+/** Le fonti di una fermata che non si chiede piu' valgono ancora 3 minuti (poi il tempo reale e' vecchio). */
+private const val FONTI_VALIDE_MS = 180_000L
+
 /**
  * Tiene i passaggi di un gruppo di fermate, da chiedere ogni 30 secondi. Per
  * tutte: il feed in tempo reale di Roma Mobilita' (uno solo per tutta la citta').
@@ -31,7 +34,11 @@ private suspend fun <T> seNonFallisce(blocco: suspend () -> T): T? =
  * volta al minuto per fermata. Lo usano la Home di Android e quella dell'iPhone.
  */
 class CaricatoreArrivi {
+    /** Le fonti lette per fermata (orario di Transitous o ASTRAL), con l'ora della lettura. */
     private val fonti = HashMap<String, Pair<Long, FontiFermata>>()
+
+    /** Quando si e' provato a leggere una fermata (anche senza riuscirci): si riprova dopo un minuto. */
+    private val tentativi = HashMap<String, Long>()
 
     suspend fun aggiorna(
         orario: Orario,
@@ -43,30 +50,38 @@ class CaricatoreArrivi {
         val adessoMs = adessoMs()
         // i bus Cotral col GPS servono solo se c'e' una fermata Cotral
         val conCotral = (idComplete + soloTempoReale).any { Rete.di(it) == Rete.COTRAL }
-        val (corse, mezzi) = coroutineScope {
-            val c = async { seNonFallisce { TempoReale.corse() } }
-            val m = async { seNonFallisce { TempoReale.mezzi() } }
-            val mc = async { if (conCotral) seNonFallisce { BusOne.mezzi() } else null }
-            // per le stazioni di scambio (Metromare e Metro B...) le fonti di ogni loro fermata
-            val daCaricare = withContext(dispatcherDati) {
-                complete.flatMap { f ->
-                    val membri = orario.stazioneUnita(f.id)
-                    if (membri.size == 1) listOf(f) else orario.fermate(membri).values.toList()
-                }.distinctBy { it.id }
-            }
-            daCaricare.map { f ->
-                async {
-                    val gia = fonti[f.id]
-                    if (gia == null || adessoMs - gia.first > 60_000) {
-                        caricaFonti(f, orario, adessoMs).takeIf { !it.vuote }?.let { fonti[f.id] = adessoMs to it }
-                    }
-                }
-            }.awaitAll()
-            // i codici Cotral hanno il prefisso "C:": non si confondono con quelli di Roma
-            c.await() to (m.await().orEmpty() + mc.await().orEmpty())
+        // nel browser il feed di Roma Mobilita' non si legge: non e' un errore di rete
+        val romaLeggibile = Collegamento.http.puoLeggere(TempoReale.URL_CORSE)
+        // per le stazioni di scambio (Metromare e Metro B...) le fonti di ogni loro fermata
+        val daCaricare = withContext(dispatcherDati) {
+            complete.flatMap { f ->
+                val membri = orario.stazioneUnita(f.id)
+                if (membri.size == 1) listOf(f) else orario.fermate(membri).values.toList()
+            }.distinctBy { it.id }
         }
-        val fresche = fonti.values.any { it.first == adessoMs }
-        if (corse == null && !fresche) {
+        val (corse, mezzi, lette) = coroutineScope {
+            val c = async { if (romaLeggibile) seNonFallisce { TempoReale.corse() } else null }
+            val m = async { if (romaLeggibile) seNonFallisce { TempoReale.mezzi() } else null }
+            val mc = async { if (conCotral) seNonFallisce { BusOne.mezzi() } else null }
+            // ogni lettura restituisce il suo risultato: la mappa si scrive dopo, da qui solo
+            val nuove = daCaricare
+                .filter { f -> (tentativi[f.id] ?: 0L).let { adessoMs - it > 60_000 } }
+                .map { f -> async { f.id to caricaFonti(f, orario, adessoMs) } }
+                .awaitAll()
+            // i codici Cotral hanno il prefisso "C:": non si confondono con quelli di Roma
+            Triple(c.await(), m.await().orEmpty() + mc.await().orEmpty(), nuove)
+        }
+        for ((id, f) in lette) {
+            tentativi[id] = adessoMs
+            if (!f.vuote) fonti[id] = adessoMs to f
+        }
+        val caricate = daCaricare.map { it.id }.toSet()
+        // le fermate che non si leggono piu' (uscite dalle complete) non tengono fonti vecchie
+        fonti.entries.removeAll { (id, letta) -> id !in caricate && adessoMs - letta.first > FONTI_VALIDE_MS }
+        tentativi.keys.retainAll { it in caricate }
+        val fresche = lette.any { !it.second.vuote }
+        val fallite = (romaLeggibile && corse == null) || (lette.isNotEmpty() && lette.all { it.second.vuote })
+        if (!fresche && fallite && corse == null) {
             // senza rete restano i tempi gia' letti, che si consumano da soli
             return precedente.copy(errore = true)
         }
@@ -76,7 +91,10 @@ class CaricatoreArrivi {
             ids.associateWith { id ->
                 // il tempo reale di Roma Mobilita' vale solo per le sue fermate (lo filtra arriviStazione)
                 val membri = orario.stazioneUnita(id)
-                arriviStazione(membri, orario, corse, mezzi, membri.associateWith { fonti[it]?.second }, adesso)
+                val dalleFonti = membri.associateWith { m ->
+                    fonti[m]?.takeIf { m in caricate || adessoMs - it.first <= FONTI_VALIDE_MS }?.second
+                }
+                arriviStazione(membri, orario, corse, mezzi, dalleFonti, adesso)
             }
         }
         return ArriviFermate(calcolati, adessoMs(), errore = false, romaFerma = TempoReale.fermo(corse))

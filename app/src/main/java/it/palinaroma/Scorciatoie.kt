@@ -2,10 +2,12 @@ package it.palinaroma
 
 import android.content.Context
 import android.content.Intent
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.leggiRichiestaAvvisami
 import it.palinaroma.dati.tx
 import it.palinaroma.ponte.scorciatoie
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -66,16 +68,44 @@ object Richieste {
     private val _apri = MutableStateFlow<String?>(null)
     val apri: StateFlow<String?> = _apri.asStateFlow()
 
-    fun da(intent: Intent?) {
+    fun da(intent: Intent?, context: Context) {
+        // riaperta dalle app recenti (Android 8-11): l'intent e' quello di allora, non va ripetuto
+        if (intent != null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
         // dall'assistente ("Apri Lavoro su Palina"): la fermata detta a voce, con i tempi letti
         intent?.getStringExtra(FUNZIONE)?.takeIf { it.isNotBlank() }?.let { funzione ->
             intent.removeExtra(FUNZIONE)
             _apri.value = "voce:$funzione"
             return
         }
-        val cosa = intent?.getStringExtra(MainActivity.APRI) ?: return
+        var cosa = intent?.getStringExtra(MainActivity.APRI) ?: return
         intent.removeExtra(MainActivity.APRI)
+        // "avvisami:" fa partire un avviso con le notifiche: solo dalle notifiche di Palina (con la
+        // chiave dell'app); da un'altra app si apre soltanto la fermata
+        if (cosa.startsWith("avvisami:") && intent.getStringExtra(CHIAVE) != chiaveInterna(context)) {
+            cosa = leggiRichiestaAvvisami(cosa)?.let { "fermata:" + it[0] } ?: return
+        }
+        intent.removeExtra(CHIAVE)
+        // la notifica del promemoria da cui si e' toccato "Avvisami" non serve piu'
+        intent.getStringExtra(NOTIFICA)?.let { tag ->
+            NotificationManagerCompat.from(context).cancel(tag, intent.getIntExtra(NOTIFICA_ID, 0))
+            intent.removeExtra(NOTIFICA)
+        }
         _apri.value = cosa
+    }
+
+    /** La chiave delle richieste che vengono da Palina stessa (notifiche dei promemoria). */
+    const val CHIAVE = "chiave"
+
+    /** La notifica da togliere quando si apre la richiesta (tag e numero). */
+    const val NOTIFICA = "notifica"
+    const val NOTIFICA_ID = "notifica_id"
+
+    /** Una chiave a caso per questa installazione, che le altre app non conoscono. */
+    fun chiaveInterna(context: Context): String {
+        val impostazioni = context.getSharedPreferences("palina", Context.MODE_PRIVATE)
+        return impostazioni.getString("chiave_interna", null) ?: java.util.UUID.randomUUID().toString().also {
+            impostazioni.edit().putString("chiave_interna", it).apply()
+        }
     }
 
     /** Il parametro dell'assistente (shortcuts.xml): il nome della fermata. */

@@ -17,10 +17,12 @@ private fun normalizzaNome(testo: String): String =
 fun fermataDaNome(testo: String, preferiti: Collection<String>, nomi: Map<String, String>, orario: Orario?): String? {
     val cercato = normalizzaNome(testo).removePrefix("la ").removePrefix("il ").trim()
     if (cercato.isEmpty()) return null
-    nomi.entries.firstOrNull { normalizzaNome(it.value) == cercato }?.let { return it.key }
-    val conNome = preferiti.mapNotNull { id -> orario?.fermata(id)?.let { id to normalizzaNome(it.nome) } }
+    // un nome fatto solo di simboli ("🏠") non si puo' dire: non deve prendere ogni richiesta
+    val nomiDetti = nomi.mapValues { normalizzaNome(it.value) }.filterValues { it.isNotEmpty() }
+    nomiDetti.entries.firstOrNull { it.value == cercato }?.let { return it.key }
+    val conNome = preferiti.mapNotNull { id -> orario?.fermata(id)?.let { id to normalizzaNome(it.nome) } }.filter { it.second.isNotEmpty() }
     conNome.firstOrNull { it.second == cercato }?.let { return it.first }
-    nomi.entries.firstOrNull { normalizzaNome(it.value).contains(cercato) || cercato.contains(normalizzaNome(it.value)) }?.let { return it.key }
+    nomiDetti.entries.firstOrNull { it.value.contains(cercato) || cercato.contains(it.value) }?.let { return it.key }
     return conNome.firstOrNull { it.second.contains(cercato) || cercato.contains(it.second) }?.first
 }
 

@@ -27,8 +27,15 @@ object LettoreVoce {
         voce = TextToSpeech(context.applicationContext) { stato ->
             pronta = stato == TextToSpeech.SUCCESS
             val t = voce
+            if (!pronta) {
+                // non partita: si libera, cosi' la prossima volta si riprova da capo
+                runCatching { t?.shutdown() }
+                voce = null
+                inAttesa = null
+                return@TextToSpeech
+            }
             val testoInAttesa = inAttesa
-            if (pronta && t != null && testoInAttesa != null) {
+            if (t != null && testoInAttesa != null) {
                 inAttesa = null
                 parla(t, testoInAttesa)
             }

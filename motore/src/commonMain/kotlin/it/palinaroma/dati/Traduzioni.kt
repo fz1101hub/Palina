@@ -2,7 +2,7 @@
 package it.palinaroma.dati
 
 internal val INGLESE: Map<String, String> by lazy {
-    HashMap<String, String>(1378).also {
+    HashMap<String, String>(1388).also {
         inglese1(it)
         inglese2(it)
         inglese3(it)
@@ -19,9 +19,12 @@ private fun inglese1(m: HashMap<String, String>) {
     m[", binario cambiato"] = ", platform changed"
     m[", binario {0}"] = ", platform {0}"
     m[", fermata soppressa"] = ", stop cancelled"
+    m[", in anticipo di {0} minuti"] = ", {0} minutes early"
+    m[", in anticipo di {0} minuto"] = ", {0} minute early"
     m[", in tempo reale"] = ", real time"
     m[", la tua stazione"] = ", your station"
     m[", ritardo {0} minuti"] = ", {0} minutes late"
+    m[", ritardo {0} minuto"] = ", {0} minute late"
     m[", stimato"] = ", estimated"
     m[", {0} minuti di ritardo"] = ", {0} minutes late"
     m[". Palina {0}."] = ". Stop {0}."
@@ -159,12 +162,12 @@ private fun inglese1(m: HashMap<String, String>) {
     m["Dove vuoi andare?"] = "Where do you want to go?"
     m["D§domenica"] = "S"
     m["ESCI ORA"] = "LEAVE NOW"
-    m["ESCI TRA"] = "LEAVE IN"
-    m["Elimina"] = "Delete"
-    m["Esci alle {0}"] = "Leave at {0}"
 }
 
 private fun inglese2(m: HashMap<String, String>) {
+    m["ESCI TRA"] = "LEAVE IN"
+    m["Elimina"] = "Delete"
+    m["Esci alle {0}"] = "Leave at {0}"
     m["Esci ora"] = "Leave now"
     m["Esci ora."] = "Leave now."
     m["Esci ora: il {0} passa alle {1}"] = "Leave now: the {0} comes at {1}"
@@ -312,12 +315,12 @@ private fun inglese2(m: HashMap<String, String>) {
     m["Non riesco a leggere la tua posizione: attiva la localizzazione e riprova."] = "Can't get your location: turn on location and try again."
     m["Non riesco a leggere le fermate. Controlla la connessione e riprova."] = "Can't read the stops. Check your connection and try again."
     m["Non riesco a scaricare l'orario. Controlla la connessione."] = "I can't download the timetable. Check your connection."
-    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "Can't update: the times below are from {0}."
-    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "Can't update: the times are from {0}."
-    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "Can't find your location: turn on the phone's location"
 }
 
 private fun inglese3(m: HashMap<String, String>) {
+    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "Can't update: the times below are from {0}."
+    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "Can't update: the times are from {0}."
+    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "Can't find your location: turn on the phone's location"
     m["Non trovo le fermate di questa linea."] = "I can't find this line's stops."
     m["Non trovo le fermate di questo treno."] = "Can't find this train's stops."
     m["Non trovo questa fermata."] = "I can't find this stop."
@@ -465,12 +468,12 @@ private fun inglese3(m: HashMap<String, String>) {
     m["Stai seguendo"] = "Following"
     m["Stazione · {0}"] = "Station · {0}"
     m["Sto uscendo"] = "I'm leaving"
-    m["Svolta stretta a destra"] = "Turn sharp right"
-    m["Svolta stretta a destra in {0}"] = "Turn sharp right onto {0}"
-    m["Svolta stretta a sinistra"] = "Turn sharp left"
 }
 
 private fun inglese4(m: HashMap<String, String>) {
+    m["Svolta stretta a destra"] = "Turn sharp right"
+    m["Svolta stretta a destra in {0}"] = "Turn sharp right onto {0}"
+    m["Svolta stretta a sinistra"] = "Turn sharp left"
     m["Svolta stretta a sinistra in {0}"] = "Turn sharp left onto {0}"
     m["S§sabato"] = "S"
     m["Telefono non raggiungibile: apri Palina sul telefono e controlla il Bluetooth."] = "Phone unreachable: open Palina on the phone and check Bluetooth."
@@ -492,7 +495,6 @@ private fun inglese4(m: HashMap<String, String>) {
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Tap the pin next to a line: it stays at the top here and on Home."
     m["Tocca per cercare le prossime partenze."] = "Tap to find the next departures."
     m["Tocca per sapere quando uscire."] = "Tap to find out when to leave."
-    m["Tocca per vedere i tempi."] = "Tap to see the times."
     m["Tocca per vedere quando passa il {0} e attivare l'avviso."] = "Tap to see when the {0} is due and turn on the alert."
     m["Togli"] = "Unpin"
     m["Togli dai preferiti"] = "Remove from favourites"
@@ -619,11 +621,11 @@ private fun inglese4(m: HashMap<String, String>) {
     m["posizione poco precisa (±{0} m)"] = "imprecise location (±{0} m)"
     m["posizione precisa a {0} m"] = "location accurate to {0} m"
     m["posizione rilevata {0}"] = "position recorded {0}"
-    m["quanto manca, senza aprire l'app"] = "how long to go, without opening the app"
-    m["quasi sempre puntuale"] = "almost always on time"
 }
 
 private fun inglese5(m: HashMap<String, String>) {
+    m["quanto manca, senza aprire l'app"] = "how long to go, without opening the app"
+    m["quasi sempre puntuale"] = "almost always on time"
     m["rilevata {0}"] = "recorded {0}"
     m["ritardo medio {0} min"] = "average delay {0} min"
     m["sab"] = "Sat"
@@ -704,11 +706,14 @@ private fun inglese5(m: HashMap<String, String>) {
     m["{0} · non passa nei prossimi 90 minuti"] = "{0} · not running in the next 90 minutes"
     m["{0} · palina {1}"] = "{0} · stop {1}"
     m["{0} · prenota la fermata"] = "{0} · request the stop"
-    m["{0}, {1} minuti a piedi."] = "{0}, {1} minutes on foot."
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0}: vehicle positions aren't available, only the route"
     m["{0}: ora, verso {1}"] = "{0}: now, towards {1}"
     m["{0}: tra {1}, verso {2}"] = "{0}: in {1}, towards {2}"
     m["{0}: {1}"] = "{0}: {1}"
+    m["{1} tra {0} minuti."] = "{1} in {0} minutes."
+    m["{1} tra {0} minuto."] = "{1} in {0} minute."
+    m["{1}, {0} minuti a piedi."] = "{1}, {0} minutes on foot."
+    m["{1}, {0} minuto a piedi."] = "{1}, {0} minute on foot."
     m["«Esci ora», il mezzo in arrivo e «Scendi alla prossima»"] = "“Leave now”, the vehicle arriving and “Get off at the next stop”"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "It's {0} from the line's route: it may be on a diversion, at the depot or heading to the terminus."
     m["è a {0} dalla fermata"] = "is {0} from the stop"
@@ -716,7 +721,7 @@ private fun inglese5(m: HashMap<String, String>) {
 }
 
 internal val FRANCESE: Map<String, String> by lazy {
-    HashMap<String, String>(1378).also {
+    HashMap<String, String>(1388).also {
         francese1(it)
         francese2(it)
         francese3(it)
@@ -733,9 +738,12 @@ private fun francese1(m: HashMap<String, String>) {
     m[", binario cambiato"] = ", voie modifiée"
     m[", binario {0}"] = ", voie {0}"
     m[", fermata soppressa"] = ", arrêt supprimé"
+    m[", in anticipo di {0} minuti"] = ", {0} minutes d'avance"
+    m[", in anticipo di {0} minuto"] = ", {0} minute d'avance"
     m[", in tempo reale"] = ", en temps réel"
     m[", la tua stazione"] = ", votre gare"
     m[", ritardo {0} minuti"] = ", retard de {0} minutes"
+    m[", ritardo {0} minuto"] = ", retard de {0} minute"
     m[", stimato"] = ", estimé"
     m[", {0} minuti di ritardo"] = ", {0} minutes de retard"
     m[". Palina {0}."] = ". Arrêt {0}."
@@ -873,12 +881,12 @@ private fun francese1(m: HashMap<String, String>) {
     m["Dove vuoi andare?"] = "Où voulez-vous aller ?"
     m["D§domenica"] = "D"
     m["ESCI ORA"] = "PARTEZ"
-    m["ESCI TRA"] = "PARTEZ DANS"
-    m["Elimina"] = "Supprimer"
-    m["Esci alle {0}"] = "Partez à {0}"
 }
 
 private fun francese2(m: HashMap<String, String>) {
+    m["ESCI TRA"] = "PARTEZ DANS"
+    m["Elimina"] = "Supprimer"
+    m["Esci alle {0}"] = "Partez à {0}"
     m["Esci ora"] = "Partez maintenant"
     m["Esci ora."] = "Partez maintenant."
     m["Esci ora: il {0} passa alle {1}"] = "Partez : le {0} passe à {1}"
@@ -1026,12 +1034,12 @@ private fun francese2(m: HashMap<String, String>) {
     m["Non riesco a leggere la tua posizione: attiva la localizzazione e riprova."] = "Impossible d'obtenir votre position : activez la localisation et réessayez."
     m["Non riesco a leggere le fermate. Controlla la connessione e riprova."] = "Impossible de lire les arrêts. Vérifiez la connexion et réessayez."
     m["Non riesco a scaricare l'orario. Controlla la connessione."] = "Impossible de télécharger les horaires. Vérifiez la connexion."
-    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "Impossible d'actualiser : les horaires ci-dessous datent de {0}."
-    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "Impossible d'actualiser : les horaires datent de {0}."
-    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "Position introuvable : activez la localisation du téléphone"
 }
 
 private fun francese3(m: HashMap<String, String>) {
+    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "Impossible d'actualiser : les horaires ci-dessous datent de {0}."
+    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "Impossible d'actualiser : les horaires datent de {0}."
+    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "Position introuvable : activez la localisation du téléphone"
     m["Non trovo le fermate di questa linea."] = "Je ne trouve pas les arrêts de cette ligne."
     m["Non trovo le fermate di questo treno."] = "Arrêts de ce train introuvables."
     m["Non trovo questa fermata."] = "Impossible de trouver cet arrêt."
@@ -1179,12 +1187,12 @@ private fun francese3(m: HashMap<String, String>) {
     m["Stai seguendo"] = "Vous suivez"
     m["Stazione · {0}"] = "Gare · {0}"
     m["Sto uscendo"] = "Je pars"
-    m["Svolta stretta a destra"] = "Tournez franchement à droite"
-    m["Svolta stretta a destra in {0}"] = "Tournez franchement à droite sur {0}"
-    m["Svolta stretta a sinistra"] = "Tournez franchement à gauche"
 }
 
 private fun francese4(m: HashMap<String, String>) {
+    m["Svolta stretta a destra"] = "Tournez franchement à droite"
+    m["Svolta stretta a destra in {0}"] = "Tournez franchement à droite sur {0}"
+    m["Svolta stretta a sinistra"] = "Tournez franchement à gauche"
     m["Svolta stretta a sinistra in {0}"] = "Tournez franchement à gauche sur {0}"
     m["S§sabato"] = "S"
     m["Telefono non raggiungibile: apri Palina sul telefono e controlla il Bluetooth."] = "Téléphone injoignable : ouvrez Palina sur le téléphone et vérifiez le Bluetooth."
@@ -1206,7 +1214,6 @@ private fun francese4(m: HashMap<String, String>) {
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Touchez l'épingle à côté d'une ligne : elle reste en haut ici et sur l'accueil."
     m["Tocca per cercare le prossime partenze."] = "Touchez pour chercher les prochains départs."
     m["Tocca per sapere quando uscire."] = "Touchez pour savoir quand partir."
-    m["Tocca per vedere i tempi."] = "Touchez pour voir les horaires."
     m["Tocca per vedere quando passa il {0} e attivare l'avviso."] = "Touchez pour voir quand passe le {0} et activer l'alerte."
     m["Togli"] = "Retirer"
     m["Togli dai preferiti"] = "Retirer des favoris"
@@ -1333,11 +1340,11 @@ private fun francese4(m: HashMap<String, String>) {
     m["posizione poco precisa (±{0} m)"] = "position peu précise (±{0} m)"
     m["posizione precisa a {0} m"] = "position précise à {0} m"
     m["posizione rilevata {0}"] = "position relevée {0}"
-    m["quanto manca, senza aprire l'app"] = "le temps restant, sans ouvrir l'appli"
-    m["quasi sempre puntuale"] = "presque toujours à l'heure"
 }
 
 private fun francese5(m: HashMap<String, String>) {
+    m["quanto manca, senza aprire l'app"] = "le temps restant, sans ouvrir l'appli"
+    m["quasi sempre puntuale"] = "presque toujours à l'heure"
     m["rilevata {0}"] = "relevée {0}"
     m["ritardo medio {0} min"] = "retard moyen de {0} min"
     m["sab"] = "sam."
@@ -1418,11 +1425,14 @@ private fun francese5(m: HashMap<String, String>) {
     m["{0} · non passa nei prossimi 90 minuti"] = "{0} · ne passe pas dans les 90 prochaines minutes"
     m["{0} · palina {1}"] = "{0} · arrêt {1}"
     m["{0} · prenota la fermata"] = "{0} · demandez l'arrêt"
-    m["{0}, {1} minuti a piedi."] = "{0}, {1} minutes à pied."
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0} : la position des véhicules n'est pas disponible, seulement le parcours"
     m["{0}: ora, verso {1}"] = "{0} : maintenant, vers {1}"
     m["{0}: tra {1}, verso {2}"] = "{0} : dans {1}, vers {2}"
     m["{0}: {1}"] = "{0} : {1}"
+    m["{1} tra {0} minuti."] = "{1} dans {0} minutes."
+    m["{1} tra {0} minuto."] = "{1} dans {0} minute."
+    m["{1}, {0} minuti a piedi."] = "{1}, {0} minutes à pied."
+    m["{1}, {0} minuto a piedi."] = "{1}, {0} minute à pied."
     m["«Esci ora», il mezzo in arrivo e «Scendi alla prossima»"] = "« Partez maintenant », le véhicule qui arrive et « Descendez au prochain arrêt »"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "Il est à {0} du parcours de la ligne : il est peut-être dévié, au dépôt ou en route vers le terminus."
     m["è a {0} dalla fermata"] = "est à {0} de l'arrêt"
@@ -1430,7 +1440,7 @@ private fun francese5(m: HashMap<String, String>) {
 }
 
 internal val SPAGNOLO: Map<String, String> by lazy {
-    HashMap<String, String>(1378).also {
+    HashMap<String, String>(1388).also {
         spagnolo1(it)
         spagnolo2(it)
         spagnolo3(it)
@@ -1447,9 +1457,12 @@ private fun spagnolo1(m: HashMap<String, String>) {
     m[", binario cambiato"] = ", andén cambiado"
     m[", binario {0}"] = ", andén {0}"
     m[", fermata soppressa"] = ", parada suprimida"
+    m[", in anticipo di {0} minuti"] = ", {0} minutos de adelanto"
+    m[", in anticipo di {0} minuto"] = ", {0} minuto de adelanto"
     m[", in tempo reale"] = ", en tiempo real"
     m[", la tua stazione"] = ", tu estación"
     m[", ritardo {0} minuti"] = ", retraso de {0} minutos"
+    m[", ritardo {0} minuto"] = ", retraso de {0} minuto"
     m[", stimato"] = ", estimado"
     m[", {0} minuti di ritardo"] = ", {0} minutos de retraso"
     m[". Palina {0}."] = ". Parada {0}."
@@ -1587,12 +1600,12 @@ private fun spagnolo1(m: HashMap<String, String>) {
     m["Dove vuoi andare?"] = "¿Adónde quieres ir?"
     m["D§domenica"] = "D"
     m["ESCI ORA"] = "SAL YA"
-    m["ESCI TRA"] = "SAL EN"
-    m["Elimina"] = "Eliminar"
-    m["Esci alle {0}"] = "Sal a las {0}"
 }
 
 private fun spagnolo2(m: HashMap<String, String>) {
+    m["ESCI TRA"] = "SAL EN"
+    m["Elimina"] = "Eliminar"
+    m["Esci alle {0}"] = "Sal a las {0}"
     m["Esci ora"] = "Sal ya"
     m["Esci ora."] = "Sal ya."
     m["Esci ora: il {0} passa alle {1}"] = "Sal ya: el {0} pasa a las {1}"
@@ -1740,12 +1753,12 @@ private fun spagnolo2(m: HashMap<String, String>) {
     m["Non riesco a leggere la tua posizione: attiva la localizzazione e riprova."] = "No puedo obtener tu ubicación: activa la ubicación e inténtalo de nuevo."
     m["Non riesco a leggere le fermate. Controlla la connessione e riprova."] = "No puedo leer las paradas. Comprueba la conexión e inténtalo de nuevo."
     m["Non riesco a scaricare l'orario. Controlla la connessione."] = "No puedo descargar el horario. Comprueba la conexión."
-    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "No puedo actualizar: los tiempos de abajo son de las {0}."
-    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "No puedo actualizar: los tiempos son de las {0}."
-    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "No encuentro tu ubicación: activa la ubicación del teléfono"
 }
 
 private fun spagnolo3(m: HashMap<String, String>) {
+    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "No puedo actualizar: los tiempos de abajo son de las {0}."
+    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "No puedo actualizar: los tiempos son de las {0}."
+    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "No encuentro tu ubicación: activa la ubicación del teléfono"
     m["Non trovo le fermate di questa linea."] = "No encuentro las paradas de esta línea."
     m["Non trovo le fermate di questo treno."] = "No encuentro las paradas de este tren."
     m["Non trovo questa fermata."] = "No encuentro esta parada."
@@ -1893,12 +1906,12 @@ private fun spagnolo3(m: HashMap<String, String>) {
     m["Stai seguendo"] = "Estás siguiendo"
     m["Stazione · {0}"] = "Estación · {0}"
     m["Sto uscendo"] = "Ya salgo"
-    m["Svolta stretta a destra"] = "Gira bruscamente a la derecha"
-    m["Svolta stretta a destra in {0}"] = "Gira bruscamente a la derecha por {0}"
-    m["Svolta stretta a sinistra"] = "Gira bruscamente a la izquierda"
 }
 
 private fun spagnolo4(m: HashMap<String, String>) {
+    m["Svolta stretta a destra"] = "Gira bruscamente a la derecha"
+    m["Svolta stretta a destra in {0}"] = "Gira bruscamente a la derecha por {0}"
+    m["Svolta stretta a sinistra"] = "Gira bruscamente a la izquierda"
     m["Svolta stretta a sinistra in {0}"] = "Gira bruscamente a la izquierda por {0}"
     m["S§sabato"] = "S"
     m["Telefono non raggiungibile: apri Palina sul telefono e controlla il Bluetooth."] = "Teléfono no disponible: abre Palina en el teléfono y comprueba el Bluetooth."
@@ -1920,7 +1933,6 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Toca la chincheta junto a una línea: se queda arriba aquí y en el inicio."
     m["Tocca per cercare le prossime partenze."] = "Toca para buscar las próximas salidas."
     m["Tocca per sapere quando uscire."] = "Toca para saber cuándo salir."
-    m["Tocca per vedere i tempi."] = "Toca para ver los tiempos."
     m["Tocca per vedere quando passa il {0} e attivare l'avviso."] = "Toca para ver cuándo pasa el {0} y activar el aviso."
     m["Togli"] = "Quitar"
     m["Togli dai preferiti"] = "Quitar de favoritos"
@@ -2047,11 +2059,11 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["posizione poco precisa (±{0} m)"] = "ubicación poco precisa (±{0} m)"
     m["posizione precisa a {0} m"] = "ubicación precisa a {0} m"
     m["posizione rilevata {0}"] = "posición registrada {0}"
-    m["quanto manca, senza aprire l'app"] = "cuánto falta, sin abrir la app"
-    m["quasi sempre puntuale"] = "casi siempre puntual"
 }
 
 private fun spagnolo5(m: HashMap<String, String>) {
+    m["quanto manca, senza aprire l'app"] = "cuánto falta, sin abrir la app"
+    m["quasi sempre puntuale"] = "casi siempre puntual"
     m["rilevata {0}"] = "registrada {0}"
     m["ritardo medio {0} min"] = "retraso medio de {0} min"
     m["sab"] = "sáb"
@@ -2132,11 +2144,14 @@ private fun spagnolo5(m: HashMap<String, String>) {
     m["{0} · non passa nei prossimi 90 minuti"] = "{0} · no pasa en los próximos 90 minutos"
     m["{0} · palina {1}"] = "{0} · parada {1}"
     m["{0} · prenota la fermata"] = "{0} · pide la parada"
-    m["{0}, {1} minuti a piedi."] = "{0}, {1} minutos a pie."
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0}: la posición de los vehículos no está disponible, solo el recorrido"
     m["{0}: ora, verso {1}"] = "{0}: ahora, hacia {1}"
     m["{0}: tra {1}, verso {2}"] = "{0}: en {1}, hacia {2}"
     m["{0}: {1}"] = "{0}: {1}"
+    m["{1} tra {0} minuti."] = "{1} en {0} minutos."
+    m["{1} tra {0} minuto."] = "{1} en {0} minuto."
+    m["{1}, {0} minuti a piedi."] = "{1}, {0} minutos a pie."
+    m["{1}, {0} minuto a piedi."] = "{1}, {0} minuto a pie."
     m["«Esci ora», il mezzo in arrivo e «Scendi alla prossima»"] = "«Sal ya», el vehículo que llega y «Bájate en la próxima»"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "Está a {0} del recorrido de la línea: quizá está desviado, en cocheras o yendo a la cabecera."
     m["è a {0} dalla fermata"] = "está a {0} de la parada"
@@ -2144,7 +2159,7 @@ private fun spagnolo5(m: HashMap<String, String>) {
 }
 
 internal val TEDESCO: Map<String, String> by lazy {
-    HashMap<String, String>(1378).also {
+    HashMap<String, String>(1388).also {
         tedesco1(it)
         tedesco2(it)
         tedesco3(it)
@@ -2161,9 +2176,12 @@ private fun tedesco1(m: HashMap<String, String>) {
     m[", binario cambiato"] = ", Gleis geändert"
     m[", binario {0}"] = ", Gleis {0}"
     m[", fermata soppressa"] = ", Halt entfällt"
+    m[", in anticipo di {0} minuti"] = ", {0} Minuten zu früh"
+    m[", in anticipo di {0} minuto"] = ", {0} Minute zu früh"
     m[", in tempo reale"] = ", in Echtzeit"
     m[", la tua stazione"] = ", dein Bahnhof"
     m[", ritardo {0} minuti"] = ", {0} Minuten Verspätung"
+    m[", ritardo {0} minuto"] = ", {0} Minute Verspätung"
     m[", stimato"] = ", geschätzt"
     m[", {0} minuti di ritardo"] = ", {0} Minuten Verspätung"
     m[". Palina {0}."] = ". Haltestelle {0}."
@@ -2301,12 +2319,12 @@ private fun tedesco1(m: HashMap<String, String>) {
     m["Dove vuoi andare?"] = "Wohin möchtest du?"
     m["D§domenica"] = "S"
     m["ESCI ORA"] = "JETZT LOS"
-    m["ESCI TRA"] = "LOS IN"
-    m["Elimina"] = "Löschen"
-    m["Esci alle {0}"] = "Los um {0}"
 }
 
 private fun tedesco2(m: HashMap<String, String>) {
+    m["ESCI TRA"] = "LOS IN"
+    m["Elimina"] = "Löschen"
+    m["Esci alle {0}"] = "Los um {0}"
     m["Esci ora"] = "Jetzt los"
     m["Esci ora."] = "Jetzt los."
     m["Esci ora: il {0} passa alle {1}"] = "Jetzt los: Linie {0} kommt um {1}"
@@ -2454,12 +2472,12 @@ private fun tedesco2(m: HashMap<String, String>) {
     m["Non riesco a leggere la tua posizione: attiva la localizzazione e riprova."] = "Dein Standort ist nicht verfügbar: Schalte die Standortermittlung ein und versuche es erneut."
     m["Non riesco a leggere le fermate. Controlla la connessione e riprova."] = "Halte können nicht gelesen werden. Prüfe die Verbindung und versuche es erneut."
     m["Non riesco a scaricare l'orario. Controlla la connessione."] = "Der Fahrplan lässt sich nicht laden. Prüfe die Verbindung."
-    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "Aktualisierung nicht möglich: Die Zeiten unten sind von {0}."
-    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "Aktualisierung nicht möglich: Die Zeiten sind von {0}."
-    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "Standort nicht gefunden: Schalte die Standortermittlung des Telefons ein"
 }
 
 private fun tedesco3(m: HashMap<String, String>) {
+    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "Aktualisierung nicht möglich: Die Zeiten unten sind von {0}."
+    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "Aktualisierung nicht möglich: Die Zeiten sind von {0}."
+    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "Standort nicht gefunden: Schalte die Standortermittlung des Telefons ein"
     m["Non trovo le fermate di questa linea."] = "Ich finde die Haltestellen dieser Linie nicht."
     m["Non trovo le fermate di questo treno."] = "Die Halte dieses Zuges wurden nicht gefunden."
     m["Non trovo questa fermata."] = "Ich finde diese Haltestelle nicht."
@@ -2607,12 +2625,12 @@ private fun tedesco3(m: HashMap<String, String>) {
     m["Stai seguendo"] = "Du folgst"
     m["Stazione · {0}"] = "Bahnhof · {0}"
     m["Sto uscendo"] = "Bin unterwegs"
-    m["Svolta stretta a destra"] = "Scharf rechts abbiegen"
-    m["Svolta stretta a destra in {0}"] = "Scharf rechts abbiegen in {0}"
-    m["Svolta stretta a sinistra"] = "Scharf links abbiegen"
 }
 
 private fun tedesco4(m: HashMap<String, String>) {
+    m["Svolta stretta a destra"] = "Scharf rechts abbiegen"
+    m["Svolta stretta a destra in {0}"] = "Scharf rechts abbiegen in {0}"
+    m["Svolta stretta a sinistra"] = "Scharf links abbiegen"
     m["Svolta stretta a sinistra in {0}"] = "Scharf links abbiegen in {0}"
     m["S§sabato"] = "S"
     m["Telefono non raggiungibile: apri Palina sul telefono e controlla il Bluetooth."] = "Telefon nicht erreichbar: Öffne Palina auf dem Telefon und prüfe Bluetooth."
@@ -2634,7 +2652,6 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Tippe auf die Nadel neben einer Linie: Sie bleibt hier und auf der Startseite oben."
     m["Tocca per cercare le prossime partenze."] = "Tippe, um die nächsten Abfahrten zu suchen."
     m["Tocca per sapere quando uscire."] = "Tippe, um zu sehen, wann du losmusst."
-    m["Tocca per vedere i tempi."] = "Tippe, um die Zeiten zu sehen."
     m["Tocca per vedere quando passa il {0} e attivare l'avviso."] = "Tippe, um zu sehen, wann die {0} kommt, und die Erinnerung einzuschalten."
     m["Togli"] = "Lösen"
     m["Togli dai preferiti"] = "Aus Favoriten entfernen"
@@ -2761,11 +2778,11 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["posizione poco precisa (±{0} m)"] = "ungenauer Standort (±{0} m)"
     m["posizione precisa a {0} m"] = "Standort auf {0} m genau"
     m["posizione rilevata {0}"] = "Position erfasst {0}"
-    m["quanto manca, senza aprire l'app"] = "wie lange es noch dauert, ohne die App zu öffnen"
-    m["quasi sempre puntuale"] = "fast immer pünktlich"
 }
 
 private fun tedesco5(m: HashMap<String, String>) {
+    m["quanto manca, senza aprire l'app"] = "wie lange es noch dauert, ohne die App zu öffnen"
+    m["quasi sempre puntuale"] = "fast immer pünktlich"
     m["rilevata {0}"] = "erfasst {0}"
     m["ritardo medio {0} min"] = "im Schnitt {0} Min. Verspätung"
     m["sab"] = "Sa"
@@ -2846,11 +2863,14 @@ private fun tedesco5(m: HashMap<String, String>) {
     m["{0} · non passa nei prossimi 90 minuti"] = "{0} · fährt in den nächsten 90 Minuten nicht"
     m["{0} · palina {1}"] = "{0} · Haltestelle {1}"
     m["{0} · prenota la fermata"] = "{0} · Haltewunsch drücken"
-    m["{0}, {1} minuti a piedi."] = "{0}, {1} Minuten zu Fuß."
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0}: keine Fahrzeugpositionen verfügbar, nur der Verlauf"
     m["{0}: ora, verso {1}"] = "{0}: jetzt, Richtung {1}"
     m["{0}: tra {1}, verso {2}"] = "{0}: in {1}, Richtung {2}"
     m["{0}: {1}"] = "{0}: {1}"
+    m["{1} tra {0} minuti."] = "{1} in {0} Minuten."
+    m["{1} tra {0} minuto."] = "{1} in {0} Minute."
+    m["{1}, {0} minuti a piedi."] = "{1}, {0} Minuten zu Fuß."
+    m["{1}, {0} minuto a piedi."] = "{1}, {0} Minute zu Fuß."
     m["«Esci ora», il mezzo in arrivo e «Scendi alla prossima»"] = "„Jetzt los“, das ankommende Fahrzeug und „Nächste Haltestelle aussteigen“"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "Es ist {0} vom Linienverlauf entfernt: vielleicht auf einer Umleitung, im Depot oder auf dem Weg zur Endhaltestelle."
     m["è a {0} dalla fermata"] = "ist {0} von der Haltestelle entfernt"
@@ -2858,7 +2878,7 @@ private fun tedesco5(m: HashMap<String, String>) {
 }
 
 internal val PORTOGHESE: Map<String, String> by lazy {
-    HashMap<String, String>(1378).also {
+    HashMap<String, String>(1388).also {
         portoghese1(it)
         portoghese2(it)
         portoghese3(it)
@@ -2875,9 +2895,12 @@ private fun portoghese1(m: HashMap<String, String>) {
     m[", binario cambiato"] = ", plataforma alterada"
     m[", binario {0}"] = ", plataforma {0}"
     m[", fermata soppressa"] = ", parada cancelada"
+    m[", in anticipo di {0} minuti"] = ", {0} minutos adiantado"
+    m[", in anticipo di {0} minuto"] = ", {0} minuto adiantado"
     m[", in tempo reale"] = ", em tempo real"
     m[", la tua stazione"] = ", sua estação"
     m[", ritardo {0} minuti"] = ", atraso de {0} minutos"
+    m[", ritardo {0} minuto"] = ", atraso de {0} minuto"
     m[", stimato"] = ", estimado"
     m[", {0} minuti di ritardo"] = ", {0} minutos de atraso"
     m[". Palina {0}."] = ". Parada {0}."
@@ -3015,12 +3038,12 @@ private fun portoghese1(m: HashMap<String, String>) {
     m["Dove vuoi andare?"] = "Para onde você quer ir?"
     m["D§domenica"] = "D"
     m["ESCI ORA"] = "SAIA AGORA"
-    m["ESCI TRA"] = "SAIA EM"
-    m["Elimina"] = "Excluir"
-    m["Esci alle {0}"] = "Saia às {0}"
 }
 
 private fun portoghese2(m: HashMap<String, String>) {
+    m["ESCI TRA"] = "SAIA EM"
+    m["Elimina"] = "Excluir"
+    m["Esci alle {0}"] = "Saia às {0}"
     m["Esci ora"] = "Saia agora"
     m["Esci ora."] = "Saia agora."
     m["Esci ora: il {0} passa alle {1}"] = "Saia agora: o {0} passa às {1}"
@@ -3168,12 +3191,12 @@ private fun portoghese2(m: HashMap<String, String>) {
     m["Non riesco a leggere la tua posizione: attiva la localizzazione e riprova."] = "Não consigo obter sua localização: ative a localização e tente de novo."
     m["Non riesco a leggere le fermate. Controlla la connessione e riprova."] = "Não consigo ler as paradas. Verifique a conexão e tente de novo."
     m["Non riesco a scaricare l'orario. Controlla la connessione."] = "Não consigo descarregar o horário. Verifica a ligação."
-    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "Não consigo atualizar: os horários abaixo são das {0}."
-    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "Não consigo atualizar: os horários são das {0}."
-    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "Não encontro sua localização: ative a localização do celular"
 }
 
 private fun portoghese3(m: HashMap<String, String>) {
+    m["Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}."] = "Não consigo atualizar: os horários abaixo são das {0}."
+    m["Non riesco ad aggiornare: i tempi sono quelli delle {0}."] = "Não consigo atualizar: os horários são das {0}."
+    m["Non trovo la tua posizione: attiva la localizzazione del telefono"] = "Não encontro sua localização: ative a localização do celular"
     m["Non trovo le fermate di questa linea."] = "Não encontro as paradas desta linha."
     m["Non trovo le fermate di questo treno."] = "Não encontro as paradas deste trem."
     m["Non trovo questa fermata."] = "Não encontro esta parada."
@@ -3321,12 +3344,12 @@ private fun portoghese3(m: HashMap<String, String>) {
     m["Stai seguendo"] = "Você está seguindo"
     m["Stazione · {0}"] = "Estação · {0}"
     m["Sto uscendo"] = "Estou saindo"
-    m["Svolta stretta a destra"] = "Vire acentuadamente à direita"
-    m["Svolta stretta a destra in {0}"] = "Vire acentuadamente à direita na {0}"
-    m["Svolta stretta a sinistra"] = "Vire acentuadamente à esquerda"
 }
 
 private fun portoghese4(m: HashMap<String, String>) {
+    m["Svolta stretta a destra"] = "Vire acentuadamente à direita"
+    m["Svolta stretta a destra in {0}"] = "Vire acentuadamente à direita na {0}"
+    m["Svolta stretta a sinistra"] = "Vire acentuadamente à esquerda"
     m["Svolta stretta a sinistra in {0}"] = "Vire acentuadamente à esquerda na {0}"
     m["S§sabato"] = "S"
     m["Telefono non raggiungibile: apri Palina sul telefono e controlla il Bluetooth."] = "Celular inacessível: abra o Palina no celular e verifique o Bluetooth."
@@ -3348,7 +3371,6 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Toque no alfinete ao lado de uma linha: ela fica no topo aqui e na tela inicial."
     m["Tocca per cercare le prossime partenze."] = "Toque para buscar as próximas partidas."
     m["Tocca per sapere quando uscire."] = "Toque para saber quando sair."
-    m["Tocca per vedere i tempi."] = "Toque para ver os tempos."
     m["Tocca per vedere quando passa il {0} e attivare l'avviso."] = "Toque para ver quando passa o {0} e ativar o aviso."
     m["Togli"] = "Remover"
     m["Togli dai preferiti"] = "Remover dos favoritos"
@@ -3475,11 +3497,11 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["posizione poco precisa (±{0} m)"] = "localização pouco precisa (±{0} m)"
     m["posizione precisa a {0} m"] = "localização precisa a {0} m"
     m["posizione rilevata {0}"] = "posição registrada {0}"
-    m["quanto manca, senza aprire l'app"] = "quanto falta, sem abrir o app"
-    m["quasi sempre puntuale"] = "quase sempre no horário"
 }
 
 private fun portoghese5(m: HashMap<String, String>) {
+    m["quanto manca, senza aprire l'app"] = "quanto falta, sem abrir o app"
+    m["quasi sempre puntuale"] = "quase sempre no horário"
     m["rilevata {0}"] = "registrada {0}"
     m["ritardo medio {0} min"] = "atraso médio de {0} min"
     m["sab"] = "sáb"
@@ -3560,11 +3582,14 @@ private fun portoghese5(m: HashMap<String, String>) {
     m["{0} · non passa nei prossimi 90 minuti"] = "{0} · não passa nos próximos 90 minutos"
     m["{0} · palina {1}"] = "{0} · parada {1}"
     m["{0} · prenota la fermata"] = "{0} · solicite a parada"
-    m["{0}, {1} minuti a piedi."] = "{0}, {1} minutos a pé."
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0}: a posição dos veículos não está disponível, só o percurso"
     m["{0}: ora, verso {1}"] = "{0}: agora, sentido {1}"
     m["{0}: tra {1}, verso {2}"] = "{0}: em {1}, sentido {2}"
     m["{0}: {1}"] = "{0}: {1}"
+    m["{1} tra {0} minuti."] = "{1} em {0} minutos."
+    m["{1} tra {0} minuto."] = "{1} em {0} minuto."
+    m["{1}, {0} minuti a piedi."] = "{1}, {0} minutos a pé."
+    m["{1}, {0} minuto a piedi."] = "{1}, {0} minuto a pé."
     m["«Esci ora», il mezzo in arrivo e «Scendi alla prossima»"] = "“Saia agora”, o veículo chegando e “Desça na próxima”"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "Está a {0} do percurso da linha: talvez esteja em desvio, na garagem ou indo para o ponto final."
     m["è a {0} dalla fermata"] = "está a {0} da parada"

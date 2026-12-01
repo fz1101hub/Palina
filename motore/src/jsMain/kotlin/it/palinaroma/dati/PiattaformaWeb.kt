@@ -29,6 +29,7 @@ fun preparaMotoreWeb(agenteUtente: String, linguaBrowser: String?, scelta: Strin
     val fusi: dynamic = JsJodaTimeZoneModule
     if (fusi == undefined) println("Palina: fusi orari non caricati")
     Collegamento.http = HttpWeb
+    Collegamento.sistema = Sistema.WEB
     Collegamento.agenteUtente = agenteUtente
     Lingue.imposta(linguaBrowser, scelta)
 }
