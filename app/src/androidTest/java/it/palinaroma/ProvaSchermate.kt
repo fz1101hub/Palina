@@ -319,11 +319,21 @@ class ProvaSchermate {
         aspetta(By.res("cerca"), 10_000, "la Home")
     }
 
-    /** Le altre lingue: inglese (tutte le schermate principali) e tedesco, scelte nelle impostazioni. */
+    /**
+     * Le altre lingue, scelte nelle impostazioni: Home, una fermata, la linea 64
+     * sulla mappa e le impostazioni (anche per le schermate degli store).
+     */
     @Test
     fun a9_altreLingue() {
+        val lingue = listOf(
+            Triple("en", "Settings", "Updated"),
+            Triple("fr", "Réglages", "Mis à jour"),
+            Triple("es", "Ajustes", "Actualizado"),
+            Triple("de", "Einstellungen", "Aktualisiert"),
+            Triple("pt", "Configurações", "Atualizado"),
+        ).filter { Build.VERSION.SDK_INT >= 30 || it.first in setOf("en", "de") } // l'emulatore di Android 8 e' lento
         try {
-            for ((codice, home, fermata) in listOf(Triple("en", "Settings", "Updated"), Triple("de", "Einstellungen", "Aktualisiert"))) {
+            for ((codice, home, fermata) in lingue) {
                 strumenti.runOnMainSync { Archivio.impostaLinguaScelta(codice) }
                 val intento = strumenti.targetContext.packageManager.getLaunchIntentForPackage(pacchetto)!!
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -341,6 +351,15 @@ class ProvaSchermate {
                 attendi(2_000)
                 schermata("22-$codice-impostazioni")
                 telefono.pressBack()
+                // la linea 64 sulla mappa con le vetture
+                runCatching {
+                    tocca(By.res("cerca"))
+                    scrivi("64")
+                    premi(By.res("linea"), 20_000, "la linea tra i risultati")
+                    attendi(8_000) // la mappa carica le immagini e le vetture
+                    schermata("23-$codice-linea")
+                }
+                tornaA(By.desc(home), "la Home")
             }
         } finally {
             strumenti.runOnMainSync { Archivio.impostaLinguaScelta("it") }

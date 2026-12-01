@@ -153,6 +153,17 @@ jobs:
             -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/esito/xcode-simulatore.log | grep -E "error:|warning: .*swift|BUILD" || true
           test -f build/dd/Build/Products/Debug-iphonesimulator/Palina.app/Palina
 
+      # per le schermate degli store (solo lanciando il flusso a mano)
+      - name: App per il simulatore (schermate degli store)
+        if: github.event_name == 'workflow_dispatch'
+        run: ditto -c -k --keepParent ios/build/dd/Build/Products/Debug-iphonesimulator/Palina.app /tmp/app-simulatore.zip
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: app-simulatore
+          path: /tmp/app-simulatore.zip
+          retention-days: 3
+
       - name: Prova sul simulatore con le schermate
         run: |
           # ogni passo prova comunque: un errore non ferma le schermate successive
@@ -412,6 +423,43 @@ jobs:
         with:
           name: iphone
           path: /tmp/esito
+
+  # 2b. Le schermate per App Store e Google Play (solo lanciando il flusso a mano):
+  #     iPhone 6,9" e iPad 13" nelle 6 lingue, e quelle dell'emulatore Android 17,
+  #     nel ramo "schermate-store" con le cartelle di store/
+  schermate-store:
+    needs: [iphone, android-emulatore]
+    if: always() && github.event_name == 'workflow_dispatch' && needs.iphone.result == 'success'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: app-simulatore
+          path: /tmp/app
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: emulatore-37
+          path: /tmp/emulatore
+      - name: Schermate
+        run: |
+          cd /tmp/app && unzip -q app-simulatore.zip && cd -
+          bash strumenti/schermate_store.sh /tmp/app/Palina.app /tmp/emulatore/schermate /tmp/store
+      - name: Ramo schermate-store
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/store
+          echo "commit: $GITHUB_SHA" > ESITO.txt
+          find . -name "*.png" | sort >> ESITO.txt
+          git init -q -b schermate-store
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Schermate per gli store $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" schermate-store
 
   # 3. Risultati sul ramo ios-esito (si leggono senza scaricare gli artifact)
   risultati:

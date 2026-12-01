@@ -45,8 +45,11 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
 
 ## Da fare a mano
 
-- Schermate: le prove su emulatore e simulatore le salvano nei rami
-  `prova-emulatore` e `ios-esito` (vanno scelte e, per Play, almeno 2 per tipo
-  di dispositivo; per l'App Store 6,9″ e 13″ iPad).
+- Schermate: lanciando a mano il flusso «App iOS» (Actions → App iOS → Run
+  workflow, ramo `ios`) il ramo `schermate-store` riceve, con le cartelle di
+  questa: `ios/<lingua>/iphone69-1…4.png` e `ipad13-1…4.png` (iPhone 6,9″ e
+  iPad 13″, barra di stato pulita) e
+  `android/<lingua>/images/phoneScreenshots/1…5.png` (Pixel 7, allargate a 1:2
+  come chiede Play). Le stesse fermate e linee in tutte le lingue.
 - Questionario sui contenuti (PEGI 3 / 4+), categoria *Viaggi e info locali* /
   *Navigazione*, contatto dello sviluppatore.
