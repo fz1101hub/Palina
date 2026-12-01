@@ -79,6 +79,14 @@ final class Archivio: ObservableObject {
             }
             Self.pulisci(tenendo: [scelta.roma, scelta.reti].compactMap { $0 })
             await MainActor.run {
+                // l'orario di prima si chiude dopo due minuti, quando le schermate sono passate al nuovo
+                // (chi lo usasse ancora riceve elenchi vuoti, senza errori)
+                if let vecchio = self.orario, vecchio !== orario {
+                    Task {
+                        try? await Task.sleep(nanoseconds: 120_000_000_000)
+                        vecchio.chiudi()
+                    }
+                }
                 self.orario = orario
                 self.home = MotoreHome(orario: orario)
                 self.creato = scelta.creatoRoma

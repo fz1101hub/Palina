@@ -15,6 +15,7 @@ import datetime as dt
 import gzip
 import io
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -209,20 +210,24 @@ def riassunto(stato, adesso):
 def main():
     percorso_stato, gtfs, uscita = sys.argv[1:4]
     origine = sys.argv[4] if len(sys.argv) > 4 else FEED
-    try:
+    # uno stato che c'e' ma non si legge non si sostituisce con uno vuoto (si perderebbero le settimane)
+    if os.path.exists(percorso_stato) and os.path.getsize(percorso_stato) > 0:
         with gzip.open(percorso_stato, "rt") as f:
             stato = json.load(f)
-    except (OSError, ValueError):
+    else:
         stato = {}
     adesso = time.time()
     feed = leggi_feed(origine)
     campioni = campiona(feed, gtfs if gtfs and gtfs != "-" else None, adesso)
     aggiungi(stato, adesso, campioni)
-    with gzip.open(percorso_stato, "wt") as f:
+    # scritti a parte e poi sostituiti: un errore a meta' non lascia un file rovinato
+    with gzip.open(percorso_stato + ".nuovo", "wt") as f:
         json.dump(stato, f, separators=(",", ":"))
+    os.replace(percorso_stato + ".nuovo", percorso_stato)
     r = riassunto(stato, adesso)
-    with open(uscita, "w") as f:
+    with open(uscita + ".nuovo", "w") as f:
         json.dump(r, f, separators=(",", ":"))
+    os.replace(uscita + ".nuovo", uscita)
     print("affidabilita': %d campioni ora, %d linee con abbastanza corse, %d giorni" % (len(campioni), len(r["linee"]), r["giorni"]))
 
 

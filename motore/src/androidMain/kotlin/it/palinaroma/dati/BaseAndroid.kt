@@ -5,13 +5,23 @@ import android.database.sqlite.SQLiteDatabase
 
 /** Il database SQLite di Android dietro a [BaseDati]. */
 class BaseAndroid(val db: SQLiteDatabase) : BaseDati {
-    override fun <T> elenco(sql: String, argomenti: List<String>, leggi: (Riga) -> T): List<T> =
-        db.rawQuery(sql, argomenti.toTypedArray()).use { c ->
-            val riga = RigaCursore(c)
-            val lista = ArrayList<T>()
-            while (c.moveToNext()) lista.add(leggi(riga))
-            lista
+    /**
+     * Un orario gia' chiuso (sostituito da quello aggiornato) risponde con un elenco
+     * vuoto invece di un errore: chi lo stava ancora usando non fa chiudere l'app.
+     */
+    override fun <T> elenco(sql: String, argomenti: List<String>, leggi: (Riga) -> T): List<T> {
+        if (!db.isOpen) return emptyList()
+        return try {
+            db.rawQuery(sql, argomenti.toTypedArray()).use { c ->
+                val riga = RigaCursore(c)
+                val lista = ArrayList<T>()
+                while (c.moveToNext()) lista.add(leggi(riga))
+                lista
+            }
+        } catch (e: IllegalStateException) {
+            if (db.isOpen) throw e else emptyList()
         }
+    }
 
     override fun chiudi() = db.close()
 }

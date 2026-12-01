@@ -13,10 +13,16 @@ import platform.Foundation.NSRecursiveLock
 class BaseIos(percorso: String) : BaseDati {
     private val connessione: SQLiteConnection = NativeSQLiteDriver().open(percorso)
     private val blocco = NSRecursiveLock()
+    private var chiusa = false
 
+    /**
+     * Un orario gia' chiuso (sostituito da quello aggiornato) risponde con un elenco
+     * vuoto: un'eccezione di Kotlin che arriva a Swift chiuderebbe l'app.
+     */
     override fun <T> elenco(sql: String, argomenti: List<String>, leggi: (Riga) -> T): List<T> {
         blocco.lock()
         try {
+            if (chiusa) return emptyList()
             val istruzione = connessione.prepare(sql)
             try {
                 argomenti.forEachIndexed { i, a -> istruzione.bindText(i + 1, a) }
@@ -35,6 +41,8 @@ class BaseIos(percorso: String) : BaseDati {
     override fun chiudi() {
         blocco.lock()
         try {
+            if (chiusa) return
+            chiusa = true
             connessione.close()
         } finally {
             blocco.unlock()

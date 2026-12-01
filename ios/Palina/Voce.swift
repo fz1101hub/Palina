@@ -40,6 +40,7 @@ struct DomandaFermatePerSiri: EntityStringQuery {
 @MainActor
 private enum OrarioPerSiri {
     static var aperto: Orario?
+    static var versione = ""
 }
 
 /** "Quanto manca": le prossime linee alla fermata, dette da Siri. */
@@ -55,15 +56,19 @@ struct QuantoMancaIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         guard let fermata else { throw $fermata.needsValueError() }
         LinguaApp.imposta()
-        // l'orario si apre una volta e si riusa per le domande seguenti (non a ogni domanda)
+        // l'orario si apre una volta e si riusa per le domande seguenti (non a ogni domanda);
+        // aggiornato quello scaricato, si riapre
+        let versione = "\(UserDefaults.standard.integer(forKey: "orario_scaricato"))-\(UserDefaults.standard.integer(forKey: "reti_scaricato"))"
         let orario: Orario
-        if let aperto = OrarioPerSiri.aperto {
+        if let aperto = OrarioPerSiri.aperto, OrarioPerSiri.versione == versione {
             orario = aperto
         } else {
             guard let nuovo = await Task.detached(priority: .userInitiated, operation: { Archivio.orarioPerSfondo() }).value else {
                 return .result(dialog: IntentDialog(stringLiteral: tx("Apri Palina per preparare l'orario.")))
             }
+            OrarioPerSiri.aperto?.chiudi()
             OrarioPerSiri.aperto = nuovo
+            OrarioPerSiri.versione = versione
             orario = nuovo
         }
         let fissate = Set(UserDefaults.standard.stringArray(forKey: "linee_fissate") ?? [])

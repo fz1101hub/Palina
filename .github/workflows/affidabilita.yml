@@ -3,6 +3,8 @@ name: Affidabilità delle linee
 # Ogni ora: il tempo reale di Roma Mobilita' confrontato con l'orario, linea per
 # linea (strumenti/affidabilita.py). Lo stato delle ultime 4 settimane e il
 # riassunto per l'app stanno nella release "ultima" (niente file nel repository).
+# GitHub fa partire le esecuzioni orarie solo qualche volta al giorno: ognuna
+# prende sei campioni, uno ogni 8 minuti, cosi' i dati bastano prima.
 on:
   schedule:
     - cron: "23 * * * *"
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   campiona:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -77,7 +79,12 @@ jobs:
           fi
           orario=/tmp/gtfs/gtfs.zip
           [ -s "$orario" ] || orario=-
-          /tmp/venv/bin/python strumenti/affidabilita.py /tmp/affidabilita-stato.json.gz "$orario" /tmp/affidabilita.json
+          for giro in 1 2 3 4 5 6; do
+            [ "$giro" -gt 1 ] && sleep 480
+            /tmp/venv/bin/python strumenti/affidabilita.py /tmp/affidabilita-stato.json.gz "$orario" /tmp/affidabilita.json \
+              || echo "::warning::campione $giro non riuscito"
+          done
+          test -s /tmp/affidabilita-stato.json.gz
           cp /tmp/affidabilita-stato.json.gz /tmp/affidabilita-stato-copia.json.gz
           gh release upload ultima /tmp/affidabilita-stato-copia.json.gz --clobber -R "$GITHUB_REPOSITORY"
           gh release upload ultima /tmp/affidabilita-stato.json.gz /tmp/affidabilita.json --clobber -R "$GITHUB_REPOSITORY"

@@ -188,6 +188,23 @@ class ServizioSegui : Service() {
     }
 
     private suspend fun segui() {
+        // a polso giu' l'orologio si addormenta e le attese si allungano: la vibrazione "in arrivo"
+        // arriverebbe tardi. Il processore resta sveglio mentre si segue (al massimo 45 minuti)
+        val sveglio = (getSystemService(POWER_SERVICE) as? android.os.PowerManager)
+            ?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "palina:segui")
+            ?.apply { setReferenceCounted(false) }
+        runCatching { sveglio?.acquire(45 * 60_000L) }
+        try {
+            seguiFinche()
+        } finally {
+            runCatching { if (sveglio?.isHeld == true) sveglio.release() }
+        }
+        Seguito.imposta(null)
+        chiudi()
+    }
+
+    /** Il ciclo: il tabellone ogni 30 secondi, l'avviso all'ora giusta; finisce quando non c'e' piu' niente da seguire. */
+    private suspend fun seguiFinche() {
         val app = applicationContext
         val gestore = NotificationManagerCompat.from(app)
         var ultimaRichiesta = 0L
@@ -214,8 +231,6 @@ class ServizioSegui : Service() {
             // al prossimo tabellone, o tra 15 secondi
             withTimeoutOrNull(15_000) { ArchivioOrologio.tabellone.drop(1).first() }
         }
-        Seguito.imposta(null)
-        chiudi()
     }
 
     private fun chiudi() {
