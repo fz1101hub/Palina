@@ -104,6 +104,10 @@ jobs:
         if: always()
         run: |
           [ -d /tmp/esito ] || exit 0
+          # la pagina di ATAC su ascensori e accessi della metro, per controllare che il
+          # motore la sappia ancora leggere (Accessibilita.kt)
+          curl -sL -m 30 -A "PalinaRoma (+https://github.com/${{ github.repository }})" \
+            "https://www.atac.roma.it/tempo-reale/accessibilit%C3%A0-stazioni-metroferroviarie" -o /tmp/esito/atac-accessibilita.html || true
           cd /tmp/esito
           git init -q -b web-esito
           git config user.name "github-actions[bot]"

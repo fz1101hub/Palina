@@ -337,14 +337,23 @@ suspend fun avvisiPerLinea(lineaId: String): List<SchedaAvviso> = senzaErrori {
 /** Gli avvisi per la fermata [fermataId] e le linee di Roma che ci passano. */
 suspend fun avvisiPerFermata(orario: Orario, fermataId: String): List<SchedaAvviso> = senzaErrori {
     val membri = orario.stazioneUnita(fermataId).filter { Rete.di(it) == Rete.ROMA }
-    val avvisi = if (membri.isEmpty()) emptyList() else AvvisiRoma.tutti()
-    if (avvisi.isEmpty()) {
+    if (membri.isEmpty()) {
         emptyList()
     } else {
-        val linee = kotlinx.coroutines.withContext(dispatcherDati) {
-            membri.flatMap { orario.lineeAllaFermata(it) }.associate { it.linea.id to it.linea.nome }
+        val (linee, nomi) = kotlinx.coroutines.withContext(dispatcherDati) {
+            membri.flatMap { orario.lineeAllaFermata(it) }.associate { it.linea.id to it.linea.nome } to
+                orario.fermate(membri).values.map { it.nome }
         }
-        avvisiDellaFermata(avvisi, membri, linee, adessoMs() / 1000)
+        // nelle stazioni della metro, ascensori e accessi chiusi (pagina di ATAC) in cima
+        val metro = lettereMetro(linee.values)
+        val accessibilita = if (metro.isEmpty()) {
+            emptyList()
+        } else {
+            val stati = AccessibilitaAtac.tutte()
+            avvisiAccessibilita(nomi.flatMap { statiDellaStazione(stati, it, metro) }.distinct())
+        }
+        val avvisi = AvvisiRoma.tutti()
+        accessibilita + if (avvisi.isEmpty()) emptyList() else avvisiDellaFermata(avvisi, membri, linee, adessoMs() / 1000)
     }
 }
 

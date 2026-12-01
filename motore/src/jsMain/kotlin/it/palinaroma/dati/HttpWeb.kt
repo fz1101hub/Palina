@@ -23,6 +23,7 @@ object HttpWeb : Http {
         "https://maas.zeus.cooltra.com/",
         "https://gestionecorse.astralspa.it/",
         "https://github.com/",
+        "https://www.atac.roma.it/",
     )
 
     override fun puoLeggere(url: String): Boolean = ponte.isNotEmpty() || senzaCors.none { url.startsWith(it) }
