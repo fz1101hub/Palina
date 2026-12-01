@@ -66,6 +66,12 @@ struct PalinaApp: App {
                         DatiWidgetIphone.condiviso.chiedi(forza: false)
                         PalinaApp.programmaWidget()
                     }
+                    // tornando nell'app i promemoria si riprogrammano (al massimo ogni 6 ore): ne
+                    // sono programmati solo i prossimi, e senza riaprirla finirebbero
+                    if nuova == .active, archivio.orario != nil,
+                       Date().timeIntervalSince(promemorie.programmatoAlle) > 6 * 3600 {
+                        Task { await promemorie.programma() }
+                    }
                 }
                 .task { await seguito.ciclo() }
                 .alert(tx("Segui"), isPresented: Binding(get: { seguito.messaggio != nil }, set: { if !$0 { seguito.messaggio = nil } })) {
@@ -84,9 +90,11 @@ struct PalinaApp: App {
         }
         // i widget si aggiornano anche con Palina chiusa, quando iOS lo permette
         .backgroundTask(.appRefresh(PalinaApp.idWidget)) {
+            // il prossimo subito: se iOS ferma questo prima della fine, il giro dopo c'e' comunque
+            PalinaApp.programmaWidget()
             await DatiWidgetIphone.condiviso.calcolaInSfondo()
             await DatiWidgetIphone.condiviso.avvisiInSfondo()
-            PalinaApp.programmaWidget()
+            await Seguito.chiudiSeFinito()
         }
     }
 
@@ -102,6 +110,18 @@ struct PalinaApp: App {
 
 /** Le scorciatoie dell'icona arrivano qui (all'avvio o con l'app gia' aperta). */
 final class DelegatoApp: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, willFinishLaunchingWithOptions opzioni: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // le notifiche toccate ad app chiusa arrivano subito al delegato (prima della fine dell'avvio)
+        DelegatoNotifiche.prepara()
+        return true
+    }
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions opzioni: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // l'Apple Watch puo' far partire l'iPhone in sottofondo, senza finestra: la sessione va attivata qui
+        Task { @MainActor in PonteWatch.condiviso.attiva() }
+        return true
+    }
+
     func application(
         _ application: UIApplication,
         configurationForConnecting sessione: UISceneSession,
@@ -208,13 +228,25 @@ struct Principale: View {
                 navigazione.percorso = [.scendi]
             }
         }
-        .task(id: richieste.apri) { await esegui() }
+        // la richiesta si prende e si toglie subito; il lavoro va avanti in un suo Task (con
+        // .task(id: richieste.apri) togliendola si cancellava da solo alla prima attesa)
+        .onAppear { prendiRichiesta() }
+        .onChange(of: richieste.apri) { prendiRichiesta() }
+    }
+
+    private func prendiRichiesta() {
+        guard let cosa = richieste.apri else { return }
+        richieste.apri = nil
+        Task { await esegui(cosa) }
+    }
+
+    /** Aspetta (al massimo 15 secondi) che [pronto] sia vero: ad app appena aperta orario e motori arrivano dopo. */
+    private func aspetta(_ pronto: () -> Bool) async {
+        for _ in 0..<30 where !pronto() { try? await Task.sleep(nanoseconds: 500_000_000) }
     }
 
     /** Apre quello che chiede una scorciatoia o un widget. */
-    private func esegui() async {
-        guard let cosa = richieste.apri else { return }
-        richieste.apri = nil
+    private func esegui(_ cosa: String) async {
         if cosa == "home" {
             navigazione.percorso = []
         } else if cosa == "palina" {
@@ -223,6 +255,8 @@ struct Principale: View {
             navigazione.percorso = [.tragitti]
         } else if cosa.hasPrefix("tragitto:") {
             let id = String(cosa.dropFirst("tragitto:".count))
+            // ad app chiusa il motore dei tragitti si prepara dopo l'orario: la scelta va fatta dopo
+            await aspetta { tragitti.motore != nil }
             if let t = salvati.elenco.first(where: { $0.id == id }) { tragitti.scegliSalvato(t) }
             navigazione.percorso = [.tragitti]
         } else if cosa.hasPrefix("fermata:") {
@@ -232,19 +266,17 @@ struct Principale: View {
         } else if let parti = PromemoriaKt.leggiRichiestaAvvisami(testo: cosa), parti.count == 4 {
             // dal promemoria: "Avvisami" per il prossimo passaggio, con il conto alla rovescia
             navigazione.percorso = []
-            for _ in 0..<20 where archivio.orario == nil { try? await Task.sleep(nanoseconds: 500_000_000) }
+            await aspetta { seguito.pronto }
             let qui: (Double, Double)? = posizione.lat.flatMap { lat in posizione.lon.map { (lat, $0) } }
             await seguito.avvisami(fermataId: parti[0], lineaId: parti[1], capolinea: parti[2], quando: parti[3], scendi: false, blocco: true, posizione: qui)
             if seguito.stato == nil { navigazione.percorso = [.fermata(parti[0])] }
         } else if cosa == "vicina" {
             posizione.avvia()
             // la posizione e l'orario arrivano tra poco
-            for _ in 0..<20 {
-                if let home = archivio.home, let lat = posizione.lat, let lon = posizione.lon {
-                    if let prima = home.vicine(lat: lat, lon: lon).first { navigazione.percorso = [.fermata(prima.id)] }
-                    return
-                }
-                try? await Task.sleep(nanoseconds: 500_000_000)
+            await aspetta { archivio.home != nil && posizione.lat != nil && posizione.lon != nil }
+            if let home = archivio.home, let lat = posizione.lat, let lon = posizione.lon,
+               let prima = home.vicine(lat: lat, lon: lon).first {
+                navigazione.percorso = [.fermata(prima.id)]
             }
         }
     }

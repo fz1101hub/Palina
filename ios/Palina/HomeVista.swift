@@ -234,8 +234,12 @@ struct HomeVista: View {
         return "\(Int(lat * 1000)),\(Int(lon * 1000))"
     }
 
+    /**
+     * Quando ricominciare: orario, preferite, linee fissate e la posizione a passi di
+     * circa 100 metri (non a ogni passo: si ripartirebbe di continuo camminando).
+     */
     private var chiave: String {
-        "\(archivio.versione)-\(posizione.lat ?? 0)-\(posizione.lon ?? 0)-\(preferiti.fermate.sorted())-\(preferiti.fissate.sorted())"
+        "\(archivio.versione)-\(posizioneArrotondata)-\(preferiti.fermate.sorted())-\(preferiti.fissate.sorted())"
     }
 
     /** Preferite, vicine e tempi: i tempi si chiedono ogni 30 secondi, i minuti si ricalcolano ogni 5. */
@@ -249,9 +253,14 @@ struct HomeVista: View {
         stato = home.stato(vicine: vicine)
         var ultimaRichiesta = Date.distantPast
         while !Task.isCancelled {
+            // la distanza dalle preferite segue la posizione di adesso
+            if let lat = posizione.lat, let lon = posizione.lon { home.posizione(lat: lat, lon: lon) }
             if Date().timeIntervalSince(ultimaRichiesta) >= 30 {
                 ultimaRichiesta = Date()
-                if let nuovo = try? await home.aggiorna(vicine: vicine) { stato = nuovo }
+                let nuovo = try? await home.aggiorna(vicine: vicine)
+                // ricominciato nel frattempo (spostati, preferite cambiate): vale il giro nuovo
+                if Task.isCancelled { return }
+                if let nuovo { stato = nuovo }
             } else {
                 stato = home.stato(vicine: vicine)
             }

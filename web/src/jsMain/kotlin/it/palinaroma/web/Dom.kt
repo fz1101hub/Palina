@@ -29,6 +29,17 @@ fun HTMLElement.sostituisci(vararg figli: HTMLElement) {
     figli.forEach { appendChild(it) }
 }
 
+/**
+ * Come [sostituisci], ma solo se cambia qualcosa: ridisegnando ogni 5 secondi gli
+ * stessi contenuti, chi usa il lettore dello schermo o la tastiera perderebbe il punto.
+ */
+fun HTMLElement.aggiorna(vararg figli: HTMLElement) {
+    val prova = el("div")
+    figli.forEach { prova.appendChild(it) }
+    if (prova.innerHTML == innerHTML) return
+    sostituisci(*figli)
+}
+
 fun HTMLElement.alClic(azione: () -> Unit) {
     addEventListener("click", { e ->
         e.preventDefault()

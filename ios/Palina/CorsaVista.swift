@@ -39,7 +39,7 @@ struct CorsaVista: View {
         }
         .navigationTitle(stato?.titolo ?? tx("Treno"))
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: archivio.orario != nil) { await segui() }
+        .task(id: archivio.versione) { await segui() }
     }
 
     /** Il treno si ricarica ogni minuto (ritardi e binari cambiano). */

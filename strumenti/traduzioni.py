@@ -68,6 +68,13 @@ WIDGET_IPHONE = [
     "Fine viaggio",
 ]
 # Le voci di Info.plist delle app per iPhone e Apple Watch
+# i testi di Siri nell'app per iPhone (App Intent: titolo, descrizione, parametro)
+SIRI_IPHONE = [
+    "Quanto manca",
+    "I prossimi passaggi a una fermata preferita, letti da Siri.",
+    "Fermata",
+]
+
 INFO_PLIST = {
     "Palina": {
         "NSLocationWhenInUseUsageDescription": "Palina usa la tua posizione per mostrarti le fermate vicine e per calcolare i tragitti.",
@@ -105,7 +112,7 @@ def testi_nel_codice():
                 for m in TXN.finditer(s):
                     trovati.setdefault(unisci(m.group(1)), dove)
                     trovati.setdefault(unisci(m.group(2)), dove)
-    for testo in list(RISORSE_OROLOGIO.values()) + list(RISORSE_APP.values()) + WIDGET_OROLOGIO + WIDGET_IPHONE + [v for d in INFO_PLIST.values() for v in d.values()]:
+    for testo in list(RISORSE_OROLOGIO.values()) + list(RISORSE_APP.values()) + WIDGET_OROLOGIO + WIDGET_IPHONE + SIRI_IPHONE + [v for d in INFO_PLIST.values() for v in d.values()]:
         if testo:
             trovati.setdefault(testo, "risorse")
     return trovati
@@ -223,6 +230,11 @@ def genera(righe, trovati):
         cartella = os.path.join(RADICE, "ios", "PalinaWidget", f"{l}.lproj")
         testo = "/* Generato da strumenti/traduzioni.py: non modificare a mano. */\n"
         for it in WIDGET_IPHONE:
+            testo += f"{stringa_apple(it)} = {stringa_apple(righe[it][l] if l != 'it' else it)};\n"
+        open(os.path.join(cartella, "Localizable.strings"), "w", encoding="utf-8").write(testo)
+        cartella = os.path.join(RADICE, "ios", "Palina", f"{l}.lproj")
+        testo = "/* Generato da strumenti/traduzioni.py: non modificare a mano. */\n"
+        for it in SIRI_IPHONE:
             testo += f"{stringa_apple(it)} = {stringa_apple(righe[it][l] if l != 'it' else it)};\n"
         open(os.path.join(cartella, "Localizable.strings"), "w", encoding="utf-8").write(testo)
         cartella = os.path.join(RADICE, "ios", "PalinaWatchWidget", f"{l}.lproj")

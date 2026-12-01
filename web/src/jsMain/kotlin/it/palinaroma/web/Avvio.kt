@@ -57,18 +57,36 @@ private suspend fun avvia() {
             dentro("p", "piede", tx("La prima volta scarica circa 9 MB, poi l'orario resta nel browser."))
         },
     )
-    try {
-        val versione = leggiVersione()
-        val totale = versione.file.values.sumOf { it.db }.toDouble().coerceAtLeast(1.0)
-        var letti = 0.0
-        val avanza = { n: Int ->
-            letti += n
-            barra.style.width = "${(letti * 100 / totale).coerceAtMost(100.0)}%"
+    // un browser senza la decompressione (Safari prima di iOS 16.4): l'orario non si puo' aprire
+    if (js("typeof DecompressionStream") == "undefined") {
+        App.radice.sostituisci(el("div", "caricamento") { dentro("p", testo = tx("Questo browser è troppo vecchio per Palina: aggiornalo, o usa l'app.")) })
+        return
+    }
+    // prima la versione nuova (se c'e' rete); se non si scarica tutta, quella completa che c'e' gia'
+    val rete = runCatching { leggiVersione(dallaRete = true) }.getOrNull()
+    val locale = runCatching { leggiVersione(dallaRete = false) }.getOrNull()
+    var aperto = false
+    for (versione in listOfNotNull(rete, locale?.takeIf { it.codice != rete?.codice })) {
+        try {
+            val totale = versione.file.values.sumOf { it.db }.toDouble().coerceAtLeast(1.0)
+            var letti = 0.0
+            barra.style.width = "0%"
+            val avanza = { n: Int ->
+                letti += n
+                barra.style.width = "${(letti * 100 / totale).coerceAtMost(100.0)}%"
+            }
+            val roma = scaricaDb("orario.db", versione, avanza)
+            val reti = runCatching { scaricaDb("reti.db", versione, avanza) }.getOrNull()
+            App.orario = apriOrarioWeb(roma, reti)
+            // solo adesso (tutto scaricato e aperto) questa e' la versione da usare senza rete
+            if (versione === rete) salvaVersioneCompleta(versione)
+            aperto = true
+            break
+        } catch (e: Throwable) {
+            continue
         }
-        val roma = scaricaDb("orario.db", versione, avanza)
-        val reti = runCatching { scaricaDb("reti.db", versione, avanza) }.getOrNull()
-        App.orario = apriOrarioWeb(roma, reti)
-    } catch (e: Throwable) {
+    }
+    if (!aperto) {
         App.radice.sostituisci(
             el("div", "caricamento") {
                 dentro("p", testo = tx("Non riesco a scaricare l'orario. Controlla la connessione."))
@@ -92,9 +110,23 @@ fun mostra() {
     App.lavoro?.cancel()
     App.lavoro = null
     val percorso = window.location.hash.removePrefix("#")
-    when {
-        percorso.startsWith("/fermata/") -> mostraFermata(decodeURIComponent(percorso.removePrefix("/fermata/")))
-        else -> mostraHome()
+    // un indirizzo rovinato (%E0) non blocca la pagina: si va in Home
+    val fermata = if (percorso.startsWith("/fermata/")) {
+        runCatching { decodeURIComponent(percorso.removePrefix("/fermata/")) }.getOrNull()
+    } else {
+        null
+    }
+    if (fermata != null) {
+        // la posizione serve solo in Home: il GPS non resta acceso sulle altre schermate
+        Posizione.ferma()
+        mostraFermata(fermata)
+    } else {
+        mostraHome()
+    }
+    // il lettore dello schermo parte dal titolo della schermata nuova
+    (document.querySelector("h1") as? HTMLElement)?.let { titolo ->
+        titolo.setAttribute("tabindex", "-1")
+        titolo.focus()
     }
     window.scrollTo(0.0, 0.0)
 }
@@ -104,7 +136,7 @@ fun vai(indirizzo: String) {
 }
 
 /** Il file dati/versione.json scritto dalla pubblicazione: la versione dell'orario e le dimensioni. */
-private class Versione(val codice: String, val file: Map<String, Dimensioni>)
+private class Versione(val codice: String, val file: Map<String, Dimensioni>, val testo: String)
 private class Dimensioni(val compresso: Int, val db: Int)
 
 /** Dove il browser tiene l'orario (Cache API): resta anche senza rete e senza service worker. */
@@ -122,24 +154,38 @@ private suspend fun dallaCopia(indirizzo: String): Response? {
     return runCatching { c.match(indirizzo).unsafeCast<Promise<Response?>>().await() }.getOrNull()
 }
 
-private suspend fun leggiVersione(): Versione {
+/** La versione dell'orario: dalla rete (quella pubblicata) o dalla copia (l'ultima scaricata tutta). */
+private suspend fun leggiVersione(dallaRete: Boolean): Versione {
     val indirizzo = "dati/versione.json"
-    val init: dynamic = js("({ cache: 'no-cache' })")
-    val rete = runCatching { window.fetch(indirizzo, init).await() }.getOrNull()?.takeIf { it.ok }
-    val risposta = if (rete != null) {
-        val c: dynamic = cassetto()
-        if (c != null) runCatching { c.put(indirizzo, rete.clone()).unsafeCast<Promise<Any?>>().await() }
-        rete
+    val risposta = if (dallaRete) {
+        val init: dynamic = js("({ cache: 'no-cache' })")
+        window.fetch(indirizzo, init).await().takeIf { it.ok } ?: error("versione.json non raggiungibile")
     } else {
-        // senza rete: la versione dell'orario che c'e' gia'
-        dallaCopia(indirizzo) ?: error("versione.json non raggiungibile")
+        dallaCopia(indirizzo) ?: error("nessuna versione salvata")
     }
     val j: dynamic = risposta.json().await()
     val file = HashMap<String, Dimensioni>()
     val elencaChiavi: dynamic = js("Object.keys")
     val chiavi = elencaChiavi(j.file).unsafeCast<Array<String>>()
     chiavi.forEach { k -> file[k] = Dimensioni((j.file[k].compresso as Number).toInt(), (j.file[k].db as Number).toInt()) }
-    return Versione(j.versione as String, file)
+    return Versione(j.versione as String, file, JSON.stringify(j))
+}
+
+/** Salva la versione appena scaricata tutta e toglie i file delle versioni vecchie. */
+private suspend fun salvaVersioneCompleta(versione: Versione) {
+    val c: dynamic = cassetto()
+    if (c == null) return
+    runCatching {
+        val init: dynamic = js("({ headers: { 'Content-Type': 'application/json' } })")
+        val testo = versione.testo
+        val risposta: dynamic = js("new Response(testo, init)")
+        c.put("dati/versione.json", risposta).unsafeCast<Promise<Any?>>().await()
+        val chiavi = c.keys().unsafeCast<Promise<Array<dynamic>>>().await()
+        chiavi.filter { r ->
+            val u = r.url as String
+            u.contains("/dati/") && u.contains(".deflate") && !u.endsWith("?v=" + versione.codice)
+        }.forEach { c.delete(it) }
+    }
 }
 
 /**
@@ -151,34 +197,37 @@ private suspend fun scaricaDb(nome: String, versione: Versione, avanza: (Int) ->
     val dimensione = versione.file[nome]?.db ?: error("manca $nome")
     val indirizzo = "dati/$nome.deflate?v=${versione.codice}"
     var salvataggio: Promise<Any?>? = null
-    val risposta = dallaCopia(indirizzo) ?: run {
+    val copia = dallaCopia(indirizzo)
+    val risposta = copia ?: run {
         val rete = window.fetch(indirizzo).await()
         if (!rete.ok) error("$nome: ${rete.status}")
         val c: dynamic = cassetto()
-        if (c != null) {
-            // le versioni vecchie di questo file non servono piu'
-            runCatching {
-                val chiavi = c.keys().unsafeCast<Promise<Array<dynamic>>>().await()
-                chiavi.filter { (it.url as String).contains("/dati/$nome.deflate") }.forEach { c.delete(it) }
-            }
-            salvataggio = c.put(indirizzo, rete.clone()).unsafeCast<Promise<Any?>>()
-        }
+        if (c != null) salvataggio = c.put(indirizzo, rete.clone()).unsafeCast<Promise<Any?>>()
         rete
     }
-    val corpo: dynamic = risposta.body
-    val flusso: dynamic = corpo.pipeThrough(js("new DecompressionStream('deflate-raw')"))
-    val lettore: dynamic = flusso.getReader()
-    val tutto = Uint8Array(dimensione)
-    var posizione = 0
-    while (true) {
-        val pezzo: dynamic = lettore.read().unsafeCast<Promise<dynamic>>().await()
-        if (pezzo.done == true) break
-        val arrivati = pezzo.value.unsafeCast<Uint8Array>()
-        if (posizione + arrivati.length > dimensione) error("$nome: piu' grande del previsto")
-        tutto.asDynamic().set(arrivati, posizione)
-        posizione += arrivati.length
-        avanza(arrivati.length)
+    try {
+        val corpo: dynamic = risposta.body
+        val flusso: dynamic = corpo.pipeThrough(js("new DecompressionStream('deflate-raw')"))
+        val lettore: dynamic = flusso.getReader()
+        val tutto = Uint8Array(dimensione)
+        var posizione = 0
+        while (true) {
+            val pezzo: dynamic = lettore.read().unsafeCast<Promise<dynamic>>().await()
+            if (pezzo.done == true) break
+            val arrivati = pezzo.value.unsafeCast<Uint8Array>()
+            if (posizione + arrivati.length > dimensione) error("$nome: piu' grande del previsto")
+            tutto.asDynamic().set(arrivati, posizione)
+            posizione += arrivati.length
+            avanza(arrivati.length)
+        }
+        if (posizione != dimensione) error("$nome: incompleto")
+        // il file deve essere davvero nella copia prima di dire che la versione e' completa
+        salvataggio?.await()
+        return tutto
+    } catch (e: Throwable) {
+        // una copia rovinata non si riusa: la prossima volta si riscarica
+        val c: dynamic = cassetto()
+        if (c != null) runCatching { c.delete(indirizzo).unsafeCast<Promise<Any?>>().await() }
+        throw e
     }
-    salvataggio?.let { runCatching { it.await() } }
-    return if (posizione == dimensione) tutto else tutto.subarray(0, posizione)
 }

@@ -558,7 +558,7 @@ struct SceltaLuogoVista: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle(campo == "da" ? "Da dove parti?" : "Dove vai?")
+        .navigationTitle(campo == "da" ? tx("Da dove parti?") : tx("Dove vai?"))
         .navigationBarTitleDisplayMode(.inline)
         // con un testo gia' scritto (dalla Home) si vedono subito i risultati, senza tastiera
         .onAppear { fuoco = testo.isEmpty }

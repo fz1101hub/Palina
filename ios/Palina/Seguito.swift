@@ -13,7 +13,7 @@ import Motore
  * programmati.
  */
 @MainActor
-final class Seguito: NSObject, ObservableObject, UNUserNotificationCenterDelegate {
+final class Seguito: NSObject, ObservableObject {
     @Published private(set) var stato: StatoSegui?
     /** Da mostrare una volta (nessun passaggio, Live Activity spente...). */
     @Published var messaggio: String?
@@ -31,8 +31,8 @@ final class Seguito: NSObject, ObservableObject, UNUserNotificationCenterDelegat
 
     override init() {
         super.init()
-        UNUserNotificationCenter.current().delegate = self
-        Promemorie.registraCategoria()
+        // di solito gia' fatto all'avvio (DelegatoApp); qui per sicurezza
+        DelegatoNotifiche.prepara()
     }
 
     func prepara(orario: Orario) {
@@ -46,6 +46,12 @@ final class Seguito: NSObject, ObservableObject, UNUserNotificationCenterDelegat
             Task { await mostra(ripreso) }
         } else if stato == nil {
             Task { await chiudi() }
+        }
+        pronto = true
+        if let azione = azioneInAttesa {
+            azioneInAttesa = nil
+            if case .scendi = azione { return }
+            esegui(azione)
         }
     }
 
@@ -120,9 +126,44 @@ final class Seguito: NSObject, ObservableObject, UNUserNotificationCenterDelegat
         await mostra(nuovo)
     }
 
+    /**
+     * In sottofondo (aggiornamento dei widget): una Live Activity rimasta dopo il
+     * passaggio del bus (app non piu' riaperta) si chiude, invece di restare ore.
+     */
+    nonisolated static func chiudiSeFinito() async {
+        let memoria = UserDefaults.standard
+        let finito: Bool
+        if let salvato = memoria.string(forKey: "seguito"), let orario = Archivio.orarioPerSfondo() {
+            finito = MotoreSegui(orario: orario).riprendi(json: salvato) == nil
+            orario.chiudi()
+        } else {
+            finito = memoria.string(forKey: "seguito") == nil
+        }
+        guard finito else { return }
+        memoria.removeObject(forKey: "seguito")
+        for attivita in Activity<SeguiAttributi>.activities {
+            await attivita.end(nil, dismissalPolicy: .immediate)
+        }
+    }
+
+    /** Il motore e' pronto (l'orario e' aperto e il seguimento di prima ripreso). */
+    @Published private(set) var pronto = false
+
+    /** Un pulsante della Live Activity toccato ad app chiusa: si fa appena il motore e' pronto. */
+    private var azioneInAttesa: AzioneSegui?
+
     /** I pulsanti della Live Activity aprono Palina con palina://segui/... */
     func apri(_ url: URL) {
         guard let azione = AzioneSegui.da(url) else { return }
+        guard motore != nil else {
+            azioneInAttesa = azione
+            if case .scendi = azione { apriScendi = true }
+            return
+        }
+        esegui(azione)
+    }
+
+    private func esegui(_ azione: AzioneSegui) {
         switch azione {
         case .uscito: stoUscendo()
         case .successivo: Task { await prendiSuccessivo() }
@@ -277,8 +318,22 @@ final class Seguito: NSObject, ObservableObject, UNUserNotificationCenterDelegat
         }
     }
 
+}
+
+/**
+ * Il delegato delle notifiche, impostato all'inizio dell'avvio (DelegatoApp):
+ * cosi' anche il tocco su una notifica ad app chiusa apre la fermata o il tragitto.
+ */
+final class DelegatoNotifiche: NSObject, UNUserNotificationCenterDelegate {
+    static let condiviso = DelegatoNotifiche()
+
+    static func prepara() {
+        UNUserNotificationCenter.current().delegate = condiviso
+        Promemorie.registraCategoria()
+    }
+
     // l'avviso si vede anche con Palina aperta
-    nonisolated func userNotificationCenter(
+    func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
@@ -286,7 +341,7 @@ final class Seguito: NSObject, ObservableObject, UNUserNotificationCenterDelegat
     }
 
     /** Il tocco su una notifica di promemoria o di avviso: apre la fermata, la linea, il tragitto, o "Avvisami". */
-    nonisolated func userNotificationCenter(
+    func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive risposta: UNNotificationResponse
     ) async {

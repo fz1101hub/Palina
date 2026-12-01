@@ -114,7 +114,8 @@ def istante_previsto(secondi, previsto_reale):
     """L'istante dell'orario (secondi dalla mezzanotte del giorno di servizio), sul giorno piu' vicino al previsto in tempo reale."""
     giorno = dt.datetime.fromtimestamp(previsto_reale, ROMA).date()
     candidati = []
-    for scarto in (-1, 0):
+    # anche il giorno dopo: la corsa delle 00:05 passata in anticipo alle 23:58
+    for scarto in (-1, 0, 1):
         d = giorno + dt.timedelta(days=scarto)
         # mezzogiorno meno 12 ore, come dice GTFS (giusto anche nei giorni del cambio d'ora)
         mezzogiorno = dt.datetime(d.year, d.month, d.day, 12, tzinfo=ROMA).timestamp()
@@ -137,9 +138,12 @@ def campiona(feed, gtfs, adesso):
         if prossima is None:
             continue
         sequenza, fermata, istante, ritardo = prossima
-        if ritardo is not None:
+        # solo le corse vicine (entro mezz'ora), anche quando il ritardo lo dice il feed: una
+        # corsa che parte tra tre ore con "ritardo 0" non e' una corsa in orario
+        vicina = istante is None or istante <= adesso + 30 * 60
+        if ritardo is not None and vicina:
             pronti.append((linea, ritardo))
-        elif istante is not None and istante <= adesso + 30 * 60:
+        elif ritardo is None and istante is not None and vicina:
             da_cercare[tu.trip.trip_id] = (linea, sequenza, fermata, istante)
     dal_feed = len(pronti)
     per_sequenza = per_fermata = 0
@@ -177,7 +181,8 @@ def aggiungi(stato, adesso, campioni):
         conti[1] += ritardo
         conti[2] += 1 if -60 <= ritardo <= 300 else 0
         conti[3] += 1 if ritardo > 300 else 0
-    limite = (quando.date() - dt.timedelta(days=GIORNI_TENUTI)).isoformat()
+    # GIORNI_TENUTI giorni compreso oggi (quattro settimane: ogni giorno della settimana pesa uguale)
+    limite = (quando.date() - dt.timedelta(days=GIORNI_TENUTI - 1)).isoformat()
     for vecchio in [g for g in stato["giorni"] if g < limite]:
         del stato["giorni"][vecchio]
 

@@ -56,17 +56,21 @@ jobs:
         run: |
           set -e
           python3 -m venv /tmp/venv
-          /tmp/venv/bin/pip install -q gtfs-realtime-bindings
+          /tmp/venv/bin/pip install -q gtfs-realtime-bindings==3.0.0
           # lo stato dei giorni prima: se c'e' ma non si scarica (rete, release in
           # aggiornamento) ci si ferma, invece di ricominciare da zero e perderlo
+          # lo stato e' in due copie (affidabilita-stato e affidabilita-stato-copia): "--clobber"
+          # cancella prima di caricare, e se il caricamento si interrompe resta l'altra
           for i in 1 2 3; do
             gh release download ultima -p affidabilita-stato.json.gz -D /tmp --clobber -R "$GITHUB_REPOSITORY" && break
+            gh release download ultima -p affidabilita-stato-copia.json.gz -D /tmp --clobber -R "$GITHUB_REPOSITORY" \
+              && mv /tmp/affidabilita-stato-copia.json.gz /tmp/affidabilita-stato.json.gz && break
             sleep 30
           done
           if [ ! -s /tmp/affidabilita-stato.json.gz ]; then
             if ! nomi=$(gh release view ultima -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'); then
               echo "::error::release ultima non raggiungibile: lo stato resta com'e'"; exit 1
-            elif echo "$nomi" | grep -qx "affidabilita-stato.json.gz"; then
+            elif echo "$nomi" | grep -qE "^affidabilita-stato(-copia)?\.json\.gz$"; then
               echo "::error::lo stato c'e' ma non si scarica: non lo sovrascrivo"; exit 1
             fi
             echo "nessuno stato precedente"
@@ -74,4 +78,6 @@ jobs:
           orario=/tmp/gtfs/gtfs.zip
           [ -s "$orario" ] || orario=-
           /tmp/venv/bin/python strumenti/affidabilita.py /tmp/affidabilita-stato.json.gz "$orario" /tmp/affidabilita.json
+          cp /tmp/affidabilita-stato.json.gz /tmp/affidabilita-stato-copia.json.gz
+          gh release upload ultima /tmp/affidabilita-stato-copia.json.gz --clobber -R "$GITHUB_REPOSITORY"
           gh release upload ultima /tmp/affidabilita-stato.json.gz /tmp/affidabilita.json --clobber -R "$GITHUB_REPOSITORY"

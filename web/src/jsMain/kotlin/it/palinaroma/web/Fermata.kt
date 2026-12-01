@@ -183,6 +183,6 @@ private fun disegnaTempi(
         caricando -> parti += el("p", "messaggio", tx("Leggo i tempi…"))
         t?.fissate.isNullOrEmpty() -> parti += el("p", "messaggio", tx("Nessun passaggio nei prossimi 90 minuti."))
     }
-    tempi.sostituisci(*parti.toTypedArray())
-    piede.sostituisci(*listOfNotNull(t?.suggerimento, t?.aggiornato).map { el("div", testo = it) }.toTypedArray())
+    tempi.aggiorna(*parti.toTypedArray())
+    piede.aggiorna(*listOfNotNull(t?.suggerimento, t?.aggiornato).map { el("div", testo = it) }.toTypedArray())
 }

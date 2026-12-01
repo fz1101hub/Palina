@@ -7,6 +7,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const [indirizzo, cartella] = process.argv.slice(2);
 mkdirSync(cartella, { recursive: true });
 const registro = [];
+// la prova fallisce (e il sito non si pubblica) con un errore nella pagina o una schermata che non si apre
+let fallita = false;
 const browser = await chromium.launch();
 
 async function prova(tema) {
@@ -30,7 +32,10 @@ async function prova(tema) {
   });
   const pagina = await contesto.newPage();
   pagina.on("console", (m) => registro.push(`[${tema}] console.${m.type()}: ${m.text()}`));
-  pagina.on("pageerror", (e) => registro.push(`[${tema}] ERRORE: ${e.message}\n${e.stack}`));
+  pagina.on("pageerror", (e) => {
+    fallita = true;
+    registro.push(`[${tema}] ERRORE: ${e.message}\n${e.stack}`);
+  });
   pagina.on("requestfailed", (r) => registro.push(`[${tema}] rete fallita: ${r.url()} ${r.failure()?.errorText}`));
 
   const inizio = Date.now();
@@ -65,6 +70,7 @@ async function prova(tema) {
     await pagina.waitForSelector(".sezione", { timeout: 60000 });
     registro.push(`[${tema}] senza rete: Home aperta`);
   } catch (e) {
+    fallita = true;
     registro.push(`[${tema}] senza rete: la Home non si apre (${e.message})`);
   }
   await pagina.screenshot({ path: `${cartella}/senza-rete-${tema}.png` });
@@ -74,8 +80,12 @@ async function prova(tema) {
 try {
   await prova("dark");
   await prova("light");
+} catch (e) {
+  fallita = true;
+  registro.push(`PROVA INTERROTTA: ${e.message}`);
 } finally {
   writeFileSync(`${cartella}/registro.txt`, registro.join("\n") + "\n");
   await browser.close();
 }
 console.log(registro.join("\n"));
+if (fallita) process.exitCode = 1;

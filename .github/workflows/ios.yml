@@ -366,14 +366,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # da main accanto agli APK, nella release "ultima"; dagli altri rami in "ios-prova"
+          # (una release per ramo: due compilazioni insieme non si scrivono sopra a vicenda)
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            if gh release view ultima > /dev/null 2>&1; then gh release upload ultima /tmp/ipa/PalinaRoma-iOS.ipa --clobber; fi
+            exit 0
+          fi
           gh release view ios-prova > /dev/null 2>&1 || gh release create ios-prova --prerelease --target "$GITHUB_SHA" \
             --title "App iOS (prova)" --notes "App per iPhone non firmata, da installare con AltStore o Sideloadly. Compilata dal ramo ios."
           gh release edit ios-prova --notes "App per iPhone non firmata, da installare con AltStore o Sideloadly. Compilata dal commit $GITHUB_SHA del ramo $GITHUB_REF_NAME."
           gh release upload ios-prova /tmp/ipa/PalinaRoma-iOS.ipa --clobber
-          # da main anche accanto agli APK, nella release "ultima"
-          if [ "$GITHUB_REF_NAME" = "main" ] && gh release view ultima > /dev/null 2>&1; then
-            gh release upload ultima /tmp/ipa/PalinaRoma-iOS.ipa --clobber
-          fi
 
       - uses: actions/upload-artifact@v7
         if: always()

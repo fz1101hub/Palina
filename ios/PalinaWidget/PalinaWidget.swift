@@ -76,8 +76,10 @@ private struct Conto: View {
 
     var body: some View {
         Group {
-            if arrivo > Date() {
-                Text(timerInterval: Date()...arrivo, countsDown: true)
+            // l'ora letta una volta: tra due letture l'intervallo potrebbe rovesciarsi
+            let adesso = Date()
+            if arrivo > adesso {
+                Text(timerInterval: adesso...arrivo, countsDown: true)
             } else {
                 Text(testoOra)
             }

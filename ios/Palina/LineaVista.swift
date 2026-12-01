@@ -89,7 +89,7 @@ struct LineaVista: View {
                 }
             }
         }
-        .task(id: archivio.orario != nil) { prepara() }
+        .task(id: archivio.versione) { prepara() }
         .task(id: giro) { await seguiVetture() }
         .task { avvisi = (try? await AvvisiServizioKt.avvisiPerLinea(lineaId: richiesta.lineaId)) ?? [] }
         .task { affidabilita = try? await AffidabilitaKt.affidabilitaLinea(lineaId: richiesta.lineaId, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) }

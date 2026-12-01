@@ -12,6 +12,8 @@ struct FermataVista: View {
     @State private var rinominando = false
     @State private var nomeNuovo = ""
     @State private var motore: MotoreFermata?
+    /** La versione dell'orario del motore: cambiata, se ne fa uno nuovo. */
+    @State private var versioneMotore = -1
     @State private var voce: VoceFermata?
     @State private var linee: [VoceLinea] = []
     @State private var tabellone: TabelloneFermata?
@@ -91,8 +93,9 @@ struct FermataVista: View {
                 .accessibilityLabel(preferiti.eUnaPreferita(fermataId) ? tx("Togli dai preferiti") : tx("Aggiungi ai preferiti"))
             }
         }
-        .task(id: archivio.orario != nil) { await segui() }
-        .task(id: archivio.orario != nil) {
+        // con l'orario nuovo (aggiornato mentre la schermata e' aperta) si riparte da quello
+        .task(id: archivio.versione) { await segui() }
+        .task(id: archivio.versione) {
             if let orario = archivio.orario { avvisi = (try? await AvvisiServizioKt.avvisiPerFermata(orario: orario, fermataId: fermataId)) ?? [] }
         }
         .alert(tx("Dai un nome alla fermata"), isPresented: $rinominando) {
@@ -194,7 +197,13 @@ struct FermataVista: View {
     /** I tempi si chiedono ogni 30 secondi; in mezzo i minuti si ricalcolano ogni 5. */
     private func segui() async {
         guard let orario = archivio.orario else { return }
-        let m = motore ?? MotoreFermata(orario: orario, fermataId: fermataId)
+        let m: MotoreFermata
+        if let motore, versioneMotore == archivio.versione {
+            m = motore
+        } else {
+            m = MotoreFermata(orario: orario, fermataId: fermataId)
+            versioneMotore = archivio.versione
+        }
         motore = m
         m.impostaFissate(chiavi: preferiti.fissate)
         voce = m.intestazione()

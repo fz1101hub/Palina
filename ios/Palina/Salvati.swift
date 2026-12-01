@@ -112,11 +112,24 @@ final class DatiWidgetIphone {
         Task { await calcola(forza: forza) }
     }
 
+    /** Una richiesta forzata arrivata durante un calcolo (preferita aggiunta, nome cambiato): si rifa' dopo. */
+    private var daRifare = false
+
     func calcola(forza: Bool) async {
-        guard let motore, let preferiti, !inCorso else { return }
+        guard let motore, let preferiti else { return }
+        if inCorso {
+            if forza { daRifare = true }
+            return
+        }
         if !forza, Date().timeIntervalSince(ultimo) < 60 { return }
         inCorso = true
-        defer { inCorso = false }
+        defer {
+            inCorso = false
+            if daRifare {
+                daRifare = false
+                Task { await calcola(forza: true) }
+            }
+        }
         ultimo = Date()
         let lat = posizione?.lat
         let lon = posizione?.lon

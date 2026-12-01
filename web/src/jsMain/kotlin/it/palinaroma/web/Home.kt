@@ -39,6 +39,16 @@ object Posizione {
     var attiva = false
         private set
 
+    private var osservazione: Int? = null
+
+    /** Spegne il GPS (fuori dalla Home); [avvia] lo riaccende. */
+    fun ferma() {
+        val id = osservazione ?: return
+        runCatching { window.navigator.asDynamic().geolocation.clearWatch(id) }
+        osservazione = null
+        attiva = false
+    }
+
     fun avvia() {
         if (attiva) return
         val geo: dynamic = window.navigator.asDynamic().geolocation
@@ -48,7 +58,7 @@ object Posizione {
         }
         attiva = true
         val opzioni: dynamic = js("({ enableHighAccuracy: true, maximumAge: 30000, timeout: 30000 })")
-        geo.watchPosition(
+        osservazione = geo.watchPosition(
             { p: dynamic ->
                 val nuovaLat = (p.coords.latitude as Number).toDouble()
                 val nuovaLon = (p.coords.longitude as Number).toDouble()
@@ -74,11 +84,12 @@ object Posizione {
                 sveglia.trySend(Unit)
             },
             opzioni,
-        )
+        ) as? Int
     }
 }
 
 fun mostraHome() {
+    document.title = "Palina Roma"
     val orologio = el("span", "ora", oraARoma(adessoMs()))
     val testata = el("header", "testata") {
         dentro("h1", testo = "Palina Roma")
@@ -108,7 +119,7 @@ fun mostraHome() {
         val testo = testoCercato.trim()
         if (testo.isNotEmpty()) {
             val trovate = home.cerca(testo)
-            contenuto.sostituisci(
+            contenuto.aggiorna(
                 el("div") {
                     setAttribute("role", "list")
                     if (trovate.isEmpty()) dentro("p", "messaggio vuoto", tx("Nessuna fermata trovata."))
@@ -116,7 +127,7 @@ fun mostraHome() {
                 },
             )
         } else {
-            contenuto.sostituisci(*pagina(stato, vicine).toTypedArray())
+            contenuto.aggiorna(*pagina(stato, vicine).toTypedArray())
         }
     }
 
@@ -137,7 +148,10 @@ fun mostraHome() {
         while (isActive) {
             val lat = Posizione.lat
             val lon = Posizione.lon
-            if (lat != null && lon != null && dove != Pair(lat, lon)) {
+            // le vicine si ricalcolano solo spostandosi di qualche decina di metri (non a ogni
+            // tremolio del GPS, che rifarebbe anche le richieste dei tempi ogni 5 secondi)
+            val spostato = dove?.let { (la, lo) -> kotlin.math.abs(la - (lat ?: la)) + kotlin.math.abs(lo - (lon ?: lo)) > 0.0003 } ?: true
+            if (lat != null && lon != null && spostato) {
                 dove = lat to lon
                 home.posizione(lat, lon)
                 vicine = home.vicine(lat, lon)

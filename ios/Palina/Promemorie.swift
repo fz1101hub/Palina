@@ -17,7 +17,7 @@ final class Promemorie: ObservableObject {
     private var orario: Orario?
     private var preferiti: Preferiti?
     private var salvati: Salvati?
-    static let categoria = "promemoria"
+    nonisolated static let categoria = "promemoria"
     private static let prefisso = "promemoria:"
 
     init() {
@@ -44,17 +44,28 @@ final class Promemorie: ObservableObject {
         Task { await programma() }
     }
 
+    /** Ogni programmazione ha il suo numero: una piu' vecchia che finisce dopo non rimette le sue notifiche. */
+    private var generazione = 0
+    /** L'ultima programmazione (per riprogrammare tornando nell'app al massimo ogni tanto). */
+    private(set) var programmatoAlle = Date.distantPast
+
     /** Toglie le notifiche dei promemoria gia' programmate e mette quelle nuove. */
     func programma() async {
         guard let orario, let salvati else { return }
+        generazione += 1
+        let mia = generazione
+        programmatoAlle = Date()
         let centro = UNUserNotificationCenter.current()
-        let vecchie = await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefisso) }
-        centro.removePendingNotificationRequests(withIdentifiers: vecchie)
-        guard !elenco.isEmpty else { return }
-        let notifiche = (try? await PromemoriaKt.notifichePromemoria(
+        // prima si calcola (con la rete), poi si toglie e si mette tutto insieme, senza attese in mezzo
+        let notifiche = elenco.isEmpty ? [] : ((try? await PromemoriaKt.notifichePromemoria(
             elenco: elenco, orario: orario, nomi: preferiti?.nomi ?? [:], salvati: salvati.elenco,
             adessoMs: Int64(Date().timeIntervalSince1970 * 1000), massimo: 48
-        )) ?? []
+        )) ?? [])
+        // nel frattempo e' cambiato l'elenco (o e' partita un'altra programmazione): vale quella
+        guard mia == generazione else { return }
+        let vecchie = await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefisso) }
+        guard mia == generazione else { return }
+        centro.removePendingNotificationRequests(withIdentifiers: vecchie)
         for n in notifiche {
             let contenuto = UNMutableNotificationContent()
             contenuto.title = n.titolo
@@ -70,12 +81,12 @@ final class Promemorie: ObservableObject {
                 content: contenuto,
                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)
             )
-            try? await centro.add(richiesta)
+            centro.add(richiesta, withCompletionHandler: nil)
         }
     }
 
     /** Il pulsante "Avvisami" sulla notifica del promemoria (apre Palina). */
-    static func registraCategoria() {
+    nonisolated static func registraCategoria() {
         let avvisami = UNNotificationAction(identifier: "avvisami", title: tx("Avvisami"), options: [.foreground])
         let categoria = UNNotificationCategory(identifier: categoria, actions: [avvisami], intentIdentifiers: [])
         UNUserNotificationCenter.current().setNotificationCategories([categoria])
@@ -104,9 +115,15 @@ enum AvvisiLinee {
     static func controlla(orario: Orario, preferiti: Preferiti, salvati: Salvati, promemorie: Promemorie) async {
         guard attivi else { return }
         let memoria = UserDefaults.standard
+        // le partenze dei tragitti salvati: in memoria, o (in sottofondo, ad app appena avviata)
+        // quelle salvate per i widget, come su Android
+        var partenze = Array(salvati.partenze.values)
+        if partenze.isEmpty, let dati = CodificaWidget.shared.leggi(json: memoria.string(forKey: "dati_widget")) {
+            partenze = Array(dati.partenze.values)
+        }
         let tue = AvvisiPerTeKt.leTueLinee(
             orario: orario, preferiti: preferiti.fermate, fissate: preferiti.fissate,
-            partenze: Array(salvati.partenze.values), promemoria: promemorie.elenco
+            partenze: partenze, promemoria: promemorie.elenco
         )
         let visti = CodificaVisti.shared.leggi(json: memoria.string(forKey: "avvisi_visti"))
         guard let esito = try? await AvvisiPerTeKt.controllaAvvisiPerTe(

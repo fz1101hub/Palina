@@ -15,33 +15,66 @@ final class PonteWatch: NSObject, WCSessionDelegate {
     private weak var preferiti: Preferiti?
     private weak var posizione: Posizione?
 
-    func avvia(archivio: Archivio, preferiti: Preferiti, posizione: Posizione) {
-        self.archivio = archivio
-        self.preferiti = preferiti
-        self.posizione = posizione
-        guard WCSession.isSupported() else { return }
+    private var attivata = false
+
+    /**
+     * La sessione con l'orologio, all'avvio dell'app (anche quando iOS la apre in
+     * sottofondo per una domanda dell'orologio, senza finestra).
+     */
+    func attiva() {
+        guard !attivata, WCSession.isSupported() else { return }
+        attivata = true
         WCSession.default.delegate = self
         WCSession.default.activate()
     }
 
-    /** Calcola il tabellone per l'orologio (JSON), o nil se l'orario non e' ancora aperto. */
+    /** Con la finestra aperta: l'orario, le preferite e la posizione dell'app. */
+    func avvia(archivio: Archivio, preferiti: Preferiti, posizione: Posizione) {
+        self.archivio = archivio
+        self.preferiti = preferiti
+        self.posizione = posizione
+        attiva()
+    }
+
+    /** Ad app in sottofondo (senza finestra): l'orario aperto qui, come per i widget. */
+    private var orarioSfondo: Orario?
+    private var preferitiSfondo: Preferiti?
+
+    private func orarioPerOrologio() async -> Orario? {
+        if let orario = archivio?.orario { return orario }
+        if let orarioSfondo { return orarioSfondo }
+        let aperto = await Task.detached(priority: .userInitiated) { Archivio.orarioPerSfondo() }.value
+        orarioSfondo = aperto
+        return aperto
+    }
+
+    /** Calcola il tabellone per l'orologio (JSON), o nil se l'orario non si apre. */
     func tabellone(richiesta: String) async -> String? {
-        guard let orario = archivio?.orario else { return nil }
-        let lat = posizione?.lat
-        let lon = posizione?.lon
+        guard let orario = await orarioPerOrologio() else { return nil }
+        let scelte = preferiti ?? preferitiSfondo ?? Preferiti()
+        if preferiti == nil { preferitiSfondo = scelte }
+        // senza finestra la posizione e' l'ultima ricordata per i widget
+        var lat = posizione?.lat
+        var lon = posizione?.lon
+        if lat == nil || lon == nil,
+           let ricordata = UserDefaults.standard.string(forKey: "posizione_widget")?.split(separator: ",").compactMap({ Double($0) }),
+           ricordata.count == 2 {
+            lat = ricordata[0]
+            lon = ricordata[1]
+        }
         return try? await MotorePerWatch(orario: orario).tabellone(
-            preferiti: preferiti?.fermate ?? [],
-            fissate: preferiti?.fissate ?? [],
+            preferiti: scelte.fermate,
+            fissate: scelte.fissate,
             conPosizione: lat != nil && lon != nil,
             lat: lat ?? 0,
             lon: lon ?? 0,
             richiesta: richiesta,
-            nomi: preferiti?.nomi ?? [:]
+            nomi: scelte.nomi
         )
     }
 
     func corsa(treno: String) async -> String? {
-        guard let orario = archivio?.orario else { return nil }
+        guard let orario = await orarioPerOrologio() else { return nil }
         return try? await MotorePerWatch(orario: orario).corsa(treno: treno)
     }
 

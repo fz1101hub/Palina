@@ -14,7 +14,8 @@ permissions:
 
 concurrency:
   group: compila
-  cancel-in-progress: true
+  # su main non si interrompe: a meta' della pubblicazione la release "ultima" resterebbe senza file
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   # 1. Test della parte dati, orario incluso e APK
@@ -100,14 +101,20 @@ jobs:
       - name: Traduzioni (ogni testo in it, en, fr, es, de, pt)
         run: python3 strumenti/traduzioni.py controlla
 
-      - name: Test e compilazione
+      # i test (codice e dipendenze di prova) girano senza la password della firma
+      - name: Test
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --console=plain --warning-mode=all testDebugUnitTest 2>&1 | tee compilazione.log
+
+      - name: Compilazione firmata
         id: compila
         env:
           FIRMA_PASSWORD: ${{ secrets.FIRMA_PASSWORD }}
         run: |
           set -o pipefail
           echo "firma=${FIRMA_PASSWORD:+presente}" >> "$GITHUB_OUTPUT"
-          ./gradlew --no-daemon --console=plain --warning-mode=all testDebugUnitTest assembleRelease 2>&1 | tee compilazione.log
+          ./gradlew --no-daemon --console=plain --warning-mode=all assembleRelease 2>&1 | tee -a compilazione.log
 
       # Salva l'esito nel ramo "esito", leggibile senza accedere a GitHub
       - name: Salva l'esito della compilazione
@@ -291,8 +298,9 @@ jobs:
   #    prova sull'emulatore e' andata bene
   pubblica:
     needs: [compila, emulatore]
+    # solo da main: lanciato a mano da un altro ramo non sostituisce l'APK pubblico
     if: >-
-      always() && needs.compila.result == 'success' &&
+      always() && github.ref == 'refs/heads/main' && needs.compila.result == 'success' &&
       (needs.emulatore.result == 'success' || needs.emulatore.result == 'skipped')
     runs-on: ubuntu-latest
     steps:

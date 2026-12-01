@@ -195,8 +195,10 @@ struct SchedaSeguito: View {
                 Spacer()
                 if stato.contoMs > 0 {
                     Group {
-                        if conto > Date() {
-                            Text(timerInterval: Date()...conto, countsDown: true)
+                        // l'ora letta una volta: tra due letture l'intervallo potrebbe rovesciarsi
+                        let adesso = Date()
+                        if conto > adesso {
+                            Text(timerInterval: adesso...conto, countsDown: true)
                         } else {
                             Text(tx("ora§adesso"))
                         }
@@ -282,7 +284,8 @@ struct ScendiVista: View {
         }
         .navigationTitle(tx("Dove scendi?"))
         .navigationBarTitleDisplayMode(.inline)
-        .task { fermate = await seguito.fermateDiscesa() }
+        // aperta dalla Live Activity ad app chiusa il seguimento arriva poco dopo: si rilegge allora
+        .task(id: seguito.pronto) { if seguito.pronto { fermate = await seguito.fermateDiscesa() } }
     }
 }
 
