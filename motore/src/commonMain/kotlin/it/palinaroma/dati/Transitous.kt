@@ -349,7 +349,10 @@ fun leggiPartenze(json: String, fermataId: String, lat: Double, lon: Double): Li
         PartenzaTransitous(
             corsaId = m.testo("tripId").orEmpty(),
             lineaId = m.testo("routeId").orEmpty(),
-            linea = nomeLinea(m.testo("routeShortName") ?: m.testo("displayName"), m.testo("routeLongName"), modo),
+            linea = nomeLinea(m.testo("routeShortName") ?: m.testo("displayName"), m.testo("routeLongName"), modo).let { nome ->
+            // i treni Cotral con il nome delle stazioni: "ROMALIDO" -> "Metromare"
+            if (Rete.daTransitous(m.testo("routeId").orEmpty()) == Rete.COTRAL_TRENI) nomeLineaTreniCotral(nome) else nome
+        },
             direzione = m.testo("directionId")?.toIntOrNull(),
             capolinea = m.testo("headsign")?.let { pulisciNome(it) }.orEmpty(),
             orario = orario,
@@ -495,7 +498,10 @@ private fun leggiTratto(m: Map<String, Any?>, primo: Boolean, ultimo: Boolean, n
         metri = m.numero("distance"),
         da = leggiTappa(m.oggetto("from"), if (primo) nomeDa else null, arrivo = false),
         a = leggiTappa(m.oggetto("to"), if (ultimo) nomeA else null, arrivo = true),
-        linea = nomeLinea(m.testo("routeShortName") ?: m.testo("displayName"), m.testo("routeLongName"), modo),
+        linea = nomeLinea(m.testo("routeShortName") ?: m.testo("displayName"), m.testo("routeLongName"), modo).let { nome ->
+            // i treni Cotral con il nome delle stazioni: "ROMALIDO" -> "Metromare"
+            if (Rete.daTransitous(m.testo("routeId").orEmpty()) == Rete.COTRAL_TRENI) nomeLineaTreniCotral(nome) else nome
+        },
         direzione = m.testo("headsign")?.let { bellaScrittura(it) }.orEmpty(),
         colore = leggiColore(m.testo("routeColor")),
         gestore = m.testo("agencyName").orEmpty(),

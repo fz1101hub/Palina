@@ -43,7 +43,7 @@ suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arri
     return try {
         if (evitate.isEmpty()) {
             val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null)
-            EsitoRicercaTragitti(r.tragitti.distinctBy { it.chiave }, r.soloAPiedi, r.cursorePrima, r.cursoreDopo, adessoMs(), null)
+            EsitoRicercaTragitti(conLineeFL(r.tragitti).distinctBy { it.chiave }, r.soloAPiedi, r.cursorePrima, r.cursoreDopo, adessoMs(), null)
         } else {
             cercaSenzaLinee(partenza, arrivo, istante, arrivaEntro, evitate, orario)
         }
@@ -83,12 +83,14 @@ private suspend fun cercaSenzaLinee(
     }
     // piu' risultati del solito: alcuni si tolgono, e tra gli altri ci sono le alternative con lo stesso tipo di mezzo
     val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, quanti = 10)
+    // "FL1" e non "R": per evitare una FL sola
+    val principali = conLineeFL(r.tragitti)
     // dove i tragitti trovati usano la linea evitata, le altre linee che fanno quel pezzo
     val vie = if (orario == null) {
         emptyList()
     } else {
         withContext(dispatcherDati) {
-            runCatching { fermateVia(orario.comeRete(), pezziEvitati(r.tragitti, evitate), evitate) }.getOrDefault(emptyList())
+            runCatching { fermateVia(orario.comeRete(), pezziEvitati(principali, evitate), evitate) }.getOrDefault(emptyList())
         }
     }
     val passando = vie.map { v ->
@@ -96,7 +98,7 @@ private suspend fun cercaSenzaLinee(
     }
     val trovati = (altre + passando).awaitAll().filterNotNull()
     EsitoRicercaTragitti(
-        uniscTragittiSenzaLinee(listOf(r.tragitti) + trovati.map { it.tragitti }, evitate),
+        uniscTragittiSenzaLinee(listOf(principali) + trovati.map { conLineeFL(it.tragitti) }, evitate),
         r.soloAPiedi,
         r.cursorePrima,
         r.cursoreDopo,
@@ -126,7 +128,8 @@ suspend fun altriTragitti(
     return try {
         val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, cursore)
         val evitate = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs())
-        val uniti = (if (dopo) attuale.tragitti + r.tragitti else r.tragitti + attuale.tragitti)
+        val nuovi = conLineeFL(r.tragitti)
+        val uniti = (if (dopo) attuale.tragitti + nuovi else nuovi + attuale.tragitti)
             .filter { !usaLineeEvitate(it, evitate) }
             .distinctBy { it.chiave }
             .sortedBy { it.partenza }

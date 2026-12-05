@@ -21,7 +21,8 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **condividi il tuo arrivo** mentre segui un bus: «Prendo il 64 delle 18:31…», poi «Sono sul 64: arrivo verso le…»;
 - **tragitti senza gradini** (profilo per sedia a rotelle di Transitous), scelta che resta;
 - **la notte**: avviso quando la metro chiude e poi i bus notturni;
-- **«Evita una linea» nei tragitti**: se una linea è chiusa (la metro per sciopero) la escludi per 24 ore; Palina toglie i tragitti che la usano e cerca anche senza quel tipo di mezzo, così compaiono le alternative più lente (il 70 o il 590 invece della Metro A);
+- **«Evita una linea» nei tragitti**: qualsiasi linea (Metro A, B, B1, C, una singola FL, Metromare, Roma–Viterbo, bus ATAC e Cotral) si esclude per 24 ore; Palina toglie i tragitti che la usano, cerca senza quel tipo di mezzo e «via» fermate di altre linee dello stesso tipo che fanno lo stesso pezzo di strada (il 40 o l'H invece del 64, il 70 o il 590 invece della Metro A). I regionali di Trenitalia diventano FL1…FL8 dalle stazioni che sono solo loro;
+- **«Partenze dal capolinea»** dalla schermata della linea: l'orario programmato di tutte le partenze di oggi o domani, ora per ora;
 - **arrivo stimato dal GPS**: se un bus è visto dal GPS ma la fonte non dà la previsione (corse di Roma Mobilità senza previsione, bus Cotral di BusOne), il tempo si stima dalla sua posizione lungo le fermate della linea («stimato dal GPS»);
 - **ascensori, scale mobili e accessi chiusi** nelle stazioni della metro, dalla pagina di ATAC sull'accessibilità, in cima alla stazione;
 - **«Di solito a quest'ora» anche nel widget** della fermata (se non ne hai scelta una) e sugli orologi, con quanto è pieno il bus e l'avviso della notte;
