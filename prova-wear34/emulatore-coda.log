@@ -1,0 +1,100 @@
+INFO         | queryConfigs: Host EGL config 0x3f was not added
+INFO         | queryConfigs: Host EGL config 0x40 was not added
+INFO         | queryConfigs: Host EGL config 0x41 was not added
+INFO         | queryConfigs: Host EGL config 0x42 was not added
+INFO         | queryConfigs: Host EGL config 0x43 was not added
+INFO         | queryConfigs: Host EGL config 0x44 was not added
+INFO         | queryConfigs: Host EGL config 0x45 was not added
+INFO         | queryConfigs: Host EGL config 0x46 was not added
+INFO         | queryConfigs: Host EGL config 0x47 was not added
+INFO         | queryConfigs: Host EGL config 0x48 was not added
+INFO         | queryConfigs: Host EGL config 0x49 was not added
+INFO         | queryConfigs: Host EGL config 0x4a was not added
+INFO         | queryConfigs: Host EGL config 0x4b was not added
+INFO         | queryConfigs: Host EGL config 0x1 was not added
+INFO         | queryConfigs: Host EGL config 0x2 was not added
+INFO         | queryConfigs: Host EGL config 0x3 was not added
+INFO         | queryConfigs: Host EGL config 0x5 was not added
+INFO         | queryConfigs: Host EGL config 0x6 was not added
+INFO         | queryConfigs: Host EGL config 0x7 was not added
+INFO         | queryConfigs: Host EGL config 0x8 was not added
+INFO         | queryConfigs: Host EGL config 0xa was not added
+INFO         | queryConfigs: Host EGL config 0xb was not added
+INFO         | queryConfigs: Host EGL config 0xc was not added
+INFO         | queryConfigs: Host EGL config 0xd was not added
+INFO         | queryConfigs: Host EGL config 0xe was not added
+INFO         | queryConfigs: Host EGL config 0xf was not added
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+INFO         | Graphics Adapter Vendor Google (Google Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAADO2j0kFy23dzT1F0EjD9QTUAwbUupHHdlO6rj011S8i7ZQBZC08ir4vbCu+fJICfhZ8CWYuqL2CQfAIcEnpWni2y1njqk2YRmBNj+yv1RUNuOrGVoY8naPEzJ8UbpwW2Xi71C/AnA0JC8tVldsrN13R2lzvQBJnbx8UsOD2h5CVIyDx9k2DlbhNuFCnVSmmMS0MWZHGGdLrQwbqriBHluazkPIIBqX3aaYDKyNAk/ympGjmLdvIFgNa6b+rfliOohRVqQulAGoVs4tyFKclQ+2uU7gR84fux20JM5feIIgBVOR9aQ8BtWJjcq3MM2ptaWttfD1irSGUe5otNI6kJHHt62arOT9NJTCXMD1eR/bviaSxZ6QicO/VSwmlPNvP9pcFzOsOKjNNOiberjdk6x3yvH8i12gjAc5U1RMLrVm32acwIeJs3uAC2PcmaYnlxd+ZVa1+Asa71cmYRqOcqVp+jV4gRPVCr+9mTA9AZwYLUXwjc9ToiChz8BRo5TILQf52+QQ++TTeCTi3G5GBq3QsZJsnzpBhklCDSYP3wu0JdZhcidyi5cSRSh/XN52Am0CL6G0E0RJ+z46o5DwwIwlHvd45nrs2hNWTnqh6ozt/GLriGOVdHVnUTgoP3LBXtMgHqGxUrfxLb/T8/JvF09pWoI8UtalDghuJmDDuSu7FkJJ/KgEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.emulator.circular=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAADO2j0kFy23dzT1F0EjD9QTUAwbUupHHdlO6rj011S8i7ZQBZC08ir4vbCu+fJICfhZ8CWYuqL2CQfAIcEnpWni2y1njqk2YRmBNj+yv1RUNuOrGVoY8naPEzJ8UbpwW2Xi71C/AnA0JC8tVldsrN13R2lzvQBJnbx8UsOD2h5CVIyDx9k2DlbhNuFCnVSmmMS0MWZHGGdLrQwbqriBHluazkPIIBqX3aaYDKyNAk/ympGjmLdvIFgNa6b+rfliOohRVqQulAGoVs4tyFKclQ+2uU7gR84fux20JM5feIIgBVOR9aQ8BtWJjcq3MM2ptaWttfD1irSGUe5otNI6kJHHt62arOT9NJTCXMD1eR/bviaSxZ6QicO/VSwmlPNvP9pcFzOsOKjNNOiberjdk6x3yvH8i12gjAc5U1RMLrVm32acwIeJs3uAC2PcmaYnlxd+ZVa1+Asa71cmYRqOcqVp+jV4gRPVCr+9mTA9AZwYLUXwjc9ToiChz8BRo5TILQf52+QQ++TTeCTi3G5GBq3QsZJsnzpBhklCDSYP3wu0JdZhcidyi5cSRSh/XN52Am0CL6G0E0RJ+z46o5DwwIwlHvd45nrs2hNWTnqh6ozt/GLriGOVdHVnUTgoP3LBXtMgHqGxUrfxLb/T8/JvF09pWoI8UtalDghuJmDDuSu7FkJJ/KgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=prova
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=384x384
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=3f1bc909a70d36934edc7c65d1a5b417bc53eb412c94347340954a873507644a
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7d87b3001000 as it is in the protected range from 0x7d86b3000000 to 0x7d87b3200000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3122/jwks/62a23db6-02c2-4496-9d7c-291d705d2af3/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3122/jwks/62a23db6-02c2-4496-9d7c-291d705d2af3 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3122.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 384x384, dpi: 320x320 
+INFO         | setDisplayActiveConfig: id:0, 384x384
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 29269 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Wait for emulator (pid 3122) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+INFO         | Saving snapshot 'default_boot' took 1 ms

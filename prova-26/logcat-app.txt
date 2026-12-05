@@ -1,0 +1,726 @@
+12-05 15:59:07.176 D/AndroidRuntime( 4916): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:07.209 D/AndroidRuntime( 4916): Calling main entry com.android.commands.content.Content
+12-05 15:59:07.215 D/AndroidRuntime( 4916): Shutting down VM
+12-05 15:59:08.975 I/PackageManager.DexOptimizer( 1608): Running dexopt (dexoptNeeded=1) on: /data/app/vmdl1234774819.tmp/base.apk pkg=it.palinaroma isa=x86_64 dexoptFlags=boot_complete,debuggable,public target-filter=quicken oatDir=/data/app/vmdl1234774819.tmp/oat sharedLibraries=null
+12-05 15:59:16.359 V/BackupManagerService( 1608): restoreAtInstall pkg=it.palinaroma token=1 restoreSet=0
+12-05 15:59:16.373 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-05 15:59:16.373 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-05 15:59:16.374 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-05 15:59:16.374 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-05 15:59:16.417 D/ImsResolver( 1919): maybeAddedImsService, packageName: it.palinaroma
+12-05 15:59:16.455 W/GCM     ( 1763): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-05 15:59:16.456 W/GCM     ( 1763): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-05 15:59:16.486 I/PackageManager.DexOptimizer( 1608): Running dexopt (dexoptNeeded=1) on: /data/app/vmdl532117318.tmp/base.apk pkg=it.palinaroma.test isa=x86_64 dexoptFlags=boot_complete,debuggable,public target-filter=quicken oatDir=/data/app/vmdl532117318.tmp/oat sharedLibraries=null
+12-05 15:59:16.501 I/ChromeSync( 2157): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-05 15:59:16.609 I/ChromeSync( 2157): [Persistence,AffiliationManager] One of affiliation or grouping data for android://2khtpaYuP2UY-uIdTNQVlaWc0uiBt0v9NQiikOZCxg2apL5tGoR_wF8R-Utl7e5cc8VqMFh1hBjktjzpOK1FxA==@it.palinaroma/ was not found. Marking affiliation data as stale...
+12-05 15:59:17.134 V/BackupManagerService( 1608): restoreAtInstall pkg=it.palinaroma.test token=2 restoreSet=0
+12-05 15:59:17.146 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-05 15:59:17.150 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-05 15:59:17.150 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-05 15:59:17.151 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-05 15:59:17.170 W/GCM     ( 1763): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-05 15:59:17.171 W/GCM     ( 1763): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-05 15:59:17.180 D/ImsResolver( 1919): maybeAddedImsService, packageName: it.palinaroma.test
+12-05 15:59:17.197 I/ChromeSync( 2157): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-05 15:59:17.207 I/FontLog ( 2157): Package it.palinaroma.test has no metadata [CONTEXT service_id=132 ]
+12-05 15:59:17.259 I/ChromeSync( 2157): [Persistence,AffiliationManager] One of affiliation or grouping data for android://2khtpaYuP2UY-uIdTNQVlaWc0uiBt0v9NQiikOZCxg2apL5tGoR_wF8R-Utl7e5cc8VqMFh1hBjktjzpOK1FxA==@it.palinaroma.test/ was not found. Marking affiliation data as stale...
+12-05 15:59:17.346 D/AndroidRuntime( 5014): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:17.389 D/AndroidRuntime( 5014): Calling main entry com.android.commands.pm.Pm
+12-05 15:59:17.404 I/AndroidRuntime( 5014): VM exiting with result code 0.
+12-05 15:59:17.516 D/AndroidRuntime( 5030): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:17.556 D/AndroidRuntime( 5030): Calling main entry com.android.commands.am.Am
+12-05 15:59:17.557 I/ActivityManager( 1608): Force stopping it.palinaroma appid=10077 user=0: start instr
+12-05 15:59:17.569 I/ActivityManager( 1608): Start proc 5040:it.palinaroma/u0a77 for added application it.palinaroma
+12-05 15:59:17.585 W/zygote64( 5040): Found duplicate classes, falling back to extracting from APK : /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk
+12-05 15:59:17.585 W/zygote64( 5040): Found duplicated class when checking oat files: 'Landroid/accessibilityservice/AccessibilityService$TakeScreenshotCallback;' in /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk:classes8.dex and /data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk:classes5.dex
+12-05 15:59:18.100 I/AndroidJUnitRunner( 5040): newApplication it.palinaroma.PalinaApp
+12-05 15:59:18.295 I/StorageUtils( 5040): /data/user/0/it.palinaroma/files is writable
+12-05 15:59:18.299 I/StorageUtils( 5040): /storage/emulated/0/Android/data/it.palinaroma/files is writable
+12-05 15:59:18.299 I/StorageUtils( 5040): /data/user/0/it.palinaroma/files is writable
+12-05 15:59:18.301 I/StorageUtils( 5040): /storage/emulated/0/Android/data/it.palinaroma/files is writable
+12-05 15:59:18.302 I/StorageUtils( 5040): /data/user/0/it.palinaroma/files/osmdroid is writable
+12-05 15:59:18.627 W/AndroidKeysetManager( 5040): 	at it.palinaroma.Scorciatoie.aggiorna(Scorciatoie.kt:45)
+12-05 15:59:18.627 W/AndroidKeysetManager( 5040): 	at it.palinaroma.PalinaApp.onCreate(PalinaApp.kt:38)
+12-05 15:59:18.721 I/TestRequestBuilder( 5040): Scanning classpath to find tests in paths [/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk]
+12-05 15:59:18.800 I/zygote64( 5040): Caused by: java.lang.ClassNotFoundException: Didn't find class "java.security.spec.NamedParameterSpec" on path: DexPathList[[zip file "/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk", zip file "/data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk"],nativeLibraryDirectories=[/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/lib/x86_64, /data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk!/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-05 15:59:18.800 W/ScanningTestLoader( 5040): Caused by: java.lang.ClassNotFoundException: Didn't find class "java.security.spec.NamedParameterSpec" on path: DexPathList[[zip file "/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk", zip file "/data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk"],nativeLibraryDirectories=[/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/lib/x86_64, /data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk!/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-05 15:59:18.800 I/zygote64( 5040): Caused by: java.lang.ClassNotFoundException: Didn't find class "java.security.spec.NamedParameterSpec" on path: DexPathList[[zip file "/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk", zip file "/data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk"],nativeLibraryDirectories=[/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/lib/x86_64, /data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk!/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-05 15:59:18.801 W/ScanningTestLoader( 5040): Caused by: java.lang.ClassNotFoundException: Didn't find class "java.security.spec.NamedParameterSpec" on path: DexPathList[[zip file "/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk", zip file "/data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk"],nativeLibraryDirectories=[/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/lib/x86_64, /data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk!/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-05 15:59:18.801 I/zygote64( 5040): Caused by: java.lang.ClassNotFoundException: Didn't find class "java.security.spec.NamedParameterSpec" on path: DexPathList[[zip file "/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk", zip file "/data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk"],nativeLibraryDirectories=[/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/lib/x86_64, /data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk!/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-05 15:59:18.802 W/ScanningTestLoader( 5040): Caused by: java.lang.ClassNotFoundException: Didn't find class "java.security.spec.NamedParameterSpec" on path: DexPathList[[zip file "/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk", zip file "/data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk"],nativeLibraryDirectories=[/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/lib/x86_64, /data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk!/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-05 15:59:18.850 W/Icing   ( 2157): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 15:59:19.014 I/zygote64( 5040): Rejecting re-init on previously-failed class java.lang.Class<androidx.test.uiautomator.UiAutomatorInstrumentationTestRunner>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/test/InstrumentationTestRunner;
+12-05 15:59:19.014 I/zygote64( 5040): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.test.InstrumentationTestRunner" on path: DexPathList[[zip file "/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk", zip file "/data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk"],nativeLibraryDirectories=[/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/lib/x86_64, /data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk!/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-05 15:59:19.017 W/ScanningTestLoader( 5040): Could not load class: androidx.test.uiautomator.UiAutomatorInstrumentationTestRunner
+12-05 15:59:19.017 W/ScanningTestLoader( 5040): java.lang.ClassNotFoundException: androidx.test.uiautomator.UiAutomatorInstrumentationTestRunner
+12-05 15:59:19.017 W/ScanningTestLoader( 5040): Caused by: java.lang.ClassNotFoundException: androidx.test.uiautomator.UiAutomatorInstrumentationTestRunner
+12-05 15:59:19.017 W/ScanningTestLoader( 5040): Caused by: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/test/InstrumentationTestRunner;
+12-05 15:59:19.017 W/ScanningTestLoader( 5040): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.test.InstrumentationTestRunner" on path: DexPathList[[zip file "/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk", zip file "/data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk"],nativeLibraryDirectories=[/data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/lib/x86_64, /data/app/it.palinaroma.test-rCXR1Nji4JrLRnp5Oo_C_g==/base.apk!/lib/x86_64, /data/app/it.palinaroma-373JpH2j4xGcGkSX7wGWeg==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-05 15:59:19.036 I/TestRunner( 5040): run started: 18 tests
+12-05 15:59:19.037 I/TestRunner( 5040): started: a1_schermataPrincipaleConOrarioIncluso(it.palinaroma.ProvaSchermate)
+12-05 15:59:19.081 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 15:59:19.211 D/AndroidRuntime( 5076): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:19.245 D/AndroidRuntime( 5076): Calling main entry com.android.commands.pm.Pm
+12-05 15:59:19.248 I/AndroidRuntime( 5076): VM exiting with result code 0.
+12-05 15:59:19.252 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 15:59:19.345 D/AndroidRuntime( 5087): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:19.376 D/AndroidRuntime( 5087): Calling main entry com.android.commands.pm.Pm
+12-05 15:59:19.383 I/AndroidRuntime( 5087): VM exiting with result code 0.
+12-05 15:59:19.575 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 15:59:19.577 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 15:59:19.578 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:19.603 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@21329ee in: PRE_ON_CREATE
+12-05 15:59:19.690 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@21329ee in: CREATED
+12-05 15:59:19.690 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@21329ee in: STARTED
+12-05 15:59:19.694 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@21329ee in: RESUMED
+12-05 15:59:19.705 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:19.808 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:20.210 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:20.312 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:20.414 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:20.516 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:20.618 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:20.720 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:20.822 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:20.923 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:21.027 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:21.826 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +2s248ms
+12-05 15:59:22.415 I/zygote64( 5040): Compiler allocated 4MB to compile void it.palinaroma.ui.HomeKt.Tabellone(it.palinaroma.dati.Orario, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-05 15:59:22.728 I/GestureController( 5040): 	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:698)
+12-05 15:59:22.728 I/GestureController( 5040): 	at it.palinaroma.ProvaSchermate.avvia(ProvaSchermate.kt:88)
+12-05 15:59:23.614 I/TestRunner( 5040): finished: a1_schermataPrincipaleConOrarioIncluso(it.palinaroma.ProvaSchermate)
+12-05 15:59:23.618 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@21329ee
+12-05 15:59:23.622 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@21329ee in: PAUSED
+12-05 15:59:23.888 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@21329ee in: STOPPED
+12-05 15:59:23.925 I/TestRunner( 5040): started: a2_fermateVicine(it.palinaroma.ProvaSchermate)
+12-05 15:59:23.974 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@21329ee in: DESTROYED
+12-05 15:59:24.109 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 15:59:24.161 D/ProfileInstaller( 5040): Installing profile for it.palinaroma
+12-05 15:59:24.261 D/AndroidRuntime( 5149): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:24.305 D/AndroidRuntime( 5149): Calling main entry com.android.commands.pm.Pm
+12-05 15:59:24.320 I/AndroidRuntime( 5149): VM exiting with result code 0.
+12-05 15:59:24.324 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 15:59:24.446 D/AndroidRuntime( 5162): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:24.478 D/AndroidRuntime( 5162): Calling main entry com.android.commands.pm.Pm
+12-05 15:59:24.481 I/AndroidRuntime( 5162): VM exiting with result code 0.
+12-05 15:59:24.530 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 15:59:24.534 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 15:59:24.534 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:24.556 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@a827182 in: PRE_ON_CREATE
+12-05 15:59:24.581 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@a827182 in: CREATED
+12-05 15:59:24.590 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@a827182 in: STARTED
+12-05 15:59:24.593 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@a827182 in: RESUMED
+12-05 15:59:24.701 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:24.918 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +379ms
+12-05 15:59:32.283 I/TestRunner( 5040): finished: a2_fermateVicine(it.palinaroma.ProvaSchermate)
+12-05 15:59:32.284 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@a827182
+12-05 15:59:32.289 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@a827182 in: PAUSED
+12-05 15:59:32.506 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@a827182 in: STOPPED
+12-05 15:59:32.537 I/TestRunner( 5040): started: a3_cercaUnaFermataEApriLaConITempi(it.palinaroma.ProvaSchermate)
+12-05 15:59:32.558 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@a827182 in: DESTROYED
+12-05 15:59:32.579 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 15:59:32.774 D/AndroidRuntime( 5196): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:32.820 D/AndroidRuntime( 5196): Calling main entry com.android.commands.pm.Pm
+12-05 15:59:32.826 I/AndroidRuntime( 5196): VM exiting with result code 0.
+12-05 15:59:32.832 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 15:59:32.926 D/AndroidRuntime( 5211): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:32.958 D/AndroidRuntime( 5211): Calling main entry com.android.commands.pm.Pm
+12-05 15:59:32.959 I/AndroidRuntime( 5211): VM exiting with result code 0.
+12-05 15:59:33.117 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 15:59:33.121 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 15:59:33.121 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:33.148 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@19377f9 in: PRE_ON_CREATE
+12-05 15:59:33.158 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@19377f9 in: CREATED
+12-05 15:59:33.160 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@19377f9 in: STARTED
+12-05 15:59:33.165 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@19377f9 in: RESUMED
+12-05 15:59:33.276 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:33.417 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +294ms
+12-05 15:59:37.328 I/zygote64( 5040): Compiler allocated 7MB to compile void it.palinaroma.ui.FermataSchermoKt.FermataSchermo(java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-05 15:59:38.983 I/zygote64( 5040): Compiler allocated 9MB to compile void it.palinaroma.ui.FermataSchermoKt.RigaArrivo(it.palinaroma.dati.Arrivo, long, it.palinaroma.dati.DatiAffidabilita, boolean, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-05 15:59:41.907 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@f04b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(960, 526 - 1013, 579); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Fissa il MEA in cima; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 15:59:41.938 W/Icing   ( 2157): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 15:59:43.796 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@ea3d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Aggiungi ai preferiti; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 15:59:43.840 W/Icing   ( 2157): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 15:59:48.071 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@10fc9; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(775, 1040 - 865, 1093); packageName: it.palinaroma; className: android.widget.TextView; text: Salva; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 15:59:48.105 W/Icing   ( 2157): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 15:59:48.115 W/Icing   ( 2157): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 15:59:50.920 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@fca5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(43, 285 - 106, 348); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Chiudi la ricerca; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 15:59:51.147 I/zygote64( 5040): Compiler allocated 4MB to compile void it.palinaroma.ui.HomeKt.Tabellone(it.palinaroma.dati.Orario, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-05 15:59:58.420 I/TestRunner( 5040): finished: a3_cercaUnaFermataEApriLaConITempi(it.palinaroma.ProvaSchermate)
+12-05 15:59:58.421 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@19377f9
+12-05 15:59:58.427 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@19377f9 in: PAUSED
+12-05 15:59:58.614 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@19377f9 in: STOPPED
+12-05 15:59:58.623 I/TestRunner( 5040): started: a4_lineaSullaMappaConLeVetture(it.palinaroma.ProvaSchermate)
+12-05 15:59:58.629 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@19377f9 in: DESTROYED
+12-05 15:59:58.725 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 15:59:58.908 D/AndroidRuntime( 5328): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:58.945 D/AndroidRuntime( 5328): Calling main entry com.android.commands.pm.Pm
+12-05 15:59:58.951 I/AndroidRuntime( 5328): VM exiting with result code 0.
+12-05 15:59:58.954 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 15:59:59.041 D/AndroidRuntime( 5348): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 15:59:59.073 D/AndroidRuntime( 5348): Calling main entry com.android.commands.pm.Pm
+12-05 15:59:59.076 I/AndroidRuntime( 5348): VM exiting with result code 0.
+12-05 15:59:59.240 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 15:59:59.248 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 15:59:59.248 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:59.284 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@d9838d8 in: PRE_ON_CREATE
+12-05 15:59:59.296 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@d9838d8 in: CREATED
+12-05 15:59:59.296 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@d9838d8 in: STARTED
+12-05 15:59:59.298 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@d9838d8 in: RESUMED
+12-05 15:59:59.468 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 15:59:59.541 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +289ms
+12-05 15:59:59.587 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:00:03.286 I/OsmDroid( 5040): Tile cache increased from 0 to 9
+12-05 16:00:03.361 I/zygote64( 5040): Compiler allocated 4MB to compile void it.palinaroma.ui.LineaSchermoKt.MappaLinea(java.lang.String, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, it.palinaroma.dati.Fermata, long, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, android.location.Location, int, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
+12-05 16:00:03.390 I/zygote64( 5040): JIT allocated 69KB for stack maps of kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$37(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, java.util.List, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, androidx.compose.runtime.State, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, it.palinaroma.dati.Linea, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
+12-05 16:00:03.393 I/zygote64( 5040): Compiler allocated 13MB to compile kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$37(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, java.util.List, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, androidx.compose.runtime.State, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, it.palinaroma.dati.Linea, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
+12-05 16:00:03.408 I/zygote64( 5040): Compiler allocated 4MB to compile void it.palinaroma.ui.LineaSchermoKt.RigaPercorso(it.palinaroma.dati.Fermata, boolean, boolean, boolean, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-05 16:00:03.412 I/OsmDroid( 5040): Tile cache increased from 9 to 20
+12-05 16:00:04.671 I/zygote64( 5040): Compiler allocated 5MB to compile void it.palinaroma.ui.LineaSchermoKt.LineaSchermo(java.lang.String, java.lang.Integer, java.lang.String, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int)
+12-05 16:00:09.435 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1788a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(850, 342 - 975, 395); packageName: it.palinaroma; className: android.widget.TextView; text: Cambia; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:00:14.470 I/OsmDroid( 5040): Tile cache increased from 20 to 25
+12-05 16:00:20.003 I/TestRunner( 5040): finished: a4_lineaSullaMappaConLeVetture(it.palinaroma.ProvaSchermate)
+12-05 16:00:20.004 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@d9838d8
+12-05 16:00:20.008 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@d9838d8 in: PAUSED
+12-05 16:00:20.225 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@d9838d8 in: STOPPED
+12-05 16:00:20.258 I/TestRunner( 5040): started: a5_tragittoFinoAlColosseo(it.palinaroma.ProvaSchermate)
+12-05 16:00:20.296 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@d9838d8 in: DESTROYED
+12-05 16:00:20.332 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:00:20.544 D/AndroidRuntime( 5489): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:00:20.594 D/AndroidRuntime( 5489): Calling main entry com.android.commands.pm.Pm
+12-05 16:00:20.596 I/AndroidRuntime( 5489): VM exiting with result code 0.
+12-05 16:00:20.600 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:00:20.704 D/AndroidRuntime( 5511): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:00:20.740 D/AndroidRuntime( 5511): Calling main entry com.android.commands.pm.Pm
+12-05 16:00:20.742 I/AndroidRuntime( 5511): VM exiting with result code 0.
+12-05 16:00:20.831 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:00:20.835 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:00:20.835 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:00:20.866 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@9913407 in: PRE_ON_CREATE
+12-05 16:00:20.873 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@9913407 in: CREATED
+12-05 16:00:20.873 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@9913407 in: STARTED
+12-05 16:00:20.875 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@9913407 in: RESUMED
+12-05 16:00:20.996 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:00:21.095 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +255ms
+12-05 16:00:27.076 I/zygote64( 5040): Compiler allocated 5MB to compile kotlin.Unit it.palinaroma.ui.TragittoKt.CartaTragitto$lambda$0(it.palinaroma.dati.Tragitto, long, java.util.Map, java.util.Map, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:00:30.870 I/OsmDroid( 5040): Tile cache increased from 0 to 9
+12-05 16:00:30.920 I/OsmDroid( 5040): Tile cache increased from 9 to 20
+12-05 16:00:30.932 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1e968; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(32, 1738 - 1048, 2170); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: tragitto; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:00:30.993 I/zygote64( 5040): JIT allocated 59KB for stack maps of void it.palinaroma.ui.DettaglioTragittoKt.BloccoMezzo(it.palinaroma.dati.Tratto, it.palinaroma.dati.MezzoRT, long, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-05 16:00:31.034 I/zygote64( 5040): Compiler allocated 12MB to compile void it.palinaroma.ui.DettaglioTragittoKt.BloccoMezzo(it.palinaroma.dati.Tratto, it.palinaroma.dati.MezzoRT, long, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-05 16:00:31.364 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1dc92; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 231 - 1080, 2274); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: true; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SCROLL_FORWARD - null, AccessibilityAction: ACTION_SCROLL_DOWN - null]
+12-05 16:00:31.418 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1d94d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2400); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:00:36.449 I/TestRunner( 5040): finished: a5_tragittoFinoAlColosseo(it.palinaroma.ProvaSchermate)
+12-05 16:00:36.451 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@9913407
+12-05 16:00:36.456 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@9913407 in: PAUSED
+12-05 16:00:36.638 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@9913407 in: STOPPED
+12-05 16:00:36.652 I/TestRunner( 5040): started: a6_impostazioniETemaScuro(it.palinaroma.ProvaSchermate)
+12-05 16:00:36.716 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@9913407 in: DESTROYED
+12-05 16:00:36.771 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:00:36.928 D/AndroidRuntime( 5595): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:00:36.962 D/AndroidRuntime( 5595): Calling main entry com.android.commands.pm.Pm
+12-05 16:00:36.968 I/AndroidRuntime( 5595): VM exiting with result code 0.
+12-05 16:00:36.974 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:00:37.087 D/AndroidRuntime( 5612): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:00:37.122 D/AndroidRuntime( 5612): Calling main entry com.android.commands.pm.Pm
+12-05 16:00:37.125 I/AndroidRuntime( 5612): VM exiting with result code 0.
+12-05 16:00:37.243 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:00:37.252 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:00:37.252 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:00:37.254 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@190da57 in: PRE_ON_CREATE
+12-05 16:00:37.258 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@190da57 in: CREATED
+12-05 16:00:37.259 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@190da57 in: STARTED
+12-05 16:00:37.261 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@190da57 in: RESUMED
+12-05 16:00:37.384 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:00:37.487 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +236ms
+12-05 16:00:38.156 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@220a2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:00:38.341 I/zygote64( 5040): Compiler allocated 7MB to compile kotlin.Unit it.palinaroma.ui.OrarioSchermoKt.PannelloAspetto$lambda$2(androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:00:39.682 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@238f9; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(179, 705 - 293, 768); packageName: it.palinaroma; className: android.widget.TextView; text: Scuro; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:00:39.725 I/zygote64( 5040): Compiler allocated 4MB to compile kotlin.Unit it.palinaroma.ui.OrarioSchermoKt.PannelloNotifiche$lambda$11(kotlin.jvm.functions.Function1, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.MutableState, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:00:53.016 I/zygote64( 5040): Compiler allocated 7MB to compile void it.palinaroma.ui.FermataSchermoKt.FermataSchermo(java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-05 16:00:53.213 I/zygote64( 5040): Compiler allocated 9MB to compile void it.palinaroma.ui.FermataSchermoKt.RigaArrivo(it.palinaroma.dati.Arrivo, long, it.palinaroma.dati.DatiAffidabilita, boolean, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-05 16:00:53.233 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@26b59; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(561, 1245 - 687, 1371); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - apri la linea]
+12-05 16:00:53.254 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@26b97; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(708, 1245 - 847, 1371); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - apri la linea]
+12-05 16:00:53.255 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@26244; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(478, 116 - 604, 242); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:00:53.258 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@26b59; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(561, 1245 - 687, 1371); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - apri la linea]
+12-05 16:00:53.259 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@26b97; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(708, 1245 - 847, 1371); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - apri la linea]
+12-05 16:00:53.259 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@26244; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(478, 116 - 604, 242); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:00:53.291 I/zygote64( 5040): Compiler allocated 5MB to compile kotlin.Unit it.palinaroma.ui.AvvisamiKt.SchedaAvvisiRoma$lambda$7(java.util.List, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, android.content.Context, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:00:58.050 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@27f92; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:00:58.886 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@29c83; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(179, 411 - 408, 474); packageName: it.palinaroma; className: android.widget.TextView; text: Automatico; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:01:01.286 W/UiDevice( 5040): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:741)
+12-05 16:01:01.286 W/UiDevice( 5040): 	at it.palinaroma.ProvaSchermate.a6_impostazioniETemaScuro(ProvaSchermate.kt:236)
+12-05 16:01:03.073 W/UiDevice( 5040): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:741)
+12-05 16:01:03.073 W/UiDevice( 5040): 	at it.palinaroma.ProvaSchermate.a6_impostazioniETemaScuro(ProvaSchermate.kt:236)
+12-05 16:01:04.887 W/UiDevice( 5040): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:741)
+12-05 16:01:04.887 W/UiDevice( 5040): 	at it.palinaroma.ProvaSchermate.a6_impostazioniETemaScuro(ProvaSchermate.kt:236)
+12-05 16:01:06.212 I/TestRunner( 5040): finished: a6_impostazioniETemaScuro(it.palinaroma.ProvaSchermate)
+12-05 16:01:06.214 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@190da57
+12-05 16:01:06.218 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@190da57 in: PAUSED
+12-05 16:01:06.395 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@190da57 in: STOPPED
+12-05 16:01:06.419 I/TestRunner( 5040): started: a7_testoGrandeDiAndroid(it.palinaroma.ProvaSchermate)
+12-05 16:01:06.438 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@190da57 in: DESTROYED
+12-05 16:01:06.483 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:01:06.706 D/AndroidRuntime( 5683): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:01:06.786 D/AndroidRuntime( 5683): Calling main entry com.android.commands.pm.Pm
+12-05 16:01:06.801 I/AndroidRuntime( 5683): VM exiting with result code 0.
+12-05 16:01:06.805 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:01:06.951 D/AndroidRuntime( 5700): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:01:06.985 D/AndroidRuntime( 5700): Calling main entry com.android.commands.pm.Pm
+12-05 16:01:06.986 I/AndroidRuntime( 5700): VM exiting with result code 0.
+12-05 16:01:07.019 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:01:07.024 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:01:07.024 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:01:07.051 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@52c6788 in: PRE_ON_CREATE
+12-05 16:01:07.055 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@52c6788 in: CREATED
+12-05 16:01:07.055 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@52c6788 in: STARTED
+12-05 16:01:07.057 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@52c6788 in: RESUMED
+12-05 16:01:07.273 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +227ms
+12-05 16:01:08.583 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@52c6788 in: PAUSED
+12-05 16:01:08.607 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@52c6788 in: STOPPED
+12-05 16:01:08.611 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@52c6788 in: DESTROYED
+12-05 16:01:08.617 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c724918 in: PRE_ON_CREATE
+12-05 16:01:08.622 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c724918 in: CREATED
+12-05 16:01:08.622 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c724918 in: STARTED
+12-05 16:01:08.624 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c724918 in: RESUMED
+12-05 16:01:08.853 I/WindowManager( 1608): Screen frozen for +309ms due to Window{87e553c u0 it.palinaroma/it.palinaroma.MainActivity}
+12-05 16:01:22.649 I/TestRunner( 5040): finished: a7_testoGrandeDiAndroid(it.palinaroma.ProvaSchermate)
+12-05 16:01:22.651 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@c724918
+12-05 16:01:22.680 I/WindowManager( 1608): Failed to capture screenshot of Token{929a762 ActivityRecord{85fa62d u0 it.palinaroma/.MainActivity t12 f}} appWin=Window{87e553c u0 it.palinaroma/it.palinaroma.MainActivity} drawState=1
+12-05 16:01:22.686 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c724918 in: PAUSED
+12-05 16:01:22.700 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c724918 in: STOPPED
+12-05 16:01:22.701 I/TestRunner( 5040): started: a8_cotralETreni(it.palinaroma.ProvaSchermate)
+12-05 16:01:22.704 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c724918 in: DESTROYED
+12-05 16:01:22.737 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cda5d20 in: PRE_ON_CREATE
+12-05 16:01:22.742 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cda5d20 in: CREATED
+12-05 16:01:22.742 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cda5d20 in: STARTED
+12-05 16:01:22.743 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cda5d20 in: RESUMED
+12-05 16:01:22.746 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cda5d20 in: PAUSED
+12-05 16:01:22.869 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:01:23.211 D/AndroidRuntime( 5805): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:01:23.358 D/AndroidRuntime( 5805): Calling main entry com.android.commands.pm.Pm
+12-05 16:01:23.361 I/AndroidRuntime( 5805): VM exiting with result code 0.
+12-05 16:01:23.368 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:01:23.509 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cda5d20 in: STOPPED
+12-05 16:01:23.512 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cda5d20 in: DESTROYED
+12-05 16:01:23.662 D/AndroidRuntime( 5832): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:01:23.702 D/AndroidRuntime( 5832): Calling main entry com.android.commands.pm.Pm
+12-05 16:01:23.703 I/AndroidRuntime( 5832): VM exiting with result code 0.
+12-05 16:01:24.130 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:01:24.137 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:01:24.137 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:01:24.162 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@e6c3e82 in: PRE_ON_CREATE
+12-05 16:01:24.167 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@e6c3e82 in: CREATED
+12-05 16:01:24.167 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@e6c3e82 in: STARTED
+12-05 16:01:24.171 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@e6c3e82 in: RESUMED
+12-05 16:01:24.381 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +228ms
+12-05 16:01:24.425 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:01:35.978 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@39b36; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(43, 285 - 106, 348); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Chiudi la ricerca; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:01:46.140 I/OsmDroid( 5040): Tile cache increased from 0 to 9
+12-05 16:01:46.172 I/OsmDroid( 5040): Tile cache increased from 9 to 20
+12-05 16:01:46.416 I/zygote64( 5040): Compiler allocated 9MB to compile void it.palinaroma.ui.CorsaSchermoKt.RigaFermataCorsa-V-9fs2A(it.palinaroma.dati.FermataCorsa, boolean, boolean, boolean, boolean, long, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-05 16:02:03.476 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@3eb41; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(43, 285 - 106, 348); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Chiudi la ricerca; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:02:13.158 I/OsmDroid( 5040): Tile cache increased from 0 to 9
+12-05 16:02:13.190 I/OsmDroid( 5040): Tile cache increased from 9 to 20
+12-05 16:02:30.951 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@4750f; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(43, 285 - 106, 348); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Chiudi la ricerca; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:02:41.305 I/OsmDroid( 5040): Tile cache increased from 0 to 9
+12-05 16:02:41.346 I/OsmDroid( 5040): Tile cache increased from 9 to 20
+12-05 16:02:58.570 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@4ce6d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(43, 285 - 106, 348); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Chiudi la ricerca; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:02:58.654 I/TestRunner( 5040): finished: a8_cotralETreni(it.palinaroma.ProvaSchermate)
+12-05 16:02:58.684 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@e6c3e82
+12-05 16:02:58.688 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@e6c3e82 in: PAUSED
+12-05 16:02:58.968 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@e6c3e82 in: STOPPED
+12-05 16:02:58.974 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@e6c3e82 in: DESTROYED
+12-05 16:02:59.016 I/TestRunner( 5040): started: a9_altreLingue(it.palinaroma.ProvaSchermate)
+12-05 16:02:59.056 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:02:59.250 D/AndroidRuntime( 6140): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:02:59.307 D/AndroidRuntime( 6140): Calling main entry com.android.commands.pm.Pm
+12-05 16:02:59.311 I/AndroidRuntime( 6140): VM exiting with result code 0.
+12-05 16:02:59.318 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:02:59.441 D/AndroidRuntime( 6164): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:02:59.477 D/AndroidRuntime( 6164): Calling main entry com.android.commands.pm.Pm
+12-05 16:02:59.479 I/AndroidRuntime( 6164): VM exiting with result code 0.
+12-05 16:02:59.604 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:02:59.609 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:02:59.609 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:02:59.634 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c2d02f7 in: PRE_ON_CREATE
+12-05 16:02:59.647 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c2d02f7 in: CREATED
+12-05 16:02:59.647 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c2d02f7 in: STARTED
+12-05 16:02:59.648 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c2d02f7 in: RESUMED
+12-05 16:02:59.828 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +217ms
+12-05 16:02:59.844 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:02:59.883 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:03:01.236 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:03:01.239 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c2d02f7 in: PAUSED
+12-05 16:03:01.255 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5b8213a in: PRE_ON_CREATE
+12-05 16:03:01.259 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5b8213a in: CREATED
+12-05 16:03:01.259 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5b8213a in: STARTED
+12-05 16:03:01.260 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5b8213a in: RESUMED
+12-05 16:03:01.352 D/SurfaceFlinger( 1399): duplicate layer name: changing it.palinaroma/it.palinaroma.MainActivity to it.palinaroma/it.palinaroma.MainActivity#1
+12-05 16:03:01.474 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +231ms
+12-05 16:03:01.622 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c2d02f7 in: STOPPED
+12-05 16:03:01.626 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@c2d02f7 in: DESTROYED
+12-05 16:03:12.507 I/zygote64( 5040): Compiler allocated 5MB to compile kotlin.Unit it.palinaroma.ui.AvvisamiKt.SchedaAvvisiRoma$lambda$7(java.util.List, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, android.content.Context, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:03:16.769 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@574d3; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Settings; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:03:16.829 I/zygote64( 5040): Compiler allocated 7MB to compile kotlin.Unit it.palinaroma.ui.OrarioSchermoKt.PannelloAspetto$lambda$2(androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:03:23.202 I/OsmDroid( 5040): Tile cache increased from 0 to 9
+12-05 16:03:23.229 I/zygote64( 5040): JIT allocated 68KB for stack maps of kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$37(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, java.util.List, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, androidx.compose.runtime.State, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, it.palinaroma.dati.Linea, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
+12-05 16:03:23.230 I/zygote64( 5040): Compiler allocated 13MB to compile kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$37(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, java.util.List, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, androidx.compose.runtime.State, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, it.palinaroma.dati.Linea, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
+12-05 16:03:23.236 I/OsmDroid( 5040): Tile cache increased from 9 to 20
+12-05 16:03:23.471 I/zygote64( 5040): Compiler allocated 4MB to compile void it.palinaroma.ui.LineaSchermoKt.MappaLinea(java.lang.String, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, it.palinaroma.dati.Fermata, long, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, android.location.Location, int, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
+12-05 16:03:23.660 I/zygote64( 5040): Compiler allocated 4MB to compile void it.palinaroma.ui.LineaSchermoKt.RigaPercorso(it.palinaroma.dati.Fermata, boolean, boolean, boolean, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-05 16:03:23.694 I/zygote64( 5040): Compiler allocated 5MB to compile void it.palinaroma.ui.LineaSchermoKt.LineaSchermo(java.lang.String, java.lang.Integer, java.lang.String, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int)
+12-05 16:03:32.670 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:03:32.672 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5b8213a in: PAUSED
+12-05 16:03:32.689 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5e8b99 in: PRE_ON_CREATE
+12-05 16:03:32.695 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5e8b99 in: CREATED
+12-05 16:03:32.696 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5e8b99 in: STARTED
+12-05 16:03:32.697 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5e8b99 in: RESUMED
+12-05 16:03:32.913 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +226ms
+12-05 16:03:33.054 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5b8213a in: STOPPED
+12-05 16:03:33.060 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5b8213a in: DESTROYED
+12-05 16:03:48.146 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@633ad; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Einstellungen; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:03:54.583 I/OsmDroid( 5040): Tile cache increased from 0 to 9
+12-05 16:03:54.609 I/OsmDroid( 5040): Tile cache increased from 9 to 20
+12-05 16:04:04.012 I/TestRunner( 5040): finished: a9_altreLingue(it.palinaroma.ProvaSchermate)
+12-05 16:04:04.014 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@5e8b99
+12-05 16:04:04.016 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5e8b99 in: PAUSED
+12-05 16:04:04.225 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5e8b99 in: STOPPED
+12-05 16:04:04.228 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5e8b99 in: DESTROYED
+12-05 16:04:04.269 I/TestRunner( 5040): started: b1_avvisamiDallaFermata(it.palinaroma.ProvaSchermate)
+12-05 16:04:04.291 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:04:04.468 D/AndroidRuntime( 6314): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:04:04.510 D/AndroidRuntime( 6314): Calling main entry com.android.commands.pm.Pm
+12-05 16:04:04.511 I/AndroidRuntime( 6314): VM exiting with result code 0.
+12-05 16:04:04.514 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:04:04.638 D/AndroidRuntime( 6331): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:04:04.680 D/AndroidRuntime( 6331): Calling main entry com.android.commands.pm.Pm
+12-05 16:04:04.683 I/AndroidRuntime( 6331): VM exiting with result code 0.
+12-05 16:04:05.146 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:04:05.148 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:04:05.148 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:04:05.159 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f34daa1 in: PRE_ON_CREATE
+12-05 16:04:05.163 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f34daa1 in: CREATED
+12-05 16:04:05.163 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f34daa1 in: STARTED
+12-05 16:04:05.164 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f34daa1 in: RESUMED
+12-05 16:04:05.283 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:04:05.353 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +203ms
+12-05 16:04:05.393 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:04:06.603 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
+12-05 16:04:06.738 D/AndroidRuntime( 6351): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:04:06.772 D/AndroidRuntime( 6351): Calling main entry com.android.commands.pm.Pm
+12-05 16:04:06.775 I/AndroidRuntime( 6351): VM exiting with result code 1.
+12-05 16:04:13.662 D/SurfaceFlinger( 1399): duplicate layer name: changing it.palinaroma/it.palinaroma.MainActivity to it.palinaroma/it.palinaroma.MainActivity#1
+12-05 16:04:13.711 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f132; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1026 - 1050, 1152); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.713 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f360; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(798, 1220 - 924, 1346); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisami; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.713 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f39e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1220 - 1050, 1346); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.714 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f5cc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(798, 1415 - 924, 1541); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisami; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.714 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f60a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1415 - 1050, 1541); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.715 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f686; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(26, 1766 - 1054, 2274); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisi-roma; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:04:13.716 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6ddf1; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(478, 116 - 604, 242); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:04:13.717 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6daea; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 231); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:04:13.717 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f132; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1026 - 1050, 1152); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.718 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f360; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(798, 1220 - 924, 1346); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisami; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.719 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f39e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1220 - 1050, 1346); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.719 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f5cc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(798, 1415 - 924, 1541); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisami; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.720 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f60a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1415 - 1050, 1541); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:04:13.721 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6f686; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(26, 1766 - 1054, 2274); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisi-roma; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:04:13.722 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6ddf1; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(478, 116 - 604, 242); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:04:13.722 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@6daea; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 231); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:04:14.108 I/zygote64( 5040): JIT allocated 75KB for stack maps of kotlin.Unit it.palinaroma.ui.AvvisamiKt.FoglioAvvisami$lambda$23(kotlin.jvm.functions.Function2, android.content.Context, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function0, androidx.activity.compose.ManagedActivityResultLauncher, kotlinx.coroutines.CoroutineScope, java.lang.String, java.lang.String, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:04:14.112 I/zygote64( 5040): Compiler allocated 15MB to compile kotlin.Unit it.palinaroma.ui.AvvisamiKt.FoglioAvvisami$lambda$23(kotlin.jvm.functions.Function2, android.content.Context, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function0, androidx.activity.compose.ManagedActivityResultLauncher, kotlinx.coroutines.CoroutineScope, java.lang.String, java.lang.String, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:04:20.375 D/ZenLog  ( 1608): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-05 16:04:20.550 D/ZenLog  ( 1608): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-05 16:04:24.242 I/zygote64( 5040): Compiler allocated 6MB to compile kotlin.Unit it.palinaroma.ui.AvvisamiKt.SchedaAvvisoInCorso$lambda$4(it.palinaroma.ponte.StatoSegui, androidx.compose.runtime.MutableLongState, android.content.Context, kotlinx.coroutines.CoroutineScope, kotlin.jvm.functions.Function0, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:04:32.775 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@7094b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(858, 921 - 964, 974); packageName: it.palinaroma; className: android.widget.TextView; text: Smetti; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:04:32.796 I/TestRunner( 5040): finished: b1_avvisamiDallaFermata(it.palinaroma.ProvaSchermate)
+12-05 16:04:32.815 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@f34daa1
+12-05 16:04:32.821 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f34daa1 in: PAUSED
+12-05 16:04:33.050 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f34daa1 in: STOPPED
+12-05 16:04:33.056 I/TestRunner( 5040): started: b2_tragittoSalvatoEWidget(it.palinaroma.ProvaSchermate)
+12-05 16:04:33.079 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f34daa1 in: DESTROYED
+12-05 16:04:33.187 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:04:33.364 D/AndroidRuntime( 6407): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:04:33.411 D/AndroidRuntime( 6407): Calling main entry com.android.commands.pm.Pm
+12-05 16:04:33.424 I/AndroidRuntime( 6407): VM exiting with result code 0.
+12-05 16:04:33.428 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:04:33.562 D/AndroidRuntime( 6428): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:04:33.599 D/AndroidRuntime( 6428): Calling main entry com.android.commands.pm.Pm
+12-05 16:04:33.600 I/AndroidRuntime( 6428): VM exiting with result code 0.
+12-05 16:04:34.022 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:04:34.027 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:04:34.027 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:04:34.035 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: PRE_ON_CREATE
+12-05 16:04:34.040 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: CREATED
+12-05 16:04:34.041 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: STARTED
+12-05 16:04:34.041 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: RESUMED
+12-05 16:04:34.193 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:04:34.345 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +284ms
+12-05 16:04:34.398 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:04:35.753 I/zygote64( 5040): Compiler allocated 5MB to compile kotlin.Unit it.palinaroma.ui.TragittoKt.CartaTragitto$lambda$0(it.palinaroma.dati.Tragitto, long, java.util.Map, java.util.Map, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:04:42.318 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@7c865; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(775, 1040 - 865, 1093); packageName: it.palinaroma; className: android.widget.TextView; text: Salva; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:04:42.365 W/Icing   ( 2157): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 16:04:42.390 W/Icing   ( 2157): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 16:04:45.964 I/zygote64( 5040): Compiler allocated 6MB to compile kotlin.Unit it.palinaroma.ui.AvvisamiKt.CartaTragittoSalvato$lambda$12(it.palinaroma.dati.CartaSalvato, it.palinaroma.dati.TragittoSalvato, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:05:08.377 D/UiDevice( 5040): Executing shell command: cp /storage/emulated/0/Android/data/it.palinaroma/files/widget-tabellone.png /data/local/tmp/schermate/api26-36-widget-tabellone.png
+12-05 16:05:08.401 D/UiDevice( 5040): Executing shell command: cp /storage/emulated/0/Android/data/it.palinaroma/files/widget-vicina.png /data/local/tmp/schermate/api26-36-widget-vicina.png
+12-05 16:05:08.432 D/UiDevice( 5040): Executing shell command: cp /storage/emulated/0/Android/data/it.palinaroma/files/widget-tragitto.png /data/local/tmp/schermate/api26-36-widget-tragitto.png
+12-05 16:05:08.438 I/ActivityManager( 1608): START u0 {flg=0x10000000 cmp=it.palinaroma/.widget.ConfiguraWidget (has extras)} from uid 10077
+12-05 16:05:08.441 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: PAUSED
+12-05 16:05:08.454 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.widget.ConfiguraWidget@f6f2dbe in: PRE_ON_CREATE
+12-05 16:05:08.458 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.widget.ConfiguraWidget@f6f2dbe in: CREATED
+12-05 16:05:08.458 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.widget.ConfiguraWidget@f6f2dbe in: STARTED
+12-05 16:05:08.459 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.widget.ConfiguraWidget@f6f2dbe in: RESUMED
+12-05 16:05:08.543 I/ActivityManager( 1608): Displayed it.palinaroma/.widget.ConfiguraWidget: +79ms
+12-05 16:05:08.595 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: STOPPED
+12-05 16:05:11.322 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.widget.ConfiguraWidget@f6f2dbe in: PAUSED
+12-05 16:05:11.324 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: RESTARTED
+12-05 16:05:11.325 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: STARTED
+12-05 16:05:11.325 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: RESUMED
+12-05 16:05:11.426 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.widget.ConfiguraWidget@f6f2dbe in: STOPPED
+12-05 16:05:11.429 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.widget.ConfiguraWidget@f6f2dbe in: DESTROYED
+12-05 16:05:11.448 E/SurfaceFlinger( 1399): Failed to find layer (it.palinaroma/it.palinaroma.widget.ConfiguraWidget#0) in layer parent (no-parent).
+12-05 16:05:11.508 I/TestRunner( 5040): finished: b2_tragittoSalvatoEWidget(it.palinaroma.ProvaSchermate)
+12-05 16:05:11.510 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@5315066
+12-05 16:05:11.513 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: PAUSED
+12-05 16:05:11.714 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: STOPPED
+12-05 16:05:11.715 I/TestRunner( 5040): started: b3_diSolitoAQuestOra(it.palinaroma.ProvaSchermate)
+12-05 16:05:11.721 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@5315066 in: DESTROYED
+12-05 16:05:11.837 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:05:12.059 D/AndroidRuntime( 6511): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:05:12.169 D/AndroidRuntime( 6511): Calling main entry com.android.commands.pm.Pm
+12-05 16:05:12.190 I/AndroidRuntime( 6511): VM exiting with result code 0.
+12-05 16:05:12.199 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:05:12.334 D/AndroidRuntime( 6531): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:05:12.371 D/AndroidRuntime( 6531): Calling main entry com.android.commands.pm.Pm
+12-05 16:05:12.373 I/AndroidRuntime( 6531): VM exiting with result code 0.
+12-05 16:05:12.667 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:05:12.670 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:05:12.670 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:05:12.683 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@90d67cd in: PRE_ON_CREATE
+12-05 16:05:12.688 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@90d67cd in: CREATED
+12-05 16:05:12.688 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@90d67cd in: STARTED
+12-05 16:05:12.689 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@90d67cd in: RESUMED
+12-05 16:05:12.893 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +212ms
+12-05 16:05:12.928 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:05:12.968 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:05:20.918 I/TestRunner( 5040): finished: b3_diSolitoAQuestOra(it.palinaroma.ProvaSchermate)
+12-05 16:05:20.920 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@90d67cd
+12-05 16:05:20.924 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@90d67cd in: PAUSED
+12-05 16:05:21.131 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@90d67cd in: STOPPED
+12-05 16:05:21.141 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@90d67cd in: DESTROYED
+12-05 16:05:21.172 I/TestRunner( 5040): started: b4_tragittoSenzaGradini(it.palinaroma.ProvaSchermate)
+12-05 16:05:21.194 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:05:21.351 D/AndroidRuntime( 6560): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:05:21.421 D/AndroidRuntime( 6560): Calling main entry com.android.commands.pm.Pm
+12-05 16:05:21.423 I/AndroidRuntime( 6560): VM exiting with result code 0.
+12-05 16:05:21.428 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:05:21.531 D/AndroidRuntime( 6575): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:05:21.576 D/AndroidRuntime( 6575): Calling main entry com.android.commands.pm.Pm
+12-05 16:05:21.578 I/AndroidRuntime( 6575): VM exiting with result code 0.
+12-05 16:05:22.104 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:05:22.109 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:05:22.109 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:05:22.113 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8283cda in: PRE_ON_CREATE
+12-05 16:05:22.116 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8283cda in: CREATED
+12-05 16:05:22.116 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8283cda in: STARTED
+12-05 16:05:22.117 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8283cda in: RESUMED
+12-05 16:05:22.229 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:05:22.331 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +221ms
+12-05 16:05:31.093 I/OsmDroid( 5040): Tile cache increased from 0 to 9
+12-05 16:05:31.119 I/zygote64( 5040): Compiler allocated 5MB to compile void it.palinaroma.ui.DettaglioTragittoKt.BloccoAPiedi(it.palinaroma.dati.Tratto, androidx.compose.runtime.Composer, int)
+12-05 16:05:31.123 I/OsmDroid( 5040): Tile cache increased from 9 to 20
+12-05 16:05:31.358 I/zygote64( 5040): JIT allocated 59KB for stack maps of void it.palinaroma.ui.DettaglioTragittoKt.BloccoMezzo(it.palinaroma.dati.Tratto, it.palinaroma.dati.MezzoRT, long, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-05 16:05:31.365 I/zygote64( 5040): Compiler allocated 12MB to compile void it.palinaroma.ui.DettaglioTragittoKt.BloccoMezzo(it.palinaroma.dati.Tratto, it.palinaroma.dati.MezzoRT, long, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-05 16:05:31.508 I/zygote64( 5040): Compiler allocated 5MB to compile kotlin.Unit it.palinaroma.ui.AvvisamiKt.SchedaAvvisiRoma$lambda$7(java.util.List, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, android.content.Context, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:05:35.581 I/TestRunner( 5040): finished: b4_tragittoSenzaGradini(it.palinaroma.ProvaSchermate)
+12-05 16:05:35.583 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@8283cda
+12-05 16:05:35.585 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8283cda in: PAUSED
+12-05 16:05:35.777 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8283cda in: STOPPED
+12-05 16:05:35.787 I/TestRunner( 5040): started: b5_seguiECondividiIlTuoArrivo(it.palinaroma.ProvaSchermate)
+12-05 16:05:35.789 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8283cda in: DESTROYED
+12-05 16:05:35.853 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:05:36.076 D/AndroidRuntime( 6635): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:05:36.128 D/AndroidRuntime( 6635): Calling main entry com.android.commands.pm.Pm
+12-05 16:05:36.130 I/AndroidRuntime( 6635): VM exiting with result code 0.
+12-05 16:05:36.133 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:05:36.249 D/AndroidRuntime( 6659): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:05:36.285 D/AndroidRuntime( 6659): Calling main entry com.android.commands.pm.Pm
+12-05 16:05:36.287 I/AndroidRuntime( 6659): VM exiting with result code 0.
+12-05 16:05:36.728 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:05:36.745 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f23e695 in: PRE_ON_CREATE
+12-05 16:05:36.748 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f23e695 in: CREATED
+12-05 16:05:36.748 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f23e695 in: STARTED
+12-05 16:05:36.749 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f23e695 in: RESUMED
+12-05 16:05:36.750 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:05:36.750 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:05:36.927 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:05:36.945 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +204ms
+12-05 16:05:37.007 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:05:38.205 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
+12-05 16:05:38.291 D/AndroidRuntime( 6671): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:05:38.327 D/AndroidRuntime( 6671): Calling main entry com.android.commands.pm.Pm
+12-05 16:05:38.330 I/AndroidRuntime( 6671): VM exiting with result code 1.
+12-05 16:05:42.071 D/SurfaceFlinger( 1399): duplicate layer name: changing it.palinaroma/it.palinaroma.MainActivity to it.palinaroma/it.palinaroma.MainActivity#1
+12-05 16:05:42.110 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cee; boundsInParent: Rect(0, 0 - 1080, 2400); boundsInScreen: Rect(0, 0 - 1080, 2400); packageName: it.palinaroma; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-05 16:05:42.110 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cee; boundsInParent: Rect(0, 0 - 1080, 2400); boundsInScreen: Rect(0, 0 - 1080, 2400); packageName: it.palinaroma; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-05 16:05:45.957 D/ZenLog  ( 1608): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-05 16:05:46.125 D/ZenLog  ( 1608): disable_effects: 0|it.palinaroma|22|null|10077,booleanState
+12-05 16:05:46.128 D/ZenLog  ( 1608): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-05 16:05:50.822 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@91fb9; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(813, 795 - 964, 848); packageName: it.palinaroma; className: android.widget.TextView; text: Condividi; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:05:50.844 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f23e695 in: PAUSED
+12-05 16:05:54.967 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f23e695 in: RESUMED
+12-05 16:05:56.383 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@92016; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(858, 921 - 964, 974); packageName: it.palinaroma; className: android.widget.TextView; text: Smetti; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:05:56.403 I/TestRunner( 5040): finished: b5_seguiECondividiIlTuoArrivo(it.palinaroma.ProvaSchermate)
+12-05 16:05:56.430 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@f23e695
+12-05 16:05:56.446 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f23e695 in: PAUSED
+12-05 16:05:56.689 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f23e695 in: STOPPED
+12-05 16:05:56.698 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@f23e695 in: DESTROYED
+12-05 16:05:56.712 I/TestRunner( 5040): started: b6_promemoriaDelTragittoSalvato(it.palinaroma.ProvaSchermate)
+12-05 16:05:56.739 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:05:56.943 D/AndroidRuntime( 6858): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:05:56.995 D/AndroidRuntime( 6858): Calling main entry com.android.commands.pm.Pm
+12-05 16:05:56.996 I/AndroidRuntime( 6858): VM exiting with result code 0.
+12-05 16:05:56.999 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:05:57.120 D/AndroidRuntime( 6877): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:05:57.155 D/AndroidRuntime( 6877): Calling main entry com.android.commands.pm.Pm
+12-05 16:05:57.157 I/AndroidRuntime( 6877): VM exiting with result code 0.
+12-05 16:05:57.585 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:05:57.591 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:05:57.591 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:05:57.601 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@1e70d67 in: PRE_ON_CREATE
+12-05 16:05:57.605 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@1e70d67 in: CREATED
+12-05 16:05:57.605 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@1e70d67 in: STARTED
+12-05 16:05:57.606 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@1e70d67 in: RESUMED
+12-05 16:05:57.750 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:05:57.776 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +185ms
+12-05 16:05:57.852 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:05:59.047 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@968a3; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(933, 608 - 996, 671); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Altro per Qui → Colosseo; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:05:59.179 I/chatty  ( 5040): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-05 16:06:00.619 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@989f1; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(116, 799 - 342, 852); packageName: it.palinaroma; className: android.widget.TextView; text: Promemoria…; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:06:00.700 D/SurfaceFlinger( 1399): duplicate layer name: changing it.palinaroma/it.palinaroma.MainActivity to it.palinaroma/it.palinaroma.MainActivity#1
+12-05 16:06:00.736 I/zygote64( 5040): JIT allocated 91KB for stack maps of kotlin.Unit it.palinaroma.ui.PromemoriaSchermoKt.FoglioPromemoria$lambda$21(it.palinaroma.dati.Promemoria, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, android.content.Context, boolean, kotlin.jvm.functions.Function0, androidx.activity.compose.ManagedActivityResultLauncher, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:06:00.745 I/zygote64( 5040): Compiler allocated 19MB to compile kotlin.Unit it.palinaroma.ui.PromemoriaSchermoKt.FoglioPromemoria$lambda$21(it.palinaroma.dati.Promemoria, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, android.content.Context, boolean, kotlin.jvm.functions.Function0, androidx.activity.compose.ManagedActivityResultLauncher, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:06:00.786 I/chatty  ( 5040): uid=10077(u0_a77) it.palinaroma identical 2 lines
+12-05 16:06:05.528 I/TestRunner( 5040): finished: b6_promemoriaDelTragittoSalvato(it.palinaroma.ProvaSchermate)
+12-05 16:06:05.530 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@1e70d67
+12-05 16:06:05.534 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@1e70d67 in: PAUSED
+12-05 16:06:05.719 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@1e70d67 in: STOPPED
+12-05 16:06:05.732 I/TestRunner( 5040): started: b7_esportaCancellaReimporta(it.palinaroma.ProvaSchermate)
+12-05 16:06:05.736 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@1e70d67 in: DESTROYED
+12-05 16:06:05.788 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:06:05.956 D/AndroidRuntime( 6906): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:06:06.019 D/AndroidRuntime( 6906): Calling main entry com.android.commands.pm.Pm
+12-05 16:06:06.025 I/AndroidRuntime( 6906): VM exiting with result code 0.
+12-05 16:06:06.029 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:06:06.120 D/AndroidRuntime( 6922): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:06:06.162 D/AndroidRuntime( 6922): Calling main entry com.android.commands.pm.Pm
+12-05 16:06:06.169 I/AndroidRuntime( 6922): VM exiting with result code 0.
+12-05 16:06:06.706 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:06:06.712 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:06:06.712 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:06:06.718 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cdc20b8 in: PRE_ON_CREATE
+12-05 16:06:06.723 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cdc20b8 in: CREATED
+12-05 16:06:06.725 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cdc20b8 in: STARTED
+12-05 16:06:06.725 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cdc20b8 in: RESUMED
+12-05 16:06:06.875 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:06:06.909 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +193ms
+12-05 16:06:08.158 W/UiObject2( 5040): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@9bcd0; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-05 16:06:08.224 I/zygote64( 5040): Compiler allocated 7MB to compile kotlin.Unit it.palinaroma.ui.OrarioSchermoKt.PannelloAspetto$lambda$2(androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:06:11.522 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cdc20b8 in: PAUSED
+12-05 16:06:15.569 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cdc20b8 in: RESUMED
+12-05 16:06:16.750 W/Icing   ( 2157): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 16:06:16.761 W/Icing   ( 2157): AppIndexing batch request validation of task failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 16:06:16.798 W/Icing   ( 2157): AppIndexing batch request validation of task failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-05 16:06:17.279 I/zygote64( 5040): Compiler allocated 4MB to compile kotlin.Unit it.palinaroma.ui.OrarioSchermoKt.PannelloNotifiche$lambda$11(kotlin.jvm.functions.Function1, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.runtime.MutableState, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-05 16:06:29.955 I/TestRunner( 5040): finished: b7_esportaCancellaReimporta(it.palinaroma.ProvaSchermate)
+12-05 16:06:29.956 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@cdc20b8
+12-05 16:06:29.959 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cdc20b8 in: PAUSED
+12-05 16:06:30.139 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cdc20b8 in: STOPPED
+12-05 16:06:30.146 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@cdc20b8 in: DESTROYED
+12-05 16:06:30.158 I/TestRunner( 5040): started: b8_evitaUnaLinea(it.palinaroma.ProvaSchermate)
+12-05 16:06:30.175 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:06:30.411 D/AndroidRuntime( 6985): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:06:30.450 D/AndroidRuntime( 6985): Calling main entry com.android.commands.pm.Pm
+12-05 16:06:30.452 I/AndroidRuntime( 6985): VM exiting with result code 0.
+12-05 16:06:30.455 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:06:30.547 D/AndroidRuntime( 7009): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:06:30.600 D/AndroidRuntime( 7009): Calling main entry com.android.commands.pm.Pm
+12-05 16:06:30.601 I/AndroidRuntime( 7009): VM exiting with result code 0.
+12-05 16:06:31.097 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:06:31.103 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:06:31.103 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:06:31.108 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@ae30e0c in: PRE_ON_CREATE
+12-05 16:06:31.112 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@ae30e0c in: CREATED
+12-05 16:06:31.113 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@ae30e0c in: STARTED
+12-05 16:06:31.114 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@ae30e0c in: RESUMED
+12-05 16:06:31.255 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:06:31.349 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +231ms
+12-05 16:06:31.403 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:06:38.881 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cf9; boundsInParent: Rect(0, 0 - 1080, 2400); boundsInScreen: Rect(0, 0 - 1080, 2400); packageName: it.palinaroma; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-05 16:06:38.881 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cf9; boundsInParent: Rect(0, 0 - 1080, 2400); boundsInScreen: Rect(0, 0 - 1080, 2400); packageName: it.palinaroma; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-05 16:06:41.285 I/zygote64( 5040): Compiler allocated 4MB to compile java.util.List it.palinaroma.dati.AlternativeLineeKt.fermateVia(it.palinaroma.dati.ReteDiLinee, java.util.List, java.util.List, int)
+12-05 16:06:47.968 I/TestRunner( 5040): finished: b8_evitaUnaLinea(it.palinaroma.ProvaSchermate)
+12-05 16:06:47.970 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@ae30e0c
+12-05 16:06:47.973 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@ae30e0c in: PAUSED
+12-05 16:06:48.148 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@ae30e0c in: STOPPED
+12-05 16:06:48.173 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@ae30e0c in: DESTROYED
+12-05 16:06:48.174 I/TestRunner( 5040): started: b9_partenzeDalCapolinea(it.palinaroma.ProvaSchermate)
+12-05 16:06:48.227 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-05 16:06:48.405 D/AndroidRuntime( 7050): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:06:48.448 D/AndroidRuntime( 7050): Calling main entry com.android.commands.pm.Pm
+12-05 16:06:48.451 I/AndroidRuntime( 7050): VM exiting with result code 0.
+12-05 16:06:48.454 D/UiDevice( 5040): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-05 16:06:48.546 D/AndroidRuntime( 7073): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-05 16:06:48.606 D/AndroidRuntime( 7073): Calling main entry com.android.commands.pm.Pm
+12-05 16:06:48.608 I/AndroidRuntime( 7073): VM exiting with result code 0.
+12-05 16:06:49.118 I/ActivityManager( 1608): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-05 16:06:49.123 D/UiDevice( 5040): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-05 16:06:49.123 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:06:49.140 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8b02f68 in: PRE_ON_CREATE
+12-05 16:06:49.157 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8b02f68 in: CREATED
+12-05 16:06:49.158 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8b02f68 in: STARTED
+12-05 16:06:49.159 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8b02f68 in: RESUMED
+12-05 16:06:49.354 I/ActivityManager( 1608): Displayed it.palinaroma/.MainActivity: +229ms
+12-05 16:06:49.367 D/UiDevice( 5040): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-05 16:06:49.405 E/SurfaceFlinger( 1399): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-05 16:06:52.606 I/OsmDroid( 5040): Tile cache increased from 0 to 9
+12-05 16:06:52.649 I/zygote64( 5040): JIT allocated 68KB for stack maps of kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$37(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, java.util.List, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, androidx.compose.runtime.State, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, it.palinaroma.dati.Linea, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
+12-05 16:06:52.651 I/zygote64( 5040): Compiler allocated 13MB to compile kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$37(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, java.util.List, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, androidx.compose.runtime.State, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, it.palinaroma.dati.Linea, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
+12-05 16:06:52.658 I/OsmDroid( 5040): Tile cache increased from 9 to 20
+12-05 16:06:53.022 I/zygote64( 5040): Compiler allocated 4MB to compile void it.palinaroma.ui.LineaSchermoKt.MappaLinea(java.lang.String, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, it.palinaroma.dati.Fermata, long, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, android.location.Location, int, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
+12-05 16:06:53.049 I/zygote64( 5040): Compiler allocated 4MB to compile void it.palinaroma.ui.LineaSchermoKt.RigaPercorso(it.palinaroma.dati.Fermata, boolean, boolean, boolean, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-05 16:06:53.112 I/zygote64( 5040): Compiler allocated 5MB to compile void it.palinaroma.ui.LineaSchermoKt.LineaSchermo(java.lang.String, java.lang.Integer, java.lang.String, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int)
+12-05 16:06:53.577 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@b12af; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2400); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:06:53.580 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@b1fa4; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 1455 - 1080, 1550); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:06:53.581 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@b1841; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 1550 - 1080, 2274); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: true; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SCROLL_FORWARD - null, AccessibilityAction: ACTION_SCROLL_DOWN - null]
+12-05 16:06:53.584 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@b132b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 231); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:06:53.584 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@b12af; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2400); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:06:53.585 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@b1fa4; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 1455 - 1080, 1550); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-05 16:06:53.587 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@b1841; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 1550 - 1080, 2274); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: true; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SCROLL_FORWARD - null, AccessibilityAction: ACTION_SCROLL_DOWN - null]
+12-05 16:06:53.596 W/ByMatcher( 5040): Node returned null child: android.view.accessibility.AccessibilityNodeInfo@b132b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 231); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-05 16:06:56.252 I/TestRunner( 5040): finished: b9_partenzeDalCapolinea(it.palinaroma.ProvaSchermate)
+12-05 16:06:56.254 I/MonitoringInstr( 5040): Finishing activity: it.palinaroma.MainActivity@8b02f68
+12-05 16:06:56.256 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8b02f68 in: PAUSED
+12-05 16:06:56.461 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8b02f68 in: STOPPED
+12-05 16:06:56.501 D/LifecycleMonitor( 5040): Lifecycle status change: it.palinaroma.MainActivity@8b02f68 in: DESTROYED
+12-05 16:06:56.510 I/TestRunner( 5040): run finished: 18 tests, 0 failed, 0 ignored
+12-05 16:06:56.523 I/ActivityManager( 1608): Force stopping it.palinaroma appid=10077 user=0: finished inst
+12-05 16:06:56.523 I/ActivityManager( 1608): Killing 5040:it.palinaroma/u0a77 (adj 0): stop it.palinaroma
+12-05 16:06:56.543 D/AndroidRuntime( 5030): Shutting down VM
+12-05 16:06:57.231 I/ActivityManager( 1608): Force stopping it.palinaroma appid=10077 user=-1: deletePackageX
+12-05 16:06:57.234 I/PackageManager( 1608): Removing old permission: it.palinaroma.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package it.palinaroma
+12-05 16:06:57.273 I/ActivityManager( 1608): Force stopping it.palinaroma appid=10077 user=0: pkg removed
+12-05 16:06:57.295 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-05 16:06:57.295 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-05 16:06:57.295 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-05 16:06:57.351 I/GeofencerStateMachine( 1763): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=it.palinaroma]
+12-05 16:06:57.355 I/ActivityManager( 1608): Force stopping it.palinaroma.test appid=10078 user=-1: deletePackageX
+12-05 16:06:57.357 E/RankingHelper( 1608): createDefaultChannelIfNeeded - Exception: android.content.pm.PackageManager$NameNotFoundException: it.palinaroma
+12-05 16:06:57.526 I/Icing   ( 2157): doRemovePackageData it.palinaroma
+12-05 16:06:57.649 I/ActivityManager( 1608): Force stopping it.palinaroma.test appid=10078 user=0: pkg removed
+12-05 16:06:57.696 I/GeofencerStateMachine( 1763): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=it.palinaroma.test]
+12-05 16:06:57.742 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-05 16:06:57.742 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-05 16:06:57.742 W/BroadcastQueue( 1608): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-05 16:06:57.934 I/Icing   ( 2157): doRemovePackageData it.palinaroma.test
