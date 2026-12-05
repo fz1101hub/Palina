@@ -1,0 +1,1157 @@
+ <!DOCTYPE html> <html lang="it"> <head> <meta charset="utf-8" /> <meta http-equiv="X-UA-Compatible" content="IE=edge" /> <title>
+	Accessibilit&#224; stazioni metro
+</title> <link href="/ResourcePackages/Bootstrap4/assets/dist/img/favicon.ico" rel="shortcut icon" type="image/x-icon"> <meta name="viewport" content="width=device-width, initial-scale=1"> <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="e7fe3632-c076-4a3c-b922-4dd1937aec7f" data-blockingmode="auto" type="text/javascript"></script> <script src="/ResourcePackages/Bootstrap4/assets/dist/mmenu-light/mmenu-light.js?package=Bootstrap4" type="text/javascript"></script><script src="/ResourcePackages/Bootstrap4/assets/dist/mmenu-light/mmenu-light.polyfills.js?package=Bootstrap4" type="text/javascript"></script><link href="/ResourcePackages/Bootstrap4/assets/dist/css/main.min.css?package=Bootstrap4" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/Bootstrap4/assets/dist/titillium-web/titillium-web.css?package=Bootstrap4" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/Bootstrap4/assets/dist/css/atac.min.css?v=1.1.8.0&amp;package=Bootstrap4" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/Bootstrap4/assets/dist/fontawesome-pro-6.x/css/all.min.css?package=Bootstrap4" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/Bootstrap4/assets/dist/splide/css/splide.min.css?package=Bootstrap4" rel="stylesheet" type="text/css" /><link href="/ResourcePackages/Bootstrap4/assets/dist/mmenu-light/mmenu-light.css?package=Bootstrap4" rel="stylesheet" type="text/css" /> <script type="text/javascript">
+function SetPosition(point) {
+   sessionStorage.setItem("myPosition", point);
+}
+
+var oeConfig = {
+    wid: 'ATAC',
+    crossDomainDisabled: 'true',
+    lang: 'it'
+};
+
+(function() {
+    var s1 = document.createElement("script"),
+        s0 = document.getElementsByTagName("script")[0];
+    s1.async = false;
+    s1.src = 'https://wavebot.atac.roma.it/channel/widget/dist/oe-min.js';
+    s1.charset = 'UTF-8';
+    s0.parentNode.insertBefore(s1, s0);
+})();
+
+var links = document.getElementsByTagName('a');
+
+for (var index = 0; index < links.length; index++) {
+    links[index].removeAttribute('title');
+};
+
+// Funzione per chiamare SetPosition quando l'utente acconsente alla condivisione della posizione
+function onLocationPermissionGranted() {
+    // Passaggio delle coordinate della posizione dell'utente a SetPosition
+navigator.geolocation.getCurrentPosition(function(position) {
+       var point = position.coords.longitude + "," + position.coords.latitude;
+       SetPosition(point);
+   });
+
+}
+
+
+</script><style type="text/css" media="all">
+/* ATAC | Tabelle nei contenuti news. Solo .news-detail .content. */
+.news-detail .content table {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    table-layout: auto !important;
+}
+
+/* Rimuove le larghezze importate da Word senza imporre quattro colonne. */
+.news-detail .content table col,
+.news-detail .content table colgroup {
+    width: auto !important;
+}
+
+.news-detail .content table th,
+.news-detail .content table td {
+    width: auto !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    border: 1px solid #ddd !important;
+    background-color: #fff !important;
+    color: inherit;
+    text-align: left !important;
+    vertical-align: top !important;
+    font-size: .95rem !important;
+    line-height: 1.4 !important;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+}
+
+.news-detail .content table :is(th, td) :is(p, h4) {
+    margin: 0 !important;
+    line-height: inherit !important;
+}
+.news-detail .content table :is(th, td) * {
+    font-family: inherit !important;
+    font-size: inherit !important;
+}
+
+/* Intestazioni semantiche. */
+.news-detail .content table thead > tr > :is(th, td),
+.news-detail .content table tbody > tr > th[scope="col"] {
+    background-color: #822433 !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+.news-detail .content table thead > tr > :is(th, td) *,
+.news-detail .content table tbody > tr > th[scope="col"] * {
+    color: #fff !important;
+}
+
+/* Tabelle Word senza thead: titoli di sezione nelle celle unite in grassetto. */
+.news-detail .content table:not(:has(thead)) > tbody > tr:has(> td[colspan] strong) > td {
+    background-color: #822433 !important;
+    color: #fff !important;
+}
+.news-detail .content table:not(:has(thead)) > tbody > tr:has(> td[colspan] strong) > td * {
+    color: #fff !important;
+}
+
+/* Caso riscontrato: prima riga vuota, seconda riga titolo, terza intestazione. */
+.news-detail .content table:not(:has(thead)) > tbody > tr:nth-child(2):has(> td[colspan] strong) + tr > :is(th, td) {
+    background-color: #822433 !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+.news-detail .content table:not(:has(thead)) > tbody > tr:nth-child(2):has(> td[colspan] strong) + tr > :is(th, td) * {
+    color: #fff !important;
+}
+
+/* Tabelle metro con sezione LINEA A/B/B1/C e avvisi in celle unite. */
+.news-detail .content table:has(thead) tbody > tr > :is(td, th)[colspan="4"] {
+    background-color: #f7f9fb !important;
+}
+.news-detail .content table:has(thead) tbody > tr > :is(td, th)[colspan="4"]:has(h4) {
+    background-color: #822433 !important;
+    color: #fff !important;
+}
+.news-detail .content table:has(thead) tbody > tr > :is(td, th)[colspan="4"]:has(h4) * {
+    color: #fff !important;
+}
+.news-detail .content table:has(thead) tbody > tr > :is(td, th)[colspan="4"]:not(:has(h4)) strong {
+    color: #822433 !important;
+    font-weight: 700 !important;
+}
+
+.news-detail .content table ul {
+    list-style: disc outside !important;
+    padding-left: 24px !important;
+    margin: 4px 0 8px !important;
+}
+.news-detail .content table li {
+    display: list-item !important;
+    list-style: disc outside !important;
+    margin: 0 0 5px !important;
+}
+.news-detail .content table a { text-decoration: underline !important; }
+.news-detail .content table tbody tr:hover > td:not([colspan]) {
+    background-color: #f5f5f5 !important;
+}
+
+/* Non schiarire l'intestazione al passaggio del mouse. */
+.news-detail .content table:not(:has(thead)) > tbody > tr:nth-child(2):has(> td[colspan] strong) + tr:hover > td {
+    background-color: #822433 !important;
+}
+
+/* Codici e nomi delle linee non vanno a capo. */
+.news-detail .content table tr > :is(th, td):first-child:not([colspan]) {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+/* Mobile: unica tabella, thead e tbody sempre allineati. */
+@media (max-width: 767px) {
+    .news-detail .content:has(table) {
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    .news-detail .content table {
+        display: table !important;
+        width: 760px !important;
+        min-width: 760px !important;
+        max-width: none !important;
+        table-layout: auto !important;
+    }
+    .news-detail .content table:has(tr > :is(th, td):nth-child(5)) {
+        width: 940px !important;
+        min-width: 940px !important;
+    }
+    .news-detail .content table thead { display: table-header-group !important; }
+    .news-detail .content table tbody { display: table-row-group !important; }
+}
+
+</style><script type="text/javascript">
+src="https://platform.twitter.com/widgets.js"
+</script><meta property="og:title" content="Accessibilit&#224; stazioni metro" /><meta property="og:type" content="website" /><meta property="og:url" content="https://www.atac.roma.it/tempo-reale/accessibilit&#224;-stazioni-metroferroviarie" /><meta property="og:site_name" content="Atac" /><meta name="Generator" content="Sitefinity 15.2.8422.0 DX" /><link rel="canonical" href="https://www.atac.roma.it/tempo-reale/accessibilità-stazioni-metroferroviarie" /><meta name="description" content="Leggi gli aggiornamenti in tempo reale sul servizio ATAC: avvisi, modifiche alla rete, deviazioni, interruzioni e informazioni utili per viaggiare." /><script>var __uzdbm_1 = "75b01657-7689-4dd5-8271-31ecf19ff1d3";var __uzdbm_2 = "Nzg1OTkyYWUtYzJvMy00YjNlLTkyNzAtMDI3ZmM1Y2JiZjMzJDE3Mi4xOTAuOTMuMTE0";var __uzdbm_3 = "7f900075b01657-7689-4dd5-8271-31ecf19ff1d31-17964859635280-0057fd25f20b7d4d04810";var __uzdbm_4 = "false";var __uzdbm_5 = "uzmx";var __uzdbm_6 = "7fc0007072e70f-5524-4f19-9d96-fc990bd4f0631-17964859635280-010c9e8a1429c4f0f7110";var __uzdbm_7 = "atac.roma.it";</script> <script> (function (w, d, e, u, c, g, a, b) {     w["SSJSConnectorObj"] = w["SSJSConnectorObj"] || {       ss_cid: c,       domain_info: "auto",     };     w[g] = function (i, j) {       w["SSJSConnectorObj"][i] = j;     };     a = d.createElement(e);     a.async = true;     if (       navigator.userAgent.indexOf('MSIE') !== -1 ||       navigator.appVersion.indexOf('Trident/') > -1     ) {       u = u.replace("/advanced/", "/advanced/ie/");     }     a.src = u;     b = d.getElementsByTagName(e)[0];     b.parentNode.insertBefore(a, b);   })(     window, document, "script", "https://www.atac.roma.it/18f5227b-e27b-445a-a53f-f845fbe69b40/stormcaster.js", "c2o5", "ssConf"   );   ssConf("c1", "https://www.atac.roma.it ");   ssConf("c3", "c99a4269-161c-4242-a3f0-28d44fa6ce24"); ssConf("cu", "false");     ssConf("au", "False");   </script></head> <body class="atac internal-layout"> <script src="/ScriptResource.axd?d=6DQe8ARl7A9TiuWej5ttCtB37BIthDiyNA8dTxRlFvSOoAv0-ax8cHV-bdSLfcjrts12UKxGDXU7A4I9WYXqk4MZ30b01x6xk4BpCxMp-fi6d5Rn4YMke05WNYsXExcd4jXwANDSqqgecFpM_kqiMupHUI9YoLw54yube2z3KDZI0DGPdGpHqqBxGD2CdiP_0&amp;t=ffffffff9d926369" type="text/javascript"></script><script src="/ScriptResource.axd?d=74FHISOx3fOPKwLxL0RMYppcCEl7E5YheIHa2v5dYNzCVtlYys7zLzNW3KQKdubKZVVOlWpf6twwldeBQhAZXPygoWAAnAmRWfDKIDZAqezMjBR7gB75B9NilIsVtWyzckhR9T68HTZyuEUQPZMw6aAN5yN-XNHdVTdu7aA53CKlN-FAfBtbd8FB-WXB-jlx0&amp;t=ffffffff9d926369" type="text/javascript"></script><script src="/ResourcePackages/Bootstrap4/assets/dist/js/popper.min.js" type="text/javascript"></script><script src="/ResourcePackages/Bootstrap4/assets/dist/js/bootstrap.min.js" type="text/javascript"></script> 
+
+
+
+
+
+ <section class="section alerts"> <div class="container"> 
+
+
+
+
+
+ </div> </section> <section class="section advertising-center"> <div class="container"> <div class="row"> <div class="col-12"> 
+ </div> </div> </div> </section> <section class="section header"> <div class="row"> <div class="col-12"> <div class="content-wrapper"> <div class="background d-none d-lg-block"> 
+ </div> <div class="container"> <div class="section-content"> 
+ </div> </div> </div> </div> </div> 
+
+
+
+
+
+<div class="d-none d-lg-block floating-menu" style="display:none;" id="floating-menu-1">
+    
+
+        <a class="btn btn-primary " href="/biglietti-e-abbonamenti/richiedi-e-ricarica-online" target="_self" aria-labelledby="floating-menu-1">
+            
+            Richiedi e ricarica online
+        </a>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            utility.adjustFloatingMenu('#floating-menu-1', 'body.atac .section.header .section-content > :first-child > :first-child', '.breadcrumb-atac');
+        });
+
+        $(window).resize(function () {
+            setTimeout(function () {
+                utility.adjustFloatingMenu('#floating-menu-1', 'body.atac .section.header .section-content > :first-child > :first-child', '.breadcrumb-atac');
+            }, 500);
+        });
+    </script>
+</div>
+
+ </section> <section class="section main-menu pb-4" role="navigation" aria-label="Menu principale"> <div class="container"> <div class="row"> <div class="col-12"> <div class="section-content"> <div class="d-flex align-items-center justify-content-between"> <a href="/" title="Azienda per la mobilità" aria-labelledby=logo-1> <div class="logo d-inline-flex align-items-center" id=logo-1> <img src="/ResourcePackages/Bootstrap4/assets/dist/img/logo.svg" alt="Azienda per la mobilità" class="mr-2" title="Azienda per la mobilità" /> </div> </a> <div class="menu-wrapper"> <div class="top pl-0 pl-md-4 d-flex align-items-center justify-content-between"> 
+
+        <div class="gare-albo-fornitori-menu-alt d-none d-md-inline-flex mr-2 pr-2 border-right" id="menu-item-1_287B3530-7823-4ACD-A446-C42041AE7F55">
+            <div class="content">
+                <a href="/corporate/gare-e-albo-fornitori" title="Gare e albo fornitori" target="_self" aria-labelledby="menu-item-1_287B3530-7823-4ACD-A446-C42041AE7F55">
+                    <span class="title">
+                        Gare e albo fornitori
+                    </span>
+                </a>
+            </div>
+        </div>
+ <div class="children d-inline-flex flex-grow-1 align-items-center justify-content-end"> <div class="d-none d-lg-block"> <div class="follow-us"> <div class="d-inline-flex align-items-center"> <a href="https://www.facebook.com/AtacSpaRoma" target="_blank" alt="facebook" title="Seguici su Facebook" aria-labelledby="facebook-1"> <div id="facebook-1" class="fab fa-facebook-f"></div> </a> <a href="https://www.linkedin.com/company/atac-spa/" target="_blank" alt="linkedin" title="Seguici su LinkedIn" aria-labelledby="linkedin-1"> <div id="linkedin-1" class="fab fa-linkedin"></div> </a> <a href="https://www.instagram.com/atacroma/" target="_blank" alt="instagram" title="Seguici su Instagram" aria-labelledby="instagram-1"> <div id="instagram-1" class="fab fa-instagram"></div> </a> <a href="https://www.youtube.com/user/RomaAtac" target="_blank" alt="youtube" title="Seguici su YouTube" aria-labelledby="youtube-1"> <div id="youtube-1" class="fab fa-youtube"></div> </a> <a href="https://twitter.com/InfoAtac" target="_blank" alt="twitter" title="Seguici su X/Twitter" aria-labelledby="twitter-1"> <div id="twitter-1" class="fa-brands fa-x-twitter"></div> </a> </div> </div> </div> 
+
+
+
+
+
+
+<div class="language-selector">
+    <div class="dropdown show">
+        <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-labelledby="current-language-1">
+            <span class="current-language-flag it"></span>
+            <div id="current-language-1" class="current-language-name d-none d-lg-inline ml-1">italiano</div>
+        </a>
+
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                    <a class="item it" data-language="it" href="#" title="italiano" aria-labelledby="language-1_italiano"><div id="language-1_italiano" class="d-none">italiano</div></a>
+                    <a class="item en" data-language="en" href="#" title="English" aria-labelledby="language-1_English"><div id="language-1_English" class="d-none">English</div></a>
+        </div>
+    </div>
+</div>
+
+
+        <div class="search-menu">
+            <a href="/cerca" title="Cerca" target="_self" aria-labelledby="search-menu-1_0D95888A-4102-4191-97A6-733CAAD1E7BD">
+                <div class="d-none d-lg-inline-block mr-1" id="search-menu-1_0D95888A-4102-4191-97A6-733CAAD1E7BD">
+                    Cerca
+                </div>
+                <em class="fas fa-search" aria-hidden="true"></em>
+            </a>
+        </div>
+
+        <div class="myatac-menu">
+            <a href="/myatac" title="MyAtac" target="_blank" class="my-atac" aria-labelledby="myatac-menu-1_A0BFCBF9-6490-454E-8E17-6FF201B8D353">
+                <span class="d-none d-lg-inline pre-title">
+                    Entra in
+                </span>
+                <div class="d-none d-sm-inline " id="myatac-menu-1_A0BFCBF9-6490-454E-8E17-6FF201B8D353">
+                    MyAtac
+                </div>
+                    <em class="fas fa-user ml-1" aria-hidden="true"></em>
+            </a>
+        </div>
+
+
+
+
+
+
+    <div style="display:none;">
+        <nav id="sidebar-menu-1" class="sidebar-menu">
+            <div class="header p-2 d-flex align-items-center justify-content-between">
+                <button class="mm-close p-2" id="sidebar-menu-close-1" title="Chiudi" aria-labelledby="sidebar-menu-close-1">
+                    <em class="fas fa-times"></em>
+                </button>
+                <img src="/ResourcePackages/Bootstrap4/assets/dist/img/logo.svg" alt="Azienda per la mobilità" title="Azienda per la mobilità" />
+            </div>
+            <ul>
+        <li>
+            <a href="/pianifica-percorso" class="" target="_blank" aria-labelledby="sidebar-menu-item-1_CB0A3D22-B413-435A-8448-15C520582B3F"><div id="sidebar-menu-item-1_CB0A3D22-B413-435A-8448-15C520582B3F">Pianifica percorso</div></a>
+        </li>
+        <li>
+            <a href="/tempo-reale" class="active" target="_self" aria-labelledby="sidebar-menu-item-1_3C7E0812-4D72-466F-9608-0858A9692FA8"><div id="sidebar-menu-item-1_3C7E0812-4D72-466F-9608-0858A9692FA8">Tempo reale</div></a>
+            <ul>
+        <li>
+            <a href="/tempo-reale/lavori-programmati" class="" target="_self" aria-labelledby="sidebar-menu-item-1_96B554DC-3D6F-427C-BE7F-208D6F253C06"><div id="sidebar-menu-item-1_96B554DC-3D6F-427C-BE7F-208D6F253C06">Lavori programmati</div></a>
+        </li>
+        <li>
+            <a href="/tempo-reale/accessibilit&#224;-e-servizi" class="" target="_self" aria-labelledby="sidebar-menu-item-1_8E2D39C0-D2B4-4F17-A700-0930113E5FD8"><div id="sidebar-menu-item-1_8E2D39C0-D2B4-4F17-A700-0930113E5FD8">Accessibilit&#224; e servizi</div></a>
+        </li>
+        <li>
+            <a href="/tempo-reale/clicbus-atac" class="" target="_self" aria-labelledby="sidebar-menu-item-1_318CC709-2334-4958-984F-4E3BB5DA3190"><div id="sidebar-menu-item-1_318CC709-2334-4958-984F-4E3BB5DA3190">ClicBus Atac</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti" class="" target="_self" aria-labelledby="sidebar-menu-item-1_B3079840-1ED5-40AA-9A61-6310A383E003"><div id="sidebar-menu-item-1_B3079840-1ED5-40AA-9A61-6310A383E003">Biglietti e abbonamenti</div></a>
+            <ul>
+        <li>
+            <a href="/biglietti-e-abbonamenti/richiedi-e-ricarica-online" class="" target="_self" aria-labelledby="sidebar-menu-item-1_13DAA3BE-85B7-42FE-B7E4-49CD52788B30"><div id="sidebar-menu-item-1_13DAA3BE-85B7-42FE-B7E4-49CD52788B30">Richiedi e ricarica online</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/card" class="" target="_self" aria-labelledby="sidebar-menu-item-1_F867BE7B-CFD3-46DF-997C-A5F6A627837D"><div id="sidebar-menu-item-1_F867BE7B-CFD3-46DF-997C-A5F6A627837D">Card</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/tap-and-go" class="" target="_self" aria-labelledby="sidebar-menu-item-1_B9CEE7D4-489A-405B-AAD5-9CAC0E115F45"><div id="sidebar-menu-item-1_B9CEE7D4-489A-405B-AAD5-9CAC0E115F45">Tap &amp; Go</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/sms-and-go" class="" target="_self" aria-labelledby="sidebar-menu-item-1_CE5281AE-89F9-43FB-A94D-4C498C0DEFDF"><div id="sidebar-menu-item-1_CE5281AE-89F9-43FB-A94D-4C498C0DEFDF">sms&amp;go</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/bpi&#249;" class="" target="_self" aria-labelledby="sidebar-menu-item-1_6507B2B5-A095-4E53-973A-880507B5FB45"><div id="sidebar-menu-item-1_6507B2B5-A095-4E53-973A-880507B5FB45">Bpi&#249; – Titoli Digitali su App Partner</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/ricicli-viaggi" class="" target="_self" aria-labelledby="sidebar-menu-item-1_4F81E48A-699F-49A7-AF6C-BF8E4D7D0B72"><div id="sidebar-menu-item-1_4F81E48A-699F-49A7-AF6C-BF8E4D7D0B72">+Ricicli+Viaggi</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/under-19" class="" target="_self" aria-labelledby="sidebar-menu-item-1_946B9214-FE9D-4596-AEA4-F504E464A4CF"><div id="sidebar-menu-item-1_946B9214-FE9D-4596-AEA4-F504E464A4CF">under-19</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/app-atac-roma" class="" target="_self" aria-labelledby="sidebar-menu-item-1_35D4EE6F-B9C8-456A-B3CF-AEB81338B646"><div id="sidebar-menu-item-1_35D4EE6F-B9C8-456A-B3CF-AEB81338B646">App Atac Roma</div></a>
+            <ul>
+        <li>
+            <a href="/biglietti-e-abbonamenti/app-atac-roma/piattaforma-di-vendita-atac-termini-e-condizioni-d&#39;uso" class="" target="_self" aria-labelledby="sidebar-menu-item-1_3A933165-28DA-4E23-BF76-19AFEA9BADBC"><div id="sidebar-menu-item-1_3A933165-28DA-4E23-BF76-19AFEA9BADBC">Piattaforma di Vendita ATAC Termini e Condizioni d&#39;uso</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/app-atac-roma/modalit&#224;-di-utilizzo-del-titolo-digitale" class="" target="_self" aria-labelledby="sidebar-menu-item-1_D6287D9C-676B-4391-BA2B-42CFDAE3B53C"><div id="sidebar-menu-item-1_D6287D9C-676B-4391-BA2B-42CFDAE3B53C">Modalit&#224; di utilizzo del titolo digitale</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/app-atac-roma/regolamento-rimborsi-per-ritardi-e-ristoro-2024" class="" target="_self" aria-labelledby="sidebar-menu-item-1_808BFC1E-6FD8-461B-875F-55DADCEC1C66"><div id="sidebar-menu-item-1_808BFC1E-6FD8-461B-875F-55DADCEC1C66">Regolamento Rimborsi per ritardi e Ristoro 2024</div></a>
+            <ul>
+        <li>
+            <a href="/biglietti-e-abbonamenti/app-atac-roma/regolamento-rimborsi-per-ritardi-e-ristoro-2024/regolamento-rimborso-per-ritardi" class="" target="_self" aria-labelledby="sidebar-menu-item-1_0A7147C0-8A6F-432F-B5AF-13D4474F9B29"><div id="sidebar-menu-item-1_0A7147C0-8A6F-432F-B5AF-13D4474F9B29">Regolamento rimborso per ritardi</div></a>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/app-atac-roma/regolamento-rimborsi-per-ritardi-e-ristoro-2024/regolamento-ristoro-2024" class="" target="_self" aria-labelledby="sidebar-menu-item-1_19C6718E-9E0E-4309-8697-41BEF701573C"><div id="sidebar-menu-item-1_19C6718E-9E0E-4309-8697-41BEF701573C">Regolamento ristoro 2024</div></a>
+        </li>
+            </ul>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/biglietti-e-abbonamenti/christmas-mobility-pass-2026-2027" class="" target="_self" aria-labelledby="sidebar-menu-item-1_BF6A612C-B7F2-4F5B-B66E-DA1EBD9070D6"><div id="sidebar-menu-item-1_BF6A612C-B7F2-4F5B-B66E-DA1EBD9070D6">Christmas Mobility Pass 2026/2027</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/servizio-clienti" class="" target="_self" aria-labelledby="sidebar-menu-item-1_B4F96BD3-E300-4719-9604-34CE5C6A40F4"><div id="sidebar-menu-item-1_B4F96BD3-E300-4719-9604-34CE5C6A40F4">Servizio clienti</div></a>
+        </li>
+        <li>
+            <a href="/corporate" class="" target="_self" aria-labelledby="sidebar-menu-item-1_709AFD8B-0CEC-4512-9116-3BF9F7E655EF"><div id="sidebar-menu-item-1_709AFD8B-0CEC-4512-9116-3BF9F7E655EF">Corporate</div></a>
+            <ul>
+        <li>
+            <a href="/corporate/azienda" class="" target="_self" aria-labelledby="sidebar-menu-item-1_5B41735A-16AE-468F-B5F0-3F286A1BD816"><div id="sidebar-menu-item-1_5B41735A-16AE-468F-B5F0-3F286A1BD816">Azienda</div></a>
+            <ul>
+        <li>
+            <a href="/corporate/azienda/concordato-preventivo" class="" target="_self" aria-labelledby="sidebar-menu-item-1_10B70149-0BB6-4702-A156-18249F917C7E"><div id="sidebar-menu-item-1_10B70149-0BB6-4702-A156-18249F917C7E">Concordato preventivo</div></a>
+        </li>
+        <li>
+            <a href="/corporate/azienda/albo-fornitori-contenzioso" class="" target="_self" aria-labelledby="sidebar-menu-item-1_60640EED-E712-41E5-B031-9524FE2FABB5"><div id="sidebar-menu-item-1_60640EED-E712-41E5-B031-9524FE2FABB5">Albo fornitori contenzioso</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori" class="" target="_self" aria-labelledby="sidebar-menu-item-1_287B3530-7823-4ACD-A446-C42041AE7F55"><div id="sidebar-menu-item-1_287B3530-7823-4ACD-A446-C42041AE7F55">Gare e albo fornitori</div></a>
+            <ul>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori/avvisi-ai-fornitori" class="" target="_self" aria-labelledby="sidebar-menu-item-1_6F9DFB2E-279A-43CD-99D7-D653B7DD2CAE"><div id="sidebar-menu-item-1_6F9DFB2E-279A-43CD-99D7-D653B7DD2CAE">Avvisi ai fornitori</div></a>
+        </li>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori/nuovo-portale-acquisti-e-albo-fornitori" class="" target="_blank" aria-labelledby="sidebar-menu-item-1_BAE5C76D-A11D-4DF3-9700-C0846474C961"><div id="sidebar-menu-item-1_BAE5C76D-A11D-4DF3-9700-C0846474C961">Portale acquisti e albo fornitori</div></a>
+        </li>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori/segnalazioni-di-illeciti" class="" target="_blank" aria-labelledby="sidebar-menu-item-1_69C7C0DD-8CB3-4202-9F03-5C43A5B1A432"><div id="sidebar-menu-item-1_69C7C0DD-8CB3-4202-9F03-5C43A5B1A432">Segnalazioni di illeciti</div></a>
+        </li>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori/informativa-fornitori---albo-fornitori---gare-d&#39;appalto-e-contraenti-in-ambito-pubblicistico" class="" target="_self" aria-labelledby="sidebar-menu-item-1_48F70E12-7B9B-4D8D-A8E4-FA2452D02840"><div id="sidebar-menu-item-1_48F70E12-7B9B-4D8D-A8E4-FA2452D02840">Informativa Privacy Fornitori – Albo fornitori - Gare d&#39;appalto e Contraenti in ambito Pubblicistico</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/corporate/societ&#224;-trasparente" class="" target="_blank" aria-labelledby="sidebar-menu-item-1_9781B545-CF58-40C8-8ADC-75517F896B0E"><div id="sidebar-menu-item-1_9781B545-CF58-40C8-8ADC-75517F896B0E">Societ&#224; trasparente</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/pubblicit&#224;" class="" target="_self" aria-labelledby="sidebar-menu-item-1_49C5F2BA-374C-4A22-A9DB-2988F2F1D5E6"><div id="sidebar-menu-item-1_49C5F2BA-374C-4A22-A9DB-2988F2F1D5E6">Pubblicit&#224;</div></a>
+            <ul>
+        <li>
+            <a href="/pubblicit&#224;/pubblicit&#224;" class="" target="_self" aria-labelledby="sidebar-menu-item-1_82EA893B-D037-4ED8-9EBE-DC762CDDD389"><div id="sidebar-menu-item-1_82EA893B-D037-4ED8-9EBE-DC762CDDD389">Atac Pubblicit&#224;</div></a>
+        </li>
+        <li>
+            <a href="/pubblicit&#224;/atac-noleggi" class="" target="_self" aria-labelledby="sidebar-menu-item-1_DD17A8A8-E41C-47B4-B772-212BC14B5913"><div id="sidebar-menu-item-1_DD17A8A8-E41C-47B4-B772-212BC14B5913">Atac Cinema e Noleggi</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/media" class="" target="_self" aria-labelledby="sidebar-menu-item-1_1AD9E4FD-C3F5-4434-BA08-8E9A6240CA9E"><div id="sidebar-menu-item-1_1AD9E4FD-C3F5-4434-BA08-8E9A6240CA9E">Media</div></a>
+            <ul>
+        <li>
+            <a href="/media/comunicati-stampa" class="" target="_self" aria-labelledby="sidebar-menu-item-1_F775AEDD-D54C-42FF-B845-623C528D129A"><div id="sidebar-menu-item-1_F775AEDD-D54C-42FF-B845-623C528D129A">Comunicati stampa</div></a>
+        </li>
+        <li>
+            <a href="/media/news-e-iniziative" class="" target="_self" aria-labelledby="sidebar-menu-item-1_A697A721-1920-4BEE-BCD6-1AEB929B0D35"><div id="sidebar-menu-item-1_A697A721-1920-4BEE-BCD6-1AEB929B0D35">News e iniziative</div></a>
+        </li>
+        <li>
+            <a href="/media/pubblicazioni" class="" target="_self" aria-labelledby="sidebar-menu-item-1_FF177F07-F606-42D3-8384-B4568DD33955"><div id="sidebar-menu-item-1_FF177F07-F606-42D3-8384-B4568DD33955">Pubblicazioni</div></a>
+        </li>
+        <li>
+            <a href="/media/atacikon" class="" target="_self" aria-labelledby="sidebar-menu-item-1_485261C0-ABE5-46F0-9426-F8E522C2A76B"><div id="sidebar-menu-item-1_485261C0-ABE5-46F0-9426-F8E522C2A76B">AtacIkon</div></a>
+            <ul>
+        <li>
+            <a href="/media/atacikon/storia" class="" target="_self" aria-labelledby="sidebar-menu-item-1_8609840B-2459-4333-ACA2-DA0ED94D2489"><div id="sidebar-menu-item-1_8609840B-2459-4333-ACA2-DA0ED94D2489">Storia</div></a>
+        </li>
+        <li>
+            <a href="/media/atacikon/archivio-storico" class="" target="_self" aria-labelledby="sidebar-menu-item-1_22B1F609-7410-41C5-AEFD-A3CE085D2685"><div id="sidebar-menu-item-1_22B1F609-7410-41C5-AEFD-A3CE085D2685">Archivio storico</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/media/multimedia" class="" target="_self" aria-labelledby="sidebar-menu-item-1_406A6ED3-8986-457B-9904-AB2E84C37DD2"><div id="sidebar-menu-item-1_406A6ED3-8986-457B-9904-AB2E84C37DD2">Multimedia</div></a>
+            <ul>
+        <li>
+            <a href="/media/multimedia/foto" class="" target="_self" aria-labelledby="sidebar-menu-item-1_EE48ABC5-4AC9-4F12-BF8C-A0D2C0517DA9"><div id="sidebar-menu-item-1_EE48ABC5-4AC9-4F12-BF8C-A0D2C0517DA9">Foto</div></a>
+        </li>
+        <li>
+            <a href="/media/multimedia/video" class="" target="_self" aria-labelledby="sidebar-menu-item-1_E5AE5C8F-ABC6-48A1-B460-B25C9632445D"><div id="sidebar-menu-item-1_E5AE5C8F-ABC6-48A1-B460-B25C9632445D">Video</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/media/media-kit" class="" target="_self" aria-labelledby="sidebar-menu-item-1_78391DCD-CFE2-4C91-B730-4BC397AD6A83"><div id="sidebar-menu-item-1_78391DCD-CFE2-4C91-B730-4BC397AD6A83">Media kit</div></a>
+        </li>
+            </ul>
+        </li>
+            </ul>
+        </nav>
+        <script type="text/javascript">
+    $(document).ready(function () {
+         var menu = new MmenuLight(document.querySelector('#sidebar-menu-1'), {
+            title: 'Menu',
+            // theme: 'light',// 'dark'
+            slidingSubmenus: true,// false
+            // selected: 'Selected'
+        });
+        menu.enable('all'); // '(max-width: 900px)'
+        menu.offcanvas({
+            position: 'right',// 'right'
+            // move: true,// false
+            // blockPage: false,// false / 'modal'
+        });
+
+        //	Open the menu.
+        document.querySelector('a[href="#sidebar-menu-1"]')
+            .addEventListener('click', function(evnt) {
+                menu.open();
+                //	Don't forget to "preventDefault" and to "stopPropagation".
+                evnt.preventDefault();
+                evnt.stopPropagation();
+            });
+
+                document.querySelector('#sidebar-menu-close-1')
+            .addEventListener('click', function(evnt) {
+                menu.close();
+                //	Don't forget to "preventDefault" and to "stopPropagation".
+                evnt.preventDefault();
+                evnt.stopPropagation();
+            });
+    });
+
+        </script>
+    </div>
+    <a class="sidebar-menu-button d-inline d-lg-none" href="#sidebar-menu-1" title="menu" aria-labelledby="sidebar-menu-button-bars-1">
+        <div class="fas fa-bars" id="sidebar-menu-button-bars-1"></div>
+    </a>
+
+ </div> </div> <div class="bottom pt-3 mt-3 pl-0 pl-md-4 d-none d-lg-flex align-items-center justify-content-end"> 
+
+<nav class="top-menu">
+    <ul class="d-inline-flex">
+            <li class="">
+                <a class="item" href="/pianifica-percorso" target="_blank" aria-labelledby="top-menu-item-1_CB0A3D22-B413-435A-8448-15C520582B3F">
+                    <div class="content" id="top-menu-item-1_CB0A3D22-B413-435A-8448-15C520582B3F">
+                        <span>Pianifica percorso</span>
+                    </div>
+                </a>
+            </li>
+            <li class="active">
+                <a class="item" href="/tempo-reale" target="_self" aria-labelledby="top-menu-item-1_3C7E0812-4D72-466F-9608-0858A9692FA8">
+                    <div class="content" id="top-menu-item-1_3C7E0812-4D72-466F-9608-0858A9692FA8">
+                        <span>Tempo reale</span>
+                    </div>
+                </a>
+            </li>
+            <li class="">
+                <a class="item" href="/biglietti-e-abbonamenti" target="_self" aria-labelledby="top-menu-item-1_B3079840-1ED5-40AA-9A61-6310A383E003">
+                    <div class="content" id="top-menu-item-1_B3079840-1ED5-40AA-9A61-6310A383E003">
+                        <span>Biglietti e abbonamenti</span>
+                    </div>
+                </a>
+            </li>
+            <li class="">
+                <a class="item" href="/servizio-clienti" target="_self" aria-labelledby="top-menu-item-1_B4F96BD3-E300-4719-9604-34CE5C6A40F4">
+                    <div class="content" id="top-menu-item-1_B4F96BD3-E300-4719-9604-34CE5C6A40F4">
+                        <span>Servizio clienti</span>
+                    </div>
+                </a>
+            </li>
+    </ul>
+</nav>
+
+
+
+
+<div style="display:none;">
+    <nav id="sidebar-menu-2" class="sidebar-menu">
+        <div class="header p-2 d-flex align-items-center justify-content-between">
+            <button class="mm-close p-2" id="sidebar-menu-close-2" title="Chiudi" aria-labelledby="sidebar-menu-close-2">
+                <em class="fas fa-times"></em>
+            </button>
+            <img src="/ResourcePackages/Bootstrap4/assets/dist/img/logo.svg" alt="Azienda per la mobilità" title="Azienda per la mobilità" />
+        </div>
+        <ul>
+        <li>
+            <a href="/corporate" class="" target="_self" aria-labelledby="sidebar-menu-item-2_709AFD8B-0CEC-4512-9116-3BF9F7E655EF"><div id="sidebar-menu-item-2_709AFD8B-0CEC-4512-9116-3BF9F7E655EF">Corporate</div></a>
+            <ul>
+        <li>
+            <a href="/corporate/azienda" class="" target="_self" aria-labelledby="sidebar-menu-item-2_5B41735A-16AE-468F-B5F0-3F286A1BD816"><div id="sidebar-menu-item-2_5B41735A-16AE-468F-B5F0-3F286A1BD816">Azienda</div></a>
+            <ul>
+        <li>
+            <a href="/corporate/azienda/concordato-preventivo" class="" target="_self" aria-labelledby="sidebar-menu-item-2_10B70149-0BB6-4702-A156-18249F917C7E"><div id="sidebar-menu-item-2_10B70149-0BB6-4702-A156-18249F917C7E">Concordato preventivo</div></a>
+        </li>
+        <li>
+            <a href="/corporate/azienda/albo-fornitori-contenzioso" class="" target="_self" aria-labelledby="sidebar-menu-item-2_60640EED-E712-41E5-B031-9524FE2FABB5"><div id="sidebar-menu-item-2_60640EED-E712-41E5-B031-9524FE2FABB5">Albo fornitori contenzioso</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori" class="" target="_self" aria-labelledby="sidebar-menu-item-2_287B3530-7823-4ACD-A446-C42041AE7F55"><div id="sidebar-menu-item-2_287B3530-7823-4ACD-A446-C42041AE7F55">Gare e albo fornitori</div></a>
+            <ul>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori/avvisi-ai-fornitori" class="" target="_self" aria-labelledby="sidebar-menu-item-2_6F9DFB2E-279A-43CD-99D7-D653B7DD2CAE"><div id="sidebar-menu-item-2_6F9DFB2E-279A-43CD-99D7-D653B7DD2CAE">Avvisi ai fornitori</div></a>
+        </li>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori/nuovo-portale-acquisti-e-albo-fornitori" class="" target="_blank" aria-labelledby="sidebar-menu-item-2_BAE5C76D-A11D-4DF3-9700-C0846474C961"><div id="sidebar-menu-item-2_BAE5C76D-A11D-4DF3-9700-C0846474C961">Portale acquisti e albo fornitori</div></a>
+        </li>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori/segnalazioni-di-illeciti" class="" target="_blank" aria-labelledby="sidebar-menu-item-2_69C7C0DD-8CB3-4202-9F03-5C43A5B1A432"><div id="sidebar-menu-item-2_69C7C0DD-8CB3-4202-9F03-5C43A5B1A432">Segnalazioni di illeciti</div></a>
+        </li>
+        <li>
+            <a href="/corporate/gare-e-albo-fornitori/informativa-fornitori---albo-fornitori---gare-d&#39;appalto-e-contraenti-in-ambito-pubblicistico" class="" target="_self" aria-labelledby="sidebar-menu-item-2_48F70E12-7B9B-4D8D-A8E4-FA2452D02840"><div id="sidebar-menu-item-2_48F70E12-7B9B-4D8D-A8E4-FA2452D02840">Informativa Privacy Fornitori – Albo fornitori - Gare d&#39;appalto e Contraenti in ambito Pubblicistico</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/corporate/societ&#224;-trasparente" class="" target="_blank" aria-labelledby="sidebar-menu-item-2_9781B545-CF58-40C8-8ADC-75517F896B0E"><div id="sidebar-menu-item-2_9781B545-CF58-40C8-8ADC-75517F896B0E">Societ&#224; trasparente</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/pubblicit&#224;" class="" target="_self" aria-labelledby="sidebar-menu-item-2_49C5F2BA-374C-4A22-A9DB-2988F2F1D5E6"><div id="sidebar-menu-item-2_49C5F2BA-374C-4A22-A9DB-2988F2F1D5E6">Pubblicit&#224;</div></a>
+            <ul>
+        <li>
+            <a href="/pubblicit&#224;/pubblicit&#224;" class="" target="_self" aria-labelledby="sidebar-menu-item-2_82EA893B-D037-4ED8-9EBE-DC762CDDD389"><div id="sidebar-menu-item-2_82EA893B-D037-4ED8-9EBE-DC762CDDD389">Atac Pubblicit&#224;</div></a>
+        </li>
+        <li>
+            <a href="/pubblicit&#224;/atac-noleggi" class="" target="_self" aria-labelledby="sidebar-menu-item-2_DD17A8A8-E41C-47B4-B772-212BC14B5913"><div id="sidebar-menu-item-2_DD17A8A8-E41C-47B4-B772-212BC14B5913">Atac Cinema e Noleggi</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/media" class="" target="_self" aria-labelledby="sidebar-menu-item-2_1AD9E4FD-C3F5-4434-BA08-8E9A6240CA9E"><div id="sidebar-menu-item-2_1AD9E4FD-C3F5-4434-BA08-8E9A6240CA9E">Media</div></a>
+            <ul>
+        <li>
+            <a href="/media/comunicati-stampa" class="" target="_self" aria-labelledby="sidebar-menu-item-2_F775AEDD-D54C-42FF-B845-623C528D129A"><div id="sidebar-menu-item-2_F775AEDD-D54C-42FF-B845-623C528D129A">Comunicati stampa</div></a>
+        </li>
+        <li>
+            <a href="/media/news-e-iniziative" class="" target="_self" aria-labelledby="sidebar-menu-item-2_A697A721-1920-4BEE-BCD6-1AEB929B0D35"><div id="sidebar-menu-item-2_A697A721-1920-4BEE-BCD6-1AEB929B0D35">News e iniziative</div></a>
+        </li>
+        <li>
+            <a href="/media/pubblicazioni" class="" target="_self" aria-labelledby="sidebar-menu-item-2_FF177F07-F606-42D3-8384-B4568DD33955"><div id="sidebar-menu-item-2_FF177F07-F606-42D3-8384-B4568DD33955">Pubblicazioni</div></a>
+        </li>
+        <li>
+            <a href="/media/atacikon" class="" target="_self" aria-labelledby="sidebar-menu-item-2_485261C0-ABE5-46F0-9426-F8E522C2A76B"><div id="sidebar-menu-item-2_485261C0-ABE5-46F0-9426-F8E522C2A76B">AtacIkon</div></a>
+            <ul>
+        <li>
+            <a href="/media/atacikon/storia" class="" target="_self" aria-labelledby="sidebar-menu-item-2_8609840B-2459-4333-ACA2-DA0ED94D2489"><div id="sidebar-menu-item-2_8609840B-2459-4333-ACA2-DA0ED94D2489">Storia</div></a>
+        </li>
+        <li>
+            <a href="/media/atacikon/archivio-storico" class="" target="_self" aria-labelledby="sidebar-menu-item-2_22B1F609-7410-41C5-AEFD-A3CE085D2685"><div id="sidebar-menu-item-2_22B1F609-7410-41C5-AEFD-A3CE085D2685">Archivio storico</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/media/multimedia" class="" target="_self" aria-labelledby="sidebar-menu-item-2_406A6ED3-8986-457B-9904-AB2E84C37DD2"><div id="sidebar-menu-item-2_406A6ED3-8986-457B-9904-AB2E84C37DD2">Multimedia</div></a>
+            <ul>
+        <li>
+            <a href="/media/multimedia/foto" class="" target="_self" aria-labelledby="sidebar-menu-item-2_EE48ABC5-4AC9-4F12-BF8C-A0D2C0517DA9"><div id="sidebar-menu-item-2_EE48ABC5-4AC9-4F12-BF8C-A0D2C0517DA9">Foto</div></a>
+        </li>
+        <li>
+            <a href="/media/multimedia/video" class="" target="_self" aria-labelledby="sidebar-menu-item-2_E5AE5C8F-ABC6-48A1-B460-B25C9632445D"><div id="sidebar-menu-item-2_E5AE5C8F-ABC6-48A1-B460-B25C9632445D">Video</div></a>
+        </li>
+            </ul>
+        </li>
+        <li>
+            <a href="/media/media-kit" class="" target="_self" aria-labelledby="sidebar-menu-item-2_78391DCD-CFE2-4C91-B730-4BC397AD6A83"><div id="sidebar-menu-item-2_78391DCD-CFE2-4C91-B730-4BC397AD6A83">Media kit</div></a>
+        </li>
+            </ul>
+        </li>
+        </ul>
+    </nav>
+    <script type="text/javascript">
+    $(document).ready(function () {
+         var menu = new MmenuLight(document.querySelector('#sidebar-menu-2'), {
+            title: 'Menu',
+            // theme: 'light',// 'dark'
+            slidingSubmenus: true,// false
+            // selected: 'Selected'
+        });
+        menu.enable('all'); // '(max-width: 900px)'
+        menu.offcanvas({
+            position: 'right',// 'right'
+            // move: true,// false
+            // blockPage: false,// false / 'modal'
+        });
+
+        //	Open the menu.
+        document.querySelector('a[href="#sidebar-menu-2"]')
+            .addEventListener('click', function(evnt) {
+                menu.open();
+                //	Don't forget to "preventDefault" and to "stopPropagation".
+                evnt.preventDefault();
+                evnt.stopPropagation();
+            });
+
+                document.querySelector('#sidebar-menu-close-2')
+            .addEventListener('click', function(evnt) {
+                menu.close();
+                //	Don't forget to "preventDefault" and to "stopPropagation".
+                evnt.preventDefault();
+                evnt.stopPropagation();
+            });
+    });
+
+    </script>
+</div>
+
+<a class="sidebar-menu-button" href="#sidebar-menu-2" title="menu" aria-labelledby="sidebar-menu-button-bars-2">
+    <div class="fas fa-bars" id="sidebar-menu-button-bars-2"></div>
+</a>
+
+ </div> </div> </div> </div> </div> </div> </div> </section> <main class="section main"> 
+
+
+
+
+
+
+
+<div class="breadcrumb-atac py-1 my-2">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex align-items-center">
+                    <span class="label mr-2">Ti trovi in:</span>
+                    <nav aria-label="Percorso completo alla pagina corrente">
+                        <ol class="sf-breadscrumb breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/" aria-labelledby="breadcrumb-atac-item-1_0"><div class="d-inline" id="breadcrumb-atac-item-1_0">Home</div></a></li>
+                                    <li class="breadcrumb-item active" aria-current="page"><a href="/tempo-reale" aria-labelledby="breadcrumb-atac-item-1_1"><div class="d-inline" id="breadcrumb-atac-item-1_1">Tempo reale</div></a></li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <div class="container"> <div class="row"> <div class="col-12 col-lg-9"> <div class="section-content"> <div class="page-header mb-4 d-flex flex-column flex-md-row justify-content-md-between align-items-md-start"> <div class="title mb-2"> <h1 id="page-title-1">Tempo reale</h1> <img class="ribbon" src="/ResourcePackages/Bootstrap4/assets/dist/img/logo-gray.svg" alt="Atac" /> </div> <div id="print-and-share-1" class="print-and-share d-flex flex-md-column align-items-md-end justify-content-between"> <a href="javascript:window.print();" class="item mb-2 d-inline-flex align-items-center" title="Stampa" aria-labelledby="print-and-share-print-1"> <div class="text" id="print-and-share-print-1">Stampa</div> <em class="fas fa-print ml-2"></em> </a> <div class="d-flex align-items-center mb-2" data-show-items> <div class="share-items" style="display:none;"> <div class="d-inline-flex align-items-center"> <a target="_blank" aria-labelledby="print-and-share-facebook-1" href="https://www.facebook.com/sharer/sharer.php?u=https://www.atac.roma.it/tempo-reale/accessibilit%C3%A0-stazioni-metroferroviarie" class="item" title="Condividi su Facebook"> <div class="fab fa-facebook-f mr-2" id="print-and-share-facebook-1"></div> </a> <a target="_blank" aria-labelledby="print-and-share-twitter-1" href="https://twitter.com/intent/tweet?url=https://www.atac.roma.it/tempo-reale/accessibilit%C3%A0-stazioni-metroferroviarie" class="item" title="Condividi su X/Twitter"> <div class="fa-brands fa-x-twitter mr-2" id="print-and-share-twitter-1"></div> </a> <a target="_blank" aria-labelledby="print-and-share-linkedin-1" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.atac.roma.it/tempo-reale/accessibilit%C3%A0-stazioni-metroferroviarie" class="item" title="Condividi su LinkedIn"> <div class="fab fa-linkedin-in" id="print-and-share-linkedin-1"></div> </a> </div> </div> <a href="javascript:void(0);" class="item d-inline-flex align-items-center" aria-labelledby="print-and-share-share-1" data-show-items-btn title="Condividi"> <div class="text" id="print-and-share-share-1">Condividi</div><em class="fas fa-share-alt ml-2"></em> </a> </div> </div> <script type="text/javascript">
+    $('#print-and-share-1 *[data-show-items-btn]').click(function () {
+        $(this).parent().toggleClass("show-items");
+    });
+</script> </div> <script type="text/javascript">
+    var title = $('head title');
+    if (title[0]) {
+        $("#page-title-1").html(title[0].text);
+    }
+</script> 
+
+<div class="news-detail">
+    
+    <div class="content"><br /><p><br /></p><div align="center"><table style="width:844.002px;height:4231px;"><colgroup><col /><col /><col /><col /></colgroup><thead><tr style="height:24px;"><th>LINEA </th><th data-role="resizable" style="width:175.734px;">STAZIONI </th><th style="width:341.391px;" data-role="resizable">STATO DELL&rsquo;ACCESSIBILITA&rsquo;   </th><th style="width:273.993px;">STATO DEI SERVIZI DI STAZIONE   </th></tr></thead><tbody><tr style="height:42px;"><td colspan="4"><h4 align="center"><strong>LINEA A</strong></h4></td></tr><tr style="height:72px;"><td colspan="4"><strong>IN RILIEVO</strong> - nelle stazioni: Battistini, Ottaviano, Lepanto, Flaminio, Ponte Lungo, Furio Camillo, Colli Albani,   Arco di Travertino, Porta Furba, Numidio Quadrato, Lucio Sestio, Giulio Agricola, Subaugusta,&nbsp; Cinecitt&agrave; e&nbsp; Anagnina, &egrave; possibile ricevere   l'assistenza per le prenotazioni a ridotta mobilit&agrave; utilizzando il <a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable="">link</a> </td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">BATTISTINI</td><td style="width:341.391px;"><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a>Accessibile&nbsp;&nbsp;su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui</a></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">CORNELIA </td><td style="width:341.391px;">Accessibile<br /></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">BALDO DEGLI UBALDI   </td><td style="width:341.391px;">Accessibile&nbsp;<!--EndFragment--><br /></td><td style="width:273.993px;">Chiuso accesso lato piazza Irnerio</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">VALLE AURELIA   </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;"><strong>Biglietteria</strong> chiusa nei giorni 5 e 6 dicembre</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">CIPRO </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;">Chiuso accesso lato tunnel uscita via Cipro/via Giulio 25</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">OTTAVIANO&nbsp;</td><td style="width:341.391px;"><p>Accessibile su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui</a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a></p></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">LEPANTO </td><td style="width:341.391px;">Temporaneamente accessibile solo in direzione Battistini</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">FLAMINIO </td><td style="width:341.391px;"><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a>Accessibile su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui&nbsp;</a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><br /></td><td style="width:273.993px;"><br /></td></tr><tr style="height:48px;"><td>LINEA A   </td><td style="width:175.734px;">SPAGNA </td><td style="width:341.391px;">La stazione non &egrave; dotata di sistemi di   accessibilit&agrave;   </td><td style="width:273.993px;"><p>&nbsp;</p><p>&nbsp;</p></td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">BARBERINI </td><td style="width:341.391px;">La stazione non &egrave; dotata di sistemi di   accessibilit&agrave;   </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">REPUBBLICA </td><td style="width:341.391px;">La stazione non &egrave; dotata di sistemi di   accessibilit&agrave;   </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:139px;"><td>LINEA A   </td><td style="width:175.734px;">TERMINI </td><td style="width:341.391px;">Atrio metro A - ascensore direzione   Laurentina non disponibile.&nbsp; <br />Disponibile percorso alternativo accessibile atrio&lt;-&gt;banchina linea B   direzione Rebibbia/Ionio &lt;-&gt; ascensore sottopasso per cambio banchina   </td><td style="width:273.993px;">Chiusa accesso lato via Giolitti</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">VITTORIO EMANUELE   </td><td style="width:341.391px;">La stazione non &egrave; dotata di sistemi di   accessibilit&agrave;   </td><td style="width:273.993px;">Chiuso acceso via Carlo Alberto lato piazza Vittorio Emanuele II/via Napoleone III</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">MANZONI</td><td style="width:341.391px;">Accessibile<br /></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">SAN GIOVANNI   </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;">Chiuso accesso tra metro A e metro C e chiuso accesso via Appia Nuova (lato civici pari)</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">RE DI ROMA   </td><td style="width:341.391px;">Temporaneamente non accessibile   </td><td style="width:273.993px;">Chiuso accesso lato via Cerveteri civici dispari</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">PONTE LUNGO&nbsp;</td><td style="width:341.391px;"><p>Accessibile su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui&nbsp;</a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><br /></p></td><td style="width:273.993px;"><br /></td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">FURIO CAMILLO   </td><td style="width:341.391px;">Accessibile su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui&nbsp;</a>&nbsp;<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">COLLI ALBANI&nbsp;</td><td style="width:341.391px;">Accessibile su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui&nbsp;</a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a></td><td style="width:273.993px;">Chiuso accesso lato largo Colli Albani (lato civici pari)</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">ARCO DI TRAVERTINO</td><td style="width:341.391px;"><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a>Accessibile su prenotazione. <a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable="">Info qui</a></td><td style="width:273.993px;">Parcheggio chiuso per lavori   </td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">PORTA FURBA   </td><td style="width:341.391px;">Accessibile su prenotazione. <a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable="">Info qui</a> </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">NUMIDIO QUADRATO   </td><td style="width:341.391px;">Accessibile su prenotazione. <a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable="">Info qui</a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">LUCIO SESTIO   </td><td style="width:341.391px;">Accessibile su prenotazione. <a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable="">Info qui</a> </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">GIULIO AGRICOLA   </td><td style="width:341.391px;">Accessibile su prenotazione. <a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable="">Info qui</a> </td><td style="width:273.993px;">Chiuso accesso lato viale Marco   Fulvio Nobiliore (civici dispari)   </td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">SUBAUGUSTA </td><td style="width:341.391px;">Accessibile su prenotazione. <a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable="">Info qui</a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a><br /></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">CINECITTA&rsquo; </td><td style="width:341.391px;">Accessibile su prenotazione. <a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable="">Info qui</a><br /></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA A   </td><td style="width:175.734px;">ANAGNINA </td><td style="width:341.391px;">Temporaneamente accessibile solo in direzione arrivi</td><td style="width:273.993px;"><p>Parcheggio Anagnina A chiuso per lavori</p><p>&nbsp;</p></td></tr><tr style="height:42px;"><td colspan="4"><h4><strong>LINEA B</strong></h4></td></tr><tr style="height:50px;"><td colspan="4"><strong>IN RILIEVO</strong> - nelle stazioni: Santa Maria del   Soccorso, Pietralata, Cavour, Colosseo e Circo Massimo &egrave; possibile   prenotare l'assistenza per i passeggeri a ridotta mobilit&agrave; utilizzando il <a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable="">link</a> </td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">REBIBBIA </td><td style="width:341.391px;"><p>Accessibile</p></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">PONTE MAMMOLO   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">SANTA MARIA DEL SOCCORSO   </td><td style="width:341.391px;"><p>Accessibile su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui</a><br /></p></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">PIETRALATA </td><td style="width:341.391px;">Accessibile&nbsp;&nbsp;su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui</a></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">MONTI TIBURTINI   </td><td style="width:341.391px;"><p>Accessibile</p></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">QUINTILIANI </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">TIBURTINA </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">BOLOGNA </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">POLICLINICO&nbsp;</td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">CASTRO PRETORIO   </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:116px;"><td>LINEA B   </td><td style="width:175.734px;">TERMINI </td><td style="width:341.391px;">Ascensore esterno per Piazza dei   Cinquecento, non disponibile, la stazione resta accessibile utilizzando   l'ascensore esterno dal lato direzione Rebibbia/Ionio e spostandosi tramite   gli ascensori interni.   </td><td style="width:273.993px;"><p>Chiuso accesso lato stazione FS Termini direzione Laurentina (cancello d'uscita interno)</p><p>&nbsp;</p></td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">CAVOUR </td><td style="width:341.391px;">Accessibile su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui</a> </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">COLOSSEO</td><td style="width:341.391px;"><p>Accessibile su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui</a></p></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">CIRCO MASSIMO   </td><td style="width:341.391px;">Accessibile&nbsp;su prenotazione.<a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""> Info qui</a><a href="https://www.atac.roma.it/utility/servizi-accessibili/avvisi-alla-clientela/2023/01/17/servizio-prenotazione-servoscala-metro-a" data-sf-ec-immutable=""></a></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">PIRAMIDE </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;"><br /></td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">GARBATELLA </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">BASILICA SAN PAOLO   </td><td style="width:341.391px;"><p>Accessibile</p></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">MARCONI </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">EUR MAGLIANA   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">EUR PALASPORT   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">EUR FERMI   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B   </td><td style="width:175.734px;">LAURENTINA</td><td style="width:341.391px;">Accessibile<br /></td><td style="width:273.993px;"><br /></td></tr><tr style="height:42px;"><td colspan="4"><h4><strong>LINEA B1</strong></h4></td></tr><tr style="height:49px;"><td>LINEA B1   </td><td style="width:175.734px;">IONIO </td><td style="width:341.391px;">Accessibile<br /></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B1   </td><td style="width:175.734px;">CONCA D&rsquo;ORO&nbsp;</td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B1   </td><td style="width:175.734px;">LIBIA </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA B1   </td><td style="width:175.734px;">S.AGNESE &ndash; ANNIBALIANO   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:42px;"><td colspan="4"><h4><strong>LINEA C</strong></h4></td></tr><tr style="height:26px;"><td colspan="4">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">COLOSSEO (MC)   </td><td style="width:341.391px;"><p>Accessibile</p><p><strong></strong><strong></strong></p></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">PORTA METRONIA   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">S. GIOVANNI /MC)   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;"><p>&nbsp;</p><p>&nbsp;</p></td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">LODI&nbsp;</td><td style="width:341.391px;">Temporaneamente non accessibile </td><td style="width:273.993px;">Chiuso accesso lato via La Spezia</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">PIGNETO </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">MALATESTA </td><td style="width:341.391px;"><p>Accessibile</p></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">TEANO&nbsp;</td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">GARDENIE </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">MIRTI </td><td style="width:341.391px;">Temporaneamente non accessibile   </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">PARCO DI CENTOCELLE   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">ALESSANDRINO </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">TORRE SPACCATA   </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">TORRE MAURA   </td><td style="width:341.391px;">Temporaneamente non accessibile   </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">GIARDINETTI </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">TORRENOVA&nbsp;</td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">TORRE ANGELA   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">TORRE GAIA   </td><td style="width:341.391px;">Temporaneamente non accessibile</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">GROTTE CELONI   </td><td style="width:341.391px;">Temporaneamente non accessibile</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">DUE LEONI/FONTANA CANDIDA   </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">BORGHESIANA </td><td style="width:341.391px;">Accessibile</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">BOLOGNETTA </td><td style="width:341.391px;">Accessibile<br /></td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">FINOCCHIO&nbsp;</td><td style="width:341.391px;">Accessibile&nbsp;</td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">GRANITI </td><td style="width:341.391px;">Accessibile </td><td style="width:273.993px;">&nbsp;</td></tr><tr style="height:49px;"><td>LINEA C   </td><td style="width:175.734px;">MONTE COMPATRI/PANTANO   </td><td style="width:341.391px;">Accessibile<br /></td><td style="width:273.993px;"><br /></td></tr></tbody></table><p>&nbsp;</p></div><p><br /></p></div>
+</div>
+<div >
+    <div ><div id="tweet"><a class="twitter-timeline" data-width="400" data-height="600" data-theme="light" data-link-color="#2B7BB9" href="https://twitter.com/InfoAtac?ref_src=twsrc%5Etfw">Tweets by InfoAtac</a> </div></div>    
+</div>
+
+ </div> </div> <div class="col-12 col-lg-3"> <div class="section-content"> 
+
+
+
+
+
+
+<div >
+    <div ><div class="side-menu mb-4"><div class="title mb-2 pb-2"><a href="/tempo-reale" aria-labelledby="site-menu-parent-item-1" data-sf-ec-immutable=""><div id="site-menu-parent-item-1">Tempo reale</div></a>
+ </div><ul class="items list-unstyled"><li class="p-2 item"><div class="d-flex align-items-center justify-content-between"><a href="/tempo-reale/lavori-programmati" target="_self" aria-labelledby="site-menu-item-1_96B554DC-3D6F-427C-BE7F-208D6F253C06" data-sf-ec-immutable=""><div id="site-menu-item-1_96B554DC-3D6F-427C-BE7F-208D6F253C06">Lavori programmati</div></a>
+ </div></li><li class="p-2 item "><div class="d-flex align-items-center justify-content-between"><a href="/tempo-reale/accessibilità-e-servizi" target="_self" aria-labelledby="site-menu-item-1_8E2D39C0-D2B4-4F17-A700-0930113E5FD8" data-sf-ec-immutable=""><div id="site-menu-item-1_8E2D39C0-D2B4-4F17-A700-0930113E5FD8">Accessibilit&agrave; e servizi</div></a>
+ </div></li><li class="p-2 item "><div class="d-flex align-items-center justify-content-between"><a href="/tempo-reale/clicbus-atac" target="_self" aria-labelledby="site-menu-item-1_318CC709-2334-4958-984F-4E3BB5DA3190" data-sf-ec-immutable=""><div id="site-menu-item-1_318CC709-2334-4958-984F-4E3BB5DA3190">ClicBus Atac</div></a>
+ </div></li></ul></div></div>    
+</div><!-- HIDDEN DETAIL PAGE-->
+<nav class="utility-menu pb-4">
+    <div class="row">
+        <div class="col-12">
+            <span class="head-title" role="heading" aria-level="2">Utility</span>
+        </div>
+    </div>
+    <div class="row">
+            <div class="box col-6">
+                <a href="/utility/atac-sosta" target="_self">
+                    <div class="content">
+                            <img class="image" src="/images/default-source/default-album/icone-utility/atac_sosta.png?sfvrsn=753fd9b5_4" alt="atac_sosta" />
+                        <div class="title d-flex align-items-center justify-content-center">Atac Sosta</div>
+                    </div>
+                </a>
+            </div>
+            <div class="box col-6">
+                <a href="/utility/mappe" target="_self">
+                    <div class="content">
+                            <img class="image" src="/images/default-source/default-album/icone-utility/mappe.png?sfvrsn=3e09c73b_4" alt="mappe" />
+                        <div class="title d-flex align-items-center justify-content-center">Mappe</div>
+                    </div>
+                </a>
+            </div>
+            <div class="box col-6">
+                <a href="/utility/canali-di-vendita" target="_self">
+                    <div class="content">
+                            <img class="image" src="/images/default-source/default-album/icone-utility/canali-di-vendita.png?sfvrsn=b30a339b_4" alt="canali di vendita" />
+                        <div class="title d-flex align-items-center justify-content-center">Canali di vendita</div>
+                    </div>
+                </a>
+            </div>
+            <div class="box col-6">
+                <a href="/utility/pago-multe" target="_self">
+                    <div class="content">
+                            <img class="image" src="/images/default-source/default-album/icone-utility/pagomulte.png?sfvrsn=ccbb26e8_8" alt="Pagomulte" />
+                        <div class="title d-flex align-items-center justify-content-center">PagoMulte</div>
+                    </div>
+                </a>
+            </div>
+            <div class="box col-6">
+                <a href="/utility/servizi-accessibili" target="_self">
+                    <div class="content">
+                            <img class="image" src="/images/default-source/default-album/icone-utility/servizi_accessibili_2.png?sfvrsn=39dd4165_6" alt="servizi_accessibili_2" />
+                        <div class="title d-flex align-items-center justify-content-center">Servizi accessibili</div>
+                    </div>
+                </a>
+            </div>
+            <div class="box col-6">
+                <a href="/utility/atac-vantaggi" target="_blank">
+                    <div class="content">
+                            <img class="image" src="/images/default-source/default-album/icone-utility/atac-vantaggi.png?sfvrsn=ce50fb52_8" alt="atac vantaggi" />
+                        <div class="title d-flex align-items-center justify-content-center">Atac vantaggi</div>
+                    </div>
+                </a>
+            </div>
+    </div>
+</nav> </div> </div> </div> </div> 
+<div id="ContentplaceholderMainFullWidth_TFCBF4B62022_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Container">
+
+
+
+
+
+
+<div class="news-list home pb-4">
+    <div class="row">
+        <div class="col-12">
+                <a href="/media/news-e-iniziative">
+                    <div role="heading" aria-level="2" class="head-title">News</div>
+                </a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="splide" id="carousel-1">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                            <li class="splide__slide">
+
+                                <div class="item">
+                                    <div class="image" style="background-image: url(/images/default-source/academy/03_1522_violenza-donne.png?sfvrsn=79a1de57_1); background-size: cover;"></div>
+
+                                    <div class="content">
+
+                                        <a href="https://www.atac.roma.it/media/news-e-iniziative/2026/11/24/roma-e-atac-contro-la-violenza-sulle-donne" class="title" title="Roma e ATAC contro la violenza sulle donne" aria-labelledby="news-list-item-1_Roma e ATAC contro la violenza sulle donne">
+                                            <div id="news-list-item-1_Roma e ATAC contro la violenza sulle donne">
+                                                Roma e ATAC contro la violenza sulle donne
+                                            </div>
+                                        </a>
+                                        <div class="abstract" title="Campagna di sensibilizzazione nella Giornata internazionale per l’eliminazione della violenza contro le donne">
+                                            Campagna di sensibilizzazione nella Giornata internazionale per l’eliminazione...
+                                        </div>
+                                        <div class="read-more">
+                                            <a href="https://www.atac.roma.it/media/news-e-iniziative/2026/11/24/roma-e-atac-contro-la-violenza-sulle-donne" aria-labelledby="news-list-item-1_Roma e ATAC contro la violenza sulle donne">Continua</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="splide__slide">
+
+                                <div class="item">
+                                    <div class="image" style="background-image: url(/images/default-source/academy/img-20261110-wa0000.jpg?sfvrsn=3737f49e_1); background-size: cover;"></div>
+
+                                    <div class="content">
+
+                                        <a href="https://www.atac.roma.it/media/news-e-iniziative/2026/11/10/atac-verso-la-completa-dematerializzazione--nuove-card-ricaricabili-per-viaggiare" class="title" title="ATAC verso la completa dematerializzazione: nuove card ricaricabili per viaggiare" aria-labelledby="news-list-item-1_ATAC verso la completa dematerializzazione: nuove card ricaricabili per viaggiare">
+                                            <div id="news-list-item-1_ATAC verso la completa dematerializzazione: nuove card ricaricabili per viaggiare">
+                                                ATAC verso la completa dematerializzazione: nuove card ricaricabili per viaggiare
+                                            </div>
+                                        </a>
+                                        <div class="abstract" title="Le nuove card sono acquistabili nelle biglietterie di Lepanto, Ottaviano e Conca D’Oro">
+                                            Le nuove card sono acquistabili nelle biglietterie di Lepanto, Ottaviano e Conca...
+                                        </div>
+                                        <div class="read-more">
+                                            <a href="https://www.atac.roma.it/media/news-e-iniziative/2026/11/10/atac-verso-la-completa-dematerializzazione--nuove-card-ricaricabili-per-viaggiare" aria-labelledby="news-list-item-1_ATAC verso la completa dematerializzazione: nuove card ricaricabili per viaggiare">Continua</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="splide__slide">
+
+                                <div class="item">
+                                    <div class="image" style="background-image: url(/images/default-source/academy/img-20261106-wa0002.jpg?sfvrsn=c714f323_1); background-size: cover;"></div>
+
+                                    <div class="content">
+
+                                        <a href="https://www.atac.roma.it/media/news-e-iniziative/2026/11/06/atac--metro-a--un--albero-delle-identit&#224;--arricchisce-il-restyling-della-stazione-lepanto" class="title" title="ATAC, metro A: un “Albero delle identità” arricchisce il restyling della stazione Lepanto" aria-labelledby="news-list-item-1_ATAC, metro A: un “Albero delle identit&#224;” arricchisce il restyling della stazione Lepanto">
+                                            <div id="news-list-item-1_ATAC, metro A: un “Albero delle identit&#224;” arricchisce il restyling della stazione Lepanto">
+                                                ATAC, metro A: un “Albero delle identità” arricchisce il restyling della stazione Lepanto
+                                            </div>
+                                        </a>
+                                        <div class="abstract" title="Riqualificate 6 stazioni metro A, saranno 27 entro i primi mesi del 2028">
+                                            Riqualificate 6 stazioni metro A, saranno 27 entro i primi mesi del 2028
+                                        </div>
+                                        <div class="read-more">
+                                            <a href="https://www.atac.roma.it/media/news-e-iniziative/2026/11/06/atac--metro-a--un--albero-delle-identit&#224;--arricchisce-il-restyling-della-stazione-lepanto" aria-labelledby="news-list-item-1_ATAC, metro A: un “Albero delle identit&#224;” arricchisce il restyling della stazione Lepanto">Continua</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="splide__slide">
+
+                                <div class="item">
+                                    <div class="image" style="background-image: url(/images/default-source/news-e-iniziative/tram/03_urbos_img_0533_250x125.png?sfvrsn=5a70ce8a_3); background-size: cover;"></div>
+
+                                    <div class="content">
+
+                                        <a href="https://www.atac.roma.it/media/news-e-iniziative/2026/07/31/atac--via-ai-lavori-per-adeguare-le-rete-all-arrivo-dei-nuovi-tram-urbos" class="title" title="ATAC, via ai lavori per adeguare le rete all’arrivo dei nuovi tram Urbos" aria-labelledby="news-list-item-1_ATAC, via ai lavori per adeguare le rete all’arrivo dei nuovi tram Urbos">
+                                            <div id="news-list-item-1_ATAC, via ai lavori per adeguare le rete all’arrivo dei nuovi tram Urbos">
+                                                ATAC, via ai lavori per adeguare le rete all’arrivo dei nuovi tram Urbos
+                                            </div>
+                                        </a>
+                                        <div class="abstract" title="Interventi su sottostazioni e binari. Le linee tram si svolgeranno con bus">
+                                            Interventi su sottostazioni e binari. Le linee tram si svolgeranno con bus
+                                        </div>
+                                        <div class="read-more">
+                                            <a href="https://www.atac.roma.it/media/news-e-iniziative/2026/07/31/atac--via-ai-lavori-per-adeguare-le-rete-all-arrivo-dei-nuovi-tram-urbos" aria-labelledby="news-list-item-1_ATAC, via ai lavori per adeguare le rete all’arrivo dei nuovi tram Urbos">Continua</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+             var splide = new Splide('#carousel-1',
+                   {
+                       arrows: false,
+                       pagination:false,
+                       keyboard: true,
+                       rewind: true,
+                       autoplay: true,
+                       interval: 10000,
+                       gap: 30,
+                       perPage: 3,
+                       breakpoints: {
+                           992: {
+                               perPage: 1,
+                               pagination: true,
+
+                           },
+                       },
+                       i18n: {
+                           slideX: 'Vai alla slide %s',
+                           pageX: 'Vai alla pagina %s'
+                       }
+                   });
+            splide.mount();
+    });
+    </script>
+</div>
+
+
+</div>
+ </main> <footer class="section footer mt-4"> <div class="top py-2"> <div class="container"> <div class="row"> <div class="col-12"> <div class="section-content d-flex justify-content-between align-items-center"> <div class="image d-none d-lg-inline-block"> <img src="/ResourcePackages/Bootstrap4/assets/dist/img/logo-white.svg" alt="Atac" /> </div> <div class="d-block d-lg-none"> <a id="collapse-button-1" aria-labelledby="footer-logo-button-1" data-toggle="collapse" href="#collapsed-panel-1" class="d-inline-flex align-items-center collapsed" title="menu"> <div class="image" id="footer-logo-button-1"> <img src="/ResourcePackages/Bootstrap4/assets/dist/img/logo-white.svg" alt="Atac" /> </div> <div class="icons ml-4"> <em class="fas fa-2x fa-chevron-right" aria-hidden="true"></em> <em class="fas fa-2x fa-chevron-down" aria-hidden="true"></em> </div> </a> </div> <script type="text/javascript">
+                                $(document).ready(function () {
+                                    utility.shouldCollapse($("#collapse-button-1"), $("#collapsed-panel-1"));
+                                });
+                                $(window).resize(function () {
+                                    utility.shouldCollapse($("#collapse-button-1"), $("#collapsed-panel-1"));
+                                });
+                            </script> 
+
+
+
+<div class="footer-menu" role="navigation" aria-label="Footer menu">
+    <nav>
+        
+
+        <ul class="nav">
+    <li class="item">
+        <a class="link " href="/mappa-del-sito" target="_self">
+            <div>
+                Mappa del sito
+            </div>
+        </a>
+
+    </li>
+        </ul>
+    </nav>
+</div>
+
+
+ </div> </div> </div> </div> </div> <div class="middle py-2 collapse" id="collapsed-panel-1"> <div class="container"> <div class="row"> <div class="col-12 col-lg-4"> <div class="section-content d-flex flex-column justify-content-between"> 
+
+
+
+<div class="footer-menu" role="navigation" aria-label="Footer menu">
+    <nav>
+        
+
+        <ul class="nav">
+    <li class="item">
+        <a class="link " href="/corporate/azienda" target="_self">
+            <div>
+                Azienda
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/lavora-con-noi" target="_self">
+            <div>
+                Lavora con noi
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/corporate/societ&#224;-trasparente" target="_blank">
+            <div>
+                Societ&#224; trasparente
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/corporate/gare-e-albo-fornitori" target="_self">
+            <div>
+                Gare e albo fornitori
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/area-operatori" target="_blank">
+            <div>
+                Area operatori
+            </div>
+        </a>
+
+    </li>
+        </ul>
+    </nav>
+</div>
+
+
+ </div> </div> <div class="col-12 col-lg-4"> <div class="section-content d-flex flex-column justify-content-between"> 
+
+
+
+<div class="footer-menu" role="navigation" aria-label="Footer menu">
+    <nav>
+        
+
+        <ul class="nav">
+    <li class="item">
+        <a class="link " href="/contatti-e-pec" target="_self">
+            <div>
+                Contatti e PEC
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/informative-privacy" target="_self">
+            <div>
+                Informative Privacy
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/informative-privacy/privacy-policy" target="_self">
+            <div>
+                Privacy e Cookie policy
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/social-media-policy" target="_self">
+            <div>
+                Social media policy
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/dichiarazione-di-accessibilit&#224;" target="_blank">
+            <div>
+                Dichiarazione di Accessibilit&#224;
+            </div>
+        </a>
+
+    </li>
+        </ul>
+    </nav>
+</div>
+
+
+ </div> </div> <div class="col-12 col-lg-4"> <div class="section-content d-flex flex-column justify-content-between"> 
+
+
+
+<div class="footer-menu" role="navigation" aria-label="Footer menu">
+    <nav>
+        
+
+        <ul class="nav">
+    <li class="item">
+        <a class="link " href="/registrati-a-my-atac" target="_blank">
+            <div>
+                    <em class="fas fa-user mr-2" aria-hidden="true"></em>
+                Registrati a myAtac
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/scrivici" target="_self">
+            <div>
+                    <em class="far fa-envelope mr-2" aria-hidden="true"></em>
+                Scrivi alla redazione
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/feed-rss" target="_self">
+            <div>
+                    <em class="fas fa-rss mr-2" aria-hidden="true"></em>
+                Feed RSS
+            </div>
+        </a>
+
+    </li>
+        </ul>
+    </nav>
+</div>
+
+
+ <div class="follow-us"> <div class="d-inline-flex align-items-center"> <a href="https://www.facebook.com/AtacSpaRoma" target="_blank" alt="facebook" title="Seguici su Facebook" aria-labelledby="footer_facebook-1"> <div id="footer_facebook-1" class="fab fa-facebook-f"></div> </a> <a href="https://www.linkedin.com/company/atac-spa/" target="_blank" alt="linkedin" title="Seguici su LinkedIn" aria-labelledby="footer_linkedin-1"> <div id="footer_linkedin-1" class="fab fa-linkedin"></div> </a> <a href="https://www.instagram.com/atacroma/" target="_blank" alt="instagram" title="Seguici su Instagram" aria-labelledby="footer_instagram-1"> <div id="footer_instagram-1" class="fab fa-instagram"></div> </a> <a href="https://www.youtube.com/user/RomaAtac" target="_blank" alt="youtube" title="Seguici su YouTube" aria-labelledby="footer_youtube-1"> <div id="footer_youtube-1" class="fab fa-youtube"></div> </a> <a href="https://twitter.com/InfoAtac" target="_blank" alt="twitter" title="Seguici su X/Twitter" aria-labelledby="footer_twitter-1"> <div id="footer_twitter-1" class="fa-brands fa-x-twitter"></div> </a> </div> </div> </div> </div> </div> </div> </div> <div class="bottom py-2 pb-5 pb-sm-2"> <div class="container"> <div class="row"> <div class="col-12"> <div class="section-content pb-3 pb-sm-0"> 
+
+<div >
+    <div ><div id="footer-disclaimer">
+ATAC S.p.A. Azienda per la mobilit&agrave; - Via Prenestina, 45 - 00176 Roma - Tel.: 06.46951 - Posta Elettronica Certificata: <a href="mailto:protocollo@cert2.atac.roma.it " target="_blank" aria-labelledby="footer-disclaimer">protocollo@cert2.atac.roma.it</a><br />
+Societ&agrave; con socio
+unico soggetta alla direzione e coordinamento di Roma Capitale - P. Iva 06341981006 - Codice destinatario ATAC fatturazione elettronica: HQ1KLB -&nbsp;Codice iPA: asalm<br />
+Cap. Soc. euro 179.519.299,00 int. versato - Iscr. CCIAA di Roma n. 961692 del 18/12/2000
+</div></div>    
+</div>
+
+
+<div class="footer-menu" role="navigation" aria-label="Footer menu">
+    <nav>
+        
+
+        <ul class="nav">
+    <li class="item">
+        <a class="link " href="/note-legali" target="_self">
+            <div>
+                Note legali
+            </div>
+        </a>
+
+    </li>
+    <li class="item">
+        <a class="link " href="/credits" target="_self">
+            <div>
+                Credits
+            </div>
+        </a>
+
+    </li>
+        </ul>
+    </nav>
+</div>
+
+
+
+
+ </div> </div> </div> </div> </div> </footer> <div class="modal fade" id="modal-panel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"> <div class="modal-dialog" role="document"> <div class="modal-content"> <div class="modal-header"> <div class="h5 modal-title"></div> <button type="button" class="close" data-dismiss="modal" aria-label="Close" aria-labelledby="general-modal-panel-close-1" title="chiudi"> <span aria-hidden="true">&times;</span> </button> </div> <div class="modal-body"> </div> <div class="modal-footer"> <button type="button" class="btn btn-primary" data-dismiss="modal" aria-labelledby="general-modal-panel-close-1" title="chiudi"><div id="general-modal-panel-close-1">Chiudi</div></button> </div> </div> </div> </div>  <script src="/ResourcePackages/Bootstrap4/assets/dist/js/js.cookie.min.js" type="text/javascript"></script><script src="/ResourcePackages/Bootstrap4/assets/dist/js/atac.js?v=1.1.8.0" type="text/javascript"></script><script src="/ResourcePackages/Bootstrap4/assets/dist/splide/js/splide.min.js" type="text/javascript"></script><script src="/Frontend-Assembly/Telerik.Sitefinity.Frontend.Navigation/Mvc/Scripts/LanguageSelector/language-selector.min.js?package=Bootstrap4&amp;v=LTE1MjU3MTQ5ODU%3d" type="text/javascript"></script><script type="application/json" id="PersonalizationTracker">
+	{"IsPagePersonalizationTarget":false,"IsUrlPersonalizationTarget":false,"PageId":"3c7e0812-4d72-466f-9608-0858a9692fa8"}
+</script><script type="text/javascript" src="/WebResource.axd?d=NjxTqR2bqTw1rewxxlkHPjNC4mM-nkTSBOAyCBT1OHMPspUkYC4qaoC0MZQ7arqXJplY7ejJ-TI-CEzlQ0MJeuon_kTlnClsLbCR5GuoeGxmEr-NWLYqnSNWXufUBJavTdjmariZbhycR7h6nPuNwwGA0TjB7cgpM_OZlNm2UvoCmkRa6_YCQu2z-jtjksPpjkFWJgHm3JJtKMPO2pSKuwPl0oCbcb3RoFvqGtvFfT41&amp;t=638687476200000000">
+
+</script><input data-sf-role='it' type='hidden' value='https://www.atac.roma.it/tempo-reale/accessibilit&#224;-stazioni-metroferroviarie'><input data-sf-role='en' type='hidden' value='https://www.atac.roma.it/en/real-time-updates'><script type="text/javascript">
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://ingestion.webanalytics.italia.it/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', 'bYjpNQG3G6']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+
+<!-- End Matomo Code -->
+</script> <input type="hidden" value="WWW04" /> </body> </html>
