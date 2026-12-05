@@ -119,6 +119,13 @@ struct LineaVista: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
+            // l'orario di tutte le partenze dal capolinea, ora per ora
+            NavigationLink(value: Destinazione.partenze(motore.lineaId, Int(motore.direzione))) {
+                Label(TestiPartenze.shared.DAL_CAPOLINEA, systemImage: "clock")
+                    .font(.subheadline)
+                    .foregroundStyle(Tavolozza.oro)
+            }
+            .accessibilityIdentifier("apri-partenze")
         }
         .padding(.horizontal, 16).padding(.vertical, 8)
         .frame(maxWidth: .infinity, alignment: .leading)

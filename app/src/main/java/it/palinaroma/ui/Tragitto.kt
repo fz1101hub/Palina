@@ -213,7 +213,7 @@ object StatoTragitto {
             is Quando.Partenza -> q.istante to false
             is Quando.Arrivo -> q.istante to true
         }
-        val r = cercaTragitti(partenza, arrivo, istante, arrivaEntro)
+        val r = cercaTragitti(partenza, arrivo, istante, arrivaEntro, Archivio.orario.value)
         val errore = r.errore
         if (errore != null) {
             esito = EsitoTragitti.Errore(errore)

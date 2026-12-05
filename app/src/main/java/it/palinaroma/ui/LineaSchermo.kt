@@ -38,6 +38,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.PaddingValues
+import it.palinaroma.dati.TestiPartenze
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -128,6 +131,7 @@ fun LineaSchermo(
     fermataEvidenziata: String?,
     indietro: () -> Unit,
     apriFermata: (String) -> Unit,
+    apriPartenze: (String, Int) -> Unit = { _, _ -> },
 ) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val o = orario
@@ -288,6 +292,12 @@ fun LineaSchermo(
                                 color = Secondario,
                             )
                         }
+                        // l'orario di tutte le partenze dal capolinea, ora per ora
+                        TextButton(
+                            onClick = { apriPartenze(lineaId, percorso.direzione) },
+                            contentPadding = PaddingValues(0.dp),
+                            modifier = Modifier.testTag("apri-partenze"),
+                        ) { Text(TestiPartenze.DAL_CAPOLINEA, color = Accento) }
                     }
                     if (percorsi.size > 1) {
                         Button(

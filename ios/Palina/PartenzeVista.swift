@@ -1,0 +1,97 @@
+import SwiftUI
+import Motore
+
+/**
+ * "Partenze dal capolinea": l'orario programmato di tutte le partenze della linea
+ * in un giorno, ora per ora, come la tabella alla palina. Calcolo e testi nel
+ * motore (PartenzeCapolinea.kt), uguali su Android e sul web.
+ */
+struct PartenzeVista: View {
+    let lineaId: String
+    @State var direzione: Int32
+    @EnvironmentObject private var archivio: Archivio
+    @State private var domani = false
+    @State private var scheda: SchedaPartenze?
+    @State private var tentativo = 0
+
+    var body: some View {
+        List {
+            Section {
+                Picker(TestiPartenze.shared.PARTENZE, selection: $domani) {
+                    Text(TestiPartenze.shared.OGGI).tag(false)
+                    Text(TestiPartenze.shared.DOMANI).tag(true)
+                }
+                .pickerStyle(.segmented)
+                .listRowBackground(Color.clear)
+            }
+            if let s = scheda {
+                Section {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(s.giorno).font(.headline)
+                        if !s.percorso.isEmpty { Text(s.percorso).font(.subheadline) }
+                        if let r = s.riepilogo { Text(r).font(.footnote).foregroundStyle(.secondary) }
+                    }
+                    if let m = s.messaggio {
+                        Text(m).foregroundStyle(Tavolozza.oro)
+                        if s.riprova { Button(tx("Riprova")) { tentativo += 1 } }
+                    }
+                }
+                if !s.ore.isEmpty {
+                    Section {
+                        ForEach(s.ore, id: \.ora) { ora in
+                            RigaOra(ora: ora)
+                        }
+                    } footer: {
+                        Text(s.nota)
+                    }
+                }
+            } else {
+                HStack { ProgressView(); Text(TestiPartenze.shared.CARICO).foregroundStyle(.secondary) }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle(scheda?.titolo ?? TestiPartenze.shared.DAL_CAPOLINEA)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if let altra = scheda?.altraDirezione {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(TestiPartenze.shared.CAMBIA_DIREZIONE, systemImage: "arrow.left.arrow.right") {
+                        direzione = altra.int32Value
+                    }
+                    .accessibilityIdentifier("partenze-direzione")
+                }
+            }
+        }
+        .task(id: "\(direzione)#\(domani)#\(tentativo)#\(archivio.versione)") {
+            guard let orario = archivio.orario else { return }
+            scheda = nil
+            scheda = try? await PartenzeCapolineaKt.partenzeDalCapolinea(
+                orario: orario, lineaId: lineaId, direzione: direzione, domani: domani,
+                adessoMs: Int64(Date().timeIntervalSince1970 * 1000)
+            )
+        }
+        .accessibilityIdentifier("partenze")
+    }
+}
+
+/** Un'ora della tabella: l'ora a sinistra, i minuti accanto (passati in grigio, il prossimo in evidenza). */
+private struct RigaOra: View {
+    let ora: OraPartenze
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(ora.ora).font(.title3.bold().monospacedDigit()).frame(width: 36, alignment: .leading)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 34), spacing: 6, alignment: .leading)], alignment: .leading, spacing: 6) {
+                ForEach(Array(ora.minuti.enumerated()), id: \.offset) { _, m in
+                    Text(m.minuti)
+                        .font(.body.monospacedDigit().weight(m.prossima ? .bold : .regular))
+                        .foregroundStyle(m.prossima ? Tavolozza.inchiostro : (m.passata ? Color.secondary : Color.primary))
+                        .padding(.horizontal, 4)
+                        .background(m.prossima ? Tavolozza.oro : Color.clear, in: RoundedRectangle(cornerRadius: 6))
+                }
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(ora.perVoce)
+    }
+}

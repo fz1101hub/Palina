@@ -154,7 +154,7 @@ class MotoreTragitti(private val orario: Orario) {
         val ist = if (quando == 0) null else istante
         ultime = emptyMap()
         condivisione = emptyMap()
-        val r = cercaTragitti(partenza, arrivo, ist, quando == 2)
+        val r = cercaTragitti(partenza, arrivo, ist, quando == 2, orario)
         if (mia != generazione) return@withContext stato()
         risultato = r
         if (r.errore == null && partenza != null && arrivo != null) richiesta = Richiesta(partenza, arrivo, ist, quando == 2)

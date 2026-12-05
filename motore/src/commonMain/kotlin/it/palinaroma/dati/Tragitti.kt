@@ -31,7 +31,8 @@ private fun conErrore(messaggio: String) = EsitoRicercaTragitti(emptyList(), nul
  * [partenza] null vuol dire che la posizione non c'e'). [istante] null =
  * adesso; [arrivaEntro] = l'istante e' l'arrivo.
  */
-suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arrivaEntro: Boolean): EsitoRicercaTragitti {
+/** [orario]: per le alternative alle linee evitate con altre linee dello stesso tipo (vedi AlternativeLinee.kt). */
+suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arrivaEntro: Boolean, orario: Orario? = null): EsitoRicercaTragitti {
     if (partenza == null || arrivo == null || !partenza.haCoordinate || !arrivo.haCoordinate) {
         return conErrore(tx("Non riesco a leggere la tua posizione: attiva la localizzazione e riprova."))
     }
@@ -44,7 +45,7 @@ suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arri
             val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null)
             EsitoRicercaTragitti(r.tragitti.distinctBy { it.chiave }, r.soloAPiedi, r.cursorePrima, r.cursoreDopo, adessoMs(), null)
         } else {
-            cercaSenzaLinee(partenza, arrivo, istante, arrivaEntro, evitate)
+            cercaSenzaLinee(partenza, arrivo, istante, arrivaEntro, evitate, orario)
         }
     } catch (e: CancellationException) {
         throw e
@@ -56,9 +57,14 @@ suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arri
 }
 
 /**
- * Con linee da evitare: la ricerca normale (senza i tragitti che le usano) e, insieme,
- * una per ogni tipo di mezzo evitato senza quel tipo di mezzo, che trova le alternative
- * piu' lente. Se le ricerche in piu' non riescono restano i risultati della prima.
+ * Con linee da evitare, tre ricerche che si uniscono (senza i tragitti che usano le
+ * linee evitate):
+ *  - quella normale, con piu' risultati del solito;
+ *  - per ogni tipo di mezzo evitato, una senza quel tipo di mezzo (la Metro A chiusa:
+ *    gli autobus), che trova le alternative piu' lente;
+ *  - una o due "via" una fermata di un'altra linea dello stesso tipo che fa lo stesso
+ *    pezzo di strada (il 64 evitato: il 40 o l'H), scelta con l'orario di Palina.
+ * Se le ricerche in piu' non riescono restano i risultati della prima.
  */
 private suspend fun cercaSenzaLinee(
     partenza: Luogo,
@@ -66,6 +72,7 @@ private suspend fun cercaSenzaLinee(
     istante: Long?,
     arrivaEntro: Boolean,
     evitate: List<LineaEvitata>,
+    orario: Orario?,
 ): EsitoRicercaTragitti = coroutineScope {
     val altre = modiDaEvitare(evitate).map { modo ->
         async {
@@ -74,8 +81,20 @@ private suspend fun cercaSenzaLinee(
                 ?: senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, modiSenza(modo, sicuri = true) ?: return@senzaErroriDiRete null) }
         }
     }
-    val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null)
-    val trovati = altre.awaitAll().filterNotNull()
+    // piu' risultati del solito: alcuni si tolgono, e tra gli altri ci sono le alternative con lo stesso tipo di mezzo
+    val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, quanti = 10)
+    // dove i tragitti trovati usano la linea evitata, le altre linee che fanno quel pezzo
+    val vie = if (orario == null) {
+        emptyList()
+    } else {
+        withContext(dispatcherDati) {
+            runCatching { fermateVia(orario.comeRete(), pezziEvitati(r.tragitti, evitate), evitate) }.getOrDefault(emptyList())
+        }
+    }
+    val passando = vie.map { v ->
+        async { senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, via = fermataTransitous(v.fermataId)) } }
+    }
+    val trovati = (altre + passando).awaitAll().filterNotNull()
     EsitoRicercaTragitti(
         uniscTragittiSenzaLinee(listOf(r.tragitti) + trovati.map { it.tragitti }, evitate),
         r.soloAPiedi,

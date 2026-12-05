@@ -200,8 +200,10 @@ object Transitous {
         arrivaEntro: Boolean,
         cursore: String?,
         modi: String? = null,
+        quanti: Int = 5,
+        via: String? = null,
     ): RisultatoTragitti {
-        val testoJson = scarica(urlTragitti(da, a, istante, arrivaEntro, cursore, modi), Attesa.MEDIA)
+        val testoJson = scarica(urlTragitti(da, a, istante, arrivaEntro, cursore, modi, quanti, via), Attesa.MEDIA)
         return withContext(Dispatchers.Default) { leggiTragitti(testoJson, da.nome, a.nome) }
     }
 
@@ -260,11 +262,21 @@ object OpzioniTragitti {
 }
 
 /** [modi]: i tipi di mezzo ammessi (transitModes), null per tutti. */
-fun urlTragitti(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boolean, cursore: String?, modi: String? = null): String {
+/** [via]: una fermata (id di Transitous) da cui passare, anche restando sullo stesso mezzo. */
+fun urlTragitti(
+    da: Luogo,
+    a: Luogo,
+    istante: Long?,
+    arrivaEntro: Boolean,
+    cursore: String?,
+    modi: String? = null,
+    quanti: Int = 5,
+    via: String? = null,
+): String {
     val parametri = mutableListOf(
         "fromPlace" to da.coordinate,
         "toPlace" to a.coordinate,
-        "numItineraries" to "5",
+        "numItineraries" to quanti.toString(),
         "language" to Lingue.perServizi,
     )
     if (OpzioniTragitti.senzaGradini) parametri += "pedestrianProfile" to "WHEELCHAIR"
@@ -272,6 +284,10 @@ fun urlTragitti(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boolean, curso
     if (arrivaEntro) parametri += "arriveBy" to "true"
     if (cursore != null) parametri += "pageCursor" to cursore
     if (modi != null) parametri += "transitModes" to modi
+    if (via != null) {
+        parametri += "via" to via
+        parametri += "viaMinimumStay" to "0"
+    }
     return Transitous.API + "/v5/plan?" + parametri.joinToString("&") { (k, v) -> k + "=" + codifica(v) }
 }
 

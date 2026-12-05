@@ -88,6 +88,9 @@ class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
 
     fun linea(id: String): Linea? = linee[id]
 
+    /** Tutte le linee (Roma e altre reti), per trovare quella da evitare nei tragitti. */
+    val tutteLeLinee: Collection<Linea> get() = linee.values
+
     fun cercaLinee(testo: String): List<Linea> {
         val t = testo.trim().uppercase()
         if (t.isEmpty()) return emptyList()

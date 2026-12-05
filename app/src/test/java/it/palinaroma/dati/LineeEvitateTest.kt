@@ -86,4 +86,55 @@ class LineeEvitateTest {
         assertEquals(listOf("Metro A", "Metro B", "70"), lineeDaEvitare(listOf(metroA, metroAeB, il70), emptyList()).map { it.nome })
         assertEquals(listOf("Metro B", "70"), lineeDaEvitare(listOf(metroA, metroAeB, il70), una).map { it.nome })
     }
+
+    /**
+     * Una rete finta su una griglia: il 64 va dritto da (0,0) a (0,10); il 40 fa la
+     * stessa strada ma una via accanto (300 m piu' a nord); l'8 parte dalla salita e
+     * piega a nord, dove incontra il 60 che arriva alla discesa.
+     */
+    private class ReteFinta : ReteDiLinee {
+        val passo = 0.004 // circa 330 m in longitudine, 440 m in latitudine
+        fun f(id: String, x: Int, y: Int) = Fermata(id, id, id, 41.90 + y * passo, 12.45 + x * passo)
+        val linee = mapOf(
+            "64" to (Linea("64", "64", "", 3, "", "") to (0..10).map { f("a$it", it, 0) }),
+            "40" to (Linea("40", "40", "", 3, "", "") to listOf(f("a0", 0, 0)) + (1..9).map { f("b$it", it, 1) } + listOf(f("a10", 10, 0))),
+            "8" to (Linea("8", "8", "", 0, "", "") to listOf(f("a0", 0, 0), f("c1", 0, 3), f("c2", 3, 3), f("c3", 5, 3))),
+            "60" to (Linea("60", "60", "", 3, "", "") to listOf(f("c3b", 5, 3), f("d1", 8, 3), f("a10", 10, 0))),
+        )
+        val fermate = linee.values.flatMap { it.second }.distinctBy { it.id }
+        override fun fermateVicine(lat: Double, lon: Double, raggio: Double) =
+            fermate.map { it to distanzaMetri(lat, lon, it.lat, it.lon) }.filter { it.second <= raggio }.sortedBy { it.second }
+        var senza40 = false
+        override fun lineeAllaFermata(fermataId: String) = linee.values
+            .filter { (l, p) -> p.any { it.id == fermataId } && !(senza40 && l.id == "40") }
+            .map { (l, _) -> LineaFermata(l, 0, "") }
+        override fun fermateDelPercorso(lineaId: String, direzione: Int) = if (direzione == 0) linee[lineaId]?.second.orEmpty() else emptyList()
+        override fun lineeUguali(evitata: LineaEvitata) = linee.values.map { it.first }.filter { stessaLinea(it, evitata) }
+    }
+
+    @Test
+    fun alternativeConUnAltroBus() {
+        val rete = ReteFinta()
+        val il64 = LineaEvitata("64", "BUS", 0)
+        val salita = rete.f("a0", 0, 0)
+        val discesa = rete.f("a10", 10, 0)
+        val pezzo = PezzoEvitato(Punto(salita.lat, salita.lon), Punto(discesa.lat, discesa.lon))
+        // il 40 fa lo stesso pezzo: si passa da una sua fermata dove il 64 non passa
+        val vie = fermateVia(rete, listOf(pezzo), listOf(il64))
+        assertEquals("40", vie.first().linea)
+        assertTrue(vie.first().fermataId.startsWith("b"))
+        // senza il 40: un cambio, dall'8 al 60
+        rete.senza40 = true
+        val cambio = fermateVia(rete, listOf(pezzo), listOf(il64))
+        assertTrue(cambio.isNotEmpty())
+        assertTrue(cambio.first().fermataId.startsWith("c"))
+        // la linea dell'orario e' quella evitata solo con lo stesso nome e tipo di mezzo
+        assertTrue(stessaLinea(Linea("64", "64", "", 3, "", ""), il64))
+        assertFalse(stessaLinea(Linea("8", "8", "", 0, "", ""), LineaEvitata("8", "BUS", 0)))
+        assertTrue(stessaLinea(Linea("MEA", "MEA", "", 1, "", ""), LineaEvitata("Metro A", "SUBWAY", 0)))
+        // i pezzi fatti con la linea evitata nei tragitti trovati
+        val conIl64 = tragitto(tratto("BUS", "64", t0, 20))
+        assertEquals(1, pezziEvitati(listOf(conIl64, il70), listOf(il64)).size)
+        assertTrue(pezziEvitati(listOf(il70), listOf(il64)).isEmpty())
+    }
 }

@@ -188,6 +188,8 @@ final class Richieste: ObservableObject {
 enum Destinazione: Hashable {
     case fermata(String)
     case linea(RichiestaLinea)
+    /** L'orario delle partenze di una linea dal capolinea (id della linea e direzione). */
+    case partenze(String, Int)
     /** Un treno con tutte le sue fermate (la richiesta in JSON, dal motore). */
     case corsa(String)
     case tragitti
@@ -235,6 +237,7 @@ struct Principale: View {
                     switch destinazione {
                     case .fermata(let id): FermataVista(fermataId: id)
                     case .linea(let richiesta): LineaVista(richiesta: richiesta)
+                    case .partenze(let linea, let direzione): PartenzeVista(lineaId: linea, direzione: Int32(direzione))
                     case .corsa(let treno): CorsaVista(treno: treno)
                     case .tragitti: TragittiVista()
                     case .luogo(let campo, let testo): SceltaLuogoVista(campo: campo, testo: testo)
@@ -365,6 +368,9 @@ enum Prova {
             // la direzione a parte (-direzione 0): gli id Cotral hanno gia' i due punti ("C:12")
             let dir = UserDefaults.standard.object(forKey: "direzione") != nil ? UserDefaults.standard.integer(forKey: "direzione") : -1
             return [.linea(RichiestaLinea(lineaId: parti[1], direzione: dir))]
+        case "partenze":
+            let dir = UserDefaults.standard.integer(forKey: "direzione")
+            return [.linea(RichiestaLinea(lineaId: parti[1], direzione: dir)), .partenze(parti[1], dir)]
         default: return []
         }
     }

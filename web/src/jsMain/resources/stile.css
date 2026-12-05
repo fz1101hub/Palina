@@ -253,3 +253,14 @@ h1:focus { outline: none; }
   position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: var(--testo); color: var(--sfondo); padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: 90vw; z-index: 1000;
 }
+
+/* Partenze dal capolinea: per ogni ora i minuti */
+.intestazione .collegamento { display: inline-block; margin-top: 6px; color: var(--accento); font-weight: 600; text-decoration: none; }
+.partenze .giorno { padding: 8px 20px; }
+.partenze .giorno .sotto { font-size: 13px; color: var(--tenue); }
+.ora-partenze { display: flex; gap: 14px; padding: 10px 20px; border-bottom: 1px solid var(--divisore); align-items: baseline; }
+.ora-partenze .ora { width: 2.2em; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.ora-partenze .minuti { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 17px; font-variant-numeric: tabular-nums; }
+.minuto.passata { color: var(--tenue); }
+.minuto.prossima { background: var(--accento); color: var(--inchiostro); font-weight: 700; border-radius: 6px; padding: 0 5px; }
+

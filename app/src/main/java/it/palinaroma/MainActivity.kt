@@ -34,6 +34,7 @@ import it.palinaroma.ui.DettaglioTragittoSchermo
 import it.palinaroma.ui.FermataSchermo
 import it.palinaroma.ui.HomeSchermo
 import it.palinaroma.ui.LineaSchermo
+import it.palinaroma.ui.PartenzeSchermo
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.NuovaVersione
@@ -317,6 +318,7 @@ private fun Navigazione() {
                 fermataEvidenziata = voce.arguments?.getString("fermata")?.takeIf { it.isNotEmpty() },
                 indietro = indietro,
                 apriFermata = apriFermata,
+                apriPartenze = { id, dir -> vai("partenze/" + Uri.encode(id) + "?dir=" + dir) },
             )
         }
         composable(
@@ -346,6 +348,22 @@ private fun Navigazione() {
         }
         composable("orario") {
             OrarioSchermo(indietro = indietro, apriBackup = { vai("backup") })
+        }
+        composable(
+            "partenze/{id}?dir={dir}",
+            arguments = listOf(
+                navArgument("id") { type = NavType.StringType },
+                navArgument("dir") {
+                    type = NavType.IntType
+                    defaultValue = 0
+                },
+            ),
+        ) { voce ->
+            PartenzeSchermo(
+                lineaId = voce.arguments?.getString("id").orEmpty(),
+                direzioneIniziale = voce.arguments?.getInt("dir") ?: 0,
+                indietro = indietro,
+            )
         }
         composable("backup") {
             BackupSchermo(indietro = indietro)

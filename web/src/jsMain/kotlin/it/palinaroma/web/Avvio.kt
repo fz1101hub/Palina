@@ -115,7 +115,7 @@ private suspend fun avvia() {
 
 /**
  * Apre la schermata dell'indirizzo: #/, #/fermata/70078, #/linea/64/1[/70078],
- * #/tragitti, #/luogo/a, #/tragitto/0, #/impostazioni.
+ * #/partenze/64/0, #/tragitti, #/luogo/a, #/tragitto/0, #/impostazioni.
  */
 fun mostra() {
     App.lavoro?.cancel()
@@ -132,6 +132,7 @@ fun mostra() {
         schermata == "fermata" && parti.size >= 2 -> mostraFermata(parti[1])
         schermata == "linea" && parti.size >= 3 && parti[2].toIntOrNull() != null ->
             mostraLinea(parti[1], parti[2].toInt(), parti.getOrNull(3))
+        schermata == "partenze" && parti.size >= 3 && parti[2].toIntOrNull() != null -> mostraPartenze(parti[1], parti[2].toInt())
         schermata == "tragitti" -> mostraTragitti()
         schermata == "luogo" && parti.size >= 2 -> mostraSceltaLuogo(parti[1], parti.getOrNull(2).orEmpty())
         schermata == "tragitto" && parti.size >= 2 && parti[1].toIntOrNull() != null -> mostraDettaglioTragitto(parti[1].toInt())

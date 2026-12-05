@@ -3,6 +3,7 @@ package it.palinaroma.web
 import it.palinaroma.dati.MotoreLinea
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.StatoLinea
+import it.palinaroma.dati.TestiPartenze
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.txn
 import kotlinx.browser.document
@@ -86,6 +87,10 @@ fun mostraLinea(lineaId: String, direzioneIniziale: Int, fermataId: String?) {
                 dentro("h1", testo = tx("Linea {0}", motore.nome))
             },
             el("div", "sotto", motore.sottotitolo()),
+            // l'orario di tutte le partenze dal capolinea, ora per ora
+            el("a", "collegamento", TestiPartenze.DAL_CAPOLINEA) {
+                setAttribute("href", indirizzoPartenze(lineaId, motore.direzione))
+            },
         )
         direzioni.sostituisci(
             *motore.direzioni().map { d ->

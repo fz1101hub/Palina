@@ -51,6 +51,7 @@ All'ora scelta arriva una notifica con i tempi: tocca «Avvisami» per il conto 
 All'ora scelta arriva una notifica: quando uscire, con che mezzi e a che ora arrivi.	At the chosen time you get a notification: when to leave, which services to take and when you'll arrive.	À l'heure choisie, une notification arrive : quand partir, avec quels transports et à quelle heure vous arrivez.	A la hora elegida te llega una notificación: cuándo salir, con qué transportes y a qué hora llegas.	Zur gewählten Uhrzeit kommt eine Mitteilung: wann du losmusst, mit welchen Verkehrsmitteln und wann du ankommst.	No horário escolhido chega uma notificação: quando sair, com quais transportes e a que horas você chega.
 Alla rotonda prosegui	At the roundabout, continue	Au rond-point, continuez	En la rotonda, continúa	Im Kreisverkehr weiter	Na rotatória, continue
 Alla rotonda prosegui in {0}	At the roundabout, continue onto {0}	Au rond-point, continuez sur {0}	En la rotonda, continúa por {0}	Im Kreisverkehr weiter auf {0}	Na rotatória, continue pela {0}
+Alle {0}: {1}	At {0}: {1}	À {0} h : {1}	A las {0}: {1}	Um {0} Uhr: {1}	Às {0}: {1}
 Allineato {0}	Synced {0}	Synchronisé {0}	Sincronizado {0}	Abgeglichen {0}	Sincronizado {0}
 altra direzione	other direction	autre direction	otra dirección	Gegenrichtung	outro sentido
 Altre linee	Other lines	Autres lignes	Otras líneas	Weitere Linien	Outras linhas
@@ -177,6 +178,7 @@ Corse	Trips	Courses	Servicios	Fahrten	Viagens
 Cotral e Trenitalia	Cotral and Trenitalia	Cotral et Trenitalia	Cotral y Trenitalia	Cotral und Trenitalia	Cotral e Trenitalia
 Da dove parti?	Where from?	D'où partez-vous ?	¿Desde dónde sales?	Von wo?	De onde você sai?
 da orario	scheduled	horaire prévu	programado	laut Fahrplan	programado
+Da {0} verso {1}	From {0} towards {1}	De {0} vers {1}	De {0} hacia {1}	Von {0} Richtung {1}	De {0} para {1}
 Dai un nome alla fermata	Name this stop	Donner un nom à l'arrêt	Ponle un nombre a la parada	Gib der Haltestelle einen Namen	Dê um nome à parada
 Dal telefono: va a Transitous solo per calcolare il tragitto	From the phone: sent to Transitous only to plan the journey	Depuis le téléphone : envoyée à Transitous uniquement pour calculer le trajet	Desde el teléfono: va a Transitous solo para calcular el trayecto	Vom Telefon: geht nur zur Routenberechnung an Transitous	Do celular: vai para o Transitous só para calcular o trajeto
 dal {0}	from {0}	à partir du {0}	desde el {0}	ab {0}	a partir de {0}
@@ -283,6 +285,7 @@ Il conto alla rovescia è sul quadrante; l'orologio vibra 2 minuti prima.	The co
 Il file ha più di un anno: per non far ricomparire dati cancellati non si importa.	The file is more than a year old: it isn't imported so deleted data doesn't come back.	Le fichier a plus d'un an : il n'est pas importé pour ne pas faire réapparaître des données supprimées.	El archivo tiene más de un año: no se importa para no hacer reaparecer datos borrados.	Die Datei ist älter als ein Jahr: sie wird nicht importiert, damit gelöschte Daten nicht zurückkommen.	O arquivo tem mais de um ano: não é importado para que dados apagados não reapareçam.
 il file scaricato non è completo.	the downloaded file is incomplete.	le fichier téléchargé est incomplet.	el archivo descargado está incompleto.	die heruntergeladene Datei ist unvollständig.	o arquivo baixado está incompleto.
 Il numero è sul cartello della fermata, per esempio 70078.	The number is on the stop sign, for example 70078.	Le numéro est sur le panneau de l'arrêt, par exemple 70078.	El número está en el cartel de la parada, por ejemplo 70078.	Die Nummer steht am Haltestellenschild, zum Beispiel 70078.	O número está na placa da parada, por exemplo 70078.
+Il percorso di questa linea non è nell'orario.	This line's route is not in the timetable.	Le parcours de cette ligne n'est pas dans l'horaire.	El recorrido de esta línea no está en el horario.	Der Linienweg dieser Linie ist nicht im Fahrplan.	O percurso desta linha não está no horário.
 Il permesso di posizione è negato: tocca qui per darlo dalle impostazioni	Location permission is denied: tap here to allow it in settings	L'autorisation de localisation est refusée : touchez ici pour l'accorder dans les réglages	El permiso de ubicación está denegado: toca aquí para darlo en los ajustes	Die Standortberechtigung wurde verweigert: Tippe hier, um sie in den Einstellungen zu erteilen	A permissão de localização foi negada: toque aqui para concedê-la nas configurações
 Il permesso è stato negato: puoi darlo dalle impostazioni dell'app, alla voce Autorizzazioni.	Permission was denied: you can allow it in the app's settings, under Permissions.	L'autorisation a été refusée : vous pouvez l'accorder dans les réglages de l'app, rubrique Autorisations.	El permiso se denegó: puedes darlo en los ajustes de la app, en Permisos.	Die Berechtigung wurde verweigert: Du kannst sie in den App-Einstellungen unter Berechtigungen erteilen.	A permissão foi negada: você pode concedê-la nas configurações do app, em Permissões.
 Il permesso è stato negato: puoi darlo dalle impostazioni dell'app.	Permission was denied: you can allow it in the app's settings.	L'autorisation a été refusée : vous pouvez l'accorder dans les réglages de l'app.	El permiso se denegó: puedes darlo en los ajustes de la app.	Die Berechtigung wurde verweigert: Du kannst sie in den App-Einstellungen erteilen.	A permissão foi negada: você pode concedê-la nas configurações do app.
@@ -351,6 +354,7 @@ Le notifiche non sono disponibili in questo browser.	Notifications aren't availa
 Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser.	Notifications aren't allowed: you can allow them in the browser settings.	Les notifications ne sont pas autorisées : vous pouvez les autoriser dans les réglages du navigateur.	Las notificaciones no están permitidas: puedes permitirlas en los ajustes del navegador.	Mitteilungen sind nicht erlaubt: du kannst sie in den Browsereinstellungen erlauben.	As notificações não estão permitidas: você pode permiti-las nas configurações do navegador.
 Le tue linee	Your lines	Vos lignes	Tus líneas	Deine Linien	Suas linhas
 Leggo i tempi…	Reading times…	Lecture des horaires…	Leyendo los tiempos…	Zeiten werden gelesen…	Lendo os horários…
+Leggo l'orario…	Reading the timetable…	Lecture de l'horaire…	Leyendo el horario…	Fahrplan wird gelesen…	A ler o horário…
 Linea	Line	Ligne	Línea	Linie	Linha
 Linea non trovata.	Line not found.	Ligne introuvable.	Línea no encontrada.	Linie nicht gefunden.	Linha não encontrada.
 Linea seguita	Followed line	Ligne suivie	Línea seguida	Verfolgte Linie	Linha seguida
@@ -416,6 +420,8 @@ Nessun treno nei prossimi 90 minuti.	No trains in the next 90 minutes.	Aucun tra
 Nessuna fermata entro 700 metri.	No stops within 700 metres.	Aucun arrêt à moins de 700 mètres.	Ninguna parada a menos de 700 metros.	Keine Haltestelle im Umkreis von 700 Metern.	Nenhuma parada a menos de 700 metros.
 Nessuna fermata o linea per "{0}".	No stops or lines for "{0}".	Aucun arrêt ni ligne pour « {0} ».	Ninguna parada ni línea para «{0}».	Keine Haltestelle oder Linie für „{0}“.	Nenhuma parada ou linha para "{0}".
 Nessuna fermata trovata.	No stops found.	Aucun arrêt trouvé.	No se encontró ninguna parada.	Keine Haltestelle gefunden.	Nenhuma parada encontrada.
+Nessuna partenza domani da questo capolinea.	No departures tomorrow from this terminus.	Aucun départ demain depuis ce terminus.	Ninguna salida mañana desde esta cabecera.	Morgen keine Abfahrten von dieser Endhaltestelle.	Nenhuma partida amanhã deste terminal.
+Nessuna partenza oggi da questo capolinea.	No departures today from this terminus.	Aucun départ aujourd'hui depuis ce terminus.	Ninguna salida hoy desde esta cabecera.	Heute keine Abfahrten von dieser Endhaltestelle.	Nenhuma partida hoje deste terminal.
 Nessuna partenza trovata.	No departures found.	Aucun départ trouvé.	No se encontraron salidas.	Keine Abfahrten gefunden.	Nenhuma partida encontrada.
 Nessuna risposta	No response	Pas de réponse	Sin respuesta	Keine Antwort	Sem resposta
 Nessuna vettura GPS in questa direzione	No GPS vehicles in this direction	Aucun véhicule GPS dans ce sens	Ningún vehículo con GPS en este sentido	Keine GPS-Fahrzeuge in dieser Richtung	Nenhum veículo com GPS neste sentido
@@ -430,6 +436,7 @@ Non riesco a leggere i tempi d'attesa. Controlla la connessione.	Can't read the 
 Non riesco a leggere i tempi di {0}. Controlla la connessione.	I can't read the times for {0}. Check your connection.	Impossible de lire les horaires de {0}. Vérifiez la connexion.	No puedo leer los tiempos de {0}. Revisa la conexión.	Ich kann die Zeiten für {0} nicht lesen. Prüfe die Verbindung.	Não consigo ler os tempos de {0}. Verifique a conexão.
 Non riesco a leggere la tua posizione: attiva la localizzazione e riprova.	Can't get your location: turn on location and try again.	Impossible d'obtenir votre position : activez la localisation et réessayez.	No puedo obtener tu ubicación: activa la ubicación e inténtalo de nuevo.	Dein Standort ist nicht verfügbar: Schalte die Standortermittlung ein und versuche es erneut.	Não consigo obter sua localização: ative a localização e tente de novo.
 Non riesco a leggere le fermate. Controlla la connessione e riprova.	Can't read the stops. Check your connection and try again.	Impossible de lire les arrêts. Vérifiez la connexion et réessayez.	No puedo leer las paradas. Comprueba la conexión e inténtalo de nuevo.	Halte können nicht gelesen werden. Prüfe die Verbindung und versuche es erneut.	Não consigo ler as paradas. Verifique a conexão e tente de novo.
+Non riesco a leggere le partenze: controlla la connessione e riprova.	I can't read the departures: check your connection and try again.	Impossible de lire les départs : vérifiez la connexion et réessayez.	No puedo leer las salidas: comprueba la conexión y vuelve a intentarlo.	Die Abfahrten lassen sich nicht laden: Verbindung prüfen und erneut versuchen.	Não consigo ler as partidas: verifique a ligação e tente de novo.
 Non riesco a salvare i promemoria: riprova più tardi.	I can't save the reminders: try again later.	Impossible d'enregistrer les rappels : réessayez plus tard.	No puedo guardar los recordatorios: inténtalo más tarde.	Die Erinnerungen lassen sich nicht speichern: versuche es später erneut.	Não consigo salvar os lembretes: tente mais tarde.
 Non riesco a scaricare l'orario. Controlla la connessione.	I can't download the timetable. Check your connection.	Impossible de télécharger les horaires. Vérifiez la connexion.	No puedo descargar el horario. Comprueba la conexión.	Der Fahrplan lässt sich nicht laden. Prüfe die Verbindung.	Não consigo descarregar o horário. Verifica a ligação.
 Non riesco ad aggiornare: i tempi qui sotto sono quelli delle {0}.	Can't update: the times below are from {0}.	Impossible d'actualiser : les horaires ci-dessous datent de {0}.	No puedo actualizar: los tiempos de abajo son de las {0}.	Aktualisierung nicht möglich: Die Zeiten unten sind von {0}.	Não consigo atualizar: os horários abaixo são das {0}.
@@ -450,6 +457,7 @@ oltre un'ora fa	over an hour ago	il y a plus d'une heure	hace más de una hora	v
 oppure esci alle {0}	or leave at {0}	ou partez à {0}	o sal a las {0}	oder los um {0}	ou saia às {0}
 Ora	Time	Heure	Hora	Uhrzeit	Hora
 Ora di uscire	Time to leave	Heure de partir	Hora de salir	Zeit zu gehen	Hora de sair
+Orari programmati dal capolinea: con il traffico i mezzi possono partire o passare più tardi.	Scheduled times from the terminus: with traffic, vehicles may leave or pass later.	Horaires prévus depuis le terminus : avec la circulation, les véhicules peuvent partir ou passer plus tard.	Horarios programados desde la cabecera: con el tráfico, los vehículos pueden salir o pasar más tarde.	Geplante Zeiten ab der Endhaltestelle: bei Verkehr können die Fahrzeuge später abfahren oder vorbeikommen.	Horários programados a partir do terminal: com o trânsito, os veículos podem partir ou passar mais tarde.
 Orari, ritardi e soppressioni dei treni: ASTRAL. Cifre oro: ritardo già comunicato; grigie: orario programmato. Tocca un treno per vedere tutte le sue fermate.	Train times, delays and cancellations: ASTRAL. Gold digits: delay already announced; grey: scheduled time. Tap a train to see all its stops.	Horaires, retards et suppressions des trains : ASTRAL. Chiffres dorés : retard déjà annoncé ; gris : horaire prévu. Touchez un train pour voir tous ses arrêts.	Horarios, retrasos y supresiones de los trenes: ASTRAL. Cifras doradas: retraso ya comunicado; grises: horario programado. Toca un tren para ver todas sus paradas.	Zugzeiten, Verspätungen und Ausfälle: ASTRAL. Goldene Ziffern: Verspätung bereits gemeldet; grau: Fahrplanzeit. Tippe auf einen Zug, um alle seine Halte zu sehen.	Horários, atrasos e cancelamentos dos trens: ASTRAL. Dígitos dourados: atraso já comunicado; cinza: horário programado. Toque em um trem para ver todas as suas paradas.
 Orario aggiornato.	Timetable updated.	Horaires mis à jour.	Horario actualizado.	Fahrplan aktualisiert.	Horários atualizados.
 Orario del {0}, incluso nell'app · 	Timetable of {0}, built into the app · 	Horaires du {0}, inclus dans l'app · 	Horario del {0}, incluido en la app · 	Fahrplan vom {0}, in der App enthalten · 	Horários de {0}, incluídos no app · 
@@ -474,6 +482,9 @@ Palina: la tua fermata	Palina: your stop	Palina : votre arrêt	Palina: tu parada
 Palina: prossimi passaggi	Palina: next departures	Palina : prochains passages	Palina: próximos pasos	Palina: nächste Abfahrten	Palina: próximas passagens
 Palina: prossimo passaggio	Palina: next departure	Palina : prochain passage	Palina: próximo paso	Palina: nächste Abfahrt	Palina: próxima passagem
 Partenza e arrivo sono nello stesso punto.	Start and destination are in the same place.	Le départ et l'arrivée sont au même endroit.	La salida y la llegada están en el mismo punto.	Start und Ziel liegen am selben Ort.	Partida e chegada estão no mesmo lugar.
+Partenze	Departures	Départs	Salidas	Abfahrten	Partidas
+Partenze dal capolinea	Departures from the terminus	Départs du terminus	Salidas desde la cabecera	Abfahrten ab Endhaltestelle	Partidas do terminal
+Partenze del {0}	{0} departures	Départs du {0}	Salidas del {0}	Abfahrten der {0}	Partidas do {0}
 Partenze precedenti	Earlier departures	Départs précédents	Salidas anteriores	Frühere Abfahrten	Partidas anteriores
 Partenze successive	Later departures	Départs suivants	Salidas posteriores	Spätere Abfahrten	Partidas seguintes
 Parti	Set off	Partez	Sal	Losgehen	Saia
@@ -531,6 +542,7 @@ Preparo l'orario di Roma…	Preparing the Rome timetable…	Préparation des hor
 Preparo l'orario…	Preparing the timetable…	Préparation des horaires…	Preparando el horario…	Fahrplan wird vorbereitet…	Preparando os horários…
 Prima	Earliest	Plus tôt	Antes	Früheste	Mais cedo
 prima di un'importazione	before an import	avant une importation	antes de una importación	vor einem Import	antes de uma importação
+prima {0}, ultima {1}	first {0}, last {1}	premier {0}, dernier {1}	primera {0}, última {1}	erste {0}, letzte {1}	primeira {0}, última {1}
 Privacy	Privacy	Confidentialité	Privacidad	Datenschutz	Privacidade
 Promemoria	Reminders	Rappels	Recordatorios	Erinnerungen	Lembretes
 Promemoria ricorrente	Recurring reminder	Rappel récurrent	Recordatorio periódico	Wiederkehrende Erinnerung	Lembrete recorrente
@@ -771,6 +783,8 @@ Widget «esci tra»	“Leave in” widget	Widget « partez dans »	Widget «sal 
 {0} ora fa	{0} hour ago	il y a {0} heure	hace {0} hora	vor {0} Stunde	há {0} hora
 {0} orario	{0} sched.	{0} prévu	{0} prog.	{0} Plan	{0} prog.
 {0} ore fa	{0} hours ago	il y a {0} heures	hace {0} horas	vor {0} Stunden	há {0} horas
+{0} partenza	{0} departure	{0} départ	{0} salida	{0} Abfahrt	{0} partida
+{0} partenze	{0} departures	{0} départs	{0} salidas	{0} Abfahrten	{0} partidas
 {0} per iPhone	{0} for iPhone	{0} pour iPhone	{0} para iPhone	{0} für iPhone	{0} para iPhone
 {0} per {1}	{0} to {1}	{0} pour {1}	{0} a {1}	{0} nach {1}	{0} para {1}
 {0} preferita	{0} favourite	{0} favori	{0} favorito	{0} Favorit	{0} favorito
