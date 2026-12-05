@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 
 package it.palinaroma.ui
 
@@ -74,6 +74,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -86,6 +87,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -390,7 +392,12 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                                 colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
                                 modifier = Modifier.testTag("evita-linea"),
                             )
-                            DropdownMenu(expanded = aperto, onDismissRequest = { aperto = false }) {
+                            // il menu e' una finestra a parte: anche qui i testTag come id, per le prove
+                            DropdownMenu(
+                                expanded = aperto,
+                                onDismissRequest = { aperto = false },
+                                modifier = Modifier.semantics { testTagsAsResourceId = true },
+                            ) {
                                 daEvitare.forEach { l ->
                                     DropdownMenuItem(
                                         text = { Text(l.nome, fontWeight = FontWeight.Bold) },
