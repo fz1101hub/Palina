@@ -13,12 +13,12 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.30"
+    MARKETING_VERSION: "0.31"
     PALINA_ICLOUD: "NO"
     # Google Drive: il client iOS del progetto Google Cloud, la parte prima di
     # ".apps.googleusercontent.com" (vuoto: "Non disponibile in questa versione")
     PALINA_GOOGLE_ID: ""
-    CURRENT_PROJECT_VERSION: "31"
+    CURRENT_PROJECT_VERSION: "32"
 # l'accesso a Google solo per il permesso su Google Drive (drive.file): le chiamate a Drive sono nel motore
 packages:
   GoogleSignIn:
