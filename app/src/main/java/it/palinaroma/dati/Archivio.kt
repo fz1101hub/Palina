@@ -120,6 +120,10 @@ object Archivio {
     private val _senzaGradini = MutableStateFlow(false)
     val senzaGradini: StateFlow<Boolean> = _senzaGradini.asStateFlow()
 
+    /** Le linee da evitare nei tragitti ("Metro A" chiusa per sciopero): valgono 24 ore, solo su questo telefono. */
+    private val _lineeEvitate = MutableStateFlow<List<LineaEvitata>>(emptyList())
+    val lineeEvitate: StateFlow<List<LineaEvitata>> = _lineeEvitate.asStateFlow()
+
     /** Chi deve sapere che preferiti, linee fissate o tragitti sono cambiati (widget e scorciatoie). */
     var quandoCambia: ((Context) -> Unit)? = null
 
@@ -140,6 +144,11 @@ object Archivio {
         _abitudini.value = CodificaAbitudini.leggi(impostazioni.getString("abitudini", null))
         _senzaGradini.value = impostazioni.getBoolean("tragitti_senza_gradini", false)
         OpzioniTragitti.senzaGradini = _senzaGradini.value
+        _lineeEvitate.value = lineeEvitateAttive(
+            CodificaLineeEvitate.leggi(impostazioni.getString("tragitti_linee_evitate", null)),
+            System.currentTimeMillis(),
+        )
+        OpzioniTragitti.lineeEvitate = _lineeEvitate.value
         _promemoriaQui.value = impostazioni.getBoolean("promemoria_qui", true)
         impostaLingua(app, _lingua.value)
         // backup e sincronizzazione: la prima volta i dati di oggi diventano voci
@@ -425,6 +434,15 @@ object Archivio {
     fun impostaAbitudini(storico: Map<String, List<Long>>) {
         _abitudini.value = storico
         impostazioni.edit().putString("abitudini", CodificaAbitudini.scrivi(storico)).apply()
+    }
+
+    /** "Evita una linea" nei tragitti, o "Usa di nuovo" se e' gia' evitata. */
+    fun evitaLinea(linea: LineaEvitata) {
+        val adesso = System.currentTimeMillis()
+        val nuove = cambiaLineaEvitata(lineeEvitateAttive(_lineeEvitate.value, adesso), linea, adesso)
+        _lineeEvitate.value = nuove
+        OpzioniTragitti.lineeEvitate = nuove
+        impostazioni.edit().putString("tragitti_linee_evitate", CodificaLineeEvitate.scrivi(nuove)).apply()
     }
 
     fun impostaSenzaGradini(si: Boolean) {

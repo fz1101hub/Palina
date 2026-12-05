@@ -108,6 +108,10 @@ jobs:
           # motore la sappia ancora leggere (Accessibilita.kt)
           curl -sL -m 30 -A "PalinaRoma (+https://github.com/${{ github.repository }})" \
             "https://www.atac.roma.it/tempo-reale/accessibilit%C3%A0-stazioni-metroferroviarie" -o /tmp/esito/atac-accessibilita.html || true
+          # "Evita una linea": Transitous accetta i tipi di mezzo senza la metro (LineeEvitate.kt)?
+          curl -s -m 30 -A "PalinaRoma (+https://github.com/${{ github.repository }})" \
+            "https://api.transitous.org/api/v5/plan?fromPlace=41.9009,12.5016&toPlace=41.9073,12.4475&numItineraries=5&transitModes=TRAM,FERRY,AIRPLANE,BUS,COACH,HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN,FUNICULAR,AERIAL_LIFT,OTHER" \
+            -o /tmp/esito/transitous-senza-metro.json -w "%{http_code}\n" > /tmp/esito/transitous-senza-metro.codice || true
           cd /tmp/esito
           git init -q -b web-esito
           git config user.name "github-actions[bot]"

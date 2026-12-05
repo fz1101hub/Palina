@@ -1,16 +1,20 @@
 package it.palinaroma.web
 
 import it.palinaroma.dati.CartaTragitto
+import it.palinaroma.dati.CodificaLineeEvitate
+import it.palinaroma.dati.LineaEvitata
 import it.palinaroma.dati.Luogo
 import it.palinaroma.dati.LuoghiTrovati
 import it.palinaroma.dati.MotoreTragitti
 import it.palinaroma.dati.OpzioniTragitti
 import it.palinaroma.dati.PezzoTragitto
 import it.palinaroma.dati.StatoTragitti
+import it.palinaroma.dati.TestiLineeEvitate
 import it.palinaroma.dati.TipoLuogo
 import it.palinaroma.dati.Transitous
 import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.attribuzioneTransitous
+import it.palinaroma.dati.lineeEvitateAttive
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
 import kotlinx.browser.localStorage
@@ -38,6 +42,16 @@ object StatoWeb {
     /** Senza gradini: salvato nel browser come sulle app, impostato all'avvio. */
     fun leggiOpzioni() {
         OpzioniTragitti.senzaGradini = runCatching { localStorage.getItem("tragitti_senza_gradini") == "si" }.getOrDefault(false)
+        OpzioniTragitti.lineeEvitate = lineeEvitateAttive(
+            CodificaLineeEvitate.leggi(runCatching { localStorage.getItem("tragitti_linee_evitate") }.getOrNull()),
+            adessoMs(),
+        )
+    }
+
+    /** "Evita una linea" (o "Usa di nuovo"): 24 ore, salvato nel browser. */
+    fun evita(linea: LineaEvitata) {
+        tragitti.evita(linea)
+        runCatching { localStorage.setItem("tragitti_linee_evitate", tragitti.testoLineeEvitate()) }
     }
 
     fun impostaSenzaGradini(si: Boolean) {
@@ -136,7 +150,33 @@ private fun moduloTragitto(s: StatoTragitti): List<HTMLElement> = listOf(
         })
         dentro("span", testo = tx("Senza gradini"))
     },
+    lineeEvitate(s),
 )
+
+/** Le linee evitate (tocca per usarle di nuovo) e "Evita una linea" con quelle dei risultati. */
+private fun lineeEvitate(s: StatoTragitti): HTMLElement = el("div", "scelte") {
+    s.evitate.forEach { l ->
+        dentro("button", "scelta attiva", TestiLineeEvitate.senza(l.nome) + " ✕") {
+            setAttribute("type", "button")
+            setAttribute("aria-label", TestiLineeEvitate.togli(l.nome))
+            alClic {
+                StatoWeb.evita(l)
+                sveglia.trySend(Unit)
+            }
+        }
+    }
+    if (s.daEvitare.isNotEmpty()) {
+        val scelta = dentro("select", "scelta") as HTMLSelectElement
+        scelta.setAttribute("aria-label", TestiLineeEvitate.EVITA)
+        scelta.appendChild(el("option", testo = TestiLineeEvitate.EVITA) { setAttribute("value", "") })
+        s.daEvitare.forEachIndexed { i, l -> scelta.appendChild(el("option", testo = l.nome) { setAttribute("value", i.toString()) }) }
+        scelta.addEventListener("change", {
+            s.daEvitare.getOrNull(scelta.value.toIntOrNull() ?: -1)?.let { StatoWeb.evita(it) }
+            sveglia.trySend(Unit)
+        })
+    }
+    if (s.evitate.isNotEmpty()) dentro("p", "spiegazione", TestiLineeEvitate.SPIEGAZIONE)
+}
 
 /** "Parti alle…" / "Arriva entro…": un orario scelto con il campo data e ora del browser. */
 private fun sceltaOra(s: StatoTragitti, arrivo: Boolean): HTMLElement {

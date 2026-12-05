@@ -33,6 +33,9 @@ data class StatoTragitti(
     val nomiOrdini: List<String>,
     /** Senza gradini: percorsi e mezzi per sedia a rotelle (scelta che resta). */
     val senzaGradini: Boolean = false,
+    /** Le linee evitate ("Senza Metro A", per 24 ore) e quelle dei risultati che si possono evitare. */
+    val evitate: List<LineaEvitata> = emptyList(),
+    val daEvitare: List<LineaEvitata> = emptyList(),
 )
 
 /** Un pezzo della mappa del tragitto: a piedi (tratteggiato) o con un mezzo. */
@@ -94,12 +97,29 @@ class MotoreTragitti(private val orario: Orario) {
     }
 
     private fun chiave(): String =
-        listOf(da?.inRiga(), a?.inRiga(), quando.toString(), istante.toString(), OpzioniTragitti.senzaGradini.toString()).joinToString("#")
+        listOf(
+            da?.inRiga(), a?.inRiga(), quando.toString(), istante.toString(), OpzioniTragitti.senzaGradini.toString(),
+            evitateAdesso().joinToString(",") { it.chiave },
+        ).joinToString("#")
 
     /** Senza gradini (l'app la salva e la reimposta all'avvio): la prossima ricerca ne tiene conto. */
     fun impostaSenzaGradini(si: Boolean) {
         OpzioniTragitti.senzaGradini = si
     }
+
+    private fun evitateAdesso(): List<LineaEvitata> = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs())
+
+    /** Le linee evitate salvate dall'app (testo di [testoLineeEvitate]), all'avvio. */
+    fun impostaLineeEvitate(testo: String?) {
+        OpzioniTragitti.lineeEvitate = lineeEvitateAttive(CodificaLineeEvitate.leggi(testo), adessoMs())
+    }
+
+    /** "Evita una linea" (o "Usa di nuovo"): la prossima ricerca ne tiene conto. Da salvare con [testoLineeEvitate]. */
+    fun evita(linea: LineaEvitata) {
+        OpzioniTragitti.lineeEvitate = cambiaLineaEvitata(evitateAdesso(), linea, adessoMs())
+    }
+
+    fun testoLineeEvitate(): String = CodificaLineeEvitate.scrivi(evitateAdesso())
 
     /** Il ritardo tipico delle linee di Roma, per il dettaglio (si legge dopo i risultati). */
     private var affidabilita: DatiAffidabilita? = null
@@ -231,6 +251,7 @@ class MotoreTragitti(private val orario: Orario) {
                 a == null || da == null -> tx("Scegli dove vuoi andare: cerca un indirizzo, un luogo o una fermata.")
                 inCorso -> null
                 r?.errore != null -> r.errore
+                pronto && r.tragitti.isEmpty() && evitateAdesso().isNotEmpty() -> TestiLineeEvitate.NESSUN_TRAGITTO
                 pronto && r.tragitti.isEmpty() -> tx("Nessun tragitto con i mezzi in questo orario. Prova a cambiare l'ora o il luogo.")
                 else -> null
             },
@@ -245,6 +266,8 @@ class MotoreTragitti(private val orario: Orario) {
             ordini = ordiniTragitti().map { it.first },
             nomiOrdini = ordiniTragitti().map { it.second },
             senzaGradini = OpzioniTragitti.senzaGradini,
+            evitate = evitateAdesso(),
+            daEvitare = if (pronto) lineeDaEvitare(r.tragitti, evitateAdesso()) else emptyList(),
         )
     }
 

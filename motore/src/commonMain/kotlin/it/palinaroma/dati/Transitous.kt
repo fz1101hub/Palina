@@ -199,8 +199,9 @@ object Transitous {
         istante: Long?,
         arrivaEntro: Boolean,
         cursore: String?,
+        modi: String? = null,
     ): RisultatoTragitti {
-        val testoJson = scarica(urlTragitti(da, a, istante, arrivaEntro, cursore), Attesa.MEDIA)
+        val testoJson = scarica(urlTragitti(da, a, istante, arrivaEntro, cursore, modi), Attesa.MEDIA)
         return withContext(Dispatchers.Default) { leggiTragitti(testoJson, da.nome, a.nome) }
     }
 
@@ -253,9 +254,13 @@ fun urlLuoghi(testo: String, vicino: Punto): String =
 object OpzioniTragitti {
     /** Senza gradini: percorsi a piedi e mezzi per sedia a rotelle (o passeggino). */
     var senzaGradini: Boolean = false
+
+    /** Le linee da evitare ("Metro A" chiusa per sciopero): valgono 24 ore (vedi LineeEvitate.kt). */
+    var lineeEvitate: List<LineaEvitata> = emptyList()
 }
 
-fun urlTragitti(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boolean, cursore: String?): String {
+/** [modi]: i tipi di mezzo ammessi (transitModes), null per tutti. */
+fun urlTragitti(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boolean, cursore: String?, modi: String? = null): String {
     val parametri = mutableListOf(
         "fromPlace" to da.coordinate,
         "toPlace" to a.coordinate,
@@ -266,6 +271,7 @@ fun urlTragitti(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boolean, curso
     if (istante != null) parametri += "time" to testoIstante(istante / 1000 * 1000)
     if (arrivaEntro) parametri += "arriveBy" to "true"
     if (cursore != null) parametri += "pageCursor" to cursore
+    if (modi != null) parametri += "transitModes" to modi
     return Transitous.API + "/v5/plan?" + parametri.joinToString("&") { (k, v) -> k + "=" + codifica(v) }
 }
 

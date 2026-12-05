@@ -44,6 +44,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import it.palinaroma.dati.TestiLineeEvitate
+import it.palinaroma.dati.lineeDaEvitare
+import it.palinaroma.dati.lineeEvitateAttive
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -182,7 +187,10 @@ object StatoTragitto {
     }
 
     private fun chiave(): String =
-        listOf(da?.inRiga(), a?.inRiga(), quando.toString(), OpzioniTragitti.senzaGradini.toString()).joinToString("#")
+        listOf(
+            da?.inRiga(), a?.inRiga(), quando.toString(), OpzioniTragitti.senzaGradini.toString(),
+            lineeEvitateAttive(OpzioniTragitti.lineeEvitate, System.currentTimeMillis()).joinToString(",") { it.chiave },
+        ).joinToString("#")
 
     /** Cerca solo se e' cambiato qualcosa o se i risultati hanno piu' di due minuti. */
     suspend fun cercaSeServe(context: Context) {
@@ -281,7 +289,9 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
         if (permesso && serveLaPosizione && stato.a == null) posizioneAttuale(context)
     }
     val senzaGradini by Archivio.senzaGradini.collectAsStateWithLifecycle()
-    LaunchedEffect(stato.da, stato.a, stato.quando, permesso, senzaGradini) {
+    val tutteEvitate by Archivio.lineeEvitate.collectAsStateWithLifecycle()
+    val evitate = lineeEvitateAttive(tutteEvitate, adesso)
+    LaunchedEffect(stato.da, stato.a, stato.quando, permesso, senzaGradini, evitate.map { it.chiave }) {
         if (stato.da == null || stato.a == null) return@LaunchedEffect
         if (serveLaPosizione && !permesso) return@LaunchedEffect
         stato.cercaSeServe(context)
@@ -337,20 +347,70 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                 })
             }
             item {
-                // senza scale, con mezzi accessibili (sedia a rotelle, passeggino): resta scelto
-                FilterChip(
-                    selected = senzaGradini,
-                    onClick = { Archivio.impostaSenzaGradini(!senzaGradini) },
-                    label = { Text(tx("Senza gradini")) },
-                    leadingIcon = { Icon(SediaARotelle, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = Oro,
-                        selectedLabelColor = Inchiostro,
-                        selectedLeadingIconColor = Inchiostro,
-                        containerColor = Superficie,
-                    ),
-                    modifier = Modifier.testTag("senza-gradini"),
-                )
+                val daEvitare = (stato.esito as? EsitoTragitti.Pronto)?.let { lineeDaEvitare(it.tragitti, evitate) }.orEmpty()
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // senza scale, con mezzi accessibili (sedia a rotelle, passeggino): resta scelto
+                    FilterChip(
+                        selected = senzaGradini,
+                        onClick = { Archivio.impostaSenzaGradini(!senzaGradini) },
+                        label = { Text(tx("Senza gradini")) },
+                        leadingIcon = { Icon(SediaARotelle, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = Oro,
+                            selectedLabelColor = Inchiostro,
+                            selectedLeadingIconColor = Inchiostro,
+                            containerColor = Superficie,
+                        ),
+                        modifier = Modifier.testTag("senza-gradini"),
+                    )
+                    // le linee evitate (per 24 ore): tocca per usarle di nuovo
+                    evitate.forEach { l ->
+                        FilterChip(
+                            selected = true,
+                            onClick = { Archivio.evitaLinea(l) },
+                            label = { Text(TestiLineeEvitate.senza(l.nome)) },
+                            trailingIcon = {
+                                Icon(Icons.Default.Clear, contentDescription = TestiLineeEvitate.togli(l.nome), modifier = Modifier.size(18.dp))
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = Oro,
+                                selectedLabelColor = Inchiostro,
+                                selectedTrailingIconColor = Inchiostro,
+                            ),
+                            modifier = Modifier.testTag("linea-evitata"),
+                        )
+                    }
+                    if (daEvitare.isNotEmpty()) {
+                        Box {
+                            var aperto by remember { mutableStateOf(false) }
+                            FilterChip(
+                                selected = false,
+                                onClick = { aperto = true },
+                                label = { Text(TestiLineeEvitate.EVITA) },
+                                colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
+                                modifier = Modifier.testTag("evita-linea"),
+                            )
+                            DropdownMenu(expanded = aperto, onDismissRequest = { aperto = false }) {
+                                daEvitare.forEach { l ->
+                                    DropdownMenuItem(
+                                        text = { Text(l.nome, fontWeight = FontWeight.Bold) },
+                                        leadingIcon = {
+                                            Box(Modifier.size(14.dp).background(Color(l.colore.toInt()), CircleShape))
+                                        },
+                                        onClick = {
+                                            aperto = false
+                                            Archivio.evitaLinea(l)
+                                        },
+                                        modifier = Modifier.testTag("evita-" + l.nome),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                if (evitate.isNotEmpty()) {
+                    Text(TestiLineeEvitate.SPIEGAZIONE, style = MaterialTheme.typography.bodySmall, color = Secondario, modifier = Modifier.padding(top = 4.dp))
+                }
             }
             if (serveLaPosizione && !permesso) {
                 item {
@@ -399,7 +459,8 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                     if (esito.tragitti.isEmpty()) {
                         item {
                             Text(
-                                tx("Nessun tragitto con i mezzi in questo orario. Prova a cambiare l'ora o il luogo."),
+                                if (evitate.isNotEmpty()) TestiLineeEvitate.NESSUN_TRAGITTO
+                                else tx("Nessun tragitto con i mezzi in questo orario. Prova a cambiare l'ora o il luogo."),
                                 color = Secondario,
                                 modifier = Modifier.padding(8.dp),
                             )

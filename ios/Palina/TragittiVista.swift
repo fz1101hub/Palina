@@ -19,6 +19,14 @@ final class Tragitti: ObservableObject {
         OpzioniTragitti.shared.senzaGradini = memoria.bool(forKey: "tragitti_senza_gradini")
     }
 
+    /** "Evita una linea" (o "Usa di nuovo" se e' gia' evitata): vale 24 ore, solo su questo iPhone. */
+    func evita(_ linea: LineaEvitata) {
+        guard let motore else { return }
+        motore.evita(linea: linea)
+        memoria.set(motore.testoLineeEvitate(), forKey: "tragitti_linee_evitate")
+        aggiorna()
+    }
+
     /** Senza gradini: percorsi e mezzi per sedia a rotelle (o passeggino); si salva. */
     func impostaSenzaGradini(_ si: Bool) {
         motore?.impostaSenzaGradini(si: si)
@@ -33,6 +41,8 @@ final class Tragitti: ObservableObject {
         guard self.orario !== orario else { return }
         self.orario = orario
         motore = MotoreTragitti(orario: orario)
+        // le linee evitate nelle ultime 24 ore
+        motore?.impostaLineeEvitate(testo: memoria.string(forKey: "tragitti_linee_evitate"))
         aggiorna()
     }
 
@@ -137,6 +147,7 @@ struct TragittiVista: View {
                     }
                     .tint(Tavolozza.oro)
                     .accessibilityIdentifier("senza-gradini")
+                    lineeEvitate(stato)
                 }
                 if tragitti.motore?.servePosizione() == true && posizione.negata {
                     Section {
@@ -209,10 +220,43 @@ struct TragittiVista: View {
         }
     }
 
-    /** Ricerca di nuovo quando cambiano luoghi, orario o arriva la posizione. */
+    /** Le linee evitate (tocca per usarle di nuovo) e "Evita una linea" con quelle dei risultati. */
+    @ViewBuilder
+    private func lineeEvitate(_ stato: StatoTragitti) -> some View {
+        ForEach(stato.evitate, id: \.chiave) { l in
+            Button {
+                tragitti.evita(l)
+            } label: {
+                HStack {
+                    Label(TestiLineeEvitate.shared.senza(nome: l.nome), systemImage: "nosign")
+                    Spacer()
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                }
+            }
+            .foregroundStyle(.primary)
+            .accessibilityLabel(TestiLineeEvitate.shared.togli(nome: l.nome))
+            .accessibilityIdentifier("linea-evitata")
+        }
+        if !stato.daEvitare.isEmpty {
+            Menu {
+                ForEach(stato.daEvitare, id: \.chiave) { l in
+                    Button(l.nome) { tragitti.evita(l) }
+                }
+            } label: {
+                Label(TestiLineeEvitate.shared.EVITA, systemImage: "arrow.triangle.branch")
+            }
+            .accessibilityIdentifier("evita-linea")
+        }
+        if !stato.evitate.isEmpty {
+            Text(TestiLineeEvitate.shared.SPIEGAZIONE).font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    /** Ricerca di nuovo quando cambiano luoghi, orario, linee evitate o arriva la posizione. */
     private var chiave: String {
         guard let s = tragitti.stato else { return "" }
-        return "\(s.da?.inRigaSwift ?? "")#\(s.a?.inRigaSwift ?? "")#\(s.quando)#\(s.quando == 0 ? 0 : s.istante)#\(posizione.lat != nil)#\(s.senzaGradini)"
+        let evitate = s.evitate.map { $0.chiave }.joined(separator: ",")
+        return "\(s.da?.inRigaSwift ?? "")#\(s.a?.inRigaSwift ?? "")#\(s.quando)#\(s.quando == 0 ? 0 : s.istante)#\(posizione.lat != nil)#\(s.senzaGradini)#\(evitate)"
     }
 
     @ViewBuilder

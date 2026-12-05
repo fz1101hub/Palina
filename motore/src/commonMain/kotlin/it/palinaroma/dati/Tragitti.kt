@@ -2,6 +2,9 @@ package it.palinaroma.dati
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.number
 
@@ -35,9 +38,14 @@ suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arri
     if (distanzaMetri(partenza.lat, partenza.lon, arrivo.lat, arrivo.lon) < 40) {
         return conErrore(tx("Partenza e arrivo sono nello stesso punto."))
     }
+    val evitate = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs())
     return try {
-        val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null)
-        EsitoRicercaTragitti(r.tragitti.distinctBy { it.chiave }, r.soloAPiedi, r.cursorePrima, r.cursoreDopo, adessoMs(), null)
+        if (evitate.isEmpty()) {
+            val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null)
+            EsitoRicercaTragitti(r.tragitti.distinctBy { it.chiave }, r.soloAPiedi, r.cursorePrima, r.cursoreDopo, adessoMs(), null)
+        } else {
+            cercaSenzaLinee(partenza, arrivo, istante, arrivaEntro, evitate)
+        }
     } catch (e: CancellationException) {
         throw e
     } catch (e: ErroreTransitous) {
@@ -45,6 +53,45 @@ suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arri
     } catch (_: Exception) {
         conErrore(tx("Non riesco a contattare Transitous. Controlla la connessione e riprova."))
     }
+}
+
+/**
+ * Con linee da evitare: la ricerca normale (senza i tragitti che le usano) e, insieme,
+ * una per ogni tipo di mezzo evitato senza quel tipo di mezzo, che trova le alternative
+ * piu' lente. Se le ricerche in piu' non riescono restano i risultati della prima.
+ */
+private suspend fun cercaSenzaLinee(
+    partenza: Luogo,
+    arrivo: Luogo,
+    istante: Long?,
+    arrivaEntro: Boolean,
+    evitate: List<LineaEvitata>,
+): EsitoRicercaTragitti = coroutineScope {
+    val altre = modiDaEvitare(evitate).map { modo ->
+        async {
+            senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, modiSenza(modo) ?: return@senzaErroriDiRete null) }
+                // Transitous non conosce un nome nuovo: con quelli di sempre
+                ?: senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, modiSenza(modo, sicuri = true) ?: return@senzaErroriDiRete null) }
+        }
+    }
+    val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null)
+    val trovati = altre.awaitAll().filterNotNull()
+    EsitoRicercaTragitti(
+        uniscTragittiSenzaLinee(listOf(r.tragitti) + trovati.map { it.tragitti }, evitate),
+        r.soloAPiedi,
+        r.cursorePrima,
+        r.cursoreDopo,
+        adessoMs(),
+        null,
+    )
+}
+
+private suspend fun <T> senzaErroriDiRete(blocco: suspend () -> T?): T? = try {
+    blocco()
+} catch (e: CancellationException) {
+    throw e
+} catch (_: Exception) {
+    null
 }
 
 /** Le partenze precedenti o successive, unite a quelle gia' trovate (senza rete restano quelle). */
@@ -59,7 +106,9 @@ suspend fun altriTragitti(
     val cursore = (if (dopo) attuale.cursoreDopo else attuale.cursorePrima) ?: return attuale
     return try {
         val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, cursore)
+        val evitate = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs())
         val uniti = (if (dopo) attuale.tragitti + r.tragitti else r.tragitti + attuale.tragitti)
+            .filter { !usaLineeEvitate(it, evitate) }
             .distinctBy { it.chiave }
             .sortedBy { it.partenza }
         attuale.copy(
