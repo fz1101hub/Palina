@@ -79,7 +79,8 @@ private struct RigaOra: View {
     let ora: OraPartenze
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        // l'ora in alto, accanto alla prima riga di minuti (come alla palina)
+        HStack(alignment: .top, spacing: 12) {
             Text(ora.ora).font(.title3.bold().monospacedDigit()).frame(width: 36, alignment: .leading)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 34), spacing: 6, alignment: .leading)], alignment: .leading, spacing: 6) {
                 ForEach(Array(ora.minuti.enumerated()), id: \.offset) { _, m in
