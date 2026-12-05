@@ -329,6 +329,11 @@ jobs:
           sleep 8
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-23-backup.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
+          # 20. Le partenze del 64 dal capolinea
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "partenze:$l64" -direzione 0
+          sleep 16
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-24-partenze.png
+          xcrun simctl terminate "$dispositivo" it.palinaroma
           # 16. iPad: la Home e una fermata, in orizzontale
           tavoletta=$(xcrun simctl create prova-ipad "iPad Air 11-inch (M3)" 2>/dev/null || xcrun simctl create prova-ipad "iPad (A16)" 2>/dev/null || xcrun simctl create prova-ipad "iPad Air 11-inch (M2)" 2>/dev/null || true)
           if [ -n "$tavoletta" ]; then

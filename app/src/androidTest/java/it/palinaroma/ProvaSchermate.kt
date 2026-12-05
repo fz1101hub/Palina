@@ -557,6 +557,26 @@ class ProvaSchermate {
         }
     }
 
+    /** Le partenze dal capolinea della linea 64, dalla schermata della linea. */
+    @Test
+    fun b9_partenzeDalCapolinea() {
+        tocca(By.res("cerca"))
+        scrivi("64")
+        premi(By.res("linea"), 20_000, "la linea tra i risultati")
+        premi(By.res("apri-partenze"), 20_000, "«Partenze dal capolinea»")
+        aspetta(By.res("partenze"), 10_000, "la schermata delle partenze")
+        aspettaUnoDi(
+            60_000,
+            "le partenze",
+            By.res("prossima-partenza"),
+            By.textContains("Nessuna partenza"),
+            By.textContains("Non riesco a leggere le partenze"),
+            By.textContains("partenze ·"),
+        )
+        attendi(1_500)
+        schermata("48-partenze-dal-capolinea")
+    }
+
     @Test
     fun b7_esportaCancellaReimporta() {
         // la schermata del backup, dalle impostazioni
