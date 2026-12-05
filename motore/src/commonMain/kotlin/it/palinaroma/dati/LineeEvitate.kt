@@ -32,9 +32,12 @@ fun modoTransitous(modo: String): String = when (modo) {
 fun lineaDelTratto(t: Tratto, adessoMs: Long = 0L): LineaEvitata =
     LineaEvitata(t.linea.ifEmpty { t.nomeMezzo }, modoTransitous(t.modo), coloreTratto(t), adessoMs)
 
-/** Le linee evitate ancora valide (meno di 24 ore). */
+/**
+ * Le linee evitate ancora valide (meno di 24 ore). Una scelta "dopo" [adessoMs] vale:
+ * le schermate aggiornano il loro "adesso" ogni tanto, la scelta e' appena fatta.
+ */
 fun lineeEvitateAttive(evitate: List<LineaEvitata>, adessoMs: Long): List<LineaEvitata> =
-    evitate.filter { adessoMs - it.dalMs in 0 until DURATA_LINEE_EVITATE_MS }
+    evitate.filter { adessoMs - it.dalMs < DURATA_LINEE_EVITATE_MS }
 
 /** Il tragitto usa una delle linee [evitate]. */
 fun usaLineeEvitate(t: Tragitto, evitate: List<LineaEvitata>): Boolean {

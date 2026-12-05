@@ -78,6 +78,8 @@ class LineeEvitateTest {
         // valgono 24 ore
         assertEquals(1, lineeEvitateAttive(una, t0 + 23 * 3_600_000L).size)
         assertTrue(lineeEvitateAttive(una, t0 + 25 * 3_600_000L).isEmpty())
+        // scelta un attimo dopo l'"adesso" della schermata: vale lo stesso
+        assertEquals(1, lineeEvitateAttive(una, t0 - 15_000).size)
         // si salvano e si rileggono
         assertEquals(una, CodificaLineeEvitate.leggi(CodificaLineeEvitate.scrivi(una)))
         assertTrue(CodificaLineeEvitate.leggi("non json").isEmpty())
