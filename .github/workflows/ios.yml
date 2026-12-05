@@ -110,7 +110,8 @@ jobs:
   # 2. iPhone: motore come XCFramework, progetto XcodeGen, simulatore, IPA
   iphone:
     runs-on: macos-latest
-    timeout-minutes: 60
+    # il simulatore a volte e' lento (fino a 50 minuti di prove): l'IPA viene dopo
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
