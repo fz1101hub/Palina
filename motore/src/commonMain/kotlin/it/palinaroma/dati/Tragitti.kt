@@ -105,13 +105,29 @@ private suspend fun cercaSenzaLinee(
     }
     val trovati = (altre + passando + accanto).awaitAll().filterNotNull()
     EsitoRicercaTragitti(
-        uniscTragittiSenzaLinee(listOf(principali) + trovati.map { conLineeFL(it.tragitti) }, evitate),
+        uniscTragittiSenzaLinee(listOf(principali) + trovati.map { conLineeFL(nellaFinestra(r.tragitti, it.tragitti)) }, evitate),
         r.soloAPiedi,
         r.cursorePrima,
         r.cursoreDopo,
         adessoMs(),
         null,
     )
+}
+
+/** Quanto prima e dopo le partenze della ricerca principale si tengono quelle delle ricerche in piu'. */
+private const val FINESTRA_ALTRE_MS = 20 * 60_000L
+
+/**
+ * Le partenze di una ricerca in piu' ([altri]) nella stessa fascia oraria della ricerca
+ * principale ([principali]), al massimo [quante]: con una fermata "via" Transitous puo'
+ * dare decine di partenze per ore, che riempirebbero l'elenco.
+ */
+fun nellaFinestra(principali: List<Tragitto>, altri: List<Tragitto>, quante: Int = 6): List<Tragitto> {
+    val ordinati = altri.sortedBy { it.partenza }
+    if (principali.isEmpty()) return ordinati.take(quante)
+    val da = principali.minOf { it.partenza } - FINESTRA_ALTRE_MS
+    val a = principali.maxOf { it.partenza } + FINESTRA_ALTRE_MS
+    return ordinati.filter { it.partenza in da..a }.take(quante)
 }
 
 private suspend fun <T> senzaErroriDiRete(blocco: suspend () -> T?): T? = try {

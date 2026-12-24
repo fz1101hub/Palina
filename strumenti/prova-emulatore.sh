@@ -172,6 +172,8 @@ cp -r "$MODULO/build/outputs/androidTest-results" "$RISULTATI/junit" 2>/dev/null
     [ -n "$RILASCIO" ] && echo "APK di rilascio ($(du -h "$APK_RILASCIO" | cut -f1)): $RILASCIO"
     grep -E "Starting [0-9]+ tests|Tests on .* failed|tests completed|FAILED|BUILD (SUCCESSFUL|FAILED)|^e: |error:" "$RISULTATI/prova.log" | head -60
     grep -A15 "What went wrong" "$RISULTATI/prova.log" | head -40
+    # i test falliti e il perche', dal rapporto JUnit (cosi' si leggono anche nel registro del lavoro)
+    find "$MODULO/build/outputs/androidTest-results" -name "TEST-*.xml" -exec grep -h -B1 -A4 "<failure" {} + 2>/dev/null | cut -c1-400 | head -40
 } > "$RISULTATI/riassunto.txt"
 cat "$RISULTATI/riassunto.txt"
 

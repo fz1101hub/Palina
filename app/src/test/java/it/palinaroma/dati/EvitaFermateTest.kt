@@ -86,6 +86,19 @@ class EvitaFermateTest {
     }
 
     @Test
+    fun soloLePartenzeVicineDelleRicercheInPiu() {
+        fun alle(minuti: Int) = Tragitto(t0 + minuti * 60_000L, t0 + (minuti + 15) * 60_000L, 900, 0, emptyList())
+        val principali = listOf(alle(0), alle(6), alle(12))
+        // con la fermata "via" Transitous ne da' decine, per ore: si tengono quelle vicine, al massimo 6
+        val via = (0..60).map { alle(it * 5 - 60) }
+        val tenute = nellaFinestra(principali, via)
+        assertEquals(6, tenute.size)
+        assertTrue(tenute.all { it.partenza >= t0 - 20 * 60_000L && it.partenza <= t0 + 32 * 60_000L })
+        assertEquals(listOf(alle(-20), alle(-15)), nellaFinestra(principali, via).take(2))
+        assertEquals(2, nellaFinestra(emptyList(), via, quante = 2).size)
+    }
+
+    @Test
     fun salvataggioDelleFermate() {
         val linea = lineaDelTratto(busABarberini.mezzi.single(), t0)
         val testo = CodificaLineeEvitate.scrivi(listOf(stazione, linea))

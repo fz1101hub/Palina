@@ -219,8 +219,10 @@ class ProvaOrologio {
         Thread.sleep(1_500)
         schermata("15-partenze")
         orologio.pressBack()
+        assertTrue("di nuovo la linea", orologio.wait(Until.hasObject(By.text("Partenze dal capolinea")), 10_000) == true)
         orologio.pressBack()
-        assertTrue("di nuovo l'elenco", orologio.wait(Until.hasObject(By.text("Palina")), 10_000) == true)
+        // l'elenco resta scorso fino alla riga dell'8 (il titolo «Palina» e' piu' su)
+        assertTrue("di nuovo l'elenco", orologio.wait(Until.hasObject(By.descContains("verso Casaletto")), 10_000) == true)
     }
 
     @Test
