@@ -119,6 +119,12 @@ class MainActivity : ComponentActivity() {
         Richieste.da(intent, this)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // "Avvisami" chiesto mentre si lasciava l'app: il servizio puo' partire adesso
+        Avvisatore.appInPrimoPiano(applicationContext)
+    }
+
     override fun onStop() {
         super.onStop()
         // uscendo da Palina i widget prendono i dati piu' recenti
@@ -193,7 +199,8 @@ private fun Navigazione() {
             }
             cosa.startsWith("fermata:") -> {
                 tornaAllaHome()
-                apriFermata(cosa.removePrefix("fermata:"))
+                // senza la fermata (un collegamento incompleto) resta la Home
+                cosa.removePrefix("fermata:").takeIf { it.isNotBlank() }?.let(apriFermata)
             }
             // "Quanto manca": la fermata e i tempi letti ad alta voce (assistente o scorciatoia)
             cosa.startsWith("voce:") -> {
@@ -213,7 +220,7 @@ private fun Navigazione() {
             }
             cosa.startsWith("linea:") -> {
                 tornaAllaHome()
-                apriLinea(cosa.removePrefix("linea:"), null)
+                cosa.removePrefix("linea:").takeIf { it.isNotBlank() }?.let { apriLinea(it, null) }
             }
             // dal promemoria: "Avvisami" per il prossimo passaggio, con il conto alla rovescia in Home
             cosa.startsWith("avvisami:") -> {

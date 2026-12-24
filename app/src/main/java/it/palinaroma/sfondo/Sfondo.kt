@@ -83,12 +83,26 @@ object Promemorie {
         context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).edit().putLong("promemoria_fino", ms).apply()
     }
 
-    /** Programma la prossima volta (una sola sveglia per tutti i promemoria). */
-    fun programma(context: Context) {
+    /** Quelli da guardare: dall'ultima volta, al massimo da un'ora fa (uno di ieri non serve piu'). */
+    private fun daGuardare(context: Context, adesso: Long): Long = maxOf(guardatiFino(context), adesso - 60 * 60_000)
+
+    /** I promemoria sono cambiati: valgono da adesso (uno nuovo con l'ora di poco fa non suona subito). */
+    fun cambiati(context: Context) {
+        salvaGuardatiFino(context, maxOf(guardatiFino(context), System.currentTimeMillis()))
+        programma(context)
+    }
+
+    /**
+     * Programma la prossima volta (una sola sveglia per tutti i promemoria). Con [recupera], se
+     * ne e' rimasto indietro uno (telefono spento a quell'ora, o sveglia persa) suona adesso.
+     */
+    fun programma(context: Context, recupera: Boolean = true) {
         val allarmi = context.getSystemService(AlarmManager::class.java) ?: return
         // i promemoria sono su tutti i dispositivi: suonano solo dove l'utente lo ha scelto
         val elenco = if (Archivio.promemoriaQui.value) promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value) else emptyList()
-        val prossima = prossimoPromemoria(elenco, maxOf(System.currentTimeMillis(), guardatiFino(context)))
+        val adesso = System.currentTimeMillis()
+        if (recupera && promemoriaTra(elenco, daGuardare(context, adesso), adesso).isNotEmpty()) scatta(context)
+        val prossima = prossimoPromemoria(elenco, maxOf(adesso, guardatiFino(context)))
         val intento = allarme(context)
         if (prossima == null) {
             allarmi.cancel(intento)
@@ -106,6 +120,8 @@ object Promemorie {
     /** All'ora del promemoria: i tempi si chiedono in un lavoro con la rete (il ricevitore ha pochi secondi). */
     fun scatta(context: Context) {
         val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
+        // gia' in coda o in corso: un secondo lo fermerebbe a meta' (e alla fine riguarda comunque l'ora)
+        if (pianificatore.getPendingJob(LAVORO) != null) return
         fun lavoro() = JobInfo.Builder(LAVORO, ComponentName(context, LavoroSfondo::class.java))
             .setExtras(PersistableBundle().apply { putString("cosa", "promemoria") })
         // subito (un lavoro "urgente" non puo' avere una scadenza); se Android lo rifiuta, appena puo'
@@ -158,7 +174,7 @@ object Promemorie {
         // da dove si era arrivati (al massimo un'ora fa: un promemoria di ieri non serve piu')
         // fino a un minuto da adesso (la sveglia puo' arrivare un po' prima): ognuno una volta
         val fino = adesso + 60_000
-        val dal = maxOf(guardatiFino(context), adesso - 60 * 60_000)
+        val dal = daGuardare(context, adesso)
         val daMostrare = if (!Archivio.promemoriaQui.value) emptyList()
         else promemoriaTra(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), dal, fino)
         if (orario != null) {
@@ -172,7 +188,7 @@ object Promemorie {
             }
             salvaGuardatiFino(context, fino)
         }
-        programma(context)
+        programma(context, recupera = false)
     }
 }
 

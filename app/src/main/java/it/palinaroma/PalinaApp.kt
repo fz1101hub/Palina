@@ -40,7 +40,7 @@ class PalinaApp : Application() {
         Promemorie.preparaCanale(this)
         AvvisiLinee.preparaCanale(this)
         Archivio.quandoCambianoPromemoria = { context ->
-            Promemorie.programma(context)
+            Promemorie.cambiati(context)
             AvvisiLinee.programma(context)
         }
         Promemorie.programma(this)

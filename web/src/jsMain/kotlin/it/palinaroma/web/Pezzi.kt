@@ -49,7 +49,7 @@ fun sezione(titolo: String, aggiornato: String? = null): HTMLElement = el("div",
     if (aggiornato != null) {
         dentro("span", "aggiornato") {
             dentro("span", "vivo")
-            dentro("span", testo = aggiornato)
+            dentro("span", testo = aggiornato) { setAttribute("data-vivo", "") }
         }
     }
 }

@@ -142,25 +142,31 @@ fun rimasteDopo(t: Tratto, partenze: List<PartenzaTransitous>): Int =
 
 private val memoriaTratti = HashMap<String, UltimaCorsa?>()
 
-/** Per il tratto [t]: ultima o penultima corsa di oggi? (null: no, o non si sa). */
-suspend fun ultimaCorsaTratto(t: Tratto): UltimaCorsa? {
-    if (t.aPiedi || t.cancellato || !daControllareUltima(t.partenzaPrevista)) return null
-    val fermata = t.da.fermataId ?: return null
-    val chiave = chiaveTratto(t)
-    chiaveMemoria.withLock { if (memoriaTratti.containsKey(chiave)) return memoriaTratti[chiave] }
+/**
+ * Per i [tratti] presi alla stessa fermata: ultima o penultima corsa di oggi? (null: no). Una
+ * sola richiesta, dalla prima partenza a fine servizio: basta per tutti. Senza rete niente,
+ * si riprova la volta dopo.
+ */
+private suspend fun ultimeAllaFermata(tratti: List<Tratto>): Map<String, UltimaCorsa?> {
+    val note = chiaveMemoria.withLock { tratti.map { chiaveTratto(it) }.filter { it in memoriaTratti }.associateWith { memoriaTratti[it] } }
+    val daChiedere = tratti.filter { chiaveTratto(it) !in note }
+    val primo = daChiedere.minByOrNull { it.partenzaPrevista } ?: return note
+    val fermata = primo.da.fermataId ?: return note
     val partenze = try {
-        Transitous.partenzeFinoA(fermata, t.da.lat, t.da.lon, t.partenzaPrevista + 60_000, fineServizio(t.partenzaPrevista), idTransitous = true)
+        Transitous.partenzeFinoA(
+            fermata, primo.da.lat, primo.da.lon, primo.partenzaPrevista + 60_000, fineServizio(primo.partenzaPrevista), idTransitous = true,
+        )
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {
-        return null
+        return note
     }
-    val esito = ultimaDaRimaste(rimasteDopo(t, partenze))
+    val nuove = daChiedere.associate { chiaveTratto(it) to ultimaDaRimaste(rimasteDopo(it, partenze)) }
     chiaveMemoria.withLock {
         if (memoriaTratti.size > 300) memoriaTratti.clear()
-        memoriaTratti[chiave] = esito
+        memoriaTratti.putAll(nuove)
     }
-    return esito
+    return note + nuove
 }
 
 /** "64: ultima corsa", "Metro B: penultima corsa". */
@@ -169,14 +175,17 @@ fun testoUltimaDelTratto(t: Tratto, u: UltimaCorsa): String =
 
 /**
  * Per ogni tragitto ([Tragitto.chiave]) i mezzi che sono l'ultima o la
- * penultima corsa. Al massimo 4 richieste insieme; i tratti uguali si chiedono
- * una volta sola.
+ * penultima corsa. Una richiesta per fermata, al massimo 4 insieme.
  */
 suspend fun ultimeDeiTragitti(tragitti: List<Tragitto>): Map<String, List<Pair<Tratto, UltimaCorsa>>> = coroutineScope {
-    val tratti = tragitti.flatMap { it.mezzi }.filter { daControllareUltima(it.partenzaPrevista) }.distinctBy { chiaveTratto(it) }
+    val perFermata = tragitti.flatMap { it.mezzi }
+        .filter { !it.cancellato && it.da.fermataId != null && daControllareUltima(it.partenzaPrevista) }
+        .distinctBy { chiaveTratto(it) }
+        // la stessa fermata, nella stessa serata
+        .groupBy { it.da.fermataId to fineServizio(it.partenzaPrevista) }.values
     val esiti = HashMap<String, UltimaCorsa?>()
-    for (gruppo in tratti.chunked(4)) {
-        gruppo.map { t -> async { chiaveTratto(t) to ultimaCorsaTratto(t) } }.awaitAll().forEach { (k, v) -> esiti[k] = v }
+    for (gruppo in perFermata.chunked(4)) {
+        gruppo.map { t -> async { ultimeAllaFermata(t) } }.awaitAll().forEach { esiti.putAll(it) }
     }
     tragitti.mapNotNull { tr ->
         val trovati = tr.mezzi.mapNotNull { m -> esiti[chiaveTratto(m)]?.let { m to it } }

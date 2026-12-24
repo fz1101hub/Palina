@@ -12,6 +12,7 @@ struct HomeVista: View {
     @State private var vicine: [VoceFermata] = []
     @State private var stato: StatoHome?
     @State private var trovate: [VoceFermata] = []
+    @State private var linee: [VoceLinea] = []
     @EnvironmentObject private var salvati: Salvati
     @EnvironmentObject private var tragitti: Tragitti
     /** Il minuto attuale, per "esci tra". */
@@ -48,10 +49,26 @@ struct HomeVista: View {
                                     Text(tx("cerca anche tra indirizzi e luoghi")).font(.footnote).foregroundStyle(.secondary)
                                 }
                             } icon: {
-                                Image(systemName: "mappin.and.ellipse").foregroundStyle(Tavolozza.oro)
+                                Image(systemName: "mappin.and.ellipse").foregroundStyle(Tavolozza.accento)
                             }
                         }
                         .accessibilityIdentifier("cerca-luogo")
+                    }
+                }
+                if !linee.isEmpty {
+                    Section(tx("Linee")) {
+                        DisposizioneACapo(spazio: 8) {
+                            ForEach(linee, id: \.lineaId) { l in
+                                Button {
+                                    navigazione.percorso.append(.linea(RichiestaLinea(lineaId: l.lineaId)))
+                                } label: {
+                                    BadgeLinea(nome: l.nome, colore: l.colore, grande: true)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityHint(tx("apri la linea"))
+                                .accessibilityIdentifier("linea")
+                            }
+                        }
                     }
                 }
                 Section(tx("Fermate")) {
@@ -120,10 +137,10 @@ struct HomeVista: View {
             }
         }
         .navigationTitle("Palina")
-        .searchable(text: $testo, prompt: tx("Cerca una fermata o un codice"))
+        .searchable(text: $testo, prompt: tx("Fermata, palina, linea o luogo"))
         .onAppear { posizione.avvia() }
         .task(id: chiave) { await seguiTempi() }
-        .task(id: testo) { cerca() }
+        .task(id: "\(archivio.versione)#\(testo)") { cerca() }
     }
 
     @ViewBuilder
@@ -183,7 +200,7 @@ struct HomeVista: View {
             .task(id: salvati.elenco.map(\.id)) { await seguiPartenze() }
         }
         if let avviso = stato?.avviso {
-            Text(avviso).font(.footnote).foregroundStyle(Tavolozza.oro)
+            Text(avviso).font(.footnote).foregroundStyle(Tavolozza.accento)
         }
         if let sciopero {
             Section { SchedaSciopero(sciopero: sciopero) }
@@ -198,6 +215,8 @@ struct HomeVista: View {
                         if let url = URL(string: SegnalazioneKt.indirizzoSegnalazione(resoconto: resoconto)) {
                             Link(TestiSegnalazione.shared.SEGNALA, destination: url)
                                 .buttonStyle(.borderedProminent)
+                                .tint(Tavolozza.oro)
+                                .foregroundStyle(Tavolozza.inchiostro)
                                 .simultaneousGesture(TapGesture().onEnded { segnalazioni.chiudi() })
                         }
                         ShareLink(item: resoconto) { Text(TestiSegnalazione.shared.CONDIVIDI) }
@@ -218,7 +237,10 @@ struct HomeVista: View {
                     Text(v.testo).font(.footnote)
                     HStack(spacing: 16) {
                         if let url = URL(string: v.indirizzo) {
-                            Link(v.azione, destination: url).buttonStyle(.borderedProminent)
+                            Link(v.azione, destination: url)
+                                .buttonStyle(.borderedProminent)
+                                .tint(Tavolozza.oro)
+                                .foregroundStyle(Tavolozza.inchiostro)
                         }
                         Button(TestiVersione.shared.CHIUDI) { nuovaVersione.chiudi() }
                             .buttonStyle(.borderless)
@@ -338,6 +360,7 @@ struct HomeVista: View {
         guard let home = archivio.home else { return }
         let t = testo.trimmingCharacters(in: .whitespaces)
         trovate = t.isEmpty ? [] : home.cerca(testo: t)
+        linee = t.isEmpty ? [] : home.cercaLinee(testo: t)
     }
 }
 
@@ -368,7 +391,7 @@ struct SchedaPreferitaVistaSwift: View {
                     Text(nome.uppercased())
                         .font(.system(size: 12, weight: .bold))
                         .tracking(1.4)
-                        .foregroundStyle(Tavolozza.oro)
+                        .foregroundStyle(Tavolozza.accento)
                 }
                 HStack(alignment: .firstTextBaseline) {
                     Text(scheda.nome).font(.headline).lineLimit(2)
@@ -434,7 +457,7 @@ struct Pillola: View {
     var body: some View {
         Text(pillola.testo)
             .font(.footnote.weight(pillola.tempoReale ? .bold : .medium))
-            .foregroundStyle(pillola.tempoReale ? Tavolozza.oro : Color.secondary)
+            .foregroundStyle(pillola.tempoReale ? Tavolozza.accento : Color.secondary)
             .lineLimit(1)
             .padding(.horizontal, 9)
             .padding(.vertical, 4)
@@ -454,7 +477,7 @@ struct SchedaSciopero: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(AvvisiPerTeKt.titoloSciopero(s: sciopero).uppercased())
-                .font(.system(size: 12, weight: .bold)).tracking(1.4).foregroundStyle(Tavolozza.oro)
+                .font(.system(size: 12, weight: .bold)).tracking(1.4).foregroundStyle(Tavolozza.accento)
             Text(sciopero.titolo).font(.subheadline.weight(.medium)).lineLimit(aperta ? 6 : 2)
             if let fasce = sciopero.fasce { Text(fasce).font(.footnote) }
             if aperta {
@@ -484,7 +507,7 @@ struct SchedaCondivisione: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(tx("In condivisione qui vicino").uppercased())
-                            .font(.system(size: 12, weight: .bold)).tracking(1.4).foregroundStyle(Tavolozza.oro)
+                            .font(.system(size: 12, weight: .bold)).tracking(1.4).foregroundStyle(Tavolozza.accento)
                         Text(riquadro.riassunto).font(.subheadline).foregroundStyle(Color.primary)
                     }
                     Spacer()

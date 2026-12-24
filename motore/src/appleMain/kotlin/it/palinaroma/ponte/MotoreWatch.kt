@@ -108,6 +108,8 @@ class MotoreWatch {
         val nuovo = CodificaOrologio.leggi(json) ?: return false
         val attuale = tabellone
         if (attuale != null && attuale.creato > nuovo.creato) return false
+        // l'iPhone era senza rete: meglio i tempi di poco fa (con la loro eta') che niente
+        if (tabelloneDaTenere(attuale, nuovo, adessoMs()) !== nuovo) return false
         tabellone = nuovo
         return true
     }

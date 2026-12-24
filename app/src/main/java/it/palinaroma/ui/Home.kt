@@ -252,8 +252,9 @@ private fun rememberVicine(orario: Orario): Triple<StatoVicino, Boolean, () -> U
     }
     // le fermate compaiono con la prima posizione (anche approssimativa) e si
     // aggiornano man mano che arriva una posizione piu' precisa
-    LaunchedEffect(permesso, stato.tentativo, orario) {
-        if (!permesso) return@LaunchedEffect
+    // solo con Palina davanti: in sottofondo (anche con un "Avvisami" in corso) il GPS resta spento
+    val cicloVita = LocalLifecycleOwner.current
+    suspend fun segui() {
         if (stato.fermate.isEmpty()) stato.messaggio = tx("Cerco la tua posizione…")
         stato.affinando = true
         var usataLat = Double.NaN
@@ -282,6 +283,9 @@ private fun rememberVicine(orario: Orario): Triple<StatoVicino, Boolean, () -> U
             stato.affinando = false
         }
         if (usataLat.isNaN()) stato.messaggio = tx("Posizione non disponibile: attiva la localizzazione e riprova.")
+    }
+    LaunchedEffect(permesso, stato.tentativo, orario) {
+        if (permesso) cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) { segui() }
     }
     val chiedi: () -> Unit = { richiesta.launch(PERMESSI_POSIZIONE) }
     return Triple(stato, permesso, chiedi)

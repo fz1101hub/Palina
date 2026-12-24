@@ -84,7 +84,8 @@ class Mappa(contenitore: HTMLElement) {
         opzioni.color = "#1C1A1A"
         opzioni.fillColor = s.colore
         val segno = l.circleMarker(arrayOf(s.lat, s.lon), opzioni)
-        segno.bindTooltip(s.titolo)
+        // un elemento, non una stringa: Leaflet la leggerebbe come HTML, e i nomi arrivano dalle fonti
+        segno.bindTooltip(el("span", testo = s.titolo))
         val azione = s.azione
         if (azione != null) segno.on("click", { azione() })
         segno.addTo(gruppo)

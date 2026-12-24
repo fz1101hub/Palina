@@ -44,7 +44,7 @@ struct AvvisamiVista: View {
                     }
                     if let nota = p.nota {
                         HStack(alignment: .top, spacing: 12) {
-                            Image(systemName: "figure.walk").font(.system(size: 20)).foregroundStyle(Tavolozza.oro)
+                            Image(systemName: "figure.walk").font(.system(size: 20)).foregroundStyle(Tavolozza.accento)
                             Text(nota).font(.system(size: 14))
                         }
                         .padding(.horizontal, 14)
@@ -56,7 +56,7 @@ struct AvvisamiVista: View {
                         Text(tx("Quando").uppercased())
                             .font(.system(size: 12, weight: .bold))
                             .tracking(1.6)
-                            .foregroundStyle(Tavolozza.oro)
+                            .foregroundStyle(Tavolozza.accento)
                         // le tre scelte in griglia, come nel disegno
                         HStack(spacing: 8) {
                             ForEach(p.opzioni, id: \.codice) { o in
@@ -67,7 +67,7 @@ struct AvvisamiVista: View {
                                         .lineLimit(1)
                                         .minimumScaleFactor(0.8)
                                         .frame(maxWidth: .infinity, minHeight: 48)
-                                        .foregroundStyle(scelta ? Tavolozza.oro : (o.abilitata ? Color.primary : Color.secondary.opacity(0.5)))
+                                        .foregroundStyle(scelta ? Tavolozza.accento : (o.abilitata ? Color.primary : Color.secondary.opacity(0.5)))
                                         .background(scelta ? Tavolozza.oro.opacity(0.14) : Color.clear, in: RoundedRectangle(cornerRadius: 14))
                                         .overlay(RoundedRectangle(cornerRadius: 14).stroke(scelta ? Tavolozza.oro : Color.secondary.opacity(0.35), lineWidth: 1.5))
                                 }
@@ -92,7 +92,7 @@ struct AvvisamiVista: View {
                             Text(tx("Annulla"))
                                 .font(.system(size: 15, weight: .medium))
                                 .frame(maxWidth: .infinity, minHeight: 52)
-                                .foregroundStyle(Tavolozza.oro)
+                                .foregroundStyle(Tavolozza.accento)
                                 .overlay(Capsule().stroke(Tavolozza.oro.opacity(0.4), lineWidth: 1.5))
                         }
                         .buttonStyle(.plain)
@@ -130,7 +130,7 @@ struct AvvisamiVista: View {
                         )
                     }
                     .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(Tavolozza.oro)
+                    .foregroundStyle(Tavolozza.accento)
                     .frame(maxWidth: .infinity)
                     .accessibilityIdentifier("ripeti-promemoria")
                     Text(tx("La prima volta l'iPhone ti chiede il permesso per le notifiche."))
@@ -152,6 +152,8 @@ struct AvvisamiVista: View {
         .sheet(item: $promemoria) { PromemoriaVista(aperto: $0) }
         .task(id: quando) {
             let p = await seguito.proposta(fermataId: fermataId, lineaId: lineaId, capolinea: capolinea, quando: quando, posizione: coordinate)
+            // si e' scelto altro mentre si aspettava: la risposta vecchia non rimette la scelta di prima
+            guard !Task.isCancelled else { return }
             proposta = p
             caricando = false
             if let p, p.scelta != quando { quando = p.scelta }
@@ -189,7 +191,7 @@ struct SchedaSeguito: View {
             HStack(spacing: 10) {
                 BadgeLinea(nome: stato.linea, colore: stato.colore, grande: true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(stato.titoloScheda).font(.headline).foregroundStyle(Tavolozza.oro).lineLimit(2)
+                    Text(stato.titoloScheda).font(.headline).foregroundStyle(Tavolozza.accento).lineLimit(2)
                     Text(stato.testoScheda).font(.footnote).foregroundStyle(.secondary).lineLimit(3)
                 }
                 Spacer()
@@ -205,7 +207,7 @@ struct SchedaSeguito: View {
                     }
                     .font(.title2.bold())
                     .monospacedDigit()
-                    .foregroundStyle(stato.tempoReale ? Tavolozza.oro : .primary)
+                    .foregroundStyle(stato.tempoReale ? Tavolozza.accento : .primary)
                 }
             }
             .accessibilityElement(children: .ignore)
@@ -277,7 +279,7 @@ struct ScendiVista: View {
                                 HStack {
                                     Text(f.nome).foregroundStyle(.primary)
                                     Spacer()
-                                    if !f.ora.isEmpty { Text(f.ora).monospacedDigit().foregroundStyle(Tavolozza.oro) }
+                                    if !f.ora.isEmpty { Text(f.ora).monospacedDigit().foregroundStyle(Tavolozza.accento) }
                                 }
                             }
                         }
@@ -308,7 +310,7 @@ struct SezioneAvvisi: View {
                 ForEach(tutti ? avvisi : Array(avvisi.prefix(2)), id: \.id) { a in
                     VStack(alignment: .leading, spacing: 3) {
                         let sopra = [a.tipo, a.linee.isEmpty ? nil : a.linee.joined(separator: ", ")].compactMap { $0 }.joined(separator: " · ")
-                        if !sopra.isEmpty { Text(sopra).font(.caption.bold()).foregroundStyle(Tavolozza.oro) }
+                        if !sopra.isEmpty { Text(sopra).font(.caption.bold()).foregroundStyle(Tavolozza.accento) }
                         Text(a.titolo).font(.subheadline.weight(.medium)).foregroundStyle(a.futuro ? .secondary : .primary)
                             .lineLimit(aperto == a.id ? nil : 3)
                         if let periodo = a.periodo { Text(periodo).font(.caption).foregroundStyle(.secondary) }
@@ -322,13 +324,14 @@ struct SezioneAvvisi: View {
                     .contentShape(Rectangle())
                     .onTapGesture { aperto = aperto == a.id ? nil : a.id }
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel(a.perVoce)
+                    .accessibilityLabel(aperto == a.id && !a.testo.isEmpty ? a.perVoce + ". " + a.testo : a.perVoce)
+                    .accessibilityAddTraits(.isButton)
                 }
                 if avvisi.count > 2 {
                     Button(tutti ? tx("Mostra meno") : tx("Mostra tutti ({0})", avvisi.count)) { tutti.toggle() }
                 }
             } header: {
-                Label(tx("Avvisi di Roma Mobilità"), systemImage: "exclamationmark.triangle.fill").foregroundStyle(Tavolozza.oro)
+                Label(tx("Avvisi di Roma Mobilità"), systemImage: "exclamationmark.triangle.fill").foregroundStyle(Tavolozza.accento)
             }
             .accessibilityIdentifier("avvisi-roma")
         }
@@ -344,10 +347,10 @@ struct RigaTragittoSalvato: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(carta.nome).font(.headline).lineLimit(1)
                 if !carta.ultima.isEmpty {
-                    Text(carta.ultima.uppercased()).font(.system(size: 11, weight: .bold)).tracking(1).foregroundStyle(Tavolozza.oro)
+                    Text(carta.ultima.uppercased()).font(.system(size: 11, weight: .bold)).tracking(1).foregroundStyle(Tavolozza.accento)
                 }
                 if !carta.viaggio.isEmpty {
-                    Text(carta.viaggio).font(.footnote.bold()).foregroundStyle(Tavolozza.oro).lineLimit(2)
+                    Text(carta.viaggio).font(.footnote.bold()).foregroundStyle(Tavolozza.accento).lineLimit(2)
                 }
                 Text(carta.sotto).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
                 if let poi = carta.poi { Text(poi).font(.caption).foregroundStyle(.secondary) }
@@ -355,11 +358,11 @@ struct RigaTragittoSalvato: View {
             Spacer(minLength: 4)
             if !carta.esci.isEmpty {
                 VStack(alignment: .trailing, spacing: 0) {
-                    Text(carta.esci).font(.caption2.bold()).foregroundStyle(Tavolozza.oro)
+                    Text(carta.esci).font(.caption2.bold()).foregroundStyle(Tavolozza.accento)
                     if !carta.numero.isEmpty {
                         HStack(alignment: .firstTextBaseline, spacing: 2) {
-                            Text(carta.numero).font(Tavolozza.cifre(28, aPunti: true)).foregroundStyle(Tavolozza.oro)
-                            Text(carta.unita).font(.caption).foregroundStyle(Tavolozza.oro)
+                            Text(carta.numero).font(Tavolozza.cifre(28, aPunti: true)).foregroundStyle(Tavolozza.accento)
+                            Text(carta.unita).font(.caption).foregroundStyle(Tavolozza.accento)
                         }
                     }
                 }

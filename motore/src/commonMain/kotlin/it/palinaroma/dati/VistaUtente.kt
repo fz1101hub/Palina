@@ -189,11 +189,16 @@ fun conVista(d: DatiUtente, nuova: VistaUtente, adessoMs: Long, dispositivo: Str
     }
     posizioni(d, nuova.tragitti.map { it.id }, scrittura)
 
-    // luoghi recenti: se l'elenco e' cambiato, ognuno ha la data del suo posto (il primo la piu' alta)
+    // luoghi recenti: una data nuova solo a quelli nuovi o tornati in cima (gli altri tengono la loro,
+    // se no un luogo usato intanto su un altro telefono sembrerebbe piu' vecchio di tutti)
     val luoghiDopo = nuova.luoghi.take(MASSIMO_LUOGHI_RECENTI)
     if (luoghiDopo.map { chiaveLuogo(it) } != vecchia.luoghi.map { chiaveLuogo(it) }) {
-        luoghiDopo.forEachIndexed { i, l ->
-            scrittura.metti(SezioniUtente.LUOGHI, chiaveLuogo(l), luogoInJson(l), avanti = (luoghiDopo.size - 1 - i).toLong())
+        var sotto = Long.MIN_VALUE
+        for (i in luoghiDopo.indices.reversed()) {
+            val chiave = chiaveLuogo(luoghiDopo[i])
+            val prima = d.voce(SezioniUtente.LUOGHI, chiave)?.takeIf { !it.cancellata }?.ms
+            sotto = if (prima != null && prima > sotto) prima
+            else scrittura.metti(SezioniUtente.LUOGHI, chiave, luogoInJson(luoghiDopo[i]), avanti = (luoghiDopo.size - 1 - i).toLong())
         }
     }
 
@@ -253,11 +258,13 @@ private class Scrittura(private val d: DatiUtente, adessoMs: Long, private val d
     private val sezioni = d.sezioni.mapValues { it.value.toMutableMap() }.toMutableMap()
     private val data = max(adessoMs, d.dataPiuAlta(adessoMs) + 1)
 
-    fun metti(sezione: String, chiave: String, valore: Any?, avanti: Long = 0) {
+    /** Scrive la voce e restituisce la sua data. */
+    fun metti(sezione: String, chiave: String, valore: Any?, avanti: Long = 0): Long {
         val prima = d.voce(sezione, chiave)
         // sempre dopo la voce che sostituisce, anche se quella viene da un orologio avanti
         val ms = max(data + avanti, (prima?.ms ?: 0L) + 1)
         sezioni.getOrPut(sezione) { mutableMapOf() }[chiave] = Voce(valore, ms, dispositivo)
+        return ms
     }
 
     fun dati(): DatiUtente = DatiUtente(sezioni)

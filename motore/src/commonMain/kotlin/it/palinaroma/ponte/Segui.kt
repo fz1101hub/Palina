@@ -77,9 +77,18 @@ data class Discesa(
     val avvisato: Boolean = false,
 )
 
+/** Con "Scendi alla prossima" un viaggio lungo si segue fino all'arrivo, comunque non oltre questo tempo. */
+const val DURATA_MASSIMA_VIAGGIO_MS = 5 * 60 * 60_000L
+
+/** Si segue da troppo tempo: dopo [DURATA_MASSIMA_MS], ma non mentre si aspetta di arrivare dove si scende. */
+private fun scaduto(s: Seguimento, adesso: Long): Boolean {
+    val da = adesso * 1000 - s.inizio
+    return da > DURATA_MASSIMA_VIAGGIO_MS || (da > DURATA_MASSIMA_MS && (s.discesa == null || s.discesa.arrivo < adesso - 60))
+}
+
 /** Il seguimento in corso e' finito (o va chiuso): passato da un minuto, arrivati, o dopo [DURATA_MASSIMA_MS]. */
 fun finito(s: Seguimento, adesso: Long): Boolean = when {
-    adesso * 1000 - s.inizio > DURATA_MASSIMA_MS -> true
+    scaduto(s, adesso) -> true
     s.discesa != null -> s.discesa.arrivo < adesso - 60
     // si aspetta un quarto d'ora che si scelga dove scendere
     s.scendiAttivo -> s.obiettivo < adesso - 15 * 60
@@ -115,7 +124,7 @@ fun seguimento(f: FermataOrologio, r: RigaOrologio, t: TabelloneOrologio, adesso
  * finito: passato da un minuto, o dopo [DURATA_MASSIMA_MS]. [adesso] in secondi.
  */
 fun ricalcola(s: Seguimento, t: TabelloneOrologio?, adesso: Long): Seguimento? {
-    if (adesso * 1000 - s.inizio > DURATA_MASSIMA_MS) return null
+    if (scaduto(s, adesso)) return null
     var nuovo = s
     if (t != null && t.creato > s.aggiornato && s.obiettivo > adesso + 30 && s.discesa == null) {
         val riga = t.riga(s.fermataId, s.chiaveLinea, s.capolinea)

@@ -24,6 +24,15 @@ private const val LONTANO_DAL_PERCORSO = 400.0
 /** Una stima troppo lontana dall'orario vuol dire che la corsa o il percorso non sono quelli giusti. */
 private const val SCARTO_MASSIMO = 45 * 60L
 
+/** Una posizione piu' vecchia non dice dov'e' il bus adesso. */
+private const val POSIZIONE_BUONA = 300L
+
+/** Entro questa distanza dalla prima fermata il bus e' ancora al capolinea. */
+private const val AL_CAPOLINEA = 150.0
+
+/** Il mezzo si vede davvero adesso: la posizione e' recente (o la fonte non dice di quando e'). [adesso] in secondi. */
+fun posizioneRecente(mezzo: MezzoRT, adesso: Long): Boolean = mezzo.rilevato <= 0 || adesso - mezzo.rilevato <= 2 * POSIZIONE_BUONA
+
 /**
  * L'indice della prossima fermata di [percorso] per un mezzo in ([lat], [lon]):
  * quella alla fine del tratto piu' vicino. Null se il mezzo e' lontano dal percorso.
@@ -66,10 +75,12 @@ fun prossimaFermataSulPercorso(lat: Double, lon: Double, percorso: List<Fermata>
  * Quando [mezzo] arriva a [fermataId] lungo [percorso] (le fermate della sua
  * linea e direzione, in ordine), in secondi epoch; null se non si puo' dire (la
  * fermata non e' nel percorso, il bus e' lontano o l'ha gia' passata).
- * [programmato]: l'orario della corsa, per scartare stime senza senso.
+ * [programmato]: l'orario della corsa, per scartare stime senza senso e perche' un bus
+ * fermo al capolinea non parte prima della sua ora.
  */
 fun stimaArrivoGps(mezzo: MezzoRT, percorso: List<Fermata>, fermataId: String, adesso: Long, programmato: Long? = null): Long? {
     if (mezzo.lat == 0.0 && mezzo.lon == 0.0) return null
+    if (mezzo.rilevato > 0 && adesso - mezzo.rilevato > POSIZIONE_BUONA) return null
     val arrivo = percorso.indexOfFirst { stessoCodice(it.id, fermataId) }.takeIf { it >= 0 } ?: return null
     val dalFeed = mezzo.fermataId.takeIf { it.isNotEmpty() }
         ?.let { id -> percorso.indexOfFirst { stessoCodice(it.id, id) } }?.takeIf { it >= 0 }
@@ -81,7 +92,9 @@ fun stimaArrivoGps(mezzo: MezzoRT, percorso: List<Fermata>, fermataId: String, a
     }
     // dal momento del rilevamento (se recente), non da adesso: il bus nel frattempo e' andato avanti
     val da = mezzo.rilevato.takeIf { it in (adesso - 300)..adesso } ?: adesso
-    val stima = maxOf(adesso, da + (metri * TORTUOSITA / VELOCITA_MEDIA).toLong())
+    val viaggio = maxOf(adesso, da + (metri * TORTUOSITA / VELOCITA_MEDIA).toLong())
+    val alCapolinea = prossima <= 1 && distanzaMetri(mezzo.lat, mezzo.lon, percorso[0].lat, percorso[0].lon) <= AL_CAPOLINEA
+    val stima = if (alCapolinea && programmato != null) maxOf(viaggio, programmato) else viaggio
     if (programmato != null && abs(stima - programmato) > SCARTO_MASSIMO) return null
     return stima
 }

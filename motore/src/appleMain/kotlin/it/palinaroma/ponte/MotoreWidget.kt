@@ -30,6 +30,7 @@ class MotoreWidgetTelefono(private val orario: Orario) {
         nomi: Map<String, String>,
         abitudini: String?,
     ): String = withContext(Dispatchers.Main) {
+        val vecchi = CodificaWidget.leggi(prima)
         // sull'iPhone l'app non sa quali fermate e tragitti hai scelto nei widget: tutte le preferite e tutti i tragitti
         val d = calcolaDatiWidget(
             orario,
@@ -37,12 +38,13 @@ class MotoreWidgetTelefono(private val orario: Orario) {
             fissate,
             if (conPosizione) Punto(lat, lon) else null,
             CodificaTragittiSalvati.leggi(salvati),
-            CodificaWidget.leggi(prima)?.partenze.orEmpty(),
+            vecchi?.partenze.orEmpty(),
             forza,
             fermateWidget = preferiti.sorted().take(12),
             tragittiWidget = null,
             nomi = nomi,
             abitudini = CodificaAbitudini.leggi(abitudini),
+            tabellonePrima = vecchi?.tabellone,
         )
         CodificaWidget.scrivi(d)
     }

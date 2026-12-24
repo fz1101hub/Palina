@@ -2,10 +2,14 @@ package it.palinaroma.web
 
 import it.palinaroma.dati.SchedaPartenze
 import it.palinaroma.dati.TestiPartenze
+import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.partenzeDalCapolinea
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
 import kotlinx.browser.window
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /*
@@ -29,11 +33,11 @@ fun mostraPartenze(lineaId: String, direzioneIniziale: Int) {
 
     fun disegna(s: SchedaPartenze?) {
         document.title = (s?.titolo ?: TestiPartenze.DAL_CAPOLINEA) + " · Palina Roma"
-        capo.sostituisci(
+        capo.aggiorna(
             el("h1", testo = s?.titolo ?: TestiPartenze.DAL_CAPOLINEA),
             el("div", "sotto", s?.percorso.orEmpty()),
         )
-        scelte.sostituisci(
+        scelte.aggiorna(
             *listOf(false, true).map { d ->
                 el("button", "scelta" + if (d == domani) " attiva" else "", if (d) TestiPartenze.DOMANI else TestiPartenze.OGGI) {
                     setAttribute("type", "button")
@@ -58,10 +62,10 @@ fun mostraPartenze(lineaId: String, direzioneIniziale: Int) {
             ).toTypedArray(),
         )
         if (s == null) {
-            corpo.sostituisci(el("p", "messaggio rientro", TestiPartenze.CARICO))
+            corpo.aggiorna(el("p", "messaggio rientro", TestiPartenze.CARICO))
             return
         }
-        corpo.sostituisci(
+        corpo.aggiorna(
             el("div", "giorno") {
                 dentro("strong", testo = s.giorno)
                 s.riepilogo?.let { dentro("div", "sotto", it) }
@@ -101,7 +105,20 @@ fun mostraPartenze(lineaId: String, direzioneIniziale: Int) {
         disegna(null)
         App.lavoro?.cancel()
         App.lavoro = ambito.launch {
-            disegna(runCatching { partenzeDalCapolinea(App.orario, lineaId, direzione, domani) }.getOrNull())
+            val letta = try {
+                partenzeDalCapolinea(App.orario, lineaId, direzione, domani)
+            } catch (e: CancellationException) {
+                // si e' gia' su un'altra schermata: non se ne cambia il titolo
+                throw e
+            } catch (_: Throwable) {
+                null
+            }
+            disegna(letta)
+            // la tabella resta aperta: le partenze passate e la prossima seguono l'ora
+            while (isActive && letta != null) {
+                delay(30_000)
+                disegna(letta.aggiornata(adessoMs()))
+            }
         }
     }
     carica = ::avvia

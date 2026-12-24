@@ -99,7 +99,7 @@ class CaricatoreArrivi {
                 val dalleFonti = membri.associateWith { m ->
                     fontiOra[m]?.takeIf { m in caricate || adessoMs - it.first <= FONTI_VALIDE_MS }?.second
                 }
-                arriviStazione(membri, orario, corse, mezzi, dalleFonti, adesso)
+                arriviStazione(membri, orario, TempoReale.utili(corse), mezzi, dalleFonti, adesso)
             }
         }
         return ArriviFermate(calcolati, adessoMs(), errore = false, romaFerma = TempoReale.fermo(corse))

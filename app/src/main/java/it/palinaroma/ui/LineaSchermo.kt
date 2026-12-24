@@ -118,6 +118,8 @@ import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Overlay
 import org.osmdroid.views.overlay.Polyline
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.heightIn
 
 /**
  * Linea sulla mappa con le vetture rilevate via GPS. Se si arriva da una fermata,
@@ -569,7 +571,9 @@ private fun RigaPercorso(fermata: Fermata, prima: Boolean, ultima: Boolean, atte
     Row(
         Modifier
             .fillMaxWidth()
-            .height(52.dp)
+            // con i caratteri grandi la riga cresce (e la linea a sinistra con lei)
+            .heightIn(min = 52.dp)
+            .height(IntrinsicSize.Min)
             .background(if (attesa) AccentoFondo else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(start = 16.dp, end = 16.dp),
@@ -775,8 +779,9 @@ private fun MappaLinea(
         }
         if (punti.size < 2) return@LaunchedEffect
         val riquadro = BoundingBox.fromGeoPoints(punti)
-        val margine = (56 * densita).toInt()
         fun inquadra() {
+            // su una mappa bassa (schermo in orizzontale) un margine fisso non lascerebbe spazio
+            val margine = minOf((56 * densita).toInt(), minOf(mappa.width, mappa.height) / 5)
             if (riquadro.latitudeSpan < 0.002 && riquadro.longitudeSpanWithDateLine < 0.002) {
                 mappa.controller.setZoom(17.0)
                 mappa.controller.setCenter(riquadro.centerWithDateLine)

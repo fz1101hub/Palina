@@ -28,6 +28,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -609,12 +610,28 @@ fun SchermataPartenze(iniziale: RichiestaPartenze) {
     val ricevute by ArchivioOrologio.partenze.collectAsStateWithLifecycle()
     val telefono by ArchivioOrologio.telefono.collectAsStateWithLifecycle()
     var richiesta by remember(iniziale) { mutableStateOf(iniziale) }
-    val scheda = ricevute?.takeIf { it.chiave == richiesta.chiave }?.scheda
+    // la tabella resta aperta: le partenze passate e la prossima seguono l'ora
+    var adesso by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val ricevuta = ricevute?.takeIf { it.chiave == richiesta.chiave }?.scheda
+    val scheda = remember(ricevuta, adesso) { ricevuta?.aggiornata(adesso) }
     val lista = rememberScalingLazyListState()
+    // il telefono ha preso la richiesta ma non risponde (Palina bloccata, orario non aperto): si puo' riprovare
+    var senzaRisposta by remember { mutableStateOf(false) }
+    var tentativo by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(30_000)
+            adesso = System.currentTimeMillis()
+        }
+    }
 
-    LaunchedEffect(richiesta.chiave) { ArchivioOrologio.richiediPartenze(context, richiesta) }
+    LaunchedEffect(richiesta.chiave, tentativo) {
+        senzaRisposta = false
+        if (ArchivioOrologio.richiediPartenze(context, richiesta)) delay(12_000)
+        senzaRisposta = true
+    }
     // la lista parte dall'ora della prossima partenza
-    LaunchedEffect(scheda) {
+    LaunchedEffect(ricevuta) {
         val ora = scheda?.ore?.indexOfFirst { o -> o.minuti.any { it.prossima } } ?: -1
         if (ora > 0) lista.scrollToItem(INTESTAZIONE_PARTENZE + ora)
     }
@@ -648,12 +665,18 @@ fun SchermataPartenze(iniziale: RichiestaPartenze) {
         item {
             Nota(
                 when {
-                    scheda == null && telefono == StatoTelefono.NON_RAGGIUNGIBILE -> tx("Telefono non raggiungibile: non posso chiedere le partenze.")
+                    scheda == null && senzaRisposta && telefono == StatoTelefono.NON_RAGGIUNGIBILE -> tx("Telefono non raggiungibile: non posso chiedere le partenze.")
+                    scheda == null && senzaRisposta -> tx("Il telefono non risponde: apri Palina sul telefono e riprova.")
                     scheda == null -> tx("Chiedo le partenze al telefono…")
                     else -> scheda.messaggio ?: scheda.riepilogo ?: scheda.giorno
                 },
                 if (scheda?.messaggio != null) OroOrologio else GrigioOrologio,
             )
+        }
+        if ((scheda == null && senzaRisposta) || scheda?.riprova == true) {
+            item {
+                Button(onClick = { tentativo++ }, modifier = Modifier.fillMaxWidth()) { Text(tx("Riprova")) }
+            }
         }
         scheda?.ore?.let { ore ->
             items(ore) { o -> RigaOraPartenze(o) }

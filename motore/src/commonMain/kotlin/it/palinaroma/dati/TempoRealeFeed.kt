@@ -85,6 +85,7 @@ private const val FIXED32 = 5
 private fun tag(campo: Int, tipo: Int) = (campo shl 3) or tipo
 
 /** Una fermata prevista per una corsa in tempo reale. */
+/** Una fermata di una corsa in tempo reale; [orario] in secondi, 0 se e' [saltata] e non si sa. */
 data class FermataRT(val fermataId: String, val orario: Long, val saltata: Boolean)
 
 /**
@@ -259,8 +260,10 @@ object FeedTempoReale {
             }
         }
         val orario = if (arrivo > 0) arrivo else partenza
-        if (fermata.isEmpty() || orario <= 0) return null
-        return FermataRT(fermata, orario, saltata = relazione == 1)
+        // una fermata saltata (SKIPPED) di solito non ha l'ora, ma va ricordata: il bus li' non passa
+        val saltata = relazione == 1
+        if (fermata.isEmpty() || (orario <= 0 && !saltata)) return null
+        return FermataRT(fermata, orario, saltata)
     }
 
     /** StopTimeEvent.time (2) */

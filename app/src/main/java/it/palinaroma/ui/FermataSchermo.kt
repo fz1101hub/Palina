@@ -178,7 +178,7 @@ fun FermataSchermo(
 
     suspend fun componi(corse: List<CorsaRT>?, mezzi: List<MezzoRT>, fonti: Map<String, FontiFermata>?): List<Arrivo> =
         withContext(Dispatchers.IO) {
-            arriviStazione(membri, o, corse, mezzi, fonti.orEmpty(), System.currentTimeMillis() / 1000)
+            arriviStazione(membri, o, TempoReale.utili(corse), mezzi, fonti.orEmpty(), System.currentTimeMillis() / 1000)
         }
 
     // Tre fonti in parallelo, ognuna puo' mancare:

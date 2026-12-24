@@ -55,12 +55,12 @@ fun tragittoGiaSalvato(elenco: List<TragittoSalvato>, partenza: Luogo?, arrivo: 
     return elenco.firstOrNull { stessoLuogo(it.partenza, partenza) && stessoLuogo(it.arrivo, arrivo) }
 }
 
-/** Aggiunge (in cima) il tragitto; se c'era gia' ne cambia solo il nome. Al massimo 8. */
+/** Aggiunge (in cima) il tragitto; se c'era gia' ne cambia solo il nome. */
 fun aggiungiTragittoSalvato(elenco: List<TragittoSalvato>, partenza: Luogo, arrivo: Luogo, nome: String, id: String): List<TragittoSalvato> {
     val nomeFinale = primiCaratteri(nome.trim().ifEmpty { nomeTragittoSalvato(partenza, arrivo) }, 40)
     val esistente = tragittoGiaSalvato(elenco, partenza, arrivo)
     if (esistente != null) return elenco.map { if (it.id == esistente.id) it.copy(nome = nomeFinale) else it }
-    return (listOf(TragittoSalvato(id, nomeFinale, partenza, arrivo)) + elenco).take(8)
+    return (listOf(TragittoSalvato(id, nomeFinale, partenza, arrivo)) + elenco)
 }
 
 fun rimuoviTragittoSalvato(elenco: List<TragittoSalvato>, id: String): List<TragittoSalvato> = elenco.filter { it.id != id }
@@ -119,7 +119,8 @@ fun chiaviEvitateAdesso(adessoMs: Long = adessoMs()): String =
  */
 fun partenzeAncoraBuone(prima: PartenzeTragitto?, adessoMs: Long, etaMs: Long = 120_000, margineMs: Long = 0): Boolean =
     prima != null && adessoMs - prima.calcolato < etaMs &&
-        prima.partenze.any { it.partenza > adessoMs + margineMs } &&
+        // nessuna partenza trovata (o Transitous non risponde): si riprova dopo [etaMs], non subito
+        (prima.partenze.isEmpty() || prima.partenze.any { it.partenza > adessoMs + margineMs }) &&
         prima.evitate == chiaviEvitateAdesso(adessoMs)
 
 /**

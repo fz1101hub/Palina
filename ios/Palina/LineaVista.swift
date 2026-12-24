@@ -8,6 +8,7 @@ struct LineaVista: View {
     @EnvironmentObject private var archivio: Archivio
     @EnvironmentObject private var posizione: Posizione
     @State private var motore: MotoreLinea?
+    @State private var versioneMotore = -1
     @State private var direzioni: [VoceDirezione] = []
     @State private var fermate: [Fermata] = []
     @State private var forma: [CLLocationCoordinate2D] = []
@@ -123,7 +124,7 @@ struct LineaVista: View {
             NavigationLink(value: Destinazione.partenze(motore.lineaId, Int(motore.direzione))) {
                 Label(TestiPartenze.shared.DAL_CAPOLINEA, systemImage: "clock")
                     .font(.subheadline)
-                    .foregroundStyle(Tavolozza.oro)
+                    .foregroundStyle(Tavolozza.accento)
             }
             .accessibilityIdentifier("apri-partenze")
         }
@@ -166,8 +167,8 @@ struct LineaVista: View {
         if let chiave = scelta ?? stato?.vetture.first(where: { $0.attesa })?.chiave, let s = motore.scheda(chiave: chiave) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(s.titolo).font(.headline)
-                Text(s.rilevata).font(.caption).foregroundStyle(s.vecchia ? Tavolozza.oro : .secondary)
-                ForEach(s.avvisi, id: \.self) { Text($0).font(.caption).foregroundStyle(Tavolozza.oro) }
+                Text(s.rilevata).font(.caption).foregroundStyle(s.vecchia ? Tavolozza.accento : .secondary)
+                ForEach(s.avvisi, id: \.self) { Text($0).font(.caption).foregroundStyle(Tavolozza.accento) }
                 if let altra = s.altraDirezione {
                     Button(altra) {
                         motore.cambiaDirezione()
@@ -194,11 +195,13 @@ struct LineaVista: View {
     }
 
     private func prepara() {
-        guard motore == nil, let orario = archivio.orario else { return }
+        guard let orario = archivio.orario, motore == nil || versioneMotore != archivio.versione else { return }
+        versioneMotore = archivio.versione
         motore = MotoreLinea(
             orario: orario,
             lineaId: richiesta.lineaId,
-            direzioneIniziale: Int32(richiesta.direzione),
+            // un orario nuovo con la linea aperta: resta la direzione che si guardava
+            direzioneIniziale: motore?.direzione ?? Int32(richiesta.direzione),
             corsaEvidenziata: richiesta.corsa,
             fermataEvidenziata: richiesta.fermata
         )

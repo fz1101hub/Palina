@@ -397,7 +397,8 @@ class MotoreSegui(private val orario: Orario) {
 
     /**
      * "Avvisami" con la scelta [quando] ("" = come "Segui"), la posizione per i
-     * minuti a piedi e [scendi] = "Poi avvisami quando scendere".
+     * minuti a piedi e [scendi] = "Poi avvisami quando scendere". Null se non si puo'
+     * (senza rete, nessun passaggio): quello che si seguiva prima resta.
      */
     suspend fun avvisami(
         fermataId: String,
@@ -414,15 +415,9 @@ class MotoreSegui(private val orario: Orario) {
         val t = tabellone(fermataId, lineaId, adesso)
         val f = t?.fermate?.firstOrNull { it.id == fermataId }
         val r = f?.let { riga(it, lineaId, capolinea) }
-        if (t == null || f == null || r == null) {
-            seguito = null
-            return@withContext null
-        }
-        val base = seguimento(f, r, t, adesso / 1000) ?: run {
-            seguito = null
-            return@withContext null
-        }
-        seguito = if (quando.isEmpty()) {
+        if (t == null || f == null || r == null) return@withContext null
+        val base = seguimento(f, r, t, adesso / 1000) ?: return@withContext null
+        val nuovo = if (quando.isEmpty()) {
             base
         } else {
             val aPiedi = if (conPosizione) minutiAPiediFino(fermataId, lat, lon) else null
@@ -445,8 +440,10 @@ class MotoreSegui(private val orario: Orario) {
                 )
             }
         }
+        if (nuovo == null) return@withContext null
+        seguito = nuovo
         mancanti = null
-        seguito?.let { mancanti = fermateMancanti(it) }
+        mancanti = fermateMancanti(nuovo)
         stato()
     }
 
@@ -498,6 +495,8 @@ class MotoreSegui(private val orario: Orario) {
         val adesso = adessoMs()
         val t = tabellone(s.fermataId, s.lineaId, adesso)
         val r = t?.riga(s.fermataId, s.chiaveLinea, s.capolinea)
+        // "Smetti" mentre si aspettavano i tempi: non si ricomincia
+        if (seguito == null) return@withContext null
         val dopo = r?.prossimi(adesso / 1000)?.firstOrNull { it > s.obiettivo + 60 }
         if (r != null && dopo != null) {
             seguito = s.copy(
@@ -534,7 +533,8 @@ class MotoreSegui(private val orario: Orario) {
         val da = fermate.indexOfFirst { it.id in qui }
         val dopo = if (da >= 0) fermate.drop(da + 1) else fermate
         val tempi = tempiDellaCorsa(s)
-        dopo.map { f -> FermataDiscesa(f.id, f.nome, tempi[f.id]?.let { oraARoma(it * 1000) }.orEmpty()) }
+        // le linee circolari ripassano dalle stesse fermate: vale la prima volta
+        dopo.distinctBy { it.id }.map { f -> FermataDiscesa(f.id, f.nome, tempi[f.id]?.let { oraARoma(it * 1000) }.orEmpty()) }
     }
 
     /** Si scende a [fermataId]: avviso alla fermata prima. */
@@ -548,11 +548,12 @@ class MotoreSegui(private val orario: Orario) {
             null
         } ?: return@withContext stato()
         val adesso = adessoMs() / 1000
-        val stima = stimaArrivo(s, fermataId, adesso) ?: stimaDalPercorso(s, fermataId, adesso)
-        seguito = s.copy(
-            scendiAttivo = true,
-            discesa = Discesa(fermataId, f.nome, stima.arrivo, stima.avvisoAlle, stima.tempoReale),
-        )
+        fun conDiscesa(x: Seguimento, stima: Stima) =
+            x.copy(scendiAttivo = true, discesa = Discesa(fermataId, f.nome, stima.arrivo, stima.avvisoAlle, stima.tempoReale))
+        // la scelta si salva subito con la stima del percorso: con poca rete non si perde
+        seguito = conDiscesa(s, stimaDalPercorso(s, fermataId, adesso))
+        val precisa = stimaArrivo(s, fermataId, adesso)
+        if (precisa != null) seguito = seguito?.let { if (it.discesa?.fermataId == fermataId) conDiscesa(it, precisa) else it }
         stato()
     }
 
@@ -621,20 +622,20 @@ class MotoreSegui(private val orario: Orario) {
     private suspend fun tempiDellaCorsa(s: Seguimento): Map<String, Long> {
         if (s.corsaId.isEmpty() || Rete.di(s.lineaId) != Rete.ROMA) return emptyMap()
         val corse = try {
-            TempoReale.corse()
+            TempoReale.utili(TempoReale.corse()).orEmpty()
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             return emptyMap()
         }
-        return corse.firstOrNull { it.corsaId == s.corsaId }?.fermate?.associate { it.fermataId to it.orario }.orEmpty()
+        return corse.firstOrNull { it.corsaId == s.corsaId }?.fermate?.filter { !it.saltata }?.associate { it.fermataId to it.orario }.orEmpty()
     }
 
     /** A quante fermate e' il mezzo seguito (dal tempo reale di Roma), se si sa. */
     private suspend fun fermateMancanti(s: Seguimento): Int? {
         if (s.corsaId.isEmpty() || Rete.di(s.lineaId) != Rete.ROMA) return null
         val corse = try {
-            TempoReale.corse()
+            TempoReale.utili(TempoReale.corse()).orEmpty()
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {

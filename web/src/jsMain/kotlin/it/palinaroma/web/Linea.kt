@@ -152,7 +152,7 @@ fun indietro() {
     if (window.history.state.asDynamic()?.dentro == true) {
         window.history.back()
     } else {
-        window.history.replaceState(null, "", "#/")
+        window.history.replaceState(js("({ dentro: false })"), "", "#/")
         mostra()
     }
 }

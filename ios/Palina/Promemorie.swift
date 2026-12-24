@@ -56,6 +56,12 @@ final class Promemorie: ObservableObject {
         scrivi(PromemoriaKt.senzaPromemoria(elenco: elenco, id: id))
     }
 
+    /** Tolto un tragitto salvato, se ne vanno i suoi promemoria (e le notifiche gia' programmate). */
+    func togliDelTragitto(_ id: String) {
+        let restano = PromemoriaKt.senzaPromemoriaDelTragitto(elenco: elenco, tragittoId: id)
+        if restano.count != elenco.count { scrivi(restano) }
+    }
+
     private func scrivi(_ nuovi: [Promemoria]) {
         elenco = nuovi
         memoria.set(CodificaPromemoria.shared.scrivi(elenco: nuovi), forKey: "promemoria")
@@ -134,6 +140,10 @@ enum AvvisiLinee {
 
     static func controlla(orario: Orario, preferiti: Preferiti, salvati: Salvati, promemorie: Promemorie) async {
         guard attivi else { return }
+        // senza il permesso per le notifiche non si legge niente (e niente diventa "gia' visto"):
+        // gli avvisi arriveranno quando il permesso c'e', come su Android
+        let permesso = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        guard permesso == .authorized || permesso == .provisional || permesso == .ephemeral else { return }
         let memoria = UserDefaults.standard
         // le partenze dei tragitti salvati: in memoria, o (in sottofondo, ad app appena avviata)
         // quelle salvate per i widget, come su Android

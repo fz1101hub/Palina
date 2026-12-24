@@ -20,6 +20,7 @@ import it.palinaroma.MainActivity
 import it.palinaroma.R
 import it.palinaroma.dati.tx
 import it.palinaroma.ponte.AvvisoOra
+import it.palinaroma.ponte.DURATA_MASSIMA_VIAGGIO_MS
 import it.palinaroma.ponte.StatoSegui
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -241,11 +242,11 @@ class ServizioAvviso : Service() {
         val gestore = NotificationManagerCompat.from(app)
         // a schermo spento il telefono si addormenta e le attese si allungano: "Esci ora" e
         // "Scendi alla prossima" arriverebbero tardi. Il processore resta sveglio mentre si
-        // segue (al massimo due ore: poi Avvisami finisce comunque)
+        // segue (quanto dura al massimo un viaggio con "Scendi alla prossima")
         val sveglio = (getSystemService(POWER_SERVICE) as? PowerManager)
             ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "palina:avvisami")
             ?.apply { setReferenceCounted(false) }
-        runCatching { sveglio?.acquire(2 * 3600_000L) }
+        runCatching { sveglio?.acquire(DURATA_MASSIMA_VIAGGIO_MS) }
         try {
             seguiFinche(app, gestore)
         } finally {

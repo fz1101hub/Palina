@@ -46,6 +46,7 @@ struct PromemoriaVista: View {
                                     .overlay(Circle().stroke(scelto ? Tavolozza.oro : Color.secondary.opacity(0.4), lineWidth: 1.5))
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(AvvisiPerTeKt.nomeGiornoSettimana(n: Int32(giorno)))
                             .accessibilityAddTraits(scelto ? AccessibilityTraits.isSelected : AccessibilityTraits())
                         }
                     }
@@ -60,6 +61,7 @@ struct PromemoriaVista: View {
                 }
                 Section {
                     DatePicker(tx("Ora"), selection: $ora, displayedComponents: .hourAndMinute)
+                        .environment(\.timeZone, Calendar.diRoma.timeZone)
                         .accessibilityIdentifier("ora-promemoria")
                 } footer: {
                     Text(PromemoriaKt.testoQuandoPromemoria(p: PromemoriaKt.promemoriaModificato(
@@ -121,17 +123,17 @@ struct PromemoriaVista: View {
                 pronto = true
                 giorni = Set(PromemoriaKt.giorniDelPromemoria(p: p).map { Int(truncating: $0) })
                 quando = p.quando
-                var parti = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+                var parti = Calendar.diRoma.dateComponents([.year, .month, .day], from: Date())
                 parti.hour = Int(p.minuti) / 60
                 parti.minute = Int(p.minuti) % 60
-                ora = Calendar.current.date(from: parti) ?? Date()
+                ora = Calendar.diRoma.date(from: parti) ?? Date()
             }
         }
     }
 
     /** L'ora scelta in minuti dalla mezzanotte (l'ora del telefono, come quella di Roma per chi e' a Roma). */
     private var minutiScelti: Int {
-        let parti = Calendar.current.dateComponents([.hour, .minute], from: ora)
+        let parti = Calendar.diRoma.dateComponents([.hour, .minute], from: ora)
         return (parti.hour ?? 0) * 60 + (parti.minute ?? 0)
     }
 }

@@ -78,18 +78,28 @@ private suspend fun cercaSenzaLinee(
     arrivaEntro: Boolean,
     evitate: List<LineaEvitata>,
     orario: Orario?,
+    cursore: String? = null,
 ): EsitoRicercaTragitti = coroutineScope {
     // piu' risultati del solito: alcuni si tolgono, e tra gli altri ci sono le alternative con lo stesso tipo di mezzo
-    val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, quanti = 10)
+    val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, cursore, quanti = 10)
     // "FL1" e non "R": per evitare una FL sola
     val principali = conLineeFL(r.tragitti)
     val usate = evitate.filter { e -> principali.any { usaLineeEvitate(it, listOf(e)) } }
     val linee = usate.filter { !it.eFermata }
+    // le altre pagine ("Partenze successive"): le ricerche in piu' partono dalla prima partenza di questa pagina
+    val quando = if (cursore == null) istante else r.tragitti.minOfOrNull { it.partenza } ?: istante
+    val entro = arrivaEntro && cursore == null
     val altre = modiDaEvitare(linee).map { modo ->
         async {
-            senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, modiSenza(modo) ?: return@senzaErroriDiRete null) }
-                // Transitous non conosce un nome nuovo: con quelli di sempre
-                ?: senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, modiSenza(modo, sicuri = true) ?: return@senzaErroriDiRete null) }
+            try {
+                modiSenza(modo)?.let { Transitous.tragitti(partenza, arrivo, quando, entro, null, it) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Transitous non conosce un nome nuovo (400): con quelli di sempre. Con un altro errore non si insiste
+                if ((e as? ErroreTransitous)?.codice != 400) null
+                else senzaErroriDiRete { modiSenza(modo, sicuri = true)?.let { Transitous.tragitti(partenza, arrivo, quando, entro, null, it) } }
+            }
         }
     }
     // dove i tragitti trovati usano la linea evitata, le altre linee che fanno quel pezzo
@@ -101,15 +111,15 @@ private suspend fun cercaSenzaLinee(
         }
     }
     val passando = vie.map { v ->
-        async { senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, via = fermataTransitous(v.fermataId)) } }
+        async { senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, quando, entro, null, via = fermataTransitous(v.fermataId)) } }
     }
     // dove i tragitti trovati salgono o scendono a una fermata evitata, la fermata accanto (scendendo li')
     val accanto = fermateAccanto(principali, evitate).map { id ->
-        async { senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, via = id, sostaVia = 1) } }
+        async { senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, quando, entro, null, via = id, sostaVia = 1) } }
     }
     val trovati = (altre + passando + accanto).awaitAll().filterNotNull()
     EsitoRicercaTragitti(
-        uniscTragittiSenzaLinee(listOf(principali) + trovati.map { conLineeFL(nellaFinestra(r.tragitti, it.tragitti)) }, evitate),
+        uniscTragittiSenzaLinee(listOf(principali) + trovati.map { conLineeFL(nellaFinestra(r.tragitti, it.tragitti, entro)) }, evitate),
         r.soloAPiedi,
         r.cursorePrima,
         r.cursoreDopo,
@@ -119,15 +129,23 @@ private suspend fun cercaSenzaLinee(
     )
 }
 
-/** Quanto prima e dopo le partenze della ricerca principale si tengono quelle delle ricerche in piu'. */
+/** Quanto prima e dopo le partenze (o gli arrivi) della ricerca principale si tengono quelle delle ricerche in piu'. */
 private const val FINESTRA_ALTRE_MS = 20 * 60_000L
 
 /**
  * Le partenze di una ricerca in piu' ([altri]) nella stessa fascia oraria della ricerca
  * principale ([principali]), al massimo [quante]: con una fermata "via" Transitous puo'
- * dare decine di partenze per ore, che riempirebbero l'elenco.
+ * dare decine di partenze per ore, che riempirebbero l'elenco. Con "arriva entro"
+ * ([perArrivo]) conta l'arrivo: un'alternativa piu' lenta parte prima, ma arriva in tempo.
  */
-fun nellaFinestra(principali: List<Tragitto>, altri: List<Tragitto>, quante: Int = 6): List<Tragitto> {
+fun nellaFinestra(principali: List<Tragitto>, altri: List<Tragitto>, perArrivo: Boolean = false, quante: Int = 6): List<Tragitto> {
+    if (perArrivo) {
+        val perOra = altri.sortedBy { it.arrivo }
+        if (principali.isEmpty()) return perOra.takeLast(quante)
+        val da = principali.minOf { it.arrivo } - FINESTRA_ALTRE_MS
+        val a = principali.maxOf { it.arrivo } + FINESTRA_ALTRE_MS
+        return perOra.filter { it.arrivo in da..a }.takeLast(quante)
+    }
     val ordinati = altri.sortedBy { it.partenza }
     if (principali.isEmpty()) return ordinati.take(quante)
     val da = principali.minOf { it.partenza } - FINESTRA_ALTRE_MS
@@ -151,12 +169,19 @@ suspend fun altriTragitti(
     istante: Long?,
     arrivaEntro: Boolean,
     dopo: Boolean,
+    orario: Orario? = null,
 ): EsitoRicercaTragitti {
     val cursore = (if (dopo) attuale.cursoreDopo else attuale.cursorePrima) ?: return attuale
     return try {
-        val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, cursore)
         val evitate = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs())
-        val nuovi = conLineeFL(r.tragitti)
+        // con linee evitate anche nelle altre pagine servono le alternative, se no potrebbe non comparire niente
+        val r = if (evitate.isEmpty()) {
+            val t = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, cursore)
+            EsitoRicercaTragitti(conLineeFL(t.tragitti), t.soloAPiedi, t.cursorePrima, t.cursoreDopo, adessoMs(), null)
+        } else {
+            cercaSenzaLinee(partenza, arrivo, istante, arrivaEntro, evitate, orario, cursore)
+        }
+        val nuovi = r.tragitti
         val uniti = (if (dopo) attuale.tragitti + nuovi else nuovi + attuale.tragitti)
             .filter { !usaLineeEvitate(it, evitate) }
             .distinctBy { it.chiave }
@@ -434,7 +459,7 @@ suspend fun vettureTragitto(t: Tragitto): Map<Int, MezzoRT> {
     if (t.mezzi.isEmpty()) return emptyMap()
     val conCotral = t.tratti.any { tr -> !tr.aPiedi && corsaApp(tr.corsaId)?.let { Rete.di(it) == Rete.COTRAL } == true }
     val corse = try {
-        TempoReale.corse()
+        TempoReale.utili(TempoReale.corse()).orEmpty()
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {

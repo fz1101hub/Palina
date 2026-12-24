@@ -39,6 +39,13 @@ private val SERVIZIO_FERMO = listOf(
     Regex("\\b(sospensione|interruzione|sospes[oa]|interrott[oa]|soppress[oa])\\b[^.\\n]{0,30}\\b$SERVIZIO\\b", RegexOption.IGNORE_CASE),
 )
 
+/** Non e' una linea ferma: il servizio e' ripreso, mancano solo alcune corse, e' sospesa la deviazione, manca l'acqua in una via. */
+private val NON_E_FERMA = Regex(
+    "\\b(ripres[aoe]|ripresa|riprende|ripristin\\w*|riattiv\\w*|regolare|regolarmente|deviazion[ei]|limitazion[ei]|alcune|possibili|parzialmente|" +
+        "interruzion[ei] (idric|elettric|strad|del traffico|della strada|di corrente)\\w*)",
+    RegexOption.IGNORE_CASE,
+)
+
 /** Un avviso di una fermata, di un ascensore o di un accesso: non ferma tutta la linea. */
 private val SOLO_UN_POSTO = Regex("\\b(fermat[ae]|stazion[ei]|ascensor[ei]|scal[ae]|montascale|servoscala|access[oi]|ingress[oi]|uscit[ae])\\b", RegexOption.IGNORE_CASE)
 
@@ -63,7 +70,7 @@ fun fermaLaLinea(a: AvvisoServizio): Boolean {
     if (a.effetto == 1) return true
     if (a.effetto in EFFETTI_NON_INTERRUZIONE) return false
     val titolo = pulisciTestoAvviso(testoInLingua(a.titolo, "it"))
-    return !SOLO_UN_POSTO.containsMatchIn(titolo) && SERVIZIO_FERMO.any { it.containsMatchIn(titolo) }
+    return !SOLO_UN_POSTO.containsMatchIn(titolo) && !NON_E_FERMA.containsMatchIn(titolo) && SERVIZIO_FERMO.any { it.containsMatchIn(titolo) }
 }
 
 /** I codici delle fermate che l'avviso dice saltate o sospese ("non fa la fermata 80610"). */
@@ -78,13 +85,16 @@ fun fermateSaltate(a: AvvisoServizio): Set<String> = frasi(a).flatMap { f ->
     }
 }.toSet()
 
+/** Una via chiusa al traffico con la sua fermata provvisoria, o una fermata riaperta: la fermata che si nomina funziona. */
+private val NON_E_CHIUSA = Regex("\\b(al traffico|al transito|provvisori\\w*|riapert\\w*|riapre|riaprono|ripristin\\w*|riattiv\\w*)\\b", RegexOption.IGNORE_CASE)
+
 /** L'avviso dice chiusa la fermata o stazione [nome] (non solo un ascensore o un'uscita). */
 fun diceChiusa(a: AvvisoServizio, nome: String): Boolean {
     // "Barberini (MA)": senza le sigle
     val n = normalizza(nome.substringBefore('('))
     if (n.length < 4) return false
     return frasi(a).any { f ->
-        FERMATA_O_STAZIONE.containsMatchIn(f) && CHIUSA.containsMatchIn(f) && !ACCESSO.containsMatchIn(f) &&
+        FERMATA_O_STAZIONE.containsMatchIn(f) && CHIUSA.containsMatchIn(f) && !ACCESSO.containsMatchIn(f) && !NON_E_CHIUSA.containsMatchIn(f) &&
             " ${normalizza(f)} ".contains(" $n ")
     }
 }

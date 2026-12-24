@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import Motore
 
 /** Aspetto, cifre a punti, orario e da dove vengono i dati: gli stessi testi dell'app Android. */
@@ -8,11 +9,25 @@ struct ImpostazioniVista: View {
     @AppStorage("cifre_led") private var cifreLed = true
     @AppStorage("lingua") private var lingua = ""
     @AppStorage("avvisi_linee") private var avvisiLinee = true
+    /** Il permesso per le notifiche (nil finche' non si sa): si rilegge tornando dalle Impostazioni. */
+    @State private var permessoNotifiche: UNAuthorizationStatus?
+    @Environment(\.scenePhase) private var fase
     @EnvironmentObject private var promemorie: Promemorie
     @State private var promemoriaAperto: PromemoriaAperto?
     @State private var provato = false
     @ObservedObject private var sincronia = Sincronia.condivisa
     private let testi = TestiImpostazioni.shared
+
+    private func leggiPermesso() async {
+        permessoNotifiche = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+    }
+
+    private func chiediNotifiche() {
+        Task {
+            _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+            await leggiPermesso()
+        }
+    }
 
     var body: some View {
         List {
@@ -28,7 +43,7 @@ struct ImpostazioniVista: View {
                             }
                             Spacer()
                             if aspetto == scelta.chiave {
-                                Image(systemName: "checkmark").foregroundStyle(Tavolozza.oro).bold()
+                                Image(systemName: "checkmark").foregroundStyle(Tavolozza.accento).bold()
                             }
                         }
                     }
@@ -46,7 +61,7 @@ struct ImpostazioniVista: View {
                 HStack {
                     Text(tx("Esempio")).foregroundStyle(.secondary)
                     Spacer()
-                    Text("7′").font(Tavolozza.cifre(26, aPunti: cifreLed)).foregroundStyle(Tavolozza.oro)
+                    Text("7′").font(Tavolozza.cifre(26, aPunti: cifreLed)).foregroundStyle(Tavolozza.accento)
                 }
                 .accessibilityHidden(true)
             } header: {
@@ -76,6 +91,23 @@ struct ImpostazioniVista: View {
                     }
                 }
                 .tint(Tavolozza.oro)
+                .onChange(of: avvisiLinee) { _, accesi in
+                    // accendendoli si chiede il permesso per le notifiche, come su Android
+                    if accesi, permessoNotifiche == .notDetermined { chiediNotifiche() }
+                }
+                if avvisiLinee, permessoNotifiche == .notDetermined {
+                    Button(tx("Consenti le notifiche")) { chiediNotifiche() }
+                        .accessibilityIdentifier("consenti-notifiche")
+                } else if permessoNotifiche == .denied, avvisiLinee || !promemorie.elenco.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(tx("Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."))
+                            .font(.footnote).foregroundStyle(Tavolozza.accento)
+                        Button(tx("Apri le impostazioni")) {
+                            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { UIApplication.shared.open(url) }
+                        }
+                        .buttonStyle(.borderless)
+                    }
+                }
                 Text(tx("Promemoria ricorrenti")).font(.subheadline.weight(.semibold))
                 let voci = promemorie.voci()
                 if voci.isEmpty {
@@ -129,7 +161,7 @@ struct ImpostazioniVista: View {
                             }
                             Spacer()
                             if lingua == scelta.chiave {
-                                Image(systemName: "checkmark").foregroundStyle(Tavolozza.oro).bold()
+                                Image(systemName: "checkmark").foregroundStyle(Tavolozza.accento).bold()
                             }
                         }
                         .contentShape(Rectangle())
@@ -149,7 +181,7 @@ struct ImpostazioniVista: View {
                 case .inCorso(let fase):
                     HStack(spacing: 10) { ProgressView(); Text(fase) }
                 case .errore(let messaggio):
-                    Text(testi.nonRiuscito(messaggio: messaggio)).foregroundStyle(Tavolozza.oro)
+                    Text(testi.nonRiuscito(messaggio: messaggio)).foregroundStyle(Tavolozza.accento)
                 case .completato:
                     Text(testi.AGGIORNATO).foregroundStyle(.secondary)
                 case .giaAggiornato:
@@ -176,6 +208,7 @@ struct ImpostazioniVista: View {
         .listStyle(.insetGrouped)
         .navigationTitle(testi.TITOLO)
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: fase) { await leggiPermesso() }
         .task(id: archivio.versione) {
             // prove: scarica l'orario pubblicato nella release, come "Aggiorna ora" (una volta, a orario aperto)
             if Prova.aggiorna, archivio.orario != nil, !provato {

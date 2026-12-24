@@ -15,7 +15,7 @@ struct CorsaVista: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(stato.titolo).font(.title2.bold())
                             if let verso = stato.verso { Text(verso).foregroundStyle(.secondary) }
-                            if let fonte = stato.fonte { Text(fonte).font(.footnote).foregroundStyle(Tavolozza.oro) }
+                            if let fonte = stato.fonte { Text(fonte).font(.footnote).foregroundStyle(Tavolozza.accento) }
                         }
                     }
                     if let errore = stato.errore {
@@ -79,22 +79,22 @@ struct RigaFermataTreno: View {
                     .foregroundStyle(riga.passata ? .secondary : .primary)
                     .lineLimit(2)
                 if riga.soppressa {
-                    Text(tx("fermata soppressa")).font(.caption).foregroundStyle(Tavolozza.oro)
+                    Text(tx("fermata soppressa")).font(.caption).foregroundStyle(Tavolozza.accento)
                 } else if let binario = riga.binario {
                     Text(binario + (riga.binarioCambiato ? " " + tx("(cambiato)") : ""))
                         .font(.caption)
-                        .foregroundStyle(riga.binarioCambiato ? Tavolozza.oro : .secondary)
+                        .foregroundStyle(riga.binarioCambiato ? Tavolozza.accento : .secondary)
                 }
             }
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 1) {
                 Text(riga.ora)
                     .font(.body.monospacedDigit().weight(riga.qui ? .bold : .regular))
-                    .foregroundStyle(riga.oraPrevista != nil ? Tavolozza.oro : (riga.passata ? .secondary : .primary))
+                    .foregroundStyle(riga.oraPrevista != nil ? Tavolozza.accento : (riga.passata ? .secondary : .primary))
                 if let prevista = riga.oraPrevista {
                     Text(prevista).font(.caption.monospacedDigit()).strikethrough().foregroundStyle(.secondary)
                 } else if let ritardo = riga.ritardo {
-                    Text(ritardo).font(.caption.bold()).foregroundStyle(Tavolozza.oro)
+                    Text(ritardo).font(.caption.bold()).foregroundStyle(Tavolozza.accento)
                 }
                 if riga.stimato {
                     Text(tx("stimato")).font(.caption2).foregroundStyle(.secondary)

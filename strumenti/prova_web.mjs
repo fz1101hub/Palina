@@ -31,7 +31,11 @@ async function prova(tema) {
     }
   });
   const pagina = await contesto.newPage();
-  pagina.on("console", (m) => registro.push(`[${tema}] console.${m.type()}: ${m.text()}`));
+  pagina.on("console", (m) => {
+    registro.push(`[${tema}] console.${m.type()}: ${m.text()}`);
+    // la politica di sicurezza della pagina (index.html) non deve fermare niente di quello che serve
+    if (/Content Security Policy/i.test(m.text())) fallita = true;
+  });
   pagina.on("pageerror", (e) => {
     fallita = true;
     registro.push(`[${tema}] ERRORE: ${e.message}\n${e.stack}`);
@@ -49,6 +53,13 @@ async function prova(tema) {
   await pagina.fill("input[type=search]", "termini");
   await pagina.waitForTimeout(800);
   await pagina.screenshot({ path: `${cartella}/cerca-${tema}.png` });
+  // una linea si apre dalla ricerca, come sulle app
+  await pagina.fill("input[type=search]", "64");
+  await pagina.waitForTimeout(800);
+  const trovate = await pagina.$$(".linee-trovate a");
+  registro.push(`[${tema}] ricerca "64": ${trovate.length} linee`);
+  if (trovate.length === 0) fallita = true;
+  await pagina.screenshot({ path: `${cartella}/cerca-linea-${tema}.png` });
   await pagina.fill("input[type=search]", "");
 
   await pagina.goto(indirizzo + "#/fermata/70078");

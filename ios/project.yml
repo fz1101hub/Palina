@@ -31,6 +31,9 @@ targets:
     sources:
       - path: Palina
       - path: Condiviso/Colore.swift
+      # il manifesto della privacy chiesto da Apple
+      - path: Condiviso/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: Condiviso/Motore
       - path: Condiviso/Segui
       - path: Condiviso/Widget
@@ -104,6 +107,9 @@ targets:
     sources:
       - path: PalinaWatch
       - path: Condiviso/Colore.swift
+      # il manifesto della privacy chiesto da Apple
+      - path: Condiviso/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: Condiviso/Motore
       - path: Condiviso/Orologio
     dependencies:
@@ -142,6 +148,9 @@ targets:
     sources:
       - path: PalinaWidget
       - path: Condiviso/Colore.swift
+      # il manifesto della privacy chiesto da Apple
+      - path: Condiviso/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: Condiviso/Segui
       - path: Condiviso/Widget
       # le cifre a punti delle paline anche nei widget e sulla schermata di blocco
@@ -177,6 +186,9 @@ targets:
     sources:
       - path: PalinaWatchWidget
       - path: Condiviso/Colore.swift
+      # il manifesto della privacy chiesto da Apple
+      - path: Condiviso/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: Condiviso/Orologio
     entitlements:
       path: PalinaWatchWidget/PalinaWatchWidget.entitlements

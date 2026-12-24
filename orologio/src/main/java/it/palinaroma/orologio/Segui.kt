@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import androidx.wear.ongoing.OngoingActivity
 import androidx.wear.ongoing.Status
 import it.palinaroma.ponte.AVVISO_SECONDI
+import it.palinaroma.ponte.DURATA_MASSIMA_MS
 import it.palinaroma.dati.tx
 import it.palinaroma.ponte.Seguimento
 import it.palinaroma.ponte.ricalcola
@@ -189,11 +190,11 @@ class ServizioSegui : Service() {
 
     private suspend fun segui() {
         // a polso giu' l'orologio si addormenta e le attese si allungano: la vibrazione "in arrivo"
-        // arriverebbe tardi. Il processore resta sveglio mentre si segue (al massimo 45 minuti)
+        // arriverebbe tardi. Il processore resta sveglio mentre si segue (quanto dura al massimo)
         val sveglio = (getSystemService(POWER_SERVICE) as? android.os.PowerManager)
             ?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "palina:segui")
             ?.apply { setReferenceCounted(false) }
-        runCatching { sveglio?.acquire(45 * 60_000L) }
+        runCatching { sveglio?.acquire(DURATA_MASSIMA_MS) }
         try {
             seguiFinche()
         } finally {

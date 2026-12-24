@@ -82,6 +82,10 @@ object CodificaPromemoria {
 fun conPromemoria(elenco: List<Promemoria>, p: Promemoria): List<Promemoria> =
     if (elenco.any { it.id == p.id }) elenco.map { if (it.id == p.id) p else it } else elenco + p
 
+/** Tolto il tragitto salvato [tragittoId], se ne vanno anche i suoi promemoria. */
+fun senzaPromemoriaDelTragitto(elenco: List<Promemoria>, tragittoId: String): List<Promemoria> =
+    elenco.filter { it.perLinea || it.tragittoId != tragittoId }
+
 fun senzaPromemoria(elenco: List<Promemoria>, id: String): List<Promemoria> = elenco.filter { it.id != id }
 
 /** Toglie i promemoria dei tragitti che non ci sono piu'. */

@@ -13,6 +13,9 @@ struct PartenzeVista: View {
     @State private var domani = false
     @State private var scheda: SchedaPartenze?
     @State private var tentativo = 0
+    /** La tabella resta aperta: le partenze passate e la prossima seguono l'ora. */
+    @State private var adesso = Date()
+    private let ogniMezzoMinuto = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
 
     var body: some View {
         List {
@@ -24,7 +27,7 @@ struct PartenzeVista: View {
                 .pickerStyle(.segmented)
                 .listRowBackground(Color.clear)
             }
-            if let s = scheda {
+            if let s = scheda?.aggiornata(adessoMs: Int64(adesso.timeIntervalSince1970 * 1000)) {
                 Section {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(s.giorno).font(.headline)
@@ -32,13 +35,13 @@ struct PartenzeVista: View {
                         if let r = s.riepilogo { Text(r).font(.footnote).foregroundStyle(.secondary) }
                     }
                     if let m = s.messaggio {
-                        Text(m).foregroundStyle(Tavolozza.oro)
+                        Text(m).foregroundStyle(Tavolozza.accento)
                         if s.riprova { Button(tx("Riprova")) { tentativo += 1 } }
                     }
                 }
                 if !s.ore.isEmpty {
                     Section {
-                        ForEach(s.ore, id: \.ora) { ora in
+                        ForEach(Array(s.ore.enumerated()), id: \.offset) { _, ora in
                             RigaOra(ora: ora)
                         }
                     } footer: {
@@ -65,11 +68,15 @@ struct PartenzeVista: View {
         .task(id: "\(direzione)#\(domani)#\(tentativo)#\(archivio.versione)") {
             guard let orario = archivio.orario else { return }
             scheda = nil
-            scheda = try? await PartenzeCapolineaKt.partenzeDalCapolinea(
+            let letta = try? await PartenzeCapolineaKt.partenzeDalCapolinea(
                 orario: orario, lineaId: lineaId, direzione: direzione, domani: domani,
                 adessoMs: Int64(Date().timeIntervalSince1970 * 1000)
             )
+            // cambiata la direzione o il giorno nel frattempo: vale la richiesta nuova
+            guard !Task.isCancelled else { return }
+            scheda = letta
         }
+        .onReceive(ogniMezzoMinuto) { adesso = $0 }
         .accessibilityIdentifier("partenze")
     }
 }

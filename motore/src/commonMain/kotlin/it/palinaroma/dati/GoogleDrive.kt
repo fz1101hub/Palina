@@ -93,25 +93,23 @@ class CanaleDrive(
             return giro(m, adessoMs, applica)
         }
         val altri = files.filter { it.nome != mio && it.nome.startsWith(PREFISSO) && it.nome.endsWith(".json") }
-        val testi = altri.filter { versioni[it.id] != it.versione }.mapNotNull { f ->
+        val letti = altri.filter { versioni[it.id] != it.versione }.mapNotNull { f ->
             val r = chiama("GET", "$API/files/${f.id}?alt=media")
-            if (r.riuscita) {
-                versioni[f.id] = f.versione
-                r.testo()
-            } else {
-                null
-            }
+            if (r.riuscita) f to r.testo() else null
         }
-        val vista = m.riceviTesti(testi, CANALE_GOOGLE, adessoMs)
+        val vista = m.riceviTesti(letti.map { it.second }, CANALE_GOOGLE, adessoMs)
+        // letti e uniti: solo adesso (se il giro si ferma a meta' si rileggono)
+        letti.forEach { (f, _) -> versioni[f.id] = f.versione }
         vista?.let(applica)
         val proprio = files.firstOrNull { it.nome == mio }
         // il file di questo dispositivo: se l'utente l'ha cancellato si ricrea
-        if (proprio == null || m.daInviare) {
+        if (proprio == null || m.daInviare(CANALE_GOOGLE)) {
             val id = proprio?.id ?: creaFile(c, mio)
+            val mandata = m.improntaDati()
             val r = chiama("PATCH", "$CARICA/files/$id?uploadType=media&fields=id,version", m.fileDaInviare(adessoMs).encodeToByteArray(), "application/json")
             if (!r.riuscita) throw ErroreDrive(TestiBackup.GOOGLE_NON_SALVA)
             Json.leggi(r.testo()).comeOggetto().testo("version")?.let { versioni[id] = it }
-            m.inviato(adessoMs)
+            m.inviato(CANALE_GOOGLE, mandata, adessoMs)
         }
         val presenti = altri.map { it.nome.removePrefix(PREFISSO).removeSuffix(".json") }.toSet()
         return vista to presenti

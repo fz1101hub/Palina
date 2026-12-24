@@ -6,6 +6,9 @@
         <exclude domain="file" path="orario-nuovo.db" />
         <exclude domain="file" path="reti.db" />
         <exclude domain="sharedpref" path="osmdroid.xml" />
+        <!-- posizione, fermate aperte e dati dei widget non lasciano il telefono -->
+        <exclude domain="sharedpref" path="solo_qui.xml" />
+        <exclude domain="sharedpref" path="sfondo.xml" />
         <exclude domain="sharedpref" path="dispositivo.xml" />
         <exclude domain="sharedpref" path="google.xml" />
         <exclude domain="file" path="utente/stato-sincronia.json" />
@@ -16,6 +19,9 @@
         <exclude domain="file" path="orario-nuovo.db" />
         <exclude domain="file" path="reti.db" />
         <exclude domain="sharedpref" path="osmdroid.xml" />
+        <!-- posizione, fermate aperte e dati dei widget non lasciano il telefono -->
+        <exclude domain="sharedpref" path="solo_qui.xml" />
+        <exclude domain="sharedpref" path="sfondo.xml" />
         <exclude domain="sharedpref" path="dispositivo.xml" />
         <exclude domain="sharedpref" path="google.xml" />
         <exclude domain="file" path="utente/stato-sincronia.json" />

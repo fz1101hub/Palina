@@ -120,7 +120,7 @@ suspend fun calcolaTabelloneOrologio(
     val fermate = withContext(Dispatchers.Default) {
         scelte.map { (f, distanza, preferita) ->
             val membri = membriPer.getValue(f.id)
-            val arrivi = arriviStazione(membri, orario, corse, mezzi, membri.associateWith { fonti[it] }, adesso)
+            val arrivi = arriviStazione(membri, orario, TempoReale.utili(corse), mezzi, membri.associateWith { fonti[it] }, adesso)
             // le linee seguite stanno in cima, come quelle fissate
             val inCima = lineeFissate(f.id, fissate) + seguite.filter { it.fermataId == f.id }.map { it.lineaId }
             FermataOrologio(

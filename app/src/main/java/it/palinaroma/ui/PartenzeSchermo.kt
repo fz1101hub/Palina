@@ -47,6 +47,8 @@ import it.palinaroma.dati.SchedaPartenze
 import it.palinaroma.dati.TestiPartenze
 import it.palinaroma.dati.partenzeDalCapolinea
 import it.palinaroma.dati.tx
+import androidx.compose.runtime.mutableLongStateOf
+import kotlinx.coroutines.delay
 
 /**
  * "Partenze dal capolinea": l'orario programmato di tutte le partenze della linea
@@ -59,13 +61,21 @@ fun PartenzeSchermo(lineaId: String, direzioneIniziale: Int, indietro: () -> Uni
     var direzione by rememberSaveable { mutableIntStateOf(direzioneIniziale) }
     var domani by rememberSaveable { mutableStateOf(false) }
     var tentativo by remember { mutableIntStateOf(0) }
-    var scheda by remember { mutableStateOf<SchedaPartenze?>(null) }
+    var letta by remember { mutableStateOf<SchedaPartenze?>(null) }
+    // la tabella resta aperta: le partenze passate e la prossima seguono l'ora
+    var adesso by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(30_000)
+            adesso = System.currentTimeMillis()
+        }
+    }
     LaunchedEffect(orario, lineaId, direzione, domani, tentativo) {
         val o = orario ?: return@LaunchedEffect
-        scheda = null
-        scheda = partenzeDalCapolinea(o, lineaId, direzione, domani)
+        letta = null
+        letta = partenzeDalCapolinea(o, lineaId, direzione, domani)
     }
-    val s = scheda
+    val s = remember(letta, adesso) { letta?.aggiornata(adesso) }
     Scaffold(
         topBar = {
             BarraSuperiore(
@@ -95,7 +105,7 @@ fun PartenzeSchermo(lineaId: String, direzioneIniziale: Int, indietro: () -> Uni
                 .testTag("partenze"),
         ) {
             item {
-                Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     val colori = FilterChipDefaults.filterChipColors(selectedContainerColor = Oro, selectedLabelColor = Inchiostro)
                     FilterChip(selected = !domani, onClick = { domani = false }, label = { Text(TestiPartenze.OGGI) }, colors = colori)
                     FilterChip(selected = domani, onClick = { domani = true }, label = { Text(TestiPartenze.DOMANI) }, colors = colori)
@@ -123,7 +133,7 @@ fun PartenzeSchermo(lineaId: String, direzioneIniziale: Int, indietro: () -> Uni
                         }
                     }
                 }
-                items(s.ore, key = { it.ora + it.perVoce }) { ora ->
+                items(s.ore) { ora ->
                     RigaOra(ora)
                     HorizontalDivider(color = Divisore)
                 }

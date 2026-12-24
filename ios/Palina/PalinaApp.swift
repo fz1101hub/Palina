@@ -43,7 +43,7 @@ struct PalinaApp: App {
                 .environmentObject(seguito)
                 .environmentObject(salvati)
                 .environmentObject(promemorie)
-                .tint(Tavolozza.oro)
+                .tint(Tavolozza.accento)
                 .onAppear {
                     // se Palina si chiude per un errore, alla riapertura si propone di segnalarlo
                     Segnalazioni.condivise.prepara()
@@ -109,15 +109,22 @@ struct PalinaApp: App {
                     tragitti.aggiorna()
                     Scorciatoie.aggiorna(salvati: salvati.elenco)
                     DatiWidgetIphone.condiviso.chiedi(forza: true)
+                    // le notifiche gia' programmate hanno i testi nella lingua di prima
+                    Promemorie.registraCategoria()
+                    Task { await promemorie.programma() }
                 }
         }
         // i widget si aggiornano anche con Palina chiusa, quando iOS lo permette
         .backgroundTask(.appRefresh(PalinaApp.idWidget)) {
             // il prossimo subito: se iOS ferma questo prima della fine, il giro dopo c'e' comunque
             PalinaApp.programmaWidget()
-            await DatiWidgetIphone.condiviso.calcolaInSfondo()
-            await DatiWidgetIphone.condiviso.avvisiInSfondo()
+            // iOS puo' fermarlo in ogni momento (circa 30 secondi in tutto): prima le cose piu' importanti
             await Seguito.chiudiSeFinito()
+            guard !Task.isCancelled else { return }
+            await DatiWidgetIphone.condiviso.calcolaInSfondo()
+            guard !Task.isCancelled else { return }
+            await DatiWidgetIphone.condiviso.avvisiInSfondo()
+            guard !Task.isCancelled else { return }
             await Sincronia.condivisa.sincronizzaGoogle()
         }
     }

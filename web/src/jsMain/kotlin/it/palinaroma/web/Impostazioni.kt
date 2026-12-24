@@ -11,6 +11,8 @@ import it.palinaroma.dati.minutiProposti
 import it.palinaroma.dati.promemoriaPerLinea
 import it.palinaroma.dati.senzaPromemoria
 import it.palinaroma.dati.testoMinutiDelGiorno
+import it.palinaroma.dati.TestiImpostazioni
+import it.palinaroma.dati.nomeGiornoSettimana
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.vociPromemoria
 import kotlinx.browser.document
@@ -74,13 +76,13 @@ private fun sezioneLingua(): HTMLElement = el("section") {
         scelta.dentro("option", testo = tx("Come il browser")) { setAttribute("value", "") }
         Lingua.entries.forEach { l -> scelta.dentro("option", testo = l.nome) { setAttribute("value", l.codice) } }
         scelta.value = Lingue.scelta?.codice.orEmpty()
-        scelta.addEventListener("change", {
+        scelta.allaScelta {
             runCatching {
                 if (scelta.value.isEmpty()) localStorage.removeItem("lingua") else localStorage.setItem("lingua", scelta.value)
             }
             // i testi si scelgono all'avvio: si riapre la pagina
             window.location.reload()
-        })
+        }
     }
 }
 
@@ -95,6 +97,11 @@ private fun sezioneInformazioni(): HTMLElement = el("section") {
             setAttribute("href", indirizzo)
             if (indirizzo.startsWith("https://")) setAttribute("rel", "noopener")
         }
+    }
+    // da dove vengono i dati (la licenza di Roma Mobilita' chiede di dirlo), come nelle app
+    TestiImpostazioni.schede.last().let { fonti ->
+        appendChild(sezione(fonti.titolo))
+        dentro("p", "piede", fonti.testo)
     }
     dentro("p", "piede", tx("Palina sul web non ha account: preferite, nomi e promemoria restano nel browser. Per le notifiche il ponte di Palina salva solo giorni, ora e testo dei promemoria."))
 }
@@ -131,6 +138,7 @@ fun moduloPromemoria(fermataId: String, linee: List<VoceLinea>, chiudi: () -> Un
                 val casella = dentro("input") as HTMLInputElement
                 casella.type = "checkbox"
                 casella.checked = g in giorni
+                casella.setAttribute("aria-label", nomeGiornoSettimana(g))
                 casella.addEventListener("change", { if (casella.checked) giorni += g else giorni -= g })
                 dentro("span", testo = iniziale)
             }

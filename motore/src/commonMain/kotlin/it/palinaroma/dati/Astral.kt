@@ -196,7 +196,8 @@ private fun sottosequenza(corta: String, lunga: String): Boolean {
 /**
  * I transiti del giorno trasformati nei passaggi dei prossimi [orizzonteMinuti]:
  * l'ora programmata piu' il ritardo, "in tempo reale" quando il ritardo e' noto.
- * Le ore molto prima di adesso sono del giorno dopo (i treni dopo mezzanotte).
+ * Le ore molto prima di adesso sono del giorno dopo (i treni dopo mezzanotte), quelle
+ * molto dopo sono di ieri (un treno delle 23:50 in ritardo).
  */
 fun passaggiDaTransiti(
     voci: List<TransitoAstral>,
@@ -212,6 +213,8 @@ fun passaggiDaTransiti(
         if (h > 23 || m > 59) return@mapNotNull null
         var previsto = secondiARoma(oggi, h, m)
         if (previsto < adessoS - 6 * 3600) previsto = secondiARoma(oggi, h, m, giorniDopo = 1)
+        // dopo mezzanotte il 23:50 e' quello di ieri sera, magari in ritardo
+        else if (previsto > adessoS + 18 * 3600) previsto = secondiARoma(oggi, h, m, giorniDopo = -1)
         val atteso = previsto + (v.ritardo ?: 0) * 60L
         if (atteso - adessoS !in -30..(orizzonteMinuti * 60L)) return@mapNotNull null
         val avviso = when {

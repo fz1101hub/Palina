@@ -61,7 +61,12 @@ fun impostaOpzioniTragitti(senzaGradini: Boolean, evitate: String?) {
     OpzioniTragitti.lineeEvitate = lineeEvitateAttive(CodificaLineeEvitate.leggi(evitate), adessoMs())
 }
 
-class MotoreTragitti(private val orario: Orario) {
+class MotoreTragitti(private var orario: Orario) {
+    /** Un orario nuovo (scaricato con l'app aperta): la ricerca in corso, i luoghi e i risultati restano. */
+    fun cambiaOrario(nuovo: Orario) {
+        orario = nuovo
+    }
+
     private var da: Luogo? = Luogo.posizione()
     private var a: Luogo? = null
     private var quando = 0
@@ -180,7 +185,7 @@ class MotoreTragitti(private val orario: Orario) {
         if (r == null || q == null || r.errore != null) return@withContext stato()
         val mia = generazione
         caricandoAltri = true
-        val altri = altriTragitti(r, q.da, q.a, q.istante, q.arrivaEntro, dopo)
+        val altri = altriTragitti(r, q.da, q.a, q.istante, q.arrivaEntro, dopo, orario)
         caricandoAltri = false
         // nel frattempo e' partita un'altra ricerca: questi sono di quella vecchia
         if (mia == generazione) risultato = altri

@@ -66,9 +66,23 @@ def leggi_elenchi():
     return elenchi
 
 
+def leggi_fuori():
+    """FUORI_DALLE_FL e NON_A_TERMINI da LineeFL.kt: le citta' dei regionali che non sono FL, le FL che non vanno a Termini."""
+    testo = open(SORGENTE, encoding="utf-8").read()
+    fuori = re.findall(r'"([^"]+)"', re.search(r"FUORI_DALLE_FL = listOf\((.*?)\)", testo, re.S).group(1))
+    non_a_termini = set(re.findall(r'"(FL\d)"', re.search(r"NON_A_TERMINI = setOf\((.*?)\)", testo, re.S).group(1)))
+    return fuori, non_a_termini
+
+
+FUORI, NON_A_TERMINI = leggi_fuori()
+
+
 def linea_fl(stazioni, firme):
     """Come lineaFL() del motore: per ogni stazione la firma piu' lunga che c'e', poi i voti."""
     voti = {}
+    nomi = [" " + normalizza(n) + " " for n in stazioni]
+    if any(f" {f} " in n for n in nomi for f in FUORI):
+        return None, voti
     for nome in stazioni:
         n = " " + normalizza(nome) + " "
         trovate = [(f, fl) for f, fl in firme if f in n]
@@ -81,6 +95,8 @@ def linea_fl(stazioni, firme):
         return None, voti
     migliore = max(voti.values())
     vincenti = [fl for fl, v in voti.items() if v == migliore]
+    if vincenti[0] in NON_A_TERMINI and any(" roma termini " in n for n in nomi):
+        return None, {}
     return (vincenti[0] if len(vincenti) == 1 else None), voti
 
 
@@ -142,7 +158,7 @@ def fermate_della_corsa(trip_id):
 
 
 # le feste in cui i treni fanno l'orario festivo
-FESTE = {(1, 1), (1, 6), (4, 25), (5, 1), (6, 2), (8, 15), (11, 1), (12, 8), (12, 24), (12, 25), (12, 26), (12, 31)}
+FESTE = {(1, 1), (1, 6), (4, 25), (5, 1), (6, 2), (8, 15), (10, 4), (11, 1), (12, 8), (12, 24), (12, 25), (12, 26), (12, 31)}
 
 
 def giorno_feriale(adesso):

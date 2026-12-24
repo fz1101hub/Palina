@@ -27,7 +27,7 @@ struct FermataVista: View {
                 Section {
                     VStack(alignment: .leading, spacing: 4) {
                         if let nome = preferiti.nome(fermataId) {
-                            Text(nome.uppercased()).font(.system(size: 12, weight: .bold)).tracking(1.4).foregroundStyle(Tavolozza.oro)
+                            Text(nome.uppercased()).font(.system(size: 12, weight: .bold)).tracking(1.4).foregroundStyle(Tavolozza.accento)
                         }
                         Text(voce.nome).font(.title2.bold())
                         Text(voce.sotto).foregroundStyle(.secondary)
@@ -35,7 +35,7 @@ struct FermataVista: View {
                     .accessibilityElement(children: .combine)
                 }
                 if let avviso = tabellone?.avviso {
-                    Text(avviso).font(.footnote).foregroundStyle(Tavolozza.oro)
+                    Text(avviso).font(.footnote).foregroundStyle(Tavolozza.accento)
                 }
                 tempi
                 // gli avvisi di Roma Mobilita' sotto i tempi d'attesa, che restano in cima
@@ -273,27 +273,27 @@ struct RigaTabellone: View {
                     Text(riga.ultima.uppercased())
                         .font(.system(size: 11, weight: .bold))
                         .tracking(1)
-                        .foregroundStyle(Tavolozza.oro)
+                        .foregroundStyle(Tavolozza.accento)
                         .accessibilityIdentifier("ultima-corsa")
                 }
             }
             Spacer(minLength: 4)
             if riga.fissata {
-                Image(systemName: "pin.fill").font(.caption).foregroundStyle(Tavolozza.oro).accessibilityHidden(true)
+                Image(systemName: "pin.fill").font(.caption).foregroundStyle(Tavolozza.accento).accessibilityHidden(true)
             }
             VStack(alignment: .trailing, spacing: 2) {
                 if riga.minuti {
                     Text(riga.attesa + "′")
                         .font(Tavolozza.cifre(26, aPunti: cifreLed))
-                        .foregroundStyle(riga.tempoReale ? Tavolozza.oro : Color.secondary)
+                        .foregroundStyle(riga.tempoReale ? Tavolozza.accento : Color.secondary)
                 } else {
                     Text(riga.attesa)
                         .font(.subheadline.bold())
-                        .foregroundStyle(riga.tempoReale || riga.evidenzia ? Tavolozza.oro : Color.secondary)
+                        .foregroundStyle(riga.tempoReale || riga.evidenzia ? Tavolozza.accento : Color.secondary)
                 }
                 Text(riga.sotto)
                     .font(.caption2.weight(riga.tempoReale || riga.evidenzia ? .bold : .regular))
-                    .foregroundStyle(riga.tempoReale || riga.evidenzia ? Tavolozza.oro : Color.secondary)
+                    .foregroundStyle(riga.tempoReale || riga.evidenzia ? Tavolozza.accento : Color.secondary)
             }
         }
         .padding(.vertical, 4)

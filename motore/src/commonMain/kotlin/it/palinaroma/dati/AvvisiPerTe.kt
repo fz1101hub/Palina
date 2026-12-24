@@ -128,10 +128,19 @@ fun fasceGarantite(testo: String): String? =
         .filter { PAROLA_GARANZIA.containsMatchIn(it) && it.length in 8..220 }
         .distinct().take(2).joinToString(". ").ifEmpty { null }
 
+/** Lo sciopero non c'e' piu' (o non in quel giorno): revocato, rinviato, differito, sospeso. */
+private val SCIOPERO_REVOCATO = Regex("\\b(revoc\\w*|rinviat\\w*|rinvio|differit\\w*|annullat\\w*|sospes\\w*|called off|cancel+ed|postponed)\\b", RegexOption.IGNORE_CASE)
+
+fun scioperoRevocato(a: AvvisoServizio): Boolean =
+    SCIOPERO_REVOCATO.containsMatchIn(testoInLingua(a.titolo, "it")) ||
+        // "Sciopero del 9 gennaio" con il testo "Lo sciopero e' stato revocato"
+        Regex("sciopero[^.\\n]{0,60}\\b(revocat|rinviat|differit|annullat)", RegexOption.IGNORE_CASE).containsMatchIn(testoInLingua(a.testo, "it"))
+
 fun eUnoSciopero(a: AvvisoServizio): Boolean =
     a.causa == 4 || PAROLA_SCIOPERO.containsMatchIn(testoInLingua(a.titolo, "it")) || PAROLA_SCIOPERO.containsMatchIn(testoInLingua(a.titolo))
 
-private fun nomeGiornoSettimana(n: Int): String = when (n) {
+/** "lunedì" (1) ... "domenica" (7), per intero: anche per chi ascolta lo schermo. */
+fun nomeGiornoSettimana(n: Int): String = when (n) {
     1 -> tx("lunedì")
     2 -> tx("martedì")
     3 -> tx("mercoledì")
@@ -154,7 +163,7 @@ fun giornoDellaSettimana(secondi: Long): String {
 fun scioperi(avvisi: List<AvvisoServizio>, adesso: Long, giorni: Int = 3): List<Sciopero> {
     val oggi = giornoARoma(adesso * 1000)
     val domani = domaniARoma(adesso * 1000)
-    return avvisi.filter { eUnoSciopero(it) }.mapNotNull { a ->
+    return avvisi.filter { eUnoSciopero(it) && !scioperoRevocato(it) }.mapNotNull { a ->
         val inizio = when {
             a.attivo(adesso) -> a.periodi.filter { (i, f) -> (i == 0L || i <= adesso) && (f == 0L || adesso <= f) }.minOfOrNull { it.first }?.takeIf { it > 0 } ?: adesso
             else -> a.periodi.map { it.first }.filter { it > adesso }.minOrNull() ?: return@mapNotNull null

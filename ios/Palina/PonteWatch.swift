@@ -56,11 +56,9 @@ final class PonteWatch: NSObject, WCSessionDelegate {
         // senza finestra la posizione e' l'ultima ricordata per i widget
         var lat = posizione?.lat
         var lon = posizione?.lon
-        if lat == nil || lon == nil,
-           let ricordata = UserDefaults.standard.string(forKey: "posizione_widget")?.split(separator: ",").compactMap({ Double($0) }),
-           ricordata.count == 2 {
-            lat = ricordata[0]
-            lon = ricordata[1]
+        if lat == nil || lon == nil, let ricordata = PosizioneRicordata.leggi() {
+            lat = ricordata.0
+            lon = ricordata.1
         }
         return try? await MotorePerWatch(orario: orario).tabellone(
             preferiti: scelte.fermate,

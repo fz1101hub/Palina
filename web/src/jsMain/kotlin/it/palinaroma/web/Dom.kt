@@ -1,7 +1,9 @@
 package it.palinaroma.web
 
 import kotlinx.browser.document
+import org.w3c.dom.Element
 import org.w3c.dom.HTMLElement
+import org.w3c.dom.HTMLSelectElement
 
 /*
  * Due attrezzi per scrivere il DOM in Kotlin: el("div", "classe") { ... } crea
@@ -36,8 +38,63 @@ fun HTMLElement.sostituisci(vararg figli: HTMLElement) {
 fun HTMLElement.aggiorna(vararg figli: HTMLElement) {
     val prova = el("div")
     figli.forEach { prova.appendChild(it) }
+    // "aggiornato 20 s fa" cambia sempre: si riscrive sul posto, senza rifare la schermata
+    val vivi = querySelectorAll("[data-vivo]")
+    val nuovi = prova.querySelectorAll("[data-vivo]")
+    if (vivi.length == nuovi.length) {
+        for (i in 0 until vivi.length) {
+            val testo = nuovi.item(i)?.textContent
+            if (vivi.item(i)?.textContent != testo) vivi.item(i)?.textContent = testo
+        }
+    }
     if (prova.innerHTML == innerHTML) return
+    // con la tastiera si resta sullo stesso collegamento o pulsante anche se la schermata si rifa'
+    val attivo = document.activeElement?.takeIf { it != this && contains(it) }
+    val quale = attivo?.let { impronta(it) }
     sostituisci(*figli)
+    if (quale == null) return
+    val candidati = querySelectorAll("a[href], button, input, select")
+    for (i in 0 until candidati.length) {
+        val c = candidati.item(i) as? HTMLElement ?: continue
+        if (impronta(c) == quale) {
+            c.asDynamic().focus(js("({ preventScroll: true })"))
+            return
+        }
+    }
+}
+
+/** Per ritrovare un elemento dopo aver ridisegnato: dove porta, come si chiama o il suo testo. */
+private fun impronta(e: Element): String =
+    e.tagName + "|" + (e.getAttribute("href") ?: e.getAttribute("aria-label") ?: e.getAttribute("type")?.takeIf { it == "checkbox" } ?: e.textContent.orEmpty())
+
+/**
+ * Un menu a scelta. Con il menu chiuso le frecce della tastiera cambiano subito il valore: per
+ * non agire a ogni freccia, con la tastiera si aspetta Invio o l'uscita dal campo.
+ */
+fun HTMLSelectElement.allaScelta(azione: () -> Unit) {
+    var daTastiera = false
+    var cambiata = false
+    fun applica() {
+        if (!cambiata) return
+        cambiata = false
+        azione()
+    }
+    addEventListener("keydown", { e ->
+        if (e.asDynamic().key == "Enter") {
+            if (cambiata) {
+                e.preventDefault()
+                applica()
+            }
+        } else {
+            daTastiera = true
+        }
+    })
+    addEventListener("pointerdown", { daTastiera = false })
+    addEventListener("change", {
+        cambiata = true
+        if (!daTastiera) applica()
+    })
+    addEventListener("blur", { applica() })
 }
 
 fun HTMLElement.alClic(azione: () -> Unit) {

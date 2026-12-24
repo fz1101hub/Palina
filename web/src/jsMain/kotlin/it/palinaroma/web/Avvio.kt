@@ -103,6 +103,8 @@ private suspend fun avvia() {
         )
         return
     }
+    // la prima pagina: da qui "indietro" va in Home, non fuori dal sito
+    if (window.history.state == null) window.history.replaceState(js("({ dentro: false })"), "")
     window.addEventListener("hashchange", {
         // una pagina aperta da dentro Palina: "indietro" ci torna
         if (window.history.state == null) window.history.replaceState(js("({ dentro: true })"), "")
@@ -111,6 +113,8 @@ private suspend fun avvia() {
     // tornando sulla pagina i tempi si chiedono subito
     document.addEventListener("visibilitychange", { sveglia.trySend(Unit) })
     mostra()
+    // i promemoria salvati qui e quelli del ponte si riallineano (il browser puo' cambiare indirizzo per le notifiche)
+    Notifiche.riallinea()
 }
 
 /**
@@ -139,8 +143,9 @@ fun mostra() {
         schermata == "impostazioni" -> mostraImpostazioni()
         else -> mostraHome()
     }
-    // il lettore dello schermo parte dal titolo della schermata nuova
-    (document.querySelector("h1") as? HTMLElement)?.let { titolo ->
+    // il lettore dello schermo parte dal titolo della schermata nuova; dove si scrive, dal campo
+    val daScrivere = if (schermata == "luogo") document.querySelector("input[type=search]") as? HTMLElement else null
+    if (daScrivere != null) daScrivere.focus() else (document.querySelector("h1") as? HTMLElement)?.let { titolo ->
         titolo.setAttribute("tabindex", "-1")
         titolo.focus()
     }

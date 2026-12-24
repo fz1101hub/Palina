@@ -142,6 +142,8 @@ import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 sealed interface Quando {
     data object Adesso : Quando
@@ -209,14 +211,25 @@ object StatoTragitto {
     /** Cerca solo se e' cambiato qualcosa o se i risultati hanno piu' di due minuti. */
     suspend fun cercaSeServe(context: Context) {
         val pronto = esito as? EsitoTragitti.Pronto
-        if (chiave() == chiaveUltima && pronto != null && System.currentTimeMillis() - pronto.calcolatoAlle < 120_000) return
+        if (chiave() == chiaveUltima && pronto != null && System.currentTimeMillis() - pronto.calcolatoAlle < 120_000) {
+            // aperto subito un tragitto, gli avvisi dell'elenco si erano fermati a meta': si completano adesso
+            if (segnati !== pronto.tragitti) segnaUltime(pronto.tragitti)
+            return
+        }
         cerca(context)
     }
+
+    /** Ogni ricerca ha il suo numero: una vecchia che finisce dopo non copre quella nuova. */
+    private var ricerca = 0
+
+    /** I risultati a cui sono gia' stati aggiunti ultime corse, avvisi e mezzi in condivisione. */
+    private var segnati: List<Tragitto>? = null
 
     suspend fun cerca(context: Context) {
         val daScelto = da ?: return
         val aScelto = a ?: return
         chiaveUltima = chiave()
+        val questa = ++ricerca
         esito = EsitoTragitti.InCorso
         ultime = emptyMap()
         condivisione = emptyMap()
@@ -230,6 +243,7 @@ object StatoTragitto {
             is Quando.Arrivo -> q.istante to true
         }
         val r = cercaTragitti(partenza, arrivo, istante, arrivaEntro, Archivio.orario.value)
+        if (questa != ricerca) return
         val errore = r.errore
         if (errore != null) {
             esito = EsitoTragitti.Errore(errore)
@@ -249,8 +263,10 @@ object StatoTragitto {
         interruzioni = interrotte
         sciopero = sciopera
         seRiesce { suggerimentiCondivisione(tragitti) }?.let { condivisione = condivisione + it }
-        val trovate = seRiesce { ultimeCorseTragitti(tragitti) } ?: return
-        ultime = ultime + trovate
+        val trovate = seRiesce { ultimeCorseTragitti(tragitti) }
+        if ((esito as? EsitoTragitti.Pronto)?.tragitti !== tragitti) return
+        if (trovate != null) ultime = ultime + trovate
+        segnati = tragitti
     }
 
     /** Partenze precedenti o successive, aggiunte all'elenco. */
@@ -263,7 +279,10 @@ object StatoTragitto {
         caricandoAltri = true
         try {
             // senza rete restano i risultati gia' trovati
-            esito = EsitoTragitti.Pronto(altriTragitti(attuale.risultato, r0.da, r0.a, r0.istante, r0.arrivaEntro, dopo))
+            val nuovi = altriTragitti(attuale.risultato, r0.da, r0.a, r0.istante, r0.arrivaEntro, dopo, Archivio.orario.value)
+            // nel frattempo e' partita un'altra ricerca: queste partenze sono di quella vecchia
+            if (esito !== attuale) return
+            esito = EsitoTragitti.Pronto(nuovi)
         } finally {
             caricandoAltri = false
         }
@@ -519,7 +538,7 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                     }
                     if (esito.tragitti.size > 1) {
                         item {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 ordiniTragitti().forEach { (codice, nome) ->
                                     FilterChip(
                                         selected = stato.ordine == codice,
@@ -720,7 +739,7 @@ private fun SceltaQuando(quando: Quando, scegli: (Boolean?) -> Unit) {
         selectedLabelColor = Inchiostro,
         containerColor = Superficie,
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(
             selected = quando == Quando.Adesso,
             onClick = { scegli(null) },
@@ -744,7 +763,8 @@ private fun SceltaQuando(quando: Quando, scegli: (Boolean?) -> Unit) {
 
 @Composable
 private fun DialogoOrario(arrivo: Boolean, iniziale: Long, chiudi: () -> Unit, conferma: (Long) -> Unit) {
-    val zona = ZoneId.systemDefault()
+    // gli orari sono di Roma, anche con il telefono impostato su un altro fuso
+    val zona = ZoneId.of("Europe/Rome")
     val inizio = Instant.ofEpochMilli(iniziale).atZone(zona)
     val statoOra = rememberTimePickerState(initialHour = inizio.hour, initialMinute = inizio.minute, is24Hour = true)
     var domani by remember { mutableStateOf(inizio.toLocalDate() == LocalDate.now(zona).plusDays(1)) }
@@ -752,7 +772,8 @@ private fun DialogoOrario(arrivo: Boolean, iniziale: Long, chiudi: () -> Unit, c
     Dialog(onDismissRequest = chiudi) {
         Surface(shape = RoundedCornerShape(20.dp), color = Superficie) {
             Column(
-                Modifier.padding(20.dp),
+                // in orizzontale l'orologio e' piu' alto dello schermo: la finestra scorre
+                Modifier.verticalScroll(rememberScrollState()).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {

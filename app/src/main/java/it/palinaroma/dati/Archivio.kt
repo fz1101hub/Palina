@@ -129,8 +129,30 @@ object Archivio {
 
     private val impostazioni by lazy { app.getSharedPreferences("palina", Context.MODE_PRIVATE) }
 
+    /**
+     * Quello che riguarda dove sei e cosa fai (l'ultima posizione, le fermate aperte, i dati dei
+     * widget, l'avviso in corso) sta in un file a parte, escluso dal backup di Android: non lascia
+     * il telefono (vedi res/xml/regole_*.xml).
+     */
+    fun soloQui(context: Context): android.content.SharedPreferences = context.getSharedPreferences("solo_qui", Context.MODE_PRIVATE)
+
+    private val memoriaQui by lazy { soloQui(app) }
+
+    /** Le versioni fino alla 0.32 li tenevano con le impostazioni: si spostano una volta. */
+    private fun spostaSoloQui() {
+        val chiavi = listOf("posizione", "abitudini", "widget", "avviso").filter { impostazioni.contains(it) }
+        if (chiavi.isEmpty() && !impostazioni.contains("posizione_ms")) return
+        runCatching {
+            val verso = memoriaQui.edit()
+            chiavi.forEach { k -> impostazioni.getString(k, null)?.let { verso.putString(k, it) } }
+            verso.putLong("posizione_ms", impostazioni.getLong("posizione_ms", 0L))
+            if (verso.commit()) impostazioni.edit().apply { (chiavi + "posizione_ms").forEach { remove(it) } }.apply()
+        }.onFailure { Log.e("Archivio", "dati solo di questo telefono", it) }
+    }
+
     fun inizializza(context: Context) {
         app = context.applicationContext
+        spostaSoloQui()
         _preferiti.value = impostazioni.getStringSet("preferiti", emptySet())?.toSet() ?: emptySet()
         _fissate.value = impostazioni.getStringSet("linee_fissate", emptySet())?.toSet() ?: emptySet()
         _aspetto.value = impostazioni.getString("aspetto", null)
@@ -141,7 +163,7 @@ object Archivio {
         _salvati.value = CodificaTragittiSalvati.leggi(impostazioni.getString("tragitti_salvati", null))
         _nomi.value = CodificaNomi.leggi(impostazioni.getString("nomi_fermate", null))
         _promemoria.value = CodificaPromemoria.leggi(impostazioni.getString("promemoria", null))
-        _abitudini.value = CodificaAbitudini.leggi(impostazioni.getString("abitudini", null))
+        _abitudini.value = CodificaAbitudini.leggi(memoriaQui.getString("abitudini", null))
         _senzaGradini.value = impostazioni.getBoolean("tragitti_senza_gradini", false)
         OpzioniTragitti.senzaGradini = _senzaGradini.value
         _lineeEvitate.value = lineeEvitateAttive(
@@ -427,13 +449,13 @@ object Archivio {
         val nuove = conApertura(_abitudini.value, id, System.currentTimeMillis())
         if (nuove == _abitudini.value) return
         _abitudini.value = nuove
-        impostazioni.edit().putString("abitudini", CodificaAbitudini.scrivi(nuove)).apply()
+        memoriaQui.edit().putString("abitudini", CodificaAbitudini.scrivi(nuove)).apply()
     }
 
     /** Sostituisce le aperture ricordate (le prove; [registraApertura] le aggiunge una per volta). */
     fun impostaAbitudini(storico: Map<String, List<Long>>) {
         _abitudini.value = storico
-        impostazioni.edit().putString("abitudini", CodificaAbitudini.scrivi(storico)).apply()
+        memoriaQui.edit().putString("abitudini", CodificaAbitudini.scrivi(storico)).apply()
     }
 
     /** "Evita una linea" nei tragitti, o "Usa di nuovo" se e' gia' evitata. */
@@ -466,6 +488,8 @@ object Archivio {
     fun rimuoviTragitto(id: String) {
         scriviSalvati(rimuoviTragittoSalvato(_salvati.value, id))
         _partenze.value = _partenze.value - id
+        val restano = senzaPromemoriaDelTragitto(_promemoria.value, id)
+        if (restano.size != _promemoria.value.size) scriviPromemoria(restano)
     }
 
     private fun scriviSalvati(nuovi: List<TragittoSalvato>) {
@@ -493,10 +517,10 @@ object Archivio {
 
     fun ricordaPosizione(lat: Double, lon: Double) {
         if (!::app.isInitialized) return
-        val ultima = impostazioni.getLong("posizione_ms", 0L)
+        val ultima = memoriaQui.getLong("posizione_ms", 0L)
         val adesso = System.currentTimeMillis()
         if (adesso - ultima < 30_000) return
-        impostazioni.edit()
+        memoriaQui.edit()
             .putString("posizione", "$lat,$lon")
             .putLong("posizione_ms", adesso)
             .apply()
@@ -505,18 +529,18 @@ object Archivio {
     /** L'ultima posizione salvata, se di meno di [etaMassimaMs]. */
     fun posizioneRicordata(etaMassimaMs: Long = 6 * 3600_000L): Punto? {
         if (!::app.isInitialized) return null
-        if (System.currentTimeMillis() - impostazioni.getLong("posizione_ms", 0L) > etaMassimaMs) return null
-        val parti = impostazioni.getString("posizione", null)?.split(',') ?: return null
+        if (System.currentTimeMillis() - memoriaQui.getLong("posizione_ms", 0L) > etaMassimaMs) return null
+        val parti = memoriaQui.getString("posizione", null)?.split(',') ?: return null
         val lat = parti.getOrNull(0)?.toDoubleOrNull() ?: return null
         val lon = parti.getOrNull(1)?.toDoubleOrNull() ?: return null
         return Punto(lat, lon)
     }
 
     /** I dati dei widget, salvati in JSON: si ridisegnano ogni minuto anche se l'app e' stata chiusa. */
-    fun datiWidget(): String? = if (::app.isInitialized) impostazioni.getString("widget", null) else null
+    fun datiWidget(): String? = if (::app.isInitialized) memoriaQui.getString("widget", null) else null
 
     fun salvaDatiWidget(json: String) {
-        impostazioni.edit().putString("widget", json).apply()
+        memoriaQui.edit().putString("widget", json).apply()
     }
 
     fun scegliAspetto(aspetto: Aspetto) {
@@ -576,7 +600,8 @@ object Archivio {
             .putString("luoghi_recenti", c.luoghi)
             .putString("promemoria", c.promemoria)
             .putBoolean("tragitti_senza_gradini", c.senzaGradini)
-            .apply()
+            // subito su disco: se Android chiude l'app qui, alla riapertura ci sono gia' (vedi [Sincronia.applicata])
+            .commit()
         _preferiti.value = v.preferiti
         _fissate.value = v.fissate
         _nomi.value = v.nomi
@@ -584,6 +609,7 @@ object Archivio {
         _promemoria.value = v.promemoria
         _senzaGradini.value = v.senzaGradini
         OpzioniTragitti.senzaGradini = v.senzaGradini
+        Sincronia.applicata()
         quandoCambia?.invoke(app)
         quandoCambianoPromemoria?.invoke(app)
     }

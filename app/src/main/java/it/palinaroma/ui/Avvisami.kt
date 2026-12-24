@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -103,6 +102,9 @@ import it.palinaroma.ponte.PropostaAvviso
 import it.palinaroma.ponte.StatoSegui
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.itemsIndexed
 
 /** Il permesso per le notifiche c'e' (o non serve, prima di Android 13). */
 private fun notifichePermesse(context: android.content.Context): Boolean =
@@ -156,6 +158,8 @@ fun FoglioAvvisami(
     ModalBottomSheet(onDismissRequest = chiudi, sheetState = stato, containerColor = Superficie) {
         Column(
             Modifier
+                // su schermi bassi, in orizzontale o con i caratteri grandi il foglio scorre
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 20.dp)
                 .navigationBarsPadding()
@@ -380,7 +384,6 @@ private fun FlowRowPulsanti(contenuto: @Composable () -> Unit) {
 @Composable
 fun SceltaDiscesaSchermo(indietro: () -> Unit) {
     val context = LocalContext.current
-    val ambito = rememberCoroutineScope()
     val stato by Avvisatore.stato.collectAsStateWithLifecycle()
     var fermate by remember { mutableStateOf<List<FermataDiscesa>?>(null) }
     LaunchedEffect(Unit) { fermate = Avvisatore.fermateDiscesa(context) }
@@ -412,16 +415,15 @@ fun SceltaDiscesaSchermo(indietro: () -> Unit) {
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
                     )
                 }
-                items(elenco, key = { it.id }) { f ->
+                itemsIndexed(elenco, key = { i, f -> "$i-" + f.id }) { _, f ->
                     Row(
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = 56.dp)
                             .clickable {
-                                ambito.launch {
-                                    Avvisatore.scendiA(context, f.id)
-                                    indietro()
-                                }
+                                // la scelta va avanti anche uscendo subito da questa schermata
+                                Avvisatore.scegliDiscesa(context, f.id)
+                                indietro()
                             }
                             .padding(horizontal = 20.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -462,7 +464,10 @@ fun SchedaAvvisiRoma(avvisi: List<SchedaAvviso>, modifier: Modifier = Modifier) 
                     Modifier
                         .fillMaxWidth()
                         .clickable { aperto = if (aperto == a.id) null else a.id }
-                        .semantics(mergeDescendants = true) { contentDescription = a.perVoce },
+                        // aperto, si legge anche il testo dell'avviso
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = if (aperto == a.id && a.testo.isNotEmpty()) a.perVoce + ". " + a.testo else a.perVoce
+                        },
                     verticalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
                     val sopra = listOfNotNull(a.tipo, a.linee.takeIf { it.isNotEmpty() }?.joinToString(", ")).joinToString(" · ")

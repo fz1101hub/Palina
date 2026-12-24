@@ -21,7 +21,7 @@ struct BackupVista: View {
                 Text(testi.SOTTO).font(.footnote).foregroundStyle(.secondary)
                 Text(sincronia.stato).bold().accessibilityIdentifier("stato-backup")
                 if let messaggio {
-                    Text(messaggio).foregroundStyle(Tavolozza.oro).bold().accessibilityIdentifier("messaggio-backup")
+                    Text(messaggio).foregroundStyle(Tavolozza.accento).bold().accessibilityIdentifier("messaggio-backup")
                 }
             }
 
@@ -31,13 +31,13 @@ struct BackupVista: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(d.nome).fontWeight(d.questo ? .bold : .regular)
                             Text(d.sotto).font(.footnote).foregroundStyle(.secondary)
-                            if let avviso = d.avviso { Text(avviso).font(.footnote).foregroundStyle(Tavolozza.oro) }
+                            if let avviso = d.avviso { Text(avviso).font(.footnote).foregroundStyle(Tavolozza.accento) }
                         }
                         Spacer()
                         if !d.questo {
                             Button(testi.RIMUOVI) { sincronia.rimuoviDispositivo(d.id) }
                                 .buttonStyle(.borderless)
-                                .foregroundStyle(Tavolozza.oro)
+                                .foregroundStyle(Tavolozza.accento)
                         }
                     }
                 }
@@ -49,13 +49,15 @@ struct BackupVista: View {
                     Text(testi.GOOGLE)
                     Text(statoGoogle).font(.footnote).foregroundStyle(.secondary)
                     if sincronia.googleCollegato, let errore = sincronia.erroreGoogle {
-                        Text(errore).font(.footnote).foregroundStyle(Tavolozza.oro)
+                        Text(errore).font(.footnote).foregroundStyle(Tavolozza.accento)
                     }
                     if sincronia.googleInQuestaVersione {
                         HStack(spacing: 16) {
                             if !sincronia.googleCollegato || sincronia.erroreGoogle == testi.GOOGLE_PERMESSO {
                                 Button(testi.GOOGLE_COLLEGA) { Task { await sincronia.collegaGoogle() } }
                                     .buttonStyle(.borderedProminent)
+                                    .tint(Tavolozza.oro)
+                                    .foregroundStyle(Tavolozza.inchiostro)
                                     .accessibilityIdentifier("collega-google")
                             }
                             if sincronia.googleCollegato {
@@ -113,7 +115,7 @@ struct BackupVista: View {
                         Spacer()
                         Button(testi.RIPRISTINA) { daRipristinare = c }
                             .buttonStyle(.borderless)
-                            .foregroundStyle(Tavolozza.oro)
+                            .foregroundStyle(Tavolozza.accento)
                     }
                 }
             } header: {

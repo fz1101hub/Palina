@@ -26,6 +26,7 @@ on:
       - "ponte/**"
   schedule:
     - cron: "17 5 * * 2"
+    - cron: "47 5 * * 5"
   # dopo la pubblicazione del ponte: il sito lo trova e lo usa
   workflow_run:
     workflows: ["Ponte del sito (Cloudflare)"]
@@ -174,4 +175,10 @@ jobs:
             [ "$codice" = "200" ] && curl -s "https://fz1101hub.github.io/Palina/dati/versione.json" && exit 0
             sleep 30
           done
-          echo "::warning::Il sito non risponde: va attivato GitHub Pages (Settings > Pages > Branch gh-pages)"
+          echo "::error::Il sito e' pubblicato nel ramo gh-pages ma non si apre: va attivato GitHub Pages (Settings > Pages > Deploy from a branch > gh-pages)"
+          {
+            echo "### Il sito non e' in linea"
+            echo "I file sono nel ramo gh-pages, ma https://fz1101hub.github.io/Palina/ non risponde."
+            echo "Va attivato una volta: Settings > Pages > Deploy from a branch > gh-pages, cartella /."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1

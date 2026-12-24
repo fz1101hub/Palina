@@ -140,25 +140,30 @@ struct PartenzeWatch: View {
     @EnvironmentObject private var archivio: ArchivioWatch
     @State private var richiesta: String?
     @State private var domani = false
-    @State private var scheda: SchedaPartenze?
+    @State private var letta: SchedaPartenze?
     @State private var errore: String?
+    @State private var tentativo = 0
+    /** La tabella resta aperta: le partenze passate e la prossima seguono l'ora. */
+    @State private var adesso = Date()
 
     private var attuale: String { richiesta ?? iniziale }
+    private var scheda: SchedaPartenze? { letta?.aggiornata(adessoMs: Int64(adesso.timeIntervalSince1970 * 1000)) }
 
     var body: some View {
         ScrollViewReader { scorri in
             List {
+                Picker(TestiPartenze.shared.PARTENZE, selection: $domani) {
+                    Text(TestiPartenze.shared.OGGI).tag(false)
+                    Text(TestiPartenze.shared.DOMANI).tag(true)
+                }
                 if let scheda {
                     VStack(alignment: .leading) {
                         Text(scheda.titolo).font(.headline)
                         if !scheda.percorso.isEmpty { Text(scheda.percorso).font(.caption2).foregroundStyle(.secondary) }
                     }
-                    Picker(TestiPartenze.shared.PARTENZE, selection: $domani) {
-                        Text(TestiPartenze.shared.OGGI).tag(false)
-                        Text(TestiPartenze.shared.DOMANI).tag(true)
-                    }
                     if let messaggio = scheda.messaggio {
                         Text(messaggio).font(.footnote).foregroundStyle(ColoriWatch.oro)
+                        if scheda.riprova { Button(tx("Riprova")) { tentativo += 1 }.tint(ColoriWatch.oro) }
                     } else if let riepilogo = scheda.riepilogo {
                         Text(riepilogo).font(.caption2).foregroundStyle(.secondary)
                     }
@@ -184,19 +189,30 @@ struct PartenzeWatch: View {
                     }
                 } else if let errore {
                     Text(errore).foregroundStyle(.secondary)
+                    Button(tx("Riprova")) { tentativo += 1 }.tint(ColoriWatch.oro)
                 } else {
                     HStack { ProgressView(); Text(tx("Chiedo le partenze all'iPhone…")).font(.footnote) }
                 }
             }
-            .onChange(of: scheda) { _, nuova in
-                if let i = nuova?.ore.firstIndex(where: { $0.minuti.contains { $0.prossima } }) { scorri.scrollTo(i, anchor: .top) }
+            .onChange(of: letta) {
+                if let i = scheda?.ore.firstIndex(where: { $0.minuti.contains { $0.prossima } }) { scorri.scrollTo(i, anchor: .top) }
             }
         }
         .navigationTitle(TestiPartenze.shared.PARTENZE)
         .onChange(of: domani) { _, nuovo in richiesta = archivio.altraRichiesta(attuale, direzione: nil, domani: nuovo) }
-        .task(id: attuale) {
+        .task(id: "\(attuale)#\(tentativo)") {
             errore = nil
-            if let s = await archivio.partenze(richiesta: attuale) { scheda = s } else { errore = tx("L'iPhone non risponde: riprova.") }
+            // la tabella dell'altra direzione (o di oggi) non resta sotto il titolo nuovo
+            letta = nil
+            let s = await archivio.partenze(richiesta: attuale)
+            guard !Task.isCancelled else { return }
+            if let s { letta = s } else { errore = tx("L'iPhone non risponde: riprova.") }
+        }
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 30_000_000_000)
+                adesso = Date()
+            }
         }
     }
 }
@@ -216,6 +232,7 @@ struct CorsaWatch: View {
     @EnvironmentObject private var archivio: ArchivioWatch
     @State private var stato: StatoCorsa?
     @State private var errore: String?
+    @State private var tentativo = 0
 
     var body: some View {
         ScrollViewReader { scorri in
@@ -246,6 +263,7 @@ struct CorsaWatch: View {
                     }
                 } else if let errore {
                     Text(errore).foregroundStyle(.secondary)
+                    Button(tx("Riprova")) { tentativo += 1 }.tint(ColoriWatch.oro)
                 } else {
                     HStack { ProgressView(); Text(tx("Chiedo il treno all'iPhone…")).font(.footnote) }
                 }
@@ -255,8 +273,11 @@ struct CorsaWatch: View {
             }
         }
         .navigationTitle(tx("Treno"))
-        .task {
-            if let s = await archivio.corsa(treno: treno) { stato = s } else { errore = tx("L'iPhone non risponde: riprova.") }
+        .task(id: tentativo) {
+            errore = nil
+            let s = await archivio.corsa(treno: treno)
+            guard !Task.isCancelled else { return }
+            if let s { stato = s } else { errore = tx("L'iPhone non risponde: riprova.") }
         }
     }
 }

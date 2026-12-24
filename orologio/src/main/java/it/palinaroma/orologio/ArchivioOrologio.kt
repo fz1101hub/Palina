@@ -19,11 +19,13 @@ import it.palinaroma.ponte.CorsaOrologio
 import it.palinaroma.ponte.Ponte
 import it.palinaroma.ponte.RichiestaOrologio
 import it.palinaroma.ponte.TabelloneOrologio
+import it.palinaroma.ponte.tabelloneDaTenere
 import it.palinaroma.ponte.TrenoOrologio
 import it.palinaroma.ponte.CodificaPartenzeOrologio
 import it.palinaroma.ponte.PartenzeOrologio
 import it.palinaroma.ponte.RichiestaPartenze
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -91,6 +93,11 @@ object ArchivioOrologio {
         carica(context)
         val attuale = _tabellone.value
         if (attuale != null && attuale.creato > nuovo.creato) return
+        // il telefono era senza rete: meglio i tempi di poco fa (con la loro eta') che niente
+        if (tabelloneDaTenere(attuale, nuovo, System.currentTimeMillis()) !== nuovo) {
+            _telefono.value = StatoTelefono.RAGGIUNTO
+            return
+        }
         preferenze(context).edit().putString(CHIAVE, json).apply()
         _tabellone.value = nuovo
         _telefono.value = StatoTelefono.RAGGIUNTO
@@ -182,6 +189,10 @@ object ArchivioOrologio {
                     true
                 }
             }
+        } catch (_: TimeoutCancellationException) {
+            // passati 15 secondi: e' una cancellazione anche questa, ma vuol dire che il telefono non risponde
+            _telefono.value = StatoTelefono.NON_RAGGIUNGIBILE
+            false
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {

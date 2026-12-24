@@ -5,8 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
   # ogni lunedi' notte: APK con l'orario di Roma Mobilita' della settimana
+  # (il giovedi' si riprova: se lunedi' il sito non rispondeva non si aspetta un'altra settimana)
   schedule:
     - cron: "17 2 * * 1"
+    - cron: "47 2 * * 4"
 
 permissions:
   contents: write
@@ -67,9 +69,18 @@ jobs:
       # database a parte, incluso nell'APK. Ogni rete che non si scarica si salta.
       - name: Prepara le reti Cotral e Trenitalia
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          mkdir -p /tmp/reti
+          mkdir -p /tmp/reti /tmp/reti-prima
+          # quelle pubblicate l'ultima volta: se stavolta una rete manca o arriva a meta' restano loro
+          gh release download ultima -p reti.db.deflate -p orari-iphone.json -D /tmp/reti-prima && python3 - <<'FINE' || echo "reti incluse: niente reti di prima" | tee -a orario.log
+          import json, zlib
+          d = "/tmp/reti-prima/"
+          open(d + "reti.db", "wb").write(zlib.decompress(open(d + "reti.db.deflate", "rb").read(), -15))
+          open(d + "reti-incluse.txt", "w").write(str(json.load(open(d + "orari-iphone.json"))["reti"]))
+          FINE
           scarica() {
             local destinazione="$1"; shift
             for url in "$@"; do
@@ -93,8 +104,8 @@ jobs:
           RETI_SQL=/tmp/reti/reti.sql \
             ./gradlew --no-daemon --console=plain :app:testDebugUnitTest --tests it.palinaroma.dati.GeneraRetiIncluse --rerun -i \
             2>&1 | grep -E "reti incluse|FAILED|Exception|BUILD" | tee -a orario.log
-          python3 strumenti/crea_reti.py /tmp/reti/reti.sql app/src/main/assets | tee -a orario.log
-          rm -rf /tmp/reti
+          python3 strumenti/crea_reti.py /tmp/reti/reti.sql app/src/main/assets /tmp/reti-prima | tee -a orario.log
+          rm -rf /tmp/reti /tmp/reti-prima
           python3 strumenti/prova_reti.py app/src/main/assets app/src/main/res/raw/sectigo_ov_r36.pem | tee -a orario.log
 
       # La password della firma arriva solo a questo passo: gli altri (e le azioni
@@ -184,12 +195,15 @@ jobs:
 
       # GitHub sospende le compilazioni programmate dopo 60 giorni senza modifiche
       # al repository: riattivare il flusso di lavoro fa ripartire il conto.
-      - name: Tiene attiva la compilazione settimanale
+      - name: Tiene attivi i flussi programmati
         if: github.event_name == 'schedule'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/compila.yml/enable"
+        run: |
+          for flusso in compila web affidabilita fl; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$flusso.yml/enable" || true
+          done
 
   # 2. L'app provata su due telefoni simulati, Android 8 (il minimo) e Android 17,
   #    e quella per l'orologio su Wear OS 5 (il minimo) e Wear OS 7

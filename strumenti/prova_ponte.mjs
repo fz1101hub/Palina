@@ -2,7 +2,7 @@
 // decifrata con http_ece, firma VAPID, salvataggio e invio dei promemoria con
 // un KV finto. node prova_ponte.mjs (con worker.mjs nella stessa cartella)
 import mod, { _prove } from "./worker.mjs";
-import ece from "http_ece";
+import * as ece from "http_ece";
 import crypto from "node:crypto";
 import assert from "node:assert/strict";
 
@@ -41,7 +41,30 @@ assert.equal((await manda([voce])).status, 200);
 assert.equal([...kv.keys()].filter((k) => k.startsWith("t:")).length, 5);
 assert.equal((await manda([voce], { Origin: "https://altro.example" })).status, 403);
 assert.equal((await manda([{ ...voce, giorni: [1], minuti: 540 }])).status, 200);
-assert.deepEqual([...kv.keys()].filter((k) => k.startsWith("t:")), ["t:1:0900"]);
+const turni = () => [...kv.keys()].filter((k) => k.startsWith("t:"));
+assert.equal(turni().length, 1);
+assert.match(turni()[0], /^t:1:0900:[0-9a-f]$/);
+// il turno perso (due browser che scrivevano insieme) torna salvando di nuovo
+kv.delete(turni()[0]);
+assert.equal((await manda([{ ...voce, giorni: [1], minuti: 540 }])).status, 200);
+assert.equal(turni().length, 1);
+
+// le fonti: solo quelle dell'elenco, anche con gli indirizzi cifrati
+const ammessa = (u, metodo = "GET") => _prove.fonteAmmessa(u, metodo) !== null;
+const corse = "https://github.com/fz1101hub/Palina/releases/download/";
+assert.ok(ammessa(corse + "ultima/affidabilita.json"));
+assert.ok(ammessa("https://romamobilita.it/sites/default/files/rome_rtgtfs_service_alerts_feed.pb"));
+assert.ok(ammessa("https://gestionecorse.astralspa.it/api/partenze", "POST"));
+assert.ok(!ammessa("https://gestionecorse.astralspa.it/api/partenze", "GET"));
+assert.ok(!ammessa(corse + "ultima/affidabilita.json", "POST"));
+for (const u of [
+  corse + "../../../../altro/progetto", corse + "%2e%2e/%2e%2e/%2e%2e/%2e%2e/altro", corse + "%252e%252e/%252e%252e/altro",
+  "https://github.com@example.org/", "https://romamobilita.it.example.org/", "http://romamobilita.it/sites/default/files/rome_rtgtfs_service_alerts_feed.pb",
+  "non un indirizzo",
+]) assert.ok(!ammessa(u), u);
+// troppe richieste dallo stesso indirizzo
+const pieno = { ...env, LIMITE: { limit: async () => ({ success: false }) } };
+assert.equal((await mod.fetch(new Request("https://ponte.example/salute"), pieno, {})).status, 429);
 
 const raw = Buffer.from(chiave, "base64url");
 const pubblica = crypto.createPublicKey({ key: { kty: "EC", crv: "P-256", x: b64(raw.subarray(1, 33)), y: b64(raw.subarray(33)) }, format: "jwk" });
