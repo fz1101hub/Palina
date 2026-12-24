@@ -220,7 +220,8 @@ class ProvaOrologio {
         assertTrue("le partenze", orologio.wait(Until.hasObject(By.desc(Pattern.compile("Alle \\d+: .*"))), 10_000) == true)
         Thread.sleep(1_500)
         schermata("15-partenze")
-        repeat(8) {
+        // di sera la prossima partenza e' in fondo: fino al titolo ci sono venti righe
+        repeat(25) {
             if (!orologio.hasObject(By.textContains("Piazza Venezia"))) {
                 orologio.swipe(orologio.displayWidth / 2, orologio.displayHeight * 2 / 5, orologio.displayWidth / 2, orologio.displayHeight * 3 / 4, 25)
                 Thread.sleep(600)
