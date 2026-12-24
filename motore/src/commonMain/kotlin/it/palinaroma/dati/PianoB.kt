@@ -5,8 +5,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /*
  * Il piano B: la metro di un tragitto salvato si ferma, e nella notifica (e in
- * Home) c'e' gia' come andarci lo stesso: "Casa → Lavoro: 70 → 23 · 48 min, 14
- * minuti in più". Si cerca due volte, com'e' adesso e senza la linea ferma.
+ * Home) c'e' gia' come andarci lo stesso: "Casa → Lavoro: 70 → 23 · 48 min, arrivi
+ * 14 min dopo". Si cerca due volte, com'e' adesso e senza la linea ferma.
  */
 
 data class PianoB(
@@ -20,17 +20,17 @@ data class PianoB(
     /** Quando uscire, in millisecondi. */
     val partenza: Long,
 ) {
-    /** "70 → 23 · 1 cambio · 48 min (14 min in più)". */
-    val dettaglio: String get() = viaggio + if (minutiInPiu > 0) " (" + tx("{0} min in più", minutiInPiu) + ")" else ""
+    /** "70 → 23 · 1 cambio · 48 min (arrivi 14 min dopo)". */
+    val dettaglio: String get() = viaggio + if (minutiInPiu > 0) " (" + tx("arrivi {0} min dopo", minutiInPiu) + ")" else ""
 
-    /** "Piano B per Casa → Lavoro: 70 → 23 · 1 cambio · 48 min (14 min in più)", nella notifica. */
+    /** "Piano B per Casa → Lavoro: 70 → 23 · 1 cambio · 48 min (arrivi 14 min dopo)", nella notifica. */
     val testo: String get() = tx("Piano B per {0}: {1}", tragitto.nome, dettaglio)
 
     /** "Piano B · Casa → Lavoro", in Home. */
     val titolo: String get() = tx("Piano B") + " · " + tragitto.nome
 
-    /** "Senza Metro A": sotto il titolo in Home. */
-    val senza: String get() = evitate.joinToString(" · ") { it.etichetta }
+    /** "Senza Metro A · esci alle 21:31": sotto il titolo in Home. */
+    val senza: String get() = evitate.joinToString(" · ") { it.etichetta } + " · " + tx("esci alle {0}", oraARoma(partenza))
 
     /** Cosa aprire: il tragitto salvato, senza la linea ferma (vedi [leggiPianoB]). */
     val apri: String get() = PIANO_B + tragitto.id + "|" + CodificaLineeEvitate.scrivi(evitate)
