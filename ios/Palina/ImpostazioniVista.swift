@@ -79,6 +79,7 @@ struct ImpostazioniVista: View {
                     .accessibilityAddTraits(scelto ? .isSelected : [])
                 }
             }
+            .id("giorni-avvisi")
             ForEach(Array(scelta.orari.fasce.enumerated()), id: \.offset) { i, f in
                 HStack {
                     Text(SceltaAvvisiKt.nomeFasciaAvvisi(indice: Int32(i)))
@@ -118,6 +119,17 @@ struct ImpostazioniVista: View {
     }
 
     var body: some View {
+        ScrollViewReader { vista in
+            elenco.task {
+                // prove sul simulatore: i giorni e le ore degli avvisi, in fondo alla schermata
+                guard Prova.avvisi else { return }
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                vista.scrollTo("giorni-avvisi", anchor: .center)
+            }
+        }
+    }
+
+    private var elenco: some View {
         List {
             Section {
                 ForEach(testi.aspetti, id: \.chiave) { scelta in

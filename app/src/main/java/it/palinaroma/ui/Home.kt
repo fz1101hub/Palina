@@ -441,6 +441,13 @@ private fun Tabellone(
                 }
             }
         }
+        // la metro di un tragitto salvato e' ferma: subito sotto, come andarci lo stesso
+        items(pianiB, key = { "pianob-" + it.tragitto.id }) { p ->
+            CartaPianoB(p, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                Archivio.applicaPianoB(p.evitate)
+                apriSalvato(p.tragitto.partenza, p.tragitto.arrivo)
+            }
+        }
         if (Archivio.daAggiornare() && aggiornamento !is StatoAggiornamento.InCorso) {
             item {
                 Text(
@@ -469,12 +476,6 @@ private fun Tabellone(
         // la metro ferma o una stazione chiusa, sulle linee di cui vuoi gli avvisi
         if (chiusure.isNotEmpty()) {
             item(key = "chiusure") { SchedaAvvisiRoma(chiusure, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
-        }
-        items(pianiB, key = { "pianob-" + it.tragitto.id }) { p ->
-            CartaPianoB(p, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                Archivio.applicaPianoB(p.evitate)
-                apriSalvato(p.tragitto.partenza, p.tragitto.arrivo)
-            }
         }
 
         // uno sciopero oggi o nei prossimi giorni, con le fasce garantite

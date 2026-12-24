@@ -223,11 +223,7 @@ struct HomeVista: View {
             }
             .task(id: salvati.elenco.map(\.id)) { await seguiPartenze() }
         }
-        if let avviso = stato?.avviso {
-            Text(avviso).font(.footnote).foregroundStyle(Tavolozza.accento)
-        }
-        // la metro ferma o una stazione chiusa, sulle linee di cui vuoi gli avvisi
-        SezioneAvvisi(avvisi: chiusure)
+        // la metro di un tragitto salvato e' ferma: subito sotto, come andarci lo stesso
         if !pianiB.isEmpty {
             Section {
                 ForEach(pianiB, id: \.tragitto.id) { p in
@@ -245,6 +241,11 @@ struct HomeVista: View {
                 }
             }
         }
+        if let avviso = stato?.avviso {
+            Text(avviso).font(.footnote).foregroundStyle(Tavolozza.accento)
+        }
+        // la metro ferma o una stazione chiusa, sulle linee di cui vuoi gli avvisi
+        SezioneAvvisi(avvisi: chiusure)
         if let sciopero {
             Section { SchedaSciopero(sciopero: sciopero) }
         }

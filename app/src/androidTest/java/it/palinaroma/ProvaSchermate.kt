@@ -637,6 +637,11 @@ class ProvaSchermate {
         }
         try {
             Infomobilita.prova(1, System.currentTimeMillis())
+            // un tragitto salvato che usa la Metro A nella tratta ferma: nella notifica c'e' il piano B.
+            // Prima di accendere «Tutta la metro», che fa partire subito il controllo
+            val termini = Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)
+            val cipro = Luogo("Cipro", "", 41.9076, 12.4475, TipoLuogo.LUOGO)
+            strumenti.runOnMainSync { Archivio.salvaTragitto(termini, cipro, "Termini → Cipro") }
             tocca(By.desc("Impostazioni"))
             scorriFinoA(By.res("avvisi-scioperi"))
             tocca(By.res("avvisi-metro"))
@@ -644,13 +649,11 @@ class ProvaSchermate {
             schermata("49-avvisi-impostazioni")
             assertTrue("«Tutta la metro» non si e' accesa", Archivio.sceltaAvvisi.value.metro)
 
-            // un tragitto salvato che usa la Metro A nella tratta ferma: nella notifica c'e' il piano B
-            val termini = Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)
-            val cipro = Luogo("Cipro", "", 41.9076, 12.4475, TipoLuogo.LUOGO)
-            strumenti.runOnMainSync { Archivio.salvaTragitto(termini, cipro, "Termini → Cipro") }
-
             controlla(1)
-            val conPianoB = centro.activeNotifications.any { "Piano B per Termini → Cipro" in it.notification.extras.getCharSequence("android.bigText").toString() }
+            // cercare il piano B prende qualche secondo (la prima notifica arriva subito, senza)
+            fun conPianoB() = centro.activeNotifications.any { "Piano B per Termini → Cipro" in it.notification.extras.getCharSequence("android.bigText").toString() }
+            for (i in 1..25) if (conPianoB()) break else attendi(1_000)
+            val nellaNotifica = conPianoB()
             assertTrue("manca la notifica della Metro A: ${titoli()}", "Metro A: servizio interrotto" in titoli())
             assertTrue("manca la stazione chiusa: ${titoli()}", "Metro A: stazione chiusa" in titoli())
             telefono.openNotification()
@@ -672,7 +675,7 @@ class ProvaSchermate {
             aspetta(By.res("avvisi-roma"), 20_000, "la Metro A ferma in Home")
             // dipende da Transitous: se non risponde la prova va avanti
             val inHome = telefono.wait(Until.findObject(By.res("piano-b")), 60_000) != null
-            assertTrue("il piano B c'e' in Home ma non nella notifica", conPianoB || !inHome)
+            assertTrue("il piano B c'e' in Home ma non nella notifica", nellaNotifica || !inHome)
             schermata("51-avvisi-home")
 
             tocca(By.res("cerca"))
