@@ -128,7 +128,7 @@ firmato: si installa dal computer con [AltStore](https://altstore.io) o
 versioni nuove e le installa. Le schermate sono in SwiftUI, ma dati, calcoli e testi vengono dallo stesso motore
 Kotlin dell'app Android (`motore/`): una modifica lì vale per tutte e due.
 
-- **iPhone**: fermate vicine e preferite, tabellone con le linee fissate, mappa delle linee con le
+- **iPhone**: fermate vicine e preferite, ricerca di fermate e linee, tabellone con le linee fissate, mappa delle linee con le
   vetture, treni Cotral e Trenitalia, tragitti con Transitous, impostazioni. L'orario si aggiorna da
   solo in Wi-Fi: ogni settimana la compilazione pubblica nella release `orario.db` e `reti.db`
   compressi (circa 8 MB).
@@ -153,7 +153,7 @@ Palina c'è anche come sito, da aprire nel browser o da installare sul telefono 
 (`motore/src/jsMain`), con l'interfaccia scritta in Kotlin sul DOM (`web/`):
 
 - Home con la preferita a cui sei vicino, «di solito a quest'ora», le altre preferite (con i nomi) e le fermate vicine;
-- ricerca per nome o numero di palina;
+- ricerca per nome o numero di palina, e delle linee;
 - fermata con il tabellone, le linee fissate con la puntina, «ultima corsa» e le linee che ci passano;
 - linea con la mappa (Leaflet e OpenStreetMap), le fermate e le vetture col GPS;
 - tragitti con partenza e arrivo, quando partire, senza gradini e il dettaglio con la mappa;
@@ -168,7 +168,8 @@ un Cloudflare Worker): legge solo quelle fonti, solo per il sito, e manda le not
 promemoria. Si pubblica da solo (`.github/workflows/ponte.yml`) quando nel repository ci sono i
 segreti `CLOUDFLARE_API_TOKEN` (modello «Edit Cloudflare Workers») e `CLOUDFLARE_ACCOUNT_ID`;
 senza, il sito funziona come prima. Il sito si compila e si prova in Chromium a ogni modifica e si
-pubblica da `main` (`.github/workflows/web.yml`); ogni martedì si ripubblica con l'orario nuovo.
+pubblica da `main` (`.github/workflows/web.yml`); ogni martedì e venerdì si ripubblica con l'orario nuovo.
+La prima volta va attivato GitHub Pages: Settings → Pages → Deploy from a branch → `gh-pages`.
 
 I testi per Google Play e l'App Store, nelle sei lingue, sono in `store/`.
 
@@ -216,7 +217,8 @@ dati delle fonti: nomi delle fermate, capolinea, avvisi.
   di Google e infine il GPS; sui telefoni senza servizi Google si usano rete e GPS di Android.
   Resta sul telefono, tranne quando si calcola un tragitto da o verso la propria posizione
   (le coordinate vanno a Transitous) e nella ricerca di indirizzi (solo la zona, arrotondata
-  a circa un chilometro).
+  a circa un chilometro). L'ultima posizione, le fermate aperte e i dati dei widget stanno in un file
+  a parte, escluso dal backup di Android.
 - **Mappe**: OpenStreetMap tramite osmdroid, senza chiavi da registrare.
 - **Strumenti**: Kotlin 2.4, plugin Android 9.5 (che compila anche il Kotlin), Gradle 9.9,
   Compose (BOM 2026.09), OkHttp 5; l'app gira da Android 8 (API 26) ed è compilata per
