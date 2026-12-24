@@ -54,12 +54,14 @@ jobs:
           via=$(jq -r '[.itineraries[].legs[] | select(.mode == "SUBWAY") | (.intermediateStops // [])[-1].stopId // empty][0] // empty' /tmp/esito/via-normale.json)
           echo "fermata accanto: $via" | tee /tmp/esito/via-riassunto.txt
           if [ -n "$via" ]; then
-            curl -s -m 30 -A "$A" "https://api.transitous.org/api/v5/plan?$P&via=$via&viaMinimumStay=1" -o /tmp/esito/via-sosta.json -w "codice %{http_code}\n" | tee -a /tmp/esito/via-riassunto.txt
+            for sosta in 1 2 3; do
+              curl -s -m 30 -A "$A" "https://api.transitous.org/api/v5/plan?$P&via=$via&viaMinimumStay=$sosta" -o /tmp/esito/via-sosta$sosta.json -w "sosta $sosta: codice %{http_code}\n" | tee -a /tmp/esito/via-riassunto.txt
+            done
           fi
-          for f in via-normale via-sosta; do
+          for f in via-normale via-sosta1 via-sosta2 via-sosta3; do
             [ -f /tmp/esito/$f.json ] || continue
             echo "== $f" >> /tmp/esito/via-riassunto.txt
-            jq -r '.itineraries[]? | [.legs[] | "\(.mode) \(.routeShortName // "") \(.from.name) → \(.to.name)"] | join(" | ")' /tmp/esito/$f.json >> /tmp/esito/via-riassunto.txt
+            jq -r '.itineraries[]? | "\(.startTime[11:16])-\(.endTime[11:16]) " + ([.legs[] | "\(.mode) \(.routeShortName // "") \(.from.name) \(.startTime[11:16]) → \(.to.name) \(.endTime[11:16])"] | join(" | "))' /tmp/esito/$f.json >> /tmp/esito/via-riassunto.txt
           done
           cat /tmp/esito/via-riassunto.txt
 
@@ -73,7 +75,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "Stazioni delle FL ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fl-esito
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:${{ github.ref_name == 'prova-via' && 'prova-via-esito' || 'fl-esito' }}
 
       - name: Esito
         if: steps.controllo.outputs.codice != '0'
