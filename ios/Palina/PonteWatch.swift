@@ -54,18 +54,13 @@ final class PonteWatch: NSObject, WCSessionDelegate {
         let scelte = preferiti ?? preferitiSfondo ?? Preferiti()
         if preferiti == nil { preferitiSfondo = scelte }
         // senza finestra la posizione e' l'ultima ricordata per i widget
-        var lat = posizione?.lat
-        var lon = posizione?.lon
-        if lat == nil || lon == nil, let ricordata = PosizioneRicordata.leggi() {
-            lat = ricordata.0
-            lon = ricordata.1
-        }
+        let qui: (Double, Double)? = posizione?.recente.map { ($0.lat, $0.lon) } ?? PosizioneRicordata.leggi()
         return try? await MotorePerWatch(orario: orario).tabellone(
             preferiti: scelte.fermate,
             fissate: scelte.fissate,
-            conPosizione: lat != nil && lon != nil,
-            lat: lat ?? 0,
-            lon: lon ?? 0,
+            conPosizione: qui != nil,
+            lat: qui?.0 ?? 0,
+            lon: qui?.1 ?? 0,
             richiesta: richiesta,
             nomi: scelte.nomi,
             abitudini: UserDefaults.standard.string(forKey: "abitudini")

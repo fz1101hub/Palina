@@ -79,6 +79,9 @@ class DatiUtente(sezioni: Map<String, Map<String, Voce>> = emptyMap()) {
     override fun hashCode(): Int = firma.hashCode()
 }
 
+/** Solo le voci scritte dopo [ms]. */
+fun soloDopo(d: DatiUtente, ms: Long): DatiUtente = DatiUtente(d.sezioni.mapValues { (_, voci) -> voci.filterValues { it.ms > ms } })
+
 /** Unisce due copie voce per voce. Scambiare l'ordine o unire due volte da' lo stesso risultato. */
 fun unisci(a: DatiUtente, b: DatiUtente): DatiUtente {
     val nomi = (a.sezioni.keys + b.sezioni.keys)

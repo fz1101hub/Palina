@@ -128,13 +128,25 @@ fun fasceGarantite(testo: String): String? =
         .filter { PAROLA_GARANZIA.containsMatchIn(it) && it.length in 8..220 }
         .distinct().take(2).joinToString(". ").ifEmpty { null }
 
-/** Lo sciopero non c'e' piu' (o non in quel giorno): revocato, rinviato, differito, sospeso. */
-private val SCIOPERO_REVOCATO = Regex("\\b(revoc\\w*|rinviat\\w*|rinvio|differit\\w*|annullat\\w*|sospes\\w*|called off|cancel+ed|postponed)\\b", RegexOption.IGNORE_CASE)
+private const val TOLTO = "(revocato|rinviato|differito|annullato|posticipato)"
+
+/**
+ * Lo sciopero non c'e' piu' (o non in quel giorno). Conta solo se si parla dello sciopero:
+ * "servizio sospeso", "alcune corse annullate" sono quello che lo sciopero fa.
+ */
+private val SCIOPERO_TOLTO = listOf(
+    // "Revocato lo sciopero", "REVOCATO - Sciopero del 9 gennaio", "sospeso lo sciopero"
+    Regex("\\b(revocato|rinviato|differito|annullato|posticipato|sospeso)\\W+((lo|uno)\\s+)?sciopero\\b", RegexOption.IGNORE_CASE),
+    // "revoca dello sciopero", "rinvio sciopero"
+    Regex("\\b(revoca|rinvio|differimento|annullamento)\\b[^.\\n]{0,30}\\bsciopero\\b", RegexOption.IGNORE_CASE),
+    // "sciopero revocato", "lo sciopero del 9 gennaio e' stato rinviato"
+    Regex("\\bsciopero\\b[^.,;:\\n]{0,60}\\b$TOLTO\\b", RegexOption.IGNORE_CASE),
+    Regex("\\bsciopero\\s+((è|e'|e’)\\s+)?(stato\\s+)?sospeso\\b", RegexOption.IGNORE_CASE),
+    Regex("\\bstrike\\b[^.,;:\\n]{0,30}\\b(called off|cancell?ed|postponed)\\b|\\b(called off|cancell?ed|postponed)\\W+(the )?strike\\b", RegexOption.IGNORE_CASE),
+)
 
 fun scioperoRevocato(a: AvvisoServizio): Boolean =
-    SCIOPERO_REVOCATO.containsMatchIn(testoInLingua(a.titolo, "it")) ||
-        // "Sciopero del 9 gennaio" con il testo "Lo sciopero e' stato revocato"
-        Regex("sciopero[^.\\n]{0,60}\\b(revocat|rinviat|differit|annullat)", RegexOption.IGNORE_CASE).containsMatchIn(testoInLingua(a.testo, "it"))
+    listOf(testoInLingua(a.titolo, "it"), testoInLingua(a.testo, "it")).any { t -> SCIOPERO_TOLTO.any { it.containsMatchIn(t) } }
 
 fun eUnoSciopero(a: AvvisoServizio): Boolean =
     a.causa == 4 || PAROLA_SCIOPERO.containsMatchIn(testoInLingua(a.titolo, "it")) || PAROLA_SCIOPERO.containsMatchIn(testoInLingua(a.titolo))

@@ -86,7 +86,9 @@ fun HTMLSelectElement.allaScelta(azione: () -> Unit) {
                 applica()
             }
         } else {
-            daTastiera = true
+            // Spazio, F4 e Alt+freccia aprono il menu: la scelta si conferma li'
+            val tasto = e.asDynamic().key as? String
+            daTastiera = !(tasto == " " || tasto == "F4" || e.asDynamic().altKey == true)
         }
     })
     addEventListener("pointerdown", { daTastiera = false })

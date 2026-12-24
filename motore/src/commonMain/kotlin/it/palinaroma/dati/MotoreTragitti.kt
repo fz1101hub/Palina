@@ -142,10 +142,14 @@ class MotoreTragitti(private var orario: Orario) {
     fun servePosizione(): Boolean = da?.tipo == TipoLuogo.POSIZIONE || a?.tipo == TipoLuogo.POSIZIONE
 
     /** Cercare solo se e' cambiato qualcosa o se i risultati hanno piu' di due minuti. */
-    fun serveRicerca(): Boolean {
+    fun serveRicerca(posizioneNota: Boolean = false): Boolean {
         if (da == null || a == null) return false
+        // l'ultima si era fermata perche' non si sapeva dove sei, e adesso si sa
+        if (senzaPosizione && posizioneNota) return true
         val r = risultato ?: return true
-        return chiave() != chiaveUltima || adessoMs() - r.calcolatoAlle >= 120_000
+        // dopo un errore (senza rete, posizione non trovata) si riprova presto, ma non di continuo
+        val vale = if (r.errore != null) 30_000 else 120_000
+        return chiave() != chiaveUltima || adessoMs() - r.calcolatoAlle >= vale
     }
 
     /**
@@ -153,6 +157,7 @@ class MotoreTragitti(private var orario: Orario) {
      * (da Swift la cancellazione non arriva fino a qui) non scrive i suoi risultati.
      */
     private var generazione = 0
+    private var senzaPosizione = false
 
     /** Cerca i tragitti; [lat] e [lon] sono la posizione (NaN se non la si conosce). */
     suspend fun cerca(lat: Double, lon: Double): StatoTragitti = withContext(Dispatchers.Main) {
@@ -165,6 +170,7 @@ class MotoreTragitti(private var orario: Orario) {
         val qui = Luogo(tx("La mia posizione"), "", lat, lon, TipoLuogo.POSIZIONE)
         val partenza = if (daScelto.tipo == TipoLuogo.POSIZIONE) qui.takeIf { it.haCoordinate } else daScelto
         val arrivo = if (aScelto.tipo == TipoLuogo.POSIZIONE) qui.takeIf { it.haCoordinate } else aScelto
+        senzaPosizione = partenza == null || arrivo == null
         val ist = if (quando == 0) null else istante
         ultime = emptyMap()
         condivisione = emptyMap()

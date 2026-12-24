@@ -41,16 +41,16 @@ class SincroniaLimiteTest {
     fun laModificaFattaDuranteLInvioRestaDaMandare() {
         val m = android(Cartella())
         m.avvia(VistaUtente(preferiti = setOf("70078")), t0)
-        assertTrue(m.daInviare("Google Drive"))
+        assertTrue(m.daInviare("Google Drive", t0 + 400))
         val mandata = m.improntaDati()
         // mentre il file parte, l'utente aggiunge una preferita
         m.registra(VistaUtente(preferiti = setOf("70078", "05000")), t0 + 100)
         m.inviato("Google Drive", mandata, t0 + 200)
-        assertTrue(m.daInviare("Google Drive"))
+        assertTrue(m.daInviare("Google Drive", t0 + 400))
         m.inviato("Google Drive", m.improntaDati(), t0 + 300)
-        assertFalse(m.daInviare("Google Drive"))
+        assertFalse(m.daInviare("Google Drive", t0 + 400))
         // ogni canale ha il suo
-        assertTrue(m.daInviare("iCloud"))
+        assertTrue(m.daInviare("iCloud", t0 + 400))
     }
 
     @Test
@@ -147,6 +147,70 @@ class SincroniaLimiteTest {
         val riaperto = android(c)
         riaperto.avvia(VistaUtente(preferiti = setOf("70078", "99999")), adesso)
         assertEquals(setOf("70078", "05000"), riaperto.riceviTesti(listOf(altro.fileDaInviare(adesso)), "Google Drive", adesso)?.preferiti)
+    }
+
+    /** Dopo un anno valgono i dati degli altri anche se il primo tentativo non ha letto niente; quello fatto qui dopo resta. */
+    @Test
+    fun fermoDaUnAnnoAncheSeLaPrimaLetturaVaAVuoto() {
+        val c = Cartella()
+        val vecchio = android(c)
+        vecchio.avvia(VistaUtente(preferiti = setOf("70078", "99999")), t0)
+        vecchio.inviato("Google Drive", vecchio.improntaDati(), t0)
+        val adesso = t0 + UN_ANNO_MS + 40 * 24 * 3600_000L
+        val altro = iphone(Cartella())
+        altro.avvia(VistaUtente(preferiti = setOf("70078", "05000")), adesso - 1000)
+        val riaperto = android(c)
+        riaperto.avvia(VistaUtente(preferiti = setOf("70078", "99999")), adesso)
+        // una preferita aggiunta prima di allinearsi, poi un giro senza file (il server non risponde) e l'app chiusa
+        riaperto.registra(VistaUtente(preferiti = setOf("70078", "99999", "70500")), adesso + 10)
+        assertNull(riaperto.riceviTesti(emptyList(), "Google Drive", adesso + 20))
+        val ancora = android(c)
+        ancora.avvia(VistaUtente(preferiti = setOf("70078", "99999", "70500")), adesso + 30)
+        val vista = ancora.riceviTesti(listOf(altro.fileDaInviare(adesso)), "Google Drive", adesso + 40)
+        assertEquals(setOf("70078", "05000", "70500"), vista?.preferiti)
+        // una volta sola: dal giro dopo e' un dispositivo come gli altri
+        ancora.applicata()
+        assertNull(ancora.riceviTesti(listOf(altro.fileDaInviare(adesso)), "Google Drive", adesso + 50))
+    }
+
+    @Test
+    fun ilFileSiRimandaOgniMeseAncheSenzaModifiche() {
+        val m = android(Cartella())
+        m.avvia(VistaUtente(preferiti = setOf("70078")), t0)
+        m.inviato("Google Drive", m.improntaDati(), t0)
+        assertFalse(m.daInviare("Google Drive", t0 + 20 * 24 * 3600_000L))
+        assertTrue(m.daInviare("Google Drive", t0 + 31 * 24 * 3600_000L))
+    }
+
+    @Test
+    fun dueUnioniEUnImportazionePrimaDiScrivereLeImpostazioni() {
+        val c = Cartella()
+        val m = android(c)
+        val prima = VistaUtente(preferiti = setOf("70078"))
+        m.avvia(prima, t0)
+        val altro = iphone(Cartella())
+        altro.avvia(VistaUtente(preferiti = setOf("05000")), t0 + 10)
+        m.riceviTesti(listOf(altro.fileDaInviare(t0 + 20)), "Google Drive", t0 + 30)
+        altro.registra(VistaUtente(preferiti = setOf("05000", "70500")), t0 + 40)
+        m.riceviTesti(listOf(altro.fileDaInviare(t0 + 50)), "Google Drive", t0 + 60)
+        // l'app si chiude: le impostazioni hanno ancora solo la prima preferita
+        assertEquals(setOf("70078", "05000", "70500"), android(c).avvia(prima, t0 + 100)?.preferiti)
+        // lo stesso per un file importato
+        val c2 = Cartella()
+        val nuovo = android(c2)
+        nuovo.avvia(prima, t0)
+        nuovo.importa(altro.esporta(t0 + 70), t0 + 80)
+        assertEquals(setOf("70078", "05000", "70500"), android(c2).avvia(prima, t0 + 100)?.preferiti)
+    }
+
+    @Test
+    fun ripristinandoUnaCopiaILuoghiTornanoComErano() {
+        val c = Cartella()
+        val m = android(c)
+        m.avvia(VistaUtente(luoghi = listOf(luogo("Casa"), luogo("Lavoro"))), t0)
+        val copia = c.file.keys.first { it.startsWith("copia-giorno-") }
+        m.registra(VistaUtente(luoghi = listOf(luogo("Palestra"), luogo("Lavoro"), luogo("Casa"))), t0 + 1000)
+        assertEquals(listOf("Casa", "Lavoro"), m.ripristinaCopia(copia, t0 + 2000)?.luoghi?.map { it.nome })
     }
 
     @Test

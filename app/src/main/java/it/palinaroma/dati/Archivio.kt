@@ -592,7 +592,8 @@ object Archivio {
     /** I dati arrivati da un altro dispositivo, da un file o da una copia: si riscrivono le chiavi. */
     fun applicaVistaUtente(v: VistaUtente) {
         val c = chiaviDaVista(v)
-        impostazioni.edit()
+        val cambiano = v.promemoria != _promemoria.value || v.tragitti != _salvati.value
+        val scritte = impostazioni.edit()
             .putStringSet("preferiti", c.preferiti.toSet())
             .putStringSet("linee_fissate", c.fissate.toSet())
             .putString("nomi_fermate", c.nomi)
@@ -609,8 +610,9 @@ object Archivio {
         _promemoria.value = v.promemoria
         _senzaGradini.value = v.senzaGradini
         OpzioniTragitti.senzaGradini = v.senzaGradini
-        Sincronia.applicata()
+        if (scritte) Sincronia.applicata()
         quandoCambia?.invoke(app)
-        quandoCambianoPromemoria?.invoke(app)
+        // solo se e' cambiato qualcosa che suona: Drive porta spesso altro (un luogo recente)
+        if (cambiano) quandoCambianoPromemoria?.invoke(app)
     }
 }

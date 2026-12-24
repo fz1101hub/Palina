@@ -63,8 +63,8 @@ self.addEventListener("fetch", (evento) => {
       .then((r) => {
         clearTimeout(attesa);
         const usaRete = () => { if (!fatto) { fatto = true; risolvi(r); } };
-        // il server risponde con un errore (manutenzione, sito spento): meglio la copia, se c'e'
-        if (r.ok || r.type === "opaqueredirect") usaRete(); else usaCopia().then((c) => { if (!c) usaRete(); }, usaRete);
+        // il server ha un problema (5xx): meglio la copia, se c'e'. Un file che non c'e' piu' (404) resta un 404
+        if (r.status < 500) usaRete(); else usaCopia().then((c) => { if (!c) usaRete(); }, usaRete);
       })
       .catch(() => {
         clearTimeout(attesa);

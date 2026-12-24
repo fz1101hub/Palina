@@ -157,11 +157,24 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
      */
     private var inviate: Map<String, String> = emptyMap()
 
+    /** Quando ogni canale ha preso il file l'ultima volta. */
+    private var inviateMs: Map<String, Long> = emptyMap()
+
     /** L'impronta dei dati di adesso, da dare a [inviato] insieme al file mandato. */
     fun improntaDati(): String = impronta(file.dati.firma)
 
-    /** Ci sono modifiche che [canale] non ha ancora preso. */
-    fun daInviare(canale: String): Boolean = inviate[canale] != improntaDati()
+    /**
+     * Ci sono modifiche che [canale] non ha ancora preso; oppure il file e' li' da un mese: dopo
+     * un anno gli altri dispositivi non lo leggerebbero piu', anche se i dati non sono mai cambiati.
+     */
+    fun daInviare(canale: String, adessoMs: Long): Boolean =
+        inviate[canale] != improntaDati() || adessoMs - (inviateMs[canale] ?: 0L) !in 0..30 * UN_GIORNO_MS
+
+    /**
+     * Quando ci si era allineati l'ultima volta, se e' piu' di un anno fa (0: no): gli altri hanno
+     * gia' dimenticato cosa e' stato cancellato. Si decide aprendo i dati e vale fino alla prima unione.
+     */
+    private var fermoDal: Long = 0L
 
     /**
      * L'impronta di quello che l'app mostrava prima dell'ultima unione. Se l'app si chiude
@@ -182,9 +195,11 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
      */
     fun avvia(attuale: VistaUtente, adessoMs: Long): VistaUtente? {
         val testo = cartella.leggi(FILE_DATI)
+        val intero = CodificaDatiUtente.leggi(testo)
         // il file rovinato: si riparte dalla copia di sicurezza piu' recente, che ricorda anche cosa e' stato cancellato
-        val letto = CodificaDatiUtente.leggi(testo) ?: if (testo == null) null else ultimaCopiaBuona()
+        val letto = intero ?: if (testo == null) null else ultimaCopiaBuona()
         leggiStato()
+        if (fermoDal == 0L && allineatoMs in 1 until adessoMs - UN_ANNO_MS) fermoDal = allineatoMs
         avviato = true
         if (letto == null) {
             file = FileDatiUtente(datiDaVista(attuale, adessoMs, dispositivo.id), dispositivo, adessoMs, VERSIONE_DATI_UTENTE)
@@ -195,10 +210,12 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
         val salvata = vista(letto.dati)
         return when {
             salvata.firma == attuale.firma -> {
+                applicata()
                 copiaDelGiorno(adessoMs)
                 null
             }
-            vistaPrima.isNotEmpty() && impronta(attuale.firma) == vistaPrima -> salvata
+            // con la copia di sicurezza no: e' piu' vecchia delle chiavi, che hanno le ultime modifiche
+            intero != null && vistaPrima.isNotEmpty() && impronta(attuale.firma) == vistaPrima -> salvata
             else -> {
                 registra(attuale, adessoMs)
                 null
@@ -234,16 +251,18 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
             f.dispositivo?.let { it.id to DispositivoVisto(it.id, it.nome, it.sistema, f.scrittoMs, canale) }
         }
         val prima = vista(file.dati)
-        // fermo da piu' di un anno: gli altri hanno gia' dimenticato cosa e' stato cancellato, i dati di qui lo
-        // farebbero ricomparire. Come per i file degli altri, quelli cosi' vecchi non contano
-        val limite = adessoMs - UN_ANNO_MS
-        val fermo = allineatoMs in 1 until limite && file.scrittoMs < limite && altri.any { fileDaConsiderare(it, adessoMs) }
-        val dati = unisciFile(if (fermo) DatiUtente() else file.dati, altri, adessoMs)
+        // fermo da piu' di un anno: quello che gli altri avevano gia' farebbe ricomparire cose cancellate
+        // intanto. Come per i file degli altri non conta; le modifiche fatte qui dopo si'
+        val qui = if (fermoDal > 0 && altri.any { fileDaConsiderare(it, adessoMs) }) {
+            soloDopo(file.dati, fermoDal).also { fermoDal = 0L }
+        } else {
+            file.dati
+        }
+        val dati = unisciFile(qui, altri, adessoMs)
         allineatoMs = adessoMs
         val dopo = vista(dati)
         val cambiata = dopo.firma != prima.firma
-        // l'app deve ancora riscrivere le sue chiavi: se si chiude prima, alla riapertura si riconosce
-        vistaPrima = if (cambiata) impronta(prima.firma) else vistaPrima
+        if (cambiata) aspettaLeChiavi(prima)
         if (dati != file.dati) {
             file = FileDatiUtente(dati, dispositivo, adessoMs, file.versione, file.altro)
             salva(adessoMs)
@@ -253,6 +272,14 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
             copiaDelGiorno(adessoMs)
         }
         return if (cambiata) dopo else null
+    }
+
+    /**
+     * L'app deve ancora riscrivere le sue chiavi (adesso mostrano [prima]): se si chiude intanto,
+     * alla riapertura si riconosce. Con due unioni di fila le chiavi sono ferme alla prima.
+     */
+    private fun aspettaLeChiavi(prima: VistaUtente) {
+        if (vistaPrima.isEmpty()) vistaPrima = impronta(prima.firma)
     }
 
     /** L'app ha riscritto le sue chiavi con la vista di [ricevi] (e il sistema le ha salvate). */
@@ -276,6 +303,7 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
      */
     fun inviato(canale: String, mandata: String, adessoMs: Long) {
         inviate = inviate + (canale to mandata)
+        inviateMs = inviateMs + (canale to adessoMs)
         allineatoMs = adessoMs
         salvaStato()
     }
@@ -294,12 +322,14 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
         val prima = vista(file.dati)
         val dati = unisciFile(file.dati, listOf(f), adessoMs)
         if (dati != file.dati) file = FileDatiUtente(dati, dispositivo, adessoMs, file.versione, file.altro)
-        salva(adessoMs)
         val dopo = vista(dati)
+        if (dopo.firma != prima.firma) aspettaLeChiavi(prima)
+        salva(adessoMs)
         val nelFile = vista(f.dati)
         // quello che nel file c'e' e qui e' stato cancellato dopo resta cancellato: si dice
         val cancellati = (nelFile.preferiti - dopo.preferiti).size + (nelFile.fissate - dopo.fissate).size +
-            (nelFile.tragitti.map { it.id } - dopo.tragitti.map { it.id }.toSet()).size +
+            // un quasi doppione si unisce al tragitto che c'e' gia': non e' cancellato
+            (nelFile.tragitti.map { idTragittoAttuale(dati, it.id) }.toSet() - dopo.tragitti.map { it.id }.toSet()).size +
             (nelFile.promemoria.map { it.id } - dopo.promemoria.map { it.id }.toSet()).size
         val messaggio = when {
             dopo.firma != prima.firma -> TestiBackup.importato(nelFile)
@@ -324,8 +354,10 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
         val copia = CodificaDatiUtente.leggi(cartella.leggi(nome)) ?: return null
         // anche i dati di adesso restano in una copia, come prima di un'importazione
         cartella.scrivi(nomeCopiaSicurezza(adessoMs, primaDiImportare = true), CodificaDatiUtente.scrivi(file))
+        val prima = vista(file.dati)
         val dati = ripristina(file.dati, copia.dati, adessoMs, dispositivo.id)
         file = FileDatiUtente(dati, dispositivo, adessoMs, file.versione, file.altro)
+        aspettaLeChiavi(prima)
         salva(adessoMs)
         return vista(dati)
     }
@@ -370,8 +402,9 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
     // --- file sul dispositivo
 
     private fun salva(adessoMs: Long) {
-        cartella.scrivi(FILE_DATI, CodificaDatiUtente.scrivi(file))
+        // prima lo stato: se l'app si chiude tra i due, [vistaPrima] c'e' gia' quando i dati sono quelli nuovi
         salvaStato()
+        cartella.scrivi(FILE_DATI, CodificaDatiUtente.scrivi(file))
         copiaDelGiorno(adessoMs)
     }
 
@@ -388,6 +421,8 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
                 mapOf(
                     "allineato" to allineatoMs,
                     "inviate" to inviate,
+                    "inviateMs" to inviateMs,
+                    "fermoDal" to fermoDal,
                     "vistaPrima" to vistaPrima,
                     "dispositivi" to dispositivi.values.map {
                         mapOf("id" to it.id, "nome" to it.nome, "sistema" to it.sistema, "scritto" to it.scrittoMs, "canale" to it.canale)
@@ -405,6 +440,8 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
         }
         allineatoMs = o.numero("allineato")?.toLong() ?: 0L
         inviate = o.oggetto("inviate").orEmpty().mapNotNull { (c, v) -> (v as? String)?.let { c to it } }.toMap()
+        inviateMs = o.oggetto("inviateMs").orEmpty().mapNotNull { (c, v) -> (v as? Number)?.let { c to it.toLong() } }.toMap()
+        fermoDal = o.numero("fermoDal")?.toLong() ?: 0L
         vistaPrima = o.testo("vistaPrima").orEmpty()
         dispositivi = o.oggetti("dispositivi").mapNotNull { d ->
             val id = d.testo("id") ?: return@mapNotNull null

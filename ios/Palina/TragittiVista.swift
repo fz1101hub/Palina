@@ -66,7 +66,11 @@ final class Tragitti: ObservableObject {
 
     /** Cerca se e' cambiato qualcosa o se i risultati hanno piu' di due minuti. */
     func cercaSeServe(posizione: Posizione) async {
-        guard let motore, motore.serveRicerca() else { return }
+        guard let motore, motore.serveRicerca(posizioneNota: posizione.lat != nil) else {
+            // (cambiata la partenza mentre si aspettava la posizione, con i risultati ancora buoni)
+            aspettoPosizione = false
+            return
+        }
         await cerca(posizione: posizione)
     }
 
@@ -78,7 +82,10 @@ final class Tragitti: ObservableObject {
             aspettoPosizione = true
             for _ in 0..<20 where posizione.lat == nil && !posizione.negata {
                 try? await Task.sleep(nanoseconds: 500_000_000)
-                if Task.isCancelled { return }
+                if Task.isCancelled {
+                    aspettoPosizione = false
+                    return
+                }
             }
         }
         aspettoPosizione = false

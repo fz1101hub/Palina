@@ -45,6 +45,8 @@ class CanaleDrive(
      * cambiare altro): l'app la scrive nelle sue impostazioni.
      */
     suspend fun sincronizza(m: MotoreSincronia, adessoMs: Long, applica: (VistaUtente) -> Unit = {}): EsitoCanale = try {
+        // senza i dati di questo dispositivo il suo file diventerebbe vuoto
+        if (!m.avviato) throw ErroreDrive(TestiBackup.GOOGLE_NON_RISPONDE)
         val (vista, presenti) = try {
             giro(m, adessoMs, applica)
         } catch (e: ErroreDrive) {
@@ -103,7 +105,7 @@ class CanaleDrive(
         vista?.let(applica)
         val proprio = files.firstOrNull { it.nome == mio }
         // il file di questo dispositivo: se l'utente l'ha cancellato si ricrea
-        if (proprio == null || m.daInviare(CANALE_GOOGLE)) {
+        if (proprio == null || m.daInviare(CANALE_GOOGLE, adessoMs)) {
             val id = proprio?.id ?: creaFile(c, mio)
             val mandata = m.improntaDati()
             val r = chiama("PATCH", "$CARICA/files/$id?uploadType=media&fields=id,version", m.fileDaInviare(adessoMs).encodeToByteArray(), "application/json")

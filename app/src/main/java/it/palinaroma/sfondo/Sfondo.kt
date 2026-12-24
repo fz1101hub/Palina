@@ -86,9 +86,23 @@ object Promemorie {
     /** Quelli da guardare: dall'ultima volta, al massimo da un'ora fa (uno di ieri non serve piu'). */
     private fun daGuardare(context: Context, adesso: Long): Long = maxOf(guardatiFino(context), adesso - 60 * 60_000)
 
-    /** I promemoria sono cambiati: valgono da adesso (uno nuovo con l'ora di poco fa non suona subito). */
+    /** L'ora della sveglia programmata (0: nessuna). */
+    private fun sveglia(context: Context): Long = context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).getLong("promemoria_sveglia", 0L)
+
+    private fun salvaSveglia(context: Context, ms: Long) {
+        context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).edit().putLong("promemoria_sveglia", ms).apply()
+    }
+
+    /**
+     * I promemoria sono cambiati: valgono da adesso (uno nuovo con l'ora di poco fa non suona subito),
+     * ma se la sveglia di prima e' in ritardo quello che aspettava suona lo stesso.
+     */
     fun cambiati(context: Context) {
-        salvaGuardatiFino(context, maxOf(guardatiFino(context), System.currentTimeMillis()))
+        val adesso = System.currentTimeMillis()
+        val inRitardo = sveglia(context) in maxOf(guardatiFino(context) + 1, adesso - 60 * 60_000)..adesso
+        // o e' gia' in coda il lavoro che lo mostra
+        val inCoda = context.getSystemService(JobScheduler::class.java)?.getPendingJob(LAVORO) != null
+        if (!inRitardo && !inCoda) salvaGuardatiFino(context, maxOf(guardatiFino(context), adesso))
         programma(context)
     }
 
@@ -104,6 +118,7 @@ object Promemorie {
         if (recupera && promemoriaTra(elenco, daGuardare(context, adesso), adesso).isNotEmpty()) scatta(context)
         val prossima = prossimoPromemoria(elenco, maxOf(adesso, guardatiFino(context)))
         val intento = allarme(context)
+        salvaSveglia(context, prossima ?: 0L)
         if (prossima == null) {
             allarmi.cancel(intento)
             return
@@ -120,7 +135,7 @@ object Promemorie {
     /** All'ora del promemoria: i tempi si chiedono in un lavoro con la rete (il ricevitore ha pochi secondi). */
     fun scatta(context: Context) {
         val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
-        // gia' in coda o in corso: un secondo lo fermerebbe a meta' (e alla fine riguarda comunque l'ora)
+        // gia' in coda o in corso: un secondo lo fermerebbe a meta' (e prima di finire riguarda l'ora: [esegui])
         if (pianificatore.getPendingJob(LAVORO) != null) return
         fun lavoro() = JobInfo.Builder(LAVORO, ComponentName(context, LavoroSfondo::class.java))
             .setExtras(PersistableBundle().apply { putString("cosa", "promemoria") })
@@ -169,7 +184,15 @@ object Promemorie {
     /** Il lavoro: le notifiche dei promemoria di adesso, poi la prossima sveglia. */
     suspend fun esegui(context: Context) {
         withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
-        val orario = Archivio.orario.value
+        // con la rete lenta il lavoro dura: se intanto e' arrivata l'ora di un altro, tocca a lui
+        var giri = 0
+        while (mostraQuelliDiAdesso(context) && ++giri < 5) Unit
+        programma(context, recupera = false)
+    }
+
+    /** Le notifiche dei promemoria scaduti; falso se non ce n'erano. */
+    private suspend fun mostraQuelliDiAdesso(context: Context): Boolean {
+        val orario = Archivio.orario.value ?: return false
         val adesso = System.currentTimeMillis()
         // da dove si era arrivati (al massimo un'ora fa: un promemoria di ieri non serve piu')
         // fino a un minuto da adesso (la sveglia puo' arrivare un po' prima): ognuno una volta
@@ -177,18 +200,16 @@ object Promemorie {
         val dal = daGuardare(context, adesso)
         val daMostrare = if (!Archivio.promemoriaQui.value) emptyList()
         else promemoriaTra(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), dal, fino)
-        if (orario != null) {
-            for (p in daMostrare) {
-                val n = withTimeoutOrNull(25_000) {
-                    withContext(Dispatchers.IO) {
-                        notificaPromemoria(p, orario, Archivio.nomi.value, Archivio.salvati.value, Archivio.posizioneRicordata())
-                    }
+        for (p in daMostrare) {
+            val n = withTimeoutOrNull(25_000) {
+                withContext(Dispatchers.IO) {
+                    notificaPromemoria(p, orario, Archivio.nomi.value, Archivio.salvati.value, Archivio.posizioneRicordata())
                 }
-                mostra(context, n ?: notificaSenzaTempi(p, adesso, Archivio.salvati.value, Archivio.nomi.value[p.fermataId]))
             }
-            salvaGuardatiFino(context, fino)
+            mostra(context, n ?: notificaSenzaTempi(p, adesso, Archivio.salvati.value, Archivio.nomi.value[p.fermataId]))
         }
-        programma(context, recupera = false)
+        salvaGuardatiFino(context, fino)
+        return daMostrare.isNotEmpty()
     }
 }
 

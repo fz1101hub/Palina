@@ -101,6 +101,9 @@ data class StatoWatch(
 class MotoreWatch {
     private var tabellone: TabelloneOrologio? = null
 
+    /** Quando l'iPhone ha risposto l'ultima volta (anche senza tempi nuovi, perche' era lui senza rete). */
+    private var sentitoMs = 0L
+
     internal fun tabelloneAttuale(): TabelloneOrologio? = tabellone
 
     /** Il tabellone ricevuto in JSON: vero se e' piu' nuovo di quello che c'era. */
@@ -109,6 +112,7 @@ class MotoreWatch {
         val attuale = tabellone
         if (attuale != null && attuale.creato > nuovo.creato) return false
         // l'iPhone era senza rete: meglio i tempi di poco fa (con la loro eta') che niente
+        if (nuovo.creato > adessoMs() - 60_000) sentitoMs = nuovo.creato
         if (tabelloneDaTenere(attuale, nuovo, adessoMs()) !== nuovo) return false
         tabellone = nuovo
         return true
@@ -171,7 +175,7 @@ class MotoreWatch {
             fermate = fermate,
             nota = t.nota,
             aggiornato = tx("aggiornato {0}", testoAggiornato(t.creato, adessoMs)),
-            vecchio = adessoMs - t.creato > 60_000,
+            vecchio = adessoMs - maxOf(t.creato, sentitoMs) > 60_000,
         )
     }
 }

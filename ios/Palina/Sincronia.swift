@@ -220,15 +220,26 @@ final class Sincronia: ObservableObject {
         let accesso = GIDSignIn.sharedInstance
         if accesso.configuration == nil { accesso.configuration = GIDConfiguration(clientID: clientIdGoogle) }
         var utente = accesso.currentUser
-        if utente == nil, accesso.hasPreviousSignIn() { utente = try? await accesso.restorePreviousSignIn() }
+        if utente == nil, accesso.hasPreviousSignIn() {
+            do { utente = try await accesso.restorePreviousSignIn() } catch { if soloRete(error) { throw error } }
+        }
         guard let utente, (utente.grantedScopes ?? []).contains(GoogleDriveKt.PERMESSO_DRIVE) else { return nil }
         do {
             return try await utente.refreshTokensIfNeeded().accessToken.tokenString
-        } catch let errore as NSError where errore.domain == NSURLErrorDomain {
-            throw errore
         } catch {
+            if soloRete(error) { throw error }
             return nil
         }
+    }
+
+    /** Senza rete, o il server di Google non risponde: AppAuth (dentro GoogleSignIn) ha un suo dominio di errori. */
+    private static func soloRete(_ errore: Error) -> Bool {
+        let e = errore as NSError
+        if e.domain == NSURLErrorDomain { return true }
+        // OIDErrorCodeNetworkError e OIDErrorCodeServerError
+        if e.domain == "org.openid.appauth.general", e.code == -5 || e.code == -6 { return true }
+        guard let sotto = e.userInfo[NSUnderlyingErrorKey] as? Error else { return false }
+        return soloRete(sotto)
     }
 
     private static func schermataInCima() -> UIViewController? {
@@ -304,7 +315,7 @@ final class Sincronia: ObservableObject {
             return valore as? String
         }
         if let v = motore.riceviTesti(testi: testi, canale: "iCloud", adessoMs: Self.adesso) { applica(v) } else { versione += 1 }
-        if motore.daInviare(canale: "iCloud") { inviaICloud(subito: false) }
+        if motore.daInviare(canale: "iCloud", adessoMs: Self.adesso) { inviaICloud(subito: false) }
     }
 
     /** Scrive il file di questo iPhone qualche secondo dopo l'ultima modifica (o subito). */

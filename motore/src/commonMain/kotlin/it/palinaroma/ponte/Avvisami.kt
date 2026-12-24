@@ -15,6 +15,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.ceil
 import kotlin.math.max
+import it.palinaroma.dati.Fermata
+import kotlin.math.abs
 
 /*
  * "Avvisami": quando uscire per prendere una linea a una fermata (contando i
@@ -456,7 +458,8 @@ class MotoreSegui(private val orario: Orario) {
             val stima = stimaArrivo(s, d.fermataId, adesso / 1000)
             seguito = seguito?.let { attuale ->
                 val dd = attuale.discesa ?: return@let attuale
-                if (stima == null) {
+                // senza una stima nuova (o se intanto si e' scelta un'altra fermata) resta quella di prima
+                if (stima == null || dd.fermataId != d.fermataId) {
                     attuale
                 } else {
                     attuale.copy(
@@ -465,7 +468,7 @@ class MotoreSegui(private val orario: Orario) {
                             avvisoAlle = stima.avvisoAlle,
                             tempoReale = stima.tempoReale,
                             // se il mezzo rallenta si avvisa di nuovo quando si avvicina
-                            avvisato = dd.avvisato && stima.avvisoAlle <= adesso / 1000 + 30,
+                            avvisato = dd.avvisato && (stima.avvisoAlle <= adesso / 1000 + 30 || dd.arrivo <= adesso / 1000 + 30),
                         ),
                     )
                 }
@@ -522,8 +525,15 @@ class MotoreSegui(private val orario: Orario) {
         emptyList()
     }
 
-    private suspend fun fermateDiscesaDalPercorso(): List<FermataDiscesa> = withContext(dispatcherDati) {
-        val s = seguito ?: return@withContext emptyList()
+    private suspend fun fermateDiscesaDalPercorso(): List<FermataDiscesa> {
+        val s = seguito ?: return emptyList()
+        val dopo = fermateDopo(s)
+        val tempi = tempiDellaCorsa(s)
+        return dopo.map { f -> FermataDiscesa(f.id, f.nome, tempi[f.id]?.let { oraARoma(it * 1000) }.orEmpty()) }
+    }
+
+    /** Le fermate della linea dopo quella dove si sale (dall'orario, senza rete). */
+    private suspend fun fermateDopo(s: Seguimento): List<Fermata> = withContext(dispatcherDati) {
         val direzione = orario.corse(listOf(s.corsaId).filter { it.isNotEmpty() })[s.corsaId]?.direzione
             ?: orario.percorsi(s.lineaId).firstOrNull { normalizza(it.capolinea) == normalizza(s.capolinea) }?.direzione
             ?: orario.percorsi(s.lineaId).firstOrNull()?.direzione
@@ -532,9 +542,8 @@ class MotoreSegui(private val orario: Orario) {
         val qui = orario.stazioneUnita(s.fermataId).toSet() + s.fermataId
         val da = fermate.indexOfFirst { it.id in qui }
         val dopo = if (da >= 0) fermate.drop(da + 1) else fermate
-        val tempi = tempiDellaCorsa(s)
         // le linee circolari ripassano dalle stesse fermate: vale la prima volta
-        dopo.distinctBy { it.id }.map { f -> FermataDiscesa(f.id, f.nome, tempi[f.id]?.let { oraARoma(it * 1000) }.orEmpty()) }
+        dopo.distinctBy { it.id }
     }
 
     /** Si scende a [fermataId]: avviso alla fermata prima. */
@@ -550,8 +559,10 @@ class MotoreSegui(private val orario: Orario) {
         val adesso = adessoMs() / 1000
         fun conDiscesa(x: Seguimento, stima: Stima) =
             x.copy(scendiAttivo = true, discesa = Discesa(fermataId, f.nome, stima.arrivo, stima.avvisoAlle, stima.tempoReale))
-        // la scelta si salva subito con la stima del percorso: con poca rete non si perde
-        seguito = conDiscesa(s, stimaDalPercorso(s, fermataId, adesso))
+        // la scelta si salva subito con la stima del percorso (senza rete): con poca rete non si perde
+        val prima = stimaDalPercorso(s, fermataId, adesso)
+        // "Fine viaggio" toccato intanto: non si ricomincia
+        seguito = seguito?.let { conDiscesa(it, prima) } ?: return@withContext null
         val precisa = stimaArrivo(s, fermataId, adesso)
         if (precisa != null) seguito = seguito?.let { if (it.discesa?.fermataId == fermataId) conDiscesa(it, precisa) else it }
         stato()
@@ -667,15 +678,29 @@ class MotoreSegui(private val orario: Orario) {
         val t = tabellone(destinazione, s.lineaId, adessoMs()) ?: return null
         val r = t.riga(destinazione, s.chiaveLinea, s.capolinea) ?: return null
         val prossimi = r.prossimi(adesso)
+        val attesa = s.discesa?.takeIf { it.fermataId == destinazione }?.arrivo
         val passaggio = prossimi.firstOrNull { s.corsaId.isNotEmpty() && r.corsa(it) == s.corsaId }
-            ?: prossimi.firstOrNull { it > s.obiettivo }
+            ?: if (attesa == null) {
+                prossimi.firstOrNull { it > s.obiettivo }
+            } else {
+                // la corsa non c'e' piu' sul tabellone (e' arrivata, o non si riconosce): il mezzo dopo non e' il tuo.
+                // Vale solo un passaggio vicino a quello atteso, e mai quando si dovrebbe essere arrivati
+                val riconoscibili = s.corsaId.isNotEmpty() && r.corse.any { it.isNotEmpty() }
+                if (riconoscibili || attesa <= adesso + 60) null else prossimi.minByOrNull { abs(it - attesa) }?.takeIf { abs(it - attesa) <= 150 }
+            }
             ?: return null
         return Stima(passaggio, avvisoPrima(null, passaggio), r.tempoReale && passaggio == prossimi.firstOrNull())
     }
 
     /** Senza tempi: un minuto e mezzo per fermata dal passaggio dove si e' saliti. */
     private suspend fun stimaDalPercorso(s: Seguimento, destinazione: String, adesso: Long): Stima {
-        val fermate = fermateDiscesa()
+        val fermate = try {
+            fermateDopo(s)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Throwable) {
+            emptyList()
+        }
         val n = fermate.indexOfFirst { it.id == destinazione }.let { if (it < 0) 5 else it + 1 }
         val arrivo = max(adesso + 60, s.obiettivo + n * 90L)
         return Stima(arrivo, avvisoPrima(null, arrivo), false)

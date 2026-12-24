@@ -15,7 +15,6 @@ struct PartenzeVista: View {
     @State private var tentativo = 0
     /** La tabella resta aperta: le partenze passate e la prossima seguono l'ora. */
     @State private var adesso = Date()
-    private let ogniMezzoMinuto = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
 
     var body: some View {
         List {
@@ -76,7 +75,12 @@ struct PartenzeVista: View {
             guard !Task.isCancelled else { return }
             scheda = letta
         }
-        .onReceive(ogniMezzoMinuto) { adesso = $0 }
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 30_000_000_000)
+                adesso = Date()
+            }
+        }
         .accessibilityIdentifier("partenze")
     }
 }

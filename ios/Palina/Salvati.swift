@@ -74,13 +74,15 @@ final class Salvati: ObservableObject {
 
 /** L'ultima posizione, per widget e Apple Watch con Palina chiusa: dopo 6 ore non dice piu' dove sei (come su Android). */
 enum PosizioneRicordata {
-    static func salva(_ lat: Double, _ lon: Double) {
-        UserDefaults.standard.set("\(lat),\(lon),\(Int(Date().timeIntervalSince1970))", forKey: "posizione_widget")
+    static let durata: TimeInterval = 6 * 3600
+
+    static func salva(_ lat: Double, _ lon: Double, _ rilevata: Date) {
+        UserDefaults.standard.set("\(lat),\(lon),\(Int(rilevata.timeIntervalSince1970))", forKey: "posizione_widget")
     }
 
     static func leggi() -> (Double, Double)? {
         let parti = UserDefaults.standard.string(forKey: "posizione_widget")?.split(separator: ",").compactMap { Double($0) } ?? []
-        guard parti.count == 3, abs(Date().timeIntervalSince1970 - parti[2]) < 6 * 3600 else { return nil }
+        guard parti.count == 3, abs(Date().timeIntervalSince1970 - parti[2]) < durata else { return nil }
         return (parti[0], parti[1])
     }
 }
@@ -155,10 +157,9 @@ final class DatiWidgetIphone {
             }
         }
         ultimo = Date()
-        let lat = posizione?.lat
-        let lon = posizione?.lon
-        if let lat, let lon { PosizioneRicordata.salva(lat, lon) }
-        let punto: (Double, Double)? = (lat != nil && lon != nil) ? (lat!, lon!) : PosizioneRicordata.leggi()
+        let qui = posizione?.recente
+        if let qui { PosizioneRicordata.salva(qui.lat, qui.lon, qui.rilevata) }
+        let punto: (Double, Double)? = qui.map { ($0.lat, $0.lon) } ?? PosizioneRicordata.leggi()
         guard let dati = try? await motore.calcola(
             preferiti: preferiti.fermate, fissate: preferiti.fissate,
             conPosizione: punto != nil, lat: punto?.0 ?? 0, lon: punto?.1 ?? 0,

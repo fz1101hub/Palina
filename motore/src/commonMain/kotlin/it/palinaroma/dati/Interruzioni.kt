@@ -39,9 +39,17 @@ private val SERVIZIO_FERMO = listOf(
     Regex("\\b(sospensione|interruzione|sospes[oa]|interrott[oa]|soppress[oa])\\b[^.\\n]{0,30}\\b$SERVIZIO\\b", RegexOption.IGNORE_CASE),
 )
 
-/** Non e' una linea ferma: il servizio e' ripreso, mancano solo alcune corse, e' sospesa la deviazione, manca l'acqua in una via. */
+/** Dopo "riprende" un'ora o un giorno: la linea e' ancora ferma. */
+private const val PIU_AVANTI = "(?!\\s+(alle|dalle|dal|da|il \\d|il giorno|l['’]\\d|domani|previst|luned|marted|mercoled|gioved|venerd|sabato|domenica))"
+
+/**
+ * Non e' una linea ferma: il servizio e' gia' ripreso ("riprende alle 15" no), mancano solo alcune
+ * corse, e' sospesa la deviazione, manca l'acqua in una via.
+ */
 private val NON_E_FERMA = Regex(
-    "\\b(ripres[aoe]|ripresa|riprende|ripristin\\w*|riattiv\\w*|regolare|regolarmente|deviazion[ei]|limitazion[ei]|alcune|possibili|parzialmente|" +
+    "\\b((ripres[oa]|riprende|ripristinat[oa]|riattivat[oa])$PIU_AVANTI|" +
+        "(servizio|circolazione|linea)( e'| è)?( di nuovo| tornat[oa]| torna| nuovamente)? regolare|tornat[oa] regolare|" +
+        "deviazion[ei]|limitazion[ei]|alcune|parzialmente|possibili (sospension|interruzion|soppression)\\w*|" +
         "interruzion[ei] (idric|elettric|strad|del traffico|della strada|di corrente)\\w*)",
     RegexOption.IGNORE_CASE,
 )
@@ -85,15 +93,19 @@ fun fermateSaltate(a: AvvisoServizio): Set<String> = frasi(a).flatMap { f ->
     }
 }.toSet()
 
-/** Una via chiusa al traffico con la sua fermata provvisoria, o una fermata riaperta: la fermata che si nomina funziona. */
-private val NON_E_CHIUSA = Regex("\\b(al traffico|al transito|provvisori\\w*|riapert\\w*|riapre|riaprono|ripristin\\w*|riattiv\\w*)\\b", RegexOption.IGNORE_CASE)
+/** Una via chiusa al traffico, o una fermata gia' riaperta ("riapertura prevista il 10" no: e' ancora chiusa). */
+private val NON_E_CHIUSA = Regex("\\b(al traffico|al transito|riapert[aeo]|ripristinat[aeo]|riattivat[aeo]|(riapre|riaprono)$PIU_AVANTI)", RegexOption.IGNORE_CASE)
+
+/** Da qui la frase parla della fermata messa al posto di quella chiusa ("istituita fermata provvisoria in via ..."). */
+private val AL_SUO_POSTO = Regex("\\b(istituit\\w+|attivat\\w+|(fermat[ae]|stazion[ei]) provvisori\\w+|provvisoriamente)\\b", RegexOption.IGNORE_CASE)
 
 /** L'avviso dice chiusa la fermata o stazione [nome] (non solo un ascensore o un'uscita). */
 fun diceChiusa(a: AvvisoServizio, nome: String): Boolean {
     // "Barberini (MA)": senza le sigle
     val n = normalizza(nome.substringBefore('('))
     if (n.length < 4) return false
-    return frasi(a).any { f ->
+    return frasi(a).any { frase ->
+        val f = AL_SUO_POSTO.find(frase)?.let { frase.substring(0, it.range.first) } ?: frase
         FERMATA_O_STAZIONE.containsMatchIn(f) && CHIUSA.containsMatchIn(f) && !ACCESSO.containsMatchIn(f) && !NON_E_CHIUSA.containsMatchIn(f) &&
             " ${normalizza(f)} ".contains(" $n ")
     }

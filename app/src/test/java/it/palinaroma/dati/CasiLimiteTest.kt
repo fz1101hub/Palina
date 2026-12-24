@@ -210,6 +210,43 @@ class CasiLimiteTest {
     }
 
     @Test
+    fun loScioperoSiAnnunciaAncheSeIlServizioESospeso() {
+        for ((titolo, testo) in listOf(
+            "Sciopero di 24 ore venerdì 9 gennaio: servizio sospeso dalle 8.30 alle 17" to "",
+            "Sciopero 9 gennaio, metro e bus: corse sospese fuori dalle fasce di garanzia" to "",
+            "Servizio sospeso per sciopero" to "",
+            "Sciopero 9 gennaio" to "Durante lo sciopero alcune corse potranno essere annullate.",
+            "Sciopero di 24 ore" to "Lo sciopero, inizialmente rinviato, si terrà il 9 gennaio",
+        )) assertFalse("$titolo $testo", scioperoRevocato(AvvisoServizio("x", emptyList(), setOf("MEA"), emptySet(), false, 8, mapOf("it" to titolo), mapOf("it" to testo), null, 0)))
+        for ((titolo, testo) in listOf(
+            "Revocato lo sciopero del 9 gennaio" to "", "REVOCATO - Sciopero 9 gennaio" to "", "Sciopero del 9 gennaio rinviato" to "",
+            "Sospeso lo sciopero di domani" to "", "Rinvio dello sciopero del trasporto pubblico" to "",
+            "Sciopero 9 gennaio" to "Lo sciopero è stato differito al 20 gennaio.", "Sciopero 9 gennaio" to "Lo sciopero e' sospeso.",
+        )) assertTrue("$titolo $testo", scioperoRevocato(AvvisoServizio("x", emptyList(), setOf("MEA"), emptySet(), false, 8, mapOf("it" to titolo), mapOf("it" to testo), null, 0)))
+    }
+
+    @Test
+    fun chiusaFinoAUnGiornoEAncoraChiusa() {
+        fun avviso(titolo: String) = AvvisoServizio("x", emptyList(), setOf("MEA"), emptySet(), false, 8, mapOf("it" to titolo), emptyMap(), null, 0)
+        for ((titolo, nome) in listOf(
+            "Metro A, chiusa la stazione Barberini: riapertura prevista il 10 gennaio" to "Barberini",
+            "Metro A, stazione Barberini chiusa per lavori fino al 10 gennaio, riapre il giorno 11" to "Barberini",
+            "Fermata Nazionale sospesa, istituita fermata provvisoria in via Milano" to "Nazionale",
+        )) assertTrue(titolo, diceChiusa(avviso(titolo), nome))
+        assertFalse(diceChiusa(avviso("Fermata Nazionale sospesa, istituita fermata provvisoria in via Milano"), "Milano"))
+        assertFalse(diceChiusa(avviso("Da oggi riapre la stazione Barberini, chiusa per lavori"), "Barberini"))
+        for (t in listOf(
+            "Metro B: servizio interrotto tra Castro Pretorio e Laurentina, regolare sul resto della linea",
+            "Metro A, servizio interrotto per un guasto: riprende alle 15",
+            "Metro A: servizio sospeso, possibili bus sostitutivi", "Metro C, servizio sospeso",
+        )) assertTrue(t, fermaLaLinea(avviso(t)))
+        for (t in listOf(
+            "Metro A: riprende il servizio interrotto per un guasto", "Metro A: servizio di nuovo regolare dopo l'interruzione",
+            "Metro A: servizio ripreso dopo l'interruzione della linea", "Tram 8: sospesa la deviazione, linea regolare",
+        )) assertFalse(t, fermaLaLinea(avviso(t)))
+    }
+
+    @Test
     fun loScioperoRevocatoNonSiAnnuncia() {
         val adesso = adessoMs() / 1000
         fun sciopero(titolo: String, testo: String = "") = listOf(

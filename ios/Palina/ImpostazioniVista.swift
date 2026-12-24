@@ -24,8 +24,10 @@ struct ImpostazioniVista: View {
 
     private func chiediNotifiche() {
         Task {
-            _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+            let si = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
             await leggiPermesso()
+            // senza il permesso i promemoria non si erano potuti programmare
+            if si { await promemorie.programma() }
         }
     }
 
@@ -95,7 +97,7 @@ struct ImpostazioniVista: View {
                     // accendendoli si chiede il permesso per le notifiche, come su Android
                     if accesi, permessoNotifiche == .notDetermined { chiediNotifiche() }
                 }
-                if avvisiLinee, permessoNotifiche == .notDetermined {
+                if permessoNotifiche == .notDetermined, avvisiLinee || !promemorie.elenco.isEmpty {
                     Button(tx("Consenti le notifiche")) { chiediNotifiche() }
                         .accessibilityIdentifier("consenti-notifiche")
                 } else if permessoNotifiche == .denied, avvisiLinee || !promemorie.elenco.isEmpty {

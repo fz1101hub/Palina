@@ -84,7 +84,7 @@ fun mostraTragitti() {
     var aspettoPosizione = false
 
     fun cerca(forza: Boolean) {
-        if (inCorso || (!forza && !motore.serveRicerca())) return
+        if (inCorso || (!forza && !motore.serveRicerca(Posizione.lat != null))) return
         if (motore.servePosizione()) {
             Posizione.avvia()
             if (Posizione.lat == null && !Posizione.negata) {
@@ -197,10 +197,11 @@ private fun sceltaOra(s: StatoTragitti, arrivo: Boolean): HTMLElement {
         campo.type = "datetime-local"
         campo.setAttribute("aria-label", if (arrivo) tx("Arriva entro…") else tx("Parti alle…"))
         campo.value = dataLocale(if (scelta) s.istante else adessoMs())
-        // scrivendo l'ora con la tastiera il campo cambia a ogni cifra: si applica con Invio, uscendo
-        // dal campo o dopo un attimo che non si scrive piu' (scegliendola dal calendario del browser)
+        // scrivendo l'ora con la tastiera il campo cambia a ogni cifra: si applica con Invio o uscendo
+        // dal campo; scegliendola dal calendario del browser, dopo un attimo
         var attesa = 0
         var cambiato = false
+        var daTastiera = false
         fun applica() {
             window.clearTimeout(attesa)
             if (!cambiato) return
@@ -212,10 +213,14 @@ private fun sceltaOra(s: StatoTragitti, arrivo: Boolean): HTMLElement {
         campo.addEventListener("change", {
             cambiato = true
             window.clearTimeout(attesa)
-            attesa = window.setTimeout({ applica() }, 1500)
+            if (!daTastiera) attesa = window.setTimeout({ applica() }, 1500)
         })
+        campo.addEventListener("pointerdown", { daTastiera = false })
         campo.addEventListener("blur", { applica() })
-        campo.addEventListener("keydown", { e -> if (e.asDynamic().key == "Enter") applica() })
+        campo.addEventListener("keydown", { e ->
+            daTastiera = true
+            if (e.asDynamic().key == "Enter") applica()
+        })
         alClicSenzaBloccare { runCatching { campo.asDynamic().showPicker() } }
     }
 }
