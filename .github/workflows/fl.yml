@@ -47,8 +47,9 @@ jobs:
         run: |
           set -u
           A="PalinaRoma (+https://github.com/${{ github.repository }})"
-          # da Termini a via Veneto: la Metro A fino a Barberini; poi scendendo alla fermata prima
-          P="fromPlace=41.9010,12.5011&toPlace=41.9060,12.4890&numItineraries=5&language=it"
+          # da Termini a via Veneto domani alle 10: la Metro A fino a Barberini; poi scendendo alla fermata prima
+          quando=$(TZ=Europe/Rome date -d "tomorrow 10:00" +%Y-%m-%dT%H:%M:%S%:z | sed 's/+/%2B/')
+          P="fromPlace=41.9010,12.5011&toPlace=41.9060,12.4890&numItineraries=5&language=it&time=$quando"
           curl -s -m 30 -A "$A" "https://api.transitous.org/api/v5/plan?$P" -o /tmp/esito/via-normale.json
           via=$(jq -r '[.itineraries[].legs[] | select(.mode == "SUBWAY") | (.intermediateStops // [])[-1].stopId // empty][0] // empty' /tmp/esito/via-normale.json)
           echo "fermata accanto: $via" | tee /tmp/esito/via-riassunto.txt

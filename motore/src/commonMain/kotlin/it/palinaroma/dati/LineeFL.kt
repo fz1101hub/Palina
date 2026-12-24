@@ -33,13 +33,12 @@ private val STAZIONI_FL: Map<String, List<String>> = mapOf(
         "tivoli terme", "guidonia", "marcellina", "tivoli", "mandela", "avezzano", "sulmona", "pescara",
     ),
     "FL3" to listOf(
-        "quattro venti", "valle aurelia", "balduina", "appiano", "monte mario", "gemelli", "s filippo neri", "ottavia",
+        "quattro venti", "vigna clara", "valle aurelia", "balduina", "appiano", "monte mario", "gemelli", "s filippo neri", "ottavia",
         "ipogeo degli ottavi", "la storta", "la giustiniana", "olgiata", "cesano", "anguillara", "vigna di valle",
         "bracciano", "manziana", "oriolo", "capranica", "tre croci", "vetralla", "viterbo",
     ),
     "FL4" to listOf(
-        "capannelle", "frascati", "acqua acetosa", "sassone", "pantanella", "marino", "castel gandolfo", "villetta",
-        "albano laziale", "casabianca", "s maria delle mole", "pavona", "cancelliera", "cecchina", "lanuvio",
+        "capannelle", "frascati", "marino", "castel gandolfo", "albano laziale", "casabianca", "s maria delle mole", "pavona", "cancelliera", "cecchina", "lanuvio",
         "s gennaro", "s eurosia", "velletri",
     ),
     "FL5" to listOf(

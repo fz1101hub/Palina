@@ -10,7 +10,7 @@ Roma e dai capolinea delle FL per il prossimo mercoledi' feriale, legge le ferma
 corsa e controlla che:
   - ogni stazione degli elenchi esista con quel nome in almeno una corsa
     (un nome sbagliato o cambiato non riconoscerebbe piu' niente);
-  - nessuna corsa abbia stazioni di due FL diverse (un elenco sbagliato);
+  - nessuna corsa abbia due o piu' stazioni di un'altra FL (un elenco sbagliato);
 e scrive le stazioni servite da una sola FL che non sono negli elenchi
 (da aggiungere, se servono).
 
@@ -196,7 +196,9 @@ def main():
     tutte_le_fermate = {" " + normalizza(n) + " " for c in corse.values() for n in c["fermate"]}
     mai_viste = {fl: [s for s in nomi if not any(f" {s} " in n for n in tutte_le_fermate)] for fl, nomi in elenchi.items()}
     mai_viste = {fl: v for fl, v in mai_viste.items() if v}
-    miste = [c for c in corse.values() if len(c["voti"]) > 1]
+    # una corsa e' sbagliata se ha almeno due stazioni di un'altra FL: un capolinea in comune (Orte, Viterbo)
+    # e' di un regionale che non e' una FL (Roma-Orte-Viterbo), non un errore degli elenchi
+    miste = [c for c in corse.values() if len(c["voti"]) > 1 and sorted(c["voti"].values())[-2] >= 2]
     non_riconosciute = [c for c in corse.values() if c["fl"] is None]
 
     # le stazioni servite solo da corse di una FL, che non sono negli elenchi
