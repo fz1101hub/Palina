@@ -39,6 +39,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,6 +64,9 @@ import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
+import it.palinaroma.ponte.RichiestaPartenze
+import it.palinaroma.dati.OraPartenze
+import it.palinaroma.dati.TestiPartenze
 import it.palinaroma.ponte.CorsaOrologio
 import it.palinaroma.ponte.FermataOrologio
 import it.palinaroma.ponte.FermataTreno
@@ -139,6 +145,8 @@ private fun rottaRiga(fermataId: String, chiaveLinea: String, capolinea: String)
 
 private fun rottaTreno(treno: TrenoOrologio): String = "treno?t=" + Uri.encode(treno.testoJson())
 
+private fun rottaPartenze(richiesta: RichiestaPartenze): String = "partenze?p=" + Uri.encode(richiesta.testoJson())
+
 @Composable
 fun AppPalina(apertura: MutableStateFlow<String?>) {
     val context = LocalContext.current
@@ -184,7 +192,12 @@ fun AppPalina(apertura: MutableStateFlow<String?>) {
                 capolinea = a?.getString("c").orEmpty(),
                 adesso = adesso,
                 apriTreno = { navigazione.navigate(rottaTreno(it)) },
+                apriPartenze = { navigazione.navigate(rottaPartenze(it)) },
             )
+        }
+        composable("partenze?p={p}") { voce ->
+            val richiesta = remember(voce) { RichiestaPartenze.leggi(voce.arguments?.getString("p")) }
+            if (richiesta != null) SchermataPartenze(richiesta)
         }
         composable("treno?t={t}") { voce ->
             val treno = remember(voce) { TrenoOrologio.leggi(voce.arguments?.getString("t")) }
@@ -395,7 +408,14 @@ private fun TestoAggiornato(t: TabelloneOrologio, telefono: StatoTelefono, adess
  * treni, ogni passaggio apre le fermate di quel treno.
  */
 @Composable
-fun SchermataRiga(fermataId: String, chiaveLinea: String, capolinea: String, adesso: Long, apriTreno: (TrenoOrologio) -> Unit) {
+fun SchermataRiga(
+    fermataId: String,
+    chiaveLinea: String,
+    capolinea: String,
+    adesso: Long,
+    apriTreno: (TrenoOrologio) -> Unit,
+    apriPartenze: (RichiestaPartenze) -> Unit = {},
+) {
     val context = LocalContext.current
     val tabellone by ArchivioOrologio.tabellone.collectAsStateWithLifecycle()
     val seguito by Seguito.stato.collectAsStateWithLifecycle()
@@ -485,6 +505,14 @@ fun SchermataRiga(fermataId: String, chiaveLinea: String, capolinea: String, ade
             }
             if (r.tempoReale) item { Nota(tx("In oro: in tempo reale"), OroOrologio) }
         }
+        // bus, tram e metro: l'orario di tutte le partenze dal capolinea, chiesto al telefono
+        r?.richiestaPartenze()?.let { richiesta ->
+            item {
+                OutlinedButton(onClick = { apriPartenze(richiesta) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(TestiPartenze.DAL_CAPOLINEA, maxLines = 2, textAlign = TextAlign.Center)
+                }
+            }
+        }
         item {
             if (questa) {
                 OutlinedButton(onClick = { Seguito.ferma(context) }, modifier = Modifier.fillMaxWidth()) {
@@ -570,6 +598,104 @@ fun SchermataTreno(treno: TrenoOrologio, adesso: Long) {
 
 /** Il titolo, la direzione e la fonte, prima delle fermate. */
 private const val INTESTAZIONE_TRENO = 3
+
+/**
+ * Le partenze di una linea dal capolinea, oggi o domani, chieste al telefono:
+ * per ogni ora i minuti, in oro la prossima. La lista parte dall'ora della prossima.
+ */
+@Composable
+fun SchermataPartenze(iniziale: RichiestaPartenze) {
+    val context = LocalContext.current
+    val ricevute by ArchivioOrologio.partenze.collectAsStateWithLifecycle()
+    val telefono by ArchivioOrologio.telefono.collectAsStateWithLifecycle()
+    var richiesta by remember(iniziale) { mutableStateOf(iniziale) }
+    val scheda = ricevute?.takeIf { it.chiave == richiesta.chiave }?.scheda
+    val lista = rememberScalingLazyListState()
+
+    LaunchedEffect(richiesta.chiave) { ArchivioOrologio.richiediPartenze(context, richiesta) }
+    // la lista parte dall'ora della prossima partenza
+    LaunchedEffect(scheda) {
+        val ora = scheda?.ore?.indexOfFirst { o -> o.minuti.any { it.prossima } } ?: -1
+        if (ora > 0) lista.scrollToItem(INTESTAZIONE_PARTENZE + ora)
+    }
+
+    Schermo(lista) {
+        item {
+            Text(
+                scheda?.titolo?.ifEmpty { null } ?: TestiPartenze.DAL_CAPOLINEA,
+                color = OroOrologio,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
+        item { Nota(scheda?.percorso?.ifEmpty { null } ?: TestiPartenze.CARICO) }
+        item {
+            // oggi o domani
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(false to TestiPartenze.OGGI, true to TestiPartenze.DOMANI).forEach { (domani, testo) ->
+                    val scelto = richiesta.domani == domani
+                    if (scelto) {
+                        Button(onClick = {}, modifier = Modifier.weight(1f)) { Text(testo, maxLines = 1) }
+                    } else {
+                        OutlinedButton(onClick = { richiesta = richiesta.copy(domani = domani) }, modifier = Modifier.weight(1f)) {
+                            Text(testo, maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Nota(
+                when {
+                    scheda == null && telefono == StatoTelefono.NON_RAGGIUNGIBILE -> tx("Telefono non raggiungibile: non posso chiedere le partenze.")
+                    scheda == null -> tx("Chiedo le partenze al telefono…")
+                    else -> scheda.messaggio ?: scheda.riepilogo ?: scheda.giorno
+                },
+                if (scheda?.messaggio != null) OroOrologio else GrigioOrologio,
+            )
+        }
+        scheda?.ore?.let { ore ->
+            items(ore) { o -> RigaOraPartenze(o) }
+        }
+        scheda?.altraDirezione?.let { altra ->
+            item {
+                OutlinedButton(onClick = { richiesta = richiesta.copy(direzione = altra) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(TestiPartenze.CAMBIA_DIREZIONE, maxLines = 1)
+                }
+            }
+        }
+        if (scheda != null && scheda.ore.isNotEmpty()) item { Nota(scheda.nota) }
+    }
+}
+
+/** Titolo, percorso, oggi/domani e il riepilogo, prima delle ore. */
+private const val INTESTAZIONE_PARTENZE = 4
+
+/** Un'ora della tabella: "06" e i minuti, grigi quelli passati, in oro la prossima. */
+@Composable
+private fun RigaOraPartenze(o: OraPartenze) {
+    val minuti = buildAnnotatedString {
+        o.minuti.forEachIndexed { i, m ->
+            if (i > 0) append("  ")
+            val colore = when {
+                m.prossima -> OroOrologio
+                m.passata -> GrigioOrologio
+                else -> Color.White
+            }
+            withStyle(SpanStyle(color = colore, fontWeight = if (m.prossima) FontWeight.Bold else FontWeight.Normal)) { append(m.minuti) }
+        }
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp)
+            .semantics(mergeDescendants = true) { contentDescription = o.perVoce },
+    ) {
+        Text(o.ora, color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(28.dp))
+        Text(minuti, style = MaterialTheme.typography.bodySmall)
+    }
+}
 
 /** Una fermata del treno: orario (e quello programmato, barrato, se cambia), nome, binario. */
 @Composable

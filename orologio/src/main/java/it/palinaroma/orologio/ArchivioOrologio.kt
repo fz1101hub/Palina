@@ -20,6 +20,9 @@ import it.palinaroma.ponte.Ponte
 import it.palinaroma.ponte.RichiestaOrologio
 import it.palinaroma.ponte.TabelloneOrologio
 import it.palinaroma.ponte.TrenoOrologio
+import it.palinaroma.ponte.CodificaPartenze
+import it.palinaroma.ponte.PartenzeOrologio
+import it.palinaroma.ponte.RichiestaPartenze
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -55,6 +58,10 @@ object ArchivioOrologio {
     /** Le fermate dell'ultimo treno chiesto (vedi [richiediCorsa]). */
     private val _corsa = MutableStateFlow<CorsaOrologio?>(null)
     val corsa: StateFlow<CorsaOrologio?> = _corsa.asStateFlow()
+
+    /** Le ultime partenze dal capolinea chieste (vedi [richiediPartenze]). */
+    private val _partenze = MutableStateFlow<PartenzeOrologio?>(null)
+    val partenze: StateFlow<PartenzeOrologio?> = _partenze.asStateFlow()
 
     @Volatile
     private var caricato = false
@@ -96,6 +103,15 @@ object ArchivioOrologio {
         val attuale = _corsa.value
         if (attuale != null && attuale.chiave == nuova.chiave && attuale.creato > nuova.creato) return
         _corsa.value = nuova
+        _telefono.value = StatoTelefono.RAGGIUNTO
+    }
+
+    /** Le partenze dal capolinea arrivate dal telefono. */
+    fun salvaPartenze(json: String) {
+        val nuove = CodificaPartenze.leggi(json) ?: return
+        val attuali = _partenze.value
+        if (attuali != null && attuali.chiave == nuove.chiave && attuali.creato > nuove.creato) return
+        _partenze.value = nuove
         _telefono.value = StatoTelefono.RAGGIUNTO
     }
 
@@ -144,6 +160,13 @@ object ArchivioOrologio {
      */
     suspend fun richiediCorsa(context: Context, treno: TrenoOrologio): Boolean =
         manda(context, Ponte.RICHIESTA_CORSA, treno.testoJson().toByteArray(Charsets.UTF_8))
+
+    /**
+     * Chiede al telefono le partenze dal capolinea: arrivano poi in [partenze]
+     * (vedi [Ricevitore]). Falso se il telefono non e' raggiungibile.
+     */
+    suspend fun richiediPartenze(context: Context, richiesta: RichiestaPartenze): Boolean =
+        manda(context, Ponte.RICHIESTA_PARTENZE, richiesta.testoJson().toByteArray(Charsets.UTF_8))
 
     /** Un messaggio ai telefoni con Palina (o, se non si trovano, a quelli collegati). */
     private suspend fun manda(context: Context, percorso: String, dati: ByteArray): Boolean =
@@ -195,7 +218,7 @@ object ArchivioOrologio {
     }
 }
 
-/** Riceve i tabelloni e le fermate dei treni pubblicati dal telefono, anche ad app chiusa. */
+/** Riceve i tabelloni, le fermate dei treni e le partenze pubblicati dal telefono, anche ad app chiusa. */
 class Ricevitore : WearableListenerService() {
     override fun onDataChanged(eventi: DataEventBuffer) {
         eventi.forEach { e ->
@@ -204,6 +227,7 @@ class Ricevitore : WearableListenerService() {
             when (e.dataItem.uri.path) {
                 Ponte.TABELLONE -> ArchivioOrologio.salva(applicationContext, json)
                 Ponte.CORSA -> ArchivioOrologio.salvaCorsa(json)
+                Ponte.PARTENZE -> ArchivioOrologio.salvaPartenze(json)
             }
         }
     }

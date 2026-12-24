@@ -6,7 +6,7 @@ Uso: stazioni_fl.py CARTELLA_ESITO
 Palina riconosce le FL (FL1...FL8) dalle stazioni che sono solo loro (LineeFL.kt,
 STAZIONI_FL): i regionali su Transitous si chiamano tutti "R" o "RV". Questo
 strumento prende da Transitous le corse regionali che passano dalle stazioni di
-Roma e dai capolinea delle FL per la giornata di domani, legge le fermate di ogni
+Roma e dai capolinea delle FL per il prossimo mercoledi' feriale, legge le fermate di ogni
 corsa e controlla che:
   - ogni stazione degli elenchi esista con quel nome in almeno una corsa
     (un nome sbagliato o cambiato non riconoscerebbe piu' niente);
@@ -40,7 +40,7 @@ CATEGORIE = {"R", "RV", "REG", "RE", "REGIONALE", "REGIONALE VELOCE", ""}
 
 # Le stazioni da cui si leggono le partenze: Roma e i capolinea delle FL
 STAZIONI_DI_PARTENZA = [
-    "Roma Termini", "Roma Tiburtina", "Roma Ostiense", "Roma Trastevere", "Roma San Pietro", "Roma Tuscolana",
+    "Roma Termini", "Roma Tiburtina", "Roma Ostiense", "Roma Trastevere", "Roma S.Pietro", "Roma Tuscolana",
     "Fiumicino Aeroporto", "Orte", "Fara Sabina", "Tivoli", "Guidonia", "Cesano", "Bracciano", "Viterbo",
     "Frascati", "Albano Laziale", "Velletri", "Civitavecchia", "Ladispoli", "Frosinone", "Cassino",
     "Colleferro", "Latina", "Formia", "Nettuno", "Ciampino",
@@ -141,6 +141,18 @@ def fermate_della_corsa(trip_id):
     return None
 
 
+# le feste in cui i treni fanno l'orario festivo
+FESTE = {(1, 1), (1, 6), (4, 25), (5, 1), (6, 2), (8, 15), (11, 1), (12, 8), (12, 24), (12, 25), (12, 26), (12, 31)}
+
+
+def giorno_feriale(adesso):
+    """Il prossimo mercoledi' che non e' una festa (da domani in poi)."""
+    giorno = adesso + datetime.timedelta(days=1)
+    while giorno.weekday() != 2 or (giorno.month, giorno.day) in FESTE:
+        giorno += datetime.timedelta(days=1)
+    return giorno
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -149,9 +161,9 @@ def main():
     elenchi = leggi_elenchi()
     firme = [(" " + s + " ", fl) for fl, nomi in elenchi.items() for s in nomi]
 
-    # domani dalle 5, ora di Roma
+    # il prossimo mercoledi' (feriale: tutte le corse), dalle 5 ora di Roma
     roma = zoneinfo.ZoneInfo("Europe/Rome")
-    domani = (datetime.datetime.now(roma) + datetime.timedelta(days=1)).replace(hour=5, minute=0, second=0, microsecond=0)
+    domani = giorno_feriale(datetime.datetime.now(roma)).replace(hour=5, minute=0, second=0, microsecond=0)
 
     # 1. le partenze regionali dalle stazioni di Roma e dai capolinea
     corse = {}
@@ -164,16 +176,17 @@ def main():
         partenze = partenze_regionali(stop_id, domani)
         stazioni_lette.append(f"{nome}: {trovata} ({stop_id}), {len(partenze)} partenze regionali")
         for v in partenze:
-            # per ogni direzione al massimo 3 corse: bastano per le fermate
+            # per ogni direzione al massimo 5 corse (non tutti i treni fermano dappertutto)
             chiave = (v.get("headsign", ""), v.get("routeShortName", ""))
             gruppo = [c for c in corse.values() if c["chiave"] == chiave]
-            if len(gruppo) < 3 and v["tripId"] not in corse:
+            if len(gruppo) < 5 and v["tripId"] not in corse:
                 corse[v["tripId"]] = {"chiave": chiave, "headsign": v.get("headsign", ""), "categoria": v.get("routeShortName", "")}
 
     # 2. le fermate di ogni corsa e la FL riconosciuta
     for trip_id, c in list(corse.items()):
         fermate = fermate_della_corsa(trip_id)
-        if not fermate or len(fermate) < 3:
+        # le corse ad anello o che ripassano dalle stesse stazioni sono errori dei dati, non linee
+        if not fermate or len(fermate) < 3 or fermate[0] == fermate[-1] or len(set(fermate)) < len(fermate):
             del corse[trip_id]
             continue
         fl, voti = linea_fl(fermate, firme)

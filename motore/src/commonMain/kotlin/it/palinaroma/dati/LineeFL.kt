@@ -15,39 +15,46 @@ import kotlinx.coroutines.coroutineScope
  * a Transitous una volta per treno. Se non si capisce resta la categoria.
  */
 
-/** Le stazioni (anche solo l'inizio del nome) dove passa una sola FL. */
+/**
+ * Le stazioni (anche solo una parte del nome) dove ferma una sola FL, con i nomi come
+ * li scrive Trenitalia su Transitous ("S.SEVERA", "MARINO", "SETTE BAGNI"). Controllate
+ * ogni settimana con le corse vere (strumenti/stazioni_fl.py): le stazioni dove fermano
+ * due FL non ci sono (da Nomentana a Fara Sabina passano la FL1 e i treni della FL3
+ * che proseguono, da Termini a Ciampino la FL4 e la FL6, a San Pietro la FL3 e la FL5).
+ */
 private val STAZIONI_FL: Map<String, List<String>> = mapOf(
     "FL1" to listOf(
         "fiumicino aeroporto", "parco leonardo", "fiera di roma", "ponte galeria", "muratella", "magliana",
-        "villa bonelli", "nomentana", "val d ala", "nuovo salario", "fidene", "settebagni", "monterotondo",
-        "piana bella", "fara sabina", "poggio mirteto", "gavignano", "civita castellana", "orte",
+        "villa bonelli", "sette bagni", "poggio mirteto", "gavignano", "stimigliano", "collevecchio",
+        "civita castellana", "gallese in teverina", "orte",
     ),
     "FL2" to listOf(
-        "prenestina", "serenissima", "la rustica", "salone", "ponte di nona", "lunghezza", "guidonia",
-        "bagni di tivoli", "tivoli", "marcellina", "mandela", "avezzano", "sulmona", "pescara",
+        "prenestina", "serenissima", "palmiro togliatti", "tor sapienza", "la rustica", "ponte di nona", "lunghezza",
+        "tivoli terme", "guidonia", "marcellina", "tivoli", "mandela", "avezzano", "sulmona", "pescara",
     ),
     "FL3" to listOf(
-        "valle aurelia", "balduina", "appiano", "monte mario", "gemelli", "ipogeo degli ottavi", "ottavia",
-        "san filippo neri", "la storta", "la giustiniana", "olgiata", "cesano", "anguillara", "vigna di valle",
-        "bracciano", "manziana", "oriolo", "capranica", "vetralla", "viterbo",
+        "quattro venti", "valle aurelia", "balduina", "appiano", "monte mario", "gemelli", "s filippo neri", "ottavia",
+        "ipogeo degli ottavi", "la storta", "la giustiniana", "olgiata", "cesano", "anguillara", "vigna di valle",
+        "bracciano", "manziana", "oriolo", "capranica", "tre croci", "vetralla", "viterbo",
     ),
     "FL4" to listOf(
-        "frascati", "marino laziale", "castel gandolfo", "albano laziale", "pavona", "cecchina", "velletri",
-        "sassone", "due santi",
+        "capannelle", "frascati", "acqua acetosa", "sassone", "pantanella", "marino", "castel gandolfo", "villetta",
+        "albano laziale", "casabianca", "s maria delle mole", "pavona", "cancelliera", "cecchina", "lanuvio",
+        "s gennaro", "s eurosia", "velletri",
     ),
     "FL5" to listOf(
-        "aurelia", "maccarese", "torre in pietra", "palidoro", "marina di cerveteri", "ladispoli", "santa severa",
-        "santa marinella", "civitavecchia", "tarquinia", "grosseto",
+        "aurelia", "maccarese", "torre in pietra", "palidoro", "marina di cerveteri", "ladispoli", "s severa",
+        "s marinella", "civitavecchia", "tarquinia", "grosseto",
     ),
     "FL6" to listOf(
-        "zagarolo", "monte compatri", "colonna", "labico", "valmontone", "colleferro", "anagni", "sgurgola",
+        "tor vergata", "colle mattia", "colonna", "zagarolo", "labico", "valmontone", "colleferro", "anagni", "sgurgola",
         "ferentino", "frosinone", "ceccano", "ceprano", "roccasecca", "cassino",
     ),
     "FL7" to listOf(
-        "cisterna", "latina", "sezze", "priverno", "monte san biagio", "fondi", "itri", "formia", "minturno",
+        "cisterna", "latina", "sezze", "priverno", "monte s biagio", "fondi", "itri", "formia", "minturno",
         "sessa aurunca",
     ),
-    "FL8" to listOf("aprilia", "campo di carne", "padiglione", "lavinio", "villa claudia", "anzio", "nettuno"),
+    "FL8" to listOf("aprilia", "campo di carne", "padiglione", "lavinio", "villa claudia", "marechiaro", "anzio", "nettuno"),
 )
 
 private val FIRME_FL: List<Pair<String, String>> = STAZIONI_FL.flatMap { (fl, nomi) -> nomi.map { " $it " to fl } }

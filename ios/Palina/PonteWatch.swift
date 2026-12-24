@@ -74,6 +74,11 @@ final class PonteWatch: NSObject, WCSessionDelegate {
         )
     }
 
+    func partenze(richiesta: String) async -> String? {
+        guard let orario = await orarioPerOrologio() else { return nil }
+        return try? await MotorePerWatch(orario: orario).partenze(richiesta: richiesta)
+    }
+
     func corsa(treno: String) async -> String? {
         guard let orario = await orarioPerOrologio() else { return nil }
         return try? await MotorePerWatch(orario: orario).corsa(treno: treno)
@@ -88,9 +93,12 @@ final class PonteWatch: NSObject, WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
         let richiesta = message["richiesta"] as? String
         let treno = message["treno"] as? String
+        let partenze = message["partenze"] as? String
         Task { @MainActor in
             if let treno {
                 replyHandler(["corsa": await self.corsa(treno: treno) ?? ""])
+            } else if let partenze {
+                replyHandler(["partenze": await self.partenze(richiesta: partenze) ?? ""])
             } else {
                 let json = await self.tabellone(richiesta: richiesta ?? "")
                 replyHandler(["json": json ?? ""])

@@ -30,7 +30,19 @@ class LineeFLTest {
         assertEquals("FL8", lineaFL(listOf("Campoleone", "Nettuno")))
         assertEquals("FL7", lineaFL(listOf("Cisterna di Latina", "Formia-Gaeta")))
         assertEquals("FL2", lineaFL(listOf("Guidonia-Montecelio-S.Angelo", "Roma Tiburtina")))
-        assertEquals("FL1", lineaFL(listOf("Fara Sabina-Montelibretti")))
+        // da Nomentana a Fara Sabina passano anche i treni della FL3: da soli non dicono la FL
+        assertNull(lineaFL(listOf("Fara Sabina", "Monterotondo")))
+        assertEquals("FL1", lineaFL(listOf("Fara Sabina", "Poggio Mirteto")))
+        // i nomi come li scrive Trenitalia
+        assertEquals("FL5", lineaFL(listOf("S.SEVERA", "S.MARINELLA")))
+        assertEquals("FL4", lineaFL(listOf("MARINO", "ALBANO LAZIALE")))
+        assertEquals("FL7", lineaFL(listOf("Monte S. Biagio-Terracina Mare")))
+        assertEquals("FL1", lineaFL(listOf("SETTE BAGNI")))
+        // la FL4 ferma a Capannelle, la FL6 a Tor Vergata
+        assertEquals("FL4", lineaFL(listOf("Roma Termini", "Capannelle", "Ciampino")))
+        assertEquals("FL6", lineaFL(listOf("Ciampino", "Tor Vergata", "Zagarolo")))
+        // "S.Marinella" non e' "Marino"
+        assertEquals("FL5", lineaFL(listOf("S.MARINELLA")))
         // da Ciampino a Termini passano la FL4 e la FL6: non si capisce
         assertNull(lineaFL(listOf("Ciampino", "Roma Termini")))
         // "Orte" e' una parola: "Porta Fiorentina" non e' la FL1

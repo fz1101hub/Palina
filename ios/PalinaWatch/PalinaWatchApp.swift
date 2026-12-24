@@ -16,7 +16,14 @@ struct PalinaWatchApp: App {
         WindowGroup {
             NavigationStack(path: $percorso) {
                 TabelloneWatch()
-                    .navigationDestination(for: String.self) { treno in CorsaWatch(treno: treno) }
+                    .navigationDestination(for: String.self) { voce in
+                        // "partenze:" + la richiesta delle partenze dal capolinea, altrimenti un treno
+                        if voce.hasPrefix(PREFISSO_PARTENZE) {
+                            PartenzeWatch(iniziale: String(voce.dropFirst(PREFISSO_PARTENZE.count)))
+                        } else {
+                            CorsaWatch(treno: voce)
+                        }
+                    }
             }
             .environmentObject(archivio)
             .onAppear {
@@ -24,6 +31,11 @@ struct PalinaWatchApp: App {
                 if UserDefaults.standard.bool(forKey: "provaTreno"),
                    let treno = archivio.stato?.fermate.flatMap({ $0.righe }).compactMap({ $0.treno }).first {
                     percorso = [treno]
+                }
+                // -provaPartenze YES apre le partenze della prima linea che le ha
+                if UserDefaults.standard.bool(forKey: "provaPartenze"),
+                   let richiesta = archivio.stato?.fermate.flatMap({ $0.righe }).compactMap({ $0.partenze }).first {
+                    percorso = [PREFISSO_PARTENZE + richiesta]
                 }
             }
         }
@@ -47,6 +59,9 @@ struct TabelloneWatch: View {
                             if let treno = riga.treno {
                                 // un treno: si vedono tutte le sue fermate
                                 NavigationLink(value: treno) { RigaWatchVista(riga: riga) }
+                            } else if let partenze = riga.partenze {
+                                // bus, tram, metro: le partenze dal capolinea
+                                NavigationLink(value: PREFISSO_PARTENZE + partenze) { RigaWatchVista(riga: riga) }
                             } else {
                                 RigaWatchVista(riga: riga)
                             }
@@ -113,6 +128,76 @@ struct RigaWatchVista: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(riga.perVoce)
+    }
+}
+
+/** Le voci di navigazione che aprono le partenze dal capolinea (le altre sono treni). */
+let PREFISSO_PARTENZE = "partenze:"
+
+/** Le partenze di una linea dal capolinea, chieste all'iPhone: per ogni ora i minuti, in oro la prossima. */
+struct PartenzeWatch: View {
+    let iniziale: String
+    @EnvironmentObject private var archivio: ArchivioWatch
+    @State private var richiesta: String?
+    @State private var domani = false
+    @State private var scheda: SchedaPartenze?
+    @State private var errore: String?
+
+    private var attuale: String { richiesta ?? iniziale }
+
+    var body: some View {
+        ScrollViewReader { scorri in
+            List {
+                if let scheda {
+                    VStack(alignment: .leading) {
+                        Text(scheda.titolo).font(.headline)
+                        if !scheda.percorso.isEmpty { Text(scheda.percorso).font(.caption2).foregroundStyle(.secondary) }
+                    }
+                    Picker(TestiPartenze.shared.PARTENZE, selection: $domani) {
+                        Text(TestiPartenze.shared.OGGI).tag(false)
+                        Text(TestiPartenze.shared.DOMANI).tag(true)
+                    }
+                    if let messaggio = scheda.messaggio {
+                        Text(messaggio).font(.footnote).foregroundStyle(ColoriWatch.oro)
+                    } else if let riepilogo = scheda.riepilogo {
+                        Text(riepilogo).font(.caption2).foregroundStyle(.secondary)
+                    }
+                    ForEach(Array(scheda.ore.enumerated()), id: \.offset) { i, ora in
+                        HStack(alignment: .top, spacing: 6) {
+                            Text(ora.ora).font(.footnote.bold().monospacedDigit()).frame(width: 24, alignment: .leading)
+                            ora.minuti.reduce(Text("")) { testo, m in
+                                testo + Text(m.minuti + "  ")
+                                    .foregroundColor(m.prossima ? ColoriWatch.oro : (m.passata ? .secondary : .primary))
+                                    .fontWeight(m.prossima ? .bold : .regular)
+                            }
+                            .font(.footnote.monospacedDigit())
+                        }
+                        .id(i)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(ora.perVoce)
+                    }
+                    if let altra = scheda.altraDirezione {
+                        Button(TestiPartenze.shared.CAMBIA_DIREZIONE) {
+                            richiesta = archivio.altraRichiesta(attuale, direzione: Int(altra.int32Value), domani: domani)
+                        }
+                        .tint(ColoriWatch.oro)
+                    }
+                } else if let errore {
+                    Text(errore).foregroundStyle(.secondary)
+                } else {
+                    HStack { ProgressView(); Text(tx("Chiedo le partenze all'iPhone…")).font(.footnote) }
+                }
+            }
+            .onChange(of: scheda) { _, nuova in
+                if let i = nuova?.ore.firstIndex(where: { $0.minuti.contains { $0.prossima } }) { scorri.scrollTo(i, anchor: .top) }
+            }
+        }
+        .navigationTitle(TestiPartenze.shared.PARTENZE)
+        .onChange(of: domani) { _, nuovo in richiesta = archivio.altraRichiesta(attuale, direzione: nil, domani: nuovo) }
+        .task(id: attuale) {
+            errore = nil
+            if let s = await archivio.partenze(richiesta: attuale) { scheda = s } else { errore = tx("L'iPhone non risponde: riprova.") }
+        }
     }
 }
 

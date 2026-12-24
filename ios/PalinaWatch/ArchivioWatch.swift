@@ -72,6 +72,27 @@ final class ArchivioWatch: NSObject, ObservableObject, WCSessionDelegate {
         return motore.corsa(json: json)
     }
 
+    /** Le partenze dal capolinea, chieste all'iPhone (nil se non risponde). */
+    func partenze(richiesta: String) async -> SchedaPartenze? {
+        if UserDefaults.standard.bool(forKey: "provaEsempio") { return motore.esempioPartenze(richiesta: richiesta) }
+        let sessione = WCSession.default
+        guard sessione.activationState == .activated, sessione.isReachable else { return nil }
+        let json: String? = await withCheckedContinuation { continua in
+            sessione.sendMessage(["partenze": richiesta], replyHandler: { risposta in
+                continua.resume(returning: risposta["partenze"] as? String)
+            }, errorHandler: { _ in
+                continua.resume(returning: nil)
+            })
+        }
+        guard let json, !json.isEmpty else { return nil }
+        return motore.partenze(json: json)
+    }
+
+    /** La stessa richiesta per un'altra direzione o per domani. */
+    func altraRichiesta(_ richiesta: String, direzione: Int?, domani: Bool) -> String {
+        motore.altraRichiestaPartenze(richiesta: richiesta, direzione: direzione.map { KotlinInt(int: Int32($0)) }, domani: domani) ?? richiesta
+    }
+
     private func ricevi(_ json: String?) {
         guard let json, !json.isEmpty, motore.ricevi(json: json) else { return }
         memoria.set(json, forKey: "tabellone")

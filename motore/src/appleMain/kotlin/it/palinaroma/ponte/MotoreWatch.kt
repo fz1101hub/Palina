@@ -5,6 +5,7 @@ import it.palinaroma.dati.Orario
 import it.palinaroma.dati.ScriviJson
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.Punto
+import it.palinaroma.dati.SchedaPartenze
 import it.palinaroma.dati.StatoCorsa
 import it.palinaroma.dati.statoCorsa
 import it.palinaroma.dati.adessoMs
@@ -43,6 +44,13 @@ class MotorePerWatch(private val orario: Orario) {
         )
     }
 
+    /** Le partenze dal capolinea chieste dall'orologio ([richiesta] in JSON). */
+    suspend fun partenze(richiesta: String): String = withContext(Dispatchers.Main) {
+        val r = RichiestaPartenze.leggi(richiesta)
+            ?: return@withContext CodificaPartenze.scrivi(PartenzeOrologio("", adessoMs(), schedaConMessaggio(tx("Richiesta non valida."))))
+        CodificaPartenze.scrivi(calcolaPartenzeOrologio(orario, r))
+    }
+
     /** Le fermate di un treno chiesto dall'orologio ([treno] in JSON). */
     suspend fun corsa(treno: String): String = withContext(Dispatchers.Main) {
         val richiesta = TrenoOrologio.leggi(treno)
@@ -64,6 +72,8 @@ data class RigaWatch(
     val perVoce: String,
     /** Per i treni: la richiesta del primo treno (JSON), per vederne le fermate. */
     val treno: String?,
+    /** Per bus, tram e metro: la richiesta delle partenze dal capolinea (JSON), o null. */
+    val partenze: String? = null,
 )
 
 data class FermataWatch(
@@ -114,6 +124,17 @@ class MotoreWatch {
     fun esempioCorsa(treno: String): StatoCorsa? =
         TrenoOrologio.leggi(treno)?.let { statoCorsa(corsaDiEsempio(it, adessoMs() / 1000), adessoMs()) }
 
+    /** Le partenze dal capolinea ricevute dall'iPhone (JSON), pronte da disegnare. */
+    fun partenze(json: String): SchedaPartenze? = CodificaPartenze.leggi(json)?.scheda
+
+    /** Le partenze di esempio, per le prove sul simulatore. */
+    fun esempioPartenze(richiesta: String): SchedaPartenze? =
+        RichiestaPartenze.leggi(richiesta)?.let { partenzeDiEsempio(it, adessoMs()).scheda }
+
+    /** La stessa richiesta per l'altra direzione o per domani (dalla schermata delle partenze). */
+    fun altraRichiestaPartenze(richiesta: String, direzione: Int?, domani: Boolean): String? =
+        RichiestaPartenze.leggi(richiesta)?.let { RichiestaPartenze(it.lineaId, direzione ?: it.direzione, domani).testoJson() }
+
     /** La richiesta da mandare all'iPhone (vuota: nessuna linea seguita, per ora). */
     fun richiesta(): String = RichiestaOrologio.scrivi(emptyList()).decodeToString()
 
@@ -139,6 +160,7 @@ class MotoreWatch {
                         avviso = r.avviso,
                         perVoce = perVoceRigaOrologio(r, adesso),
                         treno = r.prossimi(adesso).firstOrNull()?.let { r.treno(it) }?.testoJson(),
+                        partenze = r.richiestaPartenze()?.testoJson(),
                     )
                 },
             )

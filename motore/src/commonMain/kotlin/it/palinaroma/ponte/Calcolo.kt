@@ -173,6 +173,7 @@ fun righeOrologio(
                     testoAffollamento(prossimi.first().affollamento),
                 ).joinToString(" · "),
                 lineaId = a.lineaId,
+                direzione = a.direzione,
                 corse = prossimi.map { it.corsaId },
                 treni = if (stazione == null) {
                     emptyList()

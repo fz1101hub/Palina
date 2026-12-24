@@ -1,6 +1,7 @@
 package it.palinaroma.ponte
 
 import it.palinaroma.dati.Json
+import it.palinaroma.dati.Rete
 import it.palinaroma.dati.ScriviJson
 import it.palinaroma.dati.decimali
 import it.palinaroma.dati.oraARoma
@@ -32,6 +33,12 @@ object Ponte {
 
     /** Il telefono pubblica le fermate del treno chiesto (dato condiviso, [CorsaOrologio] in JSON). */
     const val CORSA = "/palina/corsa"
+
+    /** L'orologio chiede le partenze dal capolinea di una linea (messaggio con la [RichiestaPartenze] in JSON). */
+    const val RICHIESTA_PARTENZE = "/palina/richiesta-partenze"
+
+    /** Il telefono pubblica le partenze chieste (dato condiviso, [PartenzeOrologio] in JSON). */
+    const val PARTENZE = "/palina/partenze"
 }
 
 /**
@@ -232,7 +239,16 @@ data class RigaOrologio(
     val corse: List<String> = emptyList(),
     /** "in piedi · stimato dal GPS": accanto al capolinea, vuoto se niente. */
     val dettagli: String = "",
+    /** La direzione della linea (0 o 1), per chiederne le partenze dal capolinea; null se non si sa. */
+    val direzione: Int? = null,
 ) {
+    /** Come chiedere al telefono le partenze dal capolinea di questa linea (non per i treni). */
+    fun richiestaPartenze(): RichiestaPartenze? {
+        val d = direzione ?: return null
+        if (lineaId.isEmpty() || diTreni || Rete.di(lineaId).treni) return null
+        return RichiestaPartenze(lineaId, d)
+    }
+
     /** Il capolinea con i dettagli, per la riga piccola sopra i minuti. */
     val capolineaEDettagli: String get() = listOf(capolinea, dettagli).filter { it.isNotEmpty() }.joinToString(" · ")
 
@@ -298,6 +314,7 @@ object CodificaOrologio {
                                     if (r.treni.isNotEmpty()) put("treni", r.treni.map { it.json() })
                                     if (r.corse.any { it.isNotEmpty() }) put("corse", r.corse)
                                     if (r.dettagli.isNotEmpty()) put("dettagli", r.dettagli)
+                                    r.direzione?.let { put("direzione", it) }
                                 }
                             },
                         )
@@ -335,6 +352,7 @@ object CodificaOrologio {
                                 treni = oggetti(r["treni"]).map { TrenoOrologio.da(it) },
                                 corse = (r["corse"] as? List<*>).orEmpty().map { it as? String ?: "" },
                                 dettagli = r.testoO("dettagli"),
+                                direzione = r.intero("direzione"),
                             )
                         },
                     )
@@ -398,7 +416,7 @@ fun tabelloneDiEsempio(adesso: Long): TabelloneOrologio = TabelloneOrologio(
             preferita = true,
             distanza = 140,
             righe = listOf(
-                RigaOrologio("MEB", 0xFF862633.toInt(), "Laurentina", listOf(adesso + 120, adesso + 540, adesso + 1080), false, lineaId = "MEB"),
+                RigaOrologio("MEB", 0xFF862633.toInt(), "Laurentina", listOf(adesso + 120, adesso + 540, adesso + 1080), false, lineaId = "MEB", direzione = 0),
                 RigaOrologio(
                     "Metromare", 0xFF1D4F91.toInt(), "Cristoforo Colombo", listOf(adesso + 300, adesso + 1200), true,
                     lineaId = "F:ROMALIDO",
@@ -407,7 +425,7 @@ fun tabelloneDiEsempio(adesso: Long): TabelloneOrologio = TabelloneOrologio(
                         TrenoOrologio(null, "F:RL_SANPAOLO", "F:ROMALIDO", 0, adesso + 1200, null, null),
                     ),
                 ),
-                RigaOrologio("MEB", 0xFF862633.toInt(), "Rebibbia", listOf(adesso + 420, adesso + 960), false, lineaId = "MEB"),
+                RigaOrologio("MEB", 0xFF862633.toInt(), "Rebibbia", listOf(adesso + 420, adesso + 960), false, lineaId = "MEB", direzione = 1),
             ),
         ),
         FermataOrologio(
@@ -417,9 +435,9 @@ fun tabelloneDiEsempio(adesso: Long): TabelloneOrologio = TabelloneOrologio(
             preferita = true,
             distanza = 1800,
             righe = listOf(
-                RigaOrologio("64", 0xFF862633.toInt(), "Stazione San Pietro", listOf(adesso + 60, adesso + 600), true, lineaId = "64"),
-                RigaOrologio("H", 0xFF862633.toInt(), "Capannelle", listOf(adesso + 240), true, lineaId = "H"),
-                RigaOrologio("8", 0xFF862633.toInt(), "Casaletto", listOf(adesso + 480, adesso + 1500), false, lineaId = "8"),
+                RigaOrologio("64", 0xFF862633.toInt(), "Stazione San Pietro", listOf(adesso + 60, adesso + 600), true, lineaId = "64", direzione = 0),
+                RigaOrologio("H", 0xFF862633.toInt(), "Capannelle", listOf(adesso + 240), true, lineaId = "H", direzione = 0),
+                RigaOrologio("8", 0xFF862633.toInt(), "Casaletto", listOf(adesso + 480, adesso + 1500), false, lineaId = "8", direzione = 0),
             ),
         ),
         FermataOrologio(
@@ -429,7 +447,7 @@ fun tabelloneDiEsempio(adesso: Long): TabelloneOrologio = TabelloneOrologio(
             preferita = false,
             distanza = 320,
             righe = listOf(
-                RigaOrologio("SG335D", 0xFF1D4F91.toInt(), "Roma Anagnina", listOf(adesso + 360), true, lineaId = "C:SG335D"),
+                RigaOrologio("SG335D", 0xFF1D4F91.toInt(), "Roma Anagnina", listOf(adesso + 360), true, lineaId = "C:SG335D", direzione = 0),
             ),
         ),
     ),

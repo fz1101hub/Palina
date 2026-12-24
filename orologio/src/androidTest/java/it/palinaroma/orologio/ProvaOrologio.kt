@@ -19,6 +19,9 @@ import it.palinaroma.ponte.CodificaOrologio
 import it.palinaroma.ponte.corsaDiEsempio
 import it.palinaroma.ponte.riga
 import it.palinaroma.ponte.tabelloneDiEsempio
+import it.palinaroma.ponte.CodificaPartenze
+import it.palinaroma.ponte.RichiestaPartenze
+import it.palinaroma.ponte.partenzeDiEsempio
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.FixMethodOrder
@@ -201,6 +204,23 @@ class ProvaOrologio {
             "smesso: niente piu' notifica",
             gestore.activeNotifications.none { it.id == NotificheSegui.ID },
         )
+    }
+
+    @Test
+    fun a4b_partenzeDalCapolinea() {
+        apriConTabellone()
+        assertTrue("la riga dell'8", scorriFino(By.descContains("verso Casaletto")))
+        orologio.findObject(By.descContains("verso Casaletto"))!!.click()
+        assertTrue("il pulsante delle partenze", scorriFino(By.text("Partenze dal capolinea")))
+        orologio.findObject(By.text("Partenze dal capolinea"))!!.click()
+        // le partenze come se le avesse mandate il telefono
+        ArchivioOrologio.salvaPartenze(CodificaPartenze.scrivi(partenzeDiEsempio(RichiestaPartenze("8", 0), System.currentTimeMillis())))
+        assertTrue("le partenze", orologio.wait(Until.hasObject(By.textContains("Piazza Venezia")), 10_000) == true)
+        Thread.sleep(1_500)
+        schermata("15-partenze")
+        orologio.pressBack()
+        orologio.pressBack()
+        assertTrue("di nuovo l'elenco", orologio.wait(Until.hasObject(By.text("Palina")), 10_000) == true)
     }
 
     @Test
