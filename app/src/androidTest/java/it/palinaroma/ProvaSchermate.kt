@@ -539,7 +539,7 @@ class ProvaSchermate {
             )
             if (esito != 0) return // senza rete o senza tragitti non c'e' niente da evitare
             premi(By.res("evita-linea"), 10_000, "«Evita una linea»")
-            val voce = aspetta(By.res(Pattern.compile("evita-(?!linea).+")), 10_000, "le linee dei risultati")
+            val voce = aspetta(By.res(Pattern.compile("evita-(?!linea|fermata-|interruzione).+")), 10_000, "le linee dei risultati")
             val linea = voce.resourceName.substringAfter("evita-")
             schermata("46-evita-una-linea")
             voce.click()
@@ -549,6 +549,44 @@ class ProvaSchermate {
             schermata("47-senza-$linea")
             assertTrue(Archivio.lineeEvitate.value.any { it.nome == linea })
             // "Usa di nuovo": la linea torna
+            tocca(By.res("linea-evitata"))
+            attendi(1_000)
+            assertTrue(Archivio.lineeEvitate.value.isEmpty())
+        } finally {
+            strumenti.runOnMainSync { Archivio.lineeEvitate.value.forEach { Archivio.evitaLinea(it) } }
+        }
+    }
+
+    /** Evitare una fermata dei risultati (una stazione chiusa): poi si usa di nuovo. */
+    @Test
+    fun b8b_evitaUnaFermata() {
+        try {
+            tocca(By.res("come-arrivo"))
+            tocca(By.res("campo-a"))
+            scrivi("Cipro")
+            aspettaUnoDi(30_000, "i luoghi trovati", By.text("FERMATE"), By.text("INDIRIZZI E LUOGHI"))
+            attendi(1_500)
+            premi(By.res("luogo"), 10_000, "un luogo da scegliere")
+            val esito = aspettaUnoDi(
+                90_000,
+                "i tragitti",
+                By.res("tragitto"),
+                By.textContains("Nessun tragitto"),
+                By.textContains("Non riesco a contattare Transitous"),
+                By.textContains("Transitous non"),
+                By.textContains("Transitous ha"),
+            )
+            if (esito != 0) return
+            premi(By.res("evita-linea"), 10_000, "«Evita una linea o una fermata»")
+            val voce = aspetta(By.res(Pattern.compile("evita-fermata-.+")), 10_000, "le fermate dei risultati")
+            val fermata = voce.resourceName.substringAfter("evita-fermata-")
+            schermata("49-evita-una-fermata")
+            voce.click()
+            aspetta(By.textContains("Senza la fermata $fermata"), 10_000, "«Senza la fermata $fermata»")
+            aspettaUnoDi(90_000, "i tragitti senza $fermata", By.res("tragitto"), By.textContains("Nessun tragitto"))
+            attendi(2_000)
+            schermata("50-senza-la-fermata")
+            assertTrue(Archivio.lineeEvitate.value.any { it.eFermata && it.nome == fermata })
             tocca(By.res("linea-evitata"))
             attendi(1_000)
             assertTrue(Archivio.lineeEvitate.value.isEmpty())

@@ -33,9 +33,12 @@ data class StatoTragitti(
     val nomiOrdini: List<String>,
     /** Senza gradini: percorsi e mezzi per sedia a rotelle (scelta che resta). */
     val senzaGradini: Boolean = false,
-    /** Le linee evitate ("Senza Metro A", per 24 ore) e quelle dei risultati che si possono evitare. */
+    /** Le linee e le fermate evitate ("Senza Metro A", per 24 ore) e quelle dei risultati che si possono evitare. */
     val evitate: List<LineaEvitata> = emptyList(),
     val daEvitare: List<LineaEvitata> = emptyList(),
+    val fermateDaEvitare: List<LineaEvitata> = emptyList(),
+    /** Le linee e le fermate dei risultati sospese o chiuse adesso (avvisi di Roma Mobilita'), con "Evitala". */
+    val interruzioni: List<Interruzione> = emptyList(),
 )
 
 /** Un pezzo della mappa del tragitto: a piedi (tratteggiato) o con un mezzo. */
@@ -114,7 +117,7 @@ class MotoreTragitti(private val orario: Orario) {
         OpzioniTragitti.lineeEvitate = lineeEvitateAttive(CodificaLineeEvitate.leggi(testo), adessoMs())
     }
 
-    /** "Evita una linea" (o "Usa di nuovo"): la prossima ricerca ne tiene conto. Da salvare con [testoLineeEvitate]. */
+    /** "Evita una linea" o una fermata (o "Usa di nuovo"): la prossima ricerca ne tiene conto. Da salvare con [testoLineeEvitate]. */
     fun evita(linea: LineaEvitata) {
         OpzioniTragitti.lineeEvitate = cambiaLineaEvitata(evitateAdesso(), linea, adessoMs())
     }
@@ -154,6 +157,7 @@ class MotoreTragitti(private val orario: Orario) {
         val ist = if (quando == 0) null else istante
         ultime = emptyMap()
         condivisione = emptyMap()
+        interruzioni = emptyList()
         val r = cercaTragitti(partenza, arrivo, ist, quando == 2, orario)
         if (mia != generazione) return@withContext stato()
         risultato = r
@@ -184,10 +188,17 @@ class MotoreTragitti(private val orario: Orario) {
     /** Monopattini o bici vicino alla partenza (con [ultimeCorse]). */
     private var condivisione: Map<String, String> = emptyMap()
 
-    /** Da chiamare dopo [cerca] e [altri]: segna i mezzi che sono l'ultima o la penultima corsa. */
+    /** Linee e fermate sospese secondo gli avvisi (con [ultimeCorse]). */
+    private var interruzioni: List<Interruzione> = emptyList()
+
+    /**
+     * Da chiamare dopo [cerca] e [altri]: segna i mezzi che sono l'ultima o la penultima
+     * corsa e cerca negli avvisi le linee e le fermate sospese.
+     */
     suspend fun ultimeCorse(): StatoTragitti = withContext(Dispatchers.Main) {
         val r = risultato
         if (r != null && r.errore == null) {
+            interruzioni = interruzioniPerTragitti(orario, r.tragitti, evitateAdesso())
             val vicini = try {
                 suggerimentiCondivisione(r.tragitti)
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -268,6 +279,8 @@ class MotoreTragitti(private val orario: Orario) {
             senzaGradini = OpzioniTragitti.senzaGradini,
             evitate = evitateAdesso(),
             daEvitare = if (pronto) lineeDaEvitare(r.tragitti, evitateAdesso()) else emptyList(),
+            fermateDaEvitare = if (pronto) fermateDaEvitare(r.tragitti, evitateAdesso()) else emptyList(),
+            interruzioni = if (pronto) evitateAdesso().map { it.chiave }.toSet().let { gia -> interruzioni.filter { it.evitata.chiave !in gia } } else emptyList(),
         )
     }
 

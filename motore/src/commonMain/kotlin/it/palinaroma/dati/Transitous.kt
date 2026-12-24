@@ -119,22 +119,24 @@ data class Tratto(
     /** Minuti di ritardo (positivi) o di anticipo (negativi) alla partenza. */
     val ritardoMinuti: Int get() = ((partenza - partenzaPrevista) / 60_000).toInt()
 
-    val nomeMezzo: String
-        get() = when (modo) {
-            "TRAM" -> "Tram"
-            "SUBWAY", "METRO" -> "Metro"
-            "RAIL", "REGIONAL_RAIL", "REGIONAL_FAST_RAIL", "SUBURBAN", "HIGHSPEED_RAIL",
-            "LONG_DISTANCE", "NIGHT_RAIL" -> tx("Treno")
-            "FERRY" -> tx("Traghetto")
-            "COACH" -> tx("Pullman")
-            "FUNICULAR", "AERIAL_LIFT", "AREAL_LIFT", "CABLE_CAR" -> tx("Funivia")
-            "WALK" -> tx("A piedi")
-            else -> "Bus"
-        }
+    val nomeMezzo: String get() = nomeMezzo(modo)
 
     companion object {
         val MODI_STRADALI = setOf("WALK", "BIKE", "CAR", "RENTAL", "CAR_PARKING", "CAR_DROPOFF", "ODM", "RIDE_SHARING")
     }
+}
+
+/** "Metro", "Treno", "Bus"... dal tipo di mezzo di Transitous. */
+fun nomeMezzo(modo: String): String = when (modo) {
+    "TRAM" -> "Tram"
+    "SUBWAY", "METRO" -> "Metro"
+    "RAIL", "REGIONAL_RAIL", "REGIONAL_FAST_RAIL", "SUBURBAN", "HIGHSPEED_RAIL",
+    "LONG_DISTANCE", "NIGHT_RAIL" -> tx("Treno")
+    "FERRY" -> tx("Traghetto")
+    "COACH" -> tx("Pullman")
+    "FUNICULAR", "AERIAL_LIFT", "AREAL_LIFT", "CABLE_CAR" -> tx("Funivia")
+    "WALK" -> tx("A piedi")
+    else -> "Bus"
 }
 
 data class Tragitto(
@@ -202,8 +204,9 @@ object Transitous {
         modi: String? = null,
         quanti: Int = 5,
         via: String? = null,
+        sostaVia: Int = 0,
     ): RisultatoTragitti {
-        val testoJson = scarica(urlTragitti(da, a, istante, arrivaEntro, cursore, modi, quanti, via), Attesa.MEDIA)
+        val testoJson = scarica(urlTragitti(da, a, istante, arrivaEntro, cursore, modi, quanti, via, sostaVia), Attesa.MEDIA)
         return withContext(Dispatchers.Default) { leggiTragitti(testoJson, da.nome, a.nome) }
     }
 
@@ -257,12 +260,15 @@ object OpzioniTragitti {
     /** Senza gradini: percorsi a piedi e mezzi per sedia a rotelle (o passeggino). */
     var senzaGradini: Boolean = false
 
-    /** Le linee da evitare ("Metro A" chiusa per sciopero): valgono 24 ore (vedi LineeEvitate.kt). */
+    /** Le linee e le fermate da evitare ("Metro A" chiusa per sciopero): valgono 24 ore (vedi LineeEvitate.kt). */
     var lineeEvitate: List<LineaEvitata> = emptyList()
 }
 
 /** [modi]: i tipi di mezzo ammessi (transitModes), null per tutti. */
-/** [via]: una fermata (id di Transitous) da cui passare, anche restando sullo stesso mezzo. */
+/**
+ * [via]: una fermata (id di Transitous) da cui passare; con [sostaVia] 0 anche restando
+ * sullo stesso mezzo, con 1 o piu' minuti scendendo li' (la fermata accanto a una chiusa).
+ */
 fun urlTragitti(
     da: Luogo,
     a: Luogo,
@@ -272,6 +278,7 @@ fun urlTragitti(
     modi: String? = null,
     quanti: Int = 5,
     via: String? = null,
+    sostaVia: Int = 0,
 ): String {
     val parametri = mutableListOf(
         "fromPlace" to da.coordinate,
@@ -286,7 +293,8 @@ fun urlTragitti(
     if (modi != null) parametri += "transitModes" to modi
     if (via != null) {
         parametri += "via" to via
-        parametri += "viaMinimumStay" to "0"
+        // 0: si puo' restare sullo stesso mezzo; 1 o piu': si scende li' (per evitare la fermata accanto)
+        parametri += "viaMinimumStay" to sostaVia.toString()
     }
     return Transitous.API + "/v5/plan?" + parametri.joinToString("&") { (k, v) -> k + "=" + codifica(v) }
 }

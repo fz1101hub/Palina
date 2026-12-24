@@ -15,6 +15,7 @@ import it.palinaroma.dati.Transitous
 import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.attribuzioneTransitous
 import it.palinaroma.dati.lineeEvitateAttive
+import it.palinaroma.dati.TestiInterruzioni
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
 import kotlinx.browser.localStorage
@@ -153,10 +154,10 @@ private fun moduloTragitto(s: StatoTragitti): List<HTMLElement> = listOf(
     lineeEvitate(s),
 )
 
-/** Le linee evitate (tocca per usarle di nuovo) e "Evita una linea" con quelle dei risultati. */
+/** Le linee e le fermate evitate (tocca per usarle di nuovo) e "Evita" con quelle dei risultati. */
 private fun lineeEvitate(s: StatoTragitti): HTMLElement = el("div", "scelte") {
     s.evitate.forEach { l ->
-        dentro("button", "scelta attiva", TestiLineeEvitate.senza(l.nome) + " ✕") {
+        dentro("button", "scelta attiva", l.etichetta + " ✕") {
             setAttribute("type", "button")
             setAttribute("aria-label", TestiLineeEvitate.togli(l.nome))
             alClic {
@@ -165,13 +166,20 @@ private fun lineeEvitate(s: StatoTragitti): HTMLElement = el("div", "scelte") {
             }
         }
     }
-    if (s.daEvitare.isNotEmpty()) {
+    if (s.daEvitare.isNotEmpty() || s.fermateDaEvitare.isNotEmpty()) {
+        val tutte = s.daEvitare + s.fermateDaEvitare
         val scelta = dentro("select", "scelta") as HTMLSelectElement
         scelta.setAttribute("aria-label", TestiLineeEvitate.EVITA)
         scelta.appendChild(el("option", testo = TestiLineeEvitate.EVITA) { setAttribute("value", "") })
-        s.daEvitare.forEachIndexed { i, l -> scelta.appendChild(el("option", testo = l.nome) { setAttribute("value", i.toString()) }) }
+        // le linee e le fermate in due gruppi del menu
+        listOf(TestiLineeEvitate.LINEE to s.daEvitare, TestiLineeEvitate.FERMATE to s.fermateDaEvitare).forEach { (titolo, elenco) ->
+            if (elenco.isEmpty()) return@forEach
+            val gruppo = el("optgroup") { setAttribute("label", titolo) }
+            elenco.forEach { l -> gruppo.appendChild(el("option", testo = l.nomeNelMenu) { setAttribute("value", tutte.indexOf(l).toString()) }) }
+            scelta.appendChild(gruppo)
+        }
         scelta.addEventListener("change", {
-            s.daEvitare.getOrNull(scelta.value.toIntOrNull() ?: -1)?.let { StatoWeb.evita(it) }
+            tutte.getOrNull(scelta.value.toIntOrNull() ?: -1)?.let { StatoWeb.evita(it) }
             sveglia.trySend(Unit)
         })
     }
@@ -227,6 +235,23 @@ private fun risultatiTragitti(s: StatoTragitti, inCorso: Boolean, aspettoPosizio
         aspettoPosizione -> parti += el("p", "messaggio rientro", tx("Cerco dove sei…"))
         inCorso -> parti += el("p", "messaggio rientro", tx("Calcolo i tragitti…"))
         else -> {
+            // linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
+            s.interruzioni.forEach { i ->
+                parti += el("div", "interruzione") {
+                    dentro("div", "testi") {
+                        setAttribute("aria-label", i.perVoce)
+                        dentro("strong", testo = "⚠ " + i.titolo)
+                        if (i.dettaglio.isNotEmpty()) dentro("span", "sotto", i.dettaglio)
+                    }
+                    dentro("button", "pulsante", TestiInterruzioni.EVITALA) {
+                        setAttribute("type", "button")
+                        alClic {
+                            StatoWeb.evita(i.evitata)
+                            sveglia.trySend(Unit)
+                        }
+                    }
+                }
+            }
             s.messaggio?.let { m ->
                 parti += el("div", "nota") {
                     dentro("p", testo = m)

@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -48,6 +49,10 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import it.palinaroma.dati.TestiLineeEvitate
 import it.palinaroma.dati.lineeDaEvitare
+import it.palinaroma.dati.fermateDaEvitare
+import it.palinaroma.dati.Interruzione
+import it.palinaroma.dati.TestiInterruzioni
+import it.palinaroma.dati.interruzioniPerTragitti
 import it.palinaroma.dati.lineeEvitateAttive
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -86,6 +91,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
@@ -168,6 +174,8 @@ object StatoTragitto {
     var ultime by mutableStateOf<Map<String, String>>(emptyMap())
     /** Monopattini o bici vicino alla partenza, quando il primo tratto a piedi e' lungo. */
     var condivisione by mutableStateOf<Map<String, String>>(emptyMap())
+    /** Le linee e le fermate dei risultati sospese o chiuse adesso (avvisi di Roma Mobilita'). */
+    var interruzioni by mutableStateOf<List<Interruzione>>(emptyList())
 
     /** I tragitti nell'ordine scelto: l'elenco e il dettaglio usano questo. */
     fun ordinati(): List<Tragitto> = (esito as? EsitoTragitti.Pronto)?.let { ordinaTragitti(it.tragitti, ordine) }.orEmpty()
@@ -208,6 +216,7 @@ object StatoTragitto {
         esito = EsitoTragitti.InCorso
         ultime = emptyMap()
         condivisione = emptyMap()
+        interruzioni = emptyList()
         val partenza = risolvi(context, daScelto)
         val arrivo = risolvi(context, aScelto)
         val (istante, arrivaEntro) = when (val q = quando) {
@@ -228,6 +237,7 @@ object StatoTragitto {
 
     /** Dopo i risultati (che si vedono subito): quali mezzi sono l'ultima o la penultima corsa. */
     private suspend fun segnaUltime(tragitti: List<Tragitto>) {
+        interruzioni = interruzioniPerTragitti(Archivio.orario.value, tragitti, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, System.currentTimeMillis()))
         seRiesce { suggerimentiCondivisione(tragitti) }?.let { condivisione = condivisione + it }
         val trovate = seRiesce { ultimeCorseTragitti(tragitti) } ?: return
         ultime = ultime + trovate
@@ -350,6 +360,7 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
             }
             item {
                 val daEvitare = (stato.esito as? EsitoTragitti.Pronto)?.let { lineeDaEvitare(it.tragitti, evitate) }.orEmpty()
+                val fermateDaEvitare = (stato.esito as? EsitoTragitti.Pronto)?.let { fermateDaEvitare(it.tragitti, evitate) }.orEmpty()
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     // senza scale, con mezzi accessibili (sedia a rotelle, passeggino): resta scelto
                     FilterChip(
@@ -365,12 +376,12 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                         ),
                         modifier = Modifier.testTag("senza-gradini"),
                     )
-                    // le linee evitate (per 24 ore): tocca per usarle di nuovo
+                    // le linee e le fermate evitate (per 24 ore): tocca per usarle di nuovo
                     evitate.forEach { l ->
                         FilterChip(
                             selected = true,
                             onClick = { Archivio.evitaLinea(l) },
-                            label = { Text(TestiLineeEvitate.senza(l.nome)) },
+                            label = { Text(l.etichetta) },
                             trailingIcon = {
                                 Icon(Icons.Default.Clear, contentDescription = TestiLineeEvitate.togli(l.nome), modifier = Modifier.size(18.dp))
                             },
@@ -382,7 +393,7 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                             modifier = Modifier.testTag("linea-evitata"),
                         )
                     }
-                    if (daEvitare.isNotEmpty()) {
+                    if (daEvitare.isNotEmpty() || fermateDaEvitare.isNotEmpty()) {
                         Box {
                             var aperto by remember { mutableStateOf(false) }
                             FilterChip(
@@ -398,6 +409,7 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                                 onDismissRequest = { aperto = false },
                                 modifier = Modifier.semantics { testTagsAsResourceId = true },
                             ) {
+                                if (daEvitare.isNotEmpty()) TitoloMenu(TestiLineeEvitate.LINEE)
                                 daEvitare.forEach { l ->
                                     DropdownMenuItem(
                                         text = { Text(l.nome, fontWeight = FontWeight.Bold) },
@@ -409,6 +421,20 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                                             Archivio.evitaLinea(l)
                                         },
                                         modifier = Modifier.testTag("evita-" + l.nome),
+                                    )
+                                }
+                                if (fermateDaEvitare.isNotEmpty()) TitoloMenu(TestiLineeEvitate.FERMATE)
+                                fermateDaEvitare.forEach { f ->
+                                    DropdownMenuItem(
+                                        text = { Text(f.nomeNelMenu) },
+                                        leadingIcon = {
+                                            Box(Modifier.size(14.dp).border(3.dp, Color(f.colore.toInt()), CircleShape))
+                                        },
+                                        onClick = {
+                                            aperto = false
+                                            Archivio.evitaLinea(f)
+                                        },
+                                        modifier = Modifier.testTag("evita-fermata-" + f.nome),
                                     )
                                 }
                             }
@@ -455,6 +481,11 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                     }
                 }
                 is EsitoTragitti.Pronto -> {
+                    // linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
+                    val gia = evitate.map { it.chiave }.toSet()
+                    stato.interruzioni.filter { it.evitata.chiave !in gia }.forEach { i ->
+                        item(key = "interruzione-" + i.evitata.chiave) { CartaInterruzione(i) { Archivio.evitaLinea(i.evitata) } }
+                    }
                     if (esito.cursorePrima != null) {
                         item {
                             TextButton(
@@ -546,6 +577,41 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                 sceltaOrario = null
             },
         )
+    }
+}
+
+/** Il titolo di un gruppo nel menu "Evita" (Linee, Fermate). */
+@Composable
+private fun TitoloMenu(testo: String) {
+    Text(
+        testo,
+        style = MaterialTheme.typography.labelMedium,
+        color = Secondario,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).semantics { heading() },
+    )
+}
+
+/** Una linea o una fermata sospesa secondo Roma Mobilita', con "Evitala". */
+@Composable
+private fun CartaInterruzione(i: Interruzione, evita: () -> Unit) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = AccentoFondo),
+        modifier = Modifier.fillMaxWidth().testTag("interruzione"),
+    ) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Warning, contentDescription = null, tint = Accento, modifier = Modifier.size(22.dp))
+            Column(
+                Modifier.weight(1f).padding(horizontal = 10.dp).semantics(mergeDescendants = true) { contentDescription = i.perVoce },
+            ) {
+                Text(i.titolo, fontWeight = FontWeight.Bold, color = Accento)
+                if (i.dettaglio.isNotEmpty()) Text(i.dettaglio, style = MaterialTheme.typography.bodySmall, maxLines = 3)
+            }
+            Button(
+                onClick = evita,
+                colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro),
+                modifier = Modifier.testTag("evita-interruzione"),
+            ) { Text(TestiInterruzioni.EVITALA) }
+        }
     }
 }
 

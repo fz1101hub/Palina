@@ -57,13 +57,15 @@ suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arri
 }
 
 /**
- * Con linee da evitare, tre ricerche che si uniscono (senza i tragitti che usano le
- * linee evitate):
+ * Con linee o fermate da evitare, piu' ricerche che si uniscono (senza i tragitti che
+ * usano le linee evitate o fanno salire, scendere o cambiare alle fermate evitate):
  *  - quella normale, con piu' risultati del solito;
  *  - per ogni tipo di mezzo evitato, una senza quel tipo di mezzo (la Metro A chiusa:
  *    gli autobus), che trova le alternative piu' lente;
  *  - una o due "via" una fermata di un'altra linea dello stesso tipo che fa lo stesso
- *    pezzo di strada (il 64 evitato: il 40 o l'H), scelta con l'orario di Palina.
+ *    pezzo di strada (il 64 evitato: il 40 o l'H), scelta con l'orario di Palina;
+ *  - una o due "via" la fermata accanto a quella evitata, scendendo li' (Barberini
+ *    chiusa: scendere a Repubblica o a Spagna).
  * Se le ricerche in piu' non riescono restano i risultati della prima.
  */
 private suspend fun cercaSenzaLinee(
@@ -74,7 +76,8 @@ private suspend fun cercaSenzaLinee(
     evitate: List<LineaEvitata>,
     orario: Orario?,
 ): EsitoRicercaTragitti = coroutineScope {
-    val altre = modiDaEvitare(evitate).map { modo ->
+    val linee = evitate.filter { !it.eFermata }
+    val altre = modiDaEvitare(linee).map { modo ->
         async {
             senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, modiSenza(modo) ?: return@senzaErroriDiRete null) }
                 // Transitous non conosce un nome nuovo: con quelli di sempre
@@ -86,17 +89,21 @@ private suspend fun cercaSenzaLinee(
     // "FL1" e non "R": per evitare una FL sola
     val principali = conLineeFL(r.tragitti)
     // dove i tragitti trovati usano la linea evitata, le altre linee che fanno quel pezzo
-    val vie = if (orario == null) {
+    val vie = if (orario == null || linee.isEmpty()) {
         emptyList()
     } else {
         withContext(dispatcherDati) {
-            runCatching { fermateVia(orario.comeRete(), pezziEvitati(principali, evitate), evitate) }.getOrDefault(emptyList())
+            runCatching { fermateVia(orario.comeRete(), pezziEvitati(principali, linee), linee) }.getOrDefault(emptyList())
         }
     }
     val passando = vie.map { v ->
         async { senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, via = fermataTransitous(v.fermataId)) } }
     }
-    val trovati = (altre + passando).awaitAll().filterNotNull()
+    // dove i tragitti trovati salgono o scendono a una fermata evitata, la fermata accanto (scendendo li')
+    val accanto = fermateAccanto(principali, evitate).map { id ->
+        async { senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, via = id, sostaVia = 1) } }
+    }
+    val trovati = (altre + passando + accanto).awaitAll().filterNotNull()
     EsitoRicercaTragitti(
         uniscTragittiSenzaLinee(listOf(principali) + trovati.map { conLineeFL(it.tragitti) }, evitate),
         r.soloAPiedi,

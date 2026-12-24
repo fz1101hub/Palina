@@ -41,7 +41,7 @@ fun modoDaTipo(tipo: Int): String = when (tipo) {
 }
 
 /** I treni sono tutti "treno" (Transitous e l'orario possono dare tipi diversi alla stessa linea). */
-private fun famiglia(modo: String): String = when (val m = modoTransitous(modo)) {
+fun famigliaMezzo(modo: String): String = when (val m = modoTransitous(modo)) {
     "HIGHSPEED_RAIL", "LONG_DISTANCE", "NIGHT_RAIL", "REGIONAL_RAIL", "SUBURBAN", "RAIL" -> "RAIL"
     "COACH", "BUS" -> "BUS"
     else -> m
@@ -50,7 +50,7 @@ private fun famiglia(modo: String): String = when (val m = modoTransitous(modo))
 /** La linea dell'orario e' la linea evitata: stesso nome (come lo scrive Transitous) e stesso tipo di mezzo. */
 fun stessaLinea(linea: Linea, evitata: LineaEvitata): Boolean {
     val modo = modoDaTipo(linea.tipo)
-    return famiglia(modo) == famiglia(evitata.modo) &&
+    return famigliaMezzo(modo) == famigliaMezzo(evitata.modo) &&
         nomeLinea(linea.nome, linea.descrizione, modo).trim().equals(evitata.nome.trim(), ignoreCase = true)
 }
 

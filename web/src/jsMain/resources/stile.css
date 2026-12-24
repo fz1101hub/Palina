@@ -126,6 +126,11 @@ button { font: inherit; color: inherit; }
 /* avvisi e note */
 .nota { margin: 8px 16px; padding: 12px 14px; border-radius: 14px; background: var(--accento-fondo); font-size: 14px; line-height: 1.45; }
 .nota strong { color: var(--accento); }
+/* una linea o una fermata sospesa secondo gli avvisi, con "Evitala" */
+.interruzione { display: flex; align-items: center; gap: 12px; margin: 8px 16px; padding: 12px 14px; border-radius: 14px; background: var(--accento-fondo); }
+.interruzione .testi { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.4; }
+.interruzione strong { color: var(--accento); }
+.interruzione .pulsante { flex: none; }
 .piede { margin: 24px 20px 0 20px; font-size: 12px; color: var(--tenue); line-height: 1.5; }
 .pulsante { border: 0; border-radius: 22px; padding: 0 18px; height: 44px; background: var(--accento); color: var(--inchiostro); font-weight: 700; cursor: pointer; }
 .pulsante.secondario { background: transparent; color: var(--accento); border: 1.5px solid var(--accento); }

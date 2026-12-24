@@ -19,7 +19,7 @@ final class Tragitti: ObservableObject {
         OpzioniTragitti.shared.senzaGradini = memoria.bool(forKey: "tragitti_senza_gradini")
     }
 
-    /** "Evita una linea" (o "Usa di nuovo" se e' gia' evitata): vale 24 ore, solo su questo iPhone. */
+    /** "Evita una linea" o una fermata (o "Usa di nuovo" se e' gia' evitata): vale 24 ore, solo su questo iPhone. */
     func evita(_ linea: LineaEvitata) {
         guard let motore else { return }
         motore.evita(linea: linea)
@@ -220,7 +220,7 @@ struct TragittiVista: View {
         }
     }
 
-    /** Le linee evitate (tocca per usarle di nuovo) e "Evita una linea" con quelle dei risultati. */
+    /** Le linee e le fermate evitate (tocca per usarle di nuovo) e "Evita" con quelle dei risultati. */
     @ViewBuilder
     private func lineeEvitate(_ stato: StatoTragitti) -> some View {
         ForEach(stato.evitate, id: \.chiave) { l in
@@ -228,7 +228,7 @@ struct TragittiVista: View {
                 tragitti.evita(l)
             } label: {
                 HStack {
-                    Label(TestiLineeEvitate.shared.senza(nome: l.nome), systemImage: "nosign")
+                    Label(l.etichetta, systemImage: "nosign")
                     Spacer()
                     Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
                 }
@@ -237,10 +237,21 @@ struct TragittiVista: View {
             .accessibilityLabel(TestiLineeEvitate.shared.togli(nome: l.nome))
             .accessibilityIdentifier("linea-evitata")
         }
-        if !stato.daEvitare.isEmpty {
+        if !stato.daEvitare.isEmpty || !stato.fermateDaEvitare.isEmpty {
             Menu {
-                ForEach(stato.daEvitare, id: \.chiave) { l in
-                    Button(l.nome) { tragitti.evita(l) }
+                if !stato.daEvitare.isEmpty {
+                    Section(TestiLineeEvitate.shared.LINEE) {
+                        ForEach(stato.daEvitare, id: \.chiave) { l in
+                            Button(l.nome) { tragitti.evita(l) }
+                        }
+                    }
+                }
+                if !stato.fermateDaEvitare.isEmpty {
+                    Section(TestiLineeEvitate.shared.FERMATE) {
+                        ForEach(stato.fermateDaEvitare, id: \.chiave) { f in
+                            Button(f.nomeNelMenu) { tragitti.evita(f) }
+                        }
+                    }
                 }
             } label: {
                 Label(TestiLineeEvitate.shared.EVITA, systemImage: "arrow.triangle.branch")
@@ -266,6 +277,31 @@ struct TragittiVista: View {
         } else if tragitti.inCorso || stato.inCorso {
             HStack(spacing: 12) { ProgressView(); Text(tx("Calcolo i tragitti…")).foregroundStyle(.secondary) }
         } else {
+            // linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
+            if !stato.interruzioni.isEmpty {
+                Section {
+                    ForEach(stato.interruzioni, id: \.evitata.chiave) { i in
+                        HStack(alignment: .center, spacing: 10) {
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Tavolozza.oro)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(i.titolo).font(.body.weight(.semibold))
+                                if !i.dettaglio.isEmpty {
+                                    Text(i.dettaglio).font(.footnote).foregroundStyle(.secondary).lineLimit(3)
+                                }
+                            }
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(i.perVoce)
+                            Spacer(minLength: 4)
+                            Button(TestiInterruzioni.shared.EVITALA) { tragitti.evita(i.evitata) }
+                                .buttonStyle(.borderedProminent)
+                                .tint(Tavolozza.oro)
+                                .foregroundStyle(Tavolozza.inchiostro)
+                                .accessibilityIdentifier("evita-interruzione")
+                        }
+                        .accessibilityIdentifier("interruzione")
+                    }
+                }
+            }
             if let messaggio = stato.messaggio {
                 Section {
                     Text(messaggio).foregroundStyle(stato.riprova ? Tavolozza.oro : .secondary)
