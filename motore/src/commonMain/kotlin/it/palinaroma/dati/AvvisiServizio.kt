@@ -221,6 +221,8 @@ data class SchedaAvviso(
     /** Comincia piu' avanti: si mostra piu' in piccolo. */
     val futuro: Boolean,
     val perVoce: String,
+    /** Adesso la linea e' ferma o una stazione e' chiusa: nella schermata della linea sta in cima, non dopo il percorso. */
+    val ferma: Boolean = false,
 )
 
 fun testoEffetto(effetto: Int): String? = when (effetto) {
@@ -284,6 +286,7 @@ fun schedaAvviso(a: AvvisoServizio, adesso: Long, nomiLinee: List<String> = empt
         futuro = futuro,
         perVoce = listOfNotNull(tx("Avviso"), tipo, nomiLinee.takeIf { it.isNotEmpty() }?.joinToString(", "), titolo, periodo)
             .joinToString(". ") + ".",
+        ferma = !futuro && (a.effetto == 1 || a.effetto == EFFETTO_STAZIONE_CHIUSA),
     )
 }
 

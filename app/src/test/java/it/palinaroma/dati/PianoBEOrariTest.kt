@@ -136,6 +136,10 @@ class PianoBEOrariTest {
         assertEquals(14, b.minutiInPiu)
         assertEquals("Piano B per Casa → Lavoro: 70 · nessun cambio · 32 min (14 min in più)", b.testo)
         assertNull(scegliPianoB(t, listOf(metro), com, listOf(com)))
+        // tre cambi per arrivare quattro minuti prima non valgono la pena; per arrivare mezz'ora prima si'
+        val tanti = tragitto("492", "BUS", alle(8, 0), 30).copy(cambi = 3)
+        assertEquals("70 · nessun cambio · 32 min", scegliPianoB(t, listOf(metro), com, piu + tanti)!!.viaggio)
+        assertTrue(scegliPianoB(t, listOf(metro), com, listOf(piu[1].let { it.copy(arrivo = it.arrivo + 1_800_000) }, tanti))!!.viaggio.startsWith("492"))
 
         // dalla notifica: il tragitto senza la Metro A, per tre ore
         val r = leggiPianoB(b.apri)!!

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -460,6 +461,14 @@ fun LineaSchermo(
                     .fillMaxWidth()
                     .weight(1f),
             ) {
+                // quello che arriva dopo dalla rete va sotto questa riga: senza, l'elenco resterebbe
+                // fermo sulla prima fermata e lo si vedrebbe solo scorrendo in su
+                item(key = "cima") { Spacer(Modifier.height(1.dp)) }
+                // la linea ferma o una stazione chiusa adesso: prima di tutto
+                val ferme = avvisiRoma.filter { it.ferma }
+                if (ferme.isNotEmpty()) {
+                    item(key = "ferma") { SchedaAvvisiRoma(ferme, Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) }
+                }
                 affidabilita?.let { a ->
                     item(key = "affidabilita") {
                         Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).testTag("affidabilita")) {
@@ -478,9 +487,10 @@ fun LineaSchermo(
                         attesa = fermataAttesa?.id == f.id,
                     ) { apriFermata(f.id) }
                 }
-                // gli avvisi di Roma Mobilita' dopo il percorso, che resta in cima
-                if (avvisiRoma.isNotEmpty()) {
-                    item { SchedaAvvisiRoma(avvisiRoma, Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) }
+                // gli altri avvisi di Roma Mobilita' dopo il percorso, che resta in cima
+                val altri = avvisiRoma.filter { !it.ferma }
+                if (altri.isNotEmpty()) {
+                    item(key = "avvisi") { SchedaAvvisiRoma(altri, Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) }
                 }
             }
         }

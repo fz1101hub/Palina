@@ -115,9 +115,12 @@ private suspend fun pianoB(orario: Orario?, t: TragittoSalvato, posizione: Punto
     return scegliPianoB(t, sue, migliore, senza)
 }
 
-/** Il primo ad arrivare tra quelli [senza] la linea ferma, confrontato con [com] era. */
+/** Un cambio in piu' vale se fa arrivare almeno cinque minuti prima: con la metro ferma i bus sono pieni e lenti. */
+private const val MINUTI_PER_CAMBIO = 5
+
+/** Il migliore tra quelli [senza] la linea ferma (il primo ad arrivare, ma con pochi cambi), confrontato con [com] era. */
 fun scegliPianoB(t: TragittoSalvato, evitate: List<LineaEvitata>, com: Tragitto, senza: List<Tragitto>): PianoB? {
-    val b = senza.filter { !usaLineeEvitate(it, evitate) }.minByOrNull { it.arrivo } ?: return null
+    val b = senza.filter { !usaLineeEvitate(it, evitate) }.minByOrNull { it.arrivo + it.cambi * MINUTI_PER_CAMBIO * 60_000L } ?: return null
     val p = partenzeDaTragitti(t.id, listOf(b), b.partenza).firstOrNull() ?: return null
     return PianoB(t, evitate, testoViaggio(p), ((b.arrivo - com.arrivo) / 60_000).toInt().coerceAtLeast(0), b.partenza)
 }

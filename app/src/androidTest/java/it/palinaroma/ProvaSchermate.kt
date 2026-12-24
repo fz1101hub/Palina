@@ -644,7 +644,13 @@ class ProvaSchermate {
             schermata("49-avvisi-impostazioni")
             assertTrue("«Tutta la metro» non si e' accesa", Archivio.sceltaAvvisi.value.metro)
 
+            // un tragitto salvato che usa la Metro A nella tratta ferma: nella notifica c'e' il piano B
+            val termini = Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)
+            val cipro = Luogo("Cipro", "", 41.9076, 12.4475, TipoLuogo.LUOGO)
+            strumenti.runOnMainSync { Archivio.salvaTragitto(termini, cipro, "Termini → Cipro") }
+
             controlla(1)
+            val conPianoB = centro.activeNotifications.any { "Piano B per Termini → Cipro" in it.notification.extras.getCharSequence("android.bigText").toString() }
             assertTrue("manca la notifica della Metro A: ${titoli()}", "Metro A: servizio interrotto" in titoli())
             assertTrue("manca la stazione chiusa: ${titoli()}", "Metro A: stazione chiusa" in titoli())
             telefono.openNotification()
@@ -661,28 +667,28 @@ class ProvaSchermate {
             assertTrue("gli orari non si sono accesi", Archivio.sceltaAvvisi.value.soloOrari)
             tocca(By.res("avvisi-orari"))
 
-            // un tragitto salvato che usa la Metro A nella tratta ferma: in Home c'e' il piano B
-            val termini = Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)
-            val cipro = Luogo("Cipro", "", 41.9076, 12.4475, TipoLuogo.LUOGO)
-            strumenti.runOnMainSync { Archivio.salvaTragitto(termini, cipro, "Termini → Cipro") }
+            // il piano B anche in Home
             tornaA(By.res("cerca"), "la Home")
             aspetta(By.res("avvisi-roma"), 20_000, "la Metro A ferma in Home")
             // dipende da Transitous: se non risponde la prova va avanti
-            telefono.wait(Until.findObject(By.res("piano-b")), 60_000)
+            val inHome = telefono.wait(Until.findObject(By.res("piano-b")), 60_000) != null
+            assertTrue("il piano B c'e' in Home ma non nella notifica", conPianoB || !inHome)
             schermata("51-avvisi-home")
 
             tocca(By.res("cerca"))
             scrivi("MEA")
             premi(By.res("linea"), 20_000, "la linea tra i risultati")
             aspetta(By.desc("Avvisi accesi: Metro A"), 20_000, "la campanella accesa")
+            // la chiusura di adesso in cima, prima delle fermate
+            aspetta(By.res("avvisi-roma"), 20_000, "la Metro A ferma in cima alla linea")
             attendi(4_000)
             schermata("52-avvisi-campanella")
             // le stazioni della tratta ferma, segnate nel percorso, e l'ultimo mese della linea
             scorriFinoA(By.res("fermata-sospesa"))
             aspetta(By.res("fermata-sospesa"), 15_000, "le stazioni sulla tratta ferma")
-            telefono.findObject(By.res("storico"))?.let { it.click(); attendi(1_000) }
             schermata("52b-fermate-sospese")
-            scorriFinoA(By.res("campanella-linea"))
+            scorriFinoA(By.res("storico"))
+            telefono.findObject(By.res("storico"))?.let { it.click(); attendi(1_000); schermata("52c-storico") }
             tocca(By.res("campanella-linea"))
             aspetta(By.desc("Avvisi spenti: Metro A"), 10_000, "la campanella spenta")
             assertEquals(false, Archivio.sceltaAvvisi.value.linee["MEA"])

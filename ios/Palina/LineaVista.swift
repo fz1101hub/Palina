@@ -66,6 +66,8 @@ struct LineaVista: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 List {
+                    // la linea ferma o una stazione chiusa adesso: prima di tutto
+                    SezioneAvvisi(avvisi: avvisi.filter { $0.ferma })
                     // di solito a quest'ora: quante corse in orario e il ritardo medio
                     if let affidabilita {
                         VStack(alignment: .leading, spacing: 2) {
@@ -83,8 +85,8 @@ struct LineaVista: View {
                         }
                         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                     }
-                    // gli avvisi di Roma Mobilita' dopo il percorso, che resta in cima
-                    SezioneAvvisi(avvisi: avvisi)
+                    // gli altri avvisi di Roma Mobilita' dopo il percorso, che resta in cima
+                    SezioneAvvisi(avvisi: avvisi.filter { !$0.ferma })
                 }
                 .listStyle(.plain)
                 .frame(maxHeight: .infinity)
