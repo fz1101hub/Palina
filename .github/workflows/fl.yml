@@ -1,0 +1,81 @@
+name: Stazioni delle FL
+
+# Le stazioni che fanno riconoscere le FL (LineeFL.kt) controllate con le corse
+# vere dei regionali di Trenitalia su Transitous (strumenti/stazioni_fl.py).
+# Ogni settimana: se un nome degli elenchi non si trova piu' nelle corse, o una
+# corsa ha stazioni di due FL, il controllo fallisce e GitHub lo segnala. Il
+# rapporto va nel ramo "fl-esito" (fl-rapporto.txt).
+# C'e' anche la prova di "Evita una fermata": Transitous con una fermata "via"
+# dove si deve scendere (viaMinimumStay=1).
+on:
+  push:
+    branches: [ios, main]
+    paths:
+      - "strumenti/stazioni_fl.py"
+      - "motore/src/commonMain/kotlin/it/palinaroma/dati/LineeFL.kt"
+      - ".github/workflows/fl.yml"
+  schedule:
+    - cron: "41 4 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fl-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Controlla le stazioni delle FL con Transitous
+        id: controllo
+        run: |
+          mkdir -p /tmp/esito
+          set +e
+          python3 strumenti/stazioni_fl.py /tmp/esito
+          echo "codice=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Prova di «Evita una fermata» (via con sosta)
+        continue-on-error: true
+        run: |
+          set -u
+          A="PalinaRoma (+https://github.com/${{ github.repository }})"
+          # da Termini a via Veneto: la Metro A fino a Barberini; poi scendendo alla fermata prima
+          P="fromPlace=41.9010,12.5011&toPlace=41.9060,12.4890&numItineraries=5&language=it"
+          curl -s -m 30 -A "$A" "https://api.transitous.org/api/v5/plan?$P" -o /tmp/esito/via-normale.json
+          via=$(jq -r '[.itineraries[].legs[] | select(.mode == "SUBWAY") | (.intermediateStops // [])[-1].stopId // empty][0] // empty' /tmp/esito/via-normale.json)
+          echo "fermata accanto: $via" | tee /tmp/esito/via-riassunto.txt
+          if [ -n "$via" ]; then
+            curl -s -m 30 -A "$A" "https://api.transitous.org/api/v5/plan?$P&via=$via&viaMinimumStay=1" -o /tmp/esito/via-sosta.json -w "codice %{http_code}\n" | tee -a /tmp/esito/via-riassunto.txt
+          fi
+          for f in via-normale via-sosta; do
+            [ -f /tmp/esito/$f.json ] || continue
+            echo "== $f" >> /tmp/esito/via-riassunto.txt
+            jq -r '.itineraries[]? | [.legs[] | "\(.mode) \(.routeShortName // "") \(.from.name) → \(.to.name)"] | join(" | ")' /tmp/esito/$f.json >> /tmp/esito/via-riassunto.txt
+          done
+          cat /tmp/esito/via-riassunto.txt
+
+      - name: Salva il rapporto nel ramo fl-esito
+        if: always()
+        run: |
+          cd /tmp/esito
+          echo "${GITHUB_SHA}" > commit.txt
+          git init -q -b fl-esito
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Stazioni delle FL ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fl-esito
+
+      - name: Esito
+        if: steps.controllo.outputs.codice != '0'
+        run: |
+          echo "::error::Le stazioni delle FL sono da controllare: fl-rapporto.txt nel ramo fl-esito"
+          exit 1
