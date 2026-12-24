@@ -1,79 +1,30 @@
 #!/usr/bin/env python3
 """
-Sonda dei dati (lanciata dal workflow "Sonda dei dati"): cosa offrono le fonti.
-- affollamento: i campi occupancy_status / occupancy_percentage nel feed dei
-  mezzi di Roma Mobilita' (e nel feed delle corse, per fermata);
-- percorsi senza gradini: Transitous /v5/plan con pedestrianProfile=WHEELCHAIR.
+Sonda degli avvisi di Roma Mobilita' (lanciata dal workflow "Sonda dei dati"):
+come sono fatti davvero gli avvisi del feed (effetto, causa, linee, fermate,
+titolo), per decidere quali vogliono dire "linea sospesa" o "fermata chiusa".
 """
 import collections
-import json
+import datetime
 import urllib.request
 
 from google.transit import gtfs_realtime_pb2 as g
 
 AGENTE = {"User-Agent": "PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"}
-MEZZI = "https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb"
-CORSE = "https://romamobilita.it/sites/default/files/rome_rtgtfs_trip_updates_feed.pb"
-TRANSITOUS = "https://api.transitous.org/api/v5/plan"
+AVVISI = "https://romamobilita.it/sites/default/files/rome_rtgtfs_service_alerts_feed.pb"
 
-
-def leggi(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=AGENTE), timeout=60) as r:
-        return r.read()
-
-
-def affollamento():
-    f = g.FeedMessage()
-    f.ParseFromString(leggi(MEZZI))
-    stati = collections.Counter()
-    percentuali = 0
-    linee = collections.Counter()
-    for e in f.entity:
-        if not e.HasField("vehicle"):
-            continue
-        v = e.vehicle
-        if v.HasField("occupancy_status"):
-            stati[g.VehiclePosition.OccupancyStatus.Name(v.occupancy_status)] += 1
-            linee[v.trip.route_id] += 1
-        if v.HasField("occupancy_percentage"):
-            percentuali += 1
-        # anche per vagone
-        for c in v.multi_carriage_details:
-            if c.HasField("occupancy_status"):
-                stati["vagone:" + g.VehiclePosition.OccupancyStatus.Name(c.occupancy_status)] += 1
-    print("MEZZI: %d entita', con affollamento: %s, con percentuale: %d" % (len(f.entity), dict(stati), percentuali))
-    print("  linee con affollamento (prime 20):", linee.most_common(20))
-    f2 = g.FeedMessage()
-    f2.ParseFromString(leggi(CORSE))
-    per_fermata = 0
-    for e in f2.entity:
-        if e.HasField("trip_update"):
-            for s in e.trip_update.stop_time_update:
-                if s.HasField("departure_occupancy_status"):
-                    per_fermata += 1
-    print("CORSE: %d entita', fermate con departure_occupancy_status: %d" % (len(f2.entity), per_fermata))
-
-
-def accessibile():
-    for profilo in ("FOOT", "WHEELCHAIR"):
-        url = (TRANSITOUS + "?fromPlace=41.9009,12.5016&toPlace=41.8986,12.4769&numItineraries=3"
-               "&pedestrianProfile=" + profilo)
-        try:
-            j = json.loads(leggi(url))
-            its = j.get("itineraries", [])
-            print("TRANSITOUS %s: %d itinerari; durate %s; chiavi %s" % (
-                profilo, len(its), [i.get("duration") for i in its], sorted(j.keys())[:8]))
-            if its:
-                gambe = its[0].get("legs", [])
-                print("  prima gamba:", {k: gambe[0].get(k) for k in ("mode", "routeShortName", "from", "wheelchairAccessible")} if gambe else None)
-                print("  chiavi di una gamba:", sorted(gambe[1].keys()) if len(gambe) > 1 else None)
-        except Exception as e:  # noqa: BLE001
-            print("TRANSITOUS %s: errore %s" % (profilo, e))
-
-
-if __name__ == "__main__":
-    for prova in (affollamento, accessibile):
-        try:
-            prova()
-        except Exception as e:  # noqa: BLE001
-            print(prova.__name__, "errore:", e)
+f = g.FeedMessage()
+with urllib.request.urlopen(urllib.request.Request(AVVISI, headers=AGENTE), timeout=60) as r:
+    f.ParseFromString(r.read())
+print("avvisi:", len(f.entity))
+A = g.Alert
+print("effetti:", collections.Counter(A.Effect.Name(e.alert.effect) for e in f.entity))
+print("cause:", collections.Counter(A.Cause.Name(e.alert.cause) for e in f.entity))
+for e in f.entity:
+    a = e.alert
+    linee = sorted({x.route_id for x in a.informed_entity if x.route_id})
+    fermate = sorted({x.stop_id for x in a.informed_entity if x.stop_id})
+    per = [(datetime.datetime.fromtimestamp(p.start).strftime("%d/%m %H:%M") if p.start else "-", datetime.datetime.fromtimestamp(p.end).strftime("%d/%m %H:%M") if p.end else "-") for p in a.active_period][:2]
+    t = a.header_text.translation[0].text if a.header_text.translation else ""
+    d = a.description_text.translation[0].text if a.description_text.translation else ""
+    print("AVV", A.Effect.Name(a.effect), A.Cause.Name(a.cause), "L", linee[:6], len(linee), "F", fermate[:4], len(fermate), per, "|", t.replace("\n", " ")[:200], "||", d.replace("\n", " ")[:260])
