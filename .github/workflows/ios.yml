@@ -378,14 +378,23 @@ jobs:
           # lo step fallisce solo se l'app si e' fermata
           ! ls /tmp/esito/arresti/* > /dev/null 2>&1
 
-      # l'app da installare usa il motore ottimizzato; se non si riesce in tempo, quello delle prove
+      # l'app da installare usa il motore ottimizzato; se non si riesce in tempo, quello delle prove.
+      # Solo per i dispositivi veri (circa 7 minuti per ogni processore): i simulatori qui non servono
       - name: Motore ottimizzato per l'IPA (XCFramework di rilascio)
         id: rilascio
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 40
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --console=plain :motore:assembleMotoreReleaseXCFramework 2>&1 | tee /tmp/esito/motore-rilascio.log
+          ./gradlew --no-daemon --console=plain :motore:linkReleaseFrameworkIosArm64 \
+            :motore:assembleReleaseWatchosFatFrameworkForMotoreXCFramework 2>&1 | tee /tmp/esito/motore-rilascio.log
+          iphone=motore/build/bin/iosArm64/releaseFramework/Motore.framework
+          orologio=$(find motore/build -type d -path "*atframework*elease*atchos*" -name Motore.framework | head -1)
+          echo "iphone: $iphone, orologio: $orologio" | tee -a /tmp/esito/motore-rilascio.log
+          rm -rf motore/build/XCFrameworks/release
+          xcodebuild -create-xcframework -framework "$iphone" -framework "$orologio" \
+            -output motore/build/XCFrameworks/release/Motore.xcframework 2>&1 | tee -a /tmp/esito/motore-rilascio.log
+          lipo -info "$orologio/Motore" | tee -a /tmp/esito/motore-rilascio.log
           test -d motore/build/XCFrameworks/release/Motore.xcframework
 
       - name: IPA non firmato (per AltStore o Sideloadly)
