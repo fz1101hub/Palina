@@ -31,15 +31,18 @@ def leggi(url, massimo=3_000_000):
         print("===", url, "ERRORE", e)
         return ""
 
-def senza(h):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
 
-
+# gli indirizzi esatti dell'app (Infomobilita.kt)
 API = BASE + "/wp-json/wp/v2/"
-CAMPI = "id,date_gmt,modified_gmt,link,title,content,categories"
-print("PRIMO PIANO")
-for tipo, quanti in (("primo-piano", 14), ("infomobilita", 14)):
-    t = leggi(API + tipo + "?search=sciopero&per_page=" + str(quanti) + "&_fields=" + CAMPI)
-    for v in json.loads(t):
-        print("SCI", tipo, json.dumps([v["id"], v["date_gmt"], v["modified_gmt"], v["link"], v["title"]["rendered"], v.get("categories"), v["content"]["rendered"][:2600]], ensure_ascii=False))
-print("GREZZO", leggi(API + "infomobilita?per_page=30&orderby=modified&_fields=" + CAMPI))
+CAMPI = "&_fields=id,date_gmt,modified_gmt,link,title,content,categories"
+import base64  # noqa: E402
+import zlib  # noqa: E402
+for nome, url in (
+    ("ULTIME", API + "infomobilita?per_page=25&orderby=modified" + CAMPI),
+    ("INCORSO", API + "infomobilita?categories=2258,2257&categories_exclude=2656&per_page=100&orderby=modified" + CAMPI),
+    ("SCIOPERI", API + "primo-piano?search=sciopero&per_page=5&orderby=modified" + CAMPI),
+):
+    t = leggi(url)
+    b = base64.b64encode(zlib.compress(t.encode())).decode()
+    for k in range(0, len(b), 4000):
+        print("B64", nome, b[k:k + 4000])
