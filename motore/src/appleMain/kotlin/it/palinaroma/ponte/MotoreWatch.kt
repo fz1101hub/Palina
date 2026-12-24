@@ -34,12 +34,13 @@ class MotorePerWatch(private val orario: Orario) {
         richiesta: String,
         nomi: Map<String, String>,
         abitudini: String?,
+        conAvvisi: Set<String>,
     ): String = withContext(Dispatchers.Main) {
         val seguite = RichiestaOrologio.leggi(richiesta.encodeToByteArray())
         val posizione = if (conPosizione) Punto(lat, lon) else null
         CodificaOrologio.scrivi(
             calcolaTabelloneOrologio(
-                orario, preferiti, fissate, posizione, adessoMs(), seguite, nomi = nomi, abitudini = CodificaAbitudini.leggi(abitudini),
+                orario, preferiti, fissate, posizione, adessoMs(), seguite, nomi = nomi, abitudini = CodificaAbitudini.leggi(abitudini), conAvvisi = conAvvisi,
             ),
         )
     }

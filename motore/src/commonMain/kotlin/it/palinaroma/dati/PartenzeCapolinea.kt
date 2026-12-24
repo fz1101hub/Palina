@@ -97,7 +97,8 @@ suspend fun partenzeDalCapolinea(
     val (linea, percorso, percorsi) = withContext(dispatcherDati) {
         Triple(orario.linea(lineaId), orario.fermateDelPercorso(lineaId, direzione), orario.percorsi(lineaId))
     }
-    val nome = linea?.let { nomeLinea(it.nome, it.descrizione, modoDaTipo(it.tipo)) } ?: lineaId
+    val nome = if (lineaId in LineeFerro.TUTTE) nomeLineaPerTe(lineaId, null)
+    else linea?.let { nomeLinea(it.nome, it.descrizione, modoDaTipo(it.tipo)) } ?: lineaId
     val titolo = TestiPartenze.PARTENZE + " · " + nome
     val inizio = inizioGiornata(adessoMs, domani)
     // fino alle 3 del giorno dopo: con l'ora legale il giorno ha 23 o 25 ore

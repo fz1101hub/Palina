@@ -27,6 +27,11 @@ struct LineaVista: View {
     @State private var giro = 0
     @State private var avvisi: [SchedaAvviso] = []
     @State private var affidabilita: AffidabilitaLinea?
+    /** Le fermate dove adesso non ferma, con la piu' vicina buona (id -> testo). */
+    @State private var sospese: [String: String] = [:]
+    /** Metro, ferrovie e tram: quante volte si sono fermati nell'ultimo mese. */
+    @State private var storico: StoricoLinea?
+    @State private var storicoAperto = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -70,10 +75,11 @@ struct LineaVista: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("affidabilita")
                     }
+                    if let storico { rigaStorico(storico) }
                     ForEach(Array(fermate.enumerated()), id: \.offset) { i, f in
                         NavigationLink(value: Destinazione.fermata(f.id)) {
                             RigaPercorso(nome: f.nome, prima: i == 0, ultima: i == fermate.count - 1,
-                                         attesa: f.id == richiesta.fermata, colore: Color(argb: motore.colore))
+                                         attesa: f.id == richiesta.fermata, colore: Color(argb: motore.colore), sospesa: sospese[f.id])
                         }
                         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                     }
@@ -86,7 +92,7 @@ struct LineaVista: View {
                 ProgressView().frame(maxHeight: .infinity)
             }
         }
-        .navigationTitle(motore.map { tx("Linea {0}", $0.nome) } ?? tx("Linea"))
+        .navigationTitle(motore.map { InfomobilitaKt.titoloLinea(id: $0.lineaId, nome: $0.nome) } ?? tx("Linea"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             // la campanella: piena se arrivano gli avvisi di questa linea
@@ -128,8 +134,43 @@ struct LineaVista: View {
         }
         .onChange(of: scelteAvvisi.scelta) { aggiornaCampanella() }
         .task(id: giro) { await seguiVetture() }
+        .task(id: "\(archivio.versione)-\(motore?.direzione ?? -1)") { await leggiSospese() }
+        .task { storico = try? await StoricoMetroKt.storicoPerLinea(lineaId: richiesta.lineaId, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) }
         .task { avvisi = (try? await AvvisiServizioKt.avvisiPerLinea(lineaId: richiesta.lineaId)) ?? [] }
         .task { affidabilita = try? await AffidabilitaKt.affidabilitaLinea(lineaId: richiesta.lineaId, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) }
+    }
+
+    private func leggiSospese() async {
+        guard let orario = archivio.orario, let motore else { return }
+        let elenco = (try? await FermateSospeseKt.fermateSospese(
+            orario: orario, lineaId: richiesta.lineaId, direzione: motore.direzione, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)
+        )) ?? []
+        sospese = Dictionary(elenco.map { ($0.fermataId, $0.testo) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    /** "Ultimi 30 giorni: 2 interruzioni, 6 stazioni chiuse": toccandola si vedono una per una. */
+    @ViewBuilder
+    private func rigaStorico(_ s: StoricoLinea) -> some View {
+        if s.stop.isEmpty {
+            Text(s.testo).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("storico")
+        } else {
+            elencoStorico(s)
+        }
+    }
+
+    private func elencoStorico(_ s: StoricoLinea) -> some View {
+        DisclosureGroup(isExpanded: $storicoAperto) {
+            ForEach(Array(s.stop.prefix(20).enumerated()), id: \.offset) { _, v in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(v.titolo).font(.footnote)
+                    Text(v.sotto).font(.caption2).foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        } label: {
+            Text(s.testo).font(.footnote)
+        }
+        .accessibilityIdentifier("storico")
     }
 
     private func aggiornaCampanella() {
@@ -333,6 +374,8 @@ struct RigaPercorso: View {
     let ultima: Bool
     let attesa: Bool
     let colore: Color
+    /** "Saltata · la più vicina: Argentina, 180 m", se adesso non ferma. */
+    var sospesa: String? = nil
 
     var body: some View {
         HStack(spacing: 12) {
@@ -347,9 +390,14 @@ struct RigaPercorso: View {
                     .frame(width: 14, height: 14)
             }
             .frame(width: 20, height: 48)
-            Text(nome)
-                .font(prima || ultima || attesa ? .body.bold() : .body)
-                .lineLimit(2)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(nome)
+                    .font(prima || ultima || attesa ? .body.bold() : .body)
+                    .strikethrough(sospesa != nil)
+                    .foregroundStyle(sospesa == nil ? Color.primary : Color.secondary)
+                    .lineLimit(2)
+                if let sospesa { Text(sospesa).font(.caption).foregroundStyle(Tavolozza.accento) }
+            }
         }
     }
 }

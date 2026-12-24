@@ -443,11 +443,11 @@ object Archivio {
     }
 
     /** Le tue linee e fermate, per gli avvisi (legge il database: fuori dal thread dell'interfaccia). */
-    fun leMieLinee(): LeTueLinee {
-        // le partenze dei tragitti salvati: in memoria, o quelle salvate per i widget
-        val calcolate = partenze.value.values.toList().ifEmpty { CodificaWidget.leggi(datiWidget())?.partenze?.values?.toList().orEmpty() }
-        return leTueLinee(orario.value, preferiti.value, fissate.value, calcolate, promemoria.value)
-    }
+    fun leMieLinee(): LeTueLinee =
+        leTueLinee(orario.value, preferiti.value, fissate.value, partenzeNote().values.toList(), promemoria.value)
+
+    /** Le ultime partenze dei tragitti salvati: in memoria, o quelle salvate per i widget. */
+    fun partenzeNote(): Map<String, PartenzeTragitto> = partenze.value.ifEmpty { CodificaWidget.leggi(datiWidget())?.partenze.orEmpty() }
 
     /** Le linee e le fermate di cui arrivano gli avvisi, con le scelte di adesso. */
     fun lineeConAvvisiAdesso(): LeTueLinee =
@@ -500,7 +500,14 @@ object Archivio {
     /** "Evita una linea" nei tragitti, o "Usa di nuovo" se e' gia' evitata. */
     fun evitaLinea(linea: LineaEvitata) {
         val adesso = System.currentTimeMillis()
-        val nuove = cambiaLineaEvitata(lineeEvitateAttive(_lineeEvitate.value, adesso), linea, adesso)
+        impostaLineeEvitate(cambiaLineaEvitata(lineeEvitateAttive(_lineeEvitate.value, adesso), linea, adesso))
+    }
+
+    /** Il piano B: i tragitti senza la linea ferma, per tre ore. */
+    fun applicaPianoB(evitate: List<LineaEvitata>) =
+        impostaLineeEvitate(conPianoB(_lineeEvitate.value, evitate, System.currentTimeMillis()))
+
+    private fun impostaLineeEvitate(nuove: List<LineaEvitata>) {
         _lineeEvitate.value = nuove
         OpzioniTragitti.lineeEvitate = nuove
         impostazioni.edit().putString("tragitti_linee_evitate", CodificaLineeEvitate.scrivi(nuove)).apply()

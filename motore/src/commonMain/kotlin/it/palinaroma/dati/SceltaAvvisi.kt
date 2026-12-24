@@ -1,10 +1,26 @@
 package it.palinaroma.dati
 
+import kotlinx.datetime.isoDayNumber
+
 /*
  * Di cosa avvisare, scelto nelle Impostazioni e con la campanella sulla
  * schermata di una linea. Valgono su questo dispositivo: su un altro si
  * sceglie di nuovo, cosi' lo stesso avviso non suona dappertutto.
  */
+
+/** Un pezzo della giornata, in minuti dalla mezzanotte; se finisce prima di cominciare passa la mezzanotte. */
+data class FasciaAvvisi(val inizio: Int, val fine: Int) {
+    operator fun contains(minuti: Int): Boolean = if (inizio <= fine) minuti in inizio until fine else minuti >= inizio || minuti < fine
+}
+
+/** Quando far arrivare gli avvisi: i giorni (1 = lunedi') e una o due fasce ("andata" e "ritorno"). */
+data class OrariAvvisi(
+    val giorni: Set<Int> = setOf(1, 2, 3, 4, 5),
+    val fasce: List<FasciaAvvisi> = listOf(FasciaAvvisi(7 * 60, 9 * 60 + 30), FasciaAvvisi(17 * 60, 19 * 60 + 30)),
+) {
+    /** Nessun giorno, o fasce che finiscono quando cominciano: non arriverebbe niente. */
+    val vuoti: Boolean get() = giorni.isEmpty() || fasce.all { it.inizio == it.fine }
+}
 
 data class SceltaAvvisi(
     /** Le linee fissate, dei tragitti salvati e dei promemoria, e le fermate preferite. */
@@ -15,16 +31,32 @@ data class SceltaAvvisi(
     val metro: Boolean = false,
     /** Gli scioperi, la sera prima. */
     val scioperi: Boolean = true,
+    /** Cortei, lavori e deviazioni annunciati per il giorno dopo sulle linee scelte, la sera prima. */
+    val domani: Boolean = true,
+    /** Solo in certi orari ([orari]): fuori, le chiusure e le deviazioni aspettano. */
+    val soloOrari: Boolean = false,
+    val orari: OrariAvvisi = OrariAvvisi(),
     /** La campanella di una linea: accesa (sempre) o spenta (mai), qualunque cosa dicano le altre scelte. */
     val linee: Map<String, Boolean> = emptyMap(),
 ) {
     /** C'e' qualcosa da controllare in sottofondo. */
     val attiva: Boolean get() = tue || frequenti || metro || scioperi || linee.values.any { it }
+
+    /** Adesso si puo' avvisare (gli scioperi e gli avvisi per domani arrivano comunque la sera prima). */
+    fun inOrario(ms: Long): Boolean {
+        if (!soloOrari) return true
+        val minuti = minutiDelGiornoARoma(ms)
+        val oggi = giornoARoma(ms).dayOfWeek.isoDayNumber
+        // dopo mezzanotte vale la fascia cominciata la sera prima
+        return orari.fasce.any { f -> minuti in f && (if (f.inizio > f.fine && minuti < f.fine) (oggi + 5) % 7 + 1 else oggi) in orari.giorni }
+    }
 }
 
 object CodificaSceltaAvvisi {
     fun scrivi(s: SceltaAvvisi): String = ScriviJson.testo(
-        mapOf("tue" to s.tue, "frequenti" to s.frequenti, "metro" to s.metro, "scioperi" to s.scioperi, "linee" to s.linee),
+        mapOf("tue" to s.tue, "frequenti" to s.frequenti, "metro" to s.metro, "scioperi" to s.scioperi, "domani" to s.domani, "linee" to s.linee,
+            "soloOrari" to s.soloOrari, "giorni" to s.orari.giorni.sorted(), "fasce" to s.orari.fasce.map { listOf(it.inizio, it.fine) },
+        ),
     )
 
     /**
@@ -39,6 +71,15 @@ object CodificaSceltaAvvisi {
             frequenti = vero("frequenti", avvisiLinee),
             metro = vero("metro", false),
             scioperi = vero("scioperi", avvisiLinee),
+            domani = vero("domani", avvisiLinee),
+            soloOrari = vero("soloOrari", false),
+            orari = OrariAvvisi(
+                giorni = (m["giorni"] as? List<*>)?.mapNotNull { (it as? Number)?.toInt() }?.filter { it in 1..7 }?.toSet() ?: OrariAvvisi().giorni,
+                fasce = (m["fasce"] as? List<*>)?.mapNotNull { f ->
+                    val (a, b) = (f as? List<*>)?.mapNotNull { (it as? Number)?.toInt() }?.takeIf { it.size == 2 } ?: return@mapNotNull null
+                    FasciaAvvisi(a.coerceIn(0, 1439), b.coerceIn(0, 1439))
+                }?.takeIf { it.isNotEmpty() } ?: OrariAvvisi().fasce,
+            ),
             linee = m["linee"].comeOggetto().mapNotNull { (id, v) -> (v as? Boolean)?.let { id to it } }.toMap(),
         )
     }
@@ -62,13 +103,44 @@ fun vociAvvisi(s: SceltaAvvisi): List<VoceAvvisi> = listOf(
         tx("Linee interrotte e stazioni chiuse di Metro A, B, B1 e C, Metromare, Roma Nord, Termini-Centocelle e FL, anche se non le usi; e quando il servizio riprende."), s.metro,
     ),
     VoceAvvisi("scioperi", tx("Scioperi"), tx("La sera prima, con le fasce garantite."), s.scioperi),
+    VoceAvvisi(
+        "domani", tx("Avvisi per domani"),
+        tx("La sera prima: cortei, lavori e deviazioni già annunciati per il giorno dopo sulle linee scelte qui sopra."), s.domani,
+    ),
 )
+
+/** L'interruttore degli orari, sotto gli altri. */
+fun voceOrariAvvisi(s: SceltaAvvisi): VoceAvvisi = VoceAvvisi(
+    "orari", tx("Solo in certi orari"),
+    if (s.soloOrari && s.orari.vuoti) {
+        tx("Così non arriva nessun avviso: scegli almeno un giorno e una fascia.")
+    } else if (s.soloOrari) {
+        tx("Fuori orario gli avvisi aspettano: se all'inizio della fascia la linea è ancora ferma, lo sai allora. Scioperi e avvisi per domani arrivano comunque la sera prima.")
+    } else {
+        tx("Per esempio nei giorni feriali, quando vai al lavoro e quando torni.")
+    },
+    s.soloOrari,
+)
+
+/** "Andata", "Ritorno": le due fasce. */
+fun nomeFasciaAvvisi(indice: Int): String = if (indice == 0) tx("Andata") else tx("Ritorno")
+
+fun SceltaAvvisi.conGiorno(giorno: Int, acceso: Boolean): SceltaAvvisi =
+    copy(orari = orari.copy(giorni = if (acceso) orari.giorni + giorno else orari.giorni - giorno))
+
+fun SceltaAvvisi.conFascia(indice: Int, inizio: Int, fine: Int): SceltaAvvisi =
+    copy(orari = orari.copy(fasce = orari.fasce.mapIndexed { i, f -> if (i == indice) FasciaAvvisi(inizio, fine) else f }))
+
+/** I giorni scelti, come elenco (iPhone). */
+fun giorniAvvisi(s: SceltaAvvisi): List<Int> = s.orari.giorni.sorted()
 
 fun SceltaAvvisi.conVoce(chiave: String, accesa: Boolean): SceltaAvvisi = when (chiave) {
     "tue" -> copy(tue = accesa)
     "frequenti" -> copy(frequenti = accesa)
     "metro" -> copy(metro = accesa)
     "scioperi" -> copy(scioperi = accesa)
+    "domani" -> copy(domani = accesa)
+    "orari" -> copy(soloOrari = accesa)
     else -> this
 }
 

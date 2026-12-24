@@ -376,7 +376,9 @@ suspend fun avvisiPerFermata(orario: Orario, fermataId: String): List<SchedaAvvi
             avvisiAccessibilita(nomi.flatMap { statiDellaStazione(stati, it, metro) }.distinct())
         }
         val avvisi = AvvisiRoma.tutti()
-        accessibilita + if (avvisi.isEmpty()) emptyList() else avvisiDellaFermata(avvisi, membri, linee, adessoMs() / 1000)
+        // qui la linea non ferma: dove salire, prima di tutto
+        val sospesa = avvisiFermataSospesa(orario, membri, adessoMs() / 1000)
+        sospesa + accessibilita + if (avvisi.isEmpty()) emptyList() else avvisiDellaFermata(avvisi, membri, linee, adessoMs() / 1000)
     }
 }
 

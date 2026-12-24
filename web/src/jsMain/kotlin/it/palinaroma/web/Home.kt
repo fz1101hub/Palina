@@ -7,6 +7,7 @@ import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.oraARoma
 import it.palinaroma.dati.titoloAbituale
 import it.palinaroma.dati.titoloSeiVicino
+import it.palinaroma.dati.titoloLinea
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
 import kotlinx.browser.window
@@ -158,7 +159,7 @@ fun mostraHome() {
                             linee.forEach { l ->
                                 dentro("a") {
                                     setAttribute("href", indirizzoLinea(l.lineaId, 0))
-                                    setAttribute("aria-label", tx("Linea {0}", l.nome))
+                                    setAttribute("aria-label", titoloLinea(l.lineaId, l.nome))
                                     appendChild(bollino(l.nome, l.colore))
                                 }
                             }

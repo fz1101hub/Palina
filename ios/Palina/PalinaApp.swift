@@ -308,6 +308,11 @@ struct Principale: View {
             navigazione.percorso = [.cercaPalina]
         } else if cosa == "tragitto" {
             navigazione.percorso = [.tragitti]
+        } else if let piano = PianoBKt.leggiPianoB(testo: cosa) {
+            // dalla notifica della metro ferma: il tragitto salvato, gia' senza quella linea
+            await aspetta { tragitti.motore != nil }
+            if let t = salvati.elenco.first(where: { $0.id == piano.tragittoId }) { tragitti.pianoB(t, evitate: piano.evitate) }
+            navigazione.percorso = [.tragitti]
         } else if cosa.hasPrefix("tragitto:") {
             let id = String(cosa.dropFirst("tragitto:".count))
             // ad app chiusa il motore dei tragitti si prepara dopo l'orario: la scelta va fatta dopo

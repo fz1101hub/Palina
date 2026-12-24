@@ -4,6 +4,7 @@ import it.palinaroma.dati.MotoreLinea
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.StatoLinea
 import it.palinaroma.dati.TestiPartenze
+import it.palinaroma.dati.titoloLinea
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.txn
 import kotlinx.browser.document
@@ -30,7 +31,7 @@ fun mostraLinea(lineaId: String, direzioneIniziale: Int, fermataId: String?) {
         App.radice.sostituisci(testata, el("p", "nota", tx("Linea non trovata.")))
         return
     }
-    document.title = tx("Linea {0}", motore.nome) + " · Palina Roma"
+    document.title = titoloLinea(motore.lineaId, motore.nome) + " · Palina Roma"
     val capo = el("section", "intestazione")
     val direzioni = el("div", "scelte")
     val riquadro = riquadroMappa()
@@ -84,7 +85,7 @@ fun mostraLinea(lineaId: String, direzioneIniziale: Int, fermataId: String?) {
         capo.sostituisci(
             el("div", "riga-titolo") {
                 appendChild(bollino(motore.nome, motore.colore))
-                dentro("h1", testo = tx("Linea {0}", motore.nome))
+                dentro("h1", testo = titoloLinea(motore.lineaId, motore.nome))
             },
             el("div", "sotto", motore.sottotitolo()),
             // l'orario di tutte le partenze dal capolinea, ora per ora

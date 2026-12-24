@@ -33,15 +33,25 @@ private fun conErrore(messaggio: String) = EsitoRicercaTragitti(emptyList(), nul
  * [partenza] null vuol dire che la posizione non c'e'). [istante] null =
  * adesso; [arrivaEntro] = l'istante e' l'arrivo.
  */
-/** [orario]: per le alternative alle linee evitate con altre linee dello stesso tipo (vedi AlternativeLinee.kt). */
-suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arrivaEntro: Boolean, orario: Orario? = null): EsitoRicercaTragitti {
+/**
+ * [orario]: per le alternative alle linee evitate con altre linee dello stesso tipo (vedi
+ * AlternativeLinee.kt). [evitateInPiu]: solo per questa ricerca, oltre a quelle scelte (il piano B).
+ */
+suspend fun cercaTragitti(
+    partenza: Luogo?,
+    arrivo: Luogo?,
+    istante: Long?,
+    arrivaEntro: Boolean,
+    orario: Orario? = null,
+    evitateInPiu: List<LineaEvitata> = emptyList(),
+): EsitoRicercaTragitti {
     if (partenza == null || arrivo == null || !partenza.haCoordinate || !arrivo.haCoordinate) {
         return conErrore(tx("Non riesco a leggere la tua posizione: attiva la localizzazione e riprova."))
     }
     if (distanzaMetri(partenza.lat, partenza.lon, arrivo.lat, arrivo.lon) < 40) {
         return conErrore(tx("Partenza e arrivo sono nello stesso punto."))
     }
-    val evitate = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs())
+    val evitate = (lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs()) + evitateInPiu).distinctBy { it.chiave }
     return try {
         if (evitate.isEmpty()) {
             val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null)

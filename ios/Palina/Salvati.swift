@@ -133,6 +133,14 @@ final class DatiWidgetIphone {
         self.salvati = salvati
     }
 
+    /** I tragitti salvati, anche quando e' l'Apple Watch a far partire l'app in sottofondo. */
+    func salvatiPerOrologio() -> Salvati {
+        if let salvati { return salvati }
+        let nuovi = Salvati()
+        salvati = nuovi
+        return nuovi
+    }
+
     /** Ricalcola (non piu' di una volta al minuto, se non [forza]). */
     func chiedi(forza: Bool) {
         Task { await calcola(forza: forza) }

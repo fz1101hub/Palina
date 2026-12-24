@@ -30,6 +30,8 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
@@ -114,5 +116,6 @@ suspend fun tabelloneOrologio(
         seguite,
         nomi = Archivio.nomi.value,
         abitudini = Archivio.abitudini.value,
+        conAvvisi = withContext(Dispatchers.IO) { Archivio.lineeConAvvisiAdesso().linee },
     )
 }

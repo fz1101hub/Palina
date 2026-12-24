@@ -24,6 +24,7 @@ import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.NotificaAvviso
 import it.palinaroma.dati.NotificaPromemoria
 import it.palinaroma.dati.SceltaAvvisi
+import it.palinaroma.dati.conPianiB
 import it.palinaroma.dati.controllaAvvisi
 import it.palinaroma.dati.lineeConAvvisi
 import it.palinaroma.dati.lineeFrequenti
@@ -341,12 +342,18 @@ object AvvisiLinee {
             Archivio.salvaAvvisiVisti(esito.visti)
             if (esito.completo) Archivio.avvisiFeedMs = System.currentTimeMillis()
             esito.notifiche.forEach { mostra(context, it) }
+            // la metro di un tragitto salvato e' ferma: poco dopo, nella stessa notifica (senza
+            // suonare di nuovo), anche come andarci lo stesso
+            val conPiani = withContext(Dispatchers.IO) {
+                conPianiB(esito.notifiche, Archivio.orario.value, Archivio.salvati.value, Archivio.partenzeNote(), Archivio.posizioneRicordata())
+            }
+            conPiani.filter { it !in esito.notifiche }.forEach { mostra(context, it, aggiornata = true) }
         }
         // per ultimo: riprogrammare un lavoro ferma quello in corso, che puo' essere proprio questo
         programma(context)
     }
 
-    fun mostra(context: Context, n: NotificaAvviso) {
+    fun mostra(context: Context, n: NotificaAvviso, aggiornata: Boolean = false) {
         val apri = PendingIntent.getActivity(
             context, n.id.hashCode(),
             Intent(context, MainActivity::class.java)
@@ -361,6 +368,7 @@ object AvvisiLinee {
             .setStyle(NotificationCompat.BigTextStyle().bigText(n.testo))
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setAutoCancel(true)
+            .setOnlyAlertOnce(aggiornata)
             .setContentIntent(apri)
         runCatching { NotificationManagerCompat.from(context).notify("avvisi", n.id.hashCode(), b.build()) }
     }

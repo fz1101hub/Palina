@@ -26,6 +26,8 @@ struct HomeVista: View {
     @State private var sciopero: Sciopero?
     /** La metro (o la ferrovia, o il tram) che ti interessa ferma adesso, o una sua stazione chiusa. */
     @State private var chiusure: [SchedaAvviso] = []
+    /** Se la linea ferma e' quella di un tragitto salvato: come andarci lo stesso. */
+    @State private var pianiB: [PianoB] = []
     @ObservedObject private var scelteAvvisi = ScelteAvvisi.condivise
     @State private var condivisione: RiquadroCondivisione?
     @State private var daRinominare: TragittoSalvato?
@@ -101,6 +103,17 @@ struct HomeVista: View {
                 chiusure = (try? await AvvisiPerTeKt.chiusureInVista(orario: archivio.orario, attive: attive, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))) ?? []
                 try? await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
             }
+        }
+        .task(id: "\(archivio.versione)-\(chiusure.map(\.id))-\(salvati.elenco.map(\.id))") {
+            // il piano B dei tragitti salvati: ogni 10 minuti
+            while !Task.isCancelled, !salvati.elenco.isEmpty {
+                pianiB = (try? await PianoBKt.pianiBInVista(
+                    orario: archivio.orario, salvati: salvati.elenco, partenze: AvvisiLinee.partenzeNote(salvati),
+                    posizione: AvvisiLinee.qui(), adessoMs: Int64(Date().timeIntervalSince1970 * 1000)
+                )) ?? []
+                try? await Task.sleep(nanoseconds: 10 * 60 * 1_000_000_000)
+            }
+            if salvati.elenco.isEmpty { pianiB = [] }
         }
         .task {
             // gli scioperi: ogni 30 minuti (il feed degli avvisi resta in memoria)
@@ -215,6 +228,23 @@ struct HomeVista: View {
         }
         // la metro ferma o una stazione chiusa, sulle linee di cui vuoi gli avvisi
         SezioneAvvisi(avvisi: chiusure)
+        if !pianiB.isEmpty {
+            Section {
+                ForEach(pianiB, id: \.tragitto.id) { p in
+                    Button {
+                        tragitti.pianoB(p.tragitto, evitate: p.evitate)
+                        navigazione.percorso.append(.tragitti)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(p.titolo).font(.subheadline.bold()).foregroundStyle(Color.primary)
+                            Text(p.dettaglio).font(.subheadline).foregroundStyle(Color.primary)
+                            Text(p.senza).font(.caption).foregroundStyle(Tavolozza.accento)
+                        }
+                    }
+                    .accessibilityIdentifier("piano-b")
+                }
+            }
+        }
         if let sciopero {
             Section { SchedaSciopero(sciopero: sciopero) }
         }

@@ -45,6 +45,70 @@ struct ImpostazioniVista: View {
         Task { await AvvisiLinee.subito(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie) }
     }
 
+    /** "Solo in certi orari": i giorni e le due fasce. */
+    @ViewBuilder
+    private var interruttoreOrari: some View {
+        let scelta = scelteAvvisi.scelta
+        let voce = SceltaAvvisiKt.voceOrariAvvisi(s: scelta)
+        Toggle(isOn: Binding(
+            get: { voce.accesa },
+            set: { scelteAvvisi.imposta(scelteAvvisi.scelta.conVoce(chiave: voce.chiave, accesa: $0)) }
+        )) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(voce.titolo)
+                Text(voce.testo).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .tint(Tavolozza.oro)
+        .accessibilityIdentifier("avvisi-orari")
+        if scelta.soloOrari {
+            let giorni = Set(SceltaAvvisiKt.giorniAvvisi(s: scelta).map { Int(truncating: $0) })
+            HStack(spacing: 6) {
+                ForEach(Array(PromemoriaKt.inizialiGiorni().enumerated()), id: \.offset) { i, lettera in
+                    let scelto = giorni.contains(i + 1)
+                    Button {
+                        scelteAvvisi.imposta(scelteAvvisi.scelta.conGiorno(giorno: Int32(i + 1), acceso: !scelto))
+                    } label: {
+                        Text(lettera).font(.subheadline.bold())
+                            .foregroundStyle(scelto ? Tavolozza.inchiostro : Color.primary)
+                            .frame(maxWidth: .infinity, minHeight: 36)
+                            .background(scelto ? Tavolozza.oro : Color(.tertiarySystemFill), in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(AvvisiPerTeKt.nomeGiornoSettimana(n: Int32(i + 1)))
+                    .accessibilityAddTraits(scelto ? .isSelected : [])
+                }
+            }
+            ForEach(Array(scelta.orari.fasce.enumerated()), id: \.offset) { i, f in
+                HStack {
+                    Text(SceltaAvvisiKt.nomeFasciaAvvisi(indice: Int32(i)))
+                    Spacer()
+                    oraFascia(f.inizio) { scelteAvvisi.imposta(scelteAvvisi.scelta.conFascia(indice: Int32(i), inizio: $0, fine: f.fine)) }
+                    Text("–")
+                    oraFascia(f.fine) { scelteAvvisi.imposta(scelteAvvisi.scelta.conFascia(indice: Int32(i), inizio: f.inizio, fine: $0)) }
+                }
+            }
+        }
+    }
+
+    /** Un'ora della giornata, in minuti dalla mezzanotte (a Roma). */
+    private func oraFascia(_ minuti: Int32, cambia: @escaping (Int32) -> Void) -> some View {
+        DatePicker("", selection: Binding(
+            get: {
+                var parti = Calendar.diRoma.dateComponents([.year, .month, .day], from: Date())
+                parti.hour = Int(minuti) / 60
+                parti.minute = Int(minuti) % 60
+                return Calendar.diRoma.date(from: parti) ?? Date()
+            },
+            set: { data in
+                let parti = Calendar.diRoma.dateComponents([.hour, .minute], from: data)
+                cambia(Int32((parti.hour ?? 0) * 60 + (parti.minute ?? 0)))
+            }
+        ), displayedComponents: .hourAndMinute)
+        .labelsHidden()
+        .environment(\.timeZone, Calendar.diRoma.timeZone)
+    }
+
     private func leggiLineeConAvvisi() {
         lineeConAvvisi = SceltaAvvisiKt.testoLineeConAvvisi(
             s: scelteAvvisi.scelta,
@@ -124,6 +188,7 @@ struct ImpostazioniVista: View {
                     .tint(Tavolozza.oro)
                     .accessibilityIdentifier("avvisi-" + voce.chiave)
                 }
+                interruttoreOrari
                 if scelteAvvisi.scelta.attiva {
                     if let linee = lineeConAvvisi { Text(linee).font(.footnote).foregroundStyle(.secondary) }
                     Text(SceltaAvvisiKt.testoQuandoArrivano(android: false)).font(.footnote).foregroundStyle(.secondary)

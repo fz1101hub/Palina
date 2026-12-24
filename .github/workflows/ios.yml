@@ -310,6 +310,17 @@ jobs:
           sleep 20
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-17-home-tragitti.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
+          # 13b. Il piano B: Termini -> Cipro salvato, la Metro A ferma (notizie finte) e la Home
+          cipro=$(sqlite3 ios/Risorse/orario.db "SELECT id FROM fermate WHERE nome LIKE '%Cipro%(MA)%' OR nome LIKE '%Cipro%Metro%' LIMIT 1")
+          if [ -n "$cipro" ]; then
+            xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.9009,12.5020 -apri "tragitto:$cipro" -provaSalvato YES -lingua it
+            sleep 16
+            xcrun simctl terminate "$dispositivo" it.palinaroma
+            xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.9009,12.5020 -provaAvvisi YES -lingua it
+            sleep 45
+            xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-23-piano-b.png
+            xcrun simctl terminate "$dispositivo" it.palinaroma
+          fi
           # 14. La scorciatoia "Numero della palina"
           xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri palina:1
           sleep 8

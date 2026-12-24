@@ -195,7 +195,7 @@ class PromemoriaEAvvisiTest {
         assertFalse(s.metro)
         val conTutto = s.conVoce("metro", true).conCampanella("64", true).conCampanella("MEB", false)
         assertEquals(conTutto, CodificaSceltaAvvisi.leggi(CodificaSceltaAvvisi.scrivi(conTutto), false))
-        assertEquals(listOf("tue", "frequenti", "metro", "scioperi"), vociAvvisi(conTutto).map { it.chiave })
+        assertEquals(listOf("tue", "frequenti", "metro", "scioperi", "domani"), vociAvvisi(conTutto).map { it.chiave })
 
         val tue = LeTueLinee(setOf("40"), setOf("70078"))
         val attive = lineeConAvvisi(conTutto, tue, setOf("70"))

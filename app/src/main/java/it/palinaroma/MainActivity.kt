@@ -53,6 +53,8 @@ import it.palinaroma.ui.rotta
 import it.palinaroma.ui.SceltaDiscesaSchermo
 import it.palinaroma.avviso.Avvisatore
 import it.palinaroma.sfondo.AvvisiLinee
+import it.palinaroma.dati.PIANO_B
+import it.palinaroma.dati.leggiPianoB
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.posizioneAttuale
 import it.palinaroma.widget.Widget
@@ -189,6 +191,19 @@ private fun Navigazione() {
             cosa == "scendi" -> vai("scendi")
             cosa == "tragitto" -> {
                 tornaAllaHome()
+                apriTragitto()
+            }
+            // dalla notifica della metro ferma: il tragitto salvato, gia' senza quella linea
+            cosa.startsWith(PIANO_B) -> {
+                val piano = leggiPianoB(cosa)
+                tornaAllaHome()
+                if (piano != null) {
+                    Archivio.applicaPianoB(piano.evitate)
+                    Archivio.salvati.value.firstOrNull { it.id == piano.tragittoId }?.let {
+                        StatoTragitto.da = it.partenza
+                        StatoTragitto.a = it.arrivo
+                    }
+                }
                 apriTragitto()
             }
             cosa.startsWith("tragitto:") -> {

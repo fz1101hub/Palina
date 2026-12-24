@@ -169,8 +169,16 @@ class InfomobilitaTest {
 
     @Test
     fun dalSito() {
-        // le notizie che non parlano di ferro ne' di scioperi si scartano
-        assertEquals(setOf(282391L, 283175L, 283149L, 283143L, 283224L, 282465L, 281529L, 281482L, 281794L), sito.map { it.id }.toSet())
+        // le notizie che non parlano di linee ne' di scioperi si scartano
+        val ferro = sito.filter { it.stati.isNotEmpty() || it.sciopero != null }
+        assertEquals(setOf(282391L, 283175L, 283149L, 283143L, 283224L, 282465L, 281529L, 281482L, 281794L), ferro.map { it.id }.toSet())
+        assertFalse(sito.any { it.id == 283239L })
+        // la deviazione del 654: la linea e le fermate disattivate, non un avviso in piu'
+        val devia = sito.single { it.id == 283264L }
+        assertEquals(setOf("654"), devia.bus)
+        assertEquals(setOf("72702", "72703", "72704"), devia.saltate)
+        assertNull(devia.comeAvviso())
+        assertEquals(setOf("654"), devia.comeAvvisoFermate()!!.linee)
         val n = sito.single { it.id == 283149L }
         assertEquals("Metro A, ripristinato il servizio sulla tratta San Giovanni-Ottaviano", n.titolo)
         assertEquals(istanteARoma(2026, 12, 20, 21, 7) / 1000, n.aggiornata / 60 * 60)
@@ -183,6 +191,59 @@ class InfomobilitaTest {
         assertEquals(1, avvisiDellaLinea(listOf(avviso), "F:RVURB", 0).size)
         assertTrue(leggiNotizieMobilita("[]").isEmpty())
         assertTrue(leggiNotizieMobilita("{\"code\":\"rest_error\"}").isEmpty())
+    }
+
+    @Test
+    fun annunciatePrima() {
+        fun giorni(slug: String, titolo: String, uscita: Long, testo: String = "") =
+            giorniAnnunciati(titolo, testo, "https://romamobilita.it/infomobilita/$slug/", uscita / 1000)
+        // vere: uscite prima, con il titolo di quando sono uscite o di dopo
+        val m17 = istanteARoma(2026, 2, 17, 18, 9)
+        assertEquals("2026-02-21" to "2026-02-21", giorni("metro-c-sabato-stop-tra-giardinetti-e-pantano-bus-navetta", "Metro C, sabato stop tra Giardinetti e Pantano. Bus navetta", m17))
+        // quel giorno il titolo dice che e' cominciata
+        assertNull(giorni("metro-c-sabato-stop-tra-giardinetti-e-pantano-bus-navetta", "Metro C, giornata di stop tra Giardinetti e Pantano. Bus navetta", m17))
+        assertEquals("2026-04-18" to "2026-04-18", giorni("metro-c-per-lavori-sabato-18-aprile-bus-al-posto-dei-treni", "Metro C, per lavori bus al posto dei treni tra Giardinetti e Pantano", istanteARoma(2026, 4, 13, 12, 34)))
+        assertEquals("2026-07-18" to "2026-08-30", giorni("stazione-lepanto-ma-dal-18-luglio-al-30-agosto-chiusa-per-lavori", "Stazione Lepanto/MA, dal 18 luglio al 30 agosto chiusa per lavori", istanteARoma(2026, 7, 6, 10, 34)))
+        assertEquals("2026-12-28" to null, giorni("linea-di-bus-280-parziale-modifica-di-percorso-dal-28-dicembre", "Linea di bus 280, parziale modifica di percorso dal 28 dicembre", istanteARoma(2026, 12, 23, 16, 6)))
+        assertEquals("2027-01-02", giorni("x", "Sabato 2 gennaio deviazioni", istanteARoma(2026, 12, 29, 9, 0))!!.first)
+        // solo nel testo, al futuro
+        assertEquals("2026-12-28", giorni("linea-280", "Linea 280, parziale modifica di percorso", istanteARoma(2026, 12, 23, 9, 0), "Da lunedì 28 dicembre sarà modificato il percorso della linea.")!!.first)
+        // queste valgono gia'
+        for (t in listOf(
+            "FL1, circolazione ferroviaria sospesa tra Ostiense e Fiumicino sino a domenica",
+            "Metro A, chiusa stazione Re di Roma",
+            "Stazione Lepanto/MA, fino al 30 agosto chiusa per lavori di riqualificazione",
+            "Ferrovia Metromare, cantiere serale: dal lunedì al venerdì ultime corse dei treni alle 22,30. Poi bus",
+            "Metropolitane, il venerdì e il sabato ultime corse all’1,30 di notte",
+            "Linea 982D, modifica di percorso nelle giornate del venerdì",
+        )) assertNull(t, giorni("x", t, istanteARoma(2026, 11, 20, 12, 0)))
+        assertNull(giorni("metro-a-chiusa-stazione-re-di-roma", "Metro A, chiusa stazione Re di Roma", istanteARoma(2026, 11, 16, 11, 0), "La riapertura è prevista il 20 novembre."))
+
+        // annunciata: non e' chiusa adesso, ma per un viaggio di sabato si'
+        val titolo = "Metro C, sabato stop tra Giardinetti e Pantano. Bus navetta"
+        val n = NotiziaMobilita(5, m17 / 1000, m17 / 1000, titolo, "", "", false, statiDellaNotizia(titolo, ""), titolo, inizio = "2026-02-21", fine = "2026-02-21")
+        assertTrue(notizieDaDire(listOf(n), setOf("MEC"), emptySet(), null, m17).notifiche.isEmpty())
+        assertTrue(schedeChiusure(listOf(n), setOf("MEC"), null, m17).isEmpty())
+        val sabato = istanteARoma(2026, 2, 21, 9, 0)
+        assertEquals("Metro C: servizio interrotto", notizieDaDire(listOf(n), setOf("MEC"), emptySet(), null, sabato).notifiche.single().titolo)
+        val a = n.comeAvviso()!!
+        assertFalse(a.attivo(m17 / 1000))
+        assertTrue(a.futuro(m17 / 1000))
+        assertTrue(a.attivo(sabato / 1000))
+        assertFalse(a.attivo(istanteARoma(2026, 2, 22, 9, 0) / 1000))
+    }
+
+    @Test
+    fun leLineeDeiBus() {
+        assertEquals(setOf("3L", "23", "30", "780"), busNominati("Possibili deviazioni per le linee 3L, 23, 30 e 780."))
+        assertEquals(setOf("H", "40", "60"), busNominati("Deviate le linee bus H, 40, 60 per l'intervento"))
+        assertEquals(setOf("01", "05B", "C4", "C13"), busNominati("le linee 01, 05B, C4 e C13 sono tornate"))
+        assertEquals(setOf("61", "n5", "nMA"), busNominati("delle linee 61 , n5 e nMA lungo via Bissolati"))
+        assertEquals(setOf("654"), busNominati("E' deviata la linea bus 654 in arrivo da Campo Farnia, 72 metri"))
+        assertTrue(busNominati("Metro A, chiusa stazione. Dalle 19,10 circa").isEmpty())
+        // le fermate: solo quelle sospese adesso
+        assertEquals(setOf("75966"), fermateSaltate(AvvisoServizio("x", emptyList(), setOf("030"), emptySet(), false, 4, mapOf("" to "x"), mapOf("" to "La fermata 75966 è al momento soppressa e i bus fermano a venti metri."), null)))
+        assertTrue(fermateSaltate(AvvisoServizio("x", emptyList(), setOf("05B"), emptySet(), false, 4, mapOf("" to "x"), mapOf("" to "Riattivata la fermata 77057."), null)).isEmpty())
     }
 
     // --- nei tragitti

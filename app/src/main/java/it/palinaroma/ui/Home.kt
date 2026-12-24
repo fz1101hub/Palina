@@ -89,6 +89,8 @@ import it.palinaroma.dati.titoloSciopero
 import it.palinaroma.dati.scioperoInVista
 import it.palinaroma.dati.SchedaAvviso
 import it.palinaroma.dati.chiusureInVista
+import it.palinaroma.dati.PianoB
+import it.palinaroma.dati.pianiBInVista
 import it.palinaroma.dati.Sciopero
 import it.palinaroma.dati.titoloSeiVicino
 import it.palinaroma.dati.avvisoNotte
@@ -345,6 +347,21 @@ private fun Tabellone(
             }
         }
     }
+    // la linea ferma e' quella di un tragitto salvato: come andarci lo stesso
+    val pianiB by produceState(initialValue = emptyList<PianoB>(), orario, salvati, chiusure.map { it.id }) {
+        if (salvati.isEmpty()) {
+            value = emptyList()
+            return@produceState
+        }
+        cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                value = withContext(Dispatchers.IO) {
+                    pianiBInVista(orario, salvati, Archivio.partenzeNote(), Archivio.posizioneRicordata(), System.currentTimeMillis())
+                }
+                delay(10 * 60_000L)
+            }
+        }
+    }
     val aggiornamento by Archivio.aggiornamento.collectAsStateWithLifecycle()
     val (vicino, permessoPosizione, chiediPermesso) = rememberVicine(orario)
     // i mezzi in condivisione: per la posizione (a passi di circa 100 m), ogni 2 minuti
@@ -452,6 +469,12 @@ private fun Tabellone(
         // la metro ferma o una stazione chiusa, sulle linee di cui vuoi gli avvisi
         if (chiusure.isNotEmpty()) {
             item(key = "chiusure") { SchedaAvvisiRoma(chiusure, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+        }
+        items(pianiB, key = { "pianob-" + it.tragitto.id }) { p ->
+            CartaPianoB(p, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                Archivio.applicaPianoB(p.evitate)
+                apriSalvato(p.tragitto.partenza, p.tragitto.arrivo)
+            }
         }
 
         // uno sciopero oggi o nei prossimi giorni, con le fasce garantite

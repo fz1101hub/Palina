@@ -24,6 +24,15 @@ final class Tragitti: ObservableObject {
         aggiorna()
     }
 
+    /** Il piano B di un tragitto salvato: lo sceglie, senza la linea ferma (che torna da sola dopo tre ore). */
+    func pianoB(_ t: TragittoSalvato, evitate: [LineaEvitata]) {
+        guard let motore else { return }
+        motore.applicaPianoB(evitate: evitate)
+        memoria.set(motore.testoLineeEvitate(), forKey: "tragitti_linee_evitate")
+        DatiWidgetIphone.condiviso.chiedi(forza: true)
+        scegliSalvato(t)
+    }
+
     /** Senza gradini: percorsi e mezzi per sedia a rotelle (o passeggino); si salva. */
     func impostaSenzaGradini(_ si: Bool) {
         motore?.impostaSenzaGradini(si: si)

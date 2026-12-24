@@ -4,8 +4,11 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.number
+import kotlinx.datetime.plus
 
 /*
  * Le notizie di Roma Mobilita' ("Oggi a Roma", romamobilita.it) su metro,
@@ -49,7 +52,18 @@ data class NotiziaMobilita(
     val chiusura: String = "",
     /** Il giorno di uno sciopero dei trasporti di cui parla ("2026-12-04"), o null. */
     val sciopero: String? = null,
+    /** Il giorno in cui comincia, se la notizia lo annuncia prima ("Metro C, sabato stop tra Giardinetti e Pantano"); null: vale gia'. */
+    val inizio: String? = null,
+    /** L'ultimo giorno, se con [inizio] si sa ("sabato": quel giorno solo; "dal 18 luglio al 30 agosto"). */
+    val fine: String? = null,
+    /** Le linee dei bus (e dei tram) nominate, come si chiamano ("64", "n5", "C4"). */
+    val bus: Set<String> = emptySet(),
+    /** I codici delle fermate dette sospese o disattivate. */
+    val saltate: Set<String> = emptySet(),
 ) {
+    /** Comincia dopo il giorno [oggi] ("2026-02-17"). */
+    fun annunciata(oggi: String): Boolean = inizio != null && inizio > oggi
+
     /** Per lavori o fino a un giorno preciso: non e' un guasto che finisce in giornata. */
     val duratura: Boolean get() = DURATURA.containsMatchIn(normalizza("$titolo $testo"))
 
@@ -84,6 +98,10 @@ fun nomeLineaPerTe(id: String, orario: Orario?): String = when {
     Rete.di(id) == Rete.COTRAL_TRENI && id in LineeFerro.FERROVIE -> nomeLineaTreniCotral(idOriginale(id))
     else -> orario?.linea(id)?.nome ?: idOriginale(id)
 }
+
+/** Il titolo della schermata di una linea: "Metro A", "Metromare", "Linea 64". */
+fun titoloLinea(id: String, nome: String): String =
+    if (id in LineeFerro.TUTTE) nomeLineaPerTe(id, null) else tx("Linea {0}", nome)
 
 // le lettere solo maiuscole: "Natale in metro a ritmo di swing" non e' la Metro A
 private const val LETTERA = "(?:A|B1|B|C)\\b"
@@ -124,6 +142,15 @@ fun lineeNominate(testo: String): Set<String> {
     return linee
 }
 
+// i bus: "le linee 3L, 23, 30 e 780", "linee bus H, 40, 60", "la linea bus 654", "le linee 01, 05B, C4 e C13"
+private const val NOME_BUS = "(?:n?\\d{1,3}[A-Za-z]{0,3}|C\\d{1,2}|H|n(?:MA|MB1|MB|MC|ME)|Free ?\\d)\\b"
+private val ELENCO_BUS = Regex("\\b(?:[Ll]ine[ae]|[Bb]us)(?:\\s+(?:di|bus|tram|e|numero|scolastic[ahe]+))*\\s+($NOME_BUS(?:\\s*(?:,|/|\\be\\b|\\bed\\b)\\s*(?:[Bb]us\\s+)?$NOME_BUS)*)")
+private val UN_BUS = Regex(NOME_BUS)
+
+/** Le linee dei bus nominate in un testo ("64", "n5", "C4"). */
+fun busNominati(testo: String): Set<String> =
+    ELENCO_BUS.findAll(testo).flatMap { UN_BUS.findAll(it.groupValues[1]) }.map { it.value.replace(" ", "") }.toSet()
+
 // --- lo stato: sui testi normalizzati (minuscoli, senza accenti ne' punteggiatura)
 
 /** Dopo "riapre", "riapertura" un giorno o un'ora: e' ancora chiusa. */
@@ -138,7 +165,7 @@ private val ANCORA_CHIUSA = Regex("\\b(ancora|resta|restano|rimane|rimangono|non
 
 private val STAZIONE = Regex("\\b(stazion[ei]|fermat[ae]|banchin[ae])\\b")
 private val CHIUSO = Regex("\\b(chius[aeoi]|chiusur[ae]|chiude|chiudono)\\b")
-private val STAZIONE_SALTATA = Regex("\\b((transitano|passano) senza|senza (fermare|effettuare)|non (ferma|fermano|accessibil[ei])|(solo|soltanto) (in |per )?(l |la )?(uscita|entrata|discesa))\\b")
+private val STAZIONE_SALTATA = Regex("\\b((transitano|passano) senza|senza (fermare|effettuare)|non (ferma|fermano|accessibil[ei])|(solo|soltanto) (in |per )?(l ?|la )?(uscita|entrata|discesa))\\b")
 
 /** "chiusa al traffico", "chiusure sulla via Ostiense": e' una strada. */
 private val STRADA_CHIUSA = Regex("\\bchius\\w*( \\w+){0,2} (via|viale|piazza|piazzale|largo|corso|lungotevere|corsia|strada|galleria|rampa|complanare|parcheggio|traffico|transito)\\b")
@@ -148,7 +175,7 @@ private val SOLO_ACCESSO = Regex("\\b(ascensor[ei]|scal[ae] mobil[ei]|montascale
 
 private val FERMA = Regex(
     "\\b(interrott[aeio]|interruzione|sospes[aeio]|sospensione|sospesa|si fermano|si ferma|stop|sostitutiv[aeio]|navett[ae]|sostituit[aeio]|" +
-        "limitat[aeio]|limitano|limita|limitando|non attiv[aeo]|non e attiv[ao]|su bus|bus (al posto|nella tratta|tra)|fermi)\\b",
+        "limitat[aeio]|limitano|limita|limitando|non attiv[aeo]|non e attiv[ao]|su bus|servizio bus|bus (al posto|nella tratta|tra)|fermi)\\b",
 )
 
 private val MODIFICHE = Regex(
@@ -303,11 +330,72 @@ fun giornoDelloSciopero(titolo: String, testo: String, url: String, pubblicata: 
         val m = GIORNO_E_MESE.find(dove) ?: continue
         val giorno = m.groupValues[1].toInt()
         val mese = MESI.indexOf(m.groupValues[2]) + 1
-        // l'anno non c'e' quasi mai: a gennaio uno sciopero di dicembre e' passato, a dicembre uno di gennaio e' dell'anno dopo
-        val anno = if (mese < uscita.month.number - 6) uscita.year + 1 else uscita.year
-        return runCatching { LocalDate(anno, mese, giorno).toString() }.getOrNull()
+        return giornoVicino(giorno, mese, uscita)?.toString()
     }
     return (if (Regex("\\bdomani\\b").containsMatchIn(t)) domaniARoma(aggiornata * 1000) else giornoARoma(aggiornata * 1000)).toString()
+}
+
+// --- quando comincia
+
+private val GIORNI = listOf("lunedi", "martedi", "mercoledi", "giovedi", "venerdi", "sabato", "domenica")
+private val GIA_COMINCIATA = Regex("\\b(oggi|in corso|al momento|stasera|questa sera|questa mattina|stamattina|ultimo giorno|prosegue|proseguono|ancora|giornata di)\\b")
+
+/** La parola prima di un giorno che non e' un inizio: "dal lunedi' al venerdi'", "il sabato", "fino al 30 agosto". */
+private val NON_E_UN_INIZIO = setOf("a", "al", "il", "la", "le", "i", "ogni", "tutti", "tutte", "del", "dei", "nei", "nelle", "fino", "sino", "entro", "ex")
+private val GIORNO_NOMINATO = Regex("(?:\\b([a-z]+) )?\\b(?:(${GIORNI.joinToString("|")}) )?(\\d{1,2}) (${MESI.joinToString("|")})\\b")
+private val GIORNO_SETTIMANA = Regex("(?:\\b([a-z]+) )?\\b(${GIORNI.joinToString("|")})\\b")
+private val DAL_AL = Regex("\\bdal (\\d{1,2})(?: (${MESI.joinToString("|")}))? al (\\d{1,2}) (${MESI.joinToString("|")})\\b")
+private val AL_FUTURO = Regex("\\b(sara|saranno|verra|verranno|in programma|previst[aeio]|modificheranno|devieranno)\\b")
+
+private fun giornoVicino(giorno: Int, mese: Int, uscita: LocalDate): LocalDate? {
+    // l'anno non c'e' quasi mai: a dicembre un giorno di gennaio e' dell'anno dopo
+    val anno = if (mese < uscita.month.number - 6) uscita.year + 1 else uscita.year
+    return runCatching { LocalDate(anno, mese, giorno) }.getOrNull()
+}
+
+/** "fino alle 21 di sabato", "sino a domenica", "fino al 30 agosto": e' la fine, non l'inizio. */
+private val FINO_A = Regex("\\b(fino|sino|entro)( ad?| al| alle| all| alla)?( ore)?( \\d{1,2}( \\d{2})?)?( di| del)?( (${GIORNI.joinToString("|")}))?( \\d{1,2})?( (${MESI.joinToString("|")}))?\\b")
+
+/** (inizio, fine) da un testo normalizzato: "da lunedi 28 dicembre", "sabato", "domani"; null se non c'e' un inizio. */
+private fun giorniDi(testo: String, uscita: LocalDate): Pair<LocalDate, LocalDate?>? {
+    val t = FINO_A.replace(testo, " ; ")
+    DAL_AL.find(t)?.let { m ->
+        val (g1, m1, g2, m2) = m.destructured
+        val fine = giornoVicino(g2.toInt(), MESI.indexOf(m2) + 1, uscita)
+        giornoVicino(g1.toInt(), MESI.indexOf(m1.ifEmpty { m2 }) + 1, uscita)?.let { return it to fine }
+    }
+    for (m in GIORNO_NOMINATO.findAll(t)) {
+        val (prima, _, giorno, mese) = m.destructured
+        if (prima in NON_E_UN_INIZIO) continue
+        val g = giornoVicino(giorno.toInt(), MESI.indexOf(mese) + 1, uscita) ?: continue
+        return g to g.takeIf { prima != "da" && prima != "dal" }
+    }
+    for (m in GIORNO_SETTIMANA.findAll(t)) {
+        val (prima, nome) = m.destructured
+        if (prima in NON_E_UN_INIZIO || prima == "dal") continue
+        val mancano = (GIORNI.indexOf(nome) + 1 - uscita.dayOfWeek.isoDayNumber + 7) % 7
+        val g = uscita.plus(DatePeriod(days = mancano))
+        return g to g.takeIf { prima != "da" }
+    }
+    if (Regex("\\b(domani)\\b").containsMatchIn(t)) return uscita.plus(DatePeriod(days = 1)).let { it to it }
+    return null
+}
+
+/**
+ * Quando comincia quello che la notizia annuncia, e quando finisce se si sa: dal
+ * titolo, dall'indirizzo ("metro-c-sabato-stop-tra-giardinetti-e-pantano": il
+ * titolo cambia, l'indirizzo no), o dalla prima frase del testo se parla al
+ * futuro. Null se vale gia' da quando e' uscita.
+ */
+fun giorniAnnunciati(titolo: String, testo: String, url: String, pubblicata: Long): Pair<String, String?>? {
+    val uscita = giornoARoma(pubblicata * 1000)
+    val t = normalizza(titolo)
+    if (GIA_COMINCIATA.containsMatchIn(t)) return null
+    val slug = normalizza(url.trimEnd('/').substringAfterLast('/'))
+    val frase = normalizza(testo.split(FRASI).firstOrNull { it.trim().length > 12 }.orEmpty())
+    val dalTesto = frase.takeIf { AL_FUTURO.containsMatchIn(it) && !GIA_COMINCIATA.containsMatchIn(it) && !Regex("\\b(riapr|riapert|ripr|riattiv|ripristin)").containsMatchIn(it) }
+    val (inizio, fine) = giorniDi(t, uscita) ?: giorniDi(slug, uscita) ?: dalTesto?.let { giorniDi(it, uscita) } ?: return null
+    return if (inizio > uscita) inizio.toString() to fine?.toString() else null
 }
 
 // --- la lettura
@@ -316,7 +404,7 @@ private const val ARCHIVIO = 2656
 private const val OGGI_A_ROMA = 2258
 private const val IN_AGENDA = 2257
 
-/** Le notizie dal JSON del sito (quelle che non parlano di ferro ne' di scioperi si scartano). */
+/** Le notizie dal JSON del sito (quelle che non parlano di linee ne' di scioperi si scartano). */
 fun leggiNotizieMobilita(json: String): List<NotiziaMobilita> =
     (Json.leggi(json) as? List<*>).orEmpty().mapNotNull { v ->
         val m = v.comeOggetto()
@@ -330,7 +418,9 @@ fun leggiNotizieMobilita(json: String): List<NotiziaMobilita> =
         val categorie = (m["categories"] as? List<*>).orEmpty().mapNotNull { (it as? Number)?.toInt() }
         val stati = statiDellaNotizia(titolo, testo)
         val sciopero = giornoDelloSciopero(titolo, testo, url, pubblicata, aggiornata)
-        if (titolo.isEmpty() || (stati.isEmpty() && sciopero == null)) return@mapNotNull null
+        val bus = busNominati("$titolo\n$testo")
+        if (titolo.isEmpty() || (stati.isEmpty() && sciopero == null && bus.isEmpty())) return@mapNotNull null
+        val giorni = giorniAnnunciati(titolo, testo, url, pubblicata)
         NotiziaMobilita(
             id = id,
             pubblicata = pubblicata,
@@ -342,6 +432,10 @@ fun leggiNotizieMobilita(json: String): List<NotiziaMobilita> =
             stati = stati,
             chiusura = if (stati.keys.any { stati[it] != StatoServizio.REGOLARE }) frasiChiuse(titolo, testo) else "",
             sciopero = sciopero,
+            inizio = giorni?.first,
+            fine = giorni?.second,
+            bus = bus,
+            saltate = fermateSospeseNelTesto(titolo, testo),
         )
     }
 
@@ -354,7 +448,7 @@ fun NotiziaMobilita.comeAvviso(): AvvisoServizio? {
     val peggio = colpite.values.minByOrNull { it.ordinal } ?: return null
     return AvvisoServizio(
         id = "info-$id",
-        periodi = emptyList(),
+        periodi = inizio?.let { listOf(istanteDelGiorno(it) to (fine?.let { f -> istanteDelGiorno(f) + FINE_DEL_SERVIZIO_S } ?: 0L)) }.orEmpty(),
         linee = colpite.keys,
         fermate = emptySet(),
         generale = false,
@@ -367,9 +461,32 @@ fun NotiziaMobilita.comeAvviso(): AvvisoServizio? {
         testo = mapOf("" to testo),
         url = url.ifEmpty { null },
         chiusura = chiusura,
-        momentaneo = !duratura && peggio != StatoServizio.MODIFICATA,
+        momentaneo = !duratura && inizio == null && peggio != StatoServizio.MODIFICATA,
     )
 }
+
+/** La mezzanotte con cui comincia un giorno "2026-12-04", in secondi. */
+internal fun istanteDelGiorno(giorno: String): Long =
+    giorno.split('-').map { it.toInt() }.let { (a, m, g) -> istanteARoma(a, m, g, 0, 0) / 1000 }
+
+/** Il servizio di un giorno finisce alle 3 della notte dopo. */
+private const val FINE_DEL_SERVIZIO_S = 27 * 3600L
+
+/**
+ * Le fermate sospese di una notizia sui bus, come avviso da guardare solo per le
+ * fermate (la deviazione la dice gia' il feed); null se non ne nomina.
+ */
+fun NotiziaMobilita.comeAvvisoFermate(): AvvisoServizio? = if (saltate.isEmpty() || bus.isEmpty()) null else AvvisoServizio(
+    id = "info-$id",
+    periodi = inizio?.let { listOf(istanteDelGiorno(it) to (fine?.let { f -> istanteDelGiorno(f) + FINE_DEL_SERVIZIO_S } ?: 0L)) }.orEmpty(),
+    linee = bus,
+    fermate = emptySet(),
+    generale = false,
+    effetto = 4,
+    titolo = mapOf("" to titolo),
+    testo = mapOf("" to testo),
+    url = url.ifEmpty { null },
+)
 
 /**
  * Gli scioperi, uno per giorno, come avvisi di tutta la rete: prima del giorno
@@ -471,12 +588,25 @@ object Infomobilita {
 
     suspend fun annunciScioperi(): List<NotiziaMobilita>? = leggi(URL_SCIOPERI, scioperiInMemoria)
 
+    // le ricerche dello storico: una per parola, tenute un'ora
+    private val ricerche = HashMap<String, FeedInMemoria<NotiziaMobilita>>()
+
+    /** Tutte le notizie con [parola] uscite dopo [dal] ("2026-11-24T00:00:00"), anche quelle in archivio. */
+    suspend fun cerca(parola: String, dal: String): List<NotiziaMobilita>? {
+        val url = BASE + "infomobilita?search=" + parola + "&after=" + dal + "&per_page=100" + CAMPI
+        return leggi(url, ricerche.getOrPut(url) { memoria(url, 60) })
+    }
+
     /** Metro, ferrovie, tram e scioperi come gli altri avvisi. Se il sito e' lento non si aspetta: vuoto. */
     suspend fun avvisi(adesso: Long = adessoMs() / 1000): List<AvvisoServizio> = coroutineScope {
         val scioperi = async { withTimeoutOrNull(ATTESA_MS) { annunciScioperi() }.orEmpty() }
         val valide = ancoraValide(withTimeoutOrNull(ATTESA_MS) { inCorso() }.orEmpty())
         valide.mapNotNull { it.comeAvviso() } + scioperiDalleNotizie(scioperi.await() + valide, adesso)
     }
+
+    /** Le fermate dei bus sospese secondo le notizie (vedi [comeAvvisoFermate]). */
+    suspend fun avvisiFermate(): List<AvvisoServizio> =
+        withTimeoutOrNull(ATTESA_MS) { inCorso() }.orEmpty().filter { !it.archiviata }.mapNotNull { it.comeAvvisoFermate() }
 
     private const val ATTESA_MS = 8_000L
 }

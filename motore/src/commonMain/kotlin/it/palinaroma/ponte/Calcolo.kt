@@ -24,6 +24,7 @@ import it.palinaroma.dati.testoAvviso
 import it.palinaroma.dati.testoFonte
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.avvisoNotte
+import it.palinaroma.dati.chiusureInBreve
 import it.palinaroma.dati.fermataAbituale
 import it.palinaroma.dati.testoAffollamento
 import it.palinaroma.dati.titoloAbituale
@@ -33,6 +34,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /*
  * Il tabellone e le fermate dei treni per l'orologio, calcolati dal telefono:
@@ -63,6 +65,8 @@ suspend fun calcolaTabelloneOrologio(
     nomi: Map<String, String> = emptyMap(),
     /** Le aperture delle fermate: quella di solito a quest'ora va in cima (sull'orologio). */
     abitudini: Map<String, List<Long>> = emptyMap(),
+    /** Le linee di cui interessano le chiusure (vedi SceltaAvvisi.kt): se la metro e' ferma, in cima al tabellone. */
+    conAvvisi: Set<String> = emptySet(),
 ): TabelloneOrologio {
     val adesso = adessoMs / 1000
     val abituale = fermataAbituale(abitudini, adessoMs)
@@ -138,7 +142,9 @@ suspend fun calcolaTabelloneOrologio(
     }
     // la notte (la metro chiude, poi i notturni) come sul telefono
     val nota = if (conRoma && TempoReale.fermo(corse)) tx("Roma Mobilità ora non pubblica il tempo reale: tempi da orario.") else avvisoNotte(adessoMs)
-    return TabelloneOrologio(adessoMs, fermate, nota)
+    // la metro ferma prima di tutto; se il sito e' lento il tabellone non aspetta
+    val chiusure = if (conAvvisi.isEmpty()) null else withTimeoutOrNull(3_000) { chiusureInBreve(conAvvisi, adessoMs) }
+    return TabelloneOrologio(adessoMs, fermate, listOfNotNull(chiusure, nota).joinToString("\n").ifEmpty { null })
 }
 
 /**

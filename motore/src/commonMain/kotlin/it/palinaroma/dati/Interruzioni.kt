@@ -63,7 +63,10 @@ private val CHIUSA = Regex("\\b(chius[ae]|chiusura|sospes[ae]|soppress[ae]|non a
 private val ACCESSO = Regex("\\b(ascensor[ei]|scal[ae]|montascale|servoscala|access[oi]|ingress[oi]|uscit[ae]|bigliett\\w+)\\b", RegexOption.IGNORE_CASE)
 
 /** "non fa la fermata 80610", "sospese fermate 70583-70584", "saltano la fermata ...". */
-private val SALTA = Regex("\\b(sospes[ae]|soppress[ae]|non (fa|fanno|effettua|effettuano|ferma|fermano)|salta(no)?)\\b", RegexOption.IGNORE_CASE)
+private val SALTA = Regex("\\b(sospes[ae]|soppress[ae]|disattivat[ae]|non (fa|fanno|faranno|effettua|effettuano|effettueranno|ferma|fermano|fermeranno)|salta(no)?)\\b", RegexOption.IGNORE_CASE)
+
+/** "la fermata 75966 e' al momento soppressa": il codice prima. */
+private val PRIMA_IL_CODICE = Regex("\\bfermata (\\d{5})\\b[^.\\d]{0,40}\\b(sospesa|soppressa|disattivata|non attiva)\\b", RegexOption.IGNORE_CASE)
 
 /** Dopo queste parole si parla della fermata da usare al suo posto. */
 private val INVECE = Regex("\\b(e fa|e fanno|effettua|effettuano|utilizzare|in alternativa|provvisori[ae]|anche)\\b", RegexOption.IGNORE_CASE)
@@ -83,8 +86,16 @@ fun fermaLaLinea(a: AvvisoServizio): Boolean {
 }
 
 /** I codici delle fermate che l'avviso dice saltate o sospese ("non fa la fermata 80610"). */
-fun fermateSaltate(a: AvvisoServizio): Set<String> = frasi(a).flatMap { f ->
-    SALTA.findAll(f).flatMap { m ->
+fun fermateSaltate(a: AvvisoServizio): Set<String> = fermateSaltateIn(frasi(a))
+
+/** Lo stesso per una notizia del sito; non quelle di una notte sola o di una certa ora ("dalle 22 alle 5"): di giorno sono buone. */
+internal fun fermateSospeseNelTesto(titolo: String, testo: String): Set<String> {
+    if (Regex("\\b(notte|notturn[oi]|dalle \\d{1,2}|dalle ore)\\b", RegexOption.IGNORE_CASE).containsMatchIn("$titolo. $testo")) return emptySet()
+    return fermateSaltateIn((listOf(titolo) + testo.split(Regex("\\.\\s+|\\n"))).map { it.trim() }.filter { it.isNotEmpty() })
+}
+
+private fun fermateSaltateIn(frasi: List<String>): Set<String> = frasi.flatMap { f ->
+    PRIMA_IL_CODICE.findAll(f).map { it.groupValues[1] }.toList() + SALTA.findAll(f).flatMap { m ->
         val dopo = f.substring(m.range.last + 1).take(160)
         val fino = INVECE.find(dopo)?.range?.first ?: dopo.length
         Regex("\\d{5,}").findAll(dopo.substring(0, fino)).flatMap { c ->
@@ -255,7 +266,7 @@ suspend fun interruzioniPerTragitti(orario: Orario?, tragitti: List<Tragitto>, e
     } else {
         // un guasto di adesso non conta per un viaggio di stasera o di domani
         val lontano = tragitti.minOf { it.partenza } - adessoMs() > ORE_MOMENTANEO * 3_600_000L
-        val avvisi = AvvisiRoma.tutti().filter { !(lontano && it.momentaneo) }
+        val avvisi = (AvvisiRoma.tutti() + Infomobilita.avvisiFermate()).filter { !(lontano && it.momentaneo) }
         if (avvisi.isEmpty()) {
             emptyList()
         } else {

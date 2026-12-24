@@ -133,6 +133,11 @@ class MotoreTragitti(private var orario: Orario) {
         OpzioniTragitti.lineeEvitate = cambiaLineaEvitata(evitateAdesso(), linea, adessoMs())
     }
 
+    /** Il piano B: la prossima ricerca senza la linea ferma, che torna da sola dopo tre ore. Da salvare con [testoLineeEvitate]. */
+    fun applicaPianoB(evitate: List<LineaEvitata>) {
+        OpzioniTragitti.lineeEvitate = conPianoB(evitateAdesso(), evitate, adessoMs())
+    }
+
     fun testoLineeEvitate(): String = CodificaLineeEvitate.scrivi(evitateAdesso())
 
     /** Il ritardo tipico delle linee di Roma, per il dettaglio (si legge dopo i risultati). */

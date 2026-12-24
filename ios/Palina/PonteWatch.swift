@@ -63,7 +63,9 @@ final class PonteWatch: NSObject, WCSessionDelegate {
             lon: qui?.1 ?? 0,
             richiesta: richiesta,
             nomi: scelte.nomi,
-            abitudini: UserDefaults.standard.string(forKey: "abitudini")
+            abitudini: UserDefaults.standard.string(forKey: "abitudini"),
+            // la metro ferma, in cima al tabellone
+            conAvvisi: AvvisiLinee.attive(orario: orario, preferiti: scelte, salvati: DatiWidgetIphone.condiviso.salvatiPerOrologio())
         )
     }
 

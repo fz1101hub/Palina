@@ -10,6 +10,9 @@ import kotlin.math.cos
 /** Il pezzo dell'id che segna una banchina di stazione nell'orario di Trenitalia. */
 private const val BANCHINA = ":platform:"
 
+/** "METRO", "METRO B", "METROPOLITANA C1": la lettera, se c'e'. */
+private val CERCA_METRO = Regex("^METRO(?:POLITANA)?(?:\\s*(?:LINEA\\s+)?([ABC]1?))?$")
+
 class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
 
     private val basi = listOfNotNull(db, reti)
@@ -94,6 +97,13 @@ class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
     fun cercaLinee(testo: String): List<Linea> {
         val t = testo.trim().uppercase()
         if (t.isEmpty()) return emptyList()
+        // "Metro A", "metro": nell'orario si chiamano MEA, MEB...
+        CERCA_METRO.find(t)?.let { m ->
+            val metro = LineeFerro.METRO.filter { it.startsWith("ME" + m.groupValues[1]) }.mapNotNull { linee[it] }
+            if (metro.isNotEmpty()) {
+                return metro + linee.values.filter { it.id !in LineeFerro.METRO && Rete.di(it.id) != Rete.TRENITALIA && it.nome.uppercase().startsWith(t) }.sortedBy { it.nome }
+            }
+        }
         // le "linee" Trenitalia sono categorie di treni (REG, RV): non si cercano
         return linee.values
             .filter { Rete.di(it.id) != Rete.TRENITALIA }

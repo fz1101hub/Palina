@@ -6,6 +6,8 @@ import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Infomobilita
+import it.palinaroma.dati.Luogo
+import it.palinaroma.dati.TipoLuogo
 import it.palinaroma.dati.SceltaAvvisi
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.VistaUtente
@@ -651,8 +653,22 @@ class ProvaSchermate {
             telefono.pressBack()
             attendi(1_000)
 
+            // solo in certi orari: i giorni e le due fasce
+            scorriFinoA(By.res("avvisi-orari"))
+            tocca(By.res("avvisi-orari"))
+            scorriFinoA(By.res("fascia-1-a"))
+            schermata("50b-avvisi-orari")
+            assertTrue("gli orari non si sono accesi", Archivio.sceltaAvvisi.value.soloOrari)
+            tocca(By.res("avvisi-orari"))
+
+            // un tragitto salvato che usa la Metro A nella tratta ferma: in Home c'e' il piano B
+            val termini = Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)
+            val cipro = Luogo("Cipro", "", 41.9076, 12.4475, TipoLuogo.LUOGO)
+            strumenti.runOnMainSync { Archivio.salvaTragitto(termini, cipro, "Termini → Cipro") }
             tornaA(By.res("cerca"), "la Home")
             aspetta(By.res("avvisi-roma"), 20_000, "la Metro A ferma in Home")
+            // dipende da Transitous: se non risponde la prova va avanti
+            telefono.wait(Until.findObject(By.res("piano-b")), 60_000)
             schermata("51-avvisi-home")
 
             tocca(By.res("cerca"))
@@ -661,6 +677,12 @@ class ProvaSchermate {
             aspetta(By.desc("Avvisi accesi: Metro A"), 20_000, "la campanella accesa")
             attendi(4_000)
             schermata("52-avvisi-campanella")
+            // le stazioni della tratta ferma, segnate nel percorso, e l'ultimo mese della linea
+            scorriFinoA(By.res("fermata-sospesa"))
+            aspetta(By.res("fermata-sospesa"), 15_000, "le stazioni sulla tratta ferma")
+            telefono.findObject(By.res("storico"))?.let { it.click(); attendi(1_000) }
+            schermata("52b-fermate-sospese")
+            scorriFinoA(By.res("campanella-linea"))
             tocca(By.res("campanella-linea"))
             aspetta(By.desc("Avvisi spenti: Metro A"), 10_000, "la campanella spenta")
             assertEquals(false, Archivio.sceltaAvvisi.value.linee["MEA"])
@@ -671,7 +693,10 @@ class ProvaSchermate {
             assertTrue("il servizio ripreso non prende il posto di quello interrotto: ${titoli()}", "Metro A: servizio ripreso" in titoli() && "Metro A: servizio interrotto" !in titoli())
         } finally {
             Infomobilita.prova(0, 0)
-            strumenti.runOnMainSync { Archivio.impostaSceltaAvvisi(SceltaAvvisi()) }
+            strumenti.runOnMainSync {
+                Archivio.impostaSceltaAvvisi(SceltaAvvisi())
+                Archivio.salvati.value.filter { it.nome == "Termini → Cipro" }.forEach { Archivio.rimuoviTragitto(it.id) }
+            }
             centro.cancelAll()
         }
     }

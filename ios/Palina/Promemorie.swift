@@ -153,7 +153,7 @@ final class ScelteAvvisi: ObservableObject {
         // prove sul simulatore: tutta la metro accesa e la Metro A ferma
         if Prova.avvisi {
             Infomobilita.shared.prova(fase: 1, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
-            scelta = scelta.conVoce(chiave: "metro", accesa: true)
+            scelta = scelta.conVoce(chiave: "metro", accesa: true).conVoce(chiave: "orari", accesa: true)
         }
     }
 
@@ -189,15 +189,9 @@ enum AvvisiLinee {
 
     /** Le linee fissate, dei tragitti salvati e dei promemoria, e le fermate preferite. */
     static func leMie(orario: Orario?, preferiti: Preferiti, salvati: Salvati, promemorie: Promemorie) -> LeTueLinee {
-        // le partenze dei tragitti salvati: in memoria, o (in sottofondo, ad app appena avviata)
-        // quelle salvate per i widget, come su Android
-        var partenze = Array(salvati.partenze.values)
-        if partenze.isEmpty, let dati = CodificaWidget.shared.leggi(json: UserDefaults.standard.string(forKey: "dati_widget")) {
-            partenze = Array(dati.partenze.values)
-        }
-        return AvvisiPerTeKt.leTueLinee(
+        AvvisiPerTeKt.leTueLinee(
             orario: orario, preferiti: preferiti.fermate, fissate: preferiti.fissate,
-            partenze: partenze, promemoria: promemorie.elenco
+            partenze: Array(partenzeNote(salvati).values), promemoria: promemorie.elenco
         )
     }
 
@@ -241,15 +235,38 @@ enum AvvisiLinee {
         ) else { return }
         memoria.set(CodificaVisti.shared.scrivi(visti: esito.visti), forKey: "avvisi_visti")
         if esito.completo { memoria.set(Double(adesso), forKey: "avvisi_feed_ms") }
-        for n in esito.notifiche {
-            let contenuto = UNMutableNotificationContent()
-            contenuto.title = n.titolo
-            contenuto.body = n.testo
-            contenuto.sound = .default
-            contenuto.userInfo = ["apri": n.apri]
-            // con lo stesso codice "servizio ripreso" prende il posto di "servizio interrotto"
-            let richiesta = UNNotificationRequest(identifier: n.id, content: contenuto, trigger: nil)
-            try? await UNUserNotificationCenter.current().add(richiesta)
-        }
+        for n in esito.notifiche { await mostra(n, suona: true) }
+        // la metro di un tragitto salvato e' ferma: poco dopo, nella stessa notifica (senza
+        // suonare di nuovo), anche come andarci lo stesso
+        guard !esito.notifiche.allSatisfy({ $0.chiuse.isEmpty }) else { return }
+        guard let conPiani = try? await PianoBKt.conPianiB(
+            notifiche: esito.notifiche, orario: orario, salvati: salvati.elenco,
+            partenze: partenzeNote(salvati), posizione: qui()
+        ) else { return }
+        for n in conPiani where !esito.notifiche.contains(n) { await mostra(n, suona: false) }
+    }
+
+    /** Le ultime partenze dei tragitti salvati: in memoria, o quelle salvate per i widget. */
+    static func partenzeNote(_ salvati: Salvati) -> [String: PartenzeTragitto] {
+        if !salvati.partenze.isEmpty { return salvati.partenze }
+        return CodificaWidget.shared.leggi(json: UserDefaults.standard.string(forKey: "dati_widget"))?.partenze ?? [:]
+    }
+
+    /** L'ultima posizione nota, per i tragitti che partono da qui. */
+    static func qui() -> Punto? {
+        let p = PosizioneRicordata.leggi()
+        return PianoBKt.puntoOppureNiente(c: p != nil, lat: p?.0 ?? 0, lon: p?.1 ?? 0)
+    }
+
+    private static func mostra(_ n: NotificaAvviso, suona: Bool) async {
+        let contenuto = UNMutableNotificationContent()
+        contenuto.title = n.titolo
+        contenuto.body = n.testo
+        contenuto.sound = suona ? .default : nil
+        if !suona { contenuto.interruptionLevel = .passive }
+        contenuto.userInfo = ["apri": n.apri]
+        // con lo stesso codice "servizio ripreso" prende il posto di "servizio interrotto"
+        let richiesta = UNNotificationRequest(identifier: n.id, content: contenuto, trigger: nil)
+        try? await UNUserNotificationCenter.current().add(richiesta)
     }
 }
