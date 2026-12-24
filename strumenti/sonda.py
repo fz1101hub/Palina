@@ -31,38 +31,33 @@ def leggi(url, massimo=3_000_000):
         print("===", url, "ERRORE", e)
         return ""
 
+def senza(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
 
-print(leggi(BASE + "/robots.txt")[:1500])
-pagina = leggi(BASE + "/infomobilita/oggi-a-roma/")
-print("LINK DICHIARATI")
-for m in re.findall(r"<link[^>]+(?:alternate|api\.w\.org)[^>]*>", pagina):
-    print(" ", m[:300])
-i = pagina.find("valida fino al")
-if i < 0:
-    i = pagina.lower().find("fino al")
-print("SCHEDA GREZZA")
-print(pagina[max(0, i - 2500): i + 1800])
-print("TITOLI")
-for m in re.findall(r"<h[1-6][^>]*>\s*<a[^>]+href=\"([^\"]*/infomobilita/[^\"]+)\"[^>]*>(.*?)</a>", pagina, re.S)[:40]:
-    print(" ", m[0], "|", re.sub(r"\s+", " ", re.sub("<[^>]+>", "", m[1])).strip())
-print("AJAX", sorted(set(re.findall(r"(?:admin-ajax\.php|wp-json[^\"'\\ ]*)", pagina)))[:20])
 
-# l'API di WordPress, se la pagina la dichiara
-api = re.search(r"<link[^>]+api\.w\.org[^>]+href=[\"']([^\"']+)", pagina) or re.search(r"href=[\"']([^\"']+)[\"'][^>]+api\.w\.org", pagina)
-if api:
-    radice = api.group(1)
-    tipi = leggi(radice.rstrip("/") + "/wp/v2/types")
-    try:
-        for nome, t in json.loads(tipi).items():
-            print("  tipo", nome, t.get("rest_base"), t.get("name"))
-            if "infomob" in (nome + str(t.get("name"))).lower() or "avvis" in nome.lower():
-                testo = leggi(radice.rstrip("/") + "/wp/v2/" + t["rest_base"] + "?per_page=5")
-                print(testo[:6000])
-    except Exception as e:  # noqa: BLE001
-        print("  non e' JSON:", e, tipi[:300])
-
-print("AVVISO SINGOLO")
-una = leggi(BASE + "/infomobilita/metro-a-chiusa-stazione-re-di-roma/")
-k = una.find("Validit")
-print(una[max(0, k - 2500): k + 2500])
-print([m[:300] for m in re.findall(r"<link[^>]+(?:alternate|api\.w\.org)[^>]*>", una)])
+API = BASE + "/wp-json/wp/v2/infomobilita"
+prima = json.loads(leggi(API + "?per_page=1"))
+print("COMPLETO", json.dumps(prima, ensure_ascii=False)[:5000])
+campi = "id,date_gmt,modified_gmt,slug,title,content,excerpt,acf,meta,class_list,categories,link"
+due = leggi(API + "?per_page=2&_fields=" + campi)
+print("CAMPI", due[:3500])
+print("STORICO")
+visti = set()
+for parola in ("metro", "metropolitana", "ferrovia", "sciopero"):
+    for pagina_n in (1, 2):
+        t = leggi(API + "?search=" + parola + "&per_page=100&page=" + str(pagina_n) + "&_fields=id,date_gmt,modified_gmt,slug,title,content,acf")
+        try:
+            voci = json.loads(t)
+        except Exception:  # noqa: BLE001
+            break
+        if not isinstance(voci, list):
+            break
+        for v in voci:
+            if v["id"] in visti:
+                continue
+            visti.add(v["id"])
+            titolo = senza(v["title"]["rendered"])
+            print("STO", json.dumps([v["id"], v["date_gmt"], v["modified_gmt"], v["slug"], titolo, senza(v["content"]["rendered"])[:420]], ensure_ascii=False))
+print("ADESSO")
+for v in json.loads(leggi(API + "?per_page=50&orderby=modified&_fields=id,date_gmt,modified_gmt,slug,title,class_list")):
+    print("ORA", v["id"], v["date_gmt"], v["modified_gmt"], senza(v["title"]["rendered"]), [c for c in v.get("class_list", []) if "category" in c or "tag" in c])
