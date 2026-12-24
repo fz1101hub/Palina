@@ -2,7 +2,7 @@
 package it.palinaroma.dati
 
 internal val INGLESE: Map<String, String> by lazy {
-    HashMap<String, String>(1722).also {
+    HashMap<String, String>(1726).also {
         inglese1(it)
         inglese2(it)
         inglese3(it)
@@ -571,6 +571,7 @@ private fun inglese4(m: HashMap<String, String>) {
     m["Senza la fermata {0}"] = "Without stop {0}"
     m["Senza {0}"] = "Without {0}"
     m["Servizio aggiuntivo"] = "Extra service"
+    m["Servizio interrotto"] = "Service interrupted"
     m["Servizio modificato"] = "Service changed"
     m["Servizio ridotto"] = "Reduced service"
     m["Servizio sospeso"] = "Service suspended"
@@ -621,13 +622,14 @@ private fun inglese4(m: HashMap<String, String>) {
     m["Tra {0} minuti, {1}."] = "In {0} minutes, {1}."
     m["Tra {0} minuto, {1}."] = "In {0} minute, {1}."
     m["Tracciati"] = "Routes"
-    m["Traghetto"] = "Ferry"
 }
 
 private fun inglese5(m: HashMap<String, String>) {
+    m["Traghetto"] = "Ferry"
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Journeys calculated by Transitous with data from Roma Mobilità, Cotral, Trenitalia and OpenStreetMap. Tap here for all the sources."
     m["Tragitto"] = "Journey"
     m["Tragitto salvato"] = "Saved journey"
+    m["Tram"] = "Tram"
     m["Transitous ha ricevuto troppe richieste: riprova tra qualche minuto."] = "Transitous has received too many requests: try again in a few minutes."
     m["Transitous ha risposto con un errore ({0})."] = "Transitous replied with an error ({0})."
     m["Transitous non ha risposto."] = "Transitous didn't respond."
@@ -773,11 +775,11 @@ private fun inglese5(m: HashMap<String, String>) {
     m["sabato"] = "Saturday"
     m["sabato e domenica"] = "Saturday and Sunday"
     m["scegli la fermata quando sei a bordo"] = "choose the stop once you're on board"
-    m["secondo l'orario"] = "according to the timetable"
-    m["settembre"] = "September"
 }
 
 private fun inglese6(m: HashMap<String, String>) {
+    m["secondo l'orario"] = "according to the timetable"
+    m["settembre"] = "September"
     m["soppressa"] = "cancelled"
     m["soppresso"] = "cancelled"
     m["stimato"] = "estimated"
@@ -892,7 +894,7 @@ private fun inglese6(m: HashMap<String, String>) {
 }
 
 internal val FRANCESE: Map<String, String> by lazy {
-    HashMap<String, String>(1722).also {
+    HashMap<String, String>(1726).also {
         francese1(it)
         francese2(it)
         francese3(it)
@@ -1461,6 +1463,7 @@ private fun francese4(m: HashMap<String, String>) {
     m["Senza la fermata {0}"] = "Sans l'arrêt {0}"
     m["Senza {0}"] = "Sans {0}"
     m["Servizio aggiuntivo"] = "Service supplémentaire"
+    m["Servizio interrotto"] = "Service interrompu"
     m["Servizio modificato"] = "Service modifié"
     m["Servizio ridotto"] = "Service réduit"
     m["Servizio sospeso"] = "Service suspendu"
@@ -1511,13 +1514,14 @@ private fun francese4(m: HashMap<String, String>) {
     m["Tra {0} minuti, {1}."] = "Dans {0} minutes, {1}."
     m["Tra {0} minuto, {1}."] = "Dans {0} minute, {1}."
     m["Tracciati"] = "Tracés"
-    m["Traghetto"] = "Ferry"
 }
 
 private fun francese5(m: HashMap<String, String>) {
+    m["Traghetto"] = "Ferry"
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Trajets calculés par Transitous avec les données de Roma Mobilità, Cotral, Trenitalia et OpenStreetMap. Touchez ici pour toutes les sources."
     m["Tragitto"] = "Trajet"
     m["Tragitto salvato"] = "Trajet enregistré"
+    m["Tram"] = "Tram"
     m["Transitous ha ricevuto troppe richieste: riprova tra qualche minuto."] = "Transitous a reçu trop de requêtes : réessayez dans quelques minutes."
     m["Transitous ha risposto con un errore ({0})."] = "Transitous a répondu par une erreur ({0})."
     m["Transitous non ha risposto."] = "Transitous n'a pas répondu."
@@ -1663,11 +1667,11 @@ private fun francese5(m: HashMap<String, String>) {
     m["sabato"] = "samedi"
     m["sabato e domenica"] = "samedi et dimanche"
     m["scegli la fermata quando sei a bordo"] = "choisissez l'arrêt une fois à bord"
-    m["secondo l'orario"] = "selon les horaires"
-    m["settembre"] = "septembre"
 }
 
 private fun francese6(m: HashMap<String, String>) {
+    m["secondo l'orario"] = "selon les horaires"
+    m["settembre"] = "septembre"
     m["soppressa"] = "supprimée"
     m["soppresso"] = "supprimé"
     m["stimato"] = "estimé"
@@ -1782,7 +1786,7 @@ private fun francese6(m: HashMap<String, String>) {
 }
 
 internal val SPAGNOLO: Map<String, String> by lazy {
-    HashMap<String, String>(1722).also {
+    HashMap<String, String>(1726).also {
         spagnolo1(it)
         spagnolo2(it)
         spagnolo3(it)
@@ -2351,6 +2355,7 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["Senza la fermata {0}"] = "Sin la parada {0}"
     m["Senza {0}"] = "Sin {0}"
     m["Servizio aggiuntivo"] = "Servicio adicional"
+    m["Servizio interrotto"] = "Servicio interrumpido"
     m["Servizio modificato"] = "Servicio modificado"
     m["Servizio ridotto"] = "Servicio reducido"
     m["Servizio sospeso"] = "Servicio suspendido"
@@ -2401,13 +2406,14 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["Tra {0} minuti, {1}."] = "En {0} minutos, {1}."
     m["Tra {0} minuto, {1}."] = "En {0} minuto, {1}."
     m["Tracciati"] = "Recorridos"
-    m["Traghetto"] = "Ferri"
 }
 
 private fun spagnolo5(m: HashMap<String, String>) {
+    m["Traghetto"] = "Ferri"
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Trayectos calculados por Transitous con datos de Roma Mobilità, Cotral, Trenitalia y OpenStreetMap. Toca aquí para ver todas las fuentes."
     m["Tragitto"] = "Trayecto"
     m["Tragitto salvato"] = "Trayecto guardado"
+    m["Tram"] = "Tranvía"
     m["Transitous ha ricevuto troppe richieste: riprova tra qualche minuto."] = "Transitous ha recibido demasiadas solicitudes: inténtalo de nuevo en unos minutos."
     m["Transitous ha risposto con un errore ({0})."] = "Transitous respondió con un error ({0})."
     m["Transitous non ha risposto."] = "Transitous no respondió."
@@ -2553,11 +2559,11 @@ private fun spagnolo5(m: HashMap<String, String>) {
     m["sabato"] = "sábado"
     m["sabato e domenica"] = "sábado y domingo"
     m["scegli la fermata quando sei a bordo"] = "elige la parada cuando estés a bordo"
-    m["secondo l'orario"] = "según el horario"
-    m["settembre"] = "septiembre"
 }
 
 private fun spagnolo6(m: HashMap<String, String>) {
+    m["secondo l'orario"] = "según el horario"
+    m["settembre"] = "septiembre"
     m["soppressa"] = "suprimida"
     m["soppresso"] = "suprimido"
     m["stimato"] = "estimado"
@@ -2672,7 +2678,7 @@ private fun spagnolo6(m: HashMap<String, String>) {
 }
 
 internal val TEDESCO: Map<String, String> by lazy {
-    HashMap<String, String>(1722).also {
+    HashMap<String, String>(1726).also {
         tedesco1(it)
         tedesco2(it)
         tedesco3(it)
@@ -3241,6 +3247,7 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["Senza la fermata {0}"] = "Ohne Haltestelle {0}"
     m["Senza {0}"] = "Ohne {0}"
     m["Servizio aggiuntivo"] = "Zusätzlicher Verkehr"
+    m["Servizio interrotto"] = "Betrieb unterbrochen"
     m["Servizio modificato"] = "Geänderter Verkehr"
     m["Servizio ridotto"] = "Eingeschränkter Verkehr"
     m["Servizio sospeso"] = "Verkehr eingestellt"
@@ -3291,13 +3298,14 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["Tra {0} minuti, {1}."] = "In {0} Minuten, {1}."
     m["Tra {0} minuto, {1}."] = "In {0} Minute, {1}."
     m["Tracciati"] = "Linienverläufe"
-    m["Traghetto"] = "Fähre"
 }
 
 private fun tedesco5(m: HashMap<String, String>) {
+    m["Traghetto"] = "Fähre"
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Verbindungen berechnet von Transitous mit Daten von Roma Mobilità, Cotral, Trenitalia und OpenStreetMap. Tippe hier für alle Quellen."
     m["Tragitto"] = "Verbindung"
     m["Tragitto salvato"] = "Gespeicherte Strecke"
+    m["Tram"] = "Tram"
     m["Transitous ha ricevuto troppe richieste: riprova tra qualche minuto."] = "Transitous hat zu viele Anfragen erhalten: Versuche es in ein paar Minuten erneut."
     m["Transitous ha risposto con un errore ({0})."] = "Transitous antwortete mit einem Fehler ({0})."
     m["Transitous non ha risposto."] = "Transitous hat nicht geantwortet."
@@ -3443,11 +3451,11 @@ private fun tedesco5(m: HashMap<String, String>) {
     m["sabato"] = "Samstag"
     m["sabato e domenica"] = "Samstag und Sonntag"
     m["scegli la fermata quando sei a bordo"] = "wähle die Haltestelle, wenn du eingestiegen bist"
-    m["secondo l'orario"] = "laut Fahrplan"
-    m["settembre"] = "September"
 }
 
 private fun tedesco6(m: HashMap<String, String>) {
+    m["secondo l'orario"] = "laut Fahrplan"
+    m["settembre"] = "September"
     m["soppressa"] = "entfällt"
     m["soppresso"] = "fällt aus"
     m["stimato"] = "geschätzt"
@@ -3562,7 +3570,7 @@ private fun tedesco6(m: HashMap<String, String>) {
 }
 
 internal val PORTOGHESE: Map<String, String> by lazy {
-    HashMap<String, String>(1722).also {
+    HashMap<String, String>(1726).also {
         portoghese1(it)
         portoghese2(it)
         portoghese3(it)
@@ -4131,6 +4139,7 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["Senza la fermata {0}"] = "Sem a parada {0}"
     m["Senza {0}"] = "Sem {0}"
     m["Servizio aggiuntivo"] = "Serviço adicional"
+    m["Servizio interrotto"] = "Serviço interrompido"
     m["Servizio modificato"] = "Serviço alterado"
     m["Servizio ridotto"] = "Serviço reduzido"
     m["Servizio sospeso"] = "Serviço suspenso"
@@ -4181,13 +4190,14 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["Tra {0} minuti, {1}."] = "Em {0} minutos, {1}."
     m["Tra {0} minuto, {1}."] = "Em {0} minuto, {1}."
     m["Tracciati"] = "Traçados"
-    m["Traghetto"] = "Balsa"
 }
 
 private fun portoghese5(m: HashMap<String, String>) {
+    m["Traghetto"] = "Balsa"
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Trajetos calculados pelo Transitous com dados da Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Toque aqui para ver todas as fontes."
     m["Tragitto"] = "Trajeto"
     m["Tragitto salvato"] = "Trajeto salvo"
+    m["Tram"] = "Bonde"
     m["Transitous ha ricevuto troppe richieste: riprova tra qualche minuto."] = "O Transitous recebeu solicitações demais: tente de novo em alguns minutos."
     m["Transitous ha risposto con un errore ({0})."] = "O Transitous respondeu com um erro ({0})."
     m["Transitous non ha risposto."] = "O Transitous não respondeu."
@@ -4333,11 +4343,11 @@ private fun portoghese5(m: HashMap<String, String>) {
     m["sabato"] = "sábado"
     m["sabato e domenica"] = "sábado e domingo"
     m["scegli la fermata quando sei a bordo"] = "escolha a parada quando estiver a bordo"
-    m["secondo l'orario"] = "conforme o horário"
-    m["settembre"] = "setembro"
 }
 
 private fun portoghese6(m: HashMap<String, String>) {
+    m["secondo l'orario"] = "conforme o horário"
+    m["settembre"] = "setembro"
     m["soppressa"] = "cancelada"
     m["soppresso"] = "cancelado"
     m["stimato"] = "estimado"

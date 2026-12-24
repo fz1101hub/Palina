@@ -171,6 +171,8 @@ class PromemoriaEAvvisiTest {
         val alle17 = notizia(30, "Sciopero tpl, lo stato del servizio", 500, "Questa la situazione:\nMetro A attiva\nMetro B attiva\nMetro C chiusa tra Fontana Candida e Pantano.")
         val poi = notizieDaDire(listOf(alle17), setOf("MEA", "MEB", "MEB1", "MEC"), e.visti, null)
         assertEquals(listOf("Metro A: servizio ripreso"), poi.notifiche.map { it.titolo })
+        val tram = notizia(33, "Oggi bus al posto dei tram sulle linee 2, 3 e 8", 0)
+        assertEquals("Tram 3, 8: servizio interrotto", notizieDaDire(listOf(tram), setOf("3", "8", "MEA"), setOf("metro:0:m"), null).notifiche.single().titolo)
         // solo la B: corse ridotte, chiamata Metro B anche per chi prende la B1
         assertEquals("Metro B: modifiche al servizio", notizieDaDire(listOf(sciopero), setOf("MEB", "MEB1"), setOf("metro:0:m"), null).notifiche.single().titolo)
 

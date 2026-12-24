@@ -166,9 +166,12 @@ internal fun ancoraValide(notizie: List<NotiziaMobilita>): List<NotiziaMobilita>
     if (stati.isEmpty() && n.sciopero == null) null else n.copy(stati = stati)
 }
 
-/** "Metro A, Metro C". Una notizia sulla "Metro B" vale anche per la B1, ma si chiama Metro B. */
-private fun nomiPerNotizia(linee: Collection<String>, orario: Orario?): String =
-    linee.map { if (it == "MEB1" && "MEB" in linee) "MEB" else it }.distinct().joinToString(", ") { nomeLineaPerTe(it, orario) }
+/** "Metro A, Metro C", "Tram 3, 8". Una notizia sulla "Metro B" vale anche per la B1, ma si chiama Metro B. */
+private fun nomiPerNotizia(linee: Collection<String>, orario: Orario?): String {
+    val (tram, altre) = linee.map { if (it == "MEB1" && "MEB" in linee) "MEB" else it }.distinct().partition { it.first().isDigit() }
+    val nomi = altre.map { nomeLineaPerTe(it, orario) } + if (tram.isEmpty()) emptyList() else listOf(tx("Tram") + " " + tram.joinToString(", "))
+    return nomi.joinToString(", ")
+}
 
 private fun apriLineaONiente(linea: String): String = if (linea in LineeFerro.REGIONALI) "home" else "linea:$linea"
 

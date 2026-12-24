@@ -271,7 +271,8 @@ fun schedaAvviso(a: AvvisoServizio, adesso: Long, nomiLinee: List<String> = empt
             ?.takeIf { it - adesso < 400L * 24 * 3600 }
             ?.let { tx("fino al {0}", giornoEOraBreve(it)) }
     }
-    val tipo = testoEffetto(a.effetto)
+    // le notizie sulla metro dicono di solito una tratta: "interrotto", non "sospeso"
+    val tipo = if (a.effetto == 1 && a.chiusura.isNotEmpty()) tx("Servizio interrotto") else testoEffetto(a.effetto)
     return SchedaAvviso(
         id = a.id,
         titolo = titolo.ifEmpty { testo.lineSequence().firstOrNull().orEmpty() },
