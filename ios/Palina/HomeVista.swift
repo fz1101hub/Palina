@@ -328,7 +328,7 @@ struct HomeVista: View {
         while !Task.isCancelled {
             orologio = Date()
             let qui = posizione.lat.flatMap { lat in posizione.lon.map { (lat, $0) } }
-            for t in salvati.elenco { await salvati.aggiornaPartenze(t, posizione: qui) }
+            for t in salvati.elenco { await salvati.aggiornaPartenze(t, posizione: qui, orario: archivio.orario) }
             orologio = Date()
             try? await Task.sleep(nanoseconds: 30_000_000_000)
         }

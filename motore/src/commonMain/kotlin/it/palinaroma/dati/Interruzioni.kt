@@ -5,12 +5,12 @@ import kotlinx.coroutines.withContext
 
 /*
  * Le linee e le fermate dei tragitti trovati che Roma Mobilita' dice sospese o
- * chiuse adesso (la Metro A ferma per sciopero, la stazione Barberini chiusa per
+ * chiuse all'ora del viaggio (la Metro A ferma per sciopero, la stazione Barberini chiusa per
  * lavori): in cima ai risultati, con "Evitala" per ricalcolare senza. Si propone
  * soltanto: l'avviso puo' riguardare un pezzo della linea, decide chi viaggia.
  */
 
-/** Una linea o una fermata dei tragitti interrotta adesso, da poter evitare con un tocco. */
+/** Una linea o una fermata dei tragitti interrotta, da poter evitare con un tocco. */
 data class Interruzione(
     /** Cosa evitare toccando "Evitala" (una linea o una fermata). */
     val evitata: LineaEvitata,
@@ -30,79 +30,107 @@ object TestiInterruzioni {
 /** Effetti di GTFS-Realtime che non fermano il servizio: ridotto, ritardi, deviazione, aggiunto, fermata spostata, accessibilita'. */
 private val EFFETTI_NON_INTERRUZIONE = setOf(2, 3, 4, 5, 9, 11)
 
-/** Le parole di un avviso che dice che una linea o una fermata non funziona. */
-private val PAROLE_INTERRUZIONE = Regex(
-    "\\b(sospes[oaie]|sospensione|interrott[oaie]|interruzione|chius[oaie]|chiusura|soppress[oaie]|" +
-        "non effettua|non ferma|suspended|closed|closure|interrupted)\\b",
-    RegexOption.IGNORE_CASE,
+// Le parole vengono dagli avvisi veri di Roma Mobilita': quasi nessuno usa l'effetto "servizio
+// sospeso", e "chiusa"/"chiusura" di solito e' di una strada ("chiusa al traffico via ..."): conta
+// solo se si parla del servizio, della linea o della metro.
+private const val SERVIZIO = "(servizio|linea|metro|metropolitana|tratta|circolazione|corse|tram)"
+private val SERVIZIO_FERMO = listOf(
+    Regex("\\b$SERVIZIO\\b[^.\\n]{0,40}\\b(sospes[oaie]|interrott[oaie]|soppress[oaie]|chius[oa](?! al t)|non attiv[oa])\\b", RegexOption.IGNORE_CASE),
+    Regex("\\b(sospensione|interruzione|sospes[oa]|interrott[oa]|soppress[oa])\\b[^.\\n]{0,30}\\b$SERVIZIO\\b", RegexOption.IGNORE_CASE),
 )
 
-/** L'avviso dice che il servizio e' sospeso: per l'effetto (1 = NO_SERVICE) o, se l'effetto non lo dice, per le parole. */
-fun eUnaInterruzione(a: AvvisoServizio): Boolean {
+/** Un avviso di una fermata, di un ascensore o di un accesso: non ferma tutta la linea. */
+private val SOLO_UN_POSTO = Regex("\\b(fermat[ae]|stazion[ei]|ascensor[ei]|scal[ae]|montascale|servoscala|access[oi]|ingress[oi]|uscit[ae])\\b", RegexOption.IGNORE_CASE)
+
+private val FERMATA_O_STAZIONE = Regex("\\b(fermat[ae]|stazion[ei])\\b", RegexOption.IGNORE_CASE)
+private val CHIUSA = Regex("\\b(chius[ae]|chiusura|sospes[ae]|soppress[ae]|non attiv[ae]|non ferma(no)?)\\b", RegexOption.IGNORE_CASE)
+private val ACCESSO = Regex("\\b(ascensor[ei]|scal[ae]|montascale|servoscala|access[oi]|ingress[oi]|uscit[ae]|bigliett\\w+)\\b", RegexOption.IGNORE_CASE)
+
+/** "non fa la fermata 80610", "sospese fermate 70583-70584", "saltano la fermata ...". */
+private val SALTA = Regex("\\b(sospes[ae]|soppress[ae]|non (fa|fanno|effettua|effettuano|ferma|fermano)|salta(no)?)\\b", RegexOption.IGNORE_CASE)
+
+/** Dopo queste parole si parla della fermata da usare al suo posto. */
+private val INVECE = Regex("\\b(e fa|e fanno|effettua|effettuano|utilizzare|in alternativa|provvisori[ae]|anche)\\b", RegexOption.IGNORE_CASE)
+
+/** Il testo dell'avviso in italiano (titolo e testo), a frasi: "8.30" resta intero. */
+private fun frasi(a: AvvisoServizio): List<String> =
+    listOf(testoInLingua(a.titolo, "it"), testoInLingua(a.testo, "it"))
+        .flatMap { pulisciTestoAvviso(it).split(Regex("\\.\\s+|\\n")) }
+        .map { it.trim() }.filter { it.isNotEmpty() }
+
+/** L'avviso dice che la linea e' ferma: per l'effetto (1 = NO_SERVICE) o, se l'effetto non lo dice, per il titolo. */
+fun fermaLaLinea(a: AvvisoServizio): Boolean {
     if (a.effetto == 1) return true
     if (a.effetto in EFFETTI_NON_INTERRUZIONE) return false
-    val testo = a.titolo.values.joinToString(" ") + " " + a.testo.values.joinToString(" ")
-    return PAROLE_INTERRUZIONE.containsMatchIn(testo)
+    val titolo = pulisciTestoAvviso(testoInLingua(a.titolo, "it"))
+    return !SOLO_UN_POSTO.containsMatchIn(titolo) && SERVIZIO_FERMO.any { it.containsMatchIn(titolo) }
 }
 
-/** Il nome della fermata compare nel testo dell'avviso ("chiusa la stazione Barberini"). */
-private fun nominaFermata(testoNormalizzato: String, nome: String): Boolean {
-    val n = normalizza(nome)
-    return n.length >= 4 && " $testoNormalizzato ".contains(" $n ")
+/** I codici delle fermate che l'avviso dice saltate o sospese ("non fa la fermata 80610"). */
+fun fermateSaltate(a: AvvisoServizio): Set<String> = frasi(a).flatMap { f ->
+    SALTA.findAll(f).flatMap { m ->
+        val dopo = f.substring(m.range.last + 1).take(160)
+        val fino = INVECE.find(dopo)?.range?.first ?: dopo.length
+        Regex("\\d{5,}").findAll(dopo.substring(0, fino)).flatMap { c ->
+            // "7058678881": due codici attaccati
+            if (c.value.length % 5 == 0) c.value.chunked(5) else emptyList()
+        }
+    }
+}.toSet()
+
+/** L'avviso dice chiusa la fermata o stazione [nome] (non solo un ascensore o un'uscita). */
+fun diceChiusa(a: AvvisoServizio, nome: String): Boolean {
+    // "Barberini (MA)": senza le sigle
+    val n = normalizza(nome.substringBefore('('))
+    if (n.length < 4) return false
+    return frasi(a).any { f ->
+        FERMATA_O_STAZIONE.containsMatchIn(f) && CHIUSA.containsMatchIn(f) && !ACCESSO.containsMatchIn(f) &&
+            " ${normalizza(f)} ".contains(" $n ")
+    }
 }
 
 /**
- * Le interruzioni che toccano i [tragitti]: per ogni mezzo, un avviso attivo che lo
- * interrompe sulla sua linea ([lineaApp]: l'id della linea nell'app) o sulle fermate
- * dove si sale e si scende ([fermataApp]). Se l'avviso nomina fermate (o le dice nel
- * testo) si propone di evitare la fermata, altrimenti tutta la linea. Senza quelle
- * gia' [evitate], al massimo 3. [adesso] in secondi.
+ * Le interruzioni che toccano i [tragitti]: per ogni mezzo, un avviso che vale all'ora
+ * della sua partenza e ferma la sua linea ([lineaApp]: l'id della linea nell'app) o una
+ * fermata dove si sale o si scende ([fermataApp]). Se riguarda una fermata si propone di
+ * evitare quella, altrimenti tutta la linea. Senza quelle gia' [evitate], al massimo 3.
  */
 fun interruzioniDeiTragitti(
     avvisi: List<AvvisoServizio>,
     tragitti: List<Tragitto>,
     evitate: List<LineaEvitata>,
-    adesso: Long,
     lineaApp: (Tratto) -> String?,
     fermataApp: (Tappa) -> String?,
 ): List<Interruzione> {
-    val attivi = avvisi.filter { it.attivo(adesso) && !it.generale && eUnaInterruzione(it) }
-    if (attivi.isEmpty()) return emptyList()
+    // cosa dice ogni avviso si legge una volta sola
+    data class Letto(val a: AvvisoServizio, val linea: Boolean, val saltate: Set<String>)
+    val letti = avvisi.filter { !it.generale }.map { Letto(it, fermaLaLinea(it), fermateSaltate(it)) }
+    if (letti.isEmpty()) return emptyList()
     val gia = evitate.map { it.chiave }.toSet()
     val trovate = LinkedHashMap<String, Interruzione>()
+    fun aggiungi(e: LineaEvitata, titolo: String, a: AvvisoServizio) {
+        if (e.chiave in gia || e.chiave in trovate) return
+        val dettaglio = pulisciTestoAvviso(testoInLingua(a.titolo)).ifEmpty {
+            pulisciTestoAvviso(testoInLingua(a.testo)).lineSequence().firstOrNull().orEmpty()
+        }.replace('\n', ' ').let { if (it.length > 200) it.take(199).trimEnd() + "…" else it }
+        trovate[e.chiave] = Interruzione(e, titolo, dettaglio, listOf(titolo, dettaglio).filter { it.isNotEmpty() }.joinToString(". "))
+    }
     for (t in tragitti) {
-        if (usaLineeEvitate(t, evitate)) continue
         for (m in t.mezzi) {
             val linea = lineaApp(m)
-            val salita = fermataApp(m.da)
-            val discesa = fermataApp(m.a)
-            for (a in attivi) {
+            val tappe = listOf(m.da, m.a).map { it to fermataApp(it) }
+            for ((a, ferma, saltate) in letti) {
                 val sullaLinea = linea != null && linea in a.linee
-                val dettaglio = pulisciTestoAvviso(testoInLingua(a.titolo)).ifEmpty {
-                    pulisciTestoAvviso(testoInLingua(a.testo)).lineSequence().firstOrNull().orEmpty()
-                }.let { if (it.length > 200) it.take(199).trimEnd() + "…" else it }
-                val testo = normalizza(a.titolo.values.joinToString(" ") + " " + a.testo.values.joinToString(" "))
-                val fermate = buildList {
-                    if (salita != null && salita in a.fermate && (a.linee.isEmpty() || sullaLinea)) add(m.da)
-                    if (discesa != null && discesa in a.fermate && (a.linee.isEmpty() || sullaLinea)) add(m.a)
-                    // l'avviso e' sulla linea ma dice la fermata solo nel testo
-                    if (isEmpty() && sullaLinea) {
-                        if (nominaFermata(testo, m.da.nome)) add(m.da)
-                        if (nominaFermata(testo, m.a.nome)) add(m.a)
-                    }
+                if (!sullaLinea && a.linee.isNotEmpty()) continue
+                if (!a.attivo(m.partenza / 1000)) continue
+                val chiuse = tappe.filter { (tappa, id) ->
+                    (id != null && (id in saltate || (id in a.fermate && (a.effetto == 1 || diceChiusa(a, tappa.nome))))) ||
+                        (sullaLinea && a.effetto !in EFFETTI_NON_INTERRUZIONE && diceChiusa(a, tappa.nome))
                 }
-                if (fermate.isNotEmpty()) {
-                    for (tappa in fermate) {
-                        val f = fermataDelTratto(tappa, m)
-                        if (f.chiave in gia || f.chiave in trovate) continue
-                        val titolo = TestiInterruzioni.chiusa(f.nome)
-                        trovate[f.chiave] = Interruzione(f, titolo, dettaglio, "$titolo. $dettaglio")
-                    }
-                } else if (sullaLinea && a.fermate.isEmpty()) {
-                    val l = lineaDelTratto(m)
-                    if (l.chiave in gia || l.chiave in trovate) continue
-                    val titolo = TestiInterruzioni.sospesa(l.nome)
-                    trovate[l.chiave] = Interruzione(l, titolo, dettaglio, "$titolo. $dettaglio")
+                if (chiuse.isNotEmpty()) {
+                    chiuse.forEach { (tappa, _) -> fermataDelTratto(tappa, m).let { aggiungi(it, TestiInterruzioni.chiusa(it.nome), a) } }
+                } else if (sullaLinea && ferma && a.fermate.isEmpty()) {
+                    lineaDelTratto(m).let { aggiungi(it, TestiInterruzioni.sospesa(it.nome), a) }
                 }
             }
         }
@@ -129,6 +157,29 @@ fun fermataAppDellaTappa(tappa: Tappa, orario: Orario?): String? {
     return orario?.let { runCatching { fermataLocale(it, tappa)?.id }.getOrNull() }
 }
 
+/** Lo sciopero nel giorno del viaggio, in cima ai tragitti: "Sciopero oggi", cosa dice l'avviso e le fasce garantite. */
+data class ScioperoViaggio(val titolo: String, val dettaglio: String, val perVoce: String)
+
+/** Lo sciopero che vale quando si parte ([partenzaMs]), o null. */
+fun scioperoAllaPartenza(avvisi: List<AvvisoServizio>, partenzaMs: Long, adessoMs: Long): ScioperoViaggio? {
+    val attivi = avvisi.filter { eUnoSciopero(it) && it.attivo(partenzaMs / 1000) }
+    // il giorno e' quello del viaggio, non quello in cui lo sciopero comincia
+    val s = scioperi(attivi, partenzaMs / 1000).firstOrNull() ?: return null
+    val giorno = giornoARoma(partenzaMs)
+    val titolo = titoloSciopero(s.copy(oggi = giorno == giornoARoma(adessoMs), domani = giorno == domaniARoma(adessoMs)))
+    val dettaglio = listOfNotNull(s.titolo, s.fasce).filter { it.isNotBlank() }.joinToString(". ")
+    return ScioperoViaggio(titolo, dettaglio, "$titolo. $dettaglio")
+}
+
+/** Lo sciopero per i tragitti trovati, dagli avvisi di Roma Mobilita' (null senza rete o senza scioperi). */
+suspend fun scioperoPerTragitti(tragitti: List<Tragitto>): ScioperoViaggio? = try {
+    tragitti.minOfOrNull { it.partenza }?.let { scioperoAllaPartenza(AvvisiRoma.tutti(), it, adessoMs()) }
+} catch (e: CancellationException) {
+    throw e
+} catch (_: Exception) {
+    null
+}
+
 /** Le interruzioni dei tragitti trovati (vuoto senza rete o con un errore: non devono fermare i risultati). */
 suspend fun interruzioniPerTragitti(orario: Orario?, tragitti: List<Tragitto>, evitate: List<LineaEvitata>): List<Interruzione> = try {
     if (tragitti.isEmpty()) {
@@ -140,7 +191,7 @@ suspend fun interruzioniPerTragitti(orario: Orario?, tragitti: List<Tragitto>, e
         } else {
             withContext(dispatcherDati) {
                 interruzioniDeiTragitti(
-                    avvisi, tragitti.take(10), evitate, adessoMs() / 1000,
+                    avvisi, tragitti.take(10), evitate,
                     { lineaAppDelTratto(it, orario) }, { fermataAppDellaTappa(it, orario) },
                 )
             }

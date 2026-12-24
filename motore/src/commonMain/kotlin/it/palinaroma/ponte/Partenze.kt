@@ -43,7 +43,7 @@ data class RichiestaPartenze(val lineaId: String, val direzione: Int, val domani
 data class PartenzeOrologio(val chiave: String, val creato: Long, val scheda: SchedaPartenze)
 
 /** Le partenze in JSON e ritorno (dal telefono all'orologio). */
-object CodificaPartenze {
+object CodificaPartenzeOrologio {
     fun scrivi(p: PartenzeOrologio): String = ScriviJson.testo(
         buildMap {
             put("v", 1)

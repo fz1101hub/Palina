@@ -235,6 +235,14 @@ private fun risultatiTragitti(s: StatoTragitti, inCorso: Boolean, aspettoPosizio
         aspettoPosizione -> parti += el("p", "messaggio rientro", tx("Cerco dove sei…"))
         inCorso -> parti += el("p", "messaggio rientro", tx("Calcolo i tragitti…"))
         else -> {
+            s.sciopero?.let { sc ->
+                parti += el("div", "interruzione") {
+                    dentro("div", "testi") {
+                        dentro("strong", testo = "⚠ " + sc.titolo)
+                        if (sc.dettaglio.isNotEmpty()) dentro("span", "sotto", sc.dettaglio)
+                    }
+                }
+            }
             // linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
             s.interruzioni.forEach { i ->
                 parti += el("div", "interruzione") {

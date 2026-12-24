@@ -14,16 +14,13 @@ final class Tragitti: ObservableObject {
     private var orario: Orario?
     private let memoria = UserDefaults.standard
 
-    init() {
-        // senza gradini resta scelto, come su Android
-        OpzioniTragitti.shared.senzaGradini = memoria.bool(forKey: "tragitti_senza_gradini")
-    }
-
     /** "Evita una linea" o una fermata (o "Usa di nuovo" se e' gia' evitata): vale 24 ore, solo su questo iPhone. */
     func evita(_ linea: LineaEvitata) {
         guard let motore else { return }
         motore.evita(linea: linea)
         memoria.set(motore.testoLineeEvitate(), forKey: "tragitti_linee_evitate")
+        // i widget dei tragitti salvati si rifanno senza (o di nuovo con) quella linea
+        DatiWidgetIphone.condiviso.chiedi(forza: true)
         aggiorna()
     }
 
@@ -41,8 +38,6 @@ final class Tragitti: ObservableObject {
         guard self.orario !== orario else { return }
         self.orario = orario
         motore = MotoreTragitti(orario: orario)
-        // le linee evitate nelle ultime 24 ore
-        motore?.impostaLineeEvitate(testo: memoria.string(forKey: "tragitti_linee_evitate"))
         aggiorna()
     }
 
@@ -277,9 +272,23 @@ struct TragittiVista: View {
         } else if tragitti.inCorso || stato.inCorso {
             HStack(spacing: 12) { ProgressView(); Text(tx("Calcolo i tragitti…")).foregroundStyle(.secondary) }
         } else {
-            // linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
-            if !stato.interruzioni.isEmpty {
+            // lo sciopero nel giorno del viaggio; linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
+            if stato.sciopero != nil || !stato.interruzioni.isEmpty {
                 Section {
+                    if let s = stato.sciopero {
+                        HStack(alignment: .center, spacing: 10) {
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Tavolozza.oro)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(s.titolo).font(.body.weight(.semibold))
+                                if !s.dettaglio.isEmpty {
+                                    Text(s.dettaglio).font(.footnote).foregroundStyle(.secondary).lineLimit(4)
+                                }
+                            }
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(s.perVoce)
+                        .accessibilityIdentifier("sciopero-tragitti")
+                    }
                     ForEach(stato.interruzioni, id: \.evitata.chiave) { i in
                         HStack(alignment: .center, spacing: 10) {
                             Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Tavolozza.oro)

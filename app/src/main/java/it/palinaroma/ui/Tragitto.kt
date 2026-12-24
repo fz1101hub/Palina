@@ -53,6 +53,8 @@ import it.palinaroma.dati.fermateDaEvitare
 import it.palinaroma.dati.Interruzione
 import it.palinaroma.dati.TestiInterruzioni
 import it.palinaroma.dati.interruzioniPerTragitti
+import it.palinaroma.dati.ScioperoViaggio
+import it.palinaroma.dati.scioperoPerTragitti
 import it.palinaroma.dati.lineeEvitateAttive
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -176,6 +178,8 @@ object StatoTragitto {
     var condivisione by mutableStateOf<Map<String, String>>(emptyMap())
     /** Le linee e le fermate dei risultati sospese o chiuse adesso (avvisi di Roma Mobilita'). */
     var interruzioni by mutableStateOf<List<Interruzione>>(emptyList())
+    /** Lo sciopero nel giorno del viaggio, o null. */
+    var sciopero by mutableStateOf<ScioperoViaggio?>(null)
 
     /** I tragitti nell'ordine scelto: l'elenco e il dettaglio usano questo. */
     fun ordinati(): List<Tragitto> = (esito as? EsitoTragitti.Pronto)?.let { ordinaTragitti(it.tragitti, ordine) }.orEmpty()
@@ -217,6 +221,7 @@ object StatoTragitto {
         ultime = emptyMap()
         condivisione = emptyMap()
         interruzioni = emptyList()
+        sciopero = null
         val partenza = risolvi(context, daScelto)
         val arrivo = risolvi(context, aScelto)
         val (istante, arrivaEntro) = when (val q = quando) {
@@ -237,7 +242,12 @@ object StatoTragitto {
 
     /** Dopo i risultati (che si vedono subito): quali mezzi sono l'ultima o la penultima corsa. */
     private suspend fun segnaUltime(tragitti: List<Tragitto>) {
-        interruzioni = interruzioniPerTragitti(Archivio.orario.value, tragitti, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, System.currentTimeMillis()))
+        val interrotte = interruzioniPerTragitti(Archivio.orario.value, tragitti, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, System.currentTimeMillis()))
+        val sciopera = scioperoPerTragitti(tragitti)
+        // nel frattempo e' partita un'altra ricerca: questi avvisi sono di quella vecchia
+        if ((esito as? EsitoTragitti.Pronto)?.tragitti !== tragitti) return
+        interruzioni = interrotte
+        sciopero = sciopera
         seRiesce { suggerimentiCondivisione(tragitti) }?.let { condivisione = condivisione + it }
         val trovate = seRiesce { ultimeCorseTragitti(tragitti) } ?: return
         ultime = ultime + trovate
@@ -481,10 +491,13 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                     }
                 }
                 is EsitoTragitti.Pronto -> {
+                    stato.sciopero?.let { s -> item(key = "sciopero") { CartaAvvisoTragitti(s.titolo, s.dettaglio, s.perVoce, "sciopero-tragitti") } }
                     // linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
                     val gia = evitate.map { it.chiave }.toSet()
                     stato.interruzioni.filter { it.evitata.chiave !in gia }.forEach { i ->
-                        item(key = "interruzione-" + i.evitata.chiave) { CartaInterruzione(i) { Archivio.evitaLinea(i.evitata) } }
+                        item(key = "interruzione-" + i.evitata.chiave) { 
+                            CartaAvvisoTragitti(i.titolo, i.dettaglio, i.perVoce, "interruzione") { Archivio.evitaLinea(i.evitata) }
+                         }
                     }
                     if (esito.cursorePrima != null) {
                         item {
@@ -591,26 +604,28 @@ private fun TitoloMenu(testo: String) {
     )
 }
 
-/** Una linea o una fermata sospesa secondo Roma Mobilita', con "Evitala". */
+/** Un avviso di Roma Mobilita' in cima ai tragitti: lo sciopero, o una linea o fermata sospesa con "Evitala" ([evita]). */
 @Composable
-private fun CartaInterruzione(i: Interruzione, evita: () -> Unit) {
+private fun CartaAvvisoTragitti(titolo: String, dettaglio: String, perVoce: String, tag: String, evita: (() -> Unit)? = null) {
     Card(
         colors = CardDefaults.cardColors(containerColor = AccentoFondo),
-        modifier = Modifier.fillMaxWidth().testTag("interruzione"),
+        modifier = Modifier.fillMaxWidth().testTag(tag),
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.Warning, contentDescription = null, tint = Accento, modifier = Modifier.size(22.dp))
             Column(
-                Modifier.weight(1f).padding(horizontal = 10.dp).semantics(mergeDescendants = true) { contentDescription = i.perVoce },
+                Modifier.weight(1f).padding(horizontal = 10.dp).semantics(mergeDescendants = true) { contentDescription = perVoce },
             ) {
-                Text(i.titolo, fontWeight = FontWeight.Bold, color = Accento)
-                if (i.dettaglio.isNotEmpty()) Text(i.dettaglio, style = MaterialTheme.typography.bodySmall, maxLines = 3)
+                Text(titolo, fontWeight = FontWeight.Bold, color = Accento)
+                if (dettaglio.isNotEmpty()) Text(dettaglio, style = MaterialTheme.typography.bodySmall, maxLines = 4, overflow = TextOverflow.Ellipsis)
             }
-            Button(
-                onClick = evita,
-                colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro),
-                modifier = Modifier.testTag("evita-interruzione"),
-            ) { Text(TestiInterruzioni.EVITALA) }
+            if (evita != null) {
+                Button(
+                    onClick = evita,
+                    colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro),
+                    modifier = Modifier.testTag("evita-interruzione"),
+                ) { Text(TestiInterruzioni.EVITALA) }
+            }
         }
     }
 }

@@ -56,15 +56,14 @@ final class Salvati: ObservableObject {
     }
 
     /** Le partenze del tragitto [t]: si richiedono solo se vecchie di 2 minuti o finite. */
-    func aggiornaPartenze(_ t: TragittoSalvato, posizione: (Double, Double)?, forza: Bool = false) async {
+    func aggiornaPartenze(_ t: TragittoSalvato, posizione: (Double, Double)?, orario: Orario?, forza: Bool = false) async {
         let adesso = Int64(Date().timeIntervalSince1970 * 1000)
-        if !forza, let prima = partenze[t.id], adesso - prima.calcolato < 120_000,
-           prima.partenze.contains(where: { $0.partenza > adesso }) { return }
+        let prima = partenze[t.id]
+        if !forza, TragittiSalvatiKt.partenzeAncoraBuone(prima: prima, adessoMs: adesso, etaMs: 120_000, margineMs: 0) { return }
         let punto = posizione.map { Punto(lat: $0.0, lon: $0.1) }
-        guard let nuove = try? await TragittiSalvatiKt.partenzeTragittoSalvato(t: t, posizione: punto) else { return }
+        guard let nuove = try? await TragittiSalvatiKt.partenzeTragittoSalvato(t: t, posizione: punto, orario: orario) else { return }
         // senza rete restano quelle di prima
-        if nuove.partenze.isEmpty, let prima = partenze[t.id], prima.partenze.contains(where: { $0.partenza > adesso }) { return }
-        partenze[t.id] = nuove
+        partenze[t.id] = TragittiSalvatiKt.partenzeDaTenere(prima: prima, nuove: nuove, adessoMs: adesso)
     }
 
     func carta(_ t: TragittoSalvato, adesso: Date) -> CartaSalvato {

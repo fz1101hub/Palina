@@ -18,6 +18,8 @@ import it.palinaroma.dati.luogoDaJson
 import it.palinaroma.dati.luogoInJson
 import it.palinaroma.dati.oggetto
 import it.palinaroma.dati.oraARoma
+import it.palinaroma.dati.partenzeAncoraBuone
+import it.palinaroma.dati.partenzeDaTenere
 import it.palinaroma.dati.partenzeTragittoSalvato
 import it.palinaroma.dati.tragittoPerWidget
 import it.palinaroma.dati.tx
@@ -131,13 +133,9 @@ suspend fun calcolaDatiWidget(
         async {
             val prima = partenzePrima[t.id]
             t.id to when {
-                !forza && prima != null && adesso - prima.calcolato < 15 * 60_000 &&
-                    prima.partenze.any { it.partenza > adesso + 60_000 } -> prima
+                !forza && partenzeAncoraBuone(prima, adesso, etaMs = 15 * 60_000, margineMs = 60_000) -> prima
                 else -> try {
-                    partenzeTragittoSalvato(t, posizione).let { nuove ->
-                        // senza rete restano quelle di prima, se ce ne sono ancora
-                        if (nuove.partenze.isEmpty() && prima != null && prima.partenze.any { it.partenza > adesso }) prima else nuove
-                    }
+                    partenzeDaTenere(prima, partenzeTragittoSalvato(t, posizione, orario), adesso)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {

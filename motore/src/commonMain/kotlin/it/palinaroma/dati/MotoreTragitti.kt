@@ -39,6 +39,8 @@ data class StatoTragitti(
     val fermateDaEvitare: List<LineaEvitata> = emptyList(),
     /** Le linee e le fermate dei risultati sospese o chiuse adesso (avvisi di Roma Mobilita'), con "Evitala". */
     val interruzioni: List<Interruzione> = emptyList(),
+    /** Lo sciopero nel giorno del viaggio, o null. */
+    val sciopero: ScioperoViaggio? = null,
 )
 
 /** Un pezzo della mappa del tragitto: a piedi (tratteggiato) o con un mezzo. */
@@ -49,6 +51,15 @@ data class VetturaTragitto(val blocco: Int, val lat: Double, val lon: Double, va
 
 /** I luoghi trovati per un testo: fermate dell'orario e indirizzi di Transitous. */
 data class LuoghiTrovati(val fermate: List<Luogo>, val luoghi: List<Luogo>, val errore: String?, val nessuno: String?)
+
+/**
+ * Le scelte dei tragitti salvate dall'app, all'avvio e prima di ogni calcolo in sottofondo:
+ * valgono anche per i tragitti salvati in Home, i widget e i promemoria.
+ */
+fun impostaOpzioniTragitti(senzaGradini: Boolean, evitate: String?) {
+    OpzioniTragitti.senzaGradini = senzaGradini
+    OpzioniTragitti.lineeEvitate = lineeEvitateAttive(CodificaLineeEvitate.leggi(evitate), adessoMs())
+}
 
 class MotoreTragitti(private val orario: Orario) {
     private var da: Luogo? = Luogo.posizione()
@@ -112,11 +123,6 @@ class MotoreTragitti(private val orario: Orario) {
 
     private fun evitateAdesso(): List<LineaEvitata> = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs())
 
-    /** Le linee evitate salvate dall'app (testo di [testoLineeEvitate]), all'avvio. */
-    fun impostaLineeEvitate(testo: String?) {
-        OpzioniTragitti.lineeEvitate = lineeEvitateAttive(CodificaLineeEvitate.leggi(testo), adessoMs())
-    }
-
     /** "Evita una linea" o una fermata (o "Usa di nuovo"): la prossima ricerca ne tiene conto. Da salvare con [testoLineeEvitate]. */
     fun evita(linea: LineaEvitata) {
         OpzioniTragitti.lineeEvitate = cambiaLineaEvitata(evitateAdesso(), linea, adessoMs())
@@ -158,6 +164,7 @@ class MotoreTragitti(private val orario: Orario) {
         ultime = emptyMap()
         condivisione = emptyMap()
         interruzioni = emptyList()
+        sciopero = null
         val r = cercaTragitti(partenza, arrivo, ist, quando == 2, orario)
         if (mia != generazione) return@withContext stato()
         risultato = r
@@ -190,6 +197,7 @@ class MotoreTragitti(private val orario: Orario) {
 
     /** Linee e fermate sospese secondo gli avvisi (con [ultimeCorse]). */
     private var interruzioni: List<Interruzione> = emptyList()
+    private var sciopero: ScioperoViaggio? = null
 
     /**
      * Da chiamare dopo [cerca] e [altri]: segna i mezzi che sono l'ultima o la penultima
@@ -198,7 +206,13 @@ class MotoreTragitti(private val orario: Orario) {
     suspend fun ultimeCorse(): StatoTragitti = withContext(Dispatchers.Main) {
         val r = risultato
         if (r != null && r.errore == null) {
-            interruzioni = interruzioniPerTragitti(orario, r.tragitti, evitateAdesso())
+            val mia = generazione
+            val interrotte = interruzioniPerTragitti(orario, r.tragitti, evitateAdesso())
+            val sciopera = scioperoPerTragitti(r.tragitti)
+            // nel frattempo e' partita un'altra ricerca: questi avvisi sono di quella vecchia
+            if (mia != generazione) return@withContext stato()
+            interruzioni = interrotte
+            sciopero = sciopera
             val vicini = try {
                 suggerimentiCondivisione(r.tragitti)
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -281,6 +295,7 @@ class MotoreTragitti(private val orario: Orario) {
             daEvitare = if (pronto) lineeDaEvitare(r.tragitti, evitateAdesso()) else emptyList(),
             fermateDaEvitare = if (pronto) fermateDaEvitare(r.tragitti, evitateAdesso()) else emptyList(),
             interruzioni = if (pronto) evitateAdesso().map { it.chiave }.toSet().let { gia -> interruzioni.filter { it.evitata.chiave !in gia } } else emptyList(),
+            sciopero = if (pronto) sciopero else null,
         )
     }
 

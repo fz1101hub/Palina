@@ -22,6 +22,8 @@ data class EsitoRicercaTragitti(
     val calcolatoAlle: Long,
     /** Il messaggio da mostrare se la ricerca non e' riuscita (allora [tragitti] e' vuoto). */
     val errore: String?,
+    /** Le linee e le fermate evitate che questa ricerca avrebbe usato: senza di loro i risultati sono diversi. */
+    val evitateUsate: List<LineaEvitata> = emptyList(),
 )
 
 private fun conErrore(messaggio: String) = EsitoRicercaTragitti(emptyList(), null, null, null, adessoMs(), messaggio)
@@ -66,7 +68,8 @@ suspend fun cercaTragitti(partenza: Luogo?, arrivo: Luogo?, istante: Long?, arri
  *    pezzo di strada (il 64 evitato: il 40 o l'H), scelta con l'orario di Palina;
  *  - una o due "via" la fermata accanto a quella evitata, scendendo li' (Barberini
  *    chiusa: scendere a Repubblica o a Spagna).
- * Se le ricerche in piu' non riescono restano i risultati della prima.
+ * Le ricerche in piu' si fanno solo se la prima usa davvero qualcosa di evitato; se non
+ * riescono restano i risultati della prima.
  */
 private suspend fun cercaSenzaLinee(
     partenza: Luogo,
@@ -76,7 +79,12 @@ private suspend fun cercaSenzaLinee(
     evitate: List<LineaEvitata>,
     orario: Orario?,
 ): EsitoRicercaTragitti = coroutineScope {
-    val linee = evitate.filter { !it.eFermata }
+    // piu' risultati del solito: alcuni si tolgono, e tra gli altri ci sono le alternative con lo stesso tipo di mezzo
+    val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, quanti = 10)
+    // "FL1" e non "R": per evitare una FL sola
+    val principali = conLineeFL(r.tragitti)
+    val usate = evitate.filter { e -> principali.any { usaLineeEvitate(it, listOf(e)) } }
+    val linee = usate.filter { !it.eFermata }
     val altre = modiDaEvitare(linee).map { modo ->
         async {
             senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, modiSenza(modo) ?: return@senzaErroriDiRete null) }
@@ -84,10 +92,6 @@ private suspend fun cercaSenzaLinee(
                 ?: senzaErroriDiRete { Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, modiSenza(modo, sicuri = true) ?: return@senzaErroriDiRete null) }
         }
     }
-    // piu' risultati del solito: alcuni si tolgono, e tra gli altri ci sono le alternative con lo stesso tipo di mezzo
-    val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null, quanti = 10)
-    // "FL1" e non "R": per evitare una FL sola
-    val principali = conLineeFL(r.tragitti)
     // dove i tragitti trovati usano la linea evitata, le altre linee che fanno quel pezzo
     val vie = if (orario == null || linee.isEmpty()) {
         emptyList()
@@ -111,6 +115,7 @@ private suspend fun cercaSenzaLinee(
         r.cursoreDopo,
         adessoMs(),
         null,
+        usate,
     )
 }
 

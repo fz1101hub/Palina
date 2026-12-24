@@ -443,6 +443,8 @@ object Archivio {
         _lineeEvitate.value = nuove
         OpzioniTragitti.lineeEvitate = nuove
         impostazioni.edit().putString("tragitti_linee_evitate", CodificaLineeEvitate.scrivi(nuove)).apply()
+        // i widget dei tragitti salvati si rifanno senza (o di nuovo con) quella linea
+        quandoCambia?.invoke(app)
     }
 
     fun impostaSenzaGradini(si: Boolean) {
@@ -480,11 +482,11 @@ object Archivio {
     suspend fun aggiornaPartenze(t: TragittoSalvato, forza: Boolean = false) {
         val prima = _partenze.value[t.id]
         val adesso = System.currentTimeMillis()
-        if (!forza && prima != null && adesso - prima.calcolato < 120_000 && prima.partenze.any { it.partenza > adesso }) return
+        if (!forza && partenzeAncoraBuone(prima, adesso)) return
         val posizione = if (t.partenza.tipo == TipoLuogo.POSIZIONE) posizioneAttuale(app)?.let { Punto(it.latitude, it.longitude) } else null
-        val nuove = partenzeTragittoSalvato(t, posizione)
+        val nuove = partenzeTragittoSalvato(t, posizione, _orario.value)
         // senza rete restano quelle di prima
-        _partenze.value = _partenze.value + (t.id to if (nuove.partenze.isEmpty() && prima != null && prima.partenze.any { it.partenza > adesso }) prima else nuove)
+        _partenze.value = _partenze.value + (t.id to partenzeDaTenere(prima, nuove, adesso))
     }
 
     // --- l'ultima posizione, anche dopo che l'app si e' chiusa (per i widget)

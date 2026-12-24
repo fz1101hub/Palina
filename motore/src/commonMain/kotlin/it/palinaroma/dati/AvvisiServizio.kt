@@ -228,8 +228,10 @@ fun testoInLingua(testi: Map<String, String>, lingua: String = Lingue.attuale.co
 fun pulisciTestoAvviso(testo: String): String =
     testo.replace(Regex("<br\\s*/?>|</p>", RegexOption.IGNORE_CASE), "\n")
         .replace(Regex("<[^>]+>"), "")
-        .replace("&nbsp;", " ").replace("&amp;", "&").replace("&quot;", "\"").replace("&#39;", "'")
-        .replace("&lt;", "<").replace("&gt;", ">")
+        .replace("&nbsp;", " ").replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">")
+        // "nell&#039;area", "&#8217;": i caratteri scritti con il numero
+        .replace(Regex("&#(\\d{1,5});")) { m -> m.groupValues[1].toIntOrNull()?.takeIf { it in 32..0xFFFF }?.toChar()?.toString() ?: m.value }
+        .replace("&amp;", "&")
         .lines().map { it.trim().replace(Regex("\\s+"), " ") }
         .filter { it.isNotEmpty() }
         .joinToString("\n")

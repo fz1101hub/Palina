@@ -19,7 +19,7 @@ import it.palinaroma.ponte.CodificaOrologio
 import it.palinaroma.ponte.corsaDiEsempio
 import it.palinaroma.ponte.riga
 import it.palinaroma.ponte.tabelloneDiEsempio
-import it.palinaroma.ponte.CodificaPartenze
+import it.palinaroma.ponte.CodificaPartenzeOrologio
 import it.palinaroma.ponte.RichiestaPartenze
 import it.palinaroma.ponte.partenzeDiEsempio
 import org.junit.Assert.assertNotNull
@@ -214,7 +214,7 @@ class ProvaOrologio {
         assertTrue("il pulsante delle partenze", scorriFino(By.text("Partenze dal capolinea")))
         orologio.findObject(By.text("Partenze dal capolinea"))!!.click()
         // le partenze come se le avesse mandate il telefono
-        ArchivioOrologio.salvaPartenze(CodificaPartenze.scrivi(partenzeDiEsempio(RichiestaPartenze("8", 0), System.currentTimeMillis())))
+        ArchivioOrologio.salvaPartenze(CodificaPartenzeOrologio.scrivi(partenzeDiEsempio(RichiestaPartenze("8", 0), System.currentTimeMillis())))
         assertTrue("le partenze", orologio.wait(Until.hasObject(By.textContains("Piazza Venezia")), 10_000) == true)
         Thread.sleep(1_500)
         schermata("15-partenze")

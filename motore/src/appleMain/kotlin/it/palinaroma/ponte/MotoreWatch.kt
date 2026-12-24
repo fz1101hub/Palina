@@ -47,8 +47,8 @@ class MotorePerWatch(private val orario: Orario) {
     /** Le partenze dal capolinea chieste dall'orologio ([richiesta] in JSON). */
     suspend fun partenze(richiesta: String): String = withContext(Dispatchers.Main) {
         val r = RichiestaPartenze.leggi(richiesta)
-            ?: return@withContext CodificaPartenze.scrivi(PartenzeOrologio("", adessoMs(), schedaConMessaggio(tx("Richiesta non valida."))))
-        CodificaPartenze.scrivi(calcolaPartenzeOrologio(orario, r))
+            ?: return@withContext CodificaPartenzeOrologio.scrivi(PartenzeOrologio("", adessoMs(), schedaConMessaggio(tx("Richiesta non valida."))))
+        CodificaPartenzeOrologio.scrivi(calcolaPartenzeOrologio(orario, r))
     }
 
     /** Le fermate di un treno chiesto dall'orologio ([treno] in JSON). */
@@ -125,7 +125,7 @@ class MotoreWatch {
         TrenoOrologio.leggi(treno)?.let { statoCorsa(corsaDiEsempio(it, adessoMs() / 1000), adessoMs()) }
 
     /** Le partenze dal capolinea ricevute dall'iPhone (JSON), pronte da disegnare. */
-    fun partenze(json: String): SchedaPartenze? = CodificaPartenze.leggi(json)?.scheda
+    fun partenze(json: String): SchedaPartenze? = CodificaPartenzeOrologio.leggi(json)?.scheda
 
     /** Le partenze di esempio, per le prove sul simulatore. */
     fun esempioPartenze(richiesta: String): SchedaPartenze? =

@@ -98,7 +98,36 @@ data class PartenzaSalvata(
 )
 
 /** Le prossime partenze di un tragitto salvato, o perche' non si sanno. */
-data class PartenzeTragitto(val id: String, val calcolato: Long, val partenze: List<PartenzaSalvata>, val errore: String?)
+data class PartenzeTragitto(
+    val id: String,
+    val calcolato: Long,
+    val partenze: List<PartenzaSalvata>,
+    val errore: String?,
+    /** Le linee e le fermate evitate quando si e' calcolato: se cambiano le partenze sono da rifare. */
+    val evitate: String = "",
+    /** "Senza Metro A": le evitate che questo tragitto avrebbe usato, vuoto se nessuna. */
+    val senza: String = "",
+)
+
+/** Le linee e le fermate evitate adesso, come testo da confrontare (vedi [PartenzeTragitto.evitate]). */
+fun chiaviEvitateAdesso(adessoMs: Long = adessoMs()): String =
+    lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs).map { it.chiave }.sorted().joinToString(",")
+
+/**
+ * Le partenze [prima] di un tragitto salvato valgono ancora: calcolate da meno di
+ * [etaMs], con almeno una partenza dopo [margineMs] e con le stesse linee evitate di adesso.
+ */
+fun partenzeAncoraBuone(prima: PartenzeTragitto?, adessoMs: Long, etaMs: Long = 120_000, margineMs: Long = 0): Boolean =
+    prima != null && adessoMs - prima.calcolato < etaMs &&
+        prima.partenze.any { it.partenza > adessoMs + margineMs } &&
+        prima.evitate == chiaviEvitateAdesso(adessoMs)
+
+/**
+ * Tra le partenze nuove e quelle di [prima]: senza rete restano quelle di prima, se ce ne
+ * sono ancora e se le linee evitate sono le stesse (se no userebbero una linea evitata).
+ */
+fun partenzeDaTenere(prima: PartenzeTragitto?, nuove: PartenzeTragitto, adessoMs: Long): PartenzeTragitto =
+    if (nuove.partenze.isEmpty() && prima != null && prima.evitate == nuove.evitate && prima.partenze.any { it.partenza > adessoMs }) prima else nuove
 
 fun partenzeDaTragitti(
     id: String,
@@ -128,15 +157,16 @@ fun partenzeDaTragitti(
 
 /**
  * Le prossime partenze del tragitto [t] con Transitous; [posizione] serve se
- * si parte da "La mia posizione".
+ * si parte da "La mia posizione", [orario] per le alternative alle linee evitate.
  */
-suspend fun partenzeTragittoSalvato(t: TragittoSalvato, posizione: Punto?): PartenzeTragitto {
+suspend fun partenzeTragittoSalvato(t: TragittoSalvato, posizione: Punto?, orario: Orario?): PartenzeTragitto {
+    val evitate = chiaviEvitateAdesso()
     val partenza = if (t.partenza.tipo == TipoLuogo.POSIZIONE) {
         posizione?.let { Luogo(tx("La mia posizione"), "", it.lat, it.lon, TipoLuogo.POSIZIONE) }
     } else {
         t.partenza
     }
-    val esito = cercaTragitti(partenza, t.arrivo, null, false)
+    val esito = cercaTragitti(partenza, t.arrivo, null, false, orario)
     val adesso = adessoMs()
     // la sera: e' l'ultima corsa? (le prime tre partenze bastano per la Home e il widget)
     val ultime = try {
@@ -149,12 +179,15 @@ suspend fun partenzeTragittoSalvato(t: TragittoSalvato, posizione: Punto?): Part
     val partenze = partenzeDaTragitti(t.id, esito.tragitti, adesso, ultime).ifEmpty {
         esito.soloAPiedi?.let { partenzeDaTragitti(t.id, listOf(it), adesso) }.orEmpty()
     }
-    return PartenzeTragitto(t.id, adesso, partenze, if (partenze.isEmpty()) esito.errore ?: tx("Nessuna partenza trovata.") else null)
+    return PartenzeTragitto(
+        t.id, adesso, partenze, if (partenze.isEmpty()) esito.errore ?: tx("Nessuna partenza trovata.") else null,
+        evitate, esito.evitateUsate.joinToString(" · ") { it.etichetta },
+    )
 }
 
 object CodificaPartenze {
     fun inJson(p: PartenzeTragitto): Map<String, Any?> = mapOf(
-        "id" to p.id, "calcolato" to p.calcolato, "errore" to p.errore,
+        "id" to p.id, "calcolato" to p.calcolato, "errore" to p.errore, "evitate" to p.evitate, "senza" to p.senza,
         "partenze" to p.partenze.map {
             mapOf(
                 "partenza" to it.partenza, "arrivo" to it.arrivo, "linea" to it.linea, "colore" to it.colore,
@@ -187,6 +220,8 @@ object CodificaPartenze {
                 )
             },
             errore = o.testo("errore"),
+            evitate = o.testo("evitate").orEmpty(),
+            senza = o.testo("senza").orEmpty(),
         )
     }
 }
@@ -243,7 +278,7 @@ fun cartaTragittoSalvato(t: TragittoSalvato, partenze: PartenzeTragitto?, adesso
         tx("{0} alle {1}", p.linea, oraARoma(p.oraMezzo)) + " · " + arrivo
     }
     val ora = minuti < 1
-    val viaggio = testoViaggio(p)
+    val viaggio = listOf(testoViaggio(p), partenze.senza).filter { it.isNotEmpty() }.joinToString(" · ")
     val poi = prossime.getOrNull(1)?.let { tx("oppure esci alle {0}", oraARoma(it.partenza)) }
     return CartaSalvato(
         id = t.id,

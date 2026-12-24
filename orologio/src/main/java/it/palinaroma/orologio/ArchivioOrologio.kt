@@ -20,7 +20,7 @@ import it.palinaroma.ponte.Ponte
 import it.palinaroma.ponte.RichiestaOrologio
 import it.palinaroma.ponte.TabelloneOrologio
 import it.palinaroma.ponte.TrenoOrologio
-import it.palinaroma.ponte.CodificaPartenze
+import it.palinaroma.ponte.CodificaPartenzeOrologio
 import it.palinaroma.ponte.PartenzeOrologio
 import it.palinaroma.ponte.RichiestaPartenze
 import kotlinx.coroutines.CancellationException
@@ -108,7 +108,7 @@ object ArchivioOrologio {
 
     /** Le partenze dal capolinea arrivate dal telefono. */
     fun salvaPartenze(json: String) {
-        val nuove = CodificaPartenze.leggi(json) ?: return
+        val nuove = CodificaPartenzeOrologio.leggi(json) ?: return
         val attuali = _partenze.value
         if (attuali != null && attuali.chiave == nuove.chiave && attuali.creato > nuove.creato) return
         _partenze.value = nuove

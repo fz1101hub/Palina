@@ -265,7 +265,7 @@ suspend fun notificaPromemoria(
             }
         } else {
             salvati.firstOrNull { it.id == p.tragittoId }?.let { t ->
-                val partenze = partenzeTragittoSalvato(t, posizione)
+                val partenze = partenzeTragittoSalvato(t, posizione, orario)
                 val carta = cartaTragittoSalvato(t, partenze, adessoMs)
                 if (carta.numero.isNotEmpty() || carta.esci.isNotEmpty()) {
                     listOf(

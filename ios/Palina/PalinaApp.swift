@@ -25,6 +25,12 @@ struct PalinaApp: App {
         // la rete del motore; il contatto e' l'indirizzo del progetto, mai una email
         let versione = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
         MotoreSchermateKt.preparaMotore(agenteUtente: "PalinaRoma-iOS/\(versione)")
+        // senza gradini e linee evitate: anche per la Home, i widget e i promemoria (in sottofondo)
+        let memoria = UserDefaults.standard
+        MotoreTragittiKt.impostaOpzioniTragitti(
+            senzaGradini: memoria.bool(forKey: "tragitti_senza_gradini"),
+            evitate: memoria.string(forKey: "tragitti_linee_evitate")
+        )
     }
 
     var body: some Scene {

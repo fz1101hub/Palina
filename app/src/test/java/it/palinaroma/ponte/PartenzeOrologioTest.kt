@@ -33,7 +33,7 @@ class PartenzeOrologioTest {
     @Test
     fun partenzeDalTelefonoAllOrologio() {
         val p = partenzeDiEsempio(RichiestaPartenze("64", 0), adessoMs)
-        val letta = CodificaPartenze.leggi(CodificaPartenze.scrivi(p))!!
+        val letta = CodificaPartenzeOrologio.leggi(CodificaPartenzeOrologio.scrivi(p))!!
         assertEquals(p.chiave, letta.chiave)
         assertEquals(p.scheda, letta.scheda)
         assertEquals(1, letta.scheda.ore.flatMap { it.minuti }.count { it.prossima })
@@ -41,10 +41,10 @@ class PartenzeOrologioTest {
         assertEquals(1, letta.scheda.altraDirezione)
         // un messaggio (telefono senza orario) resta un messaggio
         val vuota = PartenzeOrologio("64|0|false", adessoMs, schedaConMessaggio("Riprova"))
-        val vuotaLetta = CodificaPartenze.leggi(CodificaPartenze.scrivi(vuota))!!
+        val vuotaLetta = CodificaPartenzeOrologio.leggi(CodificaPartenzeOrologio.scrivi(vuota))!!
         assertEquals("Riprova", vuotaLetta.scheda.messaggio)
         assertTrue(vuotaLetta.scheda.ore.isEmpty())
-        assertNull(CodificaPartenze.leggi(""))
-        assertFalse((Json.leggi(CodificaPartenze.scrivi(vuota)) as Map<*, *>).containsKey("riepilogo"))
+        assertNull(CodificaPartenzeOrologio.leggi(""))
+        assertFalse((Json.leggi(CodificaPartenzeOrologio.scrivi(vuota)) as Map<*, *>).containsKey("riepilogo"))
     }
 }
