@@ -12,8 +12,8 @@ android {
         applicationId = "it.palinaroma"
         minSdk = 26
         targetSdk = 37
-        versionCode = 34
-        versionName = "0.33"
+        versionCode = 35
+        versionName = "0.34"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Google Drive solo con la firma registrata nel progetto Google Cloud
         buildConfigField("boolean", "GOOGLE_DRIVE", "false")

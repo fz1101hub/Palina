@@ -6,6 +6,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.util.Log
 import it.palinaroma.BuildConfig
+import it.palinaroma.ponte.CodificaWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -81,9 +82,13 @@ object Archivio {
     private val _cifreLed = MutableStateFlow(true)
     val cifreLed: StateFlow<Boolean> = _cifreLed.asStateFlow()
 
-    /** "Avvisi sulle tue linee": il controllo in sottofondo degli avvisi e degli scioperi. */
-    private val _avvisiLinee = MutableStateFlow(true)
-    val avvisiLinee: StateFlow<Boolean> = _avvisiLinee.asStateFlow()
+    /** Di cosa avvisare (Impostazioni e campanella di una linea): il controllo in sottofondo degli avvisi. */
+    private val _sceltaAvvisi = MutableStateFlow(SceltaAvvisi())
+    val sceltaAvvisi: StateFlow<SceltaAvvisi> = _sceltaAvvisi.asStateFlow()
+
+    /** Quando si sono usate le linee (solo sul telefono): per gli avvisi sulle linee che usi spesso. */
+    private val _lineeUsate = MutableStateFlow<Map<String, List<Long>>>(emptyMap())
+    val lineeUsate: StateFlow<Map<String, List<Long>>> = _lineeUsate.asStateFlow()
 
     /** La lingua scelta nelle impostazioni di Palina: "" segue il telefono. */
     private val _lingua = MutableStateFlow("")
@@ -103,6 +108,9 @@ object Archivio {
 
     /** Chi deve riprogrammare le notifiche quando cambiano i promemoria. */
     var quandoCambianoPromemoria: ((Context) -> Unit)? = null
+
+    /** Chi deve ricontrollare gli avvisi quando cambiano le scelte. */
+    var quandoCambianoAvvisi: ((Context) -> Unit)? = null
 
     /** I nomi dati alle fermate preferite ("Casa", "Lavoro"). */
     private val _nomi = MutableStateFlow<Map<String, String>>(emptyMap())
@@ -158,7 +166,9 @@ object Archivio {
         _aspetto.value = impostazioni.getString("aspetto", null)
             ?.let { nome -> Aspetto.entries.firstOrNull { it.name == nome } } ?: Aspetto.AUTOMATICO
         _cifreLed.value = impostazioni.getBoolean("cifre_led", true)
-        _avvisiLinee.value = impostazioni.getBoolean("avvisi_linee", true)
+        // "avvisi_linee" era l'unico interruttore fino alla 0.33
+        _sceltaAvvisi.value = CodificaSceltaAvvisi.leggi(impostazioni.getString("avvisi_scelte", null), impostazioni.getBoolean("avvisi_linee", true))
+        _lineeUsate.value = CodificaAbitudini.leggi(memoriaQui.getString("linee_usate", null))
         _lingua.value = impostazioni.getString("lingua", "").orEmpty()
         _salvati.value = CodificaTragittiSalvati.leggi(impostazioni.getString("tragitti_salvati", null))
         _nomi.value = CodificaNomi.leggi(impostazioni.getString("nomi_fermate", null))
@@ -413,11 +423,40 @@ object Archivio {
         scriviSalvati(rinominaTragittoSalvato(_salvati.value, id, nome))
     }
 
-    fun impostaAvvisiLinee(attivi: Boolean) {
-        _avvisiLinee.value = attivi
-        impostazioni.edit().putBoolean("avvisi_linee", attivi).apply()
-        quandoCambianoPromemoria?.invoke(app)
+    fun impostaSceltaAvvisi(scelta: SceltaAvvisi) {
+        _sceltaAvvisi.value = scelta
+        impostazioni.edit().putString("avvisi_scelte", CodificaSceltaAvvisi.scrivi(scelta)).apply()
+        quandoCambianoAvvisi?.invoke(app)
     }
+
+    /** Si sono aperte, seguite o prese le [linee]: il telefono lo ricorda (le ultime 4 settimane), se servono per gli avvisi. */
+    fun registraLinee(linee: Collection<String>) {
+        val nuove = conUsoLinee(_lineeUsate.value, linee, System.currentTimeMillis())
+        if (nuove == _lineeUsate.value) return
+        impostaLineeUsate(nuove)
+    }
+
+    /** Sostituisce l'uso ricordato delle linee (le prove; [registraLinee] lo aggiunge una volta per volta). */
+    fun impostaLineeUsate(storico: Map<String, List<Long>>) {
+        _lineeUsate.value = storico
+        memoriaQui.edit().putString("linee_usate", CodificaAbitudini.scrivi(storico)).apply()
+    }
+
+    /** Le tue linee e fermate, per gli avvisi (legge il database: fuori dal thread dell'interfaccia). */
+    fun leMieLinee(): LeTueLinee {
+        // le partenze dei tragitti salvati: in memoria, o quelle salvate per i widget
+        val calcolate = partenze.value.values.toList().ifEmpty { CodificaWidget.leggi(datiWidget())?.partenze?.values?.toList().orEmpty() }
+        return leTueLinee(orario.value, preferiti.value, fissate.value, calcolate, promemoria.value)
+    }
+
+    /** Le linee e le fermate di cui arrivano gli avvisi, con le scelte di adesso. */
+    fun lineeConAvvisiAdesso(): LeTueLinee =
+        lineeConAvvisi(sceltaAvvisi.value, leMieLinee(), lineeFrequenti(lineeUsate.value, System.currentTimeMillis()))
+
+    /** Quando si e' letto l'ultima volta il feed dei bus per gli avvisi (0: mai). */
+    var avvisiFeedMs: Long
+        get() = impostazioni.getLong("avvisi_feed_ms", 0L)
+        set(v) = impostazioni.edit().putLong("avvisi_feed_ms", v).apply()
 
     /** Gli avvisi gia' notificati (null: mai controllato). */
     fun avvisiVisti(): Set<String>? = CodificaVisti.leggi(impostazioni.getString("avvisi_visti", null))

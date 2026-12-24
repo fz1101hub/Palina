@@ -52,6 +52,7 @@ import it.palinaroma.ui.comeLuogo
 import it.palinaroma.ui.rotta
 import it.palinaroma.ui.SceltaDiscesaSchermo
 import it.palinaroma.avviso.Avvisatore
+import it.palinaroma.sfondo.AvvisiLinee
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.posizioneAttuale
 import it.palinaroma.widget.Widget
@@ -123,6 +124,8 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         // "Avvisami" chiesto mentre si lasciava l'app: il servizio puo' partire adesso
         Avvisatore.appInPrimoPiano(applicationContext)
+        // la metro si e' fermata mentre l'app era chiusa? (al massimo ogni cinque minuti)
+        AvvisiLinee.subito(applicationContext)
     }
 
     override fun onStop() {

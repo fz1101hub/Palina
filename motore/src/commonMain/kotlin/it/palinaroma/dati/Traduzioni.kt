@@ -2,7 +2,7 @@
 package it.palinaroma.dati
 
 internal val INGLESE: Map<String, String> by lazy {
-    HashMap<String, String>(1676).also {
+    HashMap<String, String>(1722).also {
         inglese1(it)
         inglese2(it)
         inglese3(it)
@@ -40,6 +40,7 @@ private fun inglese1(m: HashMap<String, String>) {
     m["A {0} non passa niente nei prossimi 90 minuti."] = "Nothing is due at {0} in the next 90 minutes."
     m["Accessibilità"] = "Accessibility"
     m["Adesso"] = "Now"
+    m["Adesso: {0}. Con la campanella nella schermata di una linea la aggiungi o la togli."] = "Right now: {0}. Use the bell on a line's screen to add or remove it."
     m["Aggiorna"] = "Refresh"
     m["Aggiorna la posizione"] = "Update location"
     m["Aggiorna ora"] = "Update now"
@@ -98,9 +99,11 @@ private fun inglese1(m: HashMap<String, String>) {
     m["Avvio"] = "Starting"
     m["Avvisami"] = "Alert me"
     m["Avvisami per il {0}"] = "Alert me for the {0}"
+    m["Avvisi accesi: {0}"] = "Alerts on: {0}"
     m["Avvisi di Roma Mobilità"] = "Roma Mobilità notices"
+    m["Avvisi di servizio"] = "Service alerts"
     m["Avvisi per uscire e scendere"] = "Alerts to leave and to get off"
-    m["Avvisi sulle tue linee"] = "Alerts on your lines"
+    m["Avvisi spenti: {0}"] = "Alerts off: {0}"
     m["Avviso"] = "Notice"
     m["Avviso di Roma Mobilità"] = "Roma Mobilità alert"
     m["Avviso in corso"] = "Active alert"
@@ -137,6 +140,8 @@ private fun inglese1(m: HashMap<String, String>) {
     m["Chiedo le partenze all'iPhone…"] = "Asking the iPhone for the departures…"
     m["Chiudi"] = "Close"
     m["Chiudi la ricerca"] = "Close search"
+    m["Chiusure, deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria, e sulle fermate preferite."] = "Closures, diversions and works on pinned lines, on the lines of saved journeys and reminders, and at favourite stops."
+    m["Chiusure, deviazioni, lavori e scioperi sulle tue linee, sulla metro e sulle ferrovie"] = "Closures, diversions, works and strikes on your lines, the metro and the railways"
     m["Cifre a punti"] = "Dot-matrix digits"
     m["Cifre oro con il pallino: in tempo reale (Cotral, tramite Transitous); «GPS»: il bus è visto ora dal GPS (BusOne). Grigie: orario programmato. Tocca una riga per vedere il bus o il percorso."] = "Gold digits with a dot: real time (Cotral, via Transitous); \"GPS\": the bus is being tracked by GPS right now (BusOne). Grey: scheduled time. Tap a row to see the bus or the route."
     m["Cifre oro con il pallino: in tempo reale (Trenitalia, tramite Transitous). Grigie: orario programmato. Tocca un treno per vedere tutte le sue fermate."] = "Gold digits with a dot: real time (Trenitalia, via Transitous). Grey: scheduled time. Tap a train to see all its stops."
@@ -158,14 +163,14 @@ private fun inglese1(m: HashMap<String, String>) {
     m["Consenti"] = "Allow"
     m["Consenti le notifiche"] = "Allow notifications"
     m["Conto alla rovescia sul quadrante e una vibrazione 2 minuti prima."] = "Countdown on the watch face and a vibration 2 minutes before."
+}
+
+private fun inglese2(m: HashMap<String, String>) {
     m["Controllo se c'è un orario nuovo…"] = "Checking for a new timetable…"
     m["Copia ripristinata: arriva anche agli altri dispositivi."] = "Backup restored: it also reaches your other devices."
     m["Copiato: incollalo dove vuoi."] = "Copied: paste it wherever you like."
     m["Copie di sicurezza"] = "Backups"
     m["Corsa soppressa"] = "Trip cancelled"
-}
-
-private fun inglese2(m: HashMap<String, String>) {
     m["Corsa soppressa."] = "Trip cancelled."
     m["Corse"] = "Trips"
     m["Cotral e Trenitalia"] = "Cotral and Trenitalia"
@@ -178,8 +183,6 @@ private fun inglese2(m: HashMap<String, String>) {
     m["Da§partenza"] = "From"
     m["Dettagli su Roma Mobilità"] = "Details on Roma Mobilità"
     m["Deviazione"] = "Diversion"
-    m["Deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria; gli scioperi la sera prima."] = "Diversions and works on pinned lines, saved journeys and reminders; strikes the evening before."
-    m["Deviazioni, lavori e scioperi che riguardano le tue linee e fermate"] = "Diversions, works and strikes affecting your lines and stops"
     m["Di solito a quest'ora"] = "Usually at this time"
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "Usually at this time: {0} services out of 10 on time, {1}"
     m["Direzione"] = "Direction"
@@ -304,6 +307,7 @@ private fun inglese2(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "The first time it downloads about 9 MB, then the timetable stays in the browser."
     m["La prossima linea alla fermata preferita più vicina."] = "The next line at the nearest favourite stop."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "Address search isn't available: check your connection."
+    m["La sera prima, con le fasce garantite."] = "The evening before, with the guaranteed service hours."
     m["La tua corsa non ha una posizione GPS"] = "Your trip has no GPS position"
     m["La tua fermata"] = "Your stop"
     m["La tua posizione"] = "Your location"
@@ -312,14 +316,16 @@ private fun inglese2(m: HashMap<String, String>) {
     m["La vettura {0} {1}"] = "Vehicle {0} {1}"
     m["Le Live Activity di Palina sono spente: il conto alla rovescia si vede solo nell'app. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Palina's Live Activities are off: the countdown only shows in the app. You can turn them on in the iPhone Settings."
     m["Le fermate sono solo quelle dove il treno ferma."] = "Only the stations where the train stops are shown."
-    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "Your pinned lines don't run in the next 90 minutes."
-    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Palina's notifications are off: no alerts. You can turn them on in the iPhone Settings."
-    m["Le notifiche non sono disponibili in questo browser."] = "Notifications aren't available in this browser."
-    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "Notifications aren't allowed: you can allow them in the browser settings."
 }
 
 private fun inglese3(m: HashMap<String, String>) {
+    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "Your pinned lines don't run in the next 90 minutes."
+    m["Le linee che usi spesso"] = "Lines you use often"
+    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Palina's notifications are off: no alerts. You can turn them on in the iPhone Settings."
+    m["Le notifiche non sono disponibili in questo browser."] = "Notifications aren't available in this browser."
+    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "Notifications aren't allowed: you can allow them in the browser settings."
     m["Le tue linee"] = "Your lines"
+    m["Le tue linee e fermate"] = "Your lines and stops"
     m["Leggo i tempi…"] = "Reading times…"
     m["Leggo l'orario…"] = "Reading the timetable…"
     m["Linea"] = "Line"
@@ -331,6 +337,7 @@ private fun inglese3(m: HashMap<String, String>) {
     m["Linea {0} verso {1}: "] = "Line {0} towards {1}: "
     m["Linee"] = "Lines"
     m["Linee di questa fermata"] = "Lines at this stop"
+    m["Linee interrotte e stazioni chiuse di Metro A, B, B1 e C, Metromare, Roma Nord, Termini-Centocelle e FL, anche se non le usi; e quando il servizio riprende."] = "Suspended lines and closed stations on Metro A, B, B1 and C, Metromare, Roma Nord, Termini-Centocelle and FL, even if you don't use them; and when service resumes."
     m["Linee {0}."] = "Lines {0}."
     m["Lingua"] = "Language"
     m["Lo ritrovi in Home con «esci tra», nel widget e tenendo premuta l'icona di Palina."] = "You'll find it on Home with “leave in”, in the widget and by long-pressing Palina's icon."
@@ -374,6 +381,7 @@ private fun inglese3(m: HashMap<String, String>) {
     m["Nessuna risposta"] = "No response"
     m["Nessuna vettura GPS in questa direzione"] = "No GPS vehicles in this direction"
     m["Nessuno: li aggiungi da «Avvisami» su una linea («Ripeti ogni settimana…») o dal menu di un tragitto salvato."] = "None yet: add them from “Alert me” on a line (“Repeat every week…”) or from the menu of a saved journey."
+    m["Niente più avvisi: {0}."] = "No more alerts: {0}."
     m["Nome"] = "Name"
     m["Non disponibile in questa versione."] = "Not available in this version."
     m["Non disponibile in questa versione: serve l'app firmata con l'account sviluppatore Apple."] = "Not available in this version: the app must be signed with an Apple developer account."
@@ -414,6 +422,8 @@ private fun inglese3(m: HashMap<String, String>) {
     m["PREFERITA"] = "FAVOURITE"
     m["Palina"] = "Palina"
     m["Palina Roma · avviso per il {0}"] = "Palina Roma · alert for the {0}"
+    m["Palina guarda gli avvisi di Roma Mobilità circa ogni quarto d'ora; se non apri l'app da giorni, Android può farla aspettare di più."] = "Palina checks Roma Mobilità alerts about every quarter of an hour; if you haven't opened the app for days, Android may make it wait longer."
+    m["Palina guarda gli avvisi di Roma Mobilità quando la apri e, da chiusa, quando l'iPhone lo permette: un avviso può arrivare in ritardo."] = "Palina checks Roma Mobilità alerts when you open it and, when closed, whenever the iPhone allows it: an alert may arrive late."
     m["Palina si è chiusa per un errore"] = "Palina closed because of an error"
     m["Palina sul web non ha account: preferite, nomi e promemoria restano nel browser. Per le notifiche il ponte di Palina salva solo giorni, ora e testo dei promemoria."] = "Palina on the web has no accounts: favourites, names and reminders stay in your browser. For notifications the Palina bridge stores only the days, time and text of your reminders."
     m["Palina sul web: i tempi arrivano da Transitous, con il tempo reale di Roma. Avvisi, deviazioni e notifiche sono nelle app per Android e iPhone."] = "Palina on the web: times come from Transitous, with Rome's real-time data. Alerts, detours and notifications are in the Android and iPhone apps."
@@ -459,6 +469,9 @@ private fun inglese3(m: HashMap<String, String>) {
     m["Posizione non disponibile: attiva la localizzazione e riprova."] = "Location unavailable: turn on location and try again."
     m["Preferiti"] = "Favourites"
     m["Preferiti, nomi, linee fissate, tragitti salvati, luoghi recenti e promemoria, uguali su tutti i tuoi dispositivi."] = "Favourites, names, pinned lines, saved journeys, recent places and reminders, the same on all your devices."
+}
+
+private fun inglese4(m: HashMap<String, String>) {
     m["Prendi l'ascensore"] = "Take the lift"
     m["Prendi l'ascensore in {0}"] = "Take the lift at {0}"
     m["Prendi le scale"] = "Take the stairs"
@@ -469,9 +482,6 @@ private fun inglese3(m: HashMap<String, String>) {
     m["Preparo l'orario…"] = "Preparing the timetable…"
     m["Prima"] = "Earliest"
     m["Privacy"] = "Privacy"
-}
-
-private fun inglese4(m: HashMap<String, String>) {
     m["Promemoria"] = "Reminders"
     m["Promemoria ricorrente"] = "Recurring reminder"
     m["Promemoria ricorrenti"] = "Recurring reminders"
@@ -492,6 +502,7 @@ private fun inglese4(m: HashMap<String, String>) {
     m["Quanto manca"] = "How long"
     m["Quanto manca a {0}"] = "Next at {0}"
     m["Quanto manca al bus o al treno, sulla schermata di blocco"] = "How long until the bus or train, on the lock screen"
+    m["Quelle che apri, segui o prendi in almeno tre giorni in quattro settimane. Palina se lo ricorda solo su questo dispositivo."] = "The ones you open, follow or take on at least three days in four weeks. Palina remembers this only on this device."
     m["Quello tra {0} non fai in tempo a prenderlo: fino alla fermata servono {1} a piedi. Ti avviso per il successivo, alle {2}."] = "You won't make the one in {0}: it's {1} on foot to the stop. I'll alert you for the next one, at {2}."
     m["Questo browser è troppo vecchio per Palina: aggiornalo, o usa l'app."] = "This browser is too old for Palina: update it, or use the app."
     m["Questo file non contiene dati di Palina."] = "This file doesn't contain Palina data."
@@ -537,6 +548,7 @@ private fun inglese4(m: HashMap<String, String>) {
     m["Scegli la partenza"] = "Choose the start"
     m["Scendi a {0}"] = "Get off at {0}"
     m["Scendi alla prossima"] = "Get off at the next stop"
+    m["Scioperi"] = "Strikes"
     m["Sciopero domani"] = "Strike tomorrow"
     m["Sciopero oggi"] = "Strike today"
     m["Sciopero {0}"] = "Strike on {0}"
@@ -568,6 +580,7 @@ private fun inglese4(m: HashMap<String, String>) {
     m["Solo le linee che hai fissato · tocca per aggiornare"] = "Only your pinned lines · tap to refresh"
     m["Sono sul {0} verso {1}: arrivo a {2} verso le {3}."] = "I'm on the {0} towards {1}: arriving at {2} around {3}."
     m["Stai seguendo"] = "Following"
+    m["Stazione chiusa"] = "Station closed"
     m["Stazione · {0}"] = "Station · {0}"
     m["Sto uscendo"] = "I'm leaving"
     m["Svolta stretta a destra"] = "Turn sharp right"
@@ -586,6 +599,7 @@ private fun inglese4(m: HashMap<String, String>) {
     m["Ti avviso quando il mezzo lascia la fermata prima: «Scendi alla prossima»."] = "I'll alert you when the vehicle leaves the stop before: “Get off at the next stop”."
     m["Ti avviso quando il {0} è a 2 minuti, verso le {1}: dovrai essere già alla fermata."] = "I'll alert you when the {0} is 2 minutes away, around {1}: you'll need to be at the stop already."
     m["Ti avviso quando il {0} è a 5 minuti dalla fermata, verso le {1}."] = "I'll alert you when the {0} is 5 minutes from the stop, around {1}."
+    m["Ti avviso se ci sono chiusure, deviazioni o lavori: {0}."] = "I'll tell you about closures, diversions or works: {0}."
     m["Ti avviso verso le {0}: {1} a piedi più 1 di margine. Se il {2} rallenta, l'avviso si sposta con lui."] = "I'll alert you around {0}: {1} on foot plus 1 to spare. If the {2} is late, the alert moves with it."
     m["Tieni la destra"] = "Keep right"
     m["Tieni la destra in {0}"] = "Keep right onto {0}"
@@ -608,6 +622,9 @@ private fun inglese4(m: HashMap<String, String>) {
     m["Tra {0} minuto, {1}."] = "In {0} minute, {1}."
     m["Tracciati"] = "Routes"
     m["Traghetto"] = "Ferry"
+}
+
+private fun inglese5(m: HashMap<String, String>) {
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Journeys calculated by Transitous with data from Roma Mobilità, Cotral, Trenitalia and OpenStreetMap. Tap here for all the sources."
     m["Tragitto"] = "Journey"
     m["Tragitto salvato"] = "Saved journey"
@@ -620,11 +637,9 @@ private fun inglese4(m: HashMap<String, String>) {
     m["Treno"] = "Train"
     m["Treno delle {0}, {1}: vedi le fermate"] = "{0} train, {1}: see the stops"
     m["Treno {0} verso {1}: "] = "Train {0} towards {1}: "
+    m["Tutta la metro e le ferrovie"] = "The whole metro and the railways"
     m["Tutti i giorni"] = "Every day"
     m["Tutto a piedi, {0}"] = "Walk all the way, {0}"
-}
-
-private fun inglese5(m: HashMap<String, String>) {
     m["Tutto a piedi: {0}"] = "Walk all the way: {0}"
     m["ULTIMA CORSA: ESCI ORA"] = "LAST SERVICE: LEAVE NOW"
     m["ULTIMA CORSA: ESCI TRA"] = "LAST SERVICE: LEAVE IN"
@@ -707,6 +722,7 @@ private fun inglese5(m: HashMap<String, String>) {
     m["la tua fermata"] = "your stop"
     m["la tua stazione"] = "your station"
     m["le informazioni sull'orario non sono leggibili."] = "the timetable information can't be read."
+    m["linea {0}"] = "line {0}"
     m["luglio"] = "July"
     m["lun"] = "Mon"
     m["lunedì"] = "Monday"
@@ -759,6 +775,9 @@ private fun inglese5(m: HashMap<String, String>) {
     m["scegli la fermata quando sei a bordo"] = "choose the stop once you're on board"
     m["secondo l'orario"] = "according to the timetable"
     m["settembre"] = "September"
+}
+
+private fun inglese6(m: HashMap<String, String>) {
     m["soppressa"] = "cancelled"
     m["soppresso"] = "cancelled"
     m["stimato"] = "estimated"
@@ -775,9 +794,6 @@ private fun inglese5(m: HashMap<String, String>) {
     m["ultimo giorno, dal tempo reale di Roma Mobilità"] = "last day, from Roma Mobilità real-time data"
     m["vedi i passaggi e seguila"] = "see departures and follow it"
     m["vedi i treni e le loro fermate"] = "see the trains and their stops"
-}
-
-private fun inglese6(m: HashMap<String, String>) {
     m["vedi la linea"] = "see the line"
     m["vedi la vettura sulla mappa"] = "see the vehicle on the map"
     m["vedi le partenze da questa stazione"] = "see departures from this station"
@@ -851,9 +867,16 @@ private fun inglese6(m: HashMap<String, String>) {
     m["{0} · palina {1}"] = "{0} · stop {1}"
     m["{0} · prenota la fermata"] = "{0} · request the stop"
     m["{0}: fermata chiusa"] = "{0}: stop closed"
+    m["{0}: fermata saltata o spostata"] = "{0}: stop skipped or moved"
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0}: vehicle positions aren't available, only the route"
+    m["{0}: modifiche al servizio"] = "{0}: service changes"
     m["{0}: ora, verso {1}"] = "{0}: now, towards {1}"
+    m["{0}: servizio interrotto"] = "{0}: service interrupted"
+    m["{0}: servizio interrotto in parte"] = "{0}: service partly interrupted"
+    m["{0}: servizio ripreso"] = "{0}: service resumed"
     m["{0}: servizio sospeso"] = "{0}: service suspended"
+    m["{0}: stazione chiusa"] = "{0}: station closed"
+    m["{0}: stazione riaperta"] = "{0}: station reopened"
     m["{0}: tra {1}, verso {2}"] = "{0}: in {1}, towards {2}"
     m["{0}: {1}"] = "{0}: {1}"
     m["{1} tra {0} minuti."] = "{1} in {0} minutes."
@@ -869,7 +892,7 @@ private fun inglese6(m: HashMap<String, String>) {
 }
 
 internal val FRANCESE: Map<String, String> by lazy {
-    HashMap<String, String>(1676).also {
+    HashMap<String, String>(1722).also {
         francese1(it)
         francese2(it)
         francese3(it)
@@ -907,6 +930,7 @@ private fun francese1(m: HashMap<String, String>) {
     m["A {0} non passa niente nei prossimi 90 minuti."] = "Rien ne passe à {0} dans les 90 prochaines minutes."
     m["Accessibilità"] = "Accessibilité"
     m["Adesso"] = "Maintenant"
+    m["Adesso: {0}. Con la campanella nella schermata di una linea la aggiungi o la togli."] = "En ce moment : {0}. La cloche sur l'écran d'une ligne permet de l'ajouter ou de la retirer."
     m["Aggiorna"] = "Actualiser"
     m["Aggiorna la posizione"] = "Mettre à jour la position"
     m["Aggiorna ora"] = "Mettre à jour"
@@ -965,9 +989,11 @@ private fun francese1(m: HashMap<String, String>) {
     m["Avvio"] = "Démarrage"
     m["Avvisami"] = "Me prévenir"
     m["Avvisami per il {0}"] = "Me prévenir pour le {0}"
+    m["Avvisi accesi: {0}"] = "Alertes activées : {0}"
     m["Avvisi di Roma Mobilità"] = "Avis de Roma Mobilità"
+    m["Avvisi di servizio"] = "Alertes de service"
     m["Avvisi per uscire e scendere"] = "Alertes pour partir et descendre"
-    m["Avvisi sulle tue linee"] = "Alertes sur vos lignes"
+    m["Avvisi spenti: {0}"] = "Alertes désactivées : {0}"
     m["Avviso"] = "Avis"
     m["Avviso di Roma Mobilità"] = "Alerte de Roma Mobilità"
     m["Avviso in corso"] = "Alerte en cours"
@@ -1004,6 +1030,8 @@ private fun francese1(m: HashMap<String, String>) {
     m["Chiedo le partenze all'iPhone…"] = "Demande des départs à l'iPhone…"
     m["Chiudi"] = "Fermer"
     m["Chiudi la ricerca"] = "Fermer la recherche"
+    m["Chiusure, deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria, e sulle fermate preferite."] = "Fermetures, déviations et travaux sur les lignes épinglées, celles des trajets enregistrés et des rappels, et aux arrêts favoris."
+    m["Chiusure, deviazioni, lavori e scioperi sulle tue linee, sulla metro e sulle ferrovie"] = "Fermetures, déviations, travaux et grèves sur vos lignes, le métro et les trains"
     m["Cifre a punti"] = "Chiffres à points"
     m["Cifre oro con il pallino: in tempo reale (Cotral, tramite Transitous); «GPS»: il bus è visto ora dal GPS (BusOne). Grigie: orario programmato. Tocca una riga per vedere il bus o il percorso."] = "Chiffres dorés avec un point : en temps réel (Cotral, via Transitous) ; « GPS » : le bus est suivi par GPS en ce moment (BusOne). Gris : horaire prévu. Touchez une ligne pour voir le bus ou le parcours."
     m["Cifre oro con il pallino: in tempo reale (Trenitalia, tramite Transitous). Grigie: orario programmato. Tocca un treno per vedere tutte le sue fermate."] = "Chiffres dorés avec un point : en temps réel (Trenitalia, via Transitous). Gris : horaire prévu. Touchez un train pour voir tous ses arrêts."
@@ -1025,14 +1053,14 @@ private fun francese1(m: HashMap<String, String>) {
     m["Consenti"] = "Autoriser"
     m["Consenti le notifiche"] = "Autoriser les notifications"
     m["Conto alla rovescia sul quadrante e una vibrazione 2 minuti prima."] = "Compte à rebours sur le cadran et une vibration 2 minutes avant."
+}
+
+private fun francese2(m: HashMap<String, String>) {
     m["Controllo se c'è un orario nuovo…"] = "Recherche de nouveaux horaires…"
     m["Copia ripristinata: arriva anche agli altri dispositivi."] = "Copie restaurée : elle arrive aussi sur les autres appareils."
     m["Copiato: incollalo dove vuoi."] = "Copié : collez-le où vous voulez."
     m["Copie di sicurezza"] = "Copies de sécurité"
     m["Corsa soppressa"] = "Course supprimée"
-}
-
-private fun francese2(m: HashMap<String, String>) {
     m["Corsa soppressa."] = "Course supprimée."
     m["Corse"] = "Courses"
     m["Cotral e Trenitalia"] = "Cotral et Trenitalia"
@@ -1045,8 +1073,6 @@ private fun francese2(m: HashMap<String, String>) {
     m["Da§partenza"] = "De"
     m["Dettagli su Roma Mobilità"] = "Détails sur Roma Mobilità"
     m["Deviazione"] = "Déviation"
-    m["Deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria; gli scioperi la sera prima."] = "Déviations et travaux sur les lignes épinglées, les trajets enregistrés et les rappels ; les grèves la veille au soir."
-    m["Deviazioni, lavori e scioperi che riguardano le tue linee e fermate"] = "Déviations, travaux et grèves qui concernent vos lignes et arrêts"
     m["Di solito a quest'ora"] = "D'habitude à cette heure"
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "D'habitude à cette heure : {0} passages sur 10 à l'heure, {1}"
     m["Direzione"] = "Sens"
@@ -1171,6 +1197,7 @@ private fun francese2(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "La première fois, environ 9 Mo sont téléchargés, puis les horaires restent dans le navigateur."
     m["La prossima linea alla fermata preferita più vicina."] = "La prochaine ligne à l'arrêt favori le plus proche."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "La recherche d'adresses n'est pas disponible : vérifiez la connexion."
+    m["La sera prima, con le fasce garantite."] = "La veille au soir, avec les plages de service garanti."
     m["La tua corsa non ha una posizione GPS"] = "Votre course n'a pas de position GPS"
     m["La tua fermata"] = "Votre arrêt"
     m["La tua posizione"] = "Votre position"
@@ -1179,14 +1206,16 @@ private fun francese2(m: HashMap<String, String>) {
     m["La vettura {0} {1}"] = "Le véhicule {0} {1}"
     m["Le Live Activity di Palina sono spente: il conto alla rovescia si vede solo nell'app. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Les Activités en direct de Palina sont désactivées : le compte à rebours n'apparaît que dans l'app. Vous pouvez les activer dans les Réglages de l'iPhone."
     m["Le fermate sono solo quelle dove il treno ferma."] = "Seules les gares où le train s'arrête sont indiquées."
-    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "Les lignes épinglées ne passent pas dans les 90 prochaines minutes."
-    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Les notifications de Palina sont désactivées : pas d'alertes. Vous pouvez les activer dans les Réglages de l'iPhone."
-    m["Le notifiche non sono disponibili in questo browser."] = "Les notifications ne sont pas disponibles dans ce navigateur."
-    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "Les notifications ne sont pas autorisées : vous pouvez les autoriser dans les réglages du navigateur."
 }
 
 private fun francese3(m: HashMap<String, String>) {
+    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "Les lignes épinglées ne passent pas dans les 90 prochaines minutes."
+    m["Le linee che usi spesso"] = "Les lignes que vous utilisez souvent"
+    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Les notifications de Palina sont désactivées : pas d'alertes. Vous pouvez les activer dans les Réglages de l'iPhone."
+    m["Le notifiche non sono disponibili in questo browser."] = "Les notifications ne sont pas disponibles dans ce navigateur."
+    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "Les notifications ne sont pas autorisées : vous pouvez les autoriser dans les réglages du navigateur."
     m["Le tue linee"] = "Vos lignes"
+    m["Le tue linee e fermate"] = "Vos lignes et arrêts"
     m["Leggo i tempi…"] = "Lecture des horaires…"
     m["Leggo l'orario…"] = "Lecture de l'horaire…"
     m["Linea"] = "Ligne"
@@ -1198,6 +1227,7 @@ private fun francese3(m: HashMap<String, String>) {
     m["Linea {0} verso {1}: "] = "Ligne {0} vers {1} : "
     m["Linee"] = "Lignes"
     m["Linee di questa fermata"] = "Lignes de cet arrêt"
+    m["Linee interrotte e stazioni chiuse di Metro A, B, B1 e C, Metromare, Roma Nord, Termini-Centocelle e FL, anche se non le usi; e quando il servizio riprende."] = "Lignes interrompues et stations fermées des métros A, B, B1 et C, de Metromare, Roma Nord, Termini-Centocelle et des FL, même si vous ne les utilisez pas ; et la reprise du service."
     m["Linee {0}."] = "Lignes {0}."
     m["Lingua"] = "Langue"
     m["Lo ritrovi in Home con «esci tra», nel widget e tenendo premuta l'icona di Palina."] = "Vous le retrouverez sur l'accueil avec « partez dans », dans le widget et en appuyant longuement sur l'icône de Palina."
@@ -1241,6 +1271,7 @@ private fun francese3(m: HashMap<String, String>) {
     m["Nessuna risposta"] = "Pas de réponse"
     m["Nessuna vettura GPS in questa direzione"] = "Aucun véhicule GPS dans ce sens"
     m["Nessuno: li aggiungi da «Avvisami» su una linea («Ripeti ogni settimana…») o dal menu di un tragitto salvato."] = "Aucun : ajoutez-les depuis « Me prévenir » sur une ligne (« Répéter chaque semaine… ») ou depuis le menu d'un trajet enregistré."
+    m["Niente più avvisi: {0}."] = "Plus d'alertes : {0}."
     m["Nome"] = "Nom"
     m["Non disponibile in questa versione."] = "Non disponible dans cette version."
     m["Non disponibile in questa versione: serve l'app firmata con l'account sviluppatore Apple."] = "Non disponible dans cette version : l'app doit être signée avec le compte développeur Apple."
@@ -1281,6 +1312,8 @@ private fun francese3(m: HashMap<String, String>) {
     m["PREFERITA"] = "FAVORI"
     m["Palina"] = "Palina"
     m["Palina Roma · avviso per il {0}"] = "Palina Roma · alerte pour le {0}"
+    m["Palina guarda gli avvisi di Roma Mobilità circa ogni quarto d'ora; se non apri l'app da giorni, Android può farla aspettare di più."] = "Palina consulte les alertes de Roma Mobilità environ tous les quarts d'heure ; si vous n'ouvrez pas l'app pendant des jours, Android peut la faire attendre davantage."
+    m["Palina guarda gli avvisi di Roma Mobilità quando la apri e, da chiusa, quando l'iPhone lo permette: un avviso può arrivare in ritardo."] = "Palina consulte les alertes de Roma Mobilità quand vous l'ouvrez et, une fois fermée, quand l'iPhone le permet : une alerte peut arriver en retard."
     m["Palina si è chiusa per un errore"] = "Palina s’est fermée à cause d’une erreur"
     m["Palina sul web non ha account: preferite, nomi e promemoria restano nel browser. Per le notifiche il ponte di Palina salva solo giorni, ora e testo dei promemoria."] = "Palina sur le web n'a pas de compte : favoris, noms et rappels restent dans le navigateur. Pour les notifications, le pont de Palina n'enregistre que les jours, l'heure et le texte des rappels."
     m["Palina sul web: i tempi arrivano da Transitous, con il tempo reale di Roma. Avvisi, deviazioni e notifiche sono nelle app per Android e iPhone."] = "Palina sur le web : les temps viennent de Transitous, avec le temps réel de Rome. Alertes, déviations et notifications sont dans les apps Android et iPhone."
@@ -1326,6 +1359,9 @@ private fun francese3(m: HashMap<String, String>) {
     m["Posizione non disponibile: attiva la localizzazione e riprova."] = "Position indisponible : activez la localisation et réessayez."
     m["Preferiti"] = "Favoris"
     m["Preferiti, nomi, linee fissate, tragitti salvati, luoghi recenti e promemoria, uguali su tutti i tuoi dispositivi."] = "Favoris, noms, lignes épinglées, trajets enregistrés, lieux récents et rappels, identiques sur tous vos appareils."
+}
+
+private fun francese4(m: HashMap<String, String>) {
     m["Prendi l'ascensore"] = "Prenez l'ascenseur"
     m["Prendi l'ascensore in {0}"] = "Prenez l'ascenseur à {0}"
     m["Prendi le scale"] = "Prenez les escaliers"
@@ -1336,9 +1372,6 @@ private fun francese3(m: HashMap<String, String>) {
     m["Preparo l'orario…"] = "Préparation des horaires…"
     m["Prima"] = "Plus tôt"
     m["Privacy"] = "Confidentialité"
-}
-
-private fun francese4(m: HashMap<String, String>) {
     m["Promemoria"] = "Rappels"
     m["Promemoria ricorrente"] = "Rappel récurrent"
     m["Promemoria ricorrenti"] = "Rappels récurrents"
@@ -1359,6 +1392,7 @@ private fun francese4(m: HashMap<String, String>) {
     m["Quanto manca"] = "Dans combien de temps"
     m["Quanto manca a {0}"] = "Prochains à {0}"
     m["Quanto manca al bus o al treno, sulla schermata di blocco"] = "Le temps restant avant le bus ou le train, sur l'écran verrouillé"
+    m["Quelle che apri, segui o prendi in almeno tre giorni in quattro settimane. Palina se lo ricorda solo su questo dispositivo."] = "Celles que vous ouvrez, suivez ou prenez au moins trois jours en quatre semaines. Palina s'en souvient uniquement sur cet appareil."
     m["Quello tra {0} non fai in tempo a prenderlo: fino alla fermata servono {1} a piedi. Ti avviso per il successivo, alle {2}."] = "Vous n'aurez pas le temps de prendre celui dans {0} : il faut {1} à pied jusqu'à l'arrêt. Je vous préviens pour le suivant, à {2}."
     m["Questo browser è troppo vecchio per Palina: aggiornalo, o usa l'app."] = "Ce navigateur est trop ancien pour Palina : mettez-le à jour, ou utilisez l'app."
     m["Questo file non contiene dati di Palina."] = "Ce fichier ne contient pas de données Palina."
@@ -1404,6 +1438,7 @@ private fun francese4(m: HashMap<String, String>) {
     m["Scegli la partenza"] = "Choisir le départ"
     m["Scendi a {0}"] = "Descendez à {0}"
     m["Scendi alla prossima"] = "Descendez au prochain arrêt"
+    m["Scioperi"] = "Grèves"
     m["Sciopero domani"] = "Grève demain"
     m["Sciopero oggi"] = "Grève aujourd'hui"
     m["Sciopero {0}"] = "Grève {0}"
@@ -1435,6 +1470,7 @@ private fun francese4(m: HashMap<String, String>) {
     m["Solo le linee che hai fissato · tocca per aggiornare"] = "Seulement vos lignes épinglées · touchez pour actualiser"
     m["Sono sul {0} verso {1}: arrivo a {2} verso le {3}."] = "Je suis dans le {0} direction {1} : j'arrive à {2} vers {3}."
     m["Stai seguendo"] = "Vous suivez"
+    m["Stazione chiusa"] = "Station fermée"
     m["Stazione · {0}"] = "Gare · {0}"
     m["Sto uscendo"] = "Je pars"
     m["Svolta stretta a destra"] = "Tournez franchement à droite"
@@ -1453,6 +1489,7 @@ private fun francese4(m: HashMap<String, String>) {
     m["Ti avviso quando il mezzo lascia la fermata prima: «Scendi alla prossima»."] = "Je vous préviens quand le véhicule quitte l'arrêt d'avant : « Descendez au prochain arrêt »."
     m["Ti avviso quando il {0} è a 2 minuti, verso le {1}: dovrai essere già alla fermata."] = "Je vous préviens quand le {0} sera à 2 minutes, vers {1} : vous devrez déjà être à l'arrêt."
     m["Ti avviso quando il {0} è a 5 minuti dalla fermata, verso le {1}."] = "Je vous préviens quand le {0} sera à 5 minutes de l'arrêt, vers {1}."
+    m["Ti avviso se ci sono chiusure, deviazioni o lavori: {0}."] = "Je vous préviens en cas de fermeture, de déviation ou de travaux : {0}."
     m["Ti avviso verso le {0}: {1} a piedi più 1 di margine. Se il {2} rallenta, l'avviso si sposta con lui."] = "Je vous préviens vers {0} : {1} à pied plus 1 de marge. Si le {2} prend du retard, l'alerte se décale avec lui."
     m["Tieni la destra"] = "Restez à droite"
     m["Tieni la destra in {0}"] = "Restez à droite sur {0}"
@@ -1475,6 +1512,9 @@ private fun francese4(m: HashMap<String, String>) {
     m["Tra {0} minuto, {1}."] = "Dans {0} minute, {1}."
     m["Tracciati"] = "Tracés"
     m["Traghetto"] = "Ferry"
+}
+
+private fun francese5(m: HashMap<String, String>) {
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Trajets calculés par Transitous avec les données de Roma Mobilità, Cotral, Trenitalia et OpenStreetMap. Touchez ici pour toutes les sources."
     m["Tragitto"] = "Trajet"
     m["Tragitto salvato"] = "Trajet enregistré"
@@ -1487,11 +1527,9 @@ private fun francese4(m: HashMap<String, String>) {
     m["Treno"] = "Train"
     m["Treno delle {0}, {1}: vedi le fermate"] = "Train de {0}, {1} : voir les arrêts"
     m["Treno {0} verso {1}: "] = "Train {0} vers {1} : "
+    m["Tutta la metro e le ferrovie"] = "Tout le métro et les trains"
     m["Tutti i giorni"] = "Tous les jours"
     m["Tutto a piedi, {0}"] = "Tout à pied, {0}"
-}
-
-private fun francese5(m: HashMap<String, String>) {
     m["Tutto a piedi: {0}"] = "Tout à pied : {0}"
     m["ULTIMA CORSA: ESCI ORA"] = "DERNIER PASSAGE : PARTEZ"
     m["ULTIMA CORSA: ESCI TRA"] = "DERNIER PASSAGE : PARTEZ DANS"
@@ -1574,6 +1612,7 @@ private fun francese5(m: HashMap<String, String>) {
     m["la tua fermata"] = "votre arrêt"
     m["la tua stazione"] = "votre gare"
     m["le informazioni sull'orario non sono leggibili."] = "les informations sur les horaires sont illisibles."
+    m["linea {0}"] = "ligne {0}"
     m["luglio"] = "juillet"
     m["lun"] = "lun."
     m["lunedì"] = "lundi"
@@ -1626,6 +1665,9 @@ private fun francese5(m: HashMap<String, String>) {
     m["scegli la fermata quando sei a bordo"] = "choisissez l'arrêt une fois à bord"
     m["secondo l'orario"] = "selon les horaires"
     m["settembre"] = "septembre"
+}
+
+private fun francese6(m: HashMap<String, String>) {
     m["soppressa"] = "supprimée"
     m["soppresso"] = "supprimé"
     m["stimato"] = "estimé"
@@ -1642,9 +1684,6 @@ private fun francese5(m: HashMap<String, String>) {
     m["ultimo giorno, dal tempo reale di Roma Mobilità"] = "dernier jour, d'après le temps réel de Roma Mobilità"
     m["vedi i passaggi e seguila"] = "voir les passages et la suivre"
     m["vedi i treni e le loro fermate"] = "voir les trains et leurs arrêts"
-}
-
-private fun francese6(m: HashMap<String, String>) {
     m["vedi la linea"] = "voir la ligne"
     m["vedi la vettura sulla mappa"] = "voir le véhicule sur la carte"
     m["vedi le partenze da questa stazione"] = "voir les départs de cette gare"
@@ -1718,9 +1757,16 @@ private fun francese6(m: HashMap<String, String>) {
     m["{0} · palina {1}"] = "{0} · arrêt {1}"
     m["{0} · prenota la fermata"] = "{0} · demandez l'arrêt"
     m["{0}: fermata chiusa"] = "{0} : arrêt fermé"
+    m["{0}: fermata saltata o spostata"] = "{0} : arrêt non desservi ou déplacé"
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0} : la position des véhicules n'est pas disponible, seulement le parcours"
+    m["{0}: modifiche al servizio"] = "{0} : service modifié"
     m["{0}: ora, verso {1}"] = "{0} : maintenant, vers {1}"
+    m["{0}: servizio interrotto"] = "{0} : service interrompu"
+    m["{0}: servizio interrotto in parte"] = "{0} : service interrompu en partie"
+    m["{0}: servizio ripreso"] = "{0} : service rétabli"
     m["{0}: servizio sospeso"] = "{0} : service suspendu"
+    m["{0}: stazione chiusa"] = "{0} : station fermée"
+    m["{0}: stazione riaperta"] = "{0} : station rouverte"
     m["{0}: tra {1}, verso {2}"] = "{0} : dans {1}, vers {2}"
     m["{0}: {1}"] = "{0} : {1}"
     m["{1} tra {0} minuti."] = "{1} dans {0} minutes."
@@ -1736,7 +1782,7 @@ private fun francese6(m: HashMap<String, String>) {
 }
 
 internal val SPAGNOLO: Map<String, String> by lazy {
-    HashMap<String, String>(1676).also {
+    HashMap<String, String>(1722).also {
         spagnolo1(it)
         spagnolo2(it)
         spagnolo3(it)
@@ -1774,6 +1820,7 @@ private fun spagnolo1(m: HashMap<String, String>) {
     m["A {0} non passa niente nei prossimi 90 minuti."] = "En {0} no pasa nada en los próximos 90 minutos."
     m["Accessibilità"] = "Accesibilidad"
     m["Adesso"] = "Ahora"
+    m["Adesso: {0}. Con la campanella nella schermata di una linea la aggiungi o la togli."] = "Ahora: {0}. Con la campana en la pantalla de una línea la añades o la quitas."
     m["Aggiorna"] = "Actualizar"
     m["Aggiorna la posizione"] = "Actualizar la ubicación"
     m["Aggiorna ora"] = "Actualizar ahora"
@@ -1832,9 +1879,11 @@ private fun spagnolo1(m: HashMap<String, String>) {
     m["Avvio"] = "Iniciando"
     m["Avvisami"] = "Avísame"
     m["Avvisami per il {0}"] = "Avísame del {0}"
+    m["Avvisi accesi: {0}"] = "Avisos activados: {0}"
     m["Avvisi di Roma Mobilità"] = "Avisos de Roma Mobilità"
+    m["Avvisi di servizio"] = "Avisos del servicio"
     m["Avvisi per uscire e scendere"] = "Avisos para salir y bajar"
-    m["Avvisi sulle tue linee"] = "Avisos en tus líneas"
+    m["Avvisi spenti: {0}"] = "Avisos desactivados: {0}"
     m["Avviso"] = "Aviso"
     m["Avviso di Roma Mobilità"] = "Aviso de Roma Mobilità"
     m["Avviso in corso"] = "Aviso activo"
@@ -1871,6 +1920,8 @@ private fun spagnolo1(m: HashMap<String, String>) {
     m["Chiedo le partenze all'iPhone…"] = "Pidiendo las salidas al iPhone…"
     m["Chiudi"] = "Cerrar"
     m["Chiudi la ricerca"] = "Cerrar la búsqueda"
+    m["Chiusure, deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria, e sulle fermate preferite."] = "Cierres, desvíos y obras en las líneas fijadas, las de los trayectos guardados y los recordatorios, y en las paradas favoritas."
+    m["Chiusure, deviazioni, lavori e scioperi sulle tue linee, sulla metro e sulle ferrovie"] = "Cierres, desvíos, obras y huelgas en tus líneas, el metro y los trenes"
     m["Cifre a punti"] = "Cifras de puntos"
     m["Cifre oro con il pallino: in tempo reale (Cotral, tramite Transitous); «GPS»: il bus è visto ora dal GPS (BusOne). Grigie: orario programmato. Tocca una riga per vedere il bus o il percorso."] = "Cifras doradas con punto: en tiempo real (Cotral, a través de Transitous); «GPS»: el autobús se ve ahora por GPS (BusOne). Grises: horario programado. Toca una fila para ver el autobús o el recorrido."
     m["Cifre oro con il pallino: in tempo reale (Trenitalia, tramite Transitous). Grigie: orario programmato. Tocca un treno per vedere tutte le sue fermate."] = "Cifras doradas con punto: en tiempo real (Trenitalia, a través de Transitous). Grises: horario programado. Toca un tren para ver todas sus paradas."
@@ -1892,14 +1943,14 @@ private fun spagnolo1(m: HashMap<String, String>) {
     m["Consenti"] = "Permitir"
     m["Consenti le notifiche"] = "Permitir notificaciones"
     m["Conto alla rovescia sul quadrante e una vibrazione 2 minuti prima."] = "Cuenta atrás en la esfera y una vibración 2 minutos antes."
+}
+
+private fun spagnolo2(m: HashMap<String, String>) {
     m["Controllo se c'è un orario nuovo…"] = "Buscando un horario nuevo…"
     m["Copia ripristinata: arriva anche agli altri dispositivi."] = "Copia restaurada: llega también a los demás dispositivos."
     m["Copiato: incollalo dove vuoi."] = "Copiado: pégalo donde quieras."
     m["Copie di sicurezza"] = "Copias de seguridad"
     m["Corsa soppressa"] = "Servicio suprimido"
-}
-
-private fun spagnolo2(m: HashMap<String, String>) {
     m["Corsa soppressa."] = "Servicio suprimido."
     m["Corse"] = "Servicios"
     m["Cotral e Trenitalia"] = "Cotral y Trenitalia"
@@ -1912,8 +1963,6 @@ private fun spagnolo2(m: HashMap<String, String>) {
     m["Da§partenza"] = "Desde"
     m["Dettagli su Roma Mobilità"] = "Detalles en Roma Mobilità"
     m["Deviazione"] = "Desvío"
-    m["Deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria; gli scioperi la sera prima."] = "Desvíos y obras en las líneas fijadas, los trayectos guardados y los recordatorios; las huelgas la noche anterior."
-    m["Deviazioni, lavori e scioperi che riguardano le tue linee e fermate"] = "Desvíos, obras y huelgas que afectan a tus líneas y paradas"
     m["Di solito a quest'ora"] = "Normalmente a esta hora"
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "Normalmente a esta hora: {0} de cada 10 servicios puntuales, {1}"
     m["Direzione"] = "Sentido"
@@ -2038,6 +2087,7 @@ private fun spagnolo2(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "La primera vez descarga unos 9 MB y luego el horario se queda en el navegador."
     m["La prossima linea alla fermata preferita più vicina."] = "La próxima línea en la parada favorita más cercana."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "La búsqueda de direcciones no está disponible: comprueba la conexión."
+    m["La sera prima, con le fasce garantite."] = "La tarde anterior, con las franjas garantizadas."
     m["La tua corsa non ha una posizione GPS"] = "Tu servicio no tiene posición GPS"
     m["La tua fermata"] = "Tu parada"
     m["La tua posizione"] = "Tu ubicación"
@@ -2046,14 +2096,16 @@ private fun spagnolo2(m: HashMap<String, String>) {
     m["La vettura {0} {1}"] = "El vehículo {0} {1}"
     m["Le Live Activity di Palina sono spente: il conto alla rovescia si vede solo nell'app. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Las Actividades en directo de Palina están desactivadas: la cuenta atrás solo se ve en la app. Puedes activarlas en los Ajustes del iPhone."
     m["Le fermate sono solo quelle dove il treno ferma."] = "Solo se muestran las estaciones donde para el tren."
-    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "Las líneas que fijaste no pasan en los próximos 90 minutos."
-    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Las notificaciones de Palina están desactivadas: no habrá avisos. Puedes activarlas en los Ajustes del iPhone."
-    m["Le notifiche non sono disponibili in questo browser."] = "Las notificaciones no están disponibles en este navegador."
-    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "Las notificaciones no están permitidas: puedes permitirlas en los ajustes del navegador."
 }
 
 private fun spagnolo3(m: HashMap<String, String>) {
+    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "Las líneas que fijaste no pasan en los próximos 90 minutos."
+    m["Le linee che usi spesso"] = "Las líneas que usas a menudo"
+    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Las notificaciones de Palina están desactivadas: no habrá avisos. Puedes activarlas en los Ajustes del iPhone."
+    m["Le notifiche non sono disponibili in questo browser."] = "Las notificaciones no están disponibles en este navegador."
+    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "Las notificaciones no están permitidas: puedes permitirlas en los ajustes del navegador."
     m["Le tue linee"] = "Tus líneas"
+    m["Le tue linee e fermate"] = "Tus líneas y paradas"
     m["Leggo i tempi…"] = "Leyendo los tiempos…"
     m["Leggo l'orario…"] = "Leyendo el horario…"
     m["Linea"] = "Línea"
@@ -2065,6 +2117,7 @@ private fun spagnolo3(m: HashMap<String, String>) {
     m["Linea {0} verso {1}: "] = "Línea {0} hacia {1}: "
     m["Linee"] = "Líneas"
     m["Linee di questa fermata"] = "Líneas de esta parada"
+    m["Linee interrotte e stazioni chiuse di Metro A, B, B1 e C, Metromare, Roma Nord, Termini-Centocelle e FL, anche se non le usi; e quando il servizio riprende."] = "Líneas interrumpidas y estaciones cerradas de Metro A, B, B1 y C, Metromare, Roma Nord, Termini-Centocelle y FL, aunque no las uses; y cuando se reanuda el servicio."
     m["Linee {0}."] = "Líneas {0}."
     m["Lingua"] = "Idioma"
     m["Lo ritrovi in Home con «esci tra», nel widget e tenendo premuta l'icona di Palina."] = "Lo encontrarás en el inicio con «sal en», en el widget y manteniendo pulsado el icono de Palina."
@@ -2108,6 +2161,7 @@ private fun spagnolo3(m: HashMap<String, String>) {
     m["Nessuna risposta"] = "Sin respuesta"
     m["Nessuna vettura GPS in questa direzione"] = "Ningún vehículo con GPS en este sentido"
     m["Nessuno: li aggiungi da «Avvisami» su una linea («Ripeti ogni settimana…») o dal menu di un tragitto salvato."] = "Ninguno: añádelos desde «Avísame» en una línea («Repetir cada semana…») o desde el menú de un trayecto guardado."
+    m["Niente più avvisi: {0}."] = "Ya no habrá avisos: {0}."
     m["Nome"] = "Nombre"
     m["Non disponibile in questa versione."] = "No disponible en esta versión."
     m["Non disponibile in questa versione: serve l'app firmata con l'account sviluppatore Apple."] = "No disponible en esta versión: hace falta la app firmada con la cuenta de desarrollador de Apple."
@@ -2148,6 +2202,8 @@ private fun spagnolo3(m: HashMap<String, String>) {
     m["PREFERITA"] = "FAVORITA"
     m["Palina"] = "Palina"
     m["Palina Roma · avviso per il {0}"] = "Palina Roma · aviso del {0}"
+    m["Palina guarda gli avvisi di Roma Mobilità circa ogni quarto d'ora; se non apri l'app da giorni, Android può farla aspettare di più."] = "Palina consulta los avisos de Roma Mobilità cada cuarto de hora más o menos; si no abres la app desde hace días, Android puede hacerla esperar más."
+    m["Palina guarda gli avvisi di Roma Mobilità quando la apri e, da chiusa, quando l'iPhone lo permette: un avviso può arrivare in ritardo."] = "Palina consulta los avisos de Roma Mobilità cuando la abres y, cerrada, cuando el iPhone lo permite: un aviso puede llegar con retraso."
     m["Palina si è chiusa per un errore"] = "Palina se cerró por un error"
     m["Palina sul web non ha account: preferite, nomi e promemoria restano nel browser. Per le notifiche il ponte di Palina salva solo giorni, ora e testo dei promemoria."] = "Palina en la web no tiene cuentas: favoritos, nombres y recordatorios se quedan en el navegador. Para las notificaciones, el puente de Palina guarda solo días, hora y texto de los recordatorios."
     m["Palina sul web: i tempi arrivano da Transitous, con il tempo reale di Roma. Avvisi, deviazioni e notifiche sono nelle app per Android e iPhone."] = "Palina en la web: los tiempos llegan de Transitous, con el tiempo real de Roma. Avisos, desvíos y notificaciones están en las apps para Android e iPhone."
@@ -2193,6 +2249,9 @@ private fun spagnolo3(m: HashMap<String, String>) {
     m["Posizione non disponibile: attiva la localizzazione e riprova."] = "Ubicación no disponible: activa la ubicación e inténtalo de nuevo."
     m["Preferiti"] = "Favoritos"
     m["Preferiti, nomi, linee fissate, tragitti salvati, luoghi recenti e promemoria, uguali su tutti i tuoi dispositivi."] = "Favoritos, nombres, líneas fijadas, trayectos guardados, lugares recientes y recordatorios, iguales en todos tus dispositivos."
+}
+
+private fun spagnolo4(m: HashMap<String, String>) {
     m["Prendi l'ascensore"] = "Toma el ascensor"
     m["Prendi l'ascensore in {0}"] = "Toma el ascensor en {0}"
     m["Prendi le scale"] = "Toma las escaleras"
@@ -2203,9 +2262,6 @@ private fun spagnolo3(m: HashMap<String, String>) {
     m["Preparo l'orario…"] = "Preparando el horario…"
     m["Prima"] = "Antes"
     m["Privacy"] = "Privacidad"
-}
-
-private fun spagnolo4(m: HashMap<String, String>) {
     m["Promemoria"] = "Recordatorios"
     m["Promemoria ricorrente"] = "Recordatorio periódico"
     m["Promemoria ricorrenti"] = "Recordatorios periódicos"
@@ -2226,6 +2282,7 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["Quanto manca"] = "Cuánto falta"
     m["Quanto manca a {0}"] = "Cuánto falta en {0}"
     m["Quanto manca al bus o al treno, sulla schermata di blocco"] = "Cuánto falta para el bus o el tren, en la pantalla de bloqueo"
+    m["Quelle che apri, segui o prendi in almeno tre giorni in quattro settimane. Palina se lo ricorda solo su questo dispositivo."] = "Las que abres, sigues o tomas al menos tres días en cuatro semanas. Palina lo recuerda solo en este dispositivo."
     m["Quello tra {0} non fai in tempo a prenderlo: fino alla fermata servono {1} a piedi. Ti avviso per il successivo, alle {2}."] = "No llegas a tiempo al de dentro de {0}: hasta la parada hay {1} a pie. Te aviso para el siguiente, a las {2}."
     m["Questo browser è troppo vecchio per Palina: aggiornalo, o usa l'app."] = "Este navegador es demasiado antiguo para Palina: actualízalo o usa la app."
     m["Questo file non contiene dati di Palina."] = "Este archivo no contiene datos de Palina."
@@ -2271,6 +2328,7 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["Scegli la partenza"] = "Elige la salida"
     m["Scendi a {0}"] = "Bájate en {0}"
     m["Scendi alla prossima"] = "Bájate en la próxima"
+    m["Scioperi"] = "Huelgas"
     m["Sciopero domani"] = "Huelga mañana"
     m["Sciopero oggi"] = "Huelga hoy"
     m["Sciopero {0}"] = "Huelga el {0}"
@@ -2302,6 +2360,7 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["Solo le linee che hai fissato · tocca per aggiornare"] = "Solo las líneas que fijaste · toca para actualizar"
     m["Sono sul {0} verso {1}: arrivo a {2} verso le {3}."] = "Voy en el {0} dirección {1}: llego a {2} sobre las {3}."
     m["Stai seguendo"] = "Estás siguiendo"
+    m["Stazione chiusa"] = "Estación cerrada"
     m["Stazione · {0}"] = "Estación · {0}"
     m["Sto uscendo"] = "Ya salgo"
     m["Svolta stretta a destra"] = "Gira bruscamente a la derecha"
@@ -2320,6 +2379,7 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["Ti avviso quando il mezzo lascia la fermata prima: «Scendi alla prossima»."] = "Te aviso cuando el vehículo salga de la parada anterior: «Bájate en la próxima»."
     m["Ti avviso quando il {0} è a 2 minuti, verso le {1}: dovrai essere già alla fermata."] = "Te aviso cuando el {0} esté a 2 minutos, hacia las {1}: tendrás que estar ya en la parada."
     m["Ti avviso quando il {0} è a 5 minuti dalla fermata, verso le {1}."] = "Te aviso cuando el {0} esté a 5 minutos de la parada, hacia las {1}."
+    m["Ti avviso se ci sono chiusure, deviazioni o lavori: {0}."] = "Te aviso si hay cierres, desvíos u obras: {0}."
     m["Ti avviso verso le {0}: {1} a piedi più 1 di margine. Se il {2} rallenta, l'avviso si sposta con lui."] = "Te aviso hacia las {0}: {1} a pie más 1 de margen. Si el {2} se retrasa, el aviso se mueve con él."
     m["Tieni la destra"] = "Mantente a la derecha"
     m["Tieni la destra in {0}"] = "Mantente a la derecha por {0}"
@@ -2342,6 +2402,9 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["Tra {0} minuto, {1}."] = "En {0} minuto, {1}."
     m["Tracciati"] = "Recorridos"
     m["Traghetto"] = "Ferri"
+}
+
+private fun spagnolo5(m: HashMap<String, String>) {
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Trayectos calculados por Transitous con datos de Roma Mobilità, Cotral, Trenitalia y OpenStreetMap. Toca aquí para ver todas las fuentes."
     m["Tragitto"] = "Trayecto"
     m["Tragitto salvato"] = "Trayecto guardado"
@@ -2354,11 +2417,9 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["Treno"] = "Tren"
     m["Treno delle {0}, {1}: vedi le fermate"] = "Tren de las {0}, {1}: ver las paradas"
     m["Treno {0} verso {1}: "] = "Tren {0} hacia {1}: "
+    m["Tutta la metro e le ferrovie"] = "Todo el metro y los trenes"
     m["Tutti i giorni"] = "Todos los días"
     m["Tutto a piedi, {0}"] = "Todo a pie, {0}"
-}
-
-private fun spagnolo5(m: HashMap<String, String>) {
     m["Tutto a piedi: {0}"] = "Todo a pie: {0}"
     m["ULTIMA CORSA: ESCI ORA"] = "ÚLTIMO SERVICIO: SAL YA"
     m["ULTIMA CORSA: ESCI TRA"] = "ÚLTIMO SERVICIO: SAL EN"
@@ -2441,6 +2502,7 @@ private fun spagnolo5(m: HashMap<String, String>) {
     m["la tua fermata"] = "tu parada"
     m["la tua stazione"] = "tu estación"
     m["le informazioni sull'orario non sono leggibili."] = "la información del horario no se puede leer."
+    m["linea {0}"] = "línea {0}"
     m["luglio"] = "julio"
     m["lun"] = "lun"
     m["lunedì"] = "lunes"
@@ -2493,6 +2555,9 @@ private fun spagnolo5(m: HashMap<String, String>) {
     m["scegli la fermata quando sei a bordo"] = "elige la parada cuando estés a bordo"
     m["secondo l'orario"] = "según el horario"
     m["settembre"] = "septiembre"
+}
+
+private fun spagnolo6(m: HashMap<String, String>) {
     m["soppressa"] = "suprimida"
     m["soppresso"] = "suprimido"
     m["stimato"] = "estimado"
@@ -2509,9 +2574,6 @@ private fun spagnolo5(m: HashMap<String, String>) {
     m["ultimo giorno, dal tempo reale di Roma Mobilità"] = "último día, según el tiempo real de Roma Mobilità"
     m["vedi i passaggi e seguila"] = "ver los pasos y seguirla"
     m["vedi i treni e le loro fermate"] = "ver los trenes y sus paradas"
-}
-
-private fun spagnolo6(m: HashMap<String, String>) {
     m["vedi la linea"] = "ver la línea"
     m["vedi la vettura sulla mappa"] = "ver el vehículo en el mapa"
     m["vedi le partenze da questa stazione"] = "ver las salidas de esta estación"
@@ -2585,9 +2647,16 @@ private fun spagnolo6(m: HashMap<String, String>) {
     m["{0} · palina {1}"] = "{0} · parada {1}"
     m["{0} · prenota la fermata"] = "{0} · pide la parada"
     m["{0}: fermata chiusa"] = "{0}: parada cerrada"
+    m["{0}: fermata saltata o spostata"] = "{0}: parada suprimida o trasladada"
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0}: la posición de los vehículos no está disponible, solo el recorrido"
+    m["{0}: modifiche al servizio"] = "{0}: cambios en el servicio"
     m["{0}: ora, verso {1}"] = "{0}: ahora, hacia {1}"
+    m["{0}: servizio interrotto"] = "{0}: servicio interrumpido"
+    m["{0}: servizio interrotto in parte"] = "{0}: servicio interrumpido en parte"
+    m["{0}: servizio ripreso"] = "{0}: servicio reanudado"
     m["{0}: servizio sospeso"] = "{0}: servicio suspendido"
+    m["{0}: stazione chiusa"] = "{0}: estación cerrada"
+    m["{0}: stazione riaperta"] = "{0}: estación reabierta"
     m["{0}: tra {1}, verso {2}"] = "{0}: en {1}, hacia {2}"
     m["{0}: {1}"] = "{0}: {1}"
     m["{1} tra {0} minuti."] = "{1} en {0} minutos."
@@ -2603,7 +2672,7 @@ private fun spagnolo6(m: HashMap<String, String>) {
 }
 
 internal val TEDESCO: Map<String, String> by lazy {
-    HashMap<String, String>(1676).also {
+    HashMap<String, String>(1722).also {
         tedesco1(it)
         tedesco2(it)
         tedesco3(it)
@@ -2641,6 +2710,7 @@ private fun tedesco1(m: HashMap<String, String>) {
     m["A {0} non passa niente nei prossimi 90 minuti."] = "An {0} kommt in den nächsten 90 Minuten nichts."
     m["Accessibilità"] = "Barrierefreiheit"
     m["Adesso"] = "Jetzt"
+    m["Adesso: {0}. Con la campanella nella schermata di una linea la aggiungi o la togli."] = "Zurzeit: {0}. Mit der Glocke auf der Seite einer Linie fügst du sie hinzu oder entfernst sie."
     m["Aggiorna"] = "Aktualisieren"
     m["Aggiorna la posizione"] = "Standort aktualisieren"
     m["Aggiorna ora"] = "Jetzt aktualisieren"
@@ -2699,9 +2769,11 @@ private fun tedesco1(m: HashMap<String, String>) {
     m["Avvio"] = "Start"
     m["Avvisami"] = "Erinnere mich"
     m["Avvisami per il {0}"] = "Erinnere mich an Linie {0}"
+    m["Avvisi accesi: {0}"] = "Hinweise an: {0}"
     m["Avvisi di Roma Mobilità"] = "Hinweise von Roma Mobilità"
+    m["Avvisi di servizio"] = "Betriebshinweise"
     m["Avvisi per uscire e scendere"] = "Hinweise zum Losgehen und Aussteigen"
-    m["Avvisi sulle tue linee"] = "Hinweise zu deinen Linien"
+    m["Avvisi spenti: {0}"] = "Hinweise aus: {0}"
     m["Avviso"] = "Hinweis"
     m["Avviso di Roma Mobilità"] = "Hinweis von Roma Mobilità"
     m["Avviso in corso"] = "Aktiver Hinweis"
@@ -2738,6 +2810,8 @@ private fun tedesco1(m: HashMap<String, String>) {
     m["Chiedo le partenze all'iPhone…"] = "Abfahrten werden vom iPhone abgefragt…"
     m["Chiudi"] = "Schließen"
     m["Chiudi la ricerca"] = "Suche schließen"
+    m["Chiusure, deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria, e sulle fermate preferite."] = "Sperrungen, Umleitungen und Bauarbeiten auf angehefteten Linien, auf den Linien gespeicherter Verbindungen und Erinnerungen sowie an Lieblingshaltestellen."
+    m["Chiusure, deviazioni, lavori e scioperi sulle tue linee, sulla metro e sulle ferrovie"] = "Sperrungen, Umleitungen, Bauarbeiten und Streiks auf deinen Linien, bei Metro und Bahn"
     m["Cifre a punti"] = "Punktmatrix-Ziffern"
     m["Cifre oro con il pallino: in tempo reale (Cotral, tramite Transitous); «GPS»: il bus è visto ora dal GPS (BusOne). Grigie: orario programmato. Tocca una riga per vedere il bus o il percorso."] = "Goldene Ziffern mit Punkt: Echtzeit (Cotral, über Transitous); „GPS“: Der Bus wird gerade per GPS verfolgt (BusOne). Grau: Fahrplanzeit. Tippe auf eine Zeile, um den Bus oder die Strecke zu sehen."
     m["Cifre oro con il pallino: in tempo reale (Trenitalia, tramite Transitous). Grigie: orario programmato. Tocca un treno per vedere tutte le sue fermate."] = "Goldene Ziffern mit Punkt: Echtzeit (Trenitalia, über Transitous). Grau: Fahrplanzeit. Tippe auf einen Zug, um alle seine Halte zu sehen."
@@ -2759,14 +2833,14 @@ private fun tedesco1(m: HashMap<String, String>) {
     m["Consenti"] = "Erlauben"
     m["Consenti le notifiche"] = "Mitteilungen erlauben"
     m["Conto alla rovescia sul quadrante e una vibrazione 2 minuti prima."] = "Countdown auf dem Zifferblatt und eine Vibration 2 Minuten vorher."
+}
+
+private fun tedesco2(m: HashMap<String, String>) {
     m["Controllo se c'è un orario nuovo…"] = "Suche nach neuem Fahrplan…"
     m["Copia ripristinata: arriva anche agli altri dispositivi."] = "Kopie wiederhergestellt: sie kommt auch auf deine anderen Geräte."
     m["Copiato: incollalo dove vuoi."] = "Kopiert: füge es ein, wo du willst."
     m["Copie di sicurezza"] = "Sicherungskopien"
     m["Corsa soppressa"] = "Fahrt fällt aus"
-}
-
-private fun tedesco2(m: HashMap<String, String>) {
     m["Corsa soppressa."] = "Fahrt fällt aus."
     m["Corse"] = "Fahrten"
     m["Cotral e Trenitalia"] = "Cotral und Trenitalia"
@@ -2779,8 +2853,6 @@ private fun tedesco2(m: HashMap<String, String>) {
     m["Da§partenza"] = "Von"
     m["Dettagli su Roma Mobilità"] = "Details bei Roma Mobilità"
     m["Deviazione"] = "Umleitung"
-    m["Deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria; gli scioperi la sera prima."] = "Umleitungen und Bauarbeiten auf angehefteten Linien, gespeicherten Strecken und Erinnerungen; Streiks am Vorabend."
-    m["Deviazioni, lavori e scioperi che riguardano le tue linee e fermate"] = "Umleitungen, Bauarbeiten und Streiks, die deine Linien und Haltestellen betreffen"
     m["Di solito a quest'ora"] = "Meist um diese Zeit"
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "Normalerweise um diese Zeit: {0} von 10 Fahrten pünktlich, {1}"
     m["Direzione"] = "Richtung"
@@ -2905,6 +2977,7 @@ private fun tedesco2(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "Beim ersten Mal werden etwa 9 MB geladen, danach bleibt der Fahrplan im Browser."
     m["La prossima linea alla fermata preferita più vicina."] = "Die nächste Linie an der nächsten Lieblingshaltestelle."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "Die Adresssuche ist nicht verfügbar: Prüfe die Verbindung."
+    m["La sera prima, con le fasce garantite."] = "Am Abend vorher, mit den garantierten Betriebszeiten."
     m["La tua corsa non ha una posizione GPS"] = "Deine Fahrt hat keine GPS-Position"
     m["La tua fermata"] = "Deine Haltestelle"
     m["La tua posizione"] = "Dein Standort"
@@ -2913,14 +2986,16 @@ private fun tedesco2(m: HashMap<String, String>) {
     m["La vettura {0} {1}"] = "Fahrzeug {0} {1}"
     m["Le Live Activity di Palina sono spente: il conto alla rovescia si vede solo nell'app. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Die Live-Aktivitäten von Palina sind aus: Der Countdown erscheint nur in der App. Du kannst sie in den Einstellungen des iPhone einschalten."
     m["Le fermate sono solo quelle dove il treno ferma."] = "Es werden nur die Bahnhöfe gezeigt, an denen der Zug hält."
-    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "Deine angehefteten Linien fahren in den nächsten 90 Minuten nicht."
-    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Die Mitteilungen von Palina sind aus: keine Hinweise. Du kannst sie in den iPhone-Einstellungen aktivieren."
-    m["Le notifiche non sono disponibili in questo browser."] = "Mitteilungen sind in diesem Browser nicht verfügbar."
-    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "Mitteilungen sind nicht erlaubt: du kannst sie in den Browsereinstellungen erlauben."
 }
 
 private fun tedesco3(m: HashMap<String, String>) {
+    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "Deine angehefteten Linien fahren in den nächsten 90 Minuten nicht."
+    m["Le linee che usi spesso"] = "Linien, die du oft nutzt"
+    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "Die Mitteilungen von Palina sind aus: keine Hinweise. Du kannst sie in den iPhone-Einstellungen aktivieren."
+    m["Le notifiche non sono disponibili in questo browser."] = "Mitteilungen sind in diesem Browser nicht verfügbar."
+    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "Mitteilungen sind nicht erlaubt: du kannst sie in den Browsereinstellungen erlauben."
     m["Le tue linee"] = "Deine Linien"
+    m["Le tue linee e fermate"] = "Deine Linien und Haltestellen"
     m["Leggo i tempi…"] = "Zeiten werden gelesen…"
     m["Leggo l'orario…"] = "Fahrplan wird gelesen…"
     m["Linea"] = "Linie"
@@ -2932,6 +3007,7 @@ private fun tedesco3(m: HashMap<String, String>) {
     m["Linea {0} verso {1}: "] = "Linie {0} Richtung {1}: "
     m["Linee"] = "Linien"
     m["Linee di questa fermata"] = "Linien an dieser Haltestelle"
+    m["Linee interrotte e stazioni chiuse di Metro A, B, B1 e C, Metromare, Roma Nord, Termini-Centocelle e FL, anche se non le usi; e quando il servizio riprende."] = "Unterbrochene Linien und geschlossene Stationen von Metro A, B, B1 und C, Metromare, Roma Nord, Termini-Centocelle und FL, auch wenn du sie nicht nutzt; und wenn der Betrieb wieder läuft."
     m["Linee {0}."] = "Linien {0}."
     m["Lingua"] = "Sprache"
     m["Lo ritrovi in Home con «esci tra», nel widget e tenendo premuta l'icona di Palina."] = "Du findest sie auf der Startseite mit „Los in“, im Widget und durch langes Drücken auf das Palina-Symbol."
@@ -2975,6 +3051,7 @@ private fun tedesco3(m: HashMap<String, String>) {
     m["Nessuna risposta"] = "Keine Antwort"
     m["Nessuna vettura GPS in questa direzione"] = "Keine GPS-Fahrzeuge in dieser Richtung"
     m["Nessuno: li aggiungi da «Avvisami» su una linea («Ripeti ogni settimana…») o dal menu di un tragitto salvato."] = "Keine: Füge sie über „Erinnere mich“ bei einer Linie („Jede Woche wiederholen…“) oder im Menü einer gespeicherten Strecke hinzu."
+    m["Niente più avvisi: {0}."] = "Keine Hinweise mehr: {0}."
     m["Nome"] = "Name"
     m["Non disponibile in questa versione."] = "In dieser Version nicht verfügbar."
     m["Non disponibile in questa versione: serve l'app firmata con l'account sviluppatore Apple."] = "In dieser Version nicht verfügbar: die App muss mit dem Apple-Entwicklerkonto signiert sein."
@@ -3015,6 +3092,8 @@ private fun tedesco3(m: HashMap<String, String>) {
     m["PREFERITA"] = "FAVORIT"
     m["Palina"] = "Palina"
     m["Palina Roma · avviso per il {0}"] = "Palina Roma · Hinweis für Linie {0}"
+    m["Palina guarda gli avvisi di Roma Mobilità circa ogni quarto d'ora; se non apri l'app da giorni, Android può farla aspettare di più."] = "Palina prüft die Hinweise von Roma Mobilità etwa alle Viertelstunde; wenn du die App tagelang nicht öffnest, kann Android sie länger warten lassen."
+    m["Palina guarda gli avvisi di Roma Mobilità quando la apri e, da chiusa, quando l'iPhone lo permette: un avviso può arrivare in ritardo."] = "Palina prüft die Hinweise von Roma Mobilità beim Öffnen und, wenn sie geschlossen ist, sobald das iPhone es erlaubt: Ein Hinweis kann verspätet ankommen."
     m["Palina si è chiusa per un errore"] = "Palina wurde wegen eines Fehlers beendet"
     m["Palina sul web non ha account: preferite, nomi e promemoria restano nel browser. Per le notifiche il ponte di Palina salva solo giorni, ora e testo dei promemoria."] = "Palina im Web hat keine Konten: Favoriten, Namen und Erinnerungen bleiben im Browser. Für Mitteilungen speichert die Palina-Brücke nur Tage, Uhrzeit und Text der Erinnerungen."
     m["Palina sul web: i tempi arrivano da Transitous, con il tempo reale di Roma. Avvisi, deviazioni e notifiche sono nelle app per Android e iPhone."] = "Palina im Web: Die Zeiten kommen von Transitous, mit den Echtzeitdaten Roms. Meldungen, Umleitungen und Benachrichtigungen gibt es in den Apps für Android und iPhone."
@@ -3060,6 +3139,9 @@ private fun tedesco3(m: HashMap<String, String>) {
     m["Posizione non disponibile: attiva la localizzazione e riprova."] = "Standort nicht verfügbar: Schalte die Standortermittlung ein und versuche es erneut."
     m["Preferiti"] = "Favoriten"
     m["Preferiti, nomi, linee fissate, tragitti salvati, luoghi recenti e promemoria, uguali su tutti i tuoi dispositivi."] = "Favoriten, Namen, angeheftete Linien, gespeicherte Verbindungen, letzte Orte und Erinnerungen, gleich auf all deinen Geräten."
+}
+
+private fun tedesco4(m: HashMap<String, String>) {
     m["Prendi l'ascensore"] = "Nimm den Aufzug"
     m["Prendi l'ascensore in {0}"] = "Nimm den Aufzug an {0}"
     m["Prendi le scale"] = "Nimm die Treppe"
@@ -3070,9 +3152,6 @@ private fun tedesco3(m: HashMap<String, String>) {
     m["Preparo l'orario…"] = "Fahrplan wird vorbereitet…"
     m["Prima"] = "Früheste"
     m["Privacy"] = "Datenschutz"
-}
-
-private fun tedesco4(m: HashMap<String, String>) {
     m["Promemoria"] = "Erinnerungen"
     m["Promemoria ricorrente"] = "Wiederkehrende Erinnerung"
     m["Promemoria ricorrenti"] = "Wiederkehrende Erinnerungen"
@@ -3093,6 +3172,7 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["Quanto manca"] = "Wie lange noch"
     m["Quanto manca a {0}"] = "Nächste an {0}"
     m["Quanto manca al bus o al treno, sulla schermata di blocco"] = "Wie lange es bis zum Bus oder Zug dauert, auf dem Sperrbildschirm"
+    m["Quelle che apri, segui o prendi in almeno tre giorni in quattro settimane. Palina se lo ricorda solo su questo dispositivo."] = "Die du an mindestens drei Tagen in vier Wochen öffnest, verfolgst oder nimmst. Palina merkt sich das nur auf diesem Gerät."
     m["Quello tra {0} non fai in tempo a prenderlo: fino alla fermata servono {1} a piedi. Ti avviso per il successivo, alle {2}."] = "Die Abfahrt in {0} schaffst du nicht: Bis zur Haltestelle sind es {1} zu Fuß. Ich sage dir für die nächste Bescheid, um {2}."
     m["Questo browser è troppo vecchio per Palina: aggiornalo, o usa l'app."] = "Dieser Browser ist zu alt für Palina: Aktualisiere ihn oder nutze die App."
     m["Questo file non contiene dati di Palina."] = "Diese Datei enthält keine Palina-Daten."
@@ -3138,6 +3218,7 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["Scegli la partenza"] = "Start wählen"
     m["Scendi a {0}"] = "Aussteigen an {0}"
     m["Scendi alla prossima"] = "Nächste Haltestelle aussteigen"
+    m["Scioperi"] = "Streiks"
     m["Sciopero domani"] = "Streik morgen"
     m["Sciopero oggi"] = "Streik heute"
     m["Sciopero {0}"] = "Streik am {0}"
@@ -3169,6 +3250,7 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["Solo le linee che hai fissato · tocca per aggiornare"] = "Nur deine angehefteten Linien · tippen zum Aktualisieren"
     m["Sono sul {0} verso {1}: arrivo a {2} verso le {3}."] = "Ich sitze in Linie {0} Richtung {1}: Ankunft {2} gegen {3}."
     m["Stai seguendo"] = "Du folgst"
+    m["Stazione chiusa"] = "Station geschlossen"
     m["Stazione · {0}"] = "Bahnhof · {0}"
     m["Sto uscendo"] = "Bin unterwegs"
     m["Svolta stretta a destra"] = "Scharf rechts abbiegen"
@@ -3187,6 +3269,7 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["Ti avviso quando il mezzo lascia la fermata prima: «Scendi alla prossima»."] = "Ich sage dir Bescheid, wenn das Fahrzeug die Haltestelle davor verlässt: „Nächste Haltestelle aussteigen“."
     m["Ti avviso quando il {0} è a 2 minuti, verso le {1}: dovrai essere già alla fermata."] = "Ich sage dir Bescheid, wenn Linie {0} 2 Minuten entfernt ist, gegen {1}: Du musst dann schon an der Haltestelle sein."
     m["Ti avviso quando il {0} è a 5 minuti dalla fermata, verso le {1}."] = "Ich sage dir Bescheid, wenn Linie {0} 5 Minuten von der Haltestelle entfernt ist, gegen {1}."
+    m["Ti avviso se ci sono chiusure, deviazioni o lavori: {0}."] = "Ich melde mich bei Sperrungen, Umleitungen oder Bauarbeiten: {0}."
     m["Ti avviso verso le {0}: {1} a piedi più 1 di margine. Se il {2} rallenta, l'avviso si sposta con lui."] = "Ich sage dir gegen {0} Bescheid: {1} zu Fuß plus 1 Puffer. Wenn Linie {2} sich verspätet, verschiebt sich der Hinweis mit."
     m["Tieni la destra"] = "Rechts halten"
     m["Tieni la destra in {0}"] = "Rechts halten auf {0}"
@@ -3209,6 +3292,9 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["Tra {0} minuto, {1}."] = "In {0} Minute, {1}."
     m["Tracciati"] = "Linienverläufe"
     m["Traghetto"] = "Fähre"
+}
+
+private fun tedesco5(m: HashMap<String, String>) {
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Verbindungen berechnet von Transitous mit Daten von Roma Mobilità, Cotral, Trenitalia und OpenStreetMap. Tippe hier für alle Quellen."
     m["Tragitto"] = "Verbindung"
     m["Tragitto salvato"] = "Gespeicherte Strecke"
@@ -3221,11 +3307,9 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["Treno"] = "Zug"
     m["Treno delle {0}, {1}: vedi le fermate"] = "Zug um {0}, {1}: Halte ansehen"
     m["Treno {0} verso {1}: "] = "Zug {0} Richtung {1}: "
+    m["Tutta la metro e le ferrovie"] = "Die ganze Metro und die Bahnen"
     m["Tutti i giorni"] = "Jeden Tag"
     m["Tutto a piedi, {0}"] = "Alles zu Fuß, {0}"
-}
-
-private fun tedesco5(m: HashMap<String, String>) {
     m["Tutto a piedi: {0}"] = "Alles zu Fuß: {0}"
     m["ULTIMA CORSA: ESCI ORA"] = "LETZTE FAHRT: JETZT LOS"
     m["ULTIMA CORSA: ESCI TRA"] = "LETZTE FAHRT: LOS IN"
@@ -3308,6 +3392,7 @@ private fun tedesco5(m: HashMap<String, String>) {
     m["la tua fermata"] = "deine Haltestelle"
     m["la tua stazione"] = "dein Bahnhof"
     m["le informazioni sull'orario non sono leggibili."] = "die Fahrplaninformationen sind nicht lesbar."
+    m["linea {0}"] = "Linie {0}"
     m["luglio"] = "Juli"
     m["lun"] = "Mo"
     m["lunedì"] = "Montag"
@@ -3360,6 +3445,9 @@ private fun tedesco5(m: HashMap<String, String>) {
     m["scegli la fermata quando sei a bordo"] = "wähle die Haltestelle, wenn du eingestiegen bist"
     m["secondo l'orario"] = "laut Fahrplan"
     m["settembre"] = "September"
+}
+
+private fun tedesco6(m: HashMap<String, String>) {
     m["soppressa"] = "entfällt"
     m["soppresso"] = "fällt aus"
     m["stimato"] = "geschätzt"
@@ -3376,9 +3464,6 @@ private fun tedesco5(m: HashMap<String, String>) {
     m["ultimo giorno, dal tempo reale di Roma Mobilità"] = "letzter Tag, aus den Echtzeitdaten von Roma Mobilità"
     m["vedi i passaggi e seguila"] = "Abfahrten ansehen und folgen"
     m["vedi i treni e le loro fermate"] = "Züge und ihre Halte ansehen"
-}
-
-private fun tedesco6(m: HashMap<String, String>) {
     m["vedi la linea"] = "Linie ansehen"
     m["vedi la vettura sulla mappa"] = "Fahrzeug auf der Karte ansehen"
     m["vedi le partenze da questa stazione"] = "Abfahrten an diesem Bahnhof ansehen"
@@ -3452,9 +3537,16 @@ private fun tedesco6(m: HashMap<String, String>) {
     m["{0} · palina {1}"] = "{0} · Haltestelle {1}"
     m["{0} · prenota la fermata"] = "{0} · Haltewunsch drücken"
     m["{0}: fermata chiusa"] = "{0}: Haltestelle geschlossen"
+    m["{0}: fermata saltata o spostata"] = "{0}: Haltestelle entfällt oder verlegt"
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0}: keine Fahrzeugpositionen verfügbar, nur der Verlauf"
+    m["{0}: modifiche al servizio"] = "{0}: Betrieb geändert"
     m["{0}: ora, verso {1}"] = "{0}: jetzt, Richtung {1}"
+    m["{0}: servizio interrotto"] = "{0}: Betrieb unterbrochen"
+    m["{0}: servizio interrotto in parte"] = "{0}: Betrieb teilweise unterbrochen"
+    m["{0}: servizio ripreso"] = "{0}: Betrieb läuft wieder"
     m["{0}: servizio sospeso"] = "{0}: Betrieb eingestellt"
+    m["{0}: stazione chiusa"] = "{0}: Station geschlossen"
+    m["{0}: stazione riaperta"] = "{0}: Station wieder geöffnet"
     m["{0}: tra {1}, verso {2}"] = "{0}: in {1}, Richtung {2}"
     m["{0}: {1}"] = "{0}: {1}"
     m["{1} tra {0} minuti."] = "{1} in {0} Minuten."
@@ -3470,7 +3562,7 @@ private fun tedesco6(m: HashMap<String, String>) {
 }
 
 internal val PORTOGHESE: Map<String, String> by lazy {
-    HashMap<String, String>(1676).also {
+    HashMap<String, String>(1722).also {
         portoghese1(it)
         portoghese2(it)
         portoghese3(it)
@@ -3508,6 +3600,7 @@ private fun portoghese1(m: HashMap<String, String>) {
     m["A {0} non passa niente nei prossimi 90 minuti."] = "Em {0} não passa nada nos próximos 90 minutos."
     m["Accessibilità"] = "Acessibilidade"
     m["Adesso"] = "Agora"
+    m["Adesso: {0}. Con la campanella nella schermata di una linea la aggiungi o la togli."] = "Agora: {0}. Com o sino na tela de uma linha você a adiciona ou remove."
     m["Aggiorna"] = "Atualizar"
     m["Aggiorna la posizione"] = "Atualizar a localização"
     m["Aggiorna ora"] = "Atualizar agora"
@@ -3566,9 +3659,11 @@ private fun portoghese1(m: HashMap<String, String>) {
     m["Avvio"] = "Iniciando"
     m["Avvisami"] = "Me avise"
     m["Avvisami per il {0}"] = "Me avise do {0}"
+    m["Avvisi accesi: {0}"] = "Avisos ativados: {0}"
     m["Avvisi di Roma Mobilità"] = "Avisos da Roma Mobilità"
+    m["Avvisi di servizio"] = "Avisos de serviço"
     m["Avvisi per uscire e scendere"] = "Avisos para sair e descer"
-    m["Avvisi sulle tue linee"] = "Avisos nas suas linhas"
+    m["Avvisi spenti: {0}"] = "Avisos desativados: {0}"
     m["Avviso"] = "Aviso"
     m["Avviso di Roma Mobilità"] = "Aviso da Roma Mobilità"
     m["Avviso in corso"] = "Aviso ativo"
@@ -3605,6 +3700,8 @@ private fun portoghese1(m: HashMap<String, String>) {
     m["Chiedo le partenze all'iPhone…"] = "Pedindo as partidas ao iPhone…"
     m["Chiudi"] = "Fechar"
     m["Chiudi la ricerca"] = "Fechar a busca"
+    m["Chiusure, deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria, e sulle fermate preferite."] = "Fechamentos, desvios e obras nas linhas fixadas, nas dos trajetos salvos e dos lembretes, e nas paradas favoritas."
+    m["Chiusure, deviazioni, lavori e scioperi sulle tue linee, sulla metro e sulle ferrovie"] = "Fechamentos, desvios, obras e greves nas suas linhas, no metrô e nos trens"
     m["Cifre a punti"] = "Dígitos de pontos"
     m["Cifre oro con il pallino: in tempo reale (Cotral, tramite Transitous); «GPS»: il bus è visto ora dal GPS (BusOne). Grigie: orario programmato. Tocca una riga per vedere il bus o il percorso."] = "Dígitos dourados com ponto: em tempo real (Cotral, via Transitous); «GPS»: o ônibus está sendo visto agora pelo GPS (BusOne). Cinza: horário programado. Toque em uma linha para ver o ônibus ou o percurso."
     m["Cifre oro con il pallino: in tempo reale (Trenitalia, tramite Transitous). Grigie: orario programmato. Tocca un treno per vedere tutte le sue fermate."] = "Dígitos dourados com ponto: em tempo real (Trenitalia, via Transitous). Cinza: horário programado. Toque em um trem para ver todas as suas paradas."
@@ -3626,14 +3723,14 @@ private fun portoghese1(m: HashMap<String, String>) {
     m["Consenti"] = "Permitir"
     m["Consenti le notifiche"] = "Permitir notificações"
     m["Conto alla rovescia sul quadrante e una vibrazione 2 minuti prima."] = "Contagem regressiva no mostrador e uma vibração 2 minutos antes."
+}
+
+private fun portoghese2(m: HashMap<String, String>) {
     m["Controllo se c'è un orario nuovo…"] = "Verificando se há horários novos…"
     m["Copia ripristinata: arriva anche agli altri dispositivi."] = "Cópia restaurada: chega também aos outros dispositivos."
     m["Copiato: incollalo dove vuoi."] = "Copiado: cole onde quiser."
     m["Copie di sicurezza"] = "Cópias de segurança"
     m["Corsa soppressa"] = "Viagem cancelada"
-}
-
-private fun portoghese2(m: HashMap<String, String>) {
     m["Corsa soppressa."] = "Viagem cancelada."
     m["Corse"] = "Viagens"
     m["Cotral e Trenitalia"] = "Cotral e Trenitalia"
@@ -3646,8 +3743,6 @@ private fun portoghese2(m: HashMap<String, String>) {
     m["Da§partenza"] = "De"
     m["Dettagli su Roma Mobilità"] = "Detalhes na Roma Mobilità"
     m["Deviazione"] = "Desvio"
-    m["Deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria; gli scioperi la sera prima."] = "Desvios e obras nas linhas fixadas, nos trajetos salvos e nos lembretes; as greves na noite anterior."
-    m["Deviazioni, lavori e scioperi che riguardano le tue linee e fermate"] = "Desvios, obras e greves que afetam suas linhas e paradas"
     m["Di solito a quest'ora"] = "Normalmente neste horário"
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "Normalmente neste horário: {0} de cada 10 viagens no horário, {1}"
     m["Direzione"] = "Sentido"
@@ -3772,6 +3867,7 @@ private fun portoghese2(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "Na primeira vez baixa cerca de 9 MB, depois os horários ficam no navegador."
     m["La prossima linea alla fermata preferita più vicina."] = "A próxima linha na parada favorita mais próxima."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "A busca de endereços não está disponível: verifique a conexão."
+    m["La sera prima, con le fasce garantite."] = "Na noite anterior, com os horários garantidos."
     m["La tua corsa non ha una posizione GPS"] = "Sua viagem não tem posição de GPS"
     m["La tua fermata"] = "Sua parada"
     m["La tua posizione"] = "Sua localização"
@@ -3780,14 +3876,16 @@ private fun portoghese2(m: HashMap<String, String>) {
     m["La vettura {0} {1}"] = "O veículo {0} {1}"
     m["Le Live Activity di Palina sono spente: il conto alla rovescia si vede solo nell'app. Puoi attivarle nelle Impostazioni dell'iPhone."] = "As Atividades ao Vivo do Palina estão desativadas: a contagem regressiva só aparece no app. Você pode ativá-las nos Ajustes do iPhone."
     m["Le fermate sono solo quelle dove il treno ferma."] = "Só aparecem as estações onde o trem para."
-    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "As linhas que você fixou não passam nos próximos 90 minutos."
-    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "As notificações do Palina estão desativadas: sem avisos. Você pode ativá-las nos Ajustes do iPhone."
-    m["Le notifiche non sono disponibili in questo browser."] = "As notificações não estão disponíveis neste navegador."
-    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "As notificações não estão permitidas: você pode permiti-las nas configurações do navegador."
 }
 
 private fun portoghese3(m: HashMap<String, String>) {
+    m["Le linee che hai fissato non passano nei prossimi 90 minuti."] = "As linhas que você fixou não passam nos próximos 90 minutos."
+    m["Le linee che usi spesso"] = "As linhas que você usa com frequência"
+    m["Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."] = "As notificações do Palina estão desativadas: sem avisos. Você pode ativá-las nos Ajustes do iPhone."
+    m["Le notifiche non sono disponibili in questo browser."] = "As notificações não estão disponíveis neste navegador."
+    m["Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser."] = "As notificações não estão permitidas: você pode permiti-las nas configurações do navegador."
     m["Le tue linee"] = "Suas linhas"
+    m["Le tue linee e fermate"] = "Suas linhas e paradas"
     m["Leggo i tempi…"] = "Lendo os horários…"
     m["Leggo l'orario…"] = "A ler o horário…"
     m["Linea"] = "Linha"
@@ -3799,6 +3897,7 @@ private fun portoghese3(m: HashMap<String, String>) {
     m["Linea {0} verso {1}: "] = "Linha {0} sentido {1}: "
     m["Linee"] = "Linhas"
     m["Linee di questa fermata"] = "Linhas desta parada"
+    m["Linee interrotte e stazioni chiuse di Metro A, B, B1 e C, Metromare, Roma Nord, Termini-Centocelle e FL, anche se non le usi; e quando il servizio riprende."] = "Linhas interrompidas e estações fechadas de Metro A, B, B1 e C, Metromare, Roma Nord, Termini-Centocelle e FL, mesmo que você não as use; e quando o serviço volta."
     m["Linee {0}."] = "Linhas {0}."
     m["Lingua"] = "Idioma"
     m["Lo ritrovi in Home con «esci tra», nel widget e tenendo premuta l'icona di Palina."] = "Você o encontra na tela inicial com “saia em”, no widget e tocando e segurando o ícone do Palina."
@@ -3842,6 +3941,7 @@ private fun portoghese3(m: HashMap<String, String>) {
     m["Nessuna risposta"] = "Sem resposta"
     m["Nessuna vettura GPS in questa direzione"] = "Nenhum veículo com GPS neste sentido"
     m["Nessuno: li aggiungi da «Avvisami» su una linea («Ripeti ogni settimana…») o dal menu di un tragitto salvato."] = "Nenhum: adicione pelo “Me avise” numa linha (“Repetir toda semana…”) ou pelo menu de um trajeto salvo."
+    m["Niente più avvisi: {0}."] = "Sem mais avisos: {0}."
     m["Nome"] = "Nome"
     m["Non disponibile in questa versione."] = "Não disponível nesta versão."
     m["Non disponibile in questa versione: serve l'app firmata con l'account sviluppatore Apple."] = "Não disponível nesta versão: o app precisa estar assinado com a conta de desenvolvedor Apple."
@@ -3882,6 +3982,8 @@ private fun portoghese3(m: HashMap<String, String>) {
     m["PREFERITA"] = "FAVORITA"
     m["Palina"] = "Palina"
     m["Palina Roma · avviso per il {0}"] = "Palina Roma · aviso do {0}"
+    m["Palina guarda gli avvisi di Roma Mobilità circa ogni quarto d'ora; se non apri l'app da giorni, Android può farla aspettare di più."] = "O Palina verifica os avisos da Roma Mobilità mais ou menos a cada quinze minutos; se você não abre o app há dias, o Android pode fazê-lo esperar mais."
+    m["Palina guarda gli avvisi di Roma Mobilità quando la apri e, da chiusa, quando l'iPhone lo permette: un avviso può arrivare in ritardo."] = "O Palina verifica os avisos da Roma Mobilità quando você o abre e, fechado, quando o iPhone permite: um aviso pode chegar com atraso."
     m["Palina si è chiusa per un errore"] = "O Palina fechou por causa de um erro"
     m["Palina sul web non ha account: preferite, nomi e promemoria restano nel browser. Per le notifiche il ponte di Palina salva solo giorni, ora e testo dei promemoria."] = "O Palina na web não tem contas: favoritos, nomes e lembretes ficam no navegador. Para as notificações, a ponte do Palina guarda só os dias, a hora e o texto dos lembretes."
     m["Palina sul web: i tempi arrivano da Transitous, con il tempo reale di Roma. Avvisi, deviazioni e notifiche sono nelle app per Android e iPhone."] = "Palina na web: os tempos vêm do Transitous, com o tempo real de Roma. Avisos, desvios e notificações estão nas apps para Android e iPhone."
@@ -3927,6 +4029,9 @@ private fun portoghese3(m: HashMap<String, String>) {
     m["Posizione non disponibile: attiva la localizzazione e riprova."] = "Localização indisponível: ative a localização e tente de novo."
     m["Preferiti"] = "Favoritos"
     m["Preferiti, nomi, linee fissate, tragitti salvati, luoghi recenti e promemoria, uguali su tutti i tuoi dispositivi."] = "Favoritos, nomes, linhas fixadas, trajetos salvos, locais recentes e lembretes, iguais em todos os seus dispositivos."
+}
+
+private fun portoghese4(m: HashMap<String, String>) {
     m["Prendi l'ascensore"] = "Pegue o elevador"
     m["Prendi l'ascensore in {0}"] = "Pegue o elevador em {0}"
     m["Prendi le scale"] = "Pegue a escada"
@@ -3937,9 +4042,6 @@ private fun portoghese3(m: HashMap<String, String>) {
     m["Preparo l'orario…"] = "Preparando os horários…"
     m["Prima"] = "Mais cedo"
     m["Privacy"] = "Privacidade"
-}
-
-private fun portoghese4(m: HashMap<String, String>) {
     m["Promemoria"] = "Lembretes"
     m["Promemoria ricorrente"] = "Lembrete recorrente"
     m["Promemoria ricorrenti"] = "Lembretes recorrentes"
@@ -3960,6 +4062,7 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["Quanto manca"] = "Quanto falta"
     m["Quanto manca a {0}"] = "Quanto falta em {0}"
     m["Quanto manca al bus o al treno, sulla schermata di blocco"] = "Quanto falta para o ônibus ou o trem, na tela de bloqueio"
+    m["Quelle che apri, segui o prendi in almeno tre giorni in quattro settimane. Palina se lo ricorda solo su questo dispositivo."] = "As que você abre, segue ou pega em pelo menos três dias em quatro semanas. O Palina se lembra disso só neste dispositivo."
     m["Quello tra {0} non fai in tempo a prenderlo: fino alla fermata servono {1} a piedi. Ti avviso per il successivo, alle {2}."] = "Não dá tempo de pegar o que passa em {0}: até a parada são {1} a pé. Aviso você para o próximo, às {2}."
     m["Questo browser è troppo vecchio per Palina: aggiornalo, o usa l'app."] = "Este navegador é antigo demais para o Palina: atualize-o ou use o app."
     m["Questo file non contiene dati di Palina."] = "Este arquivo não contém dados do Palina."
@@ -4005,6 +4108,7 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["Scegli la partenza"] = "Escolha a partida"
     m["Scendi a {0}"] = "Desembarque em {0}"
     m["Scendi alla prossima"] = "Desça na próxima"
+    m["Scioperi"] = "Greves"
     m["Sciopero domani"] = "Greve amanhã"
     m["Sciopero oggi"] = "Greve hoje"
     m["Sciopero {0}"] = "Greve na {0}"
@@ -4036,6 +4140,7 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["Solo le linee che hai fissato · tocca per aggiornare"] = "Só as linhas que você fixou · toque para atualizar"
     m["Sono sul {0} verso {1}: arrivo a {2} verso le {3}."] = "Estou no {0} sentido {1}: chego em {2} por volta das {3}."
     m["Stai seguendo"] = "Você está seguindo"
+    m["Stazione chiusa"] = "Estação fechada"
     m["Stazione · {0}"] = "Estação · {0}"
     m["Sto uscendo"] = "Estou saindo"
     m["Svolta stretta a destra"] = "Vire acentuadamente à direita"
@@ -4054,6 +4159,7 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["Ti avviso quando il mezzo lascia la fermata prima: «Scendi alla prossima»."] = "Aviso você quando o veículo sair da parada anterior: “Desça na próxima”."
     m["Ti avviso quando il {0} è a 2 minuti, verso le {1}: dovrai essere già alla fermata."] = "Aviso você quando o {0} estiver a 2 minutos, por volta das {1}: você já precisa estar na parada."
     m["Ti avviso quando il {0} è a 5 minuti dalla fermata, verso le {1}."] = "Aviso você quando o {0} estiver a 5 minutos da parada, por volta das {1}."
+    m["Ti avviso se ci sono chiusure, deviazioni o lavori: {0}."] = "Aviso você se houver fechamentos, desvios ou obras: {0}."
     m["Ti avviso verso le {0}: {1} a piedi più 1 di margine. Se il {2} rallenta, l'avviso si sposta con lui."] = "Aviso você por volta das {0}: {1} a pé mais 1 de folga. Se o {2} atrasar, o aviso acompanha."
     m["Tieni la destra"] = "Mantenha-se à direita"
     m["Tieni la destra in {0}"] = "Mantenha-se à direita na {0}"
@@ -4076,6 +4182,9 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["Tra {0} minuto, {1}."] = "Em {0} minuto, {1}."
     m["Tracciati"] = "Traçados"
     m["Traghetto"] = "Balsa"
+}
+
+private fun portoghese5(m: HashMap<String, String>) {
     m["Tragitti calcolati da Transitous con i dati di Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Tocca qui per tutte le fonti."] = "Trajetos calculados pelo Transitous com dados da Roma Mobilità, Cotral, Trenitalia e OpenStreetMap. Toque aqui para ver todas as fontes."
     m["Tragitto"] = "Trajeto"
     m["Tragitto salvato"] = "Trajeto salvo"
@@ -4088,11 +4197,9 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["Treno"] = "Trem"
     m["Treno delle {0}, {1}: vedi le fermate"] = "Trem das {0}, {1}: ver as paradas"
     m["Treno {0} verso {1}: "] = "Trem {0} sentido {1}: "
+    m["Tutta la metro e le ferrovie"] = "Todo o metrô e os trens"
     m["Tutti i giorni"] = "Todos os dias"
     m["Tutto a piedi, {0}"] = "Tudo a pé, {0}"
-}
-
-private fun portoghese5(m: HashMap<String, String>) {
     m["Tutto a piedi: {0}"] = "Tudo a pé: {0}"
     m["ULTIMA CORSA: ESCI ORA"] = "ÚLTIMA VIAGEM: SAIA AGORA"
     m["ULTIMA CORSA: ESCI TRA"] = "ÚLTIMA VIAGEM: SAIA EM"
@@ -4175,6 +4282,7 @@ private fun portoghese5(m: HashMap<String, String>) {
     m["la tua fermata"] = "sua parada"
     m["la tua stazione"] = "sua estação"
     m["le informazioni sull'orario non sono leggibili."] = "as informações dos horários não podem ser lidas."
+    m["linea {0}"] = "linha {0}"
     m["luglio"] = "julho"
     m["lun"] = "seg"
     m["lunedì"] = "segunda-feira"
@@ -4227,6 +4335,9 @@ private fun portoghese5(m: HashMap<String, String>) {
     m["scegli la fermata quando sei a bordo"] = "escolha a parada quando estiver a bordo"
     m["secondo l'orario"] = "conforme o horário"
     m["settembre"] = "setembro"
+}
+
+private fun portoghese6(m: HashMap<String, String>) {
     m["soppressa"] = "cancelada"
     m["soppresso"] = "cancelado"
     m["stimato"] = "estimado"
@@ -4243,9 +4354,6 @@ private fun portoghese5(m: HashMap<String, String>) {
     m["ultimo giorno, dal tempo reale di Roma Mobilità"] = "último dia, pelo tempo real da Roma Mobilità"
     m["vedi i passaggi e seguila"] = "ver as passagens e segui-la"
     m["vedi i treni e le loro fermate"] = "ver os trens e suas paradas"
-}
-
-private fun portoghese6(m: HashMap<String, String>) {
     m["vedi la linea"] = "ver a linha"
     m["vedi la vettura sulla mappa"] = "ver o veículo no mapa"
     m["vedi le partenze da questa stazione"] = "ver as partidas desta estação"
@@ -4319,9 +4427,16 @@ private fun portoghese6(m: HashMap<String, String>) {
     m["{0} · palina {1}"] = "{0} · parada {1}"
     m["{0} · prenota la fermata"] = "{0} · solicite a parada"
     m["{0}: fermata chiusa"] = "{0}: parada fechada"
+    m["{0}: fermata saltata o spostata"] = "{0}: parada suprimida ou deslocada"
     m["{0}: la posizione dei mezzi non è disponibile, solo il percorso"] = "{0}: a posição dos veículos não está disponível, só o percurso"
+    m["{0}: modifiche al servizio"] = "{0}: alterações no serviço"
     m["{0}: ora, verso {1}"] = "{0}: agora, sentido {1}"
+    m["{0}: servizio interrotto"] = "{0}: serviço interrompido"
+    m["{0}: servizio interrotto in parte"] = "{0}: serviço interrompido em parte"
+    m["{0}: servizio ripreso"] = "{0}: serviço retomado"
     m["{0}: servizio sospeso"] = "{0}: serviço suspenso"
+    m["{0}: stazione chiusa"] = "{0}: estação fechada"
+    m["{0}: stazione riaperta"] = "{0}: estação reaberta"
     m["{0}: tra {1}, verso {2}"] = "{0}: em {1}, sentido {2}"
     m["{0}: {1}"] = "{0}: {1}"
     m["{1} tra {0} minuti."] = "{1} em {0} minutos."

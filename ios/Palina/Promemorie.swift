@@ -130,42 +130,124 @@ final class Promemorie: ObservableObject {
 }
 
 /**
- * "Avvisi sulle tue linee": in sottofondo (quando iOS lo permette) e a ogni
- * apertura si leggono gli avvisi di Roma Mobilita'; i nuovi sulle tue linee e
- * fermate, e lo sciopero di domani, diventano una notifica. Come su Android.
+ * Di cosa avvisare (Impostazioni e campanella di una linea) e le linee usate di
+ * recente: restano su questo iPhone. Regole e testi nel motore (SceltaAvvisi.kt).
+ */
+@MainActor
+final class ScelteAvvisi: ObservableObject {
+    static let condivise = ScelteAvvisi()
+
+    @Published private(set) var scelta: SceltaAvvisi
+    /** Quando si sono usate le linee, come testo del motore. */
+    @Published private(set) var usate: String?
+
+    private let memoria = UserDefaults.standard
+
+    private init() {
+        // "avvisi_linee" era l'unico interruttore fino alla 0.33
+        scelta = CodificaSceltaAvvisi.shared.leggi(
+            json: memoria.string(forKey: "avvisi_scelte"),
+            avvisiLinee: memoria.object(forKey: "avvisi_linee") as? Bool ?? true
+        )
+        usate = memoria.string(forKey: "linee_usate")
+        // prove sul simulatore: tutta la metro accesa e la Metro A ferma
+        if Prova.avvisi {
+            Infomobilita.shared.prova(fase: 1, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
+            scelta = scelta.conVoce(chiave: "metro", accesa: true)
+        }
+    }
+
+    func imposta(_ nuova: SceltaAvvisi) {
+        scelta = nuova
+        memoria.set(CodificaSceltaAvvisi.shared.scrivi(s: nuova), forKey: "avvisi_scelte")
+    }
+
+    /** Si sono aperte, seguite o prese le [linee]: si ricordano le ultime 4 settimane, se servono per gli avvisi. */
+    func registra(_ linee: [String]) {
+        let nuove = SceltaAvvisiKt.conUsoLineeTesto(testo: usate, linee: linee, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
+        guard nuove != usate else { return }
+        usate = nuove
+        memoria.set(nuove, forKey: "linee_usate")
+    }
+
+    var frequenti: Set<String> {
+        SceltaAvvisiKt.lineeFrequentiTesto(testo: usate, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
+    }
+}
+
+/**
+ * Gli avvisi di servizio: in sottofondo (quando iOS lo permette) e a ogni
+ * apertura si guarda se la metro, le ferrovie o i tram che ti interessano si
+ * fermano o riprendono; ogni due ore le deviazioni dei bus e gli scioperi. Come
+ * su Android.
  */
 @MainActor
 enum AvvisiLinee {
-    static var attivi: Bool { UserDefaults.standard.object(forKey: "avvisi_linee") as? Bool ?? true }
+    private static var inCorso = false
+    private static var ultimoControllo = Date.distantPast
+    private static var ultimaScelta: SceltaAvvisi?
+
+    /** Le linee fissate, dei tragitti salvati e dei promemoria, e le fermate preferite. */
+    static func leMie(orario: Orario?, preferiti: Preferiti, salvati: Salvati, promemorie: Promemorie) -> LeTueLinee {
+        // le partenze dei tragitti salvati: in memoria, o (in sottofondo, ad app appena avviata)
+        // quelle salvate per i widget, come su Android
+        var partenze = Array(salvati.partenze.values)
+        if partenze.isEmpty, let dati = CodificaWidget.shared.leggi(json: UserDefaults.standard.string(forKey: "dati_widget")) {
+            partenze = Array(dati.partenze.values)
+        }
+        return AvvisiPerTeKt.leTueLinee(
+            orario: orario, preferiti: preferiti.fermate, fissate: preferiti.fissate,
+            partenze: partenze, promemoria: promemorie.elenco
+        )
+    }
+
+    /** Le linee di cui arrivano gli avvisi, con le scelte di adesso. */
+    static func attive(orario: Orario?, preferiti: Preferiti, salvati: Salvati) -> Set<String> {
+        let scelte = ScelteAvvisi.condivise
+        return SceltaAvvisiKt.lineeConAvvisi(
+            s: scelte.scelta,
+            tue: leMie(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: Promemorie.condivisi),
+            frequenti: scelte.frequenti
+        ).linee
+    }
+
+    /** Aprendo l'app o cambiando le scelte: al massimo ogni cinque minuti con le stesse scelte. */
+    static func subito(orario: Orario, preferiti: Preferiti, salvati: Salvati, promemorie: Promemorie) async {
+        let scelta = ScelteAvvisi.condivise.scelta
+        if scelta == ultimaScelta, Date().timeIntervalSince(ultimoControllo) < 5 * 60 { return }
+        await controlla(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie)
+    }
 
     static func controlla(orario: Orario, preferiti: Preferiti, salvati: Salvati, promemorie: Promemorie) async {
-        guard attivi else { return }
+        let scelta = ScelteAvvisi.condivise.scelta
+        guard scelta.attiva, !inCorso else { return }
+        inCorso = true
+        defer { inCorso = false }
         // senza il permesso per le notifiche non si legge niente (e niente diventa "gia' visto"):
         // gli avvisi arriveranno quando il permesso c'e', come su Android
         let permesso = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         guard permesso == .authorized || permesso == .provisional || permesso == .ephemeral else { return }
+        ultimaScelta = scelta
+        ultimoControllo = Date()
         let memoria = UserDefaults.standard
-        // le partenze dei tragitti salvati: in memoria, o (in sottofondo, ad app appena avviata)
-        // quelle salvate per i widget, come su Android
-        var partenze = Array(salvati.partenze.values)
-        if partenze.isEmpty, let dati = CodificaWidget.shared.leggi(json: memoria.string(forKey: "dati_widget")) {
-            partenze = Array(dati.partenze.values)
-        }
-        let tue = AvvisiPerTeKt.leTueLinee(
-            orario: orario, preferiti: preferiti.fermate, fissate: preferiti.fissate,
-            partenze: partenze, promemoria: promemorie.elenco
-        )
+        let adesso = Int64(Date().timeIntervalSince1970 * 1000)
         let visti = CodificaVisti.shared.leggi(json: memoria.string(forKey: "avvisi_visti"))
-        guard let esito = try? await AvvisiPerTeKt.controllaAvvisiPerTe(
-            orario: orario, tue: tue, visti: visti, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)
+        guard let esito = try? await AvvisiPerTeKt.controllaAvvisi(
+            orario: orario, scelta: scelta,
+            tue: leMie(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie),
+            frequenti: ScelteAvvisi.condivise.frequenti,
+            nomiFermate: preferiti.nomi, visti: visti,
+            ultimoCompletoMs: Int64(memoria.double(forKey: "avvisi_feed_ms")), adessoMs: adesso
         ) else { return }
         memoria.set(CodificaVisti.shared.scrivi(visti: esito.visti), forKey: "avvisi_visti")
+        if esito.completo { memoria.set(Double(adesso), forKey: "avvisi_feed_ms") }
         for n in esito.notifiche {
             let contenuto = UNMutableNotificationContent()
             contenuto.title = n.titolo
             contenuto.body = n.testo
             contenuto.sound = .default
             contenuto.userInfo = ["apri": n.apri]
+            // con lo stesso codice "servizio ripreso" prende il posto di "servizio interrotto"
             let richiesta = UNNotificationRequest(identifier: n.id, content: contenuto, trigger: nil)
             try? await UNUserNotificationCenter.current().add(richiesta)
         }

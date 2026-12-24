@@ -1,5 +1,6 @@
 import SwiftUI
 import MapKit
+import UserNotifications
 import Motore
 
 /** Una linea: direzione, mappa con il percorso e le vetture GPS, e l'elenco delle fermate. */
@@ -7,6 +8,13 @@ struct LineaVista: View {
     let richiesta: RichiestaLinea
     @EnvironmentObject private var archivio: Archivio
     @EnvironmentObject private var posizione: Posizione
+    @EnvironmentObject private var preferiti: Preferiti
+    @EnvironmentObject private var salvati: Salvati
+    @ObservedObject private var scelteAvvisi = ScelteAvvisi.condivise
+    /** Nil per le linee di cui non ci sono avvisi (bus Cotral, treni Trenitalia). */
+    @State private var campanella: Campanella?
+    /** Cosa si e' detto toccando la campanella (sparisce da solo). */
+    @State private var messaggio: String?
     @State private var motore: MotoreLinea?
     @State private var versioneMotore = -1
     @State private var direzioni: [VoceDirezione] = []
@@ -81,6 +89,17 @@ struct LineaVista: View {
         .navigationTitle(motore.map { tx("Linea {0}", $0.nome) } ?? tx("Linea"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            // la campanella: piena se arrivano gli avvisi di questa linea
+            if let campanella {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { tocca(campanella) } label: {
+                        Image(systemName: campanella.accesa ? "bell.fill" : "bell.slash")
+                            .foregroundStyle(campanella.accesa ? Tavolozza.oro : Color.secondary)
+                    }
+                    .accessibilityLabel(campanella.etichetta)
+                    .accessibilityIdentifier("campanella-linea")
+                }
+            }
             if direzioni.count > 1 {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(tx("Cambia direzione"), systemImage: "arrow.left.arrow.right") {
@@ -90,10 +109,52 @@ struct LineaVista: View {
                 }
             }
         }
-        .task(id: archivio.versione) { prepara() }
+        .overlay(alignment: .bottom) {
+            if let messaggio {
+                Text(messaggio)
+                    .font(.footnote)
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                    .background(.thinMaterial, in: Capsule())
+                    .padding(.horizontal, 16).padding(.bottom, 24)
+                    .transition(.opacity)
+                    .accessibilityHidden(true)
+            }
+        }
+        // il telefono si ricorda le linee che apri: se sono tante volte, arrivano gli avvisi
+        .onAppear { scelteAvvisi.registra([richiesta.lineaId]) }
+        .task(id: archivio.versione) {
+            prepara()
+            aggiornaCampanella()
+        }
+        .onChange(of: scelteAvvisi.scelta) { aggiornaCampanella() }
         .task(id: giro) { await seguiVetture() }
         .task { avvisi = (try? await AvvisiServizioKt.avvisiPerLinea(lineaId: richiesta.lineaId)) ?? [] }
         .task { affidabilita = try? await AffidabilitaKt.affidabilitaLinea(lineaId: richiesta.lineaId, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) }
+    }
+
+    private func aggiornaCampanella() {
+        campanella = SceltaAvvisiKt.campanella(
+            lineaId: richiesta.lineaId,
+            attive: AvvisiLinee.attive(orario: archivio.orario, preferiti: preferiti, salvati: salvati),
+            orario: archivio.orario
+        )
+    }
+
+    private func tocca(_ c: Campanella) {
+        scelteAvvisi.imposta(scelteAvvisi.scelta.conCampanella(lineaId: richiesta.lineaId, accesa: !c.accesa))
+        withAnimation { messaggio = c.messaggio }
+        UIAccessibility.post(notification: .announcement, argument: c.messaggio)
+        Task {
+            // accendendola si chiede il permesso per le notifiche, se non si e' ancora risposto
+            if !c.accesa { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) }
+            if let orario = archivio.orario {
+                await AvvisiLinee.subito(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: Promemorie.condivisi)
+            }
+        }
+        Task {
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            withAnimation { messaggio = nil }
+        }
     }
 
     private func intestazione(_ motore: MotoreLinea) -> some View {

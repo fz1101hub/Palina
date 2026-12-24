@@ -87,6 +87,8 @@ import it.palinaroma.dati.condivisioneVicino
 import it.palinaroma.dati.RiquadroCondivisione
 import it.palinaroma.dati.titoloSciopero
 import it.palinaroma.dati.scioperoInVista
+import it.palinaroma.dati.SchedaAvviso
+import it.palinaroma.dati.chiusureInVista
 import it.palinaroma.dati.Sciopero
 import it.palinaroma.dati.titoloSeiVicino
 import it.palinaroma.dati.avvisoNotte
@@ -333,6 +335,16 @@ private fun Tabellone(
         }
     }
     val chiaviFissate by Archivio.fissate.collectAsStateWithLifecycle()
+    // la metro (o la ferrovia, o il tram) che ti interessa e' ferma, o una sua stazione e' chiusa
+    val sceltaAvvisi by Archivio.sceltaAvvisi.collectAsStateWithLifecycle()
+    val chiusure by produceState(initialValue = emptyList<SchedaAvviso>(), orario, sceltaAvvisi, preferiti, chiaviFissate) {
+        cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                value = withContext(Dispatchers.IO) { chiusureInVista(orario, Archivio.lineeConAvvisiAdesso().linee, System.currentTimeMillis()) }
+                delay(5 * 60_000L)
+            }
+        }
+    }
     val aggiornamento by Archivio.aggiornamento.collectAsStateWithLifecycle()
     val (vicino, permessoPosizione, chiediPermesso) = rememberVicine(orario)
     // i mezzi in condivisione: per la posizione (a passi di circa 100 m), ogni 2 minuti
@@ -435,6 +447,11 @@ private fun Tabellone(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
+        }
+
+        // la metro ferma o una stazione chiusa, sulle linee di cui vuoi gli avvisi
+        if (chiusure.isNotEmpty()) {
+            item(key = "chiusure") { SchedaAvvisiRoma(chiusure, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
         }
 
         // uno sciopero oggi o nei prossimi giorni, con le fasce garantite

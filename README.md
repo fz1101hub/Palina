@@ -15,7 +15,8 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **Avvisami** (la campanella accanto a una linea): l'app conta i minuti a piedi fino alla fermata e avvisa all'ora di uscire, o quando il mezzo è a 5 o a 2 minuti; se il prossimo non lo prendi in tempo propone il successivo. Sulla schermata di blocco c'è il conto alla rovescia con «Sto uscendo» e «Prendo il successivo»; a bordo si sceglie dove scendere e arriva «Scendi alla prossima»;
 - **widget**: la preferita a cui sei vicino con le sole linee fissate, la fermata più vicina, «esci tra» per il tragitto salvato. I tempi si ridisegnano ogni minuto a schermo acceso senza rete; i dati si chiedono al massimo ogni quarto d'ora, toccando «aggiorna» e uscendo da Palina;
 - **scorciatoie** tenendo premuta l'icona: fermata più vicina, i tragitti salvati, numero della palina;
-- **avvisi di Roma Mobilità** (deviazioni, lavori, fermate spostate) sulla linea, sulla fermata e sul tragitto che riguardano;
+- **avvisi di Roma Mobilità** sulla linea, sulla fermata e sul tragitto che riguardano: deviazioni, lavori e fermate spostate dei bus (dal feed degli avvisi); linee interrotte e stazioni chiuse di metro, ferrovie e tram, e gli scioperi annunciati (dalle notizie di «Oggi a Roma», che nel feed non ci sono);
+- **notifiche con gli avvisi**, anche ad app chiusa, con quattro interruttori nelle Impostazioni: le tue linee e fermate (fissate, tragitti salvati, promemoria, preferite), le linee che usi spesso (in almeno tre giorni in quattro settimane, ricordate solo sul telefono), tutta la metro e le ferrovie, gli scioperi la sera prima. La **campanella** nella schermata di una linea la aggiunge o la toglie. Quando il servizio riprende la notifica «servizio interrotto» diventa «servizio ripreso»; le chiusure di adesso sono anche in cima alla Home;
 - **«Di solito a quest'ora»**: la fermata che apri sempre a quell'ora (in almeno tre giorni dello stesso tipo nelle ultime quattro settimane) compare in cima alla Home; le aperture restano solo sul telefono;
 - **quanto è pieno il bus** (dal GPS di Roma Mobilità) e **ritardo tipico** della linea a quell'ora, nel tabellone e nei tragitti;
 - **condividi il tuo arrivo** mentre segui un bus: «Prendo il 64 delle 18:31…», poi «Sono sul 64: arrivo verso le…»;
@@ -217,7 +218,7 @@ dati delle fonti: nomi delle fermate, capolinea, avvisi.
   di Google e infine il GPS; sui telefoni senza servizi Google si usano rete e GPS di Android.
   Resta sul telefono, tranne quando si calcola un tragitto da o verso la propria posizione
   (le coordinate vanno a Transitous) e nella ricerca di indirizzi (solo la zona, arrotondata
-  a circa un chilometro). L'ultima posizione, le fermate aperte e i dati dei widget stanno in un file
+  a circa un chilometro). L'ultima posizione, le fermate aperte, le linee usate e i dati dei widget stanno in un file
   a parte, escluso dal backup di Android.
 - **Mappe**: OpenStreetMap tramite osmdroid, senza chiavi da registrare.
 - **Strumenti**: Kotlin 2.4, plugin Android 9.5 (che compila anche il Kotlin), Gradle 9.9,

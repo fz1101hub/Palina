@@ -93,6 +93,7 @@ final class Seguito: NSObject, ObservableObject {
             messaggio = tx("Non trovo un prossimo passaggio da seguire per questa linea.")
             return
         }
+        ScelteAvvisi.condivise.registra([lineaId])
         await chiudi()
         stato = nuovo
         await mostra(nuovo)

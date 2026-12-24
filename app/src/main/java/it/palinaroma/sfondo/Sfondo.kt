@@ -23,21 +23,25 @@ import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.NotificaAvviso
 import it.palinaroma.dati.NotificaPromemoria
-import it.palinaroma.dati.controllaAvvisiPerTe
-import it.palinaroma.dati.leTueLinee
+import it.palinaroma.dati.SceltaAvvisi
+import it.palinaroma.dati.controllaAvvisi
+import it.palinaroma.dati.lineeConAvvisi
+import it.palinaroma.dati.lineeFrequenti
+import it.palinaroma.dati.minutiTraControlli
 import it.palinaroma.dati.notificaPromemoria
 import it.palinaroma.dati.notificaSenzaTempi
 import it.palinaroma.dati.promemoriaTra
 import it.palinaroma.dati.promemoriaValidi
 import it.palinaroma.dati.prossimoPromemoria
 import it.palinaroma.dati.tx
-import it.palinaroma.ponte.CodificaWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -254,55 +258,92 @@ class LavoroSfondo : JobService() {
 }
 
 /**
- * "Avvisi sulle tue linee": ogni due ore circa (quando c'e' rete) si leggono gli
- * avvisi di Roma Mobilita'; quelli nuovi sulle tue linee e fermate, e lo
- * sciopero di domani, diventano una notifica.
+ * Gli avvisi: circa ogni quarto d'ora (quando c'e' rete) si guarda se la metro,
+ * le ferrovie o i tram che ti interessano si fermano, una stazione chiude o il
+ * servizio riprende; ogni due ore le deviazioni dei bus e gli scioperi. Chi non
+ * segue niente su ferro si controlla ogni due ore e basta.
  */
 object AvvisiLinee {
     const val CANALE = "avvisi_linee"
     private const val LAVORO = 4713
+    private const val MINUTI_FITTO = 15
+    private val unoAllaVolta = Mutex()
+
+    /** Ogni quanti minuti si controlla: lo dice l'ultimo controllo, che sa quali linee hai. */
+    private fun minuti(context: Context): Int = memoria(context).getInt("avvisi_minuti", MINUTI_FITTO)
+
+    private fun memoria(context: Context) = context.getSharedPreferences("sfondo", Context.MODE_PRIVATE)
 
     fun preparaCanale(context: Context) {
         context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
-            NotificationChannel(CANALE, tx("Avvisi sulle tue linee"), NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = tx("Deviazioni, lavori e scioperi che riguardano le tue linee e fermate")
+            NotificationChannel(CANALE, tx("Avvisi di servizio"), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = tx("Chiusure, deviazioni, lavori e scioperi sulle tue linee, sulla metro e sulle ferrovie")
                 setShowBadge(true)
             },
         )
     }
 
-    /** Il controllo periodico, se e' acceso (altrimenti si toglie). */
+    /** Il controllo periodico, se c'e' qualcosa da controllare (altrimenti si toglie). */
     fun programma(context: Context) {
         val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
-        if (!Archivio.avvisiLinee.value) {
+        if (!Archivio.sceltaAvvisi.value.attiva) {
             pianificatore.cancel(LAVORO)
             return
         }
-        if (pianificatore.getPendingJob(LAVORO) != null) return
+        val ogni = minuti(context) * 60_000L
+        if (pianificatore.getPendingJob(LAVORO)?.intervalMillis == ogni) return
         val lavoro = JobInfo.Builder(LAVORO, ComponentName(context, LavoroSfondo::class.java))
             .setExtras(PersistableBundle().apply { putString("cosa", "avvisi") })
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-            .setPeriodic(2 * 3600_000L, 30 * 60_000L)
+            .setPeriodic(ogni, maxOf(JobInfo.getMinFlexMillis(), ogni / 4))
             .setPersisted(true)
         runCatching { pianificatore.schedule(lavoro.build()) }
     }
 
-    suspend fun esegui(context: Context) {
-        if (!Archivio.avvisiLinee.value) return
+    /** Sono cambiate le scelte: si ricomincia fitto, poi il controllo dice se basta ogni due ore. */
+    fun cambiati(context: Context) {
+        memoria(context).edit().putInt("avvisi_minuti", MINUTI_FITTO).apply()
+        programma(context)
+        subito(context)
+    }
+
+    /** Un controllo adesso (aprendo l'app o cambiando le scelte), al massimo uno ogni cinque minuti con le stesse scelte. */
+    fun subito(context: Context) {
+        val app = context.applicationContext
+        val scelta = Archivio.sceltaAvvisi.value
+        val adesso = System.currentTimeMillis()
+        if (scelta == ultimaScelta && adesso - ultimoControllo in 0 until 5 * 60_000L) return
+        ultimaScelta = scelta
+        ambito.launch { esegui(app) }
+    }
+
+    private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var ultimaScelta: SceltaAvvisi? = null
+    private var ultimoControllo = 0L
+
+    suspend fun esegui(context: Context) = unoAllaVolta.withLock {
+        val scelta = Archivio.sceltaAvvisi.value
+        if (!scelta.attiva) return@withLock
         // senza il permesso per le notifiche non si legge niente (e niente diventa "gia' visto"):
         // gli avvisi arriveranno quando il permesso c'e'
-        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return@withLock
         withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
-        val orario = Archivio.orario.value
-        val tue = withContext(Dispatchers.IO) {
-            // le partenze dei tragitti salvati: in memoria, o quelle salvate per i widget
-            val partenze = Archivio.partenze.value.values.toList().ifEmpty { CodificaWidget.leggi(Archivio.datiWidget())?.partenze?.values?.toList().orEmpty() }
-            leTueLinee(orario, Archivio.preferiti.value, Archivio.fissate.value, partenze, Archivio.promemoria.value)
+        ultimoControllo = System.currentTimeMillis()
+        val esito = withContext(Dispatchers.IO) {
+            val orario = Archivio.orario.value
+            val adesso = System.currentTimeMillis()
+            val tue = Archivio.leMieLinee()
+            val frequenti = lineeFrequenti(Archivio.lineeUsate.value, adesso)
+            memoria(context).edit().putInt("avvisi_minuti", minutiTraControlli(scelta, lineeConAvvisi(scelta, tue, frequenti))).apply()
+            controllaAvvisi(orario, scelta, tue, frequenti, Archivio.nomi.value, Archivio.avvisiVisti(), Archivio.avvisiFeedMs, adesso)
         }
-        val visti = Archivio.avvisiVisti()
-        val esito = withContext(Dispatchers.IO) { controllaAvvisiPerTe(orario, tue, visti) } ?: return
-        Archivio.salvaAvvisiVisti(esito.visti)
-        esito.notifiche.forEach { mostra(context, it) }
+        if (esito != null) {
+            Archivio.salvaAvvisiVisti(esito.visti)
+            if (esito.completo) Archivio.avvisiFeedMs = System.currentTimeMillis()
+            esito.notifiche.forEach { mostra(context, it) }
+        }
+        // per ultimo: riprogrammare un lavoro ferma quello in corso, che puo' essere proprio questo
+        programma(context)
     }
 
     fun mostra(context: Context, n: NotificaAvviso) {

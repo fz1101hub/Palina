@@ -24,6 +24,9 @@ struct HomeVista: View {
     @ObservedObject private var segnalazioni = Segnalazioni.condivise
     /** Uno sciopero oggi o nei prossimi giorni (dagli avvisi di Roma Mobilita'). */
     @State private var sciopero: Sciopero?
+    /** La metro (o la ferrovia, o il tram) che ti interessa ferma adesso, o una sua stazione chiusa. */
+    @State private var chiusure: [SchedaAvviso] = []
+    @ObservedObject private var scelteAvvisi = ScelteAvvisi.condivise
     @State private var condivisione: RiquadroCondivisione?
     @State private var daRinominare: TragittoSalvato?
     @State private var nomeNuovo = ""
@@ -89,6 +92,14 @@ struct HomeVista: View {
             while !Task.isCancelled {
                 if let trovato = try? await CondivisioneKt.condivisioneVicino(lat: lat, lon: lon) { condivisione = trovato }
                 try? await Task.sleep(nanoseconds: 120 * 1_000_000_000)
+            }
+        }
+        .task(id: "\(archivio.versione)-\(scelteAvvisi.scelta.hashValue)-\(preferiti.fermate.hashValue)-\(preferiti.fissate.hashValue)") {
+            // le chiusure: ogni 5 minuti, sulle linee di cui vuoi gli avvisi
+            while !Task.isCancelled {
+                let attive = AvvisiLinee.attive(orario: archivio.orario, preferiti: preferiti, salvati: salvati)
+                chiusure = (try? await AvvisiPerTeKt.chiusureInVista(orario: archivio.orario, attive: attive, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))) ?? []
+                try? await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
             }
         }
         .task {
@@ -202,6 +213,8 @@ struct HomeVista: View {
         if let avviso = stato?.avviso {
             Text(avviso).font(.footnote).foregroundStyle(Tavolozza.accento)
         }
+        // la metro ferma o una stazione chiusa, sulle linee di cui vuoi gli avvisi
+        SezioneAvvisi(avvisi: chiusure)
         if let sciopero {
             Section { SchedaSciopero(sciopero: sciopero) }
         }

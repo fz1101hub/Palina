@@ -141,6 +141,8 @@ fun LineaSchermo(
     val avvisiRoma by produceState(initialValue = emptyList<SchedaAvviso>(), lineaId) { value = avvisiPerLinea(lineaId) }
     // di solito a quest'ora: quante corse in orario e il ritardo medio (dal tempo reale delle ultime settimane)
     val affidabilita by produceState<AffidabilitaLinea?>(initialValue = null, lineaId) { value = affidabilitaLinea(lineaId) }
+    // il telefono si ricorda le linee che apri: se sono tante volte, arrivano gli avvisi
+    LaunchedEffect(lineaId) { Archivio.registraLinee(listOf(lineaId)) }
     val percorsi = remember(o, lineaId) { o?.percorsi(lineaId).orEmpty() }
     var direzione by rememberSaveable { mutableStateOf(direzioneIniziale) }
     val percorso = percorsi.firstOrNull { it.direzione == direzione } ?: percorsi.firstOrNull()
@@ -249,6 +251,7 @@ fun LineaSchermo(
                     ?: linea?.descrizione,
                 indietro = indietro,
                 azioni = {
+                    CampanellaLinea(lineaId, o)
                     if (percorsi.size > 1) {
                         IconButton(
                             onClick = cambiaDirezione,

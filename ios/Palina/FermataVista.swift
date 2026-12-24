@@ -98,6 +98,8 @@ struct FermataVista: View {
         // per "Di solito a quest'ora" in Home: l'apertura resta sul telefono
         .onAppear { preferiti.registraApertura(fermataId) }
         .task(id: archivio.versione) {
+            // una stazione della metro: hai usato la sua linea (dove passano dieci bus non si sa quale)
+            if let orario = archivio.orario { ScelteAvvisi.condivise.registra(SceltaAvvisiKt.lineeUsateAprendo(orario: orario, fermataId: fermataId)) }
             if let orario = archivio.orario { avvisi = (try? await AvvisiServizioKt.avvisiPerFermata(orario: orario, fermataId: fermataId)) ?? [] }
         }
         .alert(tx("Dai un nome alla fermata"), isPresented: $rinominando) {

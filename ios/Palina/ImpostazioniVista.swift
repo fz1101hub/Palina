@@ -8,7 +8,12 @@ struct ImpostazioniVista: View {
     @AppStorage("aspetto") private var aspetto = "AUTOMATICO"
     @AppStorage("cifre_led") private var cifreLed = true
     @AppStorage("lingua") private var lingua = ""
-    @AppStorage("avvisi_linee") private var avvisiLinee = true
+    /** Di cosa avvisare: gli interruttori vengono dal motore, uguali su Android. */
+    @ObservedObject private var scelteAvvisi = ScelteAvvisi.condivise
+    /** "Adesso: 64, 70, Metro A": le linee che ti interessano. */
+    @State private var lineeConAvvisi: String?
+    @EnvironmentObject private var preferiti: Preferiti
+    @EnvironmentObject private var salvati: Salvati
     /** Il permesso per le notifiche (nil finche' non si sa): si rilegge tornando dalle Impostazioni. */
     @State private var permessoNotifiche: UNAuthorizationStatus?
     @Environment(\.scenePhase) private var fase
@@ -26,9 +31,26 @@ struct ImpostazioniVista: View {
         Task {
             let si = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
             await leggiPermesso()
-            // senza il permesso i promemoria non si erano potuti programmare
-            if si { await promemorie.programma() }
+            // senza il permesso i promemoria non si erano potuti programmare, e gli avvisi non si guardavano
+            if si {
+                await promemorie.programma()
+                controllaAvvisi()
+            }
         }
+    }
+
+    /** Con le scelte nuove si guarda subito: la metro puo' essere ferma adesso. */
+    private func controllaAvvisi() {
+        guard let orario = archivio.orario else { return }
+        Task { await AvvisiLinee.subito(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie) }
+    }
+
+    private func leggiLineeConAvvisi() {
+        lineeConAvvisi = SceltaAvvisiKt.testoLineeConAvvisi(
+            s: scelteAvvisi.scelta,
+            tue: AvvisiLinee.leMie(orario: archivio.orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie),
+            frequenti: scelteAvvisi.frequenti, orario: archivio.orario
+        )
     }
 
     var body: some View {
@@ -83,24 +105,33 @@ struct ImpostazioniVista: View {
                 .accessibilityIdentifier("apri-backup")
             }
 
-            // notifiche anche ad app chiusa: avvisi sulle tue linee (e scioperi), promemoria ricorrenti
+            // notifiche anche ad app chiusa: gli avvisi di servizio e i promemoria ricorrenti
             Section {
-                Toggle(isOn: $avvisiLinee) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(tx("Avvisi sulle tue linee"))
-                        Text(tx("Deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria; gli scioperi la sera prima."))
-                            .font(.footnote).foregroundStyle(.secondary)
+                ForEach(SceltaAvvisiKt.vociAvvisi(s: scelteAvvisi.scelta), id: \.chiave) { voce in
+                    Toggle(isOn: Binding(
+                        get: { voce.accesa },
+                        set: { accesa in
+                            scelteAvvisi.imposta(scelteAvvisi.scelta.conVoce(chiave: voce.chiave, accesa: accesa))
+                            // accendendoli si chiede il permesso per le notifiche, come su Android
+                            if accesa, permessoNotifiche == .notDetermined { chiediNotifiche() } else { controllaAvvisi() }
+                        }
+                    )) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(voce.titolo)
+                            Text(voce.testo).font(.footnote).foregroundStyle(.secondary)
+                        }
                     }
+                    .tint(Tavolozza.oro)
+                    .accessibilityIdentifier("avvisi-" + voce.chiave)
                 }
-                .tint(Tavolozza.oro)
-                .onChange(of: avvisiLinee) { _, accesi in
-                    // accendendoli si chiede il permesso per le notifiche, come su Android
-                    if accesi, permessoNotifiche == .notDetermined { chiediNotifiche() }
+                if scelteAvvisi.scelta.attiva {
+                    if let linee = lineeConAvvisi { Text(linee).font(.footnote).foregroundStyle(.secondary) }
+                    Text(SceltaAvvisiKt.testoQuandoArrivano(android: false)).font(.footnote).foregroundStyle(.secondary)
                 }
-                if permessoNotifiche == .notDetermined, avvisiLinee || !promemorie.elenco.isEmpty {
+                if permessoNotifiche == .notDetermined, scelteAvvisi.scelta.attiva || !promemorie.elenco.isEmpty {
                     Button(tx("Consenti le notifiche")) { chiediNotifiche() }
                         .accessibilityIdentifier("consenti-notifiche")
-                } else if permessoNotifiche == .denied, avvisiLinee || !promemorie.elenco.isEmpty {
+                } else if permessoNotifiche == .denied, scelteAvvisi.scelta.attiva || !promemorie.elenco.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(tx("Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."))
                             .font(.footnote).foregroundStyle(Tavolozza.accento)
@@ -148,6 +179,8 @@ struct ImpostazioniVista: View {
             } header: {
                 Text(tx("Notifiche"))
             }
+            .onAppear { leggiLineeConAvvisi() }
+            .onChange(of: scelteAvvisi.scelta) { leggiLineeConAvvisi() }
             .sheet(item: $promemoriaAperto) { PromemoriaVista(aperto: $0) }
             Section(testi.LINGUA) {
                 ForEach(testi.lingue, id: \.chiave) { scelta in

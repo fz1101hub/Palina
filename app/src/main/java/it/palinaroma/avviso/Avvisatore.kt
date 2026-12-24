@@ -80,6 +80,7 @@ object Avvisatore {
         val s = m.avvisami(fermataId, lineaId, capolinea, quando, posizione != null, posizione?.latitude ?: 0.0, posizione?.longitude ?: 0.0, scendi, blocco)
         // non si puo' (senza rete, nessun passaggio): se si seguiva gia' qualcosa, continua
         if (s != null) {
+            Archivio.registraLinee(listOf(lineaId))
             pubblica(context, s)
             avviaServizio(context)
         }

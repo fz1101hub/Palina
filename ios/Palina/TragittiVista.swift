@@ -805,6 +805,8 @@ struct DettaglioTragittoVista: View {
                 }
             }
         }
+        // il tragitto scelto: le sue linee sono tra quelle che usi
+        .onAppear { ScelteAvvisi.condivise.registra(tragitti.motore?.lineeUsate(indice: Int32(indice)) ?? []) }
         .task { avvisi = (try? await tragitti.motore?.avvisi(indice: Int32(indice))) ?? [] }
         .task { await seguiVetture() }
     }

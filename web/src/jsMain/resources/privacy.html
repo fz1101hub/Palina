@@ -28,6 +28,7 @@
 <ul>
   <li>Fermate preferite, nomi che dai alle fermate, linee fissate, tragitti salvati, luoghi recenti, promemoria e impostazioni.</li>
   <li>Le fermate che apri e quando (le ultime 4 settimane), per proporti «Di solito a quest'ora». Non vengono mandate a nessuno e non si sincronizzano; su Android restano fuori anche dal backup, su iPhone entrano nel backup del telefono come le altre impostazioni dell'app.</li>
+  <li>Le linee che apri, segui o scegli in un tragitto e quando (le ultime 4 settimane), per avvisarti di chiusure e deviazioni su quelle che usi spesso. Come sopra: non vengono mandate a nessuno e non si sincronizzano. Le notizie si scaricano tutte insieme, uguali per tutti: a Roma Mobilità non arriva quali linee ti interessano.</li>
   <li>L'ultima posizione, per i widget e l'orologio quando l'app è chiusa: dopo 6 ore non si usa più. Come sopra, su Android è fuori dal backup.</li>
   <li>Tra telefono e orologio (Wear OS, Apple Watch) passano le preferite e i dati per mostrarle, con la sincronizzazione del sistema (Google per Wear OS, Apple per Apple Watch).</li>
 </ul>
@@ -40,7 +41,7 @@
   <li><b>Google Drive</b>, se lo colleghi: i dati vanno in una cartella «Palina» del tuo Drive, un file per dispositivo con il suo nome (per esempio «Pixel 7»). Palina chiede solo il permesso «drive.file»: vede soltanto i file che crea lei, non il resto del tuo Drive né il tuo indirizzo e-mail. Puoi scollegare quando vuoi e cancellare la cartella dal Drive.</li>
   <li><b>iCloud</b> (iPhone e iPad, quando disponibile): gli stessi dati nello spazio chiave-valore di iCloud del tuo Apple ID.</li>
 </ul>
-<p>Le abitudini («Di solito a quest'ora»), la posizione e le impostazioni di aspetto e lingua non vengono sincronizzate.</p>
+<p>Le abitudini («Di solito a quest'ora» e le linee che usi spesso), le scelte sugli avvisi, la posizione e le impostazioni di aspetto e lingua non vengono sincronizzate.</p>
 
 <h2>Errori</h2>
 <p>Se l'app si chiude per un errore, il resoconto (l'errore, la versione di Palina, il sistema e il modello del telefono) resta sul dispositivo. Alla riapertura puoi mandarlo aprendo una segnalazione su GitHub, che è pubblica, o con la condivisione del telefono, oppure cancellarlo. Non parte nulla da solo.</p>
@@ -51,7 +52,7 @@
 <h2>Le fonti dei dati</h2>
 <p>Per i tempi d'attesa, i tragitti e gli avvisi l'app chiede i dati a queste fonti, che come ogni sito ricevono l'indirizzo IP del dispositivo e il nome dell'app:</p>
 <ul>
-  <li>Roma Mobilità (tempo reale, posizione dei mezzi, avvisi);</li>
+  <li>Roma Mobilità (tempo reale, posizione dei mezzi, avvisi e notizie su metro, ferrovie e scioperi; se le notifiche degli avvisi sono accese, anche ad app chiusa, al massimo ogni quarto d'ora);</li>
   <li>Transitous (tempi, tragitti, ricerca di indirizzi);</li>
   <li>Cotral e BusOne (bus regionali), ASTRAL (treni Roma–Lido, Roma Nord, Termini–Centocelle);</li>
   <li>OpenStreetMap (le mappe di linee e tragitti, su Android e sul sito; su iPhone sono le Mappe di Apple);</li>

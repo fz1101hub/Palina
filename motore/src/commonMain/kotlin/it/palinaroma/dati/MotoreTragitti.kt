@@ -265,6 +265,9 @@ class MotoreTragitti(private var orario: Orario) {
         if (t.mezzi.isEmpty()) emptyList() else avvisiPerTragitto(orario, t)
     }
 
+    /** Le linee dell'app del tragitto [indice], da ricordare tra quelle che si usano. */
+    fun lineeUsate(indice: Int): List<String> = tragitto(indice)?.let { lineeUsateNelTragitto(orario, it) }.orEmpty()
+
     /** Parte e arriva come il tragitto salvato [t]. */
     fun scegliSalvato(t: TragittoSalvato) {
         da = t.partenza

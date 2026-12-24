@@ -255,6 +255,22 @@ jobs:
           sleep 8
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-11-impostazioni.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
+          # gli avvisi: gli interruttori (con il testo piccolo ci stanno tutti), la Metro A ferma in Home
+          # (notizie finte) e la campanella nella schermata della linea
+          xcrun simctl ui "$dispositivo" content_size extra-small || true
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "impostazioni:1" -provaAvvisi YES -lingua it
+          sleep 8
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-19-avvisi-impostazioni.png
+          xcrun simctl terminate "$dispositivo" it.palinaroma
+          xcrun simctl ui "$dispositivo" content_size large || true
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -provaAvvisi YES -lingua it
+          sleep 12
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-20-avvisi-home.png
+          xcrun simctl terminate "$dispositivo" it.palinaroma
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "linea:MEA" -provaAvvisi YES -lingua it
+          sleep 14
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-21-avvisi-linea.png
+          xcrun simctl terminate "$dispositivo" it.palinaroma
           # 10b. "Aggiorna ora": l'orario pubblicato nella release (o "gia' il piu' recente")
           xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "impostazioni:1" -provaAggiorna YES
           sleep 40

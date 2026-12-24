@@ -89,6 +89,7 @@ fun CorsaSchermo(
     val richiesta = remember(corsaId, fermataId, lineaId, direzione, previsto, corsaAstral, ritardo) {
         RichiestaCorsa(corsaId, fermataId, lineaId, direzione, previsto, corsaAstral, ritardo)
     }
+    LaunchedEffect(lineaId) { Archivio.registraLinee(listOf(lineaId)) }
     LaunchedEffect(richiesta, o) {
         val cerca = CercaCorsa(o, richiesta)
         ciclo.repeatOnLifecycle(Lifecycle.State.RESUMED) {

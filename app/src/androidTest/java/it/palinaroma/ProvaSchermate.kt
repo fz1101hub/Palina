@@ -5,6 +5,8 @@ import android.os.Build
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.Infomobilita
+import it.palinaroma.dati.SceltaAvvisi
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.VistaUtente
 import it.palinaroma.dati.abitudiniDiProva
@@ -37,6 +39,7 @@ import android.graphics.Canvas
 import android.view.View
 import android.widget.FrameLayout
 import it.palinaroma.ponte.CodificaWidget
+import it.palinaroma.sfondo.AvvisiLinee
 import it.palinaroma.widget.Widget
 
 /**
@@ -613,6 +616,64 @@ class ProvaSchermate {
         )
         attendi(1_500)
         schermata("48-partenze-dal-capolinea")
+    }
+
+    /**
+     * Gli avvisi: «Tutta la metro» nelle impostazioni, la Metro A che si ferma (notizie finte)
+     * e la sua notifica, che diventa «servizio ripreso»; la Home e la campanella della linea.
+     */
+    @Test
+    fun c1_avvisiDellaMetro() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        val ctx = strumenti.targetContext
+        val centro = ctx.getSystemService(android.app.NotificationManager::class.java)
+        fun titoli() = centro.activeNotifications.map { it.notification.extras.getCharSequence("android.title").toString() }
+        fun controlla(fase: Int) {
+            Infomobilita.prova(fase, System.currentTimeMillis())
+            kotlinx.coroutines.runBlocking { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { AvvisiLinee.esegui(ctx) } }
+            attendi(1_500)
+        }
+        try {
+            Infomobilita.prova(1, System.currentTimeMillis())
+            tocca(By.desc("Impostazioni"))
+            scorriFinoA(By.res("avvisi-scioperi"))
+            tocca(By.res("avvisi-metro"))
+            attendi(1_500)
+            schermata("49-avvisi-impostazioni")
+            assertTrue("«Tutta la metro» non si e' accesa", Archivio.sceltaAvvisi.value.metro)
+
+            controlla(1)
+            assertTrue("manca la notifica della Metro A: ${titoli()}", "Metro A: servizio interrotto" in titoli())
+            assertTrue("manca la stazione chiusa: ${titoli()}", "Metro A: stazione chiusa" in titoli())
+            telefono.openNotification()
+            attendi(2_500)
+            schermata("50-avvisi-notifica")
+            telefono.pressBack()
+            attendi(1_000)
+
+            tornaA(By.res("cerca"), "la Home")
+            aspetta(By.res("avvisi-roma"), 20_000, "la Metro A ferma in Home")
+            schermata("51-avvisi-home")
+
+            tocca(By.res("cerca"))
+            scrivi("MEA")
+            premi(By.res("linea"), 20_000, "la linea tra i risultati")
+            aspetta(By.desc("Avvisi accesi: Metro A"), 20_000, "la campanella accesa")
+            attendi(4_000)
+            schermata("52-avvisi-campanella")
+            tocca(By.res("campanella-linea"))
+            aspetta(By.desc("Avvisi spenti: Metro A"), 10_000, "la campanella spenta")
+            assertEquals(false, Archivio.sceltaAvvisi.value.linee["MEA"])
+            tocca(By.res("campanella-linea"))
+            aspetta(By.desc("Avvisi accesi: Metro A"), 10_000, "la campanella di nuovo accesa")
+
+            controlla(2)
+            assertTrue("il servizio ripreso non prende il posto di quello interrotto: ${titoli()}", "Metro A: servizio ripreso" in titoli() && "Metro A: servizio interrotto" !in titoli())
+        } finally {
+            Infomobilita.prova(0, 0)
+            strumenti.runOnMainSync { Archivio.impostaSceltaAvvisi(SceltaAvvisi()) }
+            centro.cancelAll()
+        }
     }
 
     @Test

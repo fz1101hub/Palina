@@ -18,6 +18,9 @@ const FONTI = [
   ["https://romamobilita.it/sites/default/files/rome_rtgtfs_trip_updates_feed.pb", 15],
   ["https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb", 15],
   ["https://romamobilita.it/sites/default/files/rome_rtgtfs_service_alerts_feed.pb", 60],
+  // le notizie su metro, ferrovie, tram e scioperi
+  ["https://romamobilita.it/wp-json/wp/v2/infomobilita?", 120],
+  ["https://romamobilita.it/wp-json/wp/v2/primo-piano?", 600],
   ["https://maas.zeus.cooltra.com/", 60],
   ["https://gestionecorse.astralspa.it/", 20, "POST"],
   ["https://www.atac.roma.it/tempo-reale/", 300],

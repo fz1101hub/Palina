@@ -66,7 +66,7 @@ struct PalinaApp: App {
                     DatiWidgetIphone.condiviso.prepara(orario: orario, preferiti: preferiti, posizione: posizione, salvati: salvati)
                     DatiWidgetIphone.condiviso.chiedi(forza: false)
                     Scorciatoie.aggiorna(salvati: salvati.elenco)
-                    // promemoria ricorrenti (si riprogrammano a ogni apertura) e avvisi sulle tue linee
+                    // promemoria ricorrenti (si riprogrammano a ogni apertura) e avvisi di servizio
                     promemorie.prepara(orario: orario, preferiti: preferiti, salvati: salvati)
                     await promemorie.programma()
                     await AvvisiLinee.controlla(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie)
@@ -83,6 +83,10 @@ struct PalinaApp: App {
                     if nuova == .active, archivio.orario != nil,
                        Date().timeIntervalSince(promemorie.programmatoAlle) > 6 * 3600 {
                         Task { await promemorie.programma() }
+                    }
+                    // la metro si e' fermata mentre l'app era chiusa?
+                    if nuova == .active, let orario = archivio.orario {
+                        Task { await AvvisiLinee.subito(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie) }
                     }
                 }
                 .task { await seguito.ciclo() }
@@ -414,6 +418,9 @@ enum Prova {
 
     /** `-provaAvvisami YES`: nella fermata aperta apre "Avvisami" per la prima linea. */
     static var avvisami: Bool { UserDefaults.standard.bool(forKey: "provaAvvisami") }
+
+    /** `-provaAvvisi YES`: tutta la metro accesa e la Metro A ferma, con notizie finte. */
+    static var avvisi: Bool { UserDefaults.standard.bool(forKey: "provaAvvisi") }
 
     /** `-provaBackup YES`: esporta due preferite, cancella tutto come una reinstallazione e reimporta. */
     static var backup: Bool { UserDefaults.standard.bool(forKey: "provaBackup") }
