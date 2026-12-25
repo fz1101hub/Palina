@@ -82,6 +82,8 @@ targets:
         UISupportedInterfaceOrientations~ipad:
           [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSLocationWhenInUseUsageDescription: "Palina usa la tua posizione per mostrarti le fermate vicine e per calcolare i tragitti."
+        # "Quando uscire per gli appuntamenti": si chiede solo se lo accendi nelle Impostazioni
+        NSCalendarsFullAccessUsageDescription: "Palina legge gli appuntamenti con un indirizzo per dirti a che ora uscire. Il titolo e le note restano sull'iPhone."
         # le cifre a punti delle paline (Doto, SIL Open Font License)
         UIAppFonts: [Doto-Black.ttf]
         # "Segui": il conto alla rovescia sulla schermata di blocco e nella Dynamic Island

@@ -469,7 +469,7 @@ object Archivio {
 
     /** Si sono aperte, seguite o prese le [linee]: il telefono lo ricorda (le ultime 4 settimane), se servono per gli avvisi. */
     fun registraLinee(linee: Collection<String>) {
-        scriviDiario { diarioConLinee(it, linee, System.currentTimeMillis()) }
+        scriviDiario { diarioConLinee(it, linee.toList(), System.currentTimeMillis()) }
         val nuove = conUsoLinee(_lineeUsate.value, linee, System.currentTimeMillis())
         if (nuove == _lineeUsate.value) return
         impostaLineeUsate(nuove)

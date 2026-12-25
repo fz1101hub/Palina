@@ -80,6 +80,28 @@ struct WidgetTragittoVoce: Codable {
     var viaggio: String?
 }
 
+/** Lo stato della metro come lo lascia l'app: i testi vengono dal motore. */
+struct StatoMetroWidget: Codable {
+    var titolo: String
+    var ora: String
+    var riassunto: String
+    /** Quando e' stato calcolato, in millisecondi. */
+    var calcolato: Int64
+    var linee: [LineaMetroWidget]
+}
+
+struct LineaMetroWidget: Codable, Hashable {
+    var id: String
+    var nome: String
+    var sigla: String
+    var colore: Int64
+    var codice: String
+    var stato: String
+    var segno: String
+    var coloreStato: Int64
+    var voce: String
+}
+
 enum GruppoWidget {
     /**
      * Il gruppo condiviso tra l'app e i widget. AltStore cambia il nome del
@@ -92,6 +114,13 @@ enum GruppoWidget {
     static var memoria: UserDefaults { UserDefaults(suiteName: nome) ?? .standard }
 
     static let chiave = "widget_telefono"
+    /** Lo stato della metro (CodificaStatoFerro del motore). */
+    static let chiaveMetro = "stato_ferro"
+
+    static func statoMetro() -> StatoMetroWidget? {
+        guard let testo = memoria.string(forKey: chiaveMetro), let dati = testo.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode(StatoMetroWidget.self, from: dati)
+    }
 
     static func leggi() -> VociWidgetTelefono? {
         guard let testo = memoria.string(forKey: chiave), let dati = testo.data(using: .utf8) else { return nil }

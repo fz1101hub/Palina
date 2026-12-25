@@ -44,8 +44,8 @@ object TestiUltimoMezzo {
     val SONO_QUI: String get() = tx("Sono a casa adesso")
     val SONO_QUI_NOTA: String get() = tx("Casa è dove sei ora: resta su questo telefono")
     val ANTICIPO: String get() = tx("Quanto prima")
-    val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: tocca «Aggiorna l'orario» qui sotto.")
-    val NIENTE_STASERA: String get() = tx("Per stasera niente da dire: sei già a casa, è presto, o Palina non sa dove sei.")
+    val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: tocca «Aggiorna ora» qui sotto.")
+    val NIENTE_STASERA: String get() = tx("Per stasera niente da dire: sei già a casa, o Palina non sa dove sei.")
     fun anticipo(minuti: Int): String = tx("{0} min prima", minuti)
 }
 
@@ -129,14 +129,16 @@ fun testoUltimoMezzo(ultimo: Tragitto, dopo: Tragitto?): String {
 /**
  * La notifica di stasera, o null se non serve (spento, senza posizione, gia' a casa, troppo tardi).
  * [posizioneMs]: quando Palina ha saputo dov'eri; una posizione di ieri non vale.
+ * [presto]: anche di mattina, per l'anteprima nelle Impostazioni e per l'iPhone, che deve
+ * preparare la notifica quando puo' (Android ricalcola tutto la sera).
  */
-suspend fun avvisoUltimoMezzo(orario: Orario?, scelta: SceltaUltimoMezzo, posizione: Punto?, posizioneMs: Long, adessoMs: Long): AvvisoUltimoMezzo? {
+suspend fun avvisoUltimoMezzo(orario: Orario?, scelta: SceltaUltimoMezzo, posizione: Punto?, posizioneMs: Long, adessoMs: Long, presto: Boolean = false): AvvisoUltimoMezzo? {
     val casa = scelta.casa
     if (orario == null || !scelta.pronto || casa == null || posizione == null) return null
     if (adessoMs - posizioneMs > 8 * 3600_000L) return null
     val ora = oraDelGiornoARoma(adessoMs)
     // dalla mattina presto si aspetta il pomeriggio: la giornata puo' portare altrove
-    if (ora in 3..14) return null
+    if (ora in 3..14 && !presto) return null
     val da = Luogo(tx("La mia posizione"), "", posizione.lat, posizione.lon, TipoLuogo.POSIZIONE)
     val (ultimo, dopo) = ultimoMezzo(orario, da, casa, adessoMs, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs)) ?: return null
     val quando = ultimo.partenza - scelta.anticipo * 60_000L

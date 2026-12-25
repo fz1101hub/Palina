@@ -65,7 +65,6 @@ object TestiBiglietto {
     val TITOLO: String get() = tx("Biglietto")
     val TIMBRATO: String get() = tx("Ho timbrato")
     val TOGLI: String get() = tx("Togli il biglietto")
-    val SPIEGAZIONE: String get() = tx("Tocca il biglietto appena lo timbri: parte il conto alla rovescia e ti avviso prima che scada.")
 }
 
 /** Null se il biglietto non c'e' o e' scaduto. */

@@ -68,6 +68,19 @@ final class Tragitti: ObservableObject {
 
     var recenti: [Luogo] { motore?.recenti(salvati: memoria.string(forKey: "luoghi_recenti") ?? "") ?? [] }
 
+    /** "Passa per...": una sosta lungo il tragitto ([minuti] nil: quelli di prima, o un quarto d'ora). */
+    func impostaSosta(_ luogo: Luogo, minuti: Int32?) {
+        guard let motore else { return }
+        memoria.set(motore.ricorda(salvati: memoria.string(forKey: "luoghi_recenti") ?? "", luogo: luogo), forKey: "luoghi_recenti")
+        motore.impostaSosta(luogo: luogo, minuti: minuti ?? stato?.sosta?.minuti ?? 15)
+        aggiorna()
+    }
+
+    func togliSosta() { motore?.togliSosta(); aggiorna() }
+
+    /** Dall'ultimo mezzo per casa o da un appuntamento: da qui fin li', per l'ora detta. */
+    func vai(_ richiesta: RichiestaVai) { motore?.vai(richiesta: richiesta); aggiorna() }
+
     func inverti() { motore?.inverti(); aggiorna() }
     func adesso() { motore?.adesso(); aggiorna() }
     func parti(_ data: Date) { motore?.parti(istante: Int64(data.timeIntervalSince1970 * 1000)); aggiorna() }
@@ -102,6 +115,7 @@ final class Tragitti: ObservableObject {
         let nuovo = try? await motore.cerca(lat: posizione.lat ?? .nan, lon: posizione.lon ?? .nan)
         inCorso = false
         stato = nuovo ?? motore.stato()
+        if let nuovo, !nuovo.riprova, !nuovo.carte.isEmpty { Servizi.condivisi.registraRicerca() }
         // dopo i risultati: i mezzi che sono l'ultima o la penultima corsa
         if let conUltime = try? await motore.ultimeCorse() { stato = conUltime }
     }
@@ -163,6 +177,7 @@ struct TragittiVista: View {
                     }
                     .tint(Tavolozza.oro)
                     .accessibilityIdentifier("senza-gradini")
+                    sosta(stato)
                     lineeEvitate(stato)
                 }
                 if tragitti.motore?.servePosizione() == true && posizione.negata {
@@ -243,6 +258,34 @@ struct TragittiVista: View {
         }
     }
 
+    /** "Passa per...": senza sosta apre la scelta del posto; con la sosta quanto fermarsi, e per toglierla. */
+    @ViewBuilder
+    private func sosta(_ stato: StatoTragitti) -> some View {
+        if let scelta = stato.sosta, let etichetta = stato.etichettaSosta {
+            HStack {
+                Menu {
+                    Section(TestiSosta.shared.DURATA) {
+                        ForEach(SosteKt.minutiSosta().map { Int32(truncating: $0) }, id: \.self) { m in
+                            Button(TestiSosta.shared.minuti(m: m)) { tragitti.impostaSosta(scelta.luogo, minuti: m) }
+                        }
+                    }
+                } label: {
+                    Label(etichetta, systemImage: "mappin.circle").multilineTextAlignment(.leading)
+                }
+                Spacer()
+                Button { tragitti.togliSosta() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel(TestiSosta.shared.TOGLI)
+            }
+            .accessibilityIdentifier("passa-per")
+        } else {
+            NavigationLink(value: Destinazione.luogo(campo: "sosta", testo: "")) {
+                Label(TestiSosta.shared.AGGIUNGI, systemImage: "mappin.circle")
+            }
+            .accessibilityIdentifier("passa-per")
+        }
+    }
+
     /** Le linee e le fermate evitate (tocca per usarle di nuovo) e "Evita" con quelle dei risultati. */
     @ViewBuilder
     private func lineeEvitate(_ stato: StatoTragitti) -> some View {
@@ -290,7 +333,7 @@ struct TragittiVista: View {
     private var chiave: String {
         guard let s = tragitti.stato else { return "" }
         let evitate = s.evitate.map { $0.chiave }.joined(separator: ",")
-        return "\(s.da?.inRigaSwift ?? "")#\(s.a?.inRigaSwift ?? "")#\(s.quando)#\(s.quando == 0 ? 0 : s.istante)#\(posizione.lat != nil)#\(s.senzaGradini)#\(evitate)"
+        return "\(s.da?.inRigaSwift ?? "")#\(s.a?.inRigaSwift ?? "")#\(s.quando)#\(s.quando == 0 ? 0 : s.istante)#\(posizione.lat != nil)#\(s.senzaGradini)#\(evitate)#\(s.etichettaSosta ?? "")#\(s.sosta?.luogo.inRigaSwift ?? "")"
     }
 
     @ViewBuilder
@@ -338,6 +381,14 @@ struct TragittiVista: View {
                         .accessibilityIdentifier("interruzione")
                     }
                 }
+            }
+            // senza rete, pioggia: come sono stati calcolati e ordinati
+            if !stato.note.isEmpty {
+                Section {
+                    ForEach(stato.note, id: \.self) { Text($0).font(.footnote) }
+                }
+                .listRowBackground(Tavolozza.oro.opacity(0.14))
+                .accessibilityIdentifier("nota-tragitti")
             }
             if let messaggio = stato.messaggio {
                 Section {
@@ -585,6 +636,7 @@ struct CartaTragittoVista: View {
                 Text(parti).font(.subheadline.bold()).foregroundStyle(Tavolozza.accento)
             }
             SequenzaPezzi(pezzi: carta.pezzi)
+            if let sosta = carta.sosta { Text(sosta).font(.footnote.bold()).foregroundStyle(Tavolozza.accento) }
             if let condivisione = carta.condivisione {
                 Text("🛴 " + condivisione).font(.footnote).foregroundStyle(Tavolozza.accento)
             }
@@ -652,6 +704,7 @@ struct SceltaLuogoVista: View {
     @EnvironmentObject private var tragitti: Tragitti
     @EnvironmentObject private var preferiti: Preferiti
     @EnvironmentObject private var posizione: Posizione
+    @EnvironmentObject private var salvati: Salvati
     @Environment(\.dismiss) private var chiudi
     @State private var trovati: LuoghiTrovati?
     @State private var cercando = false
@@ -675,15 +728,33 @@ struct SceltaLuogoVista: View {
                 if cercando { ProgressView().frame(maxWidth: .infinity) }
             }
             if testo.trimmingCharacters(in: .whitespaces).count < 3 {
-                Section {
-                    riga(Luogo.companion.posizione(), icona: "location.fill", dettaglio: tx("Dal telefono: va a Transitous solo per calcolare il tragitto"))
+                // la casa e una sosta sono posti fermi: "la mia posizione" non vale
+                let fermo = campo == "casa" || campo == "sosta"
+                if !fermo {
+                    Section {
+                        riga(Luogo.companion.posizione(), icona: "location.fill", dettaglio: tx("Dal telefono: va a Transitous solo per calcolare il tragitto"))
+                    }
                 }
-                let recenti = tragitti.recenti
-                if !recenti.isEmpty {
+                let recenti = tragitti.recenti.filter { !fermo || $0.haCoordinate }
+                let preferite = tragitti.motore?.preferite(ids: preferiti.fermate) ?? []
+                if campo == "casa" {
+                    if let lat = posizione.lat, let lon = posizione.lon {
+                        Section {
+                            riga(
+                                UltimoMezzoKt.casaQui(lat: lat, lon: lon), icona: "house.fill",
+                                titolo: TestiUltimoMezzo.shared.SONO_QUI, dettaglio: TestiUltimoMezzo.shared.SONO_QUI_NOTA
+                            )
+                        }
+                    }
+                    let proposte = UltimoMezzoKt.luoghiPerCasa(salvati: salvati.elenco, recenti: recenti + preferite, preferite: [])
+                    if !proposte.isEmpty {
+                        Section { ForEach(Array(proposte.enumerated()), id: \.offset) { _, l in riga(l) } }
+                    }
+                }
+                if campo != "casa", !recenti.isEmpty {
                     Section(tx("Recenti")) { ForEach(Array(recenti.enumerated()), id: \.offset) { _, l in riga(l) } }
                 }
-                let preferite = tragitti.motore?.preferite(ids: preferiti.fermate) ?? []
-                if !preferite.isEmpty {
+                if campo != "casa", !preferite.isEmpty {
                     Section(tx("Fermate preferite")) {
                         ForEach(Array(preferite.enumerated()), id: \.offset) { _, l in riga(l, icona: "heart.fill") }
                     }
@@ -700,11 +771,29 @@ struct SceltaLuogoVista: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle(campo == "da" ? tx("Da dove parti?") : tx("Dove vai?"))
+        .navigationTitle(titolo)
         .navigationBarTitleDisplayMode(.inline)
         // con un testo gia' scritto (dalla Home) si vedono subito i risultati, senza tastiera
         .onAppear { fuoco = testo.isEmpty }
         .task(id: "\(testo)#\(tragitti.stato != nil)") { await cerca() }
+    }
+
+    private var titolo: String {
+        switch campo {
+        case "da": return tx("Da dove parti?")
+        case "casa": return TestiUltimoMezzo.shared.CASA
+        case "sosta": return TestiSosta.shared.AGGIUNGI
+        default: return tx("Dove vai?")
+        }
+    }
+
+    private func scegli(_ luogo: Luogo) {
+        switch campo {
+        case "casa": Servizi.condivisi.impostaUltimoMezzo(Servizi.condivisi.ultimoMezzo.conCasa(luogo: luogo))
+        case "sosta": tragitti.impostaSosta(luogo, minuti: nil)
+        default: tragitti.scegli(luogo, campo: campo)
+        }
+        chiudi()
     }
 
     private func cerca() async {
@@ -724,10 +813,9 @@ struct SceltaLuogoVista: View {
         cercando = false
     }
 
-    private func riga(_ luogo: Luogo, icona: String? = nil, dettaglio: String? = nil) -> some View {
+    private func riga(_ luogo: Luogo, icona: String? = nil, titolo: String? = nil, dettaglio: String? = nil) -> some View {
         Button {
-            tragitti.scegli(luogo, campo: campo)
-            chiudi()
+            scegli(luogo)
         } label: {
             HStack(spacing: 12) {
                 Group {
@@ -740,7 +828,7 @@ struct SceltaLuogoVista: View {
                 }
                 .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(luogo.nome).font(.body.weight(.semibold)).lineLimit(2).foregroundStyle(Color.primary)
+                    Text(titolo ?? luogo.nome).font(.body.weight(.semibold)).lineLimit(2).foregroundStyle(Color.primary)
                     let sotto = dettaglio ?? luogo.dettaglio
                     if !sotto.isEmpty { Text(sotto).font(.footnote).foregroundStyle(Color.secondary).lineLimit(1) }
                 }
@@ -761,6 +849,9 @@ struct DettaglioTragittoVista: View {
     @State private var vetture: [VetturaTragitto] = []
     @State private var camera: MapCameraPosition = .automatic
     @State private var avvisi: [SchedaAvviso] = []
+    @ObservedObject private var servizi = Servizi.condivisi
+    /** Che biglietto serve, e se basta quello gia' timbrato. */
+    @State private var biglietto: BigliettoTragitto?
 
     var body: some View {
         let dettaglio = tragitti.motore?.dettaglio(indice: Int32(indice))
@@ -773,6 +864,10 @@ struct DettaglioTragittoVista: View {
                     List {
                         RigaEstremo(partenza: true, testo: dettaglio.partenza, ora: dettaglio.oraPartenza)
                         ForEach(Array(dettaglio.blocchi.enumerated()), id: \.offset) { i, blocco in
+                            // "Passa per...": la sosta tra i due pezzi del viaggio
+                            if let sosta = blocco.sostaPrima {
+                                Label(sosta, systemImage: "mappin.circle.fill").font(.subheadline.bold()).foregroundStyle(Tavolozza.accento)
+                            }
                             if blocco.aPiedi {
                                 BloccoAPiedi(blocco: blocco)
                             } else {
@@ -780,6 +875,7 @@ struct DettaglioTragittoVista: View {
                             }
                         }
                         RigaEstremo(partenza: false, testo: dettaglio.arrivo, ora: dettaglio.oraArrivo)
+                        if let biglietto { RigaBiglietto(biglietto: biglietto) }
                         // gli avvisi di Roma Mobilita' dopo il viaggio, che resta in cima
                         SezioneAvvisi(avvisi: avvisi)
                         Attribuzione()
@@ -816,6 +912,9 @@ struct DettaglioTragittoVista: View {
         }
         // il tragitto scelto: le sue linee sono tra quelle che usi
         .onAppear { ScelteAvvisi.condivise.registra(tragitti.motore?.lineeUsate(indice: Int32(indice)) ?? []) }
+        .task(id: servizi.biglietto?.dal) {
+            biglietto = try? await tragitti.motore?.biglietto(indice: Int32(indice), biglietto: CodificaBiglietto.shared.scrivi(b: servizi.biglietto))
+        }
         .task { avvisi = (try? await tragitti.motore?.avvisi(indice: Int32(indice))) ?? [] }
         .task { await seguiVetture() }
     }

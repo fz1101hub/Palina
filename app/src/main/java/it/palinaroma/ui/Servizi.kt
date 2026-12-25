@@ -430,7 +430,7 @@ fun SceltaUltimoMezzoCasa(scegliCasa: () -> Unit) {
         value = if (!scelta.pronto || o == null) null else withContext(Dispatchers.IO) {
             val adesso = System.currentTimeMillis()
             seRiesce {
-                avvisoUltimoMezzo(o, scelta, Archivio.posizioneRicordata(8 * 3600_000L), Archivio.posizioneRicordataMs(), adesso)?.let { it.titolo + ". " + it.testo }
+                avvisoUltimoMezzo(o, scelta, Archivio.posizioneRicordata(8 * 3600_000L), Archivio.posizioneRicordataMs(), adesso, presto = true)?.let { it.titolo + ". " + it.testo }
                     ?: if (conPartenzeProgrammate(o, adesso)) TestiUltimoMezzo.NIENTE_STASERA else TestiUltimoMezzo.ORARIO_VECCHIO
             }
         }

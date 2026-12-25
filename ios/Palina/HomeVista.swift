@@ -29,6 +29,7 @@ struct HomeVista: View {
     /** Se la linea ferma e' quella di un tragitto salvato: come andarci lo stesso. */
     @State private var pianiB: [PianoB] = []
     @ObservedObject private var scelteAvvisi = ScelteAvvisi.condivise
+    @ObservedObject private var servizi = Servizi.condivisi
     @State private var condivisione: RiquadroCondivisione?
     @State private var daRinominare: TragittoSalvato?
     @State private var nomeNuovo = ""
@@ -115,6 +116,13 @@ struct HomeVista: View {
             }
             if salvati.elenco.isEmpty { pianiB = [] }
         }
+        .task(id: archivio.versione) {
+            // lo stato della metro: ogni 5 minuti, solo mentre la Home si vede
+            while !Task.isCancelled {
+                await servizi.aggiornaStatoMetro()
+                try? await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
+            }
+        }
         .task {
             // gli scioperi: ogni 30 minuti (il feed degli avvisi resta in memoria)
             while !Task.isCancelled {
@@ -169,9 +177,24 @@ struct HomeVista: View {
 
     @ViewBuilder
     private var contenuto: some View {
+        PulsantiHome()
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
         if let s = seguito.stato {
             Section(s.quando.isEmpty ? tx("Stai seguendo") : tx("Avviso in corso")) {
                 SchedaSeguito(stato: s)
+            }
+        }
+        if servizi.biglietto?.valido(adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) == true {
+            Section { SchedaBiglietto() }
+        }
+        // "Dal calendario": quando uscire per gli appuntamenti
+        let inVista = CalendarioKt.appuntamentiInVista(elenco: servizi.appuntamenti, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
+        if !inVista.isEmpty {
+            Section(TestiCalendario.shared.SEZIONE) {
+                ForEach(inVista, id: \.id) { a in
+                    Button { Richieste.condivise.apri = a.apri } label: { CartaAppuntamento(appuntamento: a) }
+                }
             }
         }
         if !salvati.elenco.isEmpty {

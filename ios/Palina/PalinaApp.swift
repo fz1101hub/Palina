@@ -31,6 +31,9 @@ struct PalinaApp: App {
             senzaGradini: memoria.bool(forKey: "tragitti_senza_gradini"),
             evitate: memoria.string(forKey: "tragitti_linee_evitate")
         )
+        OpzioniTragitti.shared.conPioggia = memoria.object(forKey: "tragitti_pioggia") as? Bool ?? true
+        // prove: piove (o no) sempre
+        if let piove = Prova.piove { Meteo.shared.prova(piove: KotlinBoolean(bool: piove)) }
     }
 
     var body: some Scene {
@@ -59,6 +62,10 @@ struct PalinaApp: App {
                     let primo = tragitti.motore == nil
                     tragitti.prepara(orario: orario)
                     seguito.prepara(orario: orario)
+                    Servizi.condivisi.prepara(orario: orario)
+                    if primo, Prova.sosta {
+                        tragitti.impostaSosta(Luogo(nome: "Piazza Navona", dettaglio: "Roma", lat: 41.8992, lon: 12.4731, tipo: .luogo), minuti: 10)
+                    }
                     if primo, let fermata = Prova.tragittoVerso { tragitti.versoFermata(fermata) }
                     // prove: -provaSalvato YES salva il tragitto da piazza Venezia a Termini
                     if primo, Prova.salvato, let t = tragitti.stato, let da = t.da, let a = t.a { salvati.salva(da: da, a: a, nome: "") }
@@ -69,11 +76,17 @@ struct PalinaApp: App {
                     // promemoria ricorrenti (si riprogrammano a ogni apertura) e avvisi di servizio
                     promemorie.prepara(orario: orario, preferiti: preferiti, salvati: salvati)
                     await promemorie.programma()
+                    await Servizi.condivisi.aggiorna()
                     await AvvisiLinee.controlla(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie)
                 }
                 .onChange(of: preferiti.fermate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
                 .onChange(of: preferiti.fissate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
                 .onChange(of: fase) { _, nuova in
+                    // l'ultimo mezzo per casa e gli appuntamenti da dove sei adesso
+                    if nuova != .inactive, archivio.orario != nil {
+                        if let qui = posizione.recente { PosizioneRicordata.salva(qui.lat, qui.lon, qui.rilevata) }
+                        Task { await Servizi.condivisi.aggiorna() }
+                    }
                     if nuova == .background {
                         DatiWidgetIphone.condiviso.chiedi(forza: false)
                         PalinaApp.programmaWidget()
@@ -115,7 +128,11 @@ struct PalinaApp: App {
                     DatiWidgetIphone.condiviso.chiedi(forza: true)
                     // le notifiche gia' programmate hanno i testi nella lingua di prima
                     Promemorie.registraCategoria()
-                    Task { await promemorie.programma() }
+                    Task {
+                        await promemorie.programma()
+                        await Servizi.condivisi.aggiorna()
+                        await Servizi.condivisi.aggiornaStatoMetro()
+                    }
                 }
         }
         // i widget si aggiornano anche con Palina chiusa, quando iOS lo permette
@@ -221,6 +238,9 @@ enum Destinazione: Hashable {
     case scendi
     /** Il numero della palina (dalla scorciatoia). */
     case cercaPalina
+    /** Lo stato della metro e "Il tuo mese". */
+    case stato
+    case mese
 }
 
 /** Una linea da aprire: la direzione e, se si arriva da una fermata, la corsa da evidenziare. */
@@ -263,6 +283,8 @@ struct Principale: View {
                     case .backup: BackupVista()
                     case .scendi: ScendiVista()
                     case .cercaPalina: CercaPalinaVista()
+                    case .stato: StatoMetroVista()
+                    case .mese: MeseVista()
                     }
                 }
         }
@@ -307,6 +329,13 @@ struct Principale: View {
         } else if cosa == "palina" {
             navigazione.percorso = [.cercaPalina]
         } else if cosa == "tragitto" {
+            navigazione.percorso = [.tragitti]
+        } else if cosa == "stato" {
+            navigazione.percorso = [.stato]
+        } else if let v = UltimoMezzoKt.leggiVai(testo: cosa) {
+            // dall'ultimo mezzo per casa o da un appuntamento: il tragitto fin li'
+            await aspetta { tragitti.motore != nil }
+            tragitti.vai(v)
             navigazione.percorso = [.tragitti]
         } else if let piano = PianoBKt.leggiPianoB(testo: cosa) {
             // dalla notifica della metro ferma: il tragitto salvato, gia' senza quella linea
@@ -386,6 +415,8 @@ enum Prova {
         case "impostazioni": return [.impostazioni]
         case "backup": return [.impostazioni, .backup]
         case "palina": return [.cercaPalina]
+        case "stato": return [.stato]
+        case "mese": return [.mese]
         case "linea":
             // la direzione a parte (-direzione 0): gli id Cotral hanno gia' i due punti ("C:12")
             let dir = UserDefaults.standard.object(forKey: "direzione") != nil ? UserDefaults.standard.integer(forKey: "direzione") : -1
@@ -426,6 +457,15 @@ enum Prova {
 
     /** `-provaAvvisi YES`: tutta la metro accesa e la Metro A ferma, con notizie finte. */
     static var avvisi: Bool { UserDefaults.standard.bool(forKey: "provaAvvisi") }
+
+    /** `-provaServizi YES`: biglietto, appuntamento, ultimo mezzo e mese di esempio (vedi Servizi.prova). */
+    static var servizi: Bool { UserDefaults.standard.bool(forKey: "provaServizi") }
+
+    /** `-provaPioggia YES`: piove (o no) sempre. */
+    static var piove: Bool? { UserDefaults.standard.object(forKey: "provaPioggia") == nil ? nil : UserDefaults.standard.bool(forKey: "provaPioggia") }
+
+    /** `-provaSosta YES`: nei tragitti passa per piazza Navona, dieci minuti. */
+    static var sosta: Bool { UserDefaults.standard.bool(forKey: "provaSosta") }
 
     /** `-provaBackup YES`: esporta due preferite, cancella tutto come una reinstallazione e reimporta. */
     static var backup: Bool { UserDefaults.standard.bool(forKey: "provaBackup") }

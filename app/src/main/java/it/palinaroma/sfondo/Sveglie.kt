@@ -112,7 +112,7 @@ object Sveglie {
         var detto = giaDetta(context, ID_ULTIMO_MEZZO, sera)
         val avviso = if (detto) null else withContext(Dispatchers.IO) {
             runCatching {
-                avvisoUltimoMezzo(Archivio.orario.value, scelta, Archivio.posizioneRicordata(8 * 3600_000L), Archivio.posizioneRicordataMs(), adesso)
+                avvisoUltimoMezzo(Archivio.orario.value, scelta, Archivio.posizioneRicordata(8 * 3600_000L), Archivio.posizioneRicordataMs(), adesso, presto = false)
             }.getOrNull()
         }
         if (avviso != null && avviso.quando <= adesso + 30_000) {
@@ -168,7 +168,11 @@ object Sveglie {
             CalendarContract.Instances.BEGIN, CalendarContract.Instances.END, CalendarContract.Instances.ALL_DAY,
         )
         val trovati = ArrayList<Appuntamento>()
-        context.contentResolver.query(uri, colonne, CalendarContract.Instances.VISIBLE + " = 1", null, CalendarContract.Instances.BEGIN + " ASC")?.use { c ->
+        // non quelli annullati o a cui si e' detto di no
+        val scelta = CalendarContract.Instances.VISIBLE + " = 1 AND (" + CalendarContract.Instances.STATUS + " IS NULL OR " +
+            CalendarContract.Instances.STATUS + " != " + CalendarContract.Instances.STATUS_CANCELED + ") AND " +
+            CalendarContract.Instances.SELF_ATTENDEE_STATUS + " != " + CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED
+        context.contentResolver.query(uri, colonne, scelta, null, CalendarContract.Instances.BEGIN + " ASC")?.use { c ->
             while (c.moveToNext()) {
                 trovati += Appuntamento(
                     id = c.getLong(0).toString() + "-" + c.getLong(3), titolo = c.getString(1).orEmpty(), luogo = c.getString(2).orEmpty(),

@@ -42,6 +42,7 @@ final class Preferiti: ObservableObject {
 
     /** Si e' aperta la fermata [id]: il telefono lo ricorda (le ultime 4 settimane). */
     func registraApertura(_ id: String) {
+        Servizi.condivisi.registraFermata(id)
         let nuove = AbitudiniKt.conAperturaTesto(testo: abitudini, fermataId: id, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
         guard nuove != abitudini else { return }
         abitudini = nuove

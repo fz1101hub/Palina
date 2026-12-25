@@ -218,6 +218,8 @@ struct ImpostazioniVista: View {
                         .buttonStyle(.borderless)
                     }
                 }
+                SceltaUltimoMezzoVista()
+                SceltaCalendarioVista()
                 Text(tx("Promemoria ricorrenti")).font(.subheadline.weight(.semibold))
                 let voci = promemorie.voci()
                 if voci.isEmpty {
@@ -259,6 +261,10 @@ struct ImpostazioniVista: View {
             .onAppear { leggiLineeConAvvisi() }
             .onChange(of: scelteAvvisi.scelta) { leggiLineeConAvvisi() }
             .sheet(item: $promemoriaAperto) { PromemoriaVista(aperto: $0) }
+            Section {
+                InterruttorePioggia()
+                InterruttoreMese()
+            }
             Section(testi.LINGUA) {
                 ForEach(testi.lingue, id: \.chiave) { scelta in
                     Button {

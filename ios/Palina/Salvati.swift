@@ -85,6 +85,13 @@ enum PosizioneRicordata {
         guard parti.count == 3, abs(Date().timeIntervalSince1970 - parti[2]) < durata else { return nil }
         return (parti[0], parti[1])
     }
+
+    /** Con quando e' stata rilevata (in millisecondi): per l'ultimo mezzo per casa, che dice da dove l'ha calcolato. */
+    static func conOra() -> (lat: Double, lon: Double, ms: Int64)? {
+        let parti = UserDefaults.standard.string(forKey: "posizione_widget")?.split(separator: ",").compactMap { Double($0) } ?? []
+        guard parti.count == 3, abs(Date().timeIntervalSince1970 - parti[2]) < 8 * 3600 else { return nil }
+        return (parti[0], parti[1], Int64(parti[2] * 1000))
+    }
 }
 
 /** Le scorciatoie tenendo premuta l'icona (testi dal motore, come su Android). */
@@ -201,6 +208,11 @@ final class DatiWidgetIphone {
         let promemorie = Promemorie.condivisi
         promemorie.prepara(orario: orario, preferiti: preferiti, salvati: salvati)
         await promemorie.programma()
+        // il biglietto, l'ultimo mezzo per casa, gli appuntamenti e lo stato della metro nel widget
+        Servizi.condivisi.prepara(orario: orario)
+        await Servizi.condivisi.aggiorna()
+        await Servizi.condivisi.aggiornaStatoMetro()
+        guard !Task.isCancelled else { return }
         await AvvisiLinee.controlla(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie)
     }
 

@@ -45,6 +45,8 @@ RISORSE_APP = {
     "widget_vicina_descrizione": "La fermata più vicina e le prossime due linee",
     "widget_tragitto_nome": "Palina: esci tra",
     "widget_tragitto_descrizione": "Quando uscire per un tragitto salvato: mezzi, cambi e tempo di viaggio",
+    "widget_metro_nome": "Palina: stato della metro",
+    "widget_metro_descrizione": "Metro A, B, B1 e C, Metromare e Roma Nord: regolari, interrotte o con stazioni chiuse",
 }
 # I testi dei widget dell'iPhone scritti nell'estensione (il resto viene dal motore, tramite l'app)
 WIDGET_IPHONE = [
@@ -66,6 +68,8 @@ WIDGET_IPHONE = [
     "Prendo il successivo",
     "Scegli dove scendi",
     "Fine viaggio",
+    "Stato della metro",
+    "Metro A, B, B1 e C, Metromare e Roma Nord: regolari, interrotte o con stazioni chiuse",
 ]
 # Le voci di Info.plist delle app per iPhone e Apple Watch
 # i testi di Siri nell'app per iPhone (App Intent: titolo, descrizione, parametro)
@@ -78,6 +82,7 @@ SIRI_IPHONE = [
 INFO_PLIST = {
     "Palina": {
         "NSLocationWhenInUseUsageDescription": "Palina usa la tua posizione per mostrarti le fermate vicine e per calcolare i tragitti.",
+        "NSCalendarsFullAccessUsageDescription": "Palina legge gli appuntamenti con un indirizzo per dirti a che ora uscire. Il titolo e le note restano sull'iPhone.",
     },
 }
 # I testi dei widget dell'Apple Watch (l'estensione non ha il motore)

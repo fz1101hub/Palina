@@ -164,6 +164,7 @@ final class ScelteAvvisi: ObservableObject {
 
     /** Si sono aperte, seguite o prese le [linee]: si ricordano le ultime 4 settimane, se servono per gli avvisi. */
     func registra(_ linee: [String]) {
+        Servizi.condivisi.registraLinee(linee)
         let nuove = SceltaAvvisiKt.conUsoLineeTesto(testo: usate, linee: linee, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
         guard nuove != usate else { return }
         usate = nuove

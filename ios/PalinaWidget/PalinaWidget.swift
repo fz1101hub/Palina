@@ -15,6 +15,7 @@ struct PalinaWidgets: WidgetBundle {
         WidgetLaTuaFermata()
         WidgetPiuVicina()
         WidgetEsciTra()
+        WidgetStatoMetro()
     }
 }
 

@@ -149,6 +149,8 @@ final class Seguito: NSObject, ObservableObject {
             finito = memoria.string(forKey: "seguito") == nil
         }
         guard finito else { return }
+        // il viaggio finito conta per "Il tuo mese"
+        if let salvato = memoria.string(forKey: "seguito") { await Servizi.condivisi.registraViaggio(salvato) }
         memoria.removeObject(forKey: "seguito")
         for attivita in Activity<SeguiAttributi>.activities {
             await attivita.end(nil, dismissalPolicy: .immediate)
@@ -317,6 +319,8 @@ final class Seguito: NSObject, ObservableObject {
     }
 
     private func chiudi() async {
+        // se il mezzo e' passato conta per "Il tuo mese"
+        if let salvato = memoria.string(forKey: "seguito") { Servizi.condivisi.registraViaggio(salvato) }
         memoria.removeObject(forKey: "seguito")
         ultimoMostrato = nil
         avvisoProgrammato = 0

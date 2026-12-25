@@ -150,10 +150,13 @@ object CodificaStatoFerro {
     fun scrivi(s: StatoFerro): String = ScriviJson.testo(
         mapOf(
             "riassunto" to s.riassunto, "calcolato" to s.calcolato, "notizie" to s.conNotizie,
+            "titolo" to TestiStatoMetro.TITOLO, "ora" to oraARoma(s.calcolato),
             "linee" to s.linee.map {
                 mapOf(
                     "id" to it.lineaId, "nome" to it.nome, "sigla" to it.sigla, "colore" to it.colore, "codice" to it.codice,
                     "stato" to it.stato, "dettaglio" to it.dettaglio, "voce" to it.perVoce,
+                    // per l'iPhone: l'estensione dei widget non ha il motore
+                    "segno" to it.segno, "coloreStato" to it.coloreStato,
                 )
             },
         ),

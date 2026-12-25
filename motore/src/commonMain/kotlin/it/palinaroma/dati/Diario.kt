@@ -68,7 +68,7 @@ private fun Diario.con(adessoMs: Long, cambia: (MeseDiario) -> MeseDiario): Diar
 }
 
 /** Le linee guardate o prese: ognuna conta una volta al giorno. */
-fun diarioConLinee(d: Diario, linee: Collection<String>, adessoMs: Long): Diario {
+fun diarioConLinee(d: Diario, linee: List<String>, adessoMs: Long): Diario {
     if (linee.isEmpty()) return d
     val giorno = giornoARoma(adessoMs).day
     return d.con(adessoMs) { m ->
