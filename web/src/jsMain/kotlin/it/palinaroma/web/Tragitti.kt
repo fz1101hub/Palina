@@ -16,6 +16,8 @@ import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.attribuzioneTransitous
 import it.palinaroma.dati.lineeEvitateAttive
 import it.palinaroma.dati.TestiInterruzioni
+import it.palinaroma.dati.TestiSosta
+import it.palinaroma.dati.minutiSosta
 import it.palinaroma.dati.dataEOraARoma
 import it.palinaroma.dati.istanteARoma
 import it.palinaroma.dati.tx
@@ -153,8 +155,34 @@ private fun moduloTragitto(s: StatoTragitti): List<HTMLElement> = listOf(
         })
         dentro("span", testo = tx("Senza gradini"))
     },
+    sceltaSosta(s),
     lineeEvitate(s),
 )
+
+/** "Passa per...": senza sosta apre la scelta del posto; con la sosta quanto fermarsi, e per toglierla. */
+private fun sceltaSosta(s: StatoTragitti): HTMLElement = el("div", "scelte") {
+    val sosta = s.sosta
+    if (sosta == null) {
+        dentro("a", "scelta", TestiSosta.AGGIUNGI) { setAttribute("href", "#/luogo/sosta") }
+        return@el
+    }
+    dentro("button", "scelta attiva", s.etichettaSosta.orEmpty() + " ✕") {
+        setAttribute("type", "button")
+        setAttribute("aria-label", TestiSosta.TOGLI)
+        alClic {
+            StatoWeb.tragitti.togliSosta()
+            sveglia.trySend(Unit)
+        }
+    }
+    val scelta = dentro("select", "scelta") as HTMLSelectElement
+    scelta.setAttribute("aria-label", TestiSosta.DURATA)
+    minutiSosta().forEach { m -> scelta.dentro("option", testo = TestiSosta.minuti(m)) { setAttribute("value", m.toString()) } }
+    scelta.value = sosta.minuti.toString()
+    scelta.allaScelta {
+        StatoWeb.tragitti.impostaSosta(sosta.luogo, scelta.value.toIntOrNull() ?: sosta.minuti)
+        sveglia.trySend(Unit)
+    }
+}
 
 /** Le linee e le fermate evitate (tocca per usarle di nuovo) e "Evita" con quelle dei risultati. */
 private fun lineeEvitate(s: StatoTragitti): HTMLElement = el("div", "scelte") {
@@ -283,6 +311,8 @@ private fun risultatiTragitti(s: StatoTragitti, inCorso: Boolean, aspettoPosizio
                     }
                 }
             }
+            // senza rete, pioggia: come sono stati calcolati e ordinati
+            s.note.forEach { parti += el("p", "nota", it) }
             s.messaggio?.let { m ->
                 parti += el("div", "nota") {
                     dentro("p", testo = m)
@@ -339,6 +369,7 @@ private fun cartaTragitto(carta: CartaTragitto, indirizzo: String): HTMLElement 
     }
     carta.partiTra?.let { dentro("div", "parti", it) }
     appendChild(pezzi(carta.pezzi))
+    carta.sosta?.let { dentro("div", "parti", it) }
     carta.condivisione?.let { dentro("div", "parti", "🛴 $it") }
     carta.primoMezzo?.let { dentro("div", "primo", it) }
     dentro("div", "capo") {
@@ -378,10 +409,11 @@ private fun attribuzione(): HTMLElement = el("p", "piede") {
 /** La scelta della partenza ("da") o dell'arrivo ("a"): posizione, fermate, indirizzi, preferite e recenti. */
 fun mostraSceltaLuogo(campo: String, iniziale: String) {
     val motore = StatoWeb.tragitti
-    document.title = (if (campo == "da") tx("Scegli la partenza") else tx("Dove vuoi andare?")) + " · Palina Roma"
+    val sosta = campo == "sosta"
+    document.title = (if (sosta) TestiSosta.AGGIUNGI else if (campo == "da") tx("Scegli la partenza") else tx("Dove vuoi andare?")) + " · Palina Roma"
     val testata = el("header", "testata") {
         appendChild(bottoneIcona(Icone.INDIETRO, tx("Indietro"), "indietro") { indietro() })
-        dentro("h1", testo = if (campo == "da") tx("Da§partenza") else tx("A§arrivo"))
+        dentro("h1", testo = if (sosta) TestiSosta.AGGIUNGI else if (campo == "da") tx("Da§partenza") else tx("A§arrivo"))
         dentro("span")
     }
     val input = el("input") as HTMLInputElement
@@ -399,7 +431,11 @@ fun mostraSceltaLuogo(campo: String, iniziale: String) {
 
     fun scegli(luogo: Luogo) {
         StatoWeb.recenti = motore.ricorda(StatoWeb.recenti, luogo)
-        if (campo == "da") motore.scegliDa(luogo) else motore.scegliA(luogo)
+        when (campo) {
+            "da" -> motore.scegliDa(luogo)
+            "sosta" -> motore.impostaSosta(luogo, motore.stato().sosta?.minuti ?: 15)
+            else -> motore.scegliA(luogo)
+        }
         // dai tragitti si torna indietro; dalla Home ("Come arrivo a «...»") si va ai tragitti
         if (iniziale.isEmpty() && window.history.state.asDynamic()?.dentro == true) {
             window.history.back()
@@ -423,7 +459,8 @@ fun mostraSceltaLuogo(campo: String, iniziale: String) {
         val t = input.value.trim()
         val parti = ArrayList<HTMLElement>()
         if (t.length < 3) {
-            parti += el("div") { appendChild(voce(Luogo.posizione())) }
+            // una sosta e' un posto fermo: "la mia posizione" non vale
+            if (!sosta) parti += el("div") { appendChild(voce(Luogo.posizione())) }
             val preferite = motore.preferite(Memoria.preferite)
             if (preferite.isNotEmpty()) {
                 parti += sezione(tx("Preferiti"))
@@ -499,6 +536,7 @@ fun mostraDettaglioTragitto(indice: Int) {
         }
         dentro("div", "estremo", d.partenza + " · " + d.oraPartenza)
         d.blocchi.forEach { b ->
+            b.sostaPrima?.let { dentro("div", "estremo", it) }
             dentro("div", "blocco" + if (b.aPiedi) " a-piedi" else "") {
                 style.borderLeftColor = if (b.aPiedi) "var(--bordo)" else coloreCss(b.colore)
                 dentro("div", "titolo-blocco") {
@@ -517,6 +555,9 @@ fun mostraDettaglioTragitto(indice: Int) {
         }
         dentro("div", "estremo", d.arrivo + " · " + d.oraArrivo)
     }
+    val biglietto = el("p", "messaggio rientro")
+    elenco.appendChild(biglietto)
+    ambito.launch { biglietto.textContent = runCatching { motore.biglietto(indice, null) }.getOrNull()?.testo.orEmpty() }
     val vetture = el("p", "messaggio rientro")
     App.radice.sostituisci(testata, riquadro, vetture, elenco, attribuzione())
 

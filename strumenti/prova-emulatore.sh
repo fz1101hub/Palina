@@ -103,8 +103,8 @@ sleep 6
 passo "posizione: $("$ADB" shell dumpsys location 2>/dev/null | grep -m2 -iE "last location|gps: Location" | tr -s ' ')"
 
 passo "prova dell'app"
-# al massimo 25 minuti, cosi' resta il tempo per raccogliere i risultati
-timeout 1800 ./gradlew --no-daemon --console=plain ":$MODULO:connectedDebugAndroidTest" 2>&1 | tee "$RISULTATI/prova.log" \
+# al massimo 40 minuti, cosi' resta il tempo per raccogliere i risultati
+timeout 2400 ./gradlew --no-daemon --console=plain ":$MODULO:connectedDebugAndroidTest" 2>&1 | tee "$RISULTATI/prova.log" \
     | grep --line-buffered -E "Task :$MODULO:connected|Starting [0-9]+ tests|ProvaSchermate|ProvaOrologio|FAILED|BUILD|tests completed|^e: "
 ESITO=${PIPESTATUS[0]}
 passo "fine della prova (codice $ESITO)"

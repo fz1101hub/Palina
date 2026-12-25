@@ -340,6 +340,7 @@ struct SceltaUltimoMezzoVista: View {
             Task { await servizi.chiediNotifiche() }
             if scelta.casa == nil { navigazione.percorso.append(.luogo(campo: "casa", testo: "")) }
         }
+        .id("ultimo-mezzo")
         .task(id: "\(CodificaUltimoMezzo.shared.scrivi(s: scelta))#\(archivio.versione)") { stasera = await servizi.anteprimaUltimoMezzo() }
         if scelta.attivo {
             NavigationLink(value: Destinazione.luogo(campo: "casa", testo: "")) {

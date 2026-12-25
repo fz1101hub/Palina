@@ -122,9 +122,9 @@ struct ImpostazioniVista: View {
         ScrollViewReader { vista in
             elenco.task {
                 // prove sul simulatore: i giorni e le ore degli avvisi, in fondo alla schermata
-                guard Prova.avvisi else { return }
+                guard Prova.avvisi || Prova.servizi else { return }
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
-                vista.scrollTo("giorni-avvisi", anchor: .center)
+                vista.scrollTo(Prova.servizi ? "ultimo-mezzo" : "giorni-avvisi", anchor: Prova.servizi ? .top : .center)
             }
         }
     }

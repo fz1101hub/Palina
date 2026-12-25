@@ -119,7 +119,7 @@ private suspend fun avvia() {
 
 /**
  * Apre la schermata dell'indirizzo: #/, #/fermata/70078, #/linea/64/1[/70078],
- * #/partenze/64/0, #/tragitti, #/luogo/a, #/tragitto/0, #/impostazioni.
+ * #/partenze/64/0, #/tragitti, #/luogo/a, #/tragitto/0, #/stato, #/impostazioni.
  */
 fun mostra() {
     App.lavoro?.cancel()
@@ -141,6 +141,7 @@ fun mostra() {
         schermata == "luogo" && parti.size >= 2 -> mostraSceltaLuogo(parti[1], parti.getOrNull(2).orEmpty())
         schermata == "tragitto" && parti.size >= 2 && parti[1].toIntOrNull() != null -> mostraDettaglioTragitto(parti[1].toInt())
         schermata == "impostazioni" -> mostraImpostazioni()
+        schermata == "stato" -> mostraStatoMetro()
         else -> mostraHome()
     }
     // il lettore dello schermo parte dal titolo della schermata nuova; dove si scrive, dal campo

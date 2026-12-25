@@ -2,12 +2,19 @@ package it.palinaroma
 
 import android.content.Intent
 import android.os.Build
+import android.provider.CalendarContract
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Infomobilita
 import it.palinaroma.dati.Luogo
 import it.palinaroma.dati.TipoLuogo
+import it.palinaroma.dati.Meteo
+import it.palinaroma.dati.SceltaUltimoMezzo
+import it.palinaroma.dati.Transitous
+import it.palinaroma.dati.statoFerroAdesso
+import it.palinaroma.sfondo.Sveglie
+import it.palinaroma.ui.StatoTragitto
 import it.palinaroma.dati.SceltaAvvisi
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.VistaUtente
@@ -710,6 +717,172 @@ class ProvaSchermate {
         }
     }
 
+    /** Dalla Home: lo stato della metro, «Ho timbrato» con il conto alla rovescia e la notifica, «Il tuo mese». */
+    @Test
+    fun c2_metroBigliettoEMese() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        val centro = strumenti.targetContext.getSystemService(android.app.NotificationManager::class.java)
+        try {
+            // la Metro A ferma (notizie finte): nel pulsante c'e' il suo bollino
+            Infomobilita.prova(1, System.currentTimeMillis())
+            tocca(By.res("stato-metro"))
+            aspetta(By.res("stato-MEA"), 30_000, "lo stato della Metro A")
+            attendi(1_000)
+            schermata("53-stato-metro")
+            assertTrue("mancano delle linee", listOf("MEB", "MEB1", "MEC").all { telefono.hasObject(By.res("stato-$it")) })
+            tocca(By.res("stato-MEA"))
+            aspetta(By.text("DIREZIONE"), 20_000, "la Metro A")
+            telefono.pressBack()
+            aspetta(By.res("stato-MEA"), 10_000, "lo stato della metro")
+            tornaA(By.res("cerca"), "la Home")
+
+            tocca(By.res("timbra"))
+            premi(By.textContains("BIT"), 10_000, "il BIT")
+            aspetta(By.res("biglietto"), 10_000, "il biglietto in Home")
+            attendi(1_000)
+            schermata("54-biglietto")
+            // timbrato 86 minuti fa: ne mancano 14, l'avviso arriva subito
+            strumenti.runOnMainSync { Archivio.timbra("BIT", System.currentTimeMillis() - 86 * 60_000L) }
+            attendi(4_000)
+            val titoli = centro.activeNotifications.map { it.notification.extras.getCharSequence("android.title").toString() }
+            assertTrue("manca l'avviso del biglietto: $titoli", "Il biglietto sta per scadere" in titoli)
+            tocca(By.res("biglietto"))
+            tocca(By.text("Togli il biglietto"))
+            aspetta(By.res("timbra"), 10_000, "di nuovo «Ho timbrato»")
+
+            tocca(By.res("mese"))
+            aspetta(By.res("schermo-mese"), 10_000, "«Il tuo mese»")
+            attendi(1_500)
+            schermata("55-mese")
+            // spento si cancella tutto
+            assertTrue("il diario e' vuoto", Archivio.diario.value.isNotEmpty())
+            scorriFinoA(By.res("conta-mese"))
+            tocca(By.res("conta-mese"))
+            assertTrue("il diario non si e' cancellato", Archivio.diario.value.isEmpty())
+            tornaA(By.res("cerca"), "la Home")
+            assertFalse("«Il tuo mese» e' ancora in Home", telefono.hasObject(By.res("mese")))
+        } finally {
+            Infomobilita.prova(0, 0)
+            strumenti.runOnMainSync {
+                Archivio.timbra(null)
+                Archivio.impostaContaMese(true)
+            }
+            centro.cancelAll()
+        }
+    }
+
+    /** Transitous non risponde: i tragitti li calcola il telefono; con la pioggia; poi la sosta («Passa per…»). */
+    @Test
+    fun c3_senzaReteConPioggiaESosta() {
+        try {
+            Transitous.prova(spento = true)
+            Meteo.prova(true)
+            strumenti.runOnMainSync { StatoTragitto.da = Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO) }
+            tocca(By.res("come-arrivo"))
+            tocca(By.res("campo-a"))
+            scrivi("Cipro")
+            aspetta(By.text("FERMATE"), 30_000, "le fermate trovate nel telefono")
+            attendi(1_500)
+            premi(By.res("luogo"), 10_000, "Cipro")
+            aspetta(By.res("tragitto"), 60_000, "i tragitti calcolati nel telefono")
+            assertTrue("manca la nota «senza rete»", telefono.hasObject(By.textStartsWith("Transitous non risponde: questi tragitti")))
+            attendi(1_000)
+            schermata("56-senza-rete")
+            premi(By.res("tragitto"), 10_000, "il primo tragitto")
+            aspetta(By.textStartsWith("Parti da"), 20_000, "il dettaglio del tragitto")
+            attendi(3_000)
+            scorriFinoA(By.res("biglietto-tragitto"))
+            schermata("57-senza-rete-dettaglio")
+            telefono.pressBack()
+
+            tocca(By.res("passa-per"))
+            scrivi("Colosseo")
+            aspetta(By.text("FERMATE"), 30_000, "le fermate per la sosta")
+            attendi(1_500)
+            premi(By.res("luogo"), 10_000, "la sosta")
+            aspetta(By.res("sosta"), 90_000, "i tragitti con la sosta")
+            attendi(1_000)
+            schermata("58-sosta")
+            tocca(By.res("passa-per"))
+            tocca(By.res("togli-sosta"))
+            attendi(500)
+            assertTrue("la sosta c'e' ancora", StatoTragitto.sosta == null)
+        } finally {
+            Transitous.prova(spento = false)
+            Meteo.prova(null)
+            strumenti.runOnMainSync {
+                StatoTragitto.sosta = null
+                StatoTragitto.da = Luogo.posizione()
+            }
+        }
+    }
+
+    /** «L'ultimo mezzo per casa»: spento all'inizio; acceso chiede la casa e dice cosa direbbe stasera. */
+    @Test
+    fun c4_ultimoMezzoPerCasa() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        try {
+            assertFalse("e' gia' acceso", Archivio.ultimoMezzo.value.attivo)
+            tocca(By.desc("Impostazioni"))
+            scorriFinoA(By.res("ultimo-mezzo"))
+            tocca(By.res("ultimo-mezzo"))
+            // la casa: una fermata cercata per nome
+            aspetta(By.text("Sono a casa adesso"), 15_000, "la scelta della casa")
+            scrivi("Cipro")
+            aspetta(By.text("FERMATE"), 30_000, "le fermate trovate")
+            attendi(1_500)
+            premi(By.res("luogo"), 10_000, "Cipro")
+            scorriFinoA(By.res("ultimo-mezzo-stasera"))
+            aspetta(By.res("ultimo-mezzo-stasera"), 30_000, "cosa direbbe stasera")
+            attendi(1_000)
+            schermata("59-ultimo-mezzo")
+            assertTrue("non e' pronto", Archivio.ultimoMezzo.value.pronto)
+        } finally {
+            strumenti.runOnMainSync { Archivio.impostaUltimoMezzo(SceltaUltimoMezzo()) }
+        }
+    }
+
+    /** Un appuntamento nel calendario del telefono: in Home, quando uscire (se Transitous trova l'indirizzo). */
+    @Test
+    fun c5_dalCalendario() {
+        val ctx = strumenti.targetContext
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.READ_CALENDAR")
+        telefono.executeShellCommand(
+            "content insert --uri content://com.android.calendar/calendars?caller_is_syncadapter=true&account_name=prova&account_type=LOCAL " +
+                "--bind account_name:s:prova --bind account_type:s:LOCAL --bind name:s:prova --bind calendar_displayName:s:prova " +
+                "--bind calendar_access_level:i:700 --bind ownerAccount:s:prova --bind visible:i:1 --bind sync_events:i:1",
+        )
+        attendi(1_000)
+        val calendario = ctx.contentResolver.query(CalendarContract.Calendars.CONTENT_URI, arrayOf("_id"), "account_name = 'prova'", null, null)
+            ?.use { if (it.moveToFirst()) it.getLong(0) else null }
+        assertTrue("il calendario di prova non si e' creato", calendario != null)
+        val inizio = System.currentTimeMillis() + 3 * 3600_000L
+        telefono.executeShellCommand(
+            "content insert --uri content://com.android.calendar/events --bind calendar_id:i:$calendario --bind title:s:Dentista " +
+                "--bind eventLocation:s:Colosseo --bind dtstart:l:$inizio --bind dtend:l:${inizio + 3600_000L} --bind eventTimezone:s:Europe/Rome",
+        )
+        attendi(1_000)
+        try {
+            strumenti.runOnMainSync { Archivio.impostaConCalendario(true) }
+            kotlinx.coroutines.runBlocking { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { Sveglie.leggiCalendario(ctx) } }
+            // dipende da Transitous (l'indirizzo): se non risponde non c'e' niente da vedere
+            if (Archivio.appuntamenti.value.isNotEmpty()) {
+                aspetta(By.res("appuntamento"), 15_000, "l'appuntamento in Home")
+                attendi(1_000)
+                schermata("60-appuntamento")
+                tocca(By.res("appuntamento"))
+                aspettaUnoDi(90_000, "il tragitto verso l'appuntamento", By.res("tragitto"), By.res("tragitto-a-piedi"), By.textContains("Nessun tragitto"), By.textContains("Transitous non"))
+                attendi(1_500)
+                schermata("61-appuntamento-tragitto")
+            }
+        } finally {
+            strumenti.runOnMainSync {
+                Archivio.impostaConCalendario(false)
+                StatoTragitto.quando = it.palinaroma.ui.Quando.Adesso
+            }
+        }
+    }
+
     @Test
     fun b7_esportaCancellaReimporta() {
         // la schermata del backup, dalle impostazioni
@@ -752,9 +925,10 @@ class ProvaSchermate {
     private fun disegnaWidget() {
         val ctx = strumenti.targetContext
         runCatching { kotlinx.coroutines.runBlocking { Widget.calcola(ctx, forza = true) } }
+        runCatching { kotlinx.coroutines.runBlocking { Archivio.salvaStatoFerro(statoFerroAdesso(Archivio.orario.value, System.currentTimeMillis())) } }
         val dati = CodificaWidget.leggi(Archivio.datiWidget())
         val densita = ctx.resources.displayMetrics.density
-        listOf(Triple("tabellone", 360, 190), Triple("vicina", 170, 170), Triple("tragitto", 170, 170)).forEach { (nome, larghezza, altezza) ->
+        listOf(Triple("tabellone", 360, 190), Triple("vicina", 170, 170), Triple("tragitto", 170, 170), Triple("metro", 250, 130)).forEach { (nome, larghezza, altezza) ->
             runCatching {
                 val remota = Widget.vista(ctx, nome, dati, System.currentTimeMillis())
                 var immagine: Bitmap? = null
@@ -792,11 +966,14 @@ class ProvaSchermate {
                 scelta.click()
                 return
             }
-            telefono.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 0.3f)
+            elenco()?.scroll(Direction.DOWN, 0.3f)
             attendi(800)
         }
         telefono.findObjects(By.res("riga-fermata")).first().click()
     }
+
+    /** L'elenco che scorre in verticale: il piu' alto (in Home scorre anche la riga dei pulsanti, di lato). */
+    private fun elenco(): UiObject2? = telefono.findObjects(By.scrollable(true)).maxByOrNull { it.visibleBounds.height() }
 
     private fun attendi(ms: Long) = Thread.sleep(ms)
 
@@ -867,7 +1044,7 @@ class ProvaSchermate {
 
     /** Scorre la schermata a piccoli passi (giu', poi su) finche' non compare [selettore]. */
     private fun scorriFinoA(selettore: BySelector) {
-        val lista = telefono.findObject(By.scrollable(true)) ?: return
+        val lista = elenco() ?: return
         for (direzione in listOf(Direction.DOWN, Direction.UP)) {
             repeat(12) {
                 if (telefono.hasObject(selettore)) return

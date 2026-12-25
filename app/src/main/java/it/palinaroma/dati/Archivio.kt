@@ -546,8 +546,8 @@ object Archivio {
     }
 
     /** "Ho timbrato": il conto alla rovescia parte adesso ([tipo] null: via il biglietto). */
-    fun timbra(tipo: String?) {
-        val b = tipo?.let { BigliettoTimbrato(it, System.currentTimeMillis()) }
+    fun timbra(tipo: String?, quando: Long = System.currentTimeMillis()) {
+        val b = tipo?.let { BigliettoTimbrato(it, quando) }
         _biglietto.value = b
         impostazioni.edit().putString("biglietto", CodificaBiglietto.scrivi(b)).apply()
         quandoCambianoSveglie?.invoke(app)

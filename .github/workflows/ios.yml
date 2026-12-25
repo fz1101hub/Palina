@@ -67,7 +67,7 @@ jobs:
   android-emulatore:
     if: github.ref_name != 'main'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 70
     strategy:
       fail-fast: false
       matrix:
@@ -389,6 +389,25 @@ jobs:
           sleep 16
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-24-partenze.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
+          # 21. I servizi della 0.35: lo stato della metro (anche con la Metro A ferma), il biglietto e
+          # l'appuntamento in Home, il mese, l'ultimo mezzo nelle impostazioni
+          prova_schermata() { # nome, attesa, argomenti
+            nome=$1; attesa=$2; shift 2
+            xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -lingua it "$@"
+            sleep "$attesa"
+            xcrun simctl io "$dispositivo" screenshot "/tmp/esito/schermate/$nome.png"
+            xcrun simctl terminate "$dispositivo" it.palinaroma
+          }
+          prova_schermata ios-40-stato-metro 12 -apri stato:1
+          prova_schermata ios-41-stato-metro-ferma 12 -apri stato:1 -provaAvvisi YES
+          prova_schermata ios-42-servizi-home 25 -provaServizi YES
+          prova_schermata ios-43-mese 10 -apri mese:1 -provaServizi YES
+          prova_schermata ios-44-servizi-impostazioni 14 -apri impostazioni:1 -provaServizi YES
+          # 22. Transitous che non risponde: i tragitti calcolati nell'iPhone, e il primo; poi pioggia e sosta
+          prova_schermata ios-45-senza-rete 14 -apri "tragitto:$cipro" -provaSenzaRete YES
+          prova_schermata ios-46-senza-rete-dettaglio 18 -apri "tragitto:$cipro" -provaSenzaRete YES -apriPrimoTragitto YES
+          prova_schermata ios-47-sosta-pioggia 25 -apri "tragitto:$cipro" -provaSosta YES -provaPioggia YES
+          prova_schermata ios-48-sosta-dettaglio 32 -apri "tragitto:$cipro" -provaSosta YES -apriPrimoTragitto YES
           # 16. iPad: la Home e una fermata, in orizzontale
           tavoletta=$(xcrun simctl create prova-ipad "iPad Air 11-inch (M3)" 2>/dev/null || xcrun simctl create prova-ipad "iPad (A16)" 2>/dev/null || xcrun simctl create prova-ipad "iPad Air 11-inch (M2)" 2>/dev/null || true)
           if [ -n "$tavoletta" ]; then

@@ -235,7 +235,15 @@ object Transitous {
         return withContext(Dispatchers.Default) { leggiCorsa(testoJson) }
     }
 
+    private var spento = false
+
+    /** Per le prove su emulatore e simulatore: come se Transitous non rispondesse. */
+    fun prova(spento: Boolean) {
+        this.spento = spento
+    }
+
     private suspend fun scarica(url: String, attesa: Attesa): String {
+        if (spento) throw ErroreTransitous(messaggioErrore(503, ""), 503)
         val risposta = Collegamento.http.richiedi(
             url,
             mapOf("User-Agent" to agente, "Accept" to "application/json"),

@@ -34,6 +34,8 @@ struct PalinaApp: App {
         OpzioniTragitti.shared.conPioggia = memoria.object(forKey: "tragitti_pioggia") as? Bool ?? true
         // prove: piove (o no) sempre
         if let piove = Prova.piove { Meteo.shared.prova(piove: KotlinBoolean(bool: piove)) }
+        // prove: Transitous non risponde
+        if Prova.senzaRete { Transitous.shared.prova(spento: true) }
     }
 
     var body: some Scene {
@@ -463,6 +465,9 @@ enum Prova {
 
     /** `-provaPioggia YES`: piove (o no) sempre. */
     static var piove: Bool? { UserDefaults.standard.object(forKey: "provaPioggia") == nil ? nil : UserDefaults.standard.bool(forKey: "provaPioggia") }
+
+    /** `-provaSenzaRete YES`: Transitous non risponde, i tragitti li calcola l'iPhone. */
+    static var senzaRete: Bool { UserDefaults.standard.bool(forKey: "provaSenzaRete") }
 
     /** `-provaSosta YES`: nei tragitti passa per piazza Navona, dieci minuti. */
     static var sosta: Bool { UserDefaults.standard.bool(forKey: "provaSosta") }
