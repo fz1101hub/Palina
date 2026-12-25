@@ -119,6 +119,41 @@ fun proveIndirizzo(testo: String): List<String> {
     return listOf(tutto, righe.drop(1).joinToString(", "), tutto.substringAfter(',', "").trim()).map { it.take(120) }.filter { eUnPosto(it) }.distinct()
 }
 
+/** Le parole che non dicono quale posto e'. */
+private val PAROLE_GENERICHE = setOf(
+    "via", "viale", "vle", "piazza", "pza", "pzza", "piazzale", "ple", "largo", "lgo", "corso", "cso", "vicolo", "strada", "lungotevere",
+    "studio", "ufficio", "sala", "riunioni", "riunione", "aula", "piano", "scala", "interno", "stanza", "ospedale", "clinica", "poliambulatorio",
+    "hotel", "ristorante", "bar", "scuola", "palazzo", "stazione", "metro", "fermata", "dott", "dottor", "dottoressa", "avv", "avvocato", "snc",
+)
+
+private fun parole(testo: String): List<String> =
+    SOLO_CITTA.replace(normalizza(testo), " ").split(Regex("[^a-z0-9]+")).filter { it.length >= 3 && it.any { c -> c.isLetter() } }
+
+/** La stessa parola, o con una lettera sbagliata ("Otaviano"). "Ottavio" e "Ottaviano" sono due vie diverse. */
+private fun quasiUguali(a: String, b: String): Boolean {
+    if (a == b) return true
+    if (minOf(a.length, b.length) < 6 || kotlin.math.abs(a.length - b.length) > 1) return false
+    val inizio = a.zip(b).takeWhile { (x, y) -> x == y }.size
+    val fine = a.reversed().zip(b.reversed()).takeWhile { (x, y) -> x == y }.size
+    return inizio + fine >= maxOf(a.length, b.length) - 1
+}
+
+/**
+ * Quanto [luogo] somiglia a quello cercato, da 0 a 1: quante delle parole che contano ci sono.
+ * Se Transitous non conosce il civico risponde con lo stesso numero in una via dal nome simile
+ * ("Via Ottaviano 20" -> "Via Ottavio 20"): dall'altra parte della citta'.
+ */
+fun quantoSomiglia(cercato: String, luogo: Luogo): Double {
+    val tutte = parole(cercato)
+    val cheContano = tutte.filter { it !in PAROLE_GENERICHE }.ifEmpty { tutte }
+    val totale = cheContano.sumOf { it.length }
+    if (totale == 0) return 0.0
+    val sue = parole(luogo.nome + " " + luogo.dettaglio)
+    return cheContano.filter { p -> sue.any { quasiUguali(p, it) } }.sumOf { it.length }.toDouble() / totale
+}
+
+private val CIVICO = Regex("\\b\\d{1,4}\\s?[a-zA-Z]?\\b")
+
 /** Il posto di un appuntamento: "Studio Rossi, Via Nazionale 10" -> le coordinate. Null se Transitous non lo trova. */
 private suspend fun luogoDaIndirizzo(a: Appuntamento): Luogo? {
     fun vicinoARoma(lat: Double, lon: Double) = distanzaMetri(lat, lon, Transitous.ROMA.lat, Transitous.ROMA.lon) < LONTANO_DA_ROMA
@@ -128,11 +163,21 @@ private suspend fun luogoDaIndirizzo(a: Appuntamento): Luogo? {
     }
     val chiave = a.luogo
     if (chiave in indirizzi) return indirizzi[chiave]
+    // il migliore finora, se somiglia almeno per meta': un posto sbagliato e' peggio di nessuno
     var trovato: Luogo? = null
-    for (p in prove) {
-        // "Roma" e basta e' una risposta che non serve
-        trovato = Transitous.cerca(p, null).firstOrNull { vicinoARoma(it.lat, it.lon) && eUnPosto(it.nome + " " + it.dettaglio) }
-        if (trovato != null) break
+    var quanto = 0.499
+    // alla fine senza il civico, se Transitous non ce l'ha: la via basta
+    for (p in (prove + listOfNotNull(prove.lastOrNull()?.let { CIVICO.replace(it, "").replace(" ,", ",").trim() })).distinct()) {
+        for (l in Transitous.cerca(p, null)) {
+            // "Roma" e basta e' una risposta che non serve
+            if (!vicinoARoma(l.lat, l.lon) || !eUnPosto(l.nome + " " + l.dettaglio)) continue
+            val q = quantoSomiglia(p, l)
+            if (q > quanto) {
+                quanto = q
+                trovato = l
+            }
+        }
+        if (quanto > 0.99) break
     }
     if (indirizzi.size > 40) indirizzi.clear()
     indirizzi[chiave] = trovato

@@ -172,11 +172,15 @@ fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Lon
         )
     }
     val ferme = linee.filter { it.codice == "ferma" }
+    // la notte (o a Natale) le ferrovie possono correre con la metro chiusa: "attivo" sarebbe strano
+    val metro = linee.filter { it.lineaId in LineeFerro.METRO }
+    val riaprono = if (metro.all { it.codice == "chiusa" }) metro.mapNotNull { it.riapre?.takeIf { r -> r > 0 } }.minOrNull() else null
     val riassunto = when {
         ferme.isNotEmpty() -> tx("{0}: servizio interrotto", ferme.joinToString(", ") { it.nome })
         notizie == null -> tx("Non riesco a leggere gli avvisi di Roma Mobilità.")
         linee.any { it.codice == "stazione" } -> tx("Qualche stazione è chiusa")
         linee.all { it.codice == "chiusa" } -> tx("Adesso è tutto chiuso")
+        riaprono != null -> tx("Metro chiusa fino alle {0}.", oraARoma(riaprono)).removeSuffix(".")
         linee.any { it.codice == "avviso" } -> tx("Il servizio è attivo, con qualche avviso")
         else -> tx("Nessuna interruzione")
     }

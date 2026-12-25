@@ -446,6 +446,17 @@ class TragittiLocaliTest {
         assertEquals(listOf("Via Nazionale 10, 00184 Roma"), proveIndirizzo("Via Nazionale 10, 00184 Roma"))
         assertEquals(listOf("Bar Rossi, Via Appia 1", "Via Appia 1"), proveIndirizzo("Bar Rossi, Via Appia 1"))
         assertTrue(proveIndirizzo("Roma, Italia").isEmpty())
+        fun somiglia(cercato: String, trovato: String) = quantoSomiglia(cercato, Luogo(trovato, "Roma", 41.9, 12.5, TipoLuogo.INDIRIZZO))
+        // un'altra via dall'altra parte della citta'
+        assertEquals(0.0, somiglia("Via Ottaviano 20, Roma", "Via Ottavio, 20"), 0.0)
+        assertEquals(1.0, somiglia("Via Ottaviano 20, Roma", "Via Ottaviano"), 0.0)
+        assertEquals("una lettera sbagliata", 1.0, somiglia("via otaviano 20", "Via Ottaviano, 20"), 0.0)
+        assertEquals(1.0, somiglia("V.le Regina Margherita 10, 00198 Roma RM", "Viale Regina Margherita, 10"), 0.0)
+        assertEquals(1.0, somiglia("Ospedale San Camillo", "Azienda Ospedaliera San Camillo Forlanini"), 0.0)
+        assertEquals(1.0, somiglia("Via del Corso 100", "Via del Corso"), 0.0)
+        assertTrue(somiglia("Studio Rossi Via Nazionale 10", "Via Nazionale, 10") > 0.5)
+        assertTrue(somiglia("Studio Rossi Via Nazionale 10", "Via Mario Rossi") < 0.5)
+        assertTrue(somiglia("Sala riunioni 3, Roma", "Via della Sala") < 0.5)
     }
 
     /** L'ultima partenza buona e' davvero l'ultima: ci si arriva in tempo, un minuto dopo no. */
