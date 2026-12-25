@@ -91,14 +91,24 @@ final class Sincronia: ObservableObject {
         }
         try? FileManager.default.removeItem(at: cartella)
         NotificationCenter.default.post(name: .datiUtenteCambiati, object: nil)
-        motore.avvia(attuale: vistaDaChiavi(), adessoMs: Self.adesso)
+        _ = motore.avvia(attuale: vistaDaChiavi(), adessoMs: Self.adesso)
         _ = importa(testo)
+    }
+
+    /**
+     * I dati di questo iPhone aperti (una volta sola), anche in sottofondo quando iOS avvia l'app
+     * senza finestra: senza, la sincronizzazione partirebbe da un elenco vuoto.
+     */
+    private func apriDati() {
+        guard !motore.avviato else { return }
+        // dati uniti l'ultima volta ma non ancora scritti nelle chiavi (app chiusa in quel momento)
+        if let v = motore.avvia(attuale: vistaDaChiavi(), adessoMs: Self.adesso) { applica(v) }
+        versione += 1
     }
 
     /** All'apertura: la prima volta le chiavi di oggi diventano voci; poi iCloud, se c'e'. */
     func avvia() {
-        motore.avvia(attuale: vistaDaChiavi(), adessoMs: Self.adesso)
-        versione += 1
+        apriDati()
         guard iCloudInQuestaVersione else { return }
         NotificationCenter.default.addObserver(forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: cloud, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.leggiICloud() }
@@ -110,6 +120,7 @@ final class Sincronia: ObservableObject {
 
     /** Dopo ogni modifica di preferite, nomi, tragitti, luoghi, promemoria o "senza gradini". */
     func cambiati() {
+        apriDati()
         if motore.registra(nuova: vistaDaChiavi(), adessoMs: Self.adesso) {
             versione += 1
             inviaICloud(subito: false)
@@ -140,7 +151,15 @@ final class Sincronia: ObservableObject {
         guard googleInQuestaVersione, googleCollegato, !giroGoogle else { return }
         giroGoogle = true
         defer { giroGoogle = false }
-        tokenGoogle.valore = await Self.tokenGoogle()
+        apriDati()
+        do {
+            tokenGoogle.valore = try await Self.tokenGoogle()
+        } catch {
+            // senza rete il permesso non si puo' rinnovare: non e' il permesso che manca
+            erroreGoogle = TestiBackup.shared.GOOGLE_NON_RISPONDE
+            versione += 1
+            return
+        }
         if let esito = try? await drive.sincronizzaSulPrincipale(m: motore, adessoMs: Self.adesso, applica: { [weak self] v in self?.applica(v) }) {
             erroreGoogle = esito.errore
         }
@@ -197,13 +216,30 @@ final class Sincronia: ObservableObject {
     }
 
     /** Il token di adesso (GoogleSignIn lo rinnova quando sta per scadere), senza chiedere nulla. */
-    private static func tokenGoogle() async -> String? {
+    private static func tokenGoogle() async throws -> String? {
         let accesso = GIDSignIn.sharedInstance
         if accesso.configuration == nil { accesso.configuration = GIDConfiguration(clientID: clientIdGoogle) }
         var utente = accesso.currentUser
-        if utente == nil, accesso.hasPreviousSignIn() { utente = try? await accesso.restorePreviousSignIn() }
+        if utente == nil, accesso.hasPreviousSignIn() {
+            do { utente = try await accesso.restorePreviousSignIn() } catch { if soloRete(error) { throw error } }
+        }
         guard let utente, (utente.grantedScopes ?? []).contains(GoogleDriveKt.PERMESSO_DRIVE) else { return nil }
-        return (try? await utente.refreshTokensIfNeeded())?.accessToken.tokenString
+        do {
+            return try await utente.refreshTokensIfNeeded().accessToken.tokenString
+        } catch {
+            if soloRete(error) { throw error }
+            return nil
+        }
+    }
+
+    /** Senza rete, o il server di Google non risponde: AppAuth (dentro GoogleSignIn) ha un suo dominio di errori. */
+    private static func soloRete(_ errore: Error) -> Bool {
+        let e = errore as NSError
+        if e.domain == NSURLErrorDomain { return true }
+        // OIDErrorCodeNetworkError e OIDErrorCodeServerError
+        if e.domain == "org.openid.appauth.general", e.code == -5 || e.code == -6 { return true }
+        guard let sotto = e.userInfo[NSUnderlyingErrorKey] as? Error else { return false }
+        return soloRete(sotto)
     }
 
     private static func schermataInCima() -> UIViewController? {
@@ -261,6 +297,9 @@ final class Sincronia: ObservableObject {
         memoria.set(c.luoghi, forKey: "luoghi_recenti")
         memoria.set(c.promemoria, forKey: "promemoria")
         memoria.set(c.senzaGradini, forKey: "tragitti_senza_gradini")
+        // le chiavi hanno i dati uniti: se l'app si chiude adesso, alla riapertura sono gia' questi
+        memoria.synchronize()
+        motore.applicata()
         OpzioniTragitti.shared.senzaGradini = c.senzaGradini
         versione += 1
         NotificationCenter.default.post(name: .datiUtenteCambiati, object: nil)
@@ -276,7 +315,7 @@ final class Sincronia: ObservableObject {
             return valore as? String
         }
         if let v = motore.riceviTesti(testi: testi, canale: "iCloud", adessoMs: Self.adesso) { applica(v) } else { versione += 1 }
-        if motore.daInviare { inviaICloud(subito: false) }
+        if motore.daInviare(canale: "iCloud", adessoMs: Self.adesso) { inviaICloud(subito: false) }
     }
 
     /** Scrive il file di questo iPhone qualche secondo dopo l'ultima modifica (o subito). */
@@ -286,12 +325,13 @@ final class Sincronia: ObservableObject {
         invioCloud = Task { [weak self] in
             if !subito { try? await Task.sleep(nanoseconds: 3_000_000_000) }
             guard let self, !Task.isCancelled else { return }
+            let mandata = self.motore.improntaDati()
             let testo = self.motore.fileDaInviare(adessoMs: Self.adesso)
             // il limite di iCloud e' 1 MB in tutto: i dati di Palina sono molto meno
             guard testo.utf8.count < 900_000 else { return }
             self.cloud.set(testo, forKey: "dispositivo." + self.motore.dispositivo.id)
             self.iCloudAttivo = self.cloud.synchronize() && FileManager.default.ubiquityIdentityToken != nil
-            self.motore.inviato(adessoMs: Self.adesso)
+            self.motore.inviato(canale: "iCloud", mandata: mandata, adessoMs: Self.adesso)
             self.versione += 1
         }
     }

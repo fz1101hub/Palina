@@ -25,6 +25,12 @@ struct PalinaApp: App {
         // la rete del motore; il contatto e' l'indirizzo del progetto, mai una email
         let versione = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
         MotoreSchermateKt.preparaMotore(agenteUtente: "PalinaRoma-iOS/\(versione)")
+        // senza gradini e linee evitate: anche per la Home, i widget e i promemoria (in sottofondo)
+        let memoria = UserDefaults.standard
+        MotoreTragittiKt.impostaOpzioniTragitti(
+            senzaGradini: memoria.bool(forKey: "tragitti_senza_gradini"),
+            evitate: memoria.string(forKey: "tragitti_linee_evitate")
+        )
     }
 
     var body: some Scene {
@@ -37,7 +43,7 @@ struct PalinaApp: App {
                 .environmentObject(seguito)
                 .environmentObject(salvati)
                 .environmentObject(promemorie)
-                .tint(Tavolozza.oro)
+                .tint(Tavolozza.accento)
                 .onAppear {
                     // se Palina si chiude per un errore, alla riapertura si propone di segnalarlo
                     Segnalazioni.condivise.prepara()
@@ -60,7 +66,7 @@ struct PalinaApp: App {
                     DatiWidgetIphone.condiviso.prepara(orario: orario, preferiti: preferiti, posizione: posizione, salvati: salvati)
                     DatiWidgetIphone.condiviso.chiedi(forza: false)
                     Scorciatoie.aggiorna(salvati: salvati.elenco)
-                    // promemoria ricorrenti (si riprogrammano a ogni apertura) e avvisi sulle tue linee
+                    // promemoria ricorrenti (si riprogrammano a ogni apertura) e avvisi di servizio
                     promemorie.prepara(orario: orario, preferiti: preferiti, salvati: salvati)
                     await promemorie.programma()
                     await AvvisiLinee.controlla(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie)
@@ -77,6 +83,10 @@ struct PalinaApp: App {
                     if nuova == .active, archivio.orario != nil,
                        Date().timeIntervalSince(promemorie.programmatoAlle) > 6 * 3600 {
                         Task { await promemorie.programma() }
+                    }
+                    // la metro si e' fermata mentre l'app era chiusa?
+                    if nuova == .active, let orario = archivio.orario {
+                        Task { await AvvisiLinee.subito(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie) }
                     }
                 }
                 .task { await seguito.ciclo() }
@@ -103,15 +113,22 @@ struct PalinaApp: App {
                     tragitti.aggiorna()
                     Scorciatoie.aggiorna(salvati: salvati.elenco)
                     DatiWidgetIphone.condiviso.chiedi(forza: true)
+                    // le notifiche gia' programmate hanno i testi nella lingua di prima
+                    Promemorie.registraCategoria()
+                    Task { await promemorie.programma() }
                 }
         }
         // i widget si aggiornano anche con Palina chiusa, quando iOS lo permette
         .backgroundTask(.appRefresh(PalinaApp.idWidget)) {
             // il prossimo subito: se iOS ferma questo prima della fine, il giro dopo c'e' comunque
             PalinaApp.programmaWidget()
-            await DatiWidgetIphone.condiviso.calcolaInSfondo()
-            await DatiWidgetIphone.condiviso.avvisiInSfondo()
+            // iOS puo' fermarlo in ogni momento (circa 30 secondi in tutto): prima le cose piu' importanti
             await Seguito.chiudiSeFinito()
+            guard !Task.isCancelled else { return }
+            await DatiWidgetIphone.condiviso.calcolaInSfondo()
+            guard !Task.isCancelled else { return }
+            await DatiWidgetIphone.condiviso.avvisiInSfondo()
+            guard !Task.isCancelled else { return }
             await Sincronia.condivisa.sincronizzaGoogle()
         }
     }
@@ -291,6 +308,11 @@ struct Principale: View {
             navigazione.percorso = [.cercaPalina]
         } else if cosa == "tragitto" {
             navigazione.percorso = [.tragitti]
+        } else if let piano = PianoBKt.leggiPianoB(testo: cosa) {
+            // dalla notifica della metro ferma: il tragitto salvato, gia' senza quella linea
+            await aspetta { tragitti.motore != nil }
+            if let t = salvati.elenco.first(where: { $0.id == piano.tragittoId }) { tragitti.pianoB(t, evitate: piano.evitate) }
+            navigazione.percorso = [.tragitti]
         } else if cosa.hasPrefix("tragitto:") {
             let id = String(cosa.dropFirst("tragitto:".count))
             // ad app chiusa il motore dei tragitti si prepara dopo l'orario: la scelta va fatta dopo
@@ -401,6 +423,9 @@ enum Prova {
 
     /** `-provaAvvisami YES`: nella fermata aperta apre "Avvisami" per la prima linea. */
     static var avvisami: Bool { UserDefaults.standard.bool(forKey: "provaAvvisami") }
+
+    /** `-provaAvvisi YES`: tutta la metro accesa e la Metro A ferma, con notizie finte. */
+    static var avvisi: Bool { UserDefaults.standard.bool(forKey: "provaAvvisi") }
 
     /** `-provaBackup YES`: esporta due preferite, cancella tutto come una reinstallazione e reimporta. */
     static var backup: Bool { UserDefaults.standard.bool(forKey: "provaBackup") }

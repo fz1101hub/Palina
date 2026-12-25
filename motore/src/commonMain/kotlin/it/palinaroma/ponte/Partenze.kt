@@ -1,8 +1,6 @@
 package it.palinaroma.ponte
 
 import it.palinaroma.dati.Json
-import it.palinaroma.dati.MinutoPartenza
-import it.palinaroma.dati.OraPartenze
 import it.palinaroma.dati.Orario
 import it.palinaroma.dati.SchedaPartenze
 import it.palinaroma.dati.ScriviJson
@@ -43,7 +41,7 @@ data class RichiestaPartenze(val lineaId: String, val direzione: Int, val domani
 data class PartenzeOrologio(val chiave: String, val creato: Long, val scheda: SchedaPartenze)
 
 /** Le partenze in JSON e ritorno (dal telefono all'orologio). */
-object CodificaPartenze {
+object CodificaPartenzeOrologio {
     fun scrivi(p: PartenzeOrologio): String = ScriviJson.testo(
         buildMap {
             put("v", 1)
@@ -53,17 +51,8 @@ object CodificaPartenze {
             put("titolo", s.titolo)
             put("percorso", s.percorso)
             put("giorno", s.giorno)
-            put(
-                "ore",
-                s.ore.map { o ->
-                    mapOf(
-                        "ora" to o.ora,
-                        "voce" to o.perVoce,
-                        // "05", "05p" (passata), "05*" (la prossima)
-                        "minuti" to o.minuti.map { it.minuti + (if (it.passata) "p" else "") + (if (it.prossima) "*" else "") },
-                    )
-                },
-            )
+            // solo gli istanti: la tabella (passate, prossima) la fa l'orologio con la sua ora
+            put("orari", s.orari)
             s.riepilogo?.let { put("riepilogo", it) }
             put("nota", s.nota)
             s.messaggio?.let { put("messaggio", it) }
@@ -73,7 +62,7 @@ object CodificaPartenze {
     )
 
     /** Null se il testo non sono delle partenze (o e' rovinato). */
-    fun leggi(json: String?): PartenzeOrologio? {
+    fun leggi(json: String?, adessoMs: Long = adessoMs()): PartenzeOrologio? {
         if (json.isNullOrBlank()) return null
         return try {
             val o = oggetto(Json.leggi(json))
@@ -81,22 +70,16 @@ object CodificaPartenze {
                 titolo = o.testoO("titolo"),
                 percorso = o.testoO("percorso"),
                 giorno = o.testoO("giorno"),
-                ore = oggetti(o["ore"]).map { r ->
-                    OraPartenze(
-                        ora = r.testoO("ora"),
-                        minuti = (r["minuti"] as? List<*>).orEmpty().mapNotNull { it as? String }.map { m ->
-                            MinutoPartenza(m.trimEnd('p', '*'), passata = 'p' in m, prossima = '*' in m)
-                        },
-                        perVoce = r.testoO("voce"),
-                    )
-                },
+                ore = emptyList(),
                 riepilogo = o.testoO("riepilogo").ifEmpty { null },
                 nota = o.testoO("nota"),
                 messaggio = o.testoO("messaggio").ifEmpty { null },
                 riprova = o["riprova"] == true,
                 altraDirezione = o.intero("altra"),
+                orari = (o["orari"] as? List<*>).orEmpty().mapNotNull { (it as? Number)?.toLong() },
             )
-            PartenzeOrologio(o.testoO("chiave"), o.lungo("creato") ?: 0L, scheda)
+            val creato = o.lungo("creato") ?: 0L
+            PartenzeOrologio(o.testoO("chiave"), creato, scheda.aggiornata(adessoMs))
         } catch (_: Exception) {
             null
         }
@@ -135,7 +118,7 @@ fun partenzeDiEsempio(richiesta: RichiestaPartenze, adessoMs: Long): PartenzeOro
         else -> "Termini" to "Stazione S. Pietro"
     }
     val scheda = SchedaPartenze(
-        titolo = tx("Partenze del {0}", richiesta.lineaId.substringAfter(':')),
+        titolo = TestiPartenze.PARTENZE + " · " + richiesta.lineaId.substringAfter(':'),
         percorso = tx("Da {0} verso {1}", da, verso),
         giorno = TestiPartenze.OGGI,
         ore = tabellaPartenze(orari, adessoMs),
@@ -144,6 +127,7 @@ fun partenzeDiEsempio(richiesta: RichiestaPartenze, adessoMs: Long): PartenzeOro
         messaggio = null,
         riprova = false,
         altraDirezione = 1 - richiesta.direzione,
+        orari = orari,
     )
     return PartenzeOrologio(richiesta.chiave, adessoMs, scheda)
 }

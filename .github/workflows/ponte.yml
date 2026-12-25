@@ -33,7 +33,7 @@ jobs:
       - name: Prova le funzioni del ponte (cifratura Web Push, orari di Roma)
         run: |
           mkdir -p /tmp/prova && cp ponte/worker.js /tmp/prova/worker.mjs && cp strumenti/prova_ponte.mjs /tmp/prova/
-          cd /tmp/prova && npm init -y > /dev/null && npm i -q http_ece@1 > /dev/null
+          cd /tmp/prova && npm init -y > /dev/null && npm i -q http_ece@1.2.3 > /dev/null
           node prova_ponte.mjs
 
       - name: Segreti di Cloudflare

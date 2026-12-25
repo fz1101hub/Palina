@@ -16,6 +16,8 @@ import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.attribuzioneTransitous
 import it.palinaroma.dati.lineeEvitateAttive
 import it.palinaroma.dati.TestiInterruzioni
+import it.palinaroma.dati.dataEOraARoma
+import it.palinaroma.dati.istanteARoma
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
 import kotlinx.browser.localStorage
@@ -28,7 +30,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLInputElement
 import org.w3c.dom.HTMLSelectElement
-import kotlin.js.Date
 
 /*
  * I tragitti sul web: lo stesso motore dell'iPhone (MotoreTragitti), con
@@ -83,10 +84,11 @@ fun mostraTragitti() {
     var aspettoPosizione = false
 
     fun cerca(forza: Boolean) {
-        if (inCorso || (!forza && !motore.serveRicerca())) return
+        if (inCorso || (!forza && !motore.serveRicerca(Posizione.lat != null))) return
         if (motore.servePosizione()) {
             Posizione.avvia()
             if (Posizione.lat == null && !Posizione.negata) {
+                // se non si trova, sotto c'e' "Riprova"
                 aspettoPosizione = true
                 return
             }
@@ -178,10 +180,10 @@ private fun lineeEvitate(s: StatoTragitti): HTMLElement = el("div", "scelte") {
             elenco.forEach { l -> gruppo.appendChild(el("option", testo = l.nomeNelMenu) { setAttribute("value", tutte.indexOf(l).toString()) }) }
             scelta.appendChild(gruppo)
         }
-        scelta.addEventListener("change", {
+        scelta.allaScelta {
             tutte.getOrNull(scelta.value.toIntOrNull() ?: -1)?.let { StatoWeb.evita(it) }
             sveglia.trySend(Unit)
-        })
+        }
     }
     if (s.evitate.isNotEmpty()) dentro("p", "spiegazione", TestiLineeEvitate.SPIEGAZIONE)
 }
@@ -195,22 +197,42 @@ private fun sceltaOra(s: StatoTragitti, arrivo: Boolean): HTMLElement {
         campo.type = "datetime-local"
         campo.setAttribute("aria-label", if (arrivo) tx("Arriva entro…") else tx("Parti alle…"))
         campo.value = dataLocale(if (scelta) s.istante else adessoMs())
+        // scrivendo l'ora con la tastiera il campo cambia a ogni cifra: si applica con Invio o uscendo
+        // dal campo; scegliendola dal calendario del browser, dopo un attimo
+        var attesa = 0
+        var cambiato = false
+        var daTastiera = false
+        fun applica() {
+            window.clearTimeout(attesa)
+            if (!cambiato) return
+            cambiato = false
+            val ms = istanteLocale(campo.value) ?: return
+            if (arrivo) StatoWeb.tragitti.arriva(ms) else StatoWeb.tragitti.parti(ms)
+            sveglia.trySend(Unit)
+        }
         campo.addEventListener("change", {
-            val ms = Date.parse(campo.value)
-            if (!ms.isNaN()) {
-                if (arrivo) StatoWeb.tragitti.arriva(ms.toLong()) else StatoWeb.tragitti.parti(ms.toLong())
-                sveglia.trySend(Unit)
-            }
+            cambiato = true
+            window.clearTimeout(attesa)
+            if (!daTastiera) attesa = window.setTimeout({ applica() }, 1500)
+        })
+        campo.addEventListener("pointerdown", { daTastiera = false })
+        campo.addEventListener("blur", { applica() })
+        campo.addEventListener("keydown", { e ->
+            daTastiera = true
+            if (e.asDynamic().key == "Enter") applica()
         })
         alClicSenzaBloccare { runCatching { campo.asDynamic().showPicker() } }
     }
 }
 
-/** "2026-12-01T18:30" nell'ora del browser, per il campo data e ora. */
-private fun dataLocale(ms: Long): String {
-    val d = Date(ms.toDouble())
-    fun due(n: Int) = n.toString().padStart(2, '0')
-    return "${d.getFullYear()}-${due(d.getMonth() + 1)}-${due(d.getDate())}T${due(d.getHours())}:${due(d.getMinutes())}"
+/** "2026-12-01T18:30" nell'ora di Roma (anche da un altro fuso), per il campo data e ora. */
+private fun dataLocale(ms: Long): String = dataEOraARoma(ms)
+
+/** L'istante di "2026-12-01T18:30", ora di Roma; null se non e' una data intera. */
+private fun istanteLocale(testo: String): Long? {
+    val n = testo.split('-', 'T', ':').mapNotNull { it.toIntOrNull() }
+    if (n.size < 5) return null
+    return runCatching { istanteARoma(n[0], n[1], n[2], n[3], n[4]) }.getOrNull()
 }
 
 private fun HTMLElement.alClicSenzaBloccare(azione: () -> Unit) {
@@ -232,9 +254,18 @@ private fun risultatiTragitti(s: StatoTragitti, inCorso: Boolean, aspettoPosizio
     when {
         aspettoPosizione && Posizione.negata ->
             parti += el("p", "nota", tx("Per partire dalla tua posizione serve il permesso: puoi darlo nelle impostazioni del browser."))
+        aspettoPosizione && Posizione.nonTrovata -> parti += notaPosizioneNonTrovata()
         aspettoPosizione -> parti += el("p", "messaggio rientro", tx("Cerco dove sei…"))
         inCorso -> parti += el("p", "messaggio rientro", tx("Calcolo i tragitti…"))
         else -> {
+            s.sciopero?.let { sc ->
+                parti += el("div", "interruzione") {
+                    dentro("div", "testi") {
+                        dentro("strong", testo = "⚠ " + sc.titolo)
+                        if (sc.dettaglio.isNotEmpty()) dentro("span", "sotto", sc.dettaglio)
+                    }
+                }
+            }
             // linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
             s.interruzioni.forEach { i ->
                 parti += el("div", "interruzione") {
@@ -267,10 +298,10 @@ private fun risultatiTragitti(s: StatoTragitti, inCorso: Boolean, aspettoPosizio
                         scelta.dentro("option", testo = s.nomiOrdini[i]) { setAttribute("value", codice) }
                     }
                     scelta.value = s.ordine
-                    scelta.addEventListener("change", {
+                    scelta.allaScelta {
                         StatoWeb.tragitti.ordina(scelta.value)
                         sveglia.trySend(Unit)
-                    })
+                    }
                 }
             }
             s.carte.forEachIndexed { i, carta -> parti += cartaTragitto(carta, "#/tragitto/$i") }

@@ -60,7 +60,12 @@ self.addEventListener("fetch", (evento) => {
     });
     const attesa = setTimeout(usaCopia, PAZIENZA_MS);
     dallaRete
-      .then((r) => { clearTimeout(attesa); if (!fatto) { fatto = true; risolvi(r); } })
+      .then((r) => {
+        clearTimeout(attesa);
+        const usaRete = () => { if (!fatto) { fatto = true; risolvi(r); } };
+        // il server ha un problema (5xx): meglio la copia, se c'e'. Un file che non c'e' piu' (404) resta un 404
+        if (r.status < 500) usaRete(); else usaCopia().then((c) => { if (!c) usaRete(); }, usaRete);
+      })
       .catch(() => {
         clearTimeout(attesa);
         usaCopia().then((r) => { if (!r && !fatto) { fatto = true; risolvi(Response.error()); } });

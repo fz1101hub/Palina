@@ -52,6 +52,9 @@ import it.palinaroma.ui.comeLuogo
 import it.palinaroma.ui.rotta
 import it.palinaroma.ui.SceltaDiscesaSchermo
 import it.palinaroma.avviso.Avvisatore
+import it.palinaroma.sfondo.AvvisiLinee
+import it.palinaroma.dati.PIANO_B
+import it.palinaroma.dati.leggiPianoB
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.posizioneAttuale
 import it.palinaroma.widget.Widget
@@ -119,6 +122,14 @@ class MainActivity : ComponentActivity() {
         Richieste.da(intent, this)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // "Avvisami" chiesto mentre si lasciava l'app: il servizio puo' partire adesso
+        Avvisatore.appInPrimoPiano(applicationContext)
+        // la metro si e' fermata mentre l'app era chiusa? (al massimo ogni cinque minuti)
+        AvvisiLinee.subito(applicationContext)
+    }
+
     override fun onStop() {
         super.onStop()
         // uscendo da Palina i widget prendono i dati piu' recenti
@@ -182,6 +193,19 @@ private fun Navigazione() {
                 tornaAllaHome()
                 apriTragitto()
             }
+            // dalla notifica della metro ferma: il tragitto salvato, gia' senza quella linea
+            cosa.startsWith(PIANO_B) -> {
+                val piano = leggiPianoB(cosa)
+                tornaAllaHome()
+                if (piano != null) {
+                    Archivio.applicaPianoB(piano.evitate)
+                    Archivio.salvati.value.firstOrNull { it.id == piano.tragittoId }?.let {
+                        StatoTragitto.da = it.partenza
+                        StatoTragitto.a = it.arrivo
+                    }
+                }
+                apriTragitto()
+            }
             cosa.startsWith("tragitto:") -> {
                 val salvato = Archivio.salvati.value.firstOrNull { it.id == cosa.removePrefix("tragitto:") }
                 tornaAllaHome()
@@ -193,7 +217,8 @@ private fun Navigazione() {
             }
             cosa.startsWith("fermata:") -> {
                 tornaAllaHome()
-                apriFermata(cosa.removePrefix("fermata:"))
+                // senza la fermata (un collegamento incompleto) resta la Home
+                cosa.removePrefix("fermata:").takeIf { it.isNotBlank() }?.let(apriFermata)
             }
             // "Quanto manca": la fermata e i tempi letti ad alta voce (assistente o scorciatoia)
             cosa.startsWith("voce:") -> {
@@ -213,7 +238,7 @@ private fun Navigazione() {
             }
             cosa.startsWith("linea:") -> {
                 tornaAllaHome()
-                apriLinea(cosa.removePrefix("linea:"), null)
+                cosa.removePrefix("linea:").takeIf { it.isNotBlank() }?.let { apriLinea(it, null) }
             }
             // dal promemoria: "Avvisami" per il prossimo passaggio, con il conto alla rovescia in Home
             cosa.startsWith("avvisami:") -> {

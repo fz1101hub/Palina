@@ -87,6 +87,10 @@ import it.palinaroma.dati.condivisioneVicino
 import it.palinaroma.dati.RiquadroCondivisione
 import it.palinaroma.dati.titoloSciopero
 import it.palinaroma.dati.scioperoInVista
+import it.palinaroma.dati.SchedaAvviso
+import it.palinaroma.dati.chiusureInVista
+import it.palinaroma.dati.PianoB
+import it.palinaroma.dati.pianiBInVista
 import it.palinaroma.dati.Sciopero
 import it.palinaroma.dati.titoloSeiVicino
 import it.palinaroma.dati.avvisoNotte
@@ -252,8 +256,9 @@ private fun rememberVicine(orario: Orario): Triple<StatoVicino, Boolean, () -> U
     }
     // le fermate compaiono con la prima posizione (anche approssimativa) e si
     // aggiornano man mano che arriva una posizione piu' precisa
-    LaunchedEffect(permesso, stato.tentativo, orario) {
-        if (!permesso) return@LaunchedEffect
+    // solo con Palina davanti: in sottofondo (anche con un "Avvisami" in corso) il GPS resta spento
+    val cicloVita = LocalLifecycleOwner.current
+    suspend fun segui() {
         if (stato.fermate.isEmpty()) stato.messaggio = tx("Cerco la tua posizione…")
         stato.affinando = true
         var usataLat = Double.NaN
@@ -282,6 +287,9 @@ private fun rememberVicine(orario: Orario): Triple<StatoVicino, Boolean, () -> U
             stato.affinando = false
         }
         if (usataLat.isNaN()) stato.messaggio = tx("Posizione non disponibile: attiva la localizzazione e riprova.")
+    }
+    LaunchedEffect(permesso, stato.tentativo, orario) {
+        if (permesso) cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) { segui() }
     }
     val chiedi: () -> Unit = { richiesta.launch(PERMESSI_POSIZIONE) }
     return Triple(stato, permesso, chiedi)
@@ -329,6 +337,31 @@ private fun Tabellone(
         }
     }
     val chiaviFissate by Archivio.fissate.collectAsStateWithLifecycle()
+    // la metro (o la ferrovia, o il tram) che ti interessa e' ferma, o una sua stazione e' chiusa
+    val sceltaAvvisi by Archivio.sceltaAvvisi.collectAsStateWithLifecycle()
+    val chiusure by produceState(initialValue = emptyList<SchedaAvviso>(), orario, sceltaAvvisi, preferiti, chiaviFissate) {
+        cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                value = withContext(Dispatchers.IO) { chiusureInVista(orario, Archivio.lineeConAvvisiAdesso().linee, System.currentTimeMillis()) }
+                delay(5 * 60_000L)
+            }
+        }
+    }
+    // la linea ferma e' quella di un tragitto salvato: come andarci lo stesso
+    val pianiB by produceState(initialValue = emptyList<PianoB>(), orario, salvati, chiusure.map { it.id }) {
+        if (salvati.isEmpty()) {
+            value = emptyList()
+            return@produceState
+        }
+        cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                value = withContext(Dispatchers.IO) {
+                    pianiBInVista(orario, salvati, Archivio.partenzeNote(), Archivio.posizioneRicordata(), System.currentTimeMillis())
+                }
+                delay(10 * 60_000L)
+            }
+        }
+    }
     val aggiornamento by Archivio.aggiornamento.collectAsStateWithLifecycle()
     val (vicino, permessoPosizione, chiediPermesso) = rememberVicine(orario)
     // i mezzi in condivisione: per la posizione (a passi di circa 100 m), ogni 2 minuti
@@ -408,6 +441,13 @@ private fun Tabellone(
                 }
             }
         }
+        // la metro di un tragitto salvato e' ferma: subito sotto, come andarci lo stesso
+        items(pianiB, key = { "pianob-" + it.tragitto.id }) { p ->
+            CartaPianoB(p, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                Archivio.applicaPianoB(p.evitate)
+                apriSalvato(p.tragitto.partenza, p.tragitto.arrivo)
+            }
+        }
         if (Archivio.daAggiornare() && aggiornamento !is StatoAggiornamento.InCorso) {
             item {
                 Text(
@@ -431,6 +471,11 @@ private fun Tabellone(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
+        }
+
+        // la metro ferma o una stazione chiusa, sulle linee di cui vuoi gli avvisi
+        if (chiusure.isNotEmpty()) {
+            item(key = "chiusure") { SchedaAvvisiRoma(chiusure, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
         }
 
         // uno sciopero oggi o nei prossimi giorni, con le fasce garantite

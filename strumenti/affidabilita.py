@@ -28,10 +28,11 @@ FEED = "https://romamobilita.it/sites/default/files/rome_rtgtfs_trip_updates_fee
 AGENTE = "PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"
 ROMA = ZoneInfo("Europe/Rome")
 GIORNI_TENUTI = 28
-MINIMO_CORSE = 60
+# corse diverse (non campioni) perche' una linea in una fascia abbia un giudizio
+MINIMO_CORSE = 15
 
 # feste nazionali (piu' i santi Pietro e Paolo, patroni di Roma): si contano come domeniche
-FESTE = {(1, 1), (1, 6), (4, 25), (5, 1), (6, 2), (6, 29), (8, 15), (11, 1), (12, 8), (12, 25), (12, 26)}
+FESTE = {(1, 1), (1, 6), (4, 25), (5, 1), (6, 2), (6, 29), (8, 15), (10, 4), (11, 1), (12, 8), (12, 25), (12, 26)}
 
 
 def pasqua(anno):
@@ -125,7 +126,7 @@ def istante_previsto(secondi, previsto_reale):
 
 
 def campiona(feed, gtfs, adesso):
-    """I ritardi (secondi) di questo momento: [(linea, ritardo)]."""
+    """I ritardi (secondi) di questo momento: [(linea, ritardo, corsa)]."""
     da_cercare = {}
     pronti = []
     for e in feed.entity:
@@ -139,11 +140,14 @@ def campiona(feed, gtfs, adesso):
         if prossima is None:
             continue
         sequenza, fermata, istante, ritardo = prossima
+        # ancora al capolinea: "ritardo 0" prima di partire non dice niente
+        if sequenza is not None and sequenza <= 1 and istante is not None and istante > adesso:
+            continue
         # solo le corse vicine (entro mezz'ora), anche quando il ritardo lo dice il feed: una
         # corsa che parte tra tre ore con "ritardo 0" non e' una corsa in orario
         vicina = istante is None or istante <= adesso + 30 * 60
         if ritardo is not None and vicina:
-            pronti.append((linea, ritardo))
+            pronti.append((linea, ritardo, tu.trip.trip_id))
         elif ritardo is None and istante is not None and vicina:
             da_cercare[tu.trip.trip_id] = (linea, sequenza, fermata, istante)
     dal_feed = len(pronti)
@@ -159,10 +163,10 @@ def campiona(feed, gtfs, adesso):
                 if secondi is None:
                     continue
                 per_fermata += 1
-            pronti.append((linea, round(istante - istante_previsto(secondi, istante))))
+            pronti.append((linea, round(istante - istante_previsto(secondi, istante)), corsa))
     # un ritardo di piu' di un'ora (o un anticipo di oltre 15 minuti) e' quasi sempre un errore del feed
-    buoni = [(l, r) for l, r in pronti if -900 <= r <= 3600]
-    ritardi = sorted(r for _, r in buoni)
+    buoni = [p for p in pronti if -900 <= p[1] <= 3600]
+    ritardi = sorted(p[1] for p in buoni)
     if ritardi:
         q = lambda x: ritardi[min(len(ritardi) - 1, int(x * len(ritardi)))]
         print("ritardi: %d dal feed, %d per sequenza, %d per fermata, %d scartati; 10%%=%ds mediana=%ds 90%%=%ds"
@@ -170,22 +174,56 @@ def campiona(feed, gtfs, adesso):
     return buoni
 
 
+def somma(conti, ritardo, segno):
+    """Aggiunge (o toglie) una corsa: quante, secondi di ritardo, in orario, oltre 5 minuti."""
+    conti[0] += segno
+    conti[1] += segno * ritardo
+    conti[2] += segno if -60 <= ritardo <= 300 else 0
+    conti[3] += segno if ritardo > 300 else 0
+
+
+def a_corse(stato):
+    """Gli stati fino al 24 dicembre 2026 contavano i campioni (circa 5 per corsa): si riportano a corse."""
+    if stato.get("v", 1) >= 2:
+        return
+    for linee in stato.get("giorni", {}).values():
+        for fasce in linee.values():
+            for conti in fasce.values():
+                n = conti[0]
+                if n > 0:
+                    corse = -(-n // 5)
+                    conti[:] = [corse] + [round(x * corse / n) for x in conti[1:]]
+    stato["v"] = 2
+
+
 def aggiungi(stato, adesso, campioni):
+    a_corse(stato)
     quando = dt.datetime.fromtimestamp(adesso, ROMA)
     # dopo l'una di notte la corsa e' ancora del giorno prima
     giorno = (quando - dt.timedelta(hours=1)).date() if quando.hour < 1 else quando.date()
     chiave_fascia = tipo_giorno(giorno) + fascia(quando)
     oggi = stato.setdefault("giorni", {}).setdefault(giorno.isoformat(), {})
-    for linea, ritardo in campioni:
+    # ogni corsa si conta una volta per fascia, con l'ultimo ritardo visto: i campioni sono ogni 8
+    # minuti, e una corsa lunga (o in ritardo, che resta in strada di piu') peserebbe piu' delle altre
+    viste = {g: v for g, v in stato.get("viste", {}).items() if g == giorno.isoformat()}
+    gia = viste.setdefault(giorno.isoformat(), {}).setdefault(chiave_fascia, {})
+    contate = 0
+    for linea, ritardo, corsa in campioni:
         conti = oggi.setdefault(linea, {}).setdefault(chiave_fascia, [0, 0, 0, 0])
-        conti[0] += 1
-        conti[1] += ritardo
-        conti[2] += 1 if -60 <= ritardo <= 300 else 0
-        conti[3] += 1 if ritardo > 300 else 0
+        prima = gia.get(corsa) if corsa else None
+        if prima is not None:
+            somma(conti, prima, -1)
+        else:
+            contate += 1
+        somma(conti, ritardo, 1)
+        if corsa:
+            gia[corsa] = ritardo
+    stato["viste"] = viste
     # GIORNI_TENUTI giorni compreso oggi (quattro settimane: ogni giorno della settimana pesa uguale)
     limite = (quando.date() - dt.timedelta(days=GIORNI_TENUTI - 1)).isoformat()
     for vecchio in [g for g in stato["giorni"] if g < limite]:
         del stato["giorni"][vecchio]
+    return contate
 
 
 def riassunto(stato, adesso):
@@ -219,7 +257,7 @@ def main():
     adesso = time.time()
     feed = leggi_feed(origine)
     campioni = campiona(feed, gtfs if gtfs and gtfs != "-" else None, adesso)
-    aggiungi(stato, adesso, campioni)
+    contate = aggiungi(stato, adesso, campioni)
     # scritti a parte e poi sostituiti: un errore a meta' non lascia un file rovinato
     with gzip.open(percorso_stato + ".nuovo", "wt") as f:
         json.dump(stato, f, separators=(",", ":"))
@@ -228,7 +266,7 @@ def main():
     with open(uscita + ".nuovo", "w") as f:
         json.dump(r, f, separators=(",", ":"))
     os.replace(uscita + ".nuovo", uscita)
-    print("affidabilita': %d campioni ora, %d linee con abbastanza corse, %d giorni" % (len(campioni), len(r["linee"]), r["giorni"]))
+    print("affidabilita': %d campioni ora, %d corse nuove, %d linee con abbastanza corse, %d giorni" % (len(campioni), contate, len(r["linee"]), r["giorni"]))
 
 
 if __name__ == "__main__":

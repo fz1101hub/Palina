@@ -20,14 +20,16 @@
 
 <section id="it" lang="it">
 <h1>Privacy</h1>
-<p class="lingue">Palina Roma · app per Android, Wear OS, iPhone, Apple Watch e sito web · aggiornata il 1° dicembre 2026</p>
+<p class="lingue">Palina Roma · app per Android, Wear OS, iPhone, Apple Watch e sito web · aggiornata il 24 dicembre 2026</p>
 
 <p>Palina Roma non ha account, pubblicità né strumenti di statistica, e non vende né cede dati. Lo sviluppatore non riceve nessun dato personale: quello che usi resta sul tuo dispositivo, salvo quanto serve per chiedere i tempi alle fonti qui sotto.</p>
 
 <h2>Cosa resta sul dispositivo</h2>
 <ul>
   <li>Fermate preferite, nomi che dai alle fermate, linee fissate, tragitti salvati, luoghi recenti, promemoria e impostazioni.</li>
-  <li>Le fermate che apri e quando (le ultime 4 settimane), per proporti «Di solito a quest'ora». Non lasciano mai il dispositivo.</li>
+  <li>Le fermate che apri e quando (le ultime 4 settimane), per proporti «Di solito a quest'ora». Non vengono mandate a nessuno e non si sincronizzano; su Android restano fuori anche dal backup, su iPhone entrano nel backup del telefono come le altre impostazioni dell'app.</li>
+  <li>Le linee che apri, segui o scegli in un tragitto e quando (le ultime 4 settimane), per avvisarti di chiusure e deviazioni su quelle che usi spesso. Come sopra: non vengono mandate a nessuno e non si sincronizzano. Le notizie si scaricano tutte insieme, uguali per tutti: a Roma Mobilità non arriva quali linee ti interessano.</li>
+  <li>L'ultima posizione, per i widget e l'orologio quando l'app è chiusa: dopo 6 ore non si usa più. Come sopra, su Android è fuori dal backup.</li>
   <li>Tra telefono e orologio (Wear OS, Apple Watch) passano le preferite e i dati per mostrarle, con la sincronizzazione del sistema (Google per Wear OS, Apple per Apple Watch).</li>
 </ul>
 
@@ -39,20 +41,21 @@
   <li><b>Google Drive</b>, se lo colleghi: i dati vanno in una cartella «Palina» del tuo Drive, un file per dispositivo con il suo nome (per esempio «Pixel 7»). Palina chiede solo il permesso «drive.file»: vede soltanto i file che crea lei, non il resto del tuo Drive né il tuo indirizzo e-mail. Puoi scollegare quando vuoi e cancellare la cartella dal Drive.</li>
   <li><b>iCloud</b> (iPhone e iPad, quando disponibile): gli stessi dati nello spazio chiave-valore di iCloud del tuo Apple ID.</li>
 </ul>
-<p>Le abitudini («Di solito a quest'ora»), la posizione e le impostazioni di aspetto e lingua non vengono sincronizzate.</p>
+<p>Le abitudini («Di solito a quest'ora» e le linee che usi spesso), le scelte sugli avvisi, la posizione e le impostazioni di aspetto e lingua non vengono sincronizzate.</p>
 
 <h2>Errori</h2>
 <p>Se l'app si chiude per un errore, il resoconto (l'errore, la versione di Palina, il sistema e il modello del telefono) resta sul dispositivo. Alla riapertura puoi mandarlo aprendo una segnalazione su GitHub, che è pubblica, o con la condivisione del telefono, oppure cancellarlo. Non parte nulla da solo.</p>
 
 <h2>Posizione</h2>
-<p>Se la permetti, la posizione serve a mostrarti le fermate vicine e la distanza dalle preferite: questo calcolo avviene sul dispositivo. Quando cerchi un tragitto partendo da «La mia posizione», o cerchi un indirizzo, le coordinate (o il testo cercato) vengono mandate a Transitous per calcolare il percorso. La posizione non viene salvata.</p>
+<p>Se la permetti, la posizione serve a mostrarti le fermate vicine e la distanza dalle preferite: questo calcolo avviene sul dispositivo. Quando cerchi un tragitto partendo da «La mia posizione» le coordinate vengono mandate a Transitous per calcolare il percorso; per i tragitti salvati succede da solo, con i loro luoghi o con l'ultima posizione: per tenere aggiornate le partenze e, se la loro metro si ferma e hai acceso gli avvisi, per cercare il «piano B» anche ad app chiusa. Quando cerchi un indirizzo gli arrivano il testo cercato e la zona in cui ti trovi, arrotondata a circa un chilometro. Per i monopattini e le bici vicini si scarica l'elenco di quelli di tutta la città: agli operatori la tua posizione non arriva. Solo l'ultima posizione resta sul dispositivo, per i widget e l'orologio (vedi sopra).</p>
 
 <h2>Le fonti dei dati</h2>
 <p>Per i tempi d'attesa, i tragitti e gli avvisi l'app chiede i dati a queste fonti, che come ogni sito ricevono l'indirizzo IP del dispositivo e il nome dell'app:</p>
 <ul>
-  <li>Roma Mobilità (tempo reale, posizione dei mezzi, avvisi);</li>
+  <li>Roma Mobilità (tempo reale, posizione dei mezzi, avvisi e notizie su metro, ferrovie e scioperi; se le notifiche degli avvisi sono accese, anche ad app chiusa, al massimo ogni quarto d'ora);</li>
   <li>Transitous (tempi, tragitti, ricerca di indirizzi);</li>
   <li>Cotral e BusOne (bus regionali), ASTRAL (treni Roma–Lido, Roma Nord, Termini–Centocelle);</li>
+  <li>OpenStreetMap (le mappe di linee e tragitti, su Android e sul sito; su iPhone sono le Mappe di Apple);</li>
   <li>gli operatori di monopattini e bici in condivisione (dati aperti GBFS);</li>
   <li>ATAC (stato di ascensori, scale mobili e accessi delle stazioni della metro, quando apri una stazione);</li>
   <li>GitHub (aggiornamenti dell'orario, dati sul ritardo tipico delle linee e, una volta al giorno, se c'è una nuova versione).</li>
@@ -73,14 +76,15 @@
 
 <section id="en" lang="en">
 <h1>Privacy</h1>
-<p class="lingue">Palina Roma · apps for Android, Wear OS, iPhone, Apple Watch and the website · updated 1 December 2026</p>
+<p class="lingue">Palina Roma · apps for Android, Wear OS, iPhone, Apple Watch and the website · updated 24 December 2026</p>
 
 <p>Palina Roma has no accounts, ads or analytics, and does not sell or share data. The developer receives no personal data: what you use stays on your device, except what is needed to ask the sources below for arrival times.</p>
 
 <h2>What stays on your device</h2>
 <ul>
   <li>Favourite stops, names you give them, pinned lines, saved journeys, recent places, reminders and settings.</li>
-  <li>Which stops you open and when (the last 4 weeks), to suggest “Usually at this time”. This never leaves the device.</li>
+  <li>Which stops you open and when (the last 4 weeks), to suggest “Usually at this time”. It is never sent to anyone or synced; on Android it is also left out of the phone backup, on iPhone it is part of the phone backup like the app's other settings.</li>
+  <li>Your last location, for widgets and the watch when the app is closed: after 6 hours it is no longer used. As above, on Android it is left out of the backup.</li>
   <li>Between phone and watch (Wear OS, Apple Watch) your favourites and the data to show them are exchanged through the system's own sync (Google for Wear OS, Apple for Apple Watch).</li>
 </ul>
 
@@ -98,7 +102,7 @@
 <p>If the app closes because of an error, the report (the error, the Palina version, the system and the phone model) stays on the device. When you reopen the app you can send it by opening a GitHub issue, which is public, or with your phone's share sheet, or delete it. Nothing is sent automatically.</p>
 
 <h2>Location</h2>
-<p>If you allow it, your location is used to show nearby stops and the distance to your favourites, computed on the device. When you plan a journey from “My location”, or search for an address, the coordinates (or the search text) are sent to Transitous to calculate the route. Your location is not stored.</p>
+<p>If you allow it, your location is used to show nearby stops and the distance to your favourites, computed on the device. When you plan a journey from “My location” the coordinates are sent to Transitous to calculate the route; for saved journeys this happens by itself, with their places or your last location: to keep departures up to date and, if their metro stops and alerts are on, to look for “plan B” even with the app closed. When you search for an address it receives the search text and the area you are in, rounded to about one kilometre. For scooters and bikes nearby the list of those in the whole city is downloaded: the operators do not receive your location. Only your last location stays on the device, for widgets and the watch (see above).</p>
 
 <h2>Data sources</h2>
 <p>For arrival times, journeys and service alerts the app requests data from these sources, which, like any website, receive your device's IP address and the app name:</p>
@@ -106,6 +110,7 @@
   <li>Roma Mobilità (real time, vehicle positions, alerts);</li>
   <li>Transitous (times, journeys, address search);</li>
   <li>Cotral and BusOne (regional buses), ASTRAL (Roma–Lido, Roma Nord, Termini–Centocelle trains);</li>
+  <li>OpenStreetMap (maps of lines and journeys, on Android and the website; on iPhone they are Apple Maps);</li>
   <li>shared scooter and bike operators (open GBFS data);</li>
   <li>ATAC (status of lifts, escalators and entrances of metro stations, when you open a station);</li>
   <li>GitHub (timetable updates, typical-delay data and, once a day, whether there is a new version).</li>

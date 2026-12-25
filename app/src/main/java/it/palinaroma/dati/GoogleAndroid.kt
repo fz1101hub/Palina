@@ -8,8 +8,11 @@ import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.AuthorizationResult
 import com.google.android.gms.auth.api.identity.ClearTokenRequest
 import com.google.android.gms.auth.api.identity.Identity
+import com.google.android.gms.common.api.ApiException
+import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.api.Scope
 import it.palinaroma.BuildConfig
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
 
 /*
@@ -37,14 +40,25 @@ object GoogleAndroid {
         if (!si) token = null
     }
 
+    /** Senza rete (o i servizi Google non rispondono): non e' il permesso che manca. */
+    private fun soloRete(e: Exception): Boolean = e is java.io.IOException ||
+        (e is ApiException && e.statusCode in setOf(
+            CommonStatusCodes.NETWORK_ERROR, CommonStatusCodes.TIMEOUT, CommonStatusCodes.INTERNAL_ERROR,
+            CommonStatusCodes.INTERRUPTED, CommonStatusCodes.CONNECTION_SUSPENDED_DURING_CALL,
+        ))
+
     /** Il permesso senza chiedere nulla: null se serve la conferma dell'utente. */
     suspend fun token(context: Context): String? {
         if (!collegato(context)) return null
         token?.takeIf { System.currentTimeMillis() < scadenzaMs }?.let { return it }
         val r = try {
             Identity.getAuthorizationClient(context).authorize(richiesta).await()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w("Google", "permesso", e)
+            // il giro dice "Google Drive non risponde" e riprova da solo
+            if (soloRete(e)) throw java.io.IOException("Google", e)
             return null
         }
         if (r.hasResolution()) return null
@@ -64,6 +78,8 @@ object GoogleAndroid {
     suspend fun chiedi(context: Context): Pair<String?, PendingIntent?> {
         val r = try {
             Identity.getAuthorizationClient(context).authorize(richiesta).await()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w("Google", "permesso", e)
             return null to null

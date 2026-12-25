@@ -7,6 +7,7 @@ import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.oraARoma
 import it.palinaroma.dati.titoloAbituale
 import it.palinaroma.dati.titoloSeiVicino
+import it.palinaroma.dati.titoloLinea
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
 import kotlinx.browser.window
@@ -40,6 +41,10 @@ object Posizione {
     var attiva = false
         private set
 
+    /** Il browser non riesce a trovarla (GPS spento, tempo scaduto) e non ce n'e' una di prima. */
+    var nonTrovata = false
+        private set
+
     private var osservazione: Int? = null
 
     /** Spegne il GPS (fuori dalla Home); [avvia] lo riaccende. */
@@ -48,6 +53,14 @@ object Posizione {
         runCatching { window.navigator.asDynamic().geolocation.clearWatch(id) }
         osservazione = null
         attiva = false
+        nonTrovata = false
+    }
+
+    /** "Riprova" dopo che non si e' trovata. */
+    fun riprova() {
+        ferma()
+        avvia()
+        sveglia.trySend(Unit)
     }
 
     fun avvia() {
@@ -68,6 +81,7 @@ object Posizione {
                 lat = nuovaLat
                 lon = nuovaLon
                 negata = false
+                nonTrovata = false
                 Memoria.posizioneConcessa = true
                 // si ricalcolano le vicine solo se ti sei spostato di qualche decina di metri
                 if (primaLat == null || primaLon == null ||
@@ -81,6 +95,9 @@ object Posizione {
                     negata = true
                     attiva = false
                     Memoria.posizioneConcessa = false
+                } else if (lat == null) {
+                    // 2: posizione non disponibile, 3: tempo scaduto
+                    nonTrovata = true
                 }
                 sveglia.trySend(Unit)
             },
@@ -102,8 +119,8 @@ fun mostraHome() {
     }
     val campo = el("input") as HTMLInputElement
     campo.type = "search"
-    campo.placeholder = tx("Cerca una fermata o un codice")
-    campo.setAttribute("aria-label", tx("Cerca una fermata o un codice"))
+    campo.placeholder = tx("Fermata, palina, linea o luogo")
+    campo.setAttribute("aria-label", tx("Fermata, palina, linea o luogo"))
     campo.setAttribute("enterkeyhint", "search")
     campo.setAttribute("autocomplete", "off")
     campo.value = testoCercato
@@ -125,6 +142,7 @@ fun mostraHome() {
         val testo = testoCercato.trim()
         if (testo.isNotEmpty()) {
             val trovate = home.cerca(testo)
+            val linee = home.cercaLinee(testo)
             contenuto.aggiorna(
                 el("div") {
                     // come sulle app: cercare un luogo per arrivarci
@@ -134,6 +152,19 @@ fun mostraHome() {
                             dentro("span", "nome", tx("Come arrivo a «{0}»", testo))
                             dentro("span", "sotto", tx("cerca anche tra indirizzi e luoghi"))
                         }
+                    }
+                    if (linee.isNotEmpty()) {
+                        appendChild(sezione(tx("Linee")))
+                        dentro("div", "linee-trovate") {
+                            linee.forEach { l ->
+                                dentro("a") {
+                                    setAttribute("href", indirizzoLinea(l.lineaId, 0))
+                                    setAttribute("aria-label", titoloLinea(l.lineaId, l.nome))
+                                    appendChild(bollino(l.nome, l.colore))
+                                }
+                            }
+                        }
+                        appendChild(sezione(tx("Fermate")))
                     }
                     dentro("div") {
                         setAttribute("role", "list")
@@ -190,6 +221,12 @@ fun mostraHome() {
     }
 }
 
+/** "Posizione non disponibile..." con "Riprova": in Home e nei tragitti. */
+fun notaPosizioneNonTrovata(): HTMLElement = el("div", "nota") {
+    dentro("p", testo = tx("Posizione non disponibile: attiva la localizzazione e riprova."))
+    dentro("button", "pulsante", tx("Riprova")) { setAttribute("type", "button") }.alClic { Posizione.riprova() }
+}
+
 /** La Home sotto la ricerca: preferite, fermate vicine, suggerimenti. */
 private fun pagina(stato: StatoHome?, vicine: List<VoceFermata>): List<HTMLElement> {
     val parti = ArrayList<HTMLElement>()
@@ -228,6 +265,7 @@ private fun pagina(stato: StatoHome?, vicine: List<VoceFermata>): List<HTMLEleme
                 },
             )
         }
+        Posizione.lat == null && Posizione.nonTrovata -> parti += notaPosizioneNonTrovata()
         Posizione.lat == null -> parti += el("p", "messaggio rientro", tx("Cerco dove sei…"))
         vicine.isEmpty() -> parti += el("p", "messaggio rientro", tx("Nessuna fermata entro 700 metri."))
     }

@@ -34,12 +34,13 @@ class MotorePerWatch(private val orario: Orario) {
         richiesta: String,
         nomi: Map<String, String>,
         abitudini: String?,
+        conAvvisi: Set<String>,
     ): String = withContext(Dispatchers.Main) {
         val seguite = RichiestaOrologio.leggi(richiesta.encodeToByteArray())
         val posizione = if (conPosizione) Punto(lat, lon) else null
         CodificaOrologio.scrivi(
             calcolaTabelloneOrologio(
-                orario, preferiti, fissate, posizione, adessoMs(), seguite, nomi = nomi, abitudini = CodificaAbitudini.leggi(abitudini),
+                orario, preferiti, fissate, posizione, adessoMs(), seguite, nomi = nomi, abitudini = CodificaAbitudini.leggi(abitudini), conAvvisi = conAvvisi,
             ),
         )
     }
@@ -47,8 +48,8 @@ class MotorePerWatch(private val orario: Orario) {
     /** Le partenze dal capolinea chieste dall'orologio ([richiesta] in JSON). */
     suspend fun partenze(richiesta: String): String = withContext(Dispatchers.Main) {
         val r = RichiestaPartenze.leggi(richiesta)
-            ?: return@withContext CodificaPartenze.scrivi(PartenzeOrologio("", adessoMs(), schedaConMessaggio(tx("Richiesta non valida."))))
-        CodificaPartenze.scrivi(calcolaPartenzeOrologio(orario, r))
+            ?: return@withContext CodificaPartenzeOrologio.scrivi(PartenzeOrologio("", adessoMs(), schedaConMessaggio(tx("Richiesta non valida."))))
+        CodificaPartenzeOrologio.scrivi(calcolaPartenzeOrologio(orario, r))
     }
 
     /** Le fermate di un treno chiesto dall'orologio ([treno] in JSON). */
@@ -101,6 +102,9 @@ data class StatoWatch(
 class MotoreWatch {
     private var tabellone: TabelloneOrologio? = null
 
+    /** Quando l'iPhone ha risposto l'ultima volta (anche senza tempi nuovi, perche' era lui senza rete). */
+    private var sentitoMs = 0L
+
     internal fun tabelloneAttuale(): TabelloneOrologio? = tabellone
 
     /** Il tabellone ricevuto in JSON: vero se e' piu' nuovo di quello che c'era. */
@@ -108,6 +112,9 @@ class MotoreWatch {
         val nuovo = CodificaOrologio.leggi(json) ?: return false
         val attuale = tabellone
         if (attuale != null && attuale.creato > nuovo.creato) return false
+        // l'iPhone era senza rete: meglio i tempi di poco fa (con la loro eta') che niente
+        if (nuovo.creato > adessoMs() - 60_000) sentitoMs = nuovo.creato
+        if (tabelloneDaTenere(attuale, nuovo, adessoMs()) !== nuovo) return false
         tabellone = nuovo
         return true
     }
@@ -125,7 +132,7 @@ class MotoreWatch {
         TrenoOrologio.leggi(treno)?.let { statoCorsa(corsaDiEsempio(it, adessoMs() / 1000), adessoMs()) }
 
     /** Le partenze dal capolinea ricevute dall'iPhone (JSON), pronte da disegnare. */
-    fun partenze(json: String): SchedaPartenze? = CodificaPartenze.leggi(json)?.scheda
+    fun partenze(json: String): SchedaPartenze? = CodificaPartenzeOrologio.leggi(json)?.scheda
 
     /** Le partenze di esempio, per le prove sul simulatore. */
     fun esempioPartenze(richiesta: String): SchedaPartenze? =
@@ -169,7 +176,7 @@ class MotoreWatch {
             fermate = fermate,
             nota = t.nota,
             aggiornato = tx("aggiornato {0}", testoAggiornato(t.creato, adessoMs)),
-            vecchio = adessoMs - t.creato > 60_000,
+            vecchio = adessoMs - maxOf(t.creato, sentitoMs) > 60_000,
         )
     }
 }

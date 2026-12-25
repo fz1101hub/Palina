@@ -30,7 +30,7 @@ private val STAZIONI_FL: Map<String, List<String>> = mapOf(
     ),
     "FL2" to listOf(
         "prenestina", "serenissima", "palmiro togliatti", "tor sapienza", "la rustica", "ponte di nona", "lunghezza",
-        "tivoli terme", "guidonia", "marcellina", "tivoli", "mandela", "avezzano", "sulmona", "pescara",
+        "tivoli terme", "guidonia", "marcellina", "tivoli", "mandela",
     ),
     "FL3" to listOf(
         "quattro venti", "vigna clara", "valle aurelia", "balduina", "appiano", "monte mario", "gemelli", "s filippo neri", "ottavia",
@@ -43,7 +43,7 @@ private val STAZIONI_FL: Map<String, List<String>> = mapOf(
     ),
     "FL5" to listOf(
         "aurelia", "maccarese", "torre in pietra", "palidoro", "marina di cerveteri", "ladispoli", "s severa",
-        "s marinella", "civitavecchia", "tarquinia", "grosseto",
+        "s marinella", "civitavecchia",
     ),
     "FL6" to listOf(
         "tor vergata", "colle mattia", "colonna", "zagarolo", "labico", "valmontone", "colleferro", "anagni", "sgurgola",
@@ -56,19 +56,34 @@ private val STAZIONI_FL: Map<String, List<String>> = mapOf(
     "FL8" to listOf("aprilia", "campo di carne", "padiglione", "lavinio", "villa claudia", "marechiaro", "anzio", "nettuno"),
 )
 
+/**
+ * Le citta' dove arrivano i regionali che fanno un pezzo della strada di una FL (Roma-Firenze
+ * e Roma-Ancona passano da Orte, Roma-Pisa da Civitavecchia): quei treni non sono una FL.
+ */
+private val FUORI_DALLE_FL = listOf(
+    "firenze", "arezzo", "chiusi", "orvieto", "terontola", "perugia", "assisi", "foligno", "spoleto", "terni", "fabriano",
+    "falconara", "ancona", "pisa", "livorno", "grosseto", "orbetello", "montalto", "tarquinia", "napoli", "aversa", "caserta",
+    "benevento", "isernia", "boiano", "campobasso", "avezzano", "sulmona", "chieti", "pescara",
+)
+
+/** Le FL che non passano da Roma Termini (li' ci sono altri regionali per Orte e Viterbo). */
+private val NON_A_TERMINI = setOf("FL1", "FL3")
+
 private val FIRME_FL: List<Pair<String, String>> = STAZIONI_FL.flatMap { (fl, nomi) -> nomi.map { " $it " to fl } }
 
 /** La FL dei nomi di stazione [stazioni], se ce n'e' una sola possibile; null se non si capisce. */
 fun lineaFL(stazioni: Collection<String>): String? {
     val voti = HashMap<String, Int>()
-    for (nome in stazioni) {
-        val n = " " + normalizza(nome) + " "
+    val nomi = stazioni.map { " " + normalizza(it) + " " }
+    if (nomi.any { n -> FUORI_DALLE_FL.any { n.contains(" $it ") } }) return null
+    for (n in nomi) {
         // il nome piu' lungo che c'e': "Valle Aurelia" e' la FL3, non "Aurelia" della FL5
         val trovate = FIRME_FL.filter { (firma, _) -> n.contains(firma) }
         val lunghezza = trovate.maxOfOrNull { it.first.length } ?: continue
         trovate.filter { it.first.length == lunghezza }.map { it.second }.distinct().forEach { voti[it] = (voti[it] ?: 0) + 1 }
     }
     val migliore = voti.maxByOrNull { it.value } ?: return null
+    if (migliore.key in NON_A_TERMINI && nomi.any { it.contains(" roma termini ") }) return null
     return migliore.key.takeIf { voti.count { it.value == migliore.value } == 1 }
 }
 
@@ -83,8 +98,8 @@ fun regionaleTrenitalia(t: Tratto): Boolean =
 /** Le stazioni di un pezzo in treno che dicono la FL: dove si sale, dove si scende, quelle in mezzo e la destinazione. */
 private fun stazioniDel(t: Tratto): List<String> = listOf(t.da.nome, t.a.nome, t.direzione) + t.intermedie.map { it.nome }
 
-/** La FL dei treni gia' capita, per corsa (non cambia: si chiede a Transitous una volta). */
-private val flDelleCorse = HashMap<String, String?>()
+/** La FL dei treni gia' capita, per corsa ("" se non e' una FL): non cambia, si chiede a Transitous una volta. */
+private val flDelleCorse = MappaCondivisa<String, String>()
 
 /**
  * I tragitti con il nome della FL al posto della categoria dei regionali ("FL1" invece
@@ -94,7 +109,7 @@ private val flDelleCorse = HashMap<String, String?>()
 suspend fun conLineeFL(tragitti: List<Tragitto>, chiedi: Int = 4): List<Tragitto> {
     val treni = tragitti.flatMap { t -> t.tratti.filter { regionaleTrenitalia(it) } }
     if (treni.isEmpty()) return tragitti
-    val daChiedere = treni.filter { lineaFL(stazioniDel(it)) == null && it.corsaId.isNotEmpty() && it.corsaId !in flDelleCorse }
+    val daChiedere = treni.filter { lineaFL(stazioniDel(it)) == null && it.corsaId.isNotEmpty() && flDelleCorse[it.corsaId] == null }
         .map { it.corsaId }.distinct().take(chiedi)
     if (daChiedere.isNotEmpty()) {
         val trovate = coroutineScope {
@@ -110,7 +125,7 @@ suspend fun conLineeFL(tragitti: List<Tragitto>, chiedi: Int = 4): List<Tragitto
                 }
             }.awaitAll().filterNotNull()
         }
-        trovate.forEach { (id, fl) -> flDelleCorse[id] = fl }
+        trovate.forEach { (id, fl) -> flDelleCorse[id] = fl.orEmpty() }
     }
     return tragitti.map { t ->
         if (t.tratti.none { regionaleTrenitalia(it) }) {
@@ -121,7 +136,7 @@ suspend fun conLineeFL(tragitti: List<Tragitto>, chiedi: Int = 4): List<Tragitto
                     if (!regionaleTrenitalia(tr)) {
                         tr
                     } else {
-                        (lineaFL(stazioniDel(tr)) ?: flDelleCorse[tr.corsaId])?.let { tr.copy(linea = it) } ?: tr
+                        (lineaFL(stazioniDel(tr)) ?: flDelleCorse[tr.corsaId]?.ifEmpty { null })?.let { tr.copy(linea = it) } ?: tr
                     }
                 },
             )

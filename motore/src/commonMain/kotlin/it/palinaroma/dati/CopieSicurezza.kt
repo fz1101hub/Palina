@@ -58,4 +58,4 @@ fun riassuntoDati(v: VistaUtente): String = listOfNotNull(
  * cosi' il ripristino arriva anche agli altri dispositivi.
  */
 fun ripristina(attuali: DatiUtente, copia: DatiUtente, adessoMs: Long, dispositivo: String): DatiUtente =
-    conVista(attuali, vista(copia), adessoMs, dispositivo)
+    conVista(attuali, vista(copia), adessoMs, dispositivo, rifaiLuoghi = true)

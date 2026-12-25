@@ -330,6 +330,8 @@ class FeedTempoRealeTest {
         val uniti = uniscPassaggi(emptyList(), programmati, nelFeed = setOf("X1"))
         assertEquals(listOf("20261109_08:10_it-Lazio-Rome_X2"), uniti.map { it.passaggio.corsaId })
         assertTrue("T714A" in corseDelFeed(FeedTempoReale.corse(corse), "70243"))
-        assertTrue(corseDelFeed(FeedTempoReale.corse(corse), "99999").isEmpty())
+        // a una fermata qualunque valgono solo le corse cancellate per intero
+        val lette = FeedTempoReale.corse(corse)
+        assertEquals(lette.filter { it.cancellata }.map { it.corsaId }.toSet(), corseDelFeed(lette, "99999"))
     }
 }

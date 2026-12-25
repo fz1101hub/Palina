@@ -6,6 +6,9 @@
     <exclude domain="file" path="orario-nuovo.db" />
     <exclude domain="file" path="reti.db" />
     <exclude domain="sharedpref" path="osmdroid.xml" />
+    <!-- posizione, fermate aperte e dati dei widget non lasciano il telefono -->
+    <exclude domain="sharedpref" path="solo_qui.xml" />
+    <exclude domain="sharedpref" path="sfondo.xml" />
     <!-- il telefono ripristinato e' un altro dispositivo per la sincronizzazione -->
     <exclude domain="sharedpref" path="dispositivo.xml" />
     <exclude domain="sharedpref" path="google.xml" />

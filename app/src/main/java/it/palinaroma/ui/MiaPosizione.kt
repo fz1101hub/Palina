@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -57,8 +58,10 @@ import org.osmdroid.views.overlay.Polygon
 /** Il blu del segnalino "sei qui", diverso dai colori di vetture e fermate. */
 val BluPosizione = Color(0xFF1A73E8)
 
-/** Lo stesso blu, piu' scuro: per i testi piccoli, che cosi' si leggono bene sul fondo chiaro. */
-val BluPosizioneTesto = Color(0xFF1558B0)
+/** Lo stesso blu per i testi piccoli: piu' scuro sul fondo chiaro, piu' chiaro su quello scuro (si leggono bene su tutti e due). */
+val BluPosizioneTesto: Color
+    @Composable @ReadOnlyComposable
+    get() = if (LocalTavolozza.current.scuro) Color(0xFF8AB4F8) else Color(0xFF1558B0)
 
 val PERMESSI_POSIZIONE = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
 

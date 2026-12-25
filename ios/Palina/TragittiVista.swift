@@ -14,17 +14,23 @@ final class Tragitti: ObservableObject {
     private var orario: Orario?
     private let memoria = UserDefaults.standard
 
-    init() {
-        // senza gradini resta scelto, come su Android
-        OpzioniTragitti.shared.senzaGradini = memoria.bool(forKey: "tragitti_senza_gradini")
-    }
-
     /** "Evita una linea" o una fermata (o "Usa di nuovo" se e' gia' evitata): vale 24 ore, solo su questo iPhone. */
     func evita(_ linea: LineaEvitata) {
         guard let motore else { return }
         motore.evita(linea: linea)
         memoria.set(motore.testoLineeEvitate(), forKey: "tragitti_linee_evitate")
+        // i widget dei tragitti salvati si rifanno senza (o di nuovo con) quella linea
+        DatiWidgetIphone.condiviso.chiedi(forza: true)
         aggiorna()
+    }
+
+    /** Il piano B di un tragitto salvato: lo sceglie, senza la linea ferma (che torna da sola dopo tre ore). */
+    func pianoB(_ t: TragittoSalvato, evitate: [LineaEvitata]) {
+        guard let motore else { return }
+        motore.applicaPianoB(evitate: evitate)
+        memoria.set(motore.testoLineeEvitate(), forKey: "tragitti_linee_evitate")
+        DatiWidgetIphone.condiviso.chiedi(forza: true)
+        scegliSalvato(t)
     }
 
     /** Senza gradini: percorsi e mezzi per sedia a rotelle (o passeggino); si salva. */
@@ -40,9 +46,8 @@ final class Tragitti: ObservableObject {
     func prepara(orario: Orario) {
         guard self.orario !== orario else { return }
         self.orario = orario
-        motore = MotoreTragitti(orario: orario)
-        // le linee evitate nelle ultime 24 ore
-        motore?.impostaLineeEvitate(testo: memoria.string(forKey: "tragitti_linee_evitate"))
+        // un orario scaricato con Palina aperta: partenza, arrivo e risultati restano
+        if let motore { motore.cambiaOrario(nuovo: orario) } else { motore = MotoreTragitti(orario: orario) }
         aggiorna()
     }
 
@@ -70,16 +75,27 @@ final class Tragitti: ObservableObject {
 
     /** Cerca se e' cambiato qualcosa o se i risultati hanno piu' di due minuti. */
     func cercaSeServe(posizione: Posizione) async {
-        guard let motore, motore.serveRicerca() else { return }
+        guard let motore, motore.serveRicerca(posizioneNota: posizione.lat != nil) else {
+            // (cambiata la partenza mentre si aspettava la posizione, con i risultati ancora buoni)
+            aspettoPosizione = false
+            return
+        }
         await cerca(posizione: posizione)
     }
 
     func cerca(posizione: Posizione) async {
         guard let motore else { return }
         if motore.servePosizione(), posizione.lat == nil, !posizione.negata {
-            // la posizione arriva tra poco: la ricerca riparte quando c'e'
+            // la posizione arriva tra poco: la ricerca riparte quando c'e' (da [chiave]); se dopo
+            // 10 secondi non c'e' ancora si va avanti, e il motore dice che manca la posizione
             aspettoPosizione = true
-            return
+            for _ in 0..<20 where posizione.lat == nil && !posizione.negata {
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                if Task.isCancelled {
+                    aspettoPosizione = false
+                    return
+                }
+            }
         }
         aspettoPosizione = false
         inCorso = true
@@ -151,7 +167,7 @@ struct TragittiVista: View {
                 }
                 if tragitti.motore?.servePosizione() == true && posizione.negata {
                     Section {
-                        Text(TragittiKt.avvisoPermessoTragitti(negatoPerSempre: true)).foregroundStyle(Tavolozza.oro)
+                        Text(TragittiKt.avvisoPermessoTragitti(negatoPerSempre: true)).foregroundStyle(Tavolozza.accento)
                         Button(tx("Apri le impostazioni")) {
                             if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                         }
@@ -206,6 +222,13 @@ struct TragittiVista: View {
             await tragitti.cercaSeServe(posizione: posizione)
             if Prova.apriPrimoTragitto, tragitti.stato?.carte.isEmpty == false, navigazione.percorso.last == .tragitti {
                 navigazione.percorso.append(.dettaglioTragitto(0))
+            }
+        }
+        // "Parti tra 4 min" segue l'ora anche restando su questa schermata
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 20_000_000_000)
+                if !tragitti.inCorso { tragitti.aggiorna() }
             }
         }
         .sheet(item: Binding(
@@ -277,12 +300,26 @@ struct TragittiVista: View {
         } else if tragitti.inCorso || stato.inCorso {
             HStack(spacing: 12) { ProgressView(); Text(tx("Calcolo i tragitti…")).foregroundStyle(.secondary) }
         } else {
-            // linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
-            if !stato.interruzioni.isEmpty {
+            // lo sciopero nel giorno del viaggio; linee e fermate sospese secondo gli avvisi: "Evitala" ricalcola senza
+            if stato.sciopero != nil || !stato.interruzioni.isEmpty {
                 Section {
+                    if let s = stato.sciopero {
+                        HStack(alignment: .center, spacing: 10) {
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Tavolozza.accento)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(s.titolo).font(.body.weight(.semibold))
+                                if !s.dettaglio.isEmpty {
+                                    Text(s.dettaglio).font(.footnote).foregroundStyle(.secondary).lineLimit(4)
+                                }
+                            }
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(s.perVoce)
+                        .accessibilityIdentifier("sciopero-tragitti")
+                    }
                     ForEach(stato.interruzioni, id: \.evitata.chiave) { i in
                         HStack(alignment: .center, spacing: 10) {
-                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Tavolozza.oro)
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Tavolozza.accento)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(i.titolo).font(.body.weight(.semibold))
                                 if !i.dettaglio.isEmpty {
@@ -304,7 +341,7 @@ struct TragittiVista: View {
             }
             if let messaggio = stato.messaggio {
                 Section {
-                    Text(messaggio).foregroundStyle(stato.riprova ? Tavolozza.oro : .secondary)
+                    Text(messaggio).foregroundStyle(stato.riprova ? Tavolozza.accento : .secondary)
                     if stato.riprova {
                         Button(tx("Riprova")) { Task { await tragitti.cerca(posizione: posizione) } }
                     }
@@ -394,7 +431,7 @@ private struct ModuloLuoghi: View {
             Button {
                 tragitti.inverti()
             } label: {
-                Image(systemName: "arrow.up.arrow.down").font(.title3.bold()).foregroundStyle(Tavolozza.oro)
+                Image(systemName: "arrow.up.arrow.down").font(.title3.bold()).foregroundStyle(Tavolozza.accento)
             }
             .buttonStyle(.borderless)
             .accessibilityLabel(tx("Scambia partenza e arrivo"))
@@ -479,12 +516,15 @@ private struct DialogoOrario: View {
     @State private var ora: Date
     @State private var domani: Bool
 
+    /** Gli orari sono di Roma, anche con l'iPhone impostato su un altro fuso. */
+    private static let calendarioRoma: Calendar = .diRoma
+
     init(arrivo: Bool, iniziale: Date, conferma: @escaping (Date) -> Void) {
         self.arrivo = arrivo
         self.conferma = conferma
         let inizio = iniziale < Date().addingTimeInterval(-60) ? Date() : iniziale
         _ora = State(initialValue: inizio)
-        _domani = State(initialValue: Calendar.current.isDateInTomorrow(inizio))
+        _domani = State(initialValue: Self.calendarioRoma.isDateInTomorrow(inizio))
     }
 
     var body: some View {
@@ -499,6 +539,7 @@ private struct DialogoOrario: View {
                     .datePickerStyle(.wheel)
                     .labelsHidden()
                     .environment(\.locale, Locale(identifier: Lingue.shared.attuale.codice))
+                    .environment(\.timeZone, Self.calendarioRoma.timeZone)
                 Spacer()
             }
             .padding()
@@ -508,7 +549,7 @@ private struct DialogoOrario: View {
                 ToolbarItem(placement: .cancellationAction) { Button(tx("Annulla")) { chiudi() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(tx("Conferma")) {
-                        let calendario = Calendar.current
+                        let calendario = Self.calendarioRoma
                         let parti = calendario.dateComponents([.hour, .minute], from: ora)
                         let giorno = calendario.date(byAdding: .day, value: domani ? 1 : 0, to: calendario.startOfDay(for: Date())) ?? Date()
                         let scelta = calendario.date(bySettingHour: parti.hour ?? 0, minute: parti.minute ?? 0, second: 0, of: giorno) ?? Date()
@@ -532,7 +573,7 @@ struct CartaTragittoVista: View {
                 Text(ultima.uppercased())
                     .font(.system(size: 11, weight: .bold))
                     .tracking(1)
-                    .foregroundStyle(Tavolozza.oro)
+                    .foregroundStyle(Tavolozza.accento)
                     .accessibilityIdentifier("ultima-corsa")
             }
             HStack {
@@ -541,11 +582,11 @@ struct CartaTragittoVista: View {
                 Text(carta.durata).font(.title3.bold())
             }
             if let parti = carta.partiTra {
-                Text(parti).font(.subheadline.bold()).foregroundStyle(Tavolozza.oro)
+                Text(parti).font(.subheadline.bold()).foregroundStyle(Tavolozza.accento)
             }
             SequenzaPezzi(pezzi: carta.pezzi)
             if let condivisione = carta.condivisione {
-                Text("🛴 " + condivisione).font(.footnote).foregroundStyle(Tavolozza.oro)
+                Text("🛴 " + condivisione).font(.footnote).foregroundStyle(Tavolozza.accento)
             }
             if let primo = carta.primoMezzo {
                 Text(primo).font(.subheadline).lineLimit(2)
@@ -554,10 +595,10 @@ struct CartaTragittoVista: View {
                 Text(carta.cambiEPiedi).font(.footnote).foregroundStyle(.secondary)
                 Spacer()
                 if carta.soppressa {
-                    Text(tx("Corsa soppressa")).font(.footnote.bold()).foregroundStyle(Tavolozza.oro)
+                    Text(tx("Corsa soppressa")).font(.footnote.bold()).foregroundStyle(Tavolozza.accento)
                 } else if carta.tempoReale {
                     Label(tx("tempo reale"), systemImage: "dot.radiowaves.up.forward")
-                        .font(.caption).foregroundStyle(Tavolozza.oro)
+                        .font(.caption).foregroundStyle(Tavolozza.accento)
                 } else {
                     Text(tx("da orario")).font(.caption).foregroundStyle(.secondary)
                 }
@@ -694,7 +735,7 @@ struct SceltaLuogoVista: View {
                         Circle().fill(.white).overlay(Circle().stroke(Tavolozza.porpora, lineWidth: 3)).frame(width: 14, height: 14)
                     } else {
                         Image(systemName: icona ?? (luogo.tipo == TipoLuogo.posizione ? "location.fill" : "mappin.and.ellipse"))
-                            .foregroundStyle(icona != nil || luogo.tipo == TipoLuogo.posizione ? Tavolozza.oro : .secondary)
+                            .foregroundStyle(icona != nil || luogo.tipo == TipoLuogo.posizione ? Tavolozza.accento : .secondary)
                     }
                 }
                 .frame(width: 28)
@@ -773,6 +814,8 @@ struct DettaglioTragittoVista: View {
                 }
             }
         }
+        // il tragitto scelto: le sue linee sono tra quelle che usi
+        .onAppear { ScelteAvvisi.condivise.registra(tragitti.motore?.lineeUsate(indice: Int32(indice)) ?? []) }
         .task { avvisi = (try? await tragitti.motore?.avvisi(indice: Int32(indice))) ?? [] }
         .task { await seguiVetture() }
     }
@@ -856,7 +899,7 @@ private struct BloccoAPiedi: View {
                 if !blocco.passi.isEmpty {
                     Button(aperto ? tx("Nascondi le indicazioni") : tx("Indicazioni a piedi")) { aperto.toggle() }
                         .buttonStyle(.borderless)
-                        .foregroundStyle(Tavolozza.oro)
+                        .foregroundStyle(Tavolozza.accento)
                     if aperto {
                         ForEach(Array(blocco.passi.enumerated()), id: \.offset) { _, passo in
                             Text(passo).font(.footnote)
@@ -908,12 +951,12 @@ private struct BloccoMezzo: View {
                     }
                 }
                 if blocco.soppresso {
-                    Text(tx("Corsa soppressa")).bold().foregroundStyle(Tavolozza.oro)
+                    Text(tx("Corsa soppressa")).bold().foregroundStyle(Tavolozza.accento)
                 }
                 if let vettura {
                     Label(vettura.testo, systemImage: "dot.radiowaves.up.forward")
                         .font(.footnote)
-                        .foregroundStyle(Tavolozza.oro)
+                        .foregroundStyle(Tavolozza.accento)
                         .padding(8)
                         .background(Tavolozza.oro.opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
                 }
@@ -927,7 +970,7 @@ private struct BloccoMezzo: View {
                     }
                 }
                 .buttonStyle(.borderless)
-                .foregroundStyle(blocco.intermedie.isEmpty ? Color.secondary : Tavolozza.oro)
+                .foregroundStyle(blocco.intermedie.isEmpty ? Color.secondary : Tavolozza.accento)
                 .disabled(blocco.intermedie.isEmpty)
                 if aperto {
                     ForEach(Array(blocco.intermedie.enumerated()), id: \.offset) { _, tappa in
@@ -942,13 +985,13 @@ private struct BloccoMezzo: View {
                 ForEach(Array(blocco.avvisi.enumerated()), id: \.offset) { _, avviso in
                     Label(avviso, systemImage: "exclamationmark.triangle.fill")
                         .font(.footnote)
-                        .foregroundStyle(Tavolozza.oro)
+                        .foregroundStyle(Tavolozza.accento)
                         .padding(8)
                         .background(Tavolozza.oro.opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
                 }
                 if let salita {
                     NavigationLink(value: Destinazione.fermata(salita.id)) {
-                        Text(tx("Tempi d'attesa a {0} ›", salita.nome)).bold().foregroundStyle(Tavolozza.oro)
+                        Text(tx("Tempi d'attesa a {0} ›", salita.nome)).bold().foregroundStyle(Tavolozza.accento)
                     }
                     .buttonStyle(.borderless)
                 }
@@ -970,8 +1013,8 @@ private struct RigaTappaVista: View {
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 1) {
-                Text(riga.ora).bold().monospacedDigit().foregroundStyle(riga.evidenzia ? Tavolozza.oro : .primary)
-                Text(riga.stato).font(.caption).foregroundStyle(riga.evidenzia ? Tavolozza.oro : .secondary)
+                Text(riga.ora).bold().monospacedDigit().foregroundStyle(riga.evidenzia ? Tavolozza.accento : .primary)
+                Text(riga.stato).font(.caption).foregroundStyle(riga.evidenzia ? Tavolozza.accento : .secondary)
             }
         }
         .accessibilityElement(children: .combine)

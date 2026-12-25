@@ -5,6 +5,10 @@ import android.os.Build
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.Infomobilita
+import it.palinaroma.dati.Luogo
+import it.palinaroma.dati.TipoLuogo
+import it.palinaroma.dati.SceltaAvvisi
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.VistaUtente
 import it.palinaroma.dati.abitudiniDiProva
@@ -37,6 +41,7 @@ import android.graphics.Canvas
 import android.view.View
 import android.widget.FrameLayout
 import it.palinaroma.ponte.CodificaWidget
+import it.palinaroma.sfondo.AvvisiLinee
 import it.palinaroma.widget.Widget
 
 /**
@@ -613,6 +618,96 @@ class ProvaSchermate {
         )
         attendi(1_500)
         schermata("48-partenze-dal-capolinea")
+    }
+
+    /**
+     * Gli avvisi: «Tutta la metro» nelle impostazioni, la Metro A che si ferma (notizie finte)
+     * e la sua notifica, che diventa «servizio ripreso»; la Home e la campanella della linea.
+     */
+    @Test
+    fun c1_avvisiDellaMetro() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        val ctx = strumenti.targetContext
+        val centro = ctx.getSystemService(android.app.NotificationManager::class.java)
+        fun titoli() = centro.activeNotifications.map { it.notification.extras.getCharSequence("android.title").toString() }
+        fun controlla(fase: Int) {
+            Infomobilita.prova(fase, System.currentTimeMillis())
+            kotlinx.coroutines.runBlocking { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { AvvisiLinee.esegui(ctx) } }
+            attendi(1_500)
+        }
+        try {
+            Infomobilita.prova(1, System.currentTimeMillis())
+            // un tragitto salvato che usa la Metro A nella tratta ferma: nella notifica c'e' il piano B.
+            // Prima di accendere «Tutta la metro», che fa partire subito il controllo
+            val termini = Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)
+            val cipro = Luogo("Cipro", "", 41.9076, 12.4475, TipoLuogo.LUOGO)
+            strumenti.runOnMainSync { Archivio.salvaTragitto(termini, cipro, "Termini → Cipro") }
+            tocca(By.desc("Impostazioni"))
+            scorriFinoA(By.res("avvisi-scioperi"))
+            tocca(By.res("avvisi-metro"))
+            attendi(1_500)
+            schermata("49-avvisi-impostazioni")
+            assertTrue("«Tutta la metro» non si e' accesa", Archivio.sceltaAvvisi.value.metro)
+
+            controlla(1)
+            // cercare il piano B prende qualche secondo (la prima notifica arriva subito, senza)
+            fun conPianoB() = centro.activeNotifications.any { "Piano B per Termini → Cipro" in it.notification.extras.getCharSequence("android.bigText").toString() }
+            for (i in 1..25) if (conPianoB()) break else attendi(1_000)
+            val nellaNotifica = conPianoB()
+            assertTrue("manca la notifica della Metro A: ${titoli()}", "Metro A: servizio interrotto" in titoli())
+            assertTrue("manca la stazione chiusa: ${titoli()}", "Metro A: stazione chiusa" in titoli())
+            telefono.openNotification()
+            attendi(2_500)
+            schermata("50-avvisi-notifica")
+            telefono.pressBack()
+            attendi(1_000)
+
+            // solo in certi orari: i giorni e le due fasce
+            scorriFinoA(By.res("avvisi-orari"))
+            tocca(By.res("avvisi-orari"))
+            scorriFinoA(By.res("fascia-1-a"))
+            schermata("50b-avvisi-orari")
+            assertTrue("gli orari non si sono accesi", Archivio.sceltaAvvisi.value.soloOrari)
+            tocca(By.res("avvisi-orari"))
+
+            // il piano B anche in Home
+            tornaA(By.res("cerca"), "la Home")
+            aspetta(By.res("avvisi-roma"), 20_000, "la Metro A ferma in Home")
+            // dipende da Transitous: se non risponde la prova va avanti
+            val inHome = telefono.wait(Until.findObject(By.res("piano-b")), 60_000) != null
+            assertTrue("il piano B c'e' in Home ma non nella notifica", nellaNotifica || !inHome)
+            schermata("51-avvisi-home")
+
+            tocca(By.res("cerca"))
+            scrivi("MEA")
+            premi(By.res("linea"), 20_000, "la linea tra i risultati")
+            aspetta(By.desc("Avvisi accesi: Metro A"), 20_000, "la campanella accesa")
+            // la chiusura di adesso in cima, prima delle fermate
+            aspetta(By.res("avvisi-roma"), 20_000, "la Metro A ferma in cima alla linea")
+            attendi(4_000)
+            schermata("52-avvisi-campanella")
+            // le stazioni della tratta ferma, segnate nel percorso, e l'ultimo mese della linea
+            scorriFinoA(By.res("fermata-sospesa"))
+            aspetta(By.res("fermata-sospesa"), 15_000, "le stazioni sulla tratta ferma")
+            schermata("52b-fermate-sospese")
+            scorriFinoA(By.res("storico"))
+            telefono.findObject(By.res("storico"))?.let { it.click(); attendi(1_000); schermata("52c-storico") }
+            tocca(By.res("campanella-linea"))
+            aspetta(By.desc("Avvisi spenti: Metro A"), 10_000, "la campanella spenta")
+            assertEquals(false, Archivio.sceltaAvvisi.value.linee["MEA"])
+            tocca(By.res("campanella-linea"))
+            aspetta(By.desc("Avvisi accesi: Metro A"), 10_000, "la campanella di nuovo accesa")
+
+            controlla(2)
+            assertTrue("il servizio ripreso non prende il posto di quello interrotto: ${titoli()}", "Metro A: servizio ripreso" in titoli() && "Metro A: servizio interrotto" !in titoli())
+        } finally {
+            Infomobilita.prova(0, 0)
+            strumenti.runOnMainSync {
+                Archivio.impostaSceltaAvvisi(SceltaAvvisi())
+                Archivio.salvati.value.filter { it.nome == "Termini → Cipro" }.forEach { Archivio.rimuoviTragitto(it.id) }
+            }
+            centro.cancelAll()
+        }
     }
 
     @Test

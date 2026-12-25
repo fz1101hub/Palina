@@ -83,7 +83,10 @@ suspend fun leggiVersionePubblicata(iphone: Boolean): VersionePubblicata? {
             mapOf("Accept" to "application/json", "User-Agent" to Collegamento.agenteUtente),
             Attesa.BREVE,
         )
-    } catch (e: ErroreRete) {
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        // senza rete ogni piattaforma ha il suo errore (su Android un'IOException): mai fermare l'app per questo
         return null
     }
     if (!r.riuscita) return null

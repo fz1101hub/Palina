@@ -4,6 +4,7 @@ import it.palinaroma.dati.HttpWeb
 import it.palinaroma.dati.ScriviJson
 import it.palinaroma.dati.promemoriaWeb
 import it.palinaroma.dati.tx
+import kotlinx.browser.localStorage
 import kotlinx.browser.window
 import kotlinx.coroutines.await
 import org.khronos.webgl.Uint8Array
@@ -82,6 +83,14 @@ object Notifiche {
             if (e is kotlinx.coroutines.CancellationException) throw e
             tx("Non riesco a salvare i promemoria: riprova più tardi.")
         }
+    }
+
+    /** All'avvio, una volta al giorno: il ponte ha ancora i promemoria di questo browser? (senza chiedere niente). */
+    suspend fun riallinea() {
+        if (!possibili || PromemoriaSalvati.elenco.isEmpty() || js("Notification.permission") != "granted") return
+        val oggi = js("new Date().toISOString().slice(0, 10)").unsafeCast<String>()
+        if (runCatching { localStorage.getItem("promemoria_riallineati") }.getOrNull() == oggi) return
+        if (sincronizza(chiedi = false) == null) runCatching { localStorage.setItem("promemoria_riallineati", oggi) }
     }
 
     private suspend fun chiaveVapid(): Uint8Array {

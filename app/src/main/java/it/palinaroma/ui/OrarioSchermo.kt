@@ -48,13 +48,6 @@ import it.palinaroma.dati.vociPromemoria
 import it.palinaroma.dati.titoloPromemoria
 import it.palinaroma.dati.Promemoria
 import it.palinaroma.dati.tx
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
-import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun OrarioSchermo(indietro: () -> Unit, apriBackup: () -> Unit = {}) {
@@ -162,26 +155,14 @@ private fun PannelloAspetto() {
     }
 }
 
-/** Le notifiche anche ad app chiusa: avvisi sulle tue linee (e scioperi), i promemoria ricorrenti. */
+/** Le notifiche anche ad app chiusa: gli avvisi di servizio e i promemoria ricorrenti. */
 @Composable
 private fun PannelloNotifiche() {
-    val avvisi by Archivio.avvisiLinee.collectAsStateWithLifecycle()
     val promemoria by Archivio.promemoria.collectAsStateWithLifecycle()
     val salvati by Archivio.salvati.collectAsStateWithLifecycle()
     val nomi by Archivio.nomi.collectAsStateWithLifecycle()
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     var aperto by remember { mutableStateOf<Promemoria?>(null) }
-    val context = LocalContext.current
-    // accendendo gli avvisi si chiede il permesso per le notifiche (Android 13+), come per «Avvisami»
-    val permessoNotifiche = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
-    val accendiAvvisi: (Boolean) -> Unit = { acceso ->
-        Archivio.impostaAvvisiLinee(acceso)
-        if (acceso && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) {
-            permessoNotifiche.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }
     aperto?.let { p ->
         FoglioPromemoria(
             iniziale = p,
@@ -198,24 +179,7 @@ private fun PannelloNotifiche() {
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .toggleable(value = avvisi, onValueChange = accendiAvvisi, role = Role.Switch)
-                    .padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(tx("Avvisi sulle tue linee"))
-                    Text(
-                        tx("Deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria; gli scioperi la sera prima."),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Secondario,
-                    )
-                }
-                Switch(checked = avvisi, onCheckedChange = null)
-            }
+            InterruttoriAvvisi()
             HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
             Text(
                 tx("Promemoria ricorrenti"),

@@ -32,8 +32,9 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   dispositivo; inviata a Transitous solo per calcolare un tragitto da «La mia
   posizione» o cercare un indirizzo vicino. Funzionalità dell'app, facoltativa,
   non conservata, non collegata all'identità, trasmessa cifrata (HTTPS).
+  L'ultima resta sul dispositivo per i widget e l'orologio (6 ore).
 - **Attività nell'app** («Di solito a quest'ora»): solo sul dispositivo, non
-  raccolta.
+  raccolta. Con la posizione è esclusa dal backup di Android (`solo_qui.xml`).
 - **Backup e sincronizzazione**: i dati dell'utente (preferite, tragitti,
   promemoria…) vanno solo dove sceglie lui (backup del telefono, file esportato,
   il *suo* Google Drive con `drive.file`, il *suo* iCloud): lo sviluppatore non

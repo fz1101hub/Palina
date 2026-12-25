@@ -34,5 +34,8 @@ suspend fun caricaFonti(fermata: Fermata, orario: Orario?, adessoMs: Long = ades
         val linee = withContext(dispatcherDati) { lineeGtfsTreniCotral(orario?.lineeAllaFermata(fermata.id).orEmpty()) }
         provando { Astral.passaggi(fermata.nome, linee, adessoMs) }?.let { return FontiFermata(null, it) }
     }
-    return FontiFermata(provando { Transitous.partenze(fermata.id, fermata.lat, fermata.lon) }, null)
+    return FontiFermata(provando { 
+        // da qualche minuto fa: un bus in ritardo senza previsione si segue ancora col GPS
+        Transitous.partenze(fermata.id, fermata.lat, fermata.lon, da = adessoMs - RITARDO_MASSIMO * 1000, finestra = (5400 + RITARDO_MASSIMO).toInt())
+    }, null)
 }

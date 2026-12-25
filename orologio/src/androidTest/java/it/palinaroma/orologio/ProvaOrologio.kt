@@ -19,7 +19,7 @@ import it.palinaroma.ponte.CodificaOrologio
 import it.palinaroma.ponte.corsaDiEsempio
 import it.palinaroma.ponte.riga
 import it.palinaroma.ponte.tabelloneDiEsempio
-import it.palinaroma.ponte.CodificaPartenze
+import it.palinaroma.ponte.CodificaPartenzeOrologio
 import it.palinaroma.ponte.RichiestaPartenze
 import it.palinaroma.ponte.partenzeDiEsempio
 import org.junit.Assert.assertNotNull
@@ -29,6 +29,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.MethodSorters
+import java.util.regex.Pattern
 
 /**
  * Prova dell'app sull'orologio simulato, senza telefono: il tabellone di
@@ -214,10 +215,19 @@ class ProvaOrologio {
         assertTrue("il pulsante delle partenze", scorriFino(By.text("Partenze dal capolinea")))
         orologio.findObject(By.text("Partenze dal capolinea"))!!.click()
         // le partenze come se le avesse mandate il telefono
-        ArchivioOrologio.salvaPartenze(CodificaPartenze.scrivi(partenzeDiEsempio(RichiestaPartenze("8", 0), System.currentTimeMillis())))
-        assertTrue("le partenze", orologio.wait(Until.hasObject(By.textContains("Piazza Venezia")), 10_000) == true)
+        ArchivioOrologio.salvaPartenze(CodificaPartenzeOrologio.scrivi(partenzeDiEsempio(RichiestaPartenze("8", 0), System.currentTimeMillis())))
+        // la lista parte dall'ora della prossima partenza: titolo e percorso possono essere piu' su
+        assertTrue("le partenze", orologio.wait(Until.hasObject(By.desc(Pattern.compile("Alle \\d+: .*"))), 10_000) == true)
         Thread.sleep(1_500)
         schermata("15-partenze")
+        // di sera la prossima partenza e' in fondo: fino al titolo ci sono venti righe
+        repeat(25) {
+            if (!orologio.hasObject(By.textContains("Piazza Venezia"))) {
+                orologio.swipe(orologio.displayWidth / 2, orologio.displayHeight * 2 / 5, orologio.displayWidth / 2, orologio.displayHeight * 3 / 4, 25)
+                Thread.sleep(600)
+            }
+        }
+        assertTrue("il percorso", orologio.hasObject(By.textContains("Piazza Venezia")))
         orologio.pressBack()
         assertTrue("di nuovo la linea", orologio.wait(Until.hasObject(By.text("Partenze dal capolinea")), 10_000) == true)
         orologio.pressBack()

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- solo codice del sito (sql.js e' in WebAssembly); in rete le fonti dei tempi e le mappe -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Palina Roma</title>
 <meta name="description" content="Quando passa il bus a Roma: tempi in tempo reale, preferite e fermate vicine.">
 <meta name="theme-color" content="#0E0B0B" media="(prefers-color-scheme: dark)">

@@ -5,9 +5,11 @@ import it.palinaroma.ponte.TrenoOrologio
 import it.palinaroma.ponte.calcolaCorsaOrologio
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /*
  * Il motore visto dalle schermate SwiftUI (iPhone, Apple Watch) e dal web.
@@ -55,6 +57,10 @@ class MotoreHome(private val orario: Orario) {
 
     fun cerca(testo: String): List<VoceFermata> = vociCercate(orario, testo)
 
+    /** Le linee con quel numero o nome ("64", "MEA"): come nella ricerca di Android. */
+    fun cercaLinee(testo: String): List<VoceLinea> =
+        orario.cercaLinee(testo).map { VoceLinea(it.id, it.nome, "", -1, coloreReteArgb(it.id)) }
+
     /** Chiede i tempi (Roma Mobilita', BusOne, Transitous, ASTRAL) di preferite e vicine. */
     suspend fun aggiorna(vicine: List<VoceFermata>): StatoHome = withContext(Dispatchers.Main) {
         val ordine = ordinaPreferite(preferite, lat, lon)
@@ -100,17 +106,35 @@ class MotoreFermata(private val orario: Orario, private val fermataId: String) {
     /** Dalla sera: le corse rimaste oggi, per "ultima corsa" e "penultima corsa". */
     private var rimaste: CorseRimaste? = null
 
+    /** Il contorno del tabellone (ultime corse, ritardo tipico) si legge a parte: i tempi non lo aspettano. */
+    private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var contorno: Job? = null
+    private var tipiciChiestiMs = 0L
+
+    private fun leggiContorno(fermata: Fermata) {
+        if (contorno?.isActive == true) return
+        contorno = ambito.launch {
+            try {
+                rimaste = corseRimasteFermata(fermata, orario)
+                // il ritardo tipico delle linee (vale 6 ore); se non risponde si riprova dopo 5 minuti
+                val adesso = adessoMs()
+                if (affidabilita == null && adesso - tipiciChiestiMs !in 0 until 5 * 60_000L) {
+                    tipiciChiestiMs = adesso
+                    affidabilita = Affidabilita.dati()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // e' un di piu': il tabellone si vede lo stesso
+            }
+        }
+    }
+
     suspend fun aggiorna(): TabelloneFermata = withContext(Dispatchers.Main) {
         val fermata = withContext(dispatcherDati) { orario.fermata(fermataId) }
         if (fermata != null) {
-            coroutineScope {
-                val ultime = async { corseRimasteFermata(fermata, orario) }
-                // il ritardo tipico delle linee (scaricato una volta ogni 6 ore)
-                val tipici = async { if (affidabilita == null) Affidabilita.dati() else affidabilita }
-                arrivi = caricatore.aggiorna(orario, listOf(fermata), emptyList(), arrivi)
-                rimaste = ultime.await()
-                affidabilita = tipici.await()
-            }
+            leggiContorno(fermata)
+            arrivi = caricatore.aggiorna(orario, listOf(fermata), emptyList(), arrivi)
         }
         tabellone()
     }

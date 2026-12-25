@@ -39,6 +39,8 @@ data class StatoTragitti(
     val fermateDaEvitare: List<LineaEvitata> = emptyList(),
     /** Le linee e le fermate dei risultati sospese o chiuse adesso (avvisi di Roma Mobilita'), con "Evitala". */
     val interruzioni: List<Interruzione> = emptyList(),
+    /** Lo sciopero nel giorno del viaggio, o null. */
+    val sciopero: ScioperoViaggio? = null,
 )
 
 /** Un pezzo della mappa del tragitto: a piedi (tratteggiato) o con un mezzo. */
@@ -50,7 +52,21 @@ data class VetturaTragitto(val blocco: Int, val lat: Double, val lon: Double, va
 /** I luoghi trovati per un testo: fermate dell'orario e indirizzi di Transitous. */
 data class LuoghiTrovati(val fermate: List<Luogo>, val luoghi: List<Luogo>, val errore: String?, val nessuno: String?)
 
-class MotoreTragitti(private val orario: Orario) {
+/**
+ * Le scelte dei tragitti salvate dall'app, all'avvio e prima di ogni calcolo in sottofondo:
+ * valgono anche per i tragitti salvati in Home, i widget e i promemoria.
+ */
+fun impostaOpzioniTragitti(senzaGradini: Boolean, evitate: String?) {
+    OpzioniTragitti.senzaGradini = senzaGradini
+    OpzioniTragitti.lineeEvitate = lineeEvitateAttive(CodificaLineeEvitate.leggi(evitate), adessoMs())
+}
+
+class MotoreTragitti(private var orario: Orario) {
+    /** Un orario nuovo (scaricato con l'app aperta): la ricerca in corso, i luoghi e i risultati restano. */
+    fun cambiaOrario(nuovo: Orario) {
+        orario = nuovo
+    }
+
     private var da: Luogo? = Luogo.posizione()
     private var a: Luogo? = null
     private var quando = 0
@@ -112,14 +128,14 @@ class MotoreTragitti(private val orario: Orario) {
 
     private fun evitateAdesso(): List<LineaEvitata> = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs())
 
-    /** Le linee evitate salvate dall'app (testo di [testoLineeEvitate]), all'avvio. */
-    fun impostaLineeEvitate(testo: String?) {
-        OpzioniTragitti.lineeEvitate = lineeEvitateAttive(CodificaLineeEvitate.leggi(testo), adessoMs())
-    }
-
     /** "Evita una linea" o una fermata (o "Usa di nuovo"): la prossima ricerca ne tiene conto. Da salvare con [testoLineeEvitate]. */
     fun evita(linea: LineaEvitata) {
         OpzioniTragitti.lineeEvitate = cambiaLineaEvitata(evitateAdesso(), linea, adessoMs())
+    }
+
+    /** Il piano B: la prossima ricerca senza la linea ferma, che torna da sola dopo tre ore. Da salvare con [testoLineeEvitate]. */
+    fun applicaPianoB(evitate: List<LineaEvitata>) {
+        OpzioniTragitti.lineeEvitate = conPianoB(evitateAdesso(), evitate, adessoMs())
     }
 
     fun testoLineeEvitate(): String = CodificaLineeEvitate.scrivi(evitateAdesso())
@@ -131,10 +147,14 @@ class MotoreTragitti(private val orario: Orario) {
     fun servePosizione(): Boolean = da?.tipo == TipoLuogo.POSIZIONE || a?.tipo == TipoLuogo.POSIZIONE
 
     /** Cercare solo se e' cambiato qualcosa o se i risultati hanno piu' di due minuti. */
-    fun serveRicerca(): Boolean {
+    fun serveRicerca(posizioneNota: Boolean = false): Boolean {
         if (da == null || a == null) return false
+        // l'ultima si era fermata perche' non si sapeva dove sei, e adesso si sa
+        if (senzaPosizione && posizioneNota) return true
         val r = risultato ?: return true
-        return chiave() != chiaveUltima || adessoMs() - r.calcolatoAlle >= 120_000
+        // dopo un errore (senza rete, posizione non trovata) si riprova presto, ma non di continuo
+        val vale = if (r.errore != null) 30_000 else 120_000
+        return chiave() != chiaveUltima || adessoMs() - r.calcolatoAlle >= vale
     }
 
     /**
@@ -142,6 +162,7 @@ class MotoreTragitti(private val orario: Orario) {
      * (da Swift la cancellazione non arriva fino a qui) non scrive i suoi risultati.
      */
     private var generazione = 0
+    private var senzaPosizione = false
 
     /** Cerca i tragitti; [lat] e [lon] sono la posizione (NaN se non la si conosce). */
     suspend fun cerca(lat: Double, lon: Double): StatoTragitti = withContext(Dispatchers.Main) {
@@ -154,10 +175,12 @@ class MotoreTragitti(private val orario: Orario) {
         val qui = Luogo(tx("La mia posizione"), "", lat, lon, TipoLuogo.POSIZIONE)
         val partenza = if (daScelto.tipo == TipoLuogo.POSIZIONE) qui.takeIf { it.haCoordinate } else daScelto
         val arrivo = if (aScelto.tipo == TipoLuogo.POSIZIONE) qui.takeIf { it.haCoordinate } else aScelto
+        senzaPosizione = partenza == null || arrivo == null
         val ist = if (quando == 0) null else istante
         ultime = emptyMap()
         condivisione = emptyMap()
         interruzioni = emptyList()
+        sciopero = null
         val r = cercaTragitti(partenza, arrivo, ist, quando == 2, orario)
         if (mia != generazione) return@withContext stato()
         risultato = r
@@ -173,7 +196,7 @@ class MotoreTragitti(private val orario: Orario) {
         if (r == null || q == null || r.errore != null) return@withContext stato()
         val mia = generazione
         caricandoAltri = true
-        val altri = altriTragitti(r, q.da, q.a, q.istante, q.arrivaEntro, dopo)
+        val altri = altriTragitti(r, q.da, q.a, q.istante, q.arrivaEntro, dopo, orario)
         caricandoAltri = false
         // nel frattempo e' partita un'altra ricerca: questi sono di quella vecchia
         if (mia == generazione) risultato = altri
@@ -190,6 +213,7 @@ class MotoreTragitti(private val orario: Orario) {
 
     /** Linee e fermate sospese secondo gli avvisi (con [ultimeCorse]). */
     private var interruzioni: List<Interruzione> = emptyList()
+    private var sciopero: ScioperoViaggio? = null
 
     /**
      * Da chiamare dopo [cerca] e [altri]: segna i mezzi che sono l'ultima o la penultima
@@ -198,7 +222,13 @@ class MotoreTragitti(private val orario: Orario) {
     suspend fun ultimeCorse(): StatoTragitti = withContext(Dispatchers.Main) {
         val r = risultato
         if (r != null && r.errore == null) {
-            interruzioni = interruzioniPerTragitti(orario, r.tragitti, evitateAdesso())
+            val mia = generazione
+            val interrotte = interruzioniPerTragitti(orario, r.tragitti, evitateAdesso())
+            val sciopera = scioperoPerTragitti(r.tragitti)
+            // nel frattempo e' partita un'altra ricerca: questi avvisi sono di quella vecchia
+            if (mia != generazione) return@withContext stato()
+            interruzioni = interrotte
+            sciopero = sciopera
             val vicini = try {
                 suggerimentiCondivisione(r.tragitti)
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -239,6 +269,9 @@ class MotoreTragitti(private val orario: Orario) {
         val t = tragitto(indice) ?: return@withContext emptyList()
         if (t.mezzi.isEmpty()) emptyList() else avvisiPerTragitto(orario, t)
     }
+
+    /** Le linee dell'app del tragitto [indice], da ricordare tra quelle che si usano. */
+    fun lineeUsate(indice: Int): List<String> = tragitto(indice)?.let { lineeUsateNelTragitto(orario, it) }.orEmpty()
 
     /** Parte e arriva come il tragitto salvato [t]. */
     fun scegliSalvato(t: TragittoSalvato) {
@@ -281,6 +314,7 @@ class MotoreTragitti(private val orario: Orario) {
             daEvitare = if (pronto) lineeDaEvitare(r.tragitti, evitateAdesso()) else emptyList(),
             fermateDaEvitare = if (pronto) fermateDaEvitare(r.tragitti, evitateAdesso()) else emptyList(),
             interruzioni = if (pronto) evitateAdesso().map { it.chiave }.toSet().let { gia -> interruzioni.filter { it.evitata.chiave !in gia } } else emptyList(),
+            sciopero = if (pronto) sciopero else null,
         )
     }
 

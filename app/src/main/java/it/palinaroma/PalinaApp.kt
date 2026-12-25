@@ -36,13 +36,14 @@ class PalinaApp : Application() {
             Widget.chiediDati(context, forza = true)
         }
         Scorciatoie.aggiorna(this)
-        // promemoria ricorrenti e avvisi sulle tue linee: le notifiche anche ad app chiusa
+        // promemoria ricorrenti e avvisi di servizio: le notifiche anche ad app chiusa
         Promemorie.preparaCanale(this)
         AvvisiLinee.preparaCanale(this)
         Archivio.quandoCambianoPromemoria = { context ->
-            Promemorie.programma(context)
+            Promemorie.cambiati(context)
             AvvisiLinee.programma(context)
         }
+        Archivio.quandoCambianoAvvisi = { context -> AvvisiLinee.cambiati(context) }
         Promemorie.programma(this)
         AvvisiLinee.programma(this)
         // Google Drive (se collegato): un giro ogni 15 minuti anche ad app chiusa

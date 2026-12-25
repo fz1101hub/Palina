@@ -150,9 +150,10 @@ fun vista(d: DatiUtente): VistaUtente {
  * Scrive le voci cambiate fra la vista dei dati e [nuova], con la data di adesso.
  * La data e' sempre successiva alla piu' alta gia' vista (anche con l'orologio
  * indietro, vince chi modifica dopo aver visto gli altri) e a quella della voce
- * che sostituisce. Le voci che non cambiano restano com'erano.
+ * che sostituisce. Le voci che non cambiano restano com'erano. Con [rifaiLuoghi] (una
+ * copia ripristinata) i luoghi recenti diventano esattamente quelli di [nuova].
  */
-fun conVista(d: DatiUtente, nuova: VistaUtente, adessoMs: Long, dispositivo: String): DatiUtente {
+fun conVista(d: DatiUtente, nuova: VistaUtente, adessoMs: Long, dispositivo: String, rifaiLuoghi: Boolean = false): DatiUtente {
     val scrittura = Scrittura(d, adessoMs, dispositivo)
     val vecchia = vista(d)
 
@@ -189,11 +190,21 @@ fun conVista(d: DatiUtente, nuova: VistaUtente, adessoMs: Long, dispositivo: Str
     }
     posizioni(d, nuova.tragitti.map { it.id }, scrittura)
 
-    // luoghi recenti: se l'elenco e' cambiato, ognuno ha la data del suo posto (il primo la piu' alta)
+    // luoghi recenti: una data nuova solo a quelli nuovi o tornati in cima (gli altri tengono la loro,
+    // se no un luogo usato intanto su un altro telefono sembrerebbe piu' vecchio di tutti)
     val luoghiDopo = nuova.luoghi.take(MASSIMO_LUOGHI_RECENTI)
     if (luoghiDopo.map { chiaveLuogo(it) } != vecchia.luoghi.map { chiaveLuogo(it) }) {
-        luoghiDopo.forEachIndexed { i, l ->
-            scrittura.metti(SezioniUtente.LUOGHI, chiaveLuogo(l), luogoInJson(l), avanti = (luoghiDopo.size - 1 - i).toLong())
+        if (rifaiLuoghi) {
+            val restano = luoghiDopo.map { chiaveLuogo(it) }.toSet()
+            d.sezione(SezioniUtente.LUOGHI).filter { (k, v) -> !v.cancellata && k !in restano }.keys
+                .forEach { scrittura.metti(SezioniUtente.LUOGHI, it, null) }
+        }
+        var sotto = Long.MIN_VALUE
+        for (i in luoghiDopo.indices.reversed()) {
+            val chiave = chiaveLuogo(luoghiDopo[i])
+            val prima = d.voce(SezioniUtente.LUOGHI, chiave)?.takeIf { !it.cancellata }?.ms
+            sotto = if (prima != null && prima > sotto && !rifaiLuoghi) prima
+            else scrittura.metti(SezioniUtente.LUOGHI, chiave, luogoInJson(luoghiDopo[i]), avanti = (luoghiDopo.size - 1 - i).toLong())
         }
     }
 
@@ -253,11 +264,13 @@ private class Scrittura(private val d: DatiUtente, adessoMs: Long, private val d
     private val sezioni = d.sezioni.mapValues { it.value.toMutableMap() }.toMutableMap()
     private val data = max(adessoMs, d.dataPiuAlta(adessoMs) + 1)
 
-    fun metti(sezione: String, chiave: String, valore: Any?, avanti: Long = 0) {
+    /** Scrive la voce e restituisce la sua data. */
+    fun metti(sezione: String, chiave: String, valore: Any?, avanti: Long = 0): Long {
         val prima = d.voce(sezione, chiave)
         // sempre dopo la voce che sostituisce, anche se quella viene da un orologio avanti
         val ms = max(data + avanti, (prima?.ms ?: 0L) + 1)
         sezioni.getOrPut(sezione) { mutableMapOf() }[chiave] = Voce(valore, ms, dispositivo)
+        return ms
     }
 
     fun dati(): DatiUtente = DatiUtente(sezioni)

@@ -72,10 +72,15 @@ fun eFermataEvitata(tappa: Tappa, modo: String, f: LineaEvitata): Boolean {
     if (tappa.lat.isNaN() || tappa.lon.isNaN()) return false
     if (famigliaMezzo(modo) != famigliaMezzo(f.modo)) return false
     val d = distanzaMetri(tappa.lat, tappa.lon, p.lat, p.lon)
-    return d <= VICINO_ALLA_FERMATA || (d <= STESSO_NOME_ENTRO && normalizza(tappa.nome) == normalizza(f.nome))
+    // le paline di bus e tram sono piccole: quella accanto, con un altro nome, resta buona
+    val vicino = if (famigliaMezzo(modo) == "BUS" || famigliaMezzo(modo) == "TRAM") STESSA_PALINA else VICINO_ALLA_FERMATA
+    return d <= vicino || (d <= STESSO_NOME_ENTRO && normalizza(tappa.nome) == normalizza(f.nome))
 }
 
-/** Le banchine di una stessa fermata o stazione possono essere a qualche decina di metri. */
+/** La stessa palina di bus o tram, con le coordinate un po' diverse. */
+private const val STESSA_PALINA = 30.0
+
+/** Le banchine di una stessa stazione possono essere a qualche decina di metri. */
 private const val VICINO_ALLA_FERMATA = 120.0
 
 /** Le fermate con lo stesso nome (i capolinea di Termini) anche piu' lontane. */

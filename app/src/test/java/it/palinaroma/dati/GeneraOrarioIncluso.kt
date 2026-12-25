@@ -1,6 +1,7 @@
 package it.palinaroma.dati
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -70,6 +71,13 @@ class ScrittoreSql(private val uscita: Appendable) : DestinazioneOrario {
 
     override fun forma(id: String, punti: List<Punto>) = riga("forme", id, testoForma(punti))
 
+    override fun schema(id: Int, linea: String, direzione: Int, capolinea: String, fermate: List<String>, secondi: List<Int>, durate: List<Int>) =
+        riga("schemi", id, linea, direzione, capolinea, fermate.joinToString(","), secondi.joinToString(","), durate.joinToString(","))
+
+    override fun partenze(schema: Int, servizio: Int, minuti: List<Int>) = riga("partenze", schema, servizio, minuti.joinToString(","))
+
+    override fun servizio(giorno: String, servizio: Int) = riga("servizi", giorno, servizio)
+
     fun completa(creato: Long) {
         listOf(
             "fermate" to fermate.toString(),
@@ -115,6 +123,7 @@ class GeneraOrarioIncluso {
                 "stop_times.txt" to "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n" +
                     "T1,08:00:00,08:00:00,S1,1\nT1,08:05:00,08:05:00,S2,2\n",
                 "shapes.txt" to "shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence\nF1,41.89,12.48,1\nF1,41.90,12.49,2\n",
+                "calendar_dates.txt" to "service_id,date,exception_type\nX,20261225,1\nY,20261225,1\n",
             ).forEach { (nome, testo) ->
                 z.putNextEntry(ZipEntry(nome))
                 z.write(testo.toByteArray())
@@ -134,6 +143,11 @@ class GeneraOrarioIncluso {
         assertTrue(testo.contains("INSERT OR REPLACE INTO percorso_fermate VALUES('R1',0,1,'S2');"))
         assertTrue(testo.contains("INSERT OR REPLACE INTO forme VALUES('F1','41.89000,12.48000;41.90000,12.49000');"))
         assertTrue(testo.contains("INSERT OR REPLACE INTO info VALUES('origine','app');"))
+        // le partenze per i tragitti senza rete
+        assertTrue(testo.contains("INSERT OR REPLACE INTO schemi VALUES(0,'R1',0,'L''ARCO','S1,S2','0,300','0,0,0,0,0,0,0,0,300,0,"))
+        assertTrue(testo.contains("INSERT OR REPLACE INTO partenze VALUES(0,0,'480');"))
+        assertTrue(testo.contains("INSERT OR REPLACE INTO servizi VALUES('20261225',0);"))
+        assertFalse("il servizio Y non lo usa nessuna corsa", testo.contains("INTO servizi VALUES('20261225',1)"))
         assertTrue(testo.trimEnd().endsWith("CREATE INDEX fermate_codice ON fermate(codice);"))
         assertEquals(2, scrittore.fermate)
     }

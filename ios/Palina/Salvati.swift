@@ -45,6 +45,7 @@ final class Salvati: ObservableObject {
     func rimuovi(_ id: String) {
         scrivi(TragittiSalvatiKt.rimuoviTragittoSalvato(elenco: elenco, id: id))
         partenze[id] = nil
+        Promemorie.condivisi.togliDelTragitto(id)
     }
 
     private func scrivi(_ nuovi: [TragittoSalvato]) {
@@ -56,19 +57,33 @@ final class Salvati: ObservableObject {
     }
 
     /** Le partenze del tragitto [t]: si richiedono solo se vecchie di 2 minuti o finite. */
-    func aggiornaPartenze(_ t: TragittoSalvato, posizione: (Double, Double)?, forza: Bool = false) async {
+    func aggiornaPartenze(_ t: TragittoSalvato, posizione: (Double, Double)?, orario: Orario?, forza: Bool = false) async {
         let adesso = Int64(Date().timeIntervalSince1970 * 1000)
-        if !forza, let prima = partenze[t.id], adesso - prima.calcolato < 120_000,
-           prima.partenze.contains(where: { $0.partenza > adesso }) { return }
+        let prima = partenze[t.id]
+        if !forza, TragittiSalvatiKt.partenzeAncoraBuone(prima: prima, adessoMs: adesso, etaMs: 120_000, margineMs: 0) { return }
         let punto = posizione.map { Punto(lat: $0.0, lon: $0.1) }
-        guard let nuove = try? await TragittiSalvatiKt.partenzeTragittoSalvato(t: t, posizione: punto) else { return }
+        guard let nuove = try? await TragittiSalvatiKt.partenzeTragittoSalvato(t: t, posizione: punto, orario: orario) else { return }
         // senza rete restano quelle di prima
-        if nuove.partenze.isEmpty, let prima = partenze[t.id], prima.partenze.contains(where: { $0.partenza > adesso }) { return }
-        partenze[t.id] = nuove
+        partenze[t.id] = TragittiSalvatiKt.partenzeDaTenere(prima: prima, nuove: nuove, adessoMs: adesso)
     }
 
     func carta(_ t: TragittoSalvato, adesso: Date) -> CartaSalvato {
         TragittiSalvatiKt.cartaTragittoSalvato(t: t, partenze: partenze[t.id], adessoMs: Int64(adesso.timeIntervalSince1970 * 1000))
+    }
+}
+
+/** L'ultima posizione, per widget e Apple Watch con Palina chiusa: dopo 6 ore non dice piu' dove sei (come su Android). */
+enum PosizioneRicordata {
+    static let durata: TimeInterval = 6 * 3600
+
+    static func salva(_ lat: Double, _ lon: Double, _ rilevata: Date) {
+        UserDefaults.standard.set("\(lat),\(lon),\(Int(rilevata.timeIntervalSince1970))", forKey: "posizione_widget")
+    }
+
+    static func leggi() -> (Double, Double)? {
+        let parti = UserDefaults.standard.string(forKey: "posizione_widget")?.split(separator: ",").compactMap { Double($0) } ?? []
+        guard parti.count == 3, abs(Date().timeIntervalSince1970 - parti[2]) < durata else { return nil }
+        return (parti[0], parti[1])
     }
 }
 
@@ -118,6 +133,14 @@ final class DatiWidgetIphone {
         self.salvati = salvati
     }
 
+    /** I tragitti salvati, anche quando e' l'Apple Watch a far partire l'app in sottofondo. */
+    func salvatiPerOrologio() -> Salvati {
+        if let salvati { return salvati }
+        let nuovi = Salvati()
+        salvati = nuovi
+        return nuovi
+    }
+
     /** Ricalcola (non piu' di una volta al minuto, se non [forza]). */
     func chiedi(forza: Bool) {
         Task { await calcola(forza: forza) }
@@ -142,11 +165,9 @@ final class DatiWidgetIphone {
             }
         }
         ultimo = Date()
-        let lat = posizione?.lat
-        let lon = posizione?.lon
-        if let lat, let lon { memoria.set("\(lat),\(lon)", forKey: "posizione_widget") }
-        let ricordata = memoria.string(forKey: "posizione_widget")?.split(separator: ",").compactMap { Double($0) }
-        let punto: (Double, Double)? = (lat != nil && lon != nil) ? (lat!, lon!) : (ricordata?.count == 2 ? (ricordata![0], ricordata![1]) : nil)
+        let qui = posizione?.recente
+        if let qui { PosizioneRicordata.salva(qui.lat, qui.lon, qui.rilevata) }
+        let punto: (Double, Double)? = qui.map { ($0.lat, $0.lon) } ?? PosizioneRicordata.leggi()
         guard let dati = try? await motore.calcola(
             preferiti: preferiti.fermate, fissate: preferiti.fissate,
             conPosizione: punto != nil, lat: punto?.0 ?? 0, lon: punto?.1 ?? 0,

@@ -117,6 +117,13 @@ object TempoReale {
 
     suspend fun mezzi(forza: Boolean = false): List<MezzoRT> = feedMezzi.ottieni(forza)
 
+    /**
+     * Le corse da usare: null se il feed e' vuoto o fermo ([fermo]), cosi' resta l'orario di
+     * Transitous. I codici delle corse si ripetono ogni giorno: un feed di ieri nasconderebbe
+     * i bus di oggi.
+     */
+    fun utili(corse: List<CorsaRT>?): List<CorsaRT>? = corse?.takeUnless { fermo(it) }
+
     /** Vero se il feed delle corse appena letto non dice niente: vedi [senzaTempoReale]. */
     fun fermo(corse: List<CorsaRT>?): Boolean = senzaTempoReale(corse, istanteCorse, adessoMs() / 1000)
 }
@@ -264,6 +271,9 @@ fun candidatiLinea(id: String): List<String> {
     }
 }
 
+/** Quanto dopo l'orario si cerca ancora col GPS un bus in ritardo (secondi). */
+const val RITARDO_MASSIMO = 20 * 60L
+
 /**
  * I passaggi di Transitous (orario programmato, con il tempo reale quando c'e'),
  * riportati agli identificativi dell'orario dell'app. [adesso] in secondi.
@@ -279,12 +289,14 @@ fun passaggiProgrammati(
     // le fermate di linea e direzione, per stimare dal GPS l'arrivo dei bus senza previsione
     val percorsi = HashMap<Pair<String, Int>, List<Fermata>>()
     val utili = partenze.filter { p ->
-        !p.cancellata && (p.orario / 1000 - adesso) in -30..(orizzonteMinuti * 60L)
+        val tra = p.orario / 1000 - adesso
+        // gia' oltre l'orario ma senza previsione: se il GPS lo vede ancora per strada e' solo in ritardo
+        !p.cancellata && (tra in -30..(orizzonteMinuti * 60L) || (!p.tempoReale && mezzi.isNotEmpty() && fermataId != null && tra in -RITARDO_MASSIMO..-30))
     }
     if (utili.isEmpty()) return emptyList()
     val candidati = utili.associateWith { candidatiCorsa(it.corsaId) }
     val info = orario?.corse(candidati.values.flatten()) ?: emptyMap()
-    return utili.map { p ->
+    return utili.mapNotNull { p ->
         // la corsa dell'orario vale solo se e' della stessa linea indicata da Transitous
         val locale = candidati.getValue(p).firstOrNull { c ->
             val trovata = info[c] ?: return@firstOrNull false
@@ -298,7 +310,7 @@ fun passaggiProgrammati(
             ?: p.linea
         // per le altre reti la corsa col prefisso dell'app ("C:..."), come nei loro feed GPS
         val corsa = locale ?: corsaApp(p.corsaId)?.takeIf { Rete.di(it) != Rete.ROMA } ?: p.corsaId
-        val mezzo = mezzoDellaCorsa(mezzi, corsa)
+        val mezzo = mezzoDellaCorsa(mezzi, corsa)?.takeIf { posizioneRecente(it, adesso) }
         val gps = mezzo != null
         val tracciato = p.tempoReale || gps
         val direzione = dati?.direzione ?: p.direzione
@@ -309,6 +321,8 @@ fun passaggiProgrammati(
         } else {
             null
         }
+        // l'ora e' passata e il GPS non dice che deve ancora arrivare: non c'e' piu'
+        if (p.orario / 1000 - adesso < -30 && stima == null) return@mapNotNull null
         PassaggioLinea(
             lineaId = lineaId,
             nomeLinea = p.linea.takeIf { orario?.linea(lineaId) == null },
@@ -327,7 +341,10 @@ fun passaggiProgrammati(
  * minuti. Per queste vale il feed, non l'orario di Transitous.
  */
 fun corseDelFeed(corse: List<CorsaRT>, fermataId: String): Set<String> =
-    corse.filter { c -> c.corsaId.isNotEmpty() && c.fermate.any { stessoCodice(it.fermataId, fermataId) } }
+    corse.filter { c ->
+        // una corsa cancellata di solito non ha nemmeno le fermate: vale dappertutto
+        c.corsaId.isNotEmpty() && (c.cancellata || c.fermate.any { stessoCodice(it.fermataId, fermataId) })
+    }
         .map { it.corsaId }.toSet()
 
 /**

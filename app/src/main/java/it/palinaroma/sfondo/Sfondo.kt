@@ -23,21 +23,26 @@ import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.NotificaAvviso
 import it.palinaroma.dati.NotificaPromemoria
-import it.palinaroma.dati.controllaAvvisiPerTe
-import it.palinaroma.dati.leTueLinee
+import it.palinaroma.dati.SceltaAvvisi
+import it.palinaroma.dati.conPianiB
+import it.palinaroma.dati.controllaAvvisi
+import it.palinaroma.dati.lineeConAvvisi
+import it.palinaroma.dati.lineeFrequenti
+import it.palinaroma.dati.minutiTraControlli
 import it.palinaroma.dati.notificaPromemoria
 import it.palinaroma.dati.notificaSenzaTempi
 import it.palinaroma.dati.promemoriaTra
 import it.palinaroma.dati.promemoriaValidi
 import it.palinaroma.dati.prossimoPromemoria
 import it.palinaroma.dati.tx
-import it.palinaroma.ponte.CodificaWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -83,13 +88,42 @@ object Promemorie {
         context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).edit().putLong("promemoria_fino", ms).apply()
     }
 
-    /** Programma la prossima volta (una sola sveglia per tutti i promemoria). */
-    fun programma(context: Context) {
+    /** Quelli da guardare: dall'ultima volta, al massimo da un'ora fa (uno di ieri non serve piu'). */
+    private fun daGuardare(context: Context, adesso: Long): Long = maxOf(guardatiFino(context), adesso - 60 * 60_000)
+
+    /** L'ora della sveglia programmata (0: nessuna). */
+    private fun sveglia(context: Context): Long = context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).getLong("promemoria_sveglia", 0L)
+
+    private fun salvaSveglia(context: Context, ms: Long) {
+        context.getSharedPreferences("sfondo", Context.MODE_PRIVATE).edit().putLong("promemoria_sveglia", ms).apply()
+    }
+
+    /**
+     * I promemoria sono cambiati: valgono da adesso (uno nuovo con l'ora di poco fa non suona subito),
+     * ma se la sveglia di prima e' in ritardo quello che aspettava suona lo stesso.
+     */
+    fun cambiati(context: Context) {
+        val adesso = System.currentTimeMillis()
+        val inRitardo = sveglia(context) in maxOf(guardatiFino(context) + 1, adesso - 60 * 60_000)..adesso
+        // o e' gia' in coda il lavoro che lo mostra
+        val inCoda = context.getSystemService(JobScheduler::class.java)?.getPendingJob(LAVORO) != null
+        if (!inRitardo && !inCoda) salvaGuardatiFino(context, maxOf(guardatiFino(context), adesso))
+        programma(context)
+    }
+
+    /**
+     * Programma la prossima volta (una sola sveglia per tutti i promemoria). Con [recupera], se
+     * ne e' rimasto indietro uno (telefono spento a quell'ora, o sveglia persa) suona adesso.
+     */
+    fun programma(context: Context, recupera: Boolean = true) {
         val allarmi = context.getSystemService(AlarmManager::class.java) ?: return
         // i promemoria sono su tutti i dispositivi: suonano solo dove l'utente lo ha scelto
         val elenco = if (Archivio.promemoriaQui.value) promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value) else emptyList()
-        val prossima = prossimoPromemoria(elenco, maxOf(System.currentTimeMillis(), guardatiFino(context)))
+        val adesso = System.currentTimeMillis()
+        if (recupera && promemoriaTra(elenco, daGuardare(context, adesso), adesso).isNotEmpty()) scatta(context)
+        val prossima = prossimoPromemoria(elenco, maxOf(adesso, guardatiFino(context)))
         val intento = allarme(context)
+        salvaSveglia(context, prossima ?: 0L)
         if (prossima == null) {
             allarmi.cancel(intento)
             return
@@ -106,6 +140,8 @@ object Promemorie {
     /** All'ora del promemoria: i tempi si chiedono in un lavoro con la rete (il ricevitore ha pochi secondi). */
     fun scatta(context: Context) {
         val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
+        // gia' in coda o in corso: un secondo lo fermerebbe a meta' (e prima di finire riguarda l'ora: [esegui])
+        if (pianificatore.getPendingJob(LAVORO) != null) return
         fun lavoro() = JobInfo.Builder(LAVORO, ComponentName(context, LavoroSfondo::class.java))
             .setExtras(PersistableBundle().apply { putString("cosa", "promemoria") })
         // subito (un lavoro "urgente" non puo' avere una scadenza); se Android lo rifiuta, appena puo'
@@ -153,26 +189,32 @@ object Promemorie {
     /** Il lavoro: le notifiche dei promemoria di adesso, poi la prossima sveglia. */
     suspend fun esegui(context: Context) {
         withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
-        val orario = Archivio.orario.value
+        // con la rete lenta il lavoro dura: se intanto e' arrivata l'ora di un altro, tocca a lui
+        var giri = 0
+        while (mostraQuelliDiAdesso(context) && ++giri < 5) Unit
+        programma(context, recupera = false)
+    }
+
+    /** Le notifiche dei promemoria scaduti; falso se non ce n'erano. */
+    private suspend fun mostraQuelliDiAdesso(context: Context): Boolean {
+        val orario = Archivio.orario.value ?: return false
         val adesso = System.currentTimeMillis()
         // da dove si era arrivati (al massimo un'ora fa: un promemoria di ieri non serve piu')
         // fino a un minuto da adesso (la sveglia puo' arrivare un po' prima): ognuno una volta
         val fino = adesso + 60_000
-        val dal = maxOf(guardatiFino(context), adesso - 60 * 60_000)
+        val dal = daGuardare(context, adesso)
         val daMostrare = if (!Archivio.promemoriaQui.value) emptyList()
         else promemoriaTra(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), dal, fino)
-        if (orario != null) {
-            for (p in daMostrare) {
-                val n = withTimeoutOrNull(25_000) {
-                    withContext(Dispatchers.IO) {
-                        notificaPromemoria(p, orario, Archivio.nomi.value, Archivio.salvati.value, Archivio.posizioneRicordata())
-                    }
+        for (p in daMostrare) {
+            val n = withTimeoutOrNull(25_000) {
+                withContext(Dispatchers.IO) {
+                    notificaPromemoria(p, orario, Archivio.nomi.value, Archivio.salvati.value, Archivio.posizioneRicordata())
                 }
-                mostra(context, n ?: notificaSenzaTempi(p, adesso, Archivio.salvati.value, Archivio.nomi.value[p.fermataId]))
             }
-            salvaGuardatiFino(context, fino)
+            mostra(context, n ?: notificaSenzaTempi(p, adesso, Archivio.salvati.value, Archivio.nomi.value[p.fermataId]))
         }
-        programma(context)
+        salvaGuardatiFino(context, fino)
+        return daMostrare.isNotEmpty()
     }
 }
 
@@ -217,58 +259,101 @@ class LavoroSfondo : JobService() {
 }
 
 /**
- * "Avvisi sulle tue linee": ogni due ore circa (quando c'e' rete) si leggono gli
- * avvisi di Roma Mobilita'; quelli nuovi sulle tue linee e fermate, e lo
- * sciopero di domani, diventano una notifica.
+ * Gli avvisi: circa ogni quarto d'ora (quando c'e' rete) si guarda se la metro,
+ * le ferrovie o i tram che ti interessano si fermano, una stazione chiude o il
+ * servizio riprende; ogni due ore le deviazioni dei bus e gli scioperi. Chi non
+ * segue niente su ferro si controlla ogni due ore e basta.
  */
 object AvvisiLinee {
     const val CANALE = "avvisi_linee"
     private const val LAVORO = 4713
+    private const val MINUTI_FITTO = 15
+    private val unoAllaVolta = Mutex()
+
+    /** Ogni quanti minuti si controlla: lo dice l'ultimo controllo, che sa quali linee hai. */
+    private fun minuti(context: Context): Int = memoria(context).getInt("avvisi_minuti", MINUTI_FITTO)
+
+    private fun memoria(context: Context) = context.getSharedPreferences("sfondo", Context.MODE_PRIVATE)
 
     fun preparaCanale(context: Context) {
         context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
-            NotificationChannel(CANALE, tx("Avvisi sulle tue linee"), NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = tx("Deviazioni, lavori e scioperi che riguardano le tue linee e fermate")
+            NotificationChannel(CANALE, tx("Avvisi di servizio"), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = tx("Chiusure, deviazioni, lavori e scioperi sulle tue linee, sulla metro e sulle ferrovie")
                 setShowBadge(true)
             },
         )
     }
 
-    /** Il controllo periodico, se e' acceso (altrimenti si toglie). */
+    /** Il controllo periodico, se c'e' qualcosa da controllare (altrimenti si toglie). */
     fun programma(context: Context) {
         val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
-        if (!Archivio.avvisiLinee.value) {
+        if (!Archivio.sceltaAvvisi.value.attiva) {
             pianificatore.cancel(LAVORO)
             return
         }
-        if (pianificatore.getPendingJob(LAVORO) != null) return
+        val ogni = minuti(context) * 60_000L
+        if (pianificatore.getPendingJob(LAVORO)?.intervalMillis == ogni) return
         val lavoro = JobInfo.Builder(LAVORO, ComponentName(context, LavoroSfondo::class.java))
             .setExtras(PersistableBundle().apply { putString("cosa", "avvisi") })
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-            .setPeriodic(2 * 3600_000L, 30 * 60_000L)
+            .setPeriodic(ogni, maxOf(JobInfo.getMinFlexMillis(), ogni / 4))
             .setPersisted(true)
         runCatching { pianificatore.schedule(lavoro.build()) }
     }
 
-    suspend fun esegui(context: Context) {
-        if (!Archivio.avvisiLinee.value) return
-        // senza il permesso per le notifiche non si legge niente (e niente diventa "gia' visto"):
-        // gli avvisi arriveranno quando il permesso c'e'
-        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
-        withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
-        val orario = Archivio.orario.value
-        val tue = withContext(Dispatchers.IO) {
-            // le partenze dei tragitti salvati: in memoria, o quelle salvate per i widget
-            val partenze = Archivio.partenze.value.values.toList().ifEmpty { CodificaWidget.leggi(Archivio.datiWidget())?.partenze?.values?.toList().orEmpty() }
-            leTueLinee(orario, Archivio.preferiti.value, Archivio.fissate.value, partenze, Archivio.promemoria.value)
-        }
-        val visti = Archivio.avvisiVisti()
-        val esito = withContext(Dispatchers.IO) { controllaAvvisiPerTe(orario, tue, visti) } ?: return
-        Archivio.salvaAvvisiVisti(esito.visti)
-        esito.notifiche.forEach { mostra(context, it) }
+    /** Sono cambiate le scelte: si ricomincia fitto, poi il controllo dice se basta ogni due ore. */
+    fun cambiati(context: Context) {
+        memoria(context).edit().putInt("avvisi_minuti", MINUTI_FITTO).apply()
+        programma(context)
+        subito(context)
     }
 
-    fun mostra(context: Context, n: NotificaAvviso) {
+    /** Un controllo adesso (aprendo l'app o cambiando le scelte), al massimo uno ogni cinque minuti con le stesse scelte. */
+    fun subito(context: Context) {
+        val app = context.applicationContext
+        val scelta = Archivio.sceltaAvvisi.value
+        val adesso = System.currentTimeMillis()
+        if (scelta == ultimaScelta && adesso - ultimoControllo in 0 until 5 * 60_000L) return
+        ultimaScelta = scelta
+        ambito.launch { esegui(app) }
+    }
+
+    private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var ultimaScelta: SceltaAvvisi? = null
+    private var ultimoControllo = 0L
+
+    suspend fun esegui(context: Context) = unoAllaVolta.withLock {
+        val scelta = Archivio.sceltaAvvisi.value
+        if (!scelta.attiva) return@withLock
+        // senza il permesso per le notifiche non si legge niente (e niente diventa "gia' visto"):
+        // gli avvisi arriveranno quando il permesso c'e'
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return@withLock
+        withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
+        ultimoControllo = System.currentTimeMillis()
+        val esito = withContext(Dispatchers.IO) {
+            val orario = Archivio.orario.value
+            val adesso = System.currentTimeMillis()
+            val tue = Archivio.leMieLinee()
+            val frequenti = lineeFrequenti(Archivio.lineeUsate.value, adesso)
+            memoria(context).edit().putInt("avvisi_minuti", minutiTraControlli(scelta, lineeConAvvisi(scelta, tue, frequenti))).apply()
+            controllaAvvisi(orario, scelta, tue, frequenti, Archivio.nomi.value, Archivio.avvisiVisti(), Archivio.avvisiFeedMs, adesso)
+        }
+        if (esito != null) {
+            Archivio.salvaAvvisiVisti(esito.visti)
+            if (esito.completo) Archivio.avvisiFeedMs = System.currentTimeMillis()
+            esito.notifiche.forEach { mostra(context, it) }
+            // la metro di un tragitto salvato e' ferma: poco dopo, nella stessa notifica (senza
+            // suonare di nuovo), anche come andarci lo stesso
+            val conPiani = withContext(Dispatchers.IO) {
+                conPianiB(esito.notifiche, Archivio.orario.value, Archivio.salvati.value, Archivio.partenzeNote(), Archivio.posizioneRicordata())
+            }
+            conPiani.filter { it !in esito.notifiche }.forEach { mostra(context, it, aggiornata = true) }
+        }
+        // per ultimo: riprogrammare un lavoro ferma quello in corso, che puo' essere proprio questo
+        programma(context)
+    }
+
+    fun mostra(context: Context, n: NotificaAvviso, aggiornata: Boolean = false) {
         val apri = PendingIntent.getActivity(
             context, n.id.hashCode(),
             Intent(context, MainActivity::class.java)
@@ -283,6 +368,7 @@ object AvvisiLinee {
             .setStyle(NotificationCompat.BigTextStyle().bigText(n.testo))
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setAutoCancel(true)
+            .setOnlyAlertOnce(aggiornata)
             .setContentIntent(apri)
         runCatching { NotificationManagerCompat.from(context).notify("avvisi", n.id.hashCode(), b.build()) }
     }

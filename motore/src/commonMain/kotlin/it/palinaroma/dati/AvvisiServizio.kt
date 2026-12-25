@@ -1,6 +1,8 @@
 package it.palinaroma.dati
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.datetime.number
 
 /*
@@ -27,6 +29,10 @@ data class AvvisoServizio(
     val url: String?,
     /** Cause di GTFS-Realtime (4 = sciopero...), 0 se manca. */
     val causa: Int = 0,
+    /** Le frasi che dicono cosa e' chiuso, se si sanno ("Metro A, stop Battistini-Ottaviano"): per capire quale tratta. */
+    val chiusura: String = "",
+    /** Un guasto, un intervento: finisce in giornata, per un viaggio di domani non conta. */
+    val momentaneo: Boolean = false,
 ) {
     fun attivo(adesso: Long): Boolean =
         periodi.isEmpty() || periodi.any { (inizio, fine) -> (inizio == 0L || inizio <= adesso) && (fine == 0L || adesso <= fine) }
@@ -168,7 +174,10 @@ object FeedAvvisi {
     }
 }
 
-/** Gli avvisi di Roma Mobilita', tenuti in memoria qualche minuto. */
+/**
+ * Gli avvisi di Roma Mobilita', tenuti in memoria qualche minuto: il feed (bus) e
+ * le notizie del sito (metro, ferrovie, tram e scioperi, vedi [Infomobilita]).
+ */
 object AvvisiRoma {
     const val URL = "https://romamobilita.it/sites/default/files/rome_rtgtfs_service_alerts_feed.pb"
 
@@ -179,13 +188,19 @@ object AvvisiRoma {
         decodifica = { FeedAvvisi.leggi(it) },
     )
 
-    /** Gli avvisi (vuoto se il feed non si legge: gli avvisi non devono fermare nient'altro). */
-    suspend fun tutti(): List<AvvisoServizio> = try {
+    /** Solo il feed, o null se non si legge. */
+    suspend fun dalFeed(): List<AvvisoServizio>? = try {
         feed.ottieni()
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {
-        emptyList()
+        null
+    }
+
+    /** Tutti gli avvisi (vuoto se non si legge niente: gli avvisi non devono fermare nient'altro). */
+    suspend fun tutti(): List<AvvisoServizio> = coroutineScope {
+        val notizie = async { Infomobilita.avvisi() }
+        dalFeed().orEmpty() + notizie.await()
     }
 }
 
@@ -206,6 +221,8 @@ data class SchedaAvviso(
     /** Comincia piu' avanti: si mostra piu' in piccolo. */
     val futuro: Boolean,
     val perVoce: String,
+    /** Adesso la linea e' ferma o una stazione e' chiusa: nella schermata della linea sta in cima, non dopo il percorso. */
+    val ferma: Boolean = false,
 )
 
 fun testoEffetto(effetto: Int): String? = when (effetto) {
@@ -217,6 +234,7 @@ fun testoEffetto(effetto: Int): String? = when (effetto) {
     6 -> tx("Servizio modificato")
     9 -> tx("Fermata spostata")
     11 -> tx("Accessibilità")
+    EFFETTO_STAZIONE_CHIUSA -> tx("Stazione chiusa")
     else -> null
 }
 
@@ -228,8 +246,10 @@ fun testoInLingua(testi: Map<String, String>, lingua: String = Lingue.attuale.co
 fun pulisciTestoAvviso(testo: String): String =
     testo.replace(Regex("<br\\s*/?>|</p>", RegexOption.IGNORE_CASE), "\n")
         .replace(Regex("<[^>]+>"), "")
-        .replace("&nbsp;", " ").replace("&amp;", "&").replace("&quot;", "\"").replace("&#39;", "'")
-        .replace("&lt;", "<").replace("&gt;", ">")
+        .replace("&nbsp;", " ").replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">")
+        // "nell&#039;area", "&#8217;": i caratteri scritti con il numero
+        .replace(Regex("&#(\\d{1,5});")) { m -> m.groupValues[1].toIntOrNull()?.takeIf { it in 32..0xFFFF }?.toChar()?.toString() ?: m.value }
+        .replace("&amp;", "&")
         .lines().map { it.trim().replace(Regex("\\s+"), " ") }
         .filter { it.isNotEmpty() }
         .joinToString("\n")
@@ -253,7 +273,8 @@ fun schedaAvviso(a: AvvisoServizio, adesso: Long, nomiLinee: List<String> = empt
             ?.takeIf { it - adesso < 400L * 24 * 3600 }
             ?.let { tx("fino al {0}", giornoEOraBreve(it)) }
     }
-    val tipo = testoEffetto(a.effetto)
+    // le notizie sulla metro dicono di solito una tratta: "interrotto", non "sospeso"
+    val tipo = if (a.effetto == 1 && a.chiusura.isNotEmpty()) tx("Servizio interrotto") else testoEffetto(a.effetto)
     return SchedaAvviso(
         id = a.id,
         titolo = titolo.ifEmpty { testo.lineSequence().firstOrNull().orEmpty() },
@@ -265,6 +286,7 @@ fun schedaAvviso(a: AvvisoServizio, adesso: Long, nomiLinee: List<String> = empt
         futuro = futuro,
         perVoce = listOfNotNull(tx("Avviso"), tipo, nomiLinee.takeIf { it.isNotEmpty() }?.joinToString(", "), titolo, periodo)
             .joinToString(". ") + ".",
+        ferma = !futuro && (a.effetto == 1 || a.effetto == EFFETTO_STAZIONE_CHIUSA),
     )
 }
 
@@ -306,9 +328,10 @@ fun avvisiDelTragitto(avvisi: List<AvvisoServizio>, linee: Map<String, String>, 
 /** Le linee dell'app dei mezzi di un tragitto di Transitous (id -> nome), per trovarne gli avvisi. */
 fun lineeDelTragitto(orario: Orario, t: Tragitto): Map<String, String> {
     val corse = t.mezzi.mapNotNull { corsaApp(it.corsaId) }
-    if (corse.isEmpty()) return emptyMap()
-    val info = orario.corse(corse)
-    return info.values.associate { it.lineaId to (orario.linea(it.lineaId)?.nome ?: it.lineaId) }
+    val info = if (corse.isEmpty()) emptyMap() else orario.corse(corse)
+    // la metro e i treni Cotral anche dal codice della linea: le loro corse possono non essere nell'orario
+    val ferro = t.mezzi.mapNotNull { lineaAppDelTratto(it, null) }.filter { it in LineeFerro.TUTTE }
+    return (info.values.map { it.lineaId } + ferro).distinct().associateWith { orario.linea(it)?.nome ?: it }
 }
 
 /** Le fermate dell'app dove si sale e si scende in un tragitto, per gli avvisi sulle fermate. */
@@ -329,14 +352,17 @@ private suspend fun senzaErrori(blocco: suspend () -> List<SchedaAvviso>): List<
     emptyList()
 }
 
+/** Le reti di cui Roma Mobilita' da' notizie: la sua e i treni Cotral (Metromare e Roma Nord). */
+fun conAvvisi(id: String): Boolean = Rete.di(id).let { it == Rete.ROMA || it == Rete.COTRAL_TRENI }
+
 /** Gli avvisi di Roma Mobilita' sulla linea [lineaId] (vuoto per le altre reti o senza rete). */
 suspend fun avvisiPerLinea(lineaId: String): List<SchedaAvviso> = senzaErrori {
-    if (Rete.di(lineaId) != Rete.ROMA) emptyList() else avvisiDellaLinea(AvvisiRoma.tutti(), lineaId, adessoMs() / 1000)
+    if (!conAvvisi(lineaId)) emptyList() else avvisiDellaLinea(AvvisiRoma.tutti(), lineaId, adessoMs() / 1000)
 }
 
-/** Gli avvisi per la fermata [fermataId] e le linee di Roma che ci passano. */
+/** Gli avvisi per la fermata [fermataId] e le linee di Roma e dei treni Cotral che ci passano. */
 suspend fun avvisiPerFermata(orario: Orario, fermataId: String): List<SchedaAvviso> = senzaErrori {
-    val membri = orario.stazioneUnita(fermataId).filter { Rete.di(it) == Rete.ROMA }
+    val membri = orario.stazioneUnita(fermataId).filter { conAvvisi(it) }
     if (membri.isEmpty()) {
         emptyList()
     } else {
@@ -353,7 +379,9 @@ suspend fun avvisiPerFermata(orario: Orario, fermataId: String): List<SchedaAvvi
             avvisiAccessibilita(nomi.flatMap { statiDellaStazione(stati, it, metro) }.distinct())
         }
         val avvisi = AvvisiRoma.tutti()
-        accessibilita + if (avvisi.isEmpty()) emptyList() else avvisiDellaFermata(avvisi, membri, linee, adessoMs() / 1000)
+        // qui la linea non ferma: dove salire, prima di tutto
+        val sospesa = avvisiFermataSospesa(orario, membri, adessoMs() / 1000)
+        sospesa + accessibilita + if (avvisi.isEmpty()) emptyList() else avvisiDellaFermata(avvisi, membri, linee, adessoMs() / 1000)
     }
 }
 

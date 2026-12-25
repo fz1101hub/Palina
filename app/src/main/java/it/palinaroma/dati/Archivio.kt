@@ -6,6 +6,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.util.Log
 import it.palinaroma.BuildConfig
+import it.palinaroma.ponte.CodificaWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -81,9 +82,13 @@ object Archivio {
     private val _cifreLed = MutableStateFlow(true)
     val cifreLed: StateFlow<Boolean> = _cifreLed.asStateFlow()
 
-    /** "Avvisi sulle tue linee": il controllo in sottofondo degli avvisi e degli scioperi. */
-    private val _avvisiLinee = MutableStateFlow(true)
-    val avvisiLinee: StateFlow<Boolean> = _avvisiLinee.asStateFlow()
+    /** Di cosa avvisare (Impostazioni e campanella di una linea): il controllo in sottofondo degli avvisi. */
+    private val _sceltaAvvisi = MutableStateFlow(SceltaAvvisi())
+    val sceltaAvvisi: StateFlow<SceltaAvvisi> = _sceltaAvvisi.asStateFlow()
+
+    /** Quando si sono usate le linee (solo sul telefono): per gli avvisi sulle linee che usi spesso. */
+    private val _lineeUsate = MutableStateFlow<Map<String, List<Long>>>(emptyMap())
+    val lineeUsate: StateFlow<Map<String, List<Long>>> = _lineeUsate.asStateFlow()
 
     /** La lingua scelta nelle impostazioni di Palina: "" segue il telefono. */
     private val _lingua = MutableStateFlow("")
@@ -103,6 +108,9 @@ object Archivio {
 
     /** Chi deve riprogrammare le notifiche quando cambiano i promemoria. */
     var quandoCambianoPromemoria: ((Context) -> Unit)? = null
+
+    /** Chi deve ricontrollare gli avvisi quando cambiano le scelte. */
+    var quandoCambianoAvvisi: ((Context) -> Unit)? = null
 
     /** I nomi dati alle fermate preferite ("Casa", "Lavoro"). */
     private val _nomi = MutableStateFlow<Map<String, String>>(emptyMap())
@@ -129,19 +137,43 @@ object Archivio {
 
     private val impostazioni by lazy { app.getSharedPreferences("palina", Context.MODE_PRIVATE) }
 
+    /**
+     * Quello che riguarda dove sei e cosa fai (l'ultima posizione, le fermate aperte, i dati dei
+     * widget, l'avviso in corso) sta in un file a parte, escluso dal backup di Android: non lascia
+     * il telefono (vedi res/xml/regole_*.xml).
+     */
+    fun soloQui(context: Context): android.content.SharedPreferences = context.getSharedPreferences("solo_qui", Context.MODE_PRIVATE)
+
+    private val memoriaQui by lazy { soloQui(app) }
+
+    /** Le versioni fino alla 0.32 li tenevano con le impostazioni: si spostano una volta. */
+    private fun spostaSoloQui() {
+        val chiavi = listOf("posizione", "abitudini", "widget", "avviso").filter { impostazioni.contains(it) }
+        if (chiavi.isEmpty() && !impostazioni.contains("posizione_ms")) return
+        runCatching {
+            val verso = memoriaQui.edit()
+            chiavi.forEach { k -> impostazioni.getString(k, null)?.let { verso.putString(k, it) } }
+            verso.putLong("posizione_ms", impostazioni.getLong("posizione_ms", 0L))
+            if (verso.commit()) impostazioni.edit().apply { (chiavi + "posizione_ms").forEach { remove(it) } }.apply()
+        }.onFailure { Log.e("Archivio", "dati solo di questo telefono", it) }
+    }
+
     fun inizializza(context: Context) {
         app = context.applicationContext
+        spostaSoloQui()
         _preferiti.value = impostazioni.getStringSet("preferiti", emptySet())?.toSet() ?: emptySet()
         _fissate.value = impostazioni.getStringSet("linee_fissate", emptySet())?.toSet() ?: emptySet()
         _aspetto.value = impostazioni.getString("aspetto", null)
             ?.let { nome -> Aspetto.entries.firstOrNull { it.name == nome } } ?: Aspetto.AUTOMATICO
         _cifreLed.value = impostazioni.getBoolean("cifre_led", true)
-        _avvisiLinee.value = impostazioni.getBoolean("avvisi_linee", true)
+        // "avvisi_linee" era l'unico interruttore fino alla 0.33
+        _sceltaAvvisi.value = CodificaSceltaAvvisi.leggi(impostazioni.getString("avvisi_scelte", null), impostazioni.getBoolean("avvisi_linee", true))
+        _lineeUsate.value = CodificaAbitudini.leggi(memoriaQui.getString("linee_usate", null))
         _lingua.value = impostazioni.getString("lingua", "").orEmpty()
         _salvati.value = CodificaTragittiSalvati.leggi(impostazioni.getString("tragitti_salvati", null))
         _nomi.value = CodificaNomi.leggi(impostazioni.getString("nomi_fermate", null))
         _promemoria.value = CodificaPromemoria.leggi(impostazioni.getString("promemoria", null))
-        _abitudini.value = CodificaAbitudini.leggi(impostazioni.getString("abitudini", null))
+        _abitudini.value = CodificaAbitudini.leggi(memoriaQui.getString("abitudini", null))
         _senzaGradini.value = impostazioni.getBoolean("tragitti_senza_gradini", false)
         OpzioniTragitti.senzaGradini = _senzaGradini.value
         _lineeEvitate.value = lineeEvitateAttive(
@@ -391,11 +423,40 @@ object Archivio {
         scriviSalvati(rinominaTragittoSalvato(_salvati.value, id, nome))
     }
 
-    fun impostaAvvisiLinee(attivi: Boolean) {
-        _avvisiLinee.value = attivi
-        impostazioni.edit().putBoolean("avvisi_linee", attivi).apply()
-        quandoCambianoPromemoria?.invoke(app)
+    fun impostaSceltaAvvisi(scelta: SceltaAvvisi) {
+        _sceltaAvvisi.value = scelta
+        impostazioni.edit().putString("avvisi_scelte", CodificaSceltaAvvisi.scrivi(scelta)).apply()
+        quandoCambianoAvvisi?.invoke(app)
     }
+
+    /** Si sono aperte, seguite o prese le [linee]: il telefono lo ricorda (le ultime 4 settimane), se servono per gli avvisi. */
+    fun registraLinee(linee: Collection<String>) {
+        val nuove = conUsoLinee(_lineeUsate.value, linee, System.currentTimeMillis())
+        if (nuove == _lineeUsate.value) return
+        impostaLineeUsate(nuove)
+    }
+
+    /** Sostituisce l'uso ricordato delle linee (le prove; [registraLinee] lo aggiunge una volta per volta). */
+    fun impostaLineeUsate(storico: Map<String, List<Long>>) {
+        _lineeUsate.value = storico
+        memoriaQui.edit().putString("linee_usate", CodificaAbitudini.scrivi(storico)).apply()
+    }
+
+    /** Le tue linee e fermate, per gli avvisi (legge il database: fuori dal thread dell'interfaccia). */
+    fun leMieLinee(): LeTueLinee =
+        leTueLinee(orario.value, preferiti.value, fissate.value, partenzeNote().values.toList(), promemoria.value)
+
+    /** Le ultime partenze dei tragitti salvati: in memoria, o quelle salvate per i widget. */
+    fun partenzeNote(): Map<String, PartenzeTragitto> = partenze.value.ifEmpty { CodificaWidget.leggi(datiWidget())?.partenze.orEmpty() }
+
+    /** Le linee e le fermate di cui arrivano gli avvisi, con le scelte di adesso. */
+    fun lineeConAvvisiAdesso(): LeTueLinee =
+        lineeConAvvisi(sceltaAvvisi.value, leMieLinee(), lineeFrequenti(lineeUsate.value, System.currentTimeMillis()))
+
+    /** Quando si e' letto l'ultima volta il feed dei bus per gli avvisi (0: mai). */
+    var avvisiFeedMs: Long
+        get() = impostazioni.getLong("avvisi_feed_ms", 0L)
+        set(v) = impostazioni.edit().putLong("avvisi_feed_ms", v).apply()
 
     /** Gli avvisi gia' notificati (null: mai controllato). */
     fun avvisiVisti(): Set<String>? = CodificaVisti.leggi(impostazioni.getString("avvisi_visti", null))
@@ -427,22 +488,31 @@ object Archivio {
         val nuove = conApertura(_abitudini.value, id, System.currentTimeMillis())
         if (nuove == _abitudini.value) return
         _abitudini.value = nuove
-        impostazioni.edit().putString("abitudini", CodificaAbitudini.scrivi(nuove)).apply()
+        memoriaQui.edit().putString("abitudini", CodificaAbitudini.scrivi(nuove)).apply()
     }
 
     /** Sostituisce le aperture ricordate (le prove; [registraApertura] le aggiunge una per volta). */
     fun impostaAbitudini(storico: Map<String, List<Long>>) {
         _abitudini.value = storico
-        impostazioni.edit().putString("abitudini", CodificaAbitudini.scrivi(storico)).apply()
+        memoriaQui.edit().putString("abitudini", CodificaAbitudini.scrivi(storico)).apply()
     }
 
     /** "Evita una linea" nei tragitti, o "Usa di nuovo" se e' gia' evitata. */
     fun evitaLinea(linea: LineaEvitata) {
         val adesso = System.currentTimeMillis()
-        val nuove = cambiaLineaEvitata(lineeEvitateAttive(_lineeEvitate.value, adesso), linea, adesso)
+        impostaLineeEvitate(cambiaLineaEvitata(lineeEvitateAttive(_lineeEvitate.value, adesso), linea, adesso))
+    }
+
+    /** Il piano B: i tragitti senza la linea ferma, per tre ore. */
+    fun applicaPianoB(evitate: List<LineaEvitata>) =
+        impostaLineeEvitate(conPianoB(_lineeEvitate.value, evitate, System.currentTimeMillis()))
+
+    private fun impostaLineeEvitate(nuove: List<LineaEvitata>) {
         _lineeEvitate.value = nuove
         OpzioniTragitti.lineeEvitate = nuove
         impostazioni.edit().putString("tragitti_linee_evitate", CodificaLineeEvitate.scrivi(nuove)).apply()
+        // i widget dei tragitti salvati si rifanno senza (o di nuovo con) quella linea
+        quandoCambia?.invoke(app)
     }
 
     fun impostaSenzaGradini(si: Boolean) {
@@ -464,6 +534,8 @@ object Archivio {
     fun rimuoviTragitto(id: String) {
         scriviSalvati(rimuoviTragittoSalvato(_salvati.value, id))
         _partenze.value = _partenze.value - id
+        val restano = senzaPromemoriaDelTragitto(_promemoria.value, id)
+        if (restano.size != _promemoria.value.size) scriviPromemoria(restano)
     }
 
     private fun scriviSalvati(nuovi: List<TragittoSalvato>) {
@@ -480,21 +552,21 @@ object Archivio {
     suspend fun aggiornaPartenze(t: TragittoSalvato, forza: Boolean = false) {
         val prima = _partenze.value[t.id]
         val adesso = System.currentTimeMillis()
-        if (!forza && prima != null && adesso - prima.calcolato < 120_000 && prima.partenze.any { it.partenza > adesso }) return
+        if (!forza && partenzeAncoraBuone(prima, adesso)) return
         val posizione = if (t.partenza.tipo == TipoLuogo.POSIZIONE) posizioneAttuale(app)?.let { Punto(it.latitude, it.longitude) } else null
-        val nuove = partenzeTragittoSalvato(t, posizione)
+        val nuove = partenzeTragittoSalvato(t, posizione, _orario.value)
         // senza rete restano quelle di prima
-        _partenze.value = _partenze.value + (t.id to if (nuove.partenze.isEmpty() && prima != null && prima.partenze.any { it.partenza > adesso }) prima else nuove)
+        _partenze.value = _partenze.value + (t.id to partenzeDaTenere(prima, nuove, adesso))
     }
 
     // --- l'ultima posizione, anche dopo che l'app si e' chiusa (per i widget)
 
     fun ricordaPosizione(lat: Double, lon: Double) {
         if (!::app.isInitialized) return
-        val ultima = impostazioni.getLong("posizione_ms", 0L)
+        val ultima = memoriaQui.getLong("posizione_ms", 0L)
         val adesso = System.currentTimeMillis()
         if (adesso - ultima < 30_000) return
-        impostazioni.edit()
+        memoriaQui.edit()
             .putString("posizione", "$lat,$lon")
             .putLong("posizione_ms", adesso)
             .apply()
@@ -503,18 +575,18 @@ object Archivio {
     /** L'ultima posizione salvata, se di meno di [etaMassimaMs]. */
     fun posizioneRicordata(etaMassimaMs: Long = 6 * 3600_000L): Punto? {
         if (!::app.isInitialized) return null
-        if (System.currentTimeMillis() - impostazioni.getLong("posizione_ms", 0L) > etaMassimaMs) return null
-        val parti = impostazioni.getString("posizione", null)?.split(',') ?: return null
+        if (System.currentTimeMillis() - memoriaQui.getLong("posizione_ms", 0L) > etaMassimaMs) return null
+        val parti = memoriaQui.getString("posizione", null)?.split(',') ?: return null
         val lat = parti.getOrNull(0)?.toDoubleOrNull() ?: return null
         val lon = parti.getOrNull(1)?.toDoubleOrNull() ?: return null
         return Punto(lat, lon)
     }
 
     /** I dati dei widget, salvati in JSON: si ridisegnano ogni minuto anche se l'app e' stata chiusa. */
-    fun datiWidget(): String? = if (::app.isInitialized) impostazioni.getString("widget", null) else null
+    fun datiWidget(): String? = if (::app.isInitialized) memoriaQui.getString("widget", null) else null
 
     fun salvaDatiWidget(json: String) {
-        impostazioni.edit().putString("widget", json).apply()
+        memoriaQui.edit().putString("widget", json).apply()
     }
 
     fun scegliAspetto(aspetto: Aspetto) {
@@ -566,7 +638,8 @@ object Archivio {
     /** I dati arrivati da un altro dispositivo, da un file o da una copia: si riscrivono le chiavi. */
     fun applicaVistaUtente(v: VistaUtente) {
         val c = chiaviDaVista(v)
-        impostazioni.edit()
+        val cambiano = v.promemoria != _promemoria.value || v.tragitti != _salvati.value
+        val scritte = impostazioni.edit()
             .putStringSet("preferiti", c.preferiti.toSet())
             .putStringSet("linee_fissate", c.fissate.toSet())
             .putString("nomi_fermate", c.nomi)
@@ -574,7 +647,8 @@ object Archivio {
             .putString("luoghi_recenti", c.luoghi)
             .putString("promemoria", c.promemoria)
             .putBoolean("tragitti_senza_gradini", c.senzaGradini)
-            .apply()
+            // subito su disco: se Android chiude l'app qui, alla riapertura ci sono gia' (vedi [Sincronia.applicata])
+            .commit()
         _preferiti.value = v.preferiti
         _fissate.value = v.fissate
         _nomi.value = v.nomi
@@ -582,7 +656,9 @@ object Archivio {
         _promemoria.value = v.promemoria
         _senzaGradini.value = v.senzaGradini
         OpzioniTragitti.senzaGradini = v.senzaGradini
+        if (scritte) Sincronia.applicata()
         quandoCambia?.invoke(app)
-        quandoCambianoPromemoria?.invoke(app)
+        // solo se e' cambiato qualcosa che suona: Drive porta spesso altro (un luogo recente)
+        if (cambiano) quandoCambianoPromemoria?.invoke(app)
     }
 }

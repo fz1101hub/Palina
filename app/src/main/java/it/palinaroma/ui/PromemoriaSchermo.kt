@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -75,6 +76,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import it.palinaroma.dati.nomeGiornoSettimana
 
 /**
  * Il foglio di un promemoria ricorrente: i giorni, l'ora e, per una linea,
@@ -115,13 +119,14 @@ fun FoglioPromemoria(iniziale: Promemoria, titolo: String, esistente: Boolean, c
                 }) { Text(tx("Fatto"), color = Accento) }
             },
             dismissButton = { TextButton(onClick = { sceltaOra = false }) { Text(tx("Annulla"), color = Secondario) } },
-            text = { TimePicker(state = orologio) },
+            text = { Column(Modifier.verticalScroll(rememberScrollState())) { TimePicker(state = orologio) } },
         )
     }
 
     ModalBottomSheet(onDismissRequest = chiudi, sheetState = stato, containerColor = Superficie) {
         Column(
             Modifier
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 20.dp)
                 .navigationBarsPadding()
@@ -146,7 +151,7 @@ fun FoglioPromemoria(iniziale: Promemoria, titolo: String, esistente: Boolean, c
                             .background(if (scelto) Oro else Color.Transparent)
                             .border(1.5.dp, if (scelto) Oro else Bordo, CircleShape)
                             .toggleable(value = scelto, role = Role.Checkbox) { giorni = if (it) giorni + giorno else giorni - giorno }
-                            .semantics { contentDescription = lettera },
+                            .clearAndSetSemantics { contentDescription = nomeGiornoSettimana(giorno) },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(lettera, color = if (scelto) Inchiostro else Testo, fontWeight = FontWeight.Bold)
@@ -271,6 +276,7 @@ fun RigaPromemoria(voce: VocePromemoria, apri: () -> Unit, accendi: (Boolean) ->
         Switch(
             checked = voce.attivo,
             onCheckedChange = accendi,
+            modifier = Modifier.semantics { contentDescription = voce.titolo },
             colors = SwitchDefaults.colors(checkedTrackColor = Oro, checkedThumbColor = Inchiostro, checkedBorderColor = Oro),
         )
     }

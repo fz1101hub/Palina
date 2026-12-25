@@ -2,6 +2,7 @@ package it.palinaroma.avviso
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import it.palinaroma.dati.Archivio
@@ -16,6 +17,10 @@ import it.palinaroma.ponte.testoJson
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /**
  * "Avvisami" sul telefono Android: il calcolo e' nel motore condiviso con
@@ -30,7 +35,7 @@ object Avvisatore {
     private var motore: MotoreSegui? = null
     private var orarioDelMotore: Orario? = null
 
-    private fun memoria(context: Context) = context.getSharedPreferences("palina", Context.MODE_PRIVATE)
+    private fun memoria(context: Context) = Archivio.soloQui(context)
 
     /** Il motore per l'orario aperto (un seguimento salvato si riprende). */
     fun motore(context: Context): MotoreSegui? {
@@ -73,8 +78,12 @@ object Avvisatore {
         val m = motore(context) ?: return null
         val posizione = if (quando == "uscire" && haPermessoPosizione(context)) posizioneAttuale(context, 5_000) else null
         val s = m.avvisami(fermataId, lineaId, capolinea, quando, posizione != null, posizione?.latitude ?: 0.0, posizione?.longitude ?: 0.0, scendi, blocco)
-        pubblica(context, s)
-        if (s != null) avviaServizio(context)
+        // non si puo' (senza rete, nessun passaggio): se si seguiva gia' qualcosa, continua
+        if (s != null) {
+            Archivio.registraLinee(listOf(lineaId))
+            pubblica(context, s)
+            avviaServizio(context)
+        }
         return s
     }
 
@@ -98,9 +107,19 @@ object Avvisatore {
         aggiornaServizio(context)
     }
 
+    private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    /** Come [scendiA], senza aspettare: la schermata si chiude subito e la scelta non si perde. */
+    fun scegliDiscesa(context: Context, fermataId: String) {
+        val app = context.applicationContext
+        ambito.launch { runCatching { scendiA(app, fermataId) }.onFailure { Log.w("Avvisatore", "discesa", it) } }
+    }
+
     fun smetti(context: Context) {
         smettiQui(context)
-        context.startService(Intent(context, ServizioAvviso::class.java).setAction(ServizioAvviso.FERMA))
+        daAvviare = false
+        runCatching { context.startService(Intent(context, ServizioAvviso::class.java).setAction(ServizioAvviso.FERMA)) }
+            .onFailure { context.stopService(Intent(context, ServizioAvviso::class.java)) }
     }
 
     /** Smette senza fermare il servizio (lo chiama il servizio stesso). */
@@ -112,8 +131,21 @@ object Avvisatore {
     /** Le notifiche si possono mostrare (da Android 13 serve il permesso). */
     fun notificheConsentite(context: Context): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
 
+    /**
+     * Da Android 12 un servizio in primo piano non parte con l'app in sottofondo (per esempio se la
+     * si lascia mentre arrivano i tempi): resta da avviare, e si riprova quando si torna nell'app.
+     */
+    private var daAvviare = false
+
     private fun avviaServizio(context: Context) {
-        ContextCompat.startForegroundService(context, Intent(context, ServizioAvviso::class.java))
+        daAvviare = runCatching { ContextCompat.startForegroundService(context, Intent(context, ServizioAvviso::class.java)) }
+            .onFailure { Log.w("Avvisatore", "servizio non avviato", it) }
+            .isFailure
+    }
+
+    /** L'app e' in primo piano: se il servizio non era potuto partire, adesso puo'. */
+    fun appInPrimoPiano(context: Context) {
+        if (daAvviare && _stato.value != null) avviaServizio(context)
     }
 
     private fun aggiornaServizio(context: Context) {

@@ -18,6 +18,8 @@ import it.palinaroma.dati.luogoDaJson
 import it.palinaroma.dati.luogoInJson
 import it.palinaroma.dati.oggetto
 import it.palinaroma.dati.oraARoma
+import it.palinaroma.dati.partenzeAncoraBuone
+import it.palinaroma.dati.partenzeDaTenere
 import it.palinaroma.dati.partenzeTragittoSalvato
 import it.palinaroma.dati.tragittoPerWidget
 import it.palinaroma.dati.tx
@@ -109,6 +111,22 @@ object CodificaWidget {
  * Le partenze gia' calcolate ([partenzePrima]) si richiedono a Transitous solo
  * dopo un quarto d'ora o quando sono finite ([forza]: sempre).
  */
+private const val TABELLONE_ANCORA_BUONO_MS = 60 * 60_000L
+
+/**
+ * Il tabellone da mostrare: quello [nuovo], ma se e' senza nessun passaggio (di
+ * solito perche' in quel momento la rete non c'era) e [prima], di meno di un'ora
+ * fa, ne aveva per le stesse fermate, resta quello di prima con la sua ora.
+ */
+fun tabelloneDaTenere(prima: TabelloneOrologio?, nuovo: TabelloneOrologio?, adessoMs: Long): TabelloneOrologio? {
+    if (prima == null || adessoMs - prima.creato !in 0..TABELLONE_ANCORA_BUONO_MS) return nuovo
+    if (nuovo == null) return prima
+    if (nuovo.fermate.any { it.righe.isNotEmpty() }) return nuovo
+    val ids = nuovo.fermate.map { it.id }.toSet()
+    val ancora = prima.fermate.any { f -> f.id in ids && f.righe.any { it.prossimi(adessoMs / 1000).isNotEmpty() } }
+    return if (ancora) prima else nuovo
+}
+
 suspend fun calcolaDatiWidget(
     orario: Orario,
     preferiti: Set<String>,
@@ -121,6 +139,8 @@ suspend fun calcolaDatiWidget(
     tragittiWidget: Collection<String>? = null,
     nomi: Map<String, String> = emptyMap(),
     abitudini: Map<String, List<Long>> = emptyMap(),
+    /** Il tabellone di prima: senza rete resta quello (vedi [tabelloneDaTenere]). */
+    tabellonePrima: TabelloneOrologio? = null,
 ): DatiWidget = coroutineScope {
     val adesso = adessoMs()
     // "di solito a quest'ora": la fermata va nel tabellone anche se non e' preferita
@@ -131,13 +151,9 @@ suspend fun calcolaDatiWidget(
         async {
             val prima = partenzePrima[t.id]
             t.id to when {
-                !forza && prima != null && adesso - prima.calcolato < 15 * 60_000 &&
-                    prima.partenze.any { it.partenza > adesso + 60_000 } -> prima
+                !forza && partenzeAncoraBuone(prima, adesso, etaMs = 15 * 60_000, margineMs = 60_000) -> prima
                 else -> try {
-                    partenzeTragittoSalvato(t, posizione).let { nuove ->
-                        // senza rete restano quelle di prima, se ce ne sono ancora
-                        if (nuove.partenze.isEmpty() && prima != null && prima.partenze.any { it.partenza > adesso }) prima else nuove
-                    }
+                    partenzeDaTenere(prima, partenzeTragittoSalvato(t, posizione, orario), adesso)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -155,7 +171,7 @@ suspend fun calcolaDatiWidget(
     }
     DatiWidget(
         creato = adesso,
-        tabellone = tabellone,
+        tabellone = tabelloneDaTenere(tabellonePrima, tabellone, adesso),
         fissate = fissate,
         salvati = salvati,
         partenze = partenze.awaitAll().mapNotNull { (id, p) -> p?.let { id to it } }.toMap(),

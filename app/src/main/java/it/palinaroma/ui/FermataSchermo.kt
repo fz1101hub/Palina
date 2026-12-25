@@ -75,6 +75,7 @@ import it.palinaroma.dati.legendaFermata
 import it.palinaroma.dati.testoAvviso
 import it.palinaroma.dati.SchedaAvviso
 import it.palinaroma.dati.avvisiPerFermata
+import it.palinaroma.dati.lineeUsateAprendo
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.Arrivo
 import it.palinaroma.dati.ArriviDivisi
@@ -175,10 +176,14 @@ fun FermataSchermo(
     val affidabilita by produceState<DatiAffidabilita?>(initialValue = null) { value = Affidabilita.dati() }
     // per "Di solito a quest'ora" in Home: l'apertura resta sul telefono
     LaunchedEffect(fermataId) { Archivio.registraApertura(fermataId) }
+    // una stazione della metro: hai usato la sua linea (dove passano dieci bus non si sa quale)
+    LaunchedEffect(fermataId, o) {
+        if (o != null) Archivio.registraLinee(withContext(Dispatchers.IO) { runCatching { lineeUsateAprendo(o, fermataId) }.getOrDefault(emptyList()) })
+    }
 
     suspend fun componi(corse: List<CorsaRT>?, mezzi: List<MezzoRT>, fonti: Map<String, FontiFermata>?): List<Arrivo> =
         withContext(Dispatchers.IO) {
-            arriviStazione(membri, o, corse, mezzi, fonti.orEmpty(), System.currentTimeMillis() / 1000)
+            arriviStazione(membri, o, TempoReale.utili(corse), mezzi, fonti.orEmpty(), System.currentTimeMillis() / 1000)
         }
 
     // Tre fonti in parallelo, ognuna puo' mancare:

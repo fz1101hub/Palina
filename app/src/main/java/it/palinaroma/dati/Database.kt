@@ -14,6 +14,9 @@ class ScrittoreDb(file: File) : DestinazioneOrario {
     private val insPercorsoFermata: SQLiteStatement
     private val insFermataLinea: SQLiteStatement
     private val insForma: SQLiteStatement
+    private val insSchema: SQLiteStatement
+    private val insPartenze: SQLiteStatement
+    private val insServizio: SQLiteStatement
     private var fermate = 0
     private var linee = 0
 
@@ -27,6 +30,9 @@ class ScrittoreDb(file: File) : DestinazioneOrario {
         insPercorsoFermata = db.compileStatement("INSERT OR REPLACE INTO percorso_fermate VALUES (?,?,?,?)")
         insFermataLinea = db.compileStatement("INSERT OR REPLACE INTO fermata_linee VALUES (?,?,?,?)")
         insForma = db.compileStatement("INSERT OR REPLACE INTO forme VALUES (?,?)")
+        insSchema = db.compileStatement("INSERT OR REPLACE INTO schemi VALUES (?,?,?,?,?,?,?)")
+        insPartenze = db.compileStatement("INSERT OR REPLACE INTO partenze VALUES (?,?,?)")
+        insServizio = db.compileStatement("INSERT OR REPLACE INTO servizi VALUES (?,?)")
     }
 
     override fun linea(id: String, nome: String, descrizione: String, tipo: Int, colore: String, coloreTesto: String) {
@@ -94,6 +100,33 @@ class ScrittoreDb(file: File) : DestinazioneOrario {
         insForma.bindString(1, id)
         insForma.bindString(2, testoForma(punti))
         insForma.executeInsert()
+    }
+
+    override fun schema(id: Int, linea: String, direzione: Int, capolinea: String, fermate: List<String>, secondi: List<Int>, durate: List<Int>) {
+        insSchema.clearBindings()
+        insSchema.bindLong(1, id.toLong())
+        insSchema.bindString(2, linea)
+        insSchema.bindLong(3, direzione.toLong())
+        insSchema.bindString(4, capolinea)
+        insSchema.bindString(5, fermate.joinToString(","))
+        insSchema.bindString(6, secondi.joinToString(","))
+        insSchema.bindString(7, durate.joinToString(","))
+        insSchema.executeInsert()
+    }
+
+    override fun partenze(schema: Int, servizio: Int, minuti: List<Int>) {
+        insPartenze.clearBindings()
+        insPartenze.bindLong(1, schema.toLong())
+        insPartenze.bindLong(2, servizio.toLong())
+        insPartenze.bindString(3, minuti.joinToString(","))
+        insPartenze.executeInsert()
+    }
+
+    override fun servizio(giorno: String, servizio: Int) {
+        insServizio.clearBindings()
+        insServizio.bindString(1, giorno)
+        insServizio.bindLong(2, servizio.toLong())
+        insServizio.executeInsert()
     }
 
     fun completa() {

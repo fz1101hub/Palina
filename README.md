@@ -15,13 +15,17 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **Avvisami** (la campanella accanto a una linea): l'app conta i minuti a piedi fino alla fermata e avvisa all'ora di uscire, o quando il mezzo è a 5 o a 2 minuti; se il prossimo non lo prendi in tempo propone il successivo. Sulla schermata di blocco c'è il conto alla rovescia con «Sto uscendo» e «Prendo il successivo»; a bordo si sceglie dove scendere e arriva «Scendi alla prossima»;
 - **widget**: la preferita a cui sei vicino con le sole linee fissate, la fermata più vicina, «esci tra» per il tragitto salvato. I tempi si ridisegnano ogni minuto a schermo acceso senza rete; i dati si chiedono al massimo ogni quarto d'ora, toccando «aggiorna» e uscendo da Palina;
 - **scorciatoie** tenendo premuta l'icona: fermata più vicina, i tragitti salvati, numero della palina;
-- **avvisi di Roma Mobilità** (deviazioni, lavori, fermate spostate) sulla linea, sulla fermata e sul tragitto che riguardano;
+- **avvisi di Roma Mobilità** sulla linea, sulla fermata e sul tragitto che riguardano: deviazioni, lavori e fermate spostate dei bus (dal feed degli avvisi); linee interrotte e stazioni chiuse di metro, ferrovie e tram, e gli scioperi annunciati (dalle notizie di «Oggi a Roma», che nel feed non ci sono);
+- **notifiche con gli avvisi**, anche ad app chiusa, con gli interruttori nelle Impostazioni: le tue linee e fermate (fissate, tragitti salvati, promemoria, preferite), le linee che usi spesso (in almeno tre giorni in quattro settimane, ricordate solo sul telefono), tutta la metro e le ferrovie, gli scioperi la sera prima, gli **avvisi per domani** (cortei, lavori e deviazioni già annunciati, la sera prima) e **solo in certi orari** (i giorni e due fasce, andata e ritorno). La **campanella** nella schermata di una linea la aggiunge o la toglie. Quando il servizio riprende la notifica «servizio interrotto» diventa «servizio ripreso»; le chiusure di adesso sono anche in cima alla Home e al tabellone degli orologi;
+- **piano B**: se si ferma la metro di un tragitto salvato, nella notifica e in Home c'è già come andarci lo stesso («70 → 23 · 48 min, arrivi 14 min dopo»); toccandola il tragitto si apre senza quella linea, che torna da sola dopo tre ore;
+- **fermate saltate**: nel percorso di una linea deviata e nella schermata della fermata, con la più vicina dove salire;
+- **quanto si ferma la metro**: nella schermata di metro, ferrovie e tram le interruzioni e le stazioni chiuse degli ultimi 30 giorni, una per una, e in quanto tempo di solito riprende (dalle notizie di Roma Mobilità);
 - **«Di solito a quest'ora»**: la fermata che apri sempre a quell'ora (in almeno tre giorni dello stesso tipo nelle ultime quattro settimane) compare in cima alla Home; le aperture restano solo sul telefono;
 - **quanto è pieno il bus** (dal GPS di Roma Mobilità) e **ritardo tipico** della linea a quell'ora, nel tabellone e nei tragitti;
 - **condividi il tuo arrivo** mentre segui un bus: «Prendo il 64 delle 18:31…», poi «Sono sul 64: arrivo verso le…»;
 - **tragitti senza gradini** (profilo per sedia a rotelle di Transitous), scelta che resta;
 - **la notte**: avviso quando la metro chiude e poi i bus notturni;
-- **«Evita una linea o una fermata» nei tragitti**: qualsiasi linea (Metro A, B, B1, C, una singola FL, Metromare, Roma–Viterbo, bus ATAC e Cotral) si esclude per 24 ore; Palina toglie i tragitti che la usano, cerca senza quel tipo di mezzo e «via» fermate di altre linee dello stesso tipo che fanno lo stesso pezzo di strada (il 40 o l'H invece del 64, il 70 o il 590 invece della Metro A). Anche una fermata o stazione chiusa: spariscono i tragitti che ci fanno salire, scendere o cambiare e si cerca scendendo o salendo alla fermata accanto. Se gli avvisi di Roma Mobilità dicono sospesa una linea o una fermata dei risultati, compare in cima con «Evitala». I regionali di Trenitalia diventano FL1…FL8 dalle stazioni che sono solo loro (controllate ogni settimana con le corse vere);
+- **«Evita una linea o una fermata» nei tragitti**: qualsiasi linea (Metro A, B, B1, C, una singola FL, Metromare, Roma–Viterbo, bus ATAC e Cotral) si esclude per 24 ore; Palina toglie i tragitti che la usano, cerca senza quel tipo di mezzo e «via» fermate di altre linee dello stesso tipo che fanno lo stesso pezzo di strada (il 40 o l'H invece del 64, il 70 o il 590 invece della Metro A). Anche una fermata o stazione chiusa: spariscono i tragitti che ci fanno salire, scendere o cambiare e si cerca scendendo o salendo alla fermata accanto. Se all'ora del viaggio gli avvisi di Roma Mobilità dicono sospesa una linea o saltata una fermata dei risultati, compare in cima con «Evitala»; nei giorni di sciopero ci sono anche le fasce garantite. Le scelte valgono anche per i tragitti salvati in Home, nei widget e nei promemoria («senza Metro A»). I regionali di Trenitalia diventano FL1…FL8 dalle stazioni che sono solo loro (controllate ogni settimana con le corse vere);
 - **«Partenze dal capolinea»** dalla schermata della linea: l'orario programmato di tutte le partenze di oggi o domani, ora per ora; anche sugli orologi, toccando la riga di un bus, tram o metro;
 - **arrivo stimato dal GPS**: se un bus è visto dal GPS ma la fonte non dà la previsione (corse di Roma Mobilità senza previsione, bus Cotral di BusOne), il tempo si stima dalla sua posizione lungo le fermate della linea («stimato dal GPS»);
 - **ascensori, scale mobili e accessi chiusi** nelle stazioni della metro, dalla pagina di ATAC sull'accessibilità, in cima alla stazione;
@@ -128,7 +132,7 @@ firmato: si installa dal computer con [AltStore](https://altstore.io) o
 versioni nuove e le installa. Le schermate sono in SwiftUI, ma dati, calcoli e testi vengono dallo stesso motore
 Kotlin dell'app Android (`motore/`): una modifica lì vale per tutte e due.
 
-- **iPhone**: fermate vicine e preferite, tabellone con le linee fissate, mappa delle linee con le
+- **iPhone**: fermate vicine e preferite, ricerca di fermate e linee, tabellone con le linee fissate, mappa delle linee con le
   vetture, treni Cotral e Trenitalia, tragitti con Transitous, impostazioni. L'orario si aggiorna da
   solo in Wi-Fi: ogni settimana la compilazione pubblica nella release `orario.db` e `reti.db`
   compressi (circa 8 MB).
@@ -153,7 +157,7 @@ Palina c'è anche come sito, da aprire nel browser o da installare sul telefono 
 (`motore/src/jsMain`), con l'interfaccia scritta in Kotlin sul DOM (`web/`):
 
 - Home con la preferita a cui sei vicino, «di solito a quest'ora», le altre preferite (con i nomi) e le fermate vicine;
-- ricerca per nome o numero di palina;
+- ricerca per nome o numero di palina, e delle linee;
 - fermata con il tabellone, le linee fissate con la puntina, «ultima corsa» e le linee che ci passano;
 - linea con la mappa (Leaflet e OpenStreetMap), le fermate e le vetture col GPS;
 - tragitti con partenza e arrivo, quando partire, senza gradini e il dettaglio con la mappa;
@@ -168,7 +172,8 @@ un Cloudflare Worker): legge solo quelle fonti, solo per il sito, e manda le not
 promemoria. Si pubblica da solo (`.github/workflows/ponte.yml`) quando nel repository ci sono i
 segreti `CLOUDFLARE_API_TOKEN` (modello «Edit Cloudflare Workers») e `CLOUDFLARE_ACCOUNT_ID`;
 senza, il sito funziona come prima. Il sito si compila e si prova in Chromium a ogni modifica e si
-pubblica da `main` (`.github/workflows/web.yml`); ogni martedì si ripubblica con l'orario nuovo.
+pubblica da `main` (`.github/workflows/web.yml`); ogni martedì e venerdì si ripubblica con l'orario nuovo.
+La prima volta va attivato GitHub Pages: Settings → Pages → Deploy from a branch → `gh-pages`.
 
 I testi per Google Play e l'App Store, nelle sei lingue, sono in `store/`.
 
@@ -216,7 +221,8 @@ dati delle fonti: nomi delle fermate, capolinea, avvisi.
   di Google e infine il GPS; sui telefoni senza servizi Google si usano rete e GPS di Android.
   Resta sul telefono, tranne quando si calcola un tragitto da o verso la propria posizione
   (le coordinate vanno a Transitous) e nella ricerca di indirizzi (solo la zona, arrotondata
-  a circa un chilometro).
+  a circa un chilometro). L'ultima posizione, le fermate aperte, le linee usate e i dati dei widget stanno in un file
+  a parte, escluso dal backup di Android.
 - **Mappe**: OpenStreetMap tramite osmdroid, senza chiavi da registrare.
 - **Strumenti**: Kotlin 2.4, plugin Android 9.5 (che compila anche il Kotlin), Gradle 9.9,
   Compose (BOM 2026.09), OkHttp 5; l'app gira da Android 8 (API 26) ed è compilata per

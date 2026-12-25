@@ -33,6 +33,9 @@ fun secondiARoma(giorno: LocalDate, ore: Int, minuti: Int, giorniDopo: Int = 0):
 fun istanteARoma(anno: Int, mese: Int, giorno: Int, ore: Int, minuti: Int, giorniDopo: Int = 0): Long =
     secondiARoma(LocalDate(anno, mese, giorno), ore, minuti, giorniDopo) * 1000
 
+/** "2026-12-01T18:30": il giorno e l'ora di Roma, come li scrive il campo data e ora del browser. */
+fun dataEOraARoma(millisecondi: Long): String = giornoARoma(millisecondi).toString() + "T" + oraARoma(millisecondi)
+
 /** L'ora (0-23) di Roma nell'istante [millisecondi]. */
 @OptIn(ExperimentalTime::class)
 fun oraDelGiornoARoma(millisecondi: Long): Int = Instant.fromEpochMilliseconds(millisecondi).toLocalDateTime(FUSO_ROMA).hour

@@ -7,6 +7,14 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published private(set) var lat: Double?
     @Published private(set) var lon: Double?
     @Published private(set) var negata = false
+    /** Quando il telefono l'ha rilevata. */
+    private(set) var rilevata: Date?
+
+    /** Dove sei, se rilevato da meno di 6 ore: con l'app sospesa resta in memoria quella di stamattina. */
+    var recente: (lat: Double, lon: Double, rilevata: Date)? {
+        guard let lat, let lon, let rilevata, abs(rilevata.timeIntervalSinceNow) < PosizioneRicordata.durata else { return nil }
+        return (lat, lon, rilevata)
+    }
 
     private let gestore = CLLocationManager()
 
@@ -15,6 +23,7 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
         if let (lat, lon) = Prova.posizione {
             self.lat = lat
             self.lon = lon
+            rilevata = Date()
             return
         }
         gestore.delegate = self
@@ -42,6 +51,7 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let ultima = locations.last else { return }
         Task { @MainActor in
+            self.rilevata = ultima.timestamp
             self.lat = ultima.coordinate.latitude
             self.lon = ultima.coordinate.longitude
         }

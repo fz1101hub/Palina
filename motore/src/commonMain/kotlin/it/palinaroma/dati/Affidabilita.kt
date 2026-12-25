@@ -53,7 +53,7 @@ private fun pasqua(anno: Int): LocalDate {
     return LocalDate(anno, mese, giorno)
 }
 
-private val FESTE = setOf(1 to 1, 1 to 6, 4 to 25, 5 to 1, 6 to 2, 6 to 29, 8 to 15, 11 to 1, 12 to 8, 12 to 25, 12 to 26)
+private val FESTE = setOf(1 to 1, 1 to 6, 4 to 25, 5 to 1, 6 to 2, 6 to 29, 8 to 15, 10 to 4, 11 to 1, 12 to 8, 12 to 25, 12 to 26)
 
 /** "F" feriale, "S" sabato, "D" domenica e festivi (come lo script). */
 fun tipoGiorno(d: LocalDate): String = when {
@@ -87,7 +87,9 @@ fun testoAffidabilita(d: DatiAffidabilita?, lineaId: String, istanteMs: Long): S
     val dieci = (puntuali / 10.0).roundToInt().coerceIn(0, 10)
     val minuti = (abs(ritardo) / 60.0).roundToInt()
     val medio = when {
-        minuti < 1 -> tx("quasi sempre puntuale")
+        minuti < 1 && dieci >= 8 -> tx("quasi sempre puntuale")
+        // anticipi e ritardi che si compensano: la media e' zero, ma puntuale non e'
+        minuti < 1 -> tx("a volte in anticipo, a volte in ritardo")
         ritardo > 0 -> tx("ritardo medio {0} min", minuti)
         else -> tx("anticipo medio {0} min", minuti)
     }
@@ -103,7 +105,7 @@ fun ritardoTipico(d: DatiAffidabilita?, lineaId: String, istanteMs: Long): Strin
     val v = d?.linee?.get(idOriginale(lineaId))?.get(chiaveFascia(istanteMs)) ?: return null
     val minuti = (v[1] / 60.0).roundToInt()
     return when {
-        minuti == 0 -> tx("di solito puntuale")
+        minuti == 0 -> if (v[2] >= 70) tx("di solito puntuale") else null
         minuti > 0 -> tx("di solito +{0}′", minuti)
         else -> tx("di solito −{0}′", -minuti)
     }

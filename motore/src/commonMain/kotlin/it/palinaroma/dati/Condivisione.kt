@@ -193,11 +193,18 @@ fun suggerimentoCondivisione(t: Tragitto, vicini: List<Pair<MezzoCondiviso, Doub
     return tx("{0} a {1}: {2} min invece di {3} a piedi", nome, testoMetri(distanza), conMezzo, aPiedi)
 }
 
+/** Per quanto si puo' contare di trovare ancora li' un mezzo libero adesso. */
+private const val MEZZO_LIBERO_ANCORA_MS = 30 * 60_000L
+
 /** Per i risultati di una ricerca: chiave del tragitto -> suggerimento (vuoto se niente o senza rete). */
 suspend fun suggerimentiCondivisione(tragitti: List<Tragitto>): Map<String, String> {
+    // il monopattino libero adesso non dice niente per un viaggio di stasera; e senza gradini non serve
+    if (OpzioniTragitti.senzaGradini) return emptyMap()
+    val adesso = adessoMs()
+    if (tragitti.none { it.partenza - adesso < MEZZO_LIBERO_ANCORA_MS }) return emptyMap()
     val partenza = tragitti.firstOrNull()?.tratti?.firstOrNull()?.da ?: return emptyMap()
     if (tragitti.none { (it.tratti.firstOrNull()?.metri ?: 0.0) >= 700 && it.tratti.first().modo == "WALK" }) return emptyMap()
     val vicini = mezziCondivisiVicini(Punto(partenza.lat, partenza.lon), 200.0)
     if (vicini.isEmpty()) return emptyMap()
-    return tragitti.mapNotNull { t -> suggerimentoCondivisione(t, vicini)?.let { t.chiave to it } }.toMap()
+    return tragitti.filter { it.partenza - adesso < MEZZO_LIBERO_ANCORA_MS }.mapNotNull { t -> suggerimentoCondivisione(t, vicini)?.let { t.chiave to it } }.toMap()
 }

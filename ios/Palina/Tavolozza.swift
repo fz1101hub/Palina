@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import Motore
 
 /** I colori di Palina, presi dal motore (gli stessi dell'app Android). */
@@ -6,6 +7,14 @@ enum Tavolozza {
     static let porpora = Color(argb: Colori.shared.PORPORA)
     static let oro = Color(argb: Colori.shared.ORO)
     static let inchiostro = Color(argb: Colori.shared.INCHIOSTRO)
+
+    /**
+     * L'oro per testi, icone e collegamenti, come su Android: sul fondo chiaro diventa ambra
+     * scuro (l'oro sul bianco non si legge). Riquadri, cerchi e pulsanti pieni restano [oro].
+     */
+    static let accento = Color(uiColor: UIColor { aspetto in
+        aspetto.userInterfaceStyle == .dark ? UIColor(Color(argb: Colori.shared.ORO)) : UIColor(red: 0x8A / 255, green: 0x5A / 255, blue: 0, alpha: 1)
+    })
 
     /** Le cifre grandi dei minuti: a punti come sulle paline (Doto), o normali se lo si e' scelto. */
     static func cifre(_ grandezza: CGFloat, aPunti: Bool) -> Font {
@@ -96,4 +105,13 @@ struct DisposizioneACapo: Layout {
             riga = max(riga, d.height)
         }
     }
+}
+
+extension Calendar {
+    /** Le ore di Palina sono quelle di Roma, anche con l'iPhone su un altro fuso. */
+    static let diRoma: Calendar = {
+        var calendario = Calendar(identifier: .gregorian)
+        calendario.timeZone = TimeZone(identifier: "Europe/Rome") ?? .current
+        return calendario
+    }()
 }

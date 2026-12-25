@@ -22,7 +22,7 @@ data class OraPartenze(val ora: String, val minuti: List<MinutoPartenza>, val pe
 
 /** La schermata delle partenze di una linea dal capolinea. */
 data class SchedaPartenze(
-    /** "Partenze del 64". */
+    /** "Partenze · 64", "Partenze · Metro A". */
     val titolo: String,
     /** "Da Termini verso Stazione S. Pietro". */
     val percorso: String,
@@ -38,7 +38,12 @@ data class SchedaPartenze(
     val riprova: Boolean,
     /** L'altra direzione della linea, se c'e' (per "Cambia direzione"). */
     val altraDirezione: Int?,
-)
+    /** Gli istanti (ms) di tutte le partenze, per rifare [ore] mentre la schermata resta aperta. */
+    val orari: List<Long> = emptyList(),
+) {
+    /** La stessa tabella con le partenze passate e la prossima di [adessoMs]. */
+    fun aggiornata(adessoMs: Long): SchedaPartenze = if (orari.isEmpty()) this else copy(ore = tabellaPartenze(orari, adessoMs))
+}
 
 object TestiPartenze {
     val PARTENZE: String get() = tx("Partenze")
@@ -56,6 +61,12 @@ fun inizioGiornata(adessoMs: Long, domani: Boolean): Long {
     val oggi = if (oraDelGiornoARoma(adessoMs) < 3) giornoARoma(adessoMs - 3 * 3_600_000L) else giornoARoma(adessoMs)
     return secondiARoma(oggi, 3, 0, giorniDopo = if (domani) 1 else 0) * 1000
 }
+
+/** Le 3 di notte del giorno dopo quello che comincia a [inizio]. */
+fun fineGiornata(inizio: Long): Long = secondiARoma(giornoARoma(inizio), 3, 0, giorniDopo = 1) * 1000
+
+/** Transitous da' al massimo 12 ore di partenze per volta. */
+private const val MASSIMO_PER_VOLTA_MS = 12 * 3_600_000L
 
 /** La tabella: per ogni ora (nell'ordine del giorno, anche dopo mezzanotte) i minuti delle partenze. */
 fun tabellaPartenze(orari: List<Long>, adessoMs: Long): List<OraPartenze> {
@@ -86,9 +97,12 @@ suspend fun partenzeDalCapolinea(
     val (linea, percorso, percorsi) = withContext(dispatcherDati) {
         Triple(orario.linea(lineaId), orario.fermateDelPercorso(lineaId, direzione), orario.percorsi(lineaId))
     }
-    val nome = linea?.let { nomeLinea(it.nome, it.descrizione, modoDaTipo(it.tipo)) } ?: lineaId
-    val titolo = tx("Partenze del {0}", nome)
+    val nome = if (lineaId in LineeFerro.TUTTE) nomeLineaPerTe(lineaId, null)
+    else linea?.let { nomeLinea(it.nome, it.descrizione, modoDaTipo(it.tipo)) } ?: lineaId
+    val titolo = TestiPartenze.PARTENZE + " · " + nome
     val inizio = inizioGiornata(adessoMs, domani)
+    // fino alle 3 del giorno dopo: con l'ora legale il giorno ha 23 o 25 ore
+    val fine = fineGiornata(inizio)
     val giorno = testoGiorno(inizio, domani)
     val altra = percorsi.map { it.direzione }.firstOrNull { it != direzione }
     val capolinea = percorso.firstOrNull()
@@ -98,8 +112,8 @@ suspend fun partenzeDalCapolinea(
     val partenze = try {
         coroutineScope {
             // Transitous da' al massimo 12 ore per volta
-            listOf(inizio to inizio + 12 * 3_600_000L, inizio + 12 * 3_600_000L to inizio + 24 * 3_600_000L).map { (da, a) ->
-                async { Transitous.partenzeFinoA(capolinea.id, capolinea.lat, capolinea.lon, da, a) }
+            generateSequence(inizio) { it + MASSIMO_PER_VOLTA_MS }.takeWhile { it < fine }.toList().map { da ->
+                async { Transitous.partenzeFinoA(capolinea.id, capolinea.lat, capolinea.lon, da, minOf(da + MASSIMO_PER_VOLTA_MS, fine)) }
             }.awaitAll().flatten()
         }
     } catch (e: CancellationException) {
@@ -111,7 +125,7 @@ suspend fun partenzeDalCapolinea(
         )
     }
     val orari = withContext(dispatcherDati) { orariDellaLinea(partenze, orario, lineaId, linea?.nome, direzione) }
-        .filter { it in inizio until inizio + 24 * 3_600_000L }
+        .filter { it in inizio until fine }
         .distinct()
         .sorted()
     if (orari.isEmpty()) {
@@ -122,7 +136,7 @@ suspend fun partenzeDalCapolinea(
     }
     val riepilogo = txn("{0} partenza", "{0} partenze", orari.size) + " · " +
         tx("prima {0}, ultima {1}", oraARoma(orari.first()), oraARoma(orari.last()))
-    return SchedaPartenze(titolo, testoPercorso, giorno, tabellaPartenze(orari, adessoMs), riepilogo, TestiPartenze.NOTA, null, false, altra)
+    return SchedaPartenze(titolo, testoPercorso, giorno, tabellaPartenze(orari, adessoMs), riepilogo, TestiPartenze.NOTA, null, false, altra, orari)
 }
 
 /**
@@ -134,6 +148,7 @@ fun orariDellaLinea(partenze: List<PartenzaTransitous>, orario: Orario?, lineaId
     val candidati = partenze.associateWith { candidatiCorsa(it.corsaId) }
     val info = orario?.corse(candidati.values.flatten()).orEmpty()
     return partenze.filter { p ->
+        if (p.cancellata) return@filter false
         val corsa = candidati.getValue(p).firstNotNullOfOrNull { info[it] }
         if (corsa != null) {
             corsa.lineaId == lineaId && corsa.direzione == direzione

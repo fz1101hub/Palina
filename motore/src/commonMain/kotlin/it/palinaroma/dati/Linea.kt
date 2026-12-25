@@ -61,8 +61,8 @@ suspend fun leggiVettureLinea(
     } catch (_: Exception) {
         null
     }
-    val corse = corseLette.orEmpty()
     val romaFerma = if (rete == Rete.ROMA) TempoReale.fermo(corseLette) else precedente.romaFerma
+    val corse = if (rete == Rete.ROMA && romaFerma) emptyList() else corseLette.orEmpty()
     // le vetture senza corsa o linea si completano con le corse in tempo reale
     val grezzi = if (rete == Rete.COTRAL) BusOne.mezzi() else TempoReale.mezzi()
     val (tutti, vetture) = withContext(dispatcherDati) {
@@ -77,7 +77,7 @@ suspend fun leggiVettureLinea(
         evidenziato = mezzoDellaCorsa(tutti, corsaEvidenziata)
         if (fermataEvidenziata != null) {
             val corsa = corse.firstOrNull { it.corsaId == corsaEvidenziata }
-            arrivo = corsa?.fermate?.firstOrNull { stessoCodice(it.fermataId, fermataEvidenziata) }?.orario
+            arrivo = corsa?.fermate?.firstOrNull { !it.saltata && stessoCodice(it.fermataId, fermataEvidenziata) }?.orario
         }
     }
     return VettureLette(vetture.inDirezione, vetture.altre, evidenziato, arrivo, romaFerma, adessoMs())

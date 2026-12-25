@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -77,6 +78,12 @@ import it.palinaroma.dati.SchedaAvviso
 import it.palinaroma.dati.affidabilitaLinea
 import it.palinaroma.dati.AffidabilitaLinea
 import it.palinaroma.dati.avvisiPerLinea
+import it.palinaroma.dati.FermataSospesa
+import it.palinaroma.dati.StoricoLinea
+import it.palinaroma.dati.fermateSospese
+import it.palinaroma.dati.storicoPerLinea
+import it.palinaroma.dati.titoloLinea
+import androidx.compose.ui.text.style.TextDecoration
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.METRI_FUORI_PERCORSO
@@ -118,6 +125,8 @@ import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Overlay
 import org.osmdroid.views.overlay.Polyline
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.heightIn
 
 /**
  * Linea sulla mappa con le vetture rilevate via GPS. Se si arriva da una fermata,
@@ -139,9 +148,19 @@ fun LineaSchermo(
     val avvisiRoma by produceState(initialValue = emptyList<SchedaAvviso>(), lineaId) { value = avvisiPerLinea(lineaId) }
     // di solito a quest'ora: quante corse in orario e il ritardo medio (dal tempo reale delle ultime settimane)
     val affidabilita by produceState<AffidabilitaLinea?>(initialValue = null, lineaId) { value = affidabilitaLinea(lineaId) }
+    // il telefono si ricorda le linee che apri: se sono tante volte, arrivano gli avvisi
+    LaunchedEffect(lineaId) { Archivio.registraLinee(listOf(lineaId)) }
     val percorsi = remember(o, lineaId) { o?.percorsi(lineaId).orEmpty() }
     var direzione by rememberSaveable { mutableStateOf(direzioneIniziale) }
     val percorso = percorsi.firstOrNull { it.direzione == direzione } ?: percorsi.firstOrNull()
+    // le fermate dove adesso non ferma (deviata, o la stazione chiusa), con la piu' vicina buona
+    val sospese by produceState(initialValue = emptyMap<String, FermataSospesa>(), o, lineaId, percorso?.direzione) {
+        val orarioAperto = o ?: return@produceState
+        val dir = percorso?.direzione ?: return@produceState
+        value = fermateSospese(orarioAperto, lineaId, dir, System.currentTimeMillis()).associateBy { it.fermataId }
+    }
+    // metro, ferrovie e tram: quante volte si sono fermati nell'ultimo mese
+    val storico by produceState<StoricoLinea?>(initialValue = null, lineaId) { value = storicoPerLinea(lineaId, System.currentTimeMillis()) }
     val fermate = remember(o, lineaId, percorso) {
         if (o != null && percorso != null) o.fermateDelPercorso(lineaId, percorso.direzione) else emptyList()
     }
@@ -242,11 +261,12 @@ fun LineaSchermo(
     Scaffold(
         topBar = {
             BarraSuperiore(
-                titolo = tx("Linea {0}", linea?.nome ?: lineaId),
+                titolo = titoloLinea(lineaId, linea?.nome ?: lineaId),
                 sottotitolo = percorso?.capolinea?.takeIf { it.isNotEmpty() }?.let { tx("verso {0}", it) }
                     ?: linea?.descrizione,
                 indietro = indietro,
                 azioni = {
+                    CampanellaLinea(lineaId, o)
                     if (percorsi.size > 1) {
                         IconButton(
                             onClick = cambiaDirezione,
@@ -441,6 +461,14 @@ fun LineaSchermo(
                     .fillMaxWidth()
                     .weight(1f),
             ) {
+                // quello che arriva dopo dalla rete va sotto questa riga: senza, l'elenco resterebbe
+                // fermo sulla prima fermata e lo si vedrebbe solo scorrendo in su
+                item(key = "cima") { Spacer(Modifier.height(1.dp)) }
+                // la linea ferma o una stazione chiusa adesso: prima di tutto
+                val ferme = avvisiRoma.filter { it.ferma }
+                if (ferme.isNotEmpty()) {
+                    item(key = "ferma") { SchedaAvvisiRoma(ferme, Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) }
+                }
                 affidabilita?.let { a ->
                     item(key = "affidabilita") {
                         Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).testTag("affidabilita")) {
@@ -449,17 +477,20 @@ fun LineaSchermo(
                         }
                     }
                 }
+                storico?.let { s -> item(key = "storico") { SchedaStorico(s) } }
                 itemsIndexed(fermate, key = { i, f -> "$i-${f.id}" }) { i, f ->
                     RigaPercorso(
                         f,
+                        sospesa = sospese[f.id]?.testo,
                         prima = i == 0,
                         ultima = i == fermate.lastIndex,
                         attesa = fermataAttesa?.id == f.id,
                     ) { apriFermata(f.id) }
                 }
-                // gli avvisi di Roma Mobilita' dopo il percorso, che resta in cima
-                if (avvisiRoma.isNotEmpty()) {
-                    item { SchedaAvvisiRoma(avvisiRoma, Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) }
+                // gli altri avvisi di Roma Mobilita' dopo il percorso, che resta in cima
+                val altri = avvisiRoma.filter { !it.ferma }
+                if (altri.isNotEmpty()) {
+                    item(key = "avvisi") { SchedaAvvisiRoma(altri, Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) }
                 }
             }
         }
@@ -565,11 +596,13 @@ private fun SchedaSenzaGps(fermata: Fermata?, arrivo: Long?, adesso: Long, modif
 
 /** Una fermata nell'elenco del percorso, con la linea porpora a sinistra. */
 @Composable
-private fun RigaPercorso(fermata: Fermata, prima: Boolean, ultima: Boolean, attesa: Boolean, onClick: () -> Unit) {
+private fun RigaPercorso(fermata: Fermata, sospesa: String?, prima: Boolean, ultima: Boolean, attesa: Boolean, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .height(52.dp)
+            // con i caratteri grandi la riga cresce (e la linea a sinistra con lei)
+            .heightIn(min = 52.dp)
+            .height(IntrinsicSize.Min)
             .background(if (attesa) AccentoFondo else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(start = 16.dp, end = 16.dp),
@@ -609,7 +642,12 @@ private fun RigaPercorso(fermata: Fermata, prima: Boolean, ultima: Boolean, atte
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 fontWeight = if (attesa) FontWeight.Bold else FontWeight.Normal,
+                color = if (sospesa != null) Secondario else Testo,
+                textDecoration = if (sospesa != null) TextDecoration.LineThrough else null,
             )
+            if (sospesa != null) {
+                Text(sospesa, style = MaterialTheme.typography.bodySmall, color = Accento, modifier = Modifier.testTag("fermata-sospesa"))
+            }
             Text(
                 tx("Palina {0}", fermata.codice) + if (attesa) " · " + tx("la tua fermata") else "",
                 style = MaterialTheme.typography.bodySmall,
@@ -775,8 +813,9 @@ private fun MappaLinea(
         }
         if (punti.size < 2) return@LaunchedEffect
         val riquadro = BoundingBox.fromGeoPoints(punti)
-        val margine = (56 * densita).toInt()
         fun inquadra() {
+            // su una mappa bassa (schermo in orizzontale) un margine fisso non lascerebbe spazio
+            val margine = minOf((56 * densita).toInt(), minOf(mappa.width, mappa.height) / 5)
             if (riquadro.latitudeSpan < 0.002 && riquadro.longitudeSpanWithDateLine < 0.002) {
                 mappa.controller.setZoom(17.0)
                 mappa.controller.setCenter(riquadro.centerWithDateLine)

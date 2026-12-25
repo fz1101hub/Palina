@@ -26,6 +26,7 @@ on:
       - "ponte/**"
   schedule:
     - cron: "17 5 * * 2"
+    - cron: "47 5 * * 5"
   # dopo la pubblicazione del ponte: il sito lo trova e lo usa
   workflow_run:
     workflows: ["Ponte del sito (Cloudflare)"]
@@ -49,8 +50,16 @@ jobs:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-java@v6
+        id: java
+        continue-on-error: true
         with:
           distribution: temurin
+          java-version: 25
+      # il sito di Temurin a volte rifiuta i Mac di GitHub (403): lo stesso Java da un'altra parte
+      - uses: actions/setup-java@v6
+        if: steps.java.outcome == 'failure'
+        with:
+          distribution: zulu
           java-version: 25
 
       - uses: gradle/actions/setup-gradle@v6
@@ -174,4 +183,10 @@ jobs:
             [ "$codice" = "200" ] && curl -s "https://fz1101hub.github.io/Palina/dati/versione.json" && exit 0
             sleep 30
           done
-          echo "::warning::Il sito non risponde: va attivato GitHub Pages (Settings > Pages > Branch gh-pages)"
+          echo "::error::Il sito e' pubblicato nel ramo gh-pages ma non si apre: va attivato GitHub Pages (Settings > Pages > Deploy from a branch > gh-pages)"
+          {
+            echo "### Il sito non e' in linea"
+            echo "I file sono nel ramo gh-pages, ma https://fz1101hub.github.io/Palina/ non risponde."
+            echo "Va attivato una volta: Settings > Pages > Deploy from a branch > gh-pages, cartella /."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1

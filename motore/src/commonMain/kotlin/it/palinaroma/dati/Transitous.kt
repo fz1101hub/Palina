@@ -161,7 +161,8 @@ data class RisultatoTragitti(
     val cursoreDopo: String?,
 )
 
-class ErroreTransitous(messaggio: String) : Exception(messaggio)
+/** [codice]: la risposta HTTP (0 se non c'e' stata). */
+class ErroreTransitous(messaggio: String, val codice: Int = 0) : Exception(messaggio)
 
 /** Una partenza da una fermata: orario programmato, aggiornato col tempo reale se c'e'. Orari in ms. */
 data class PartenzaTransitous(
@@ -211,8 +212,8 @@ object Transitous {
     }
 
     /** Le prossime partenze (90 minuti) dalla fermata dell'app [fermataId], da adesso o da [da] (ms). */
-    suspend fun partenze(fermataId: String, lat: Double, lon: Double, da: Long? = null): List<PartenzaTransitous> {
-        val testoJson = scarica(urlPartenze(fermataId, lat, lon, da), Attesa.BREVE)
+    suspend fun partenze(fermataId: String, lat: Double, lon: Double, da: Long? = null, finestra: Int = 5400): List<PartenzaTransitous> {
+        val testoJson = scarica(urlPartenze(fermataId, lat, lon, da, finestra), Attesa.BREVE)
         return withContext(Dispatchers.Default) { leggiPartenze(testoJson, fermataId, lat, lon) }
     }
 
@@ -239,7 +240,7 @@ object Transitous {
             attesa,
         )
         val corpo = risposta.testo()
-        if (!risposta.riuscita) throw ErroreTransitous(messaggioErrore(risposta.codice, corpo))
+        if (!risposta.riuscita) throw ErroreTransitous(messaggioErrore(risposta.codice, corpo), risposta.codice)
         return corpo
     }
 }
@@ -303,10 +304,10 @@ fun urlTragitti(
  * Partenze da una fermata. Se Transitous non riconosce il codice della fermata
  * usa le coordinate: solo le fermate entro 30 metri.
  */
-fun urlPartenze(fermataId: String, lat: Double, lon: Double, da: Long? = null): String =
+fun urlPartenze(fermataId: String, lat: Double, lon: Double, da: Long? = null, finestra: Int = 5400): String =
     Transitous.API + "/v5/stoptimes?stopId=" + codifica(fermataTransitous(fermataId)) +
         "&center=" + codifica(decimali(lat, 6) + "," + decimali(lon, 6)) +
-        "&radius=30&exactRadius=true&n=40&window=5400&language=" + Lingue.perServizi +
+        "&radius=30&exactRadius=true&n=40&window=" + finestra + "&language=" + Lingue.perServizi +
         (da?.let { "&time=" + codifica(testoIstante(it)) } ?: "")
 
 /** Le partenze tra due istanti: con [window] Transitous le da' tutte, anche oltre [n]. */

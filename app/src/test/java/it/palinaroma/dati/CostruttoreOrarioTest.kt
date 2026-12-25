@@ -18,6 +18,25 @@ class CostruttoreOrarioTest {
         val percorsi = mutableMapOf<Pair<String, Int>, Pair<String, List<String>>>()
         val fermataLinee = mutableSetOf<Triple<String, String, Int>>()
         val forme = mutableMapOf<String, List<Punto>>()
+        val schemi = mutableMapOf<Int, Pair<String, List<String>>>()
+        val secondi = mutableMapOf<Int, List<Int>>()
+        val durate = mutableMapOf<Int, List<Int>>()
+        val partenze = mutableMapOf<Pair<Int, Int>, List<Int>>()
+        val servizi = mutableSetOf<Pair<String, Int>>()
+
+        override fun schema(id: Int, linea: String, direzione: Int, capolinea: String, fermate: List<String>, secondi: List<Int>, durate: List<Int>) {
+            schemi[id] = "$linea/$direzione" to fermate
+            this.secondi[id] = secondi
+            this.durate[id] = durate
+        }
+
+        override fun partenze(schema: Int, servizio: Int, minuti: List<Int>) {
+            partenze[schema to servizio] = minuti
+        }
+
+        override fun servizio(giorno: String, servizio: Int) {
+            servizi.add(giorno to servizio)
+        }
 
         override fun linea(id: String, nome: String, descrizione: String, tipo: Int, colore: String, coloreTesto: String) {
             linee[id] = nome
@@ -141,5 +160,50 @@ class CostruttoreOrarioTest {
         assertEquals("STAZ.NE S. PIETRO", raccolta.corse.getValue("a3"))
         assertEquals("VENEZIA", raccolta.corse.getValue("r2"))
         assertTrue(Triple("V", "64", 1) in raccolta.fermataLinee)
+    }
+
+    /** Le partenze per i tragitti senza rete: una sequenza di fermate per volta, compatte per giorno di servizio. */
+    @Test
+    fun partenzeProgrammate() {
+        val file = File.createTempFile("orario", ".zip")
+        zip(
+            file,
+            mapOf(
+                "routes.txt" to "route_id,route_short_name,route_type\n64,64,3\n",
+                "stops.txt" to "stop_id,stop_name,stop_lat,stop_lon\nA,A,41.90,12.50\nB,B,41.90,12.49\nC,C,41.89,12.46\n",
+                "trips.txt" to "route_id,service_id,trip_id,direction_id\n" +
+                    "64,F,t1,0\n64,F,t2,0\n64,S,t3,0\n64,F,corta,0\n64,N,notte,0\n64,F,rotta,0\n",
+                "stop_times.txt" to "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n" +
+                    "t1,08:00:00,08:00:00,A,1\nt1,08:05:30,08:06:00,B,2\nt1,08:20:00,08:20:00,C,3\n" +
+                    // la stessa sequenza, con le righe in disordine e piu' lenta
+                    "t2,08:50:00,08:50:00,C,3\nt2,08:20:00,08:20:00,A,1\nt2,08:32:00,08:32:00,B,2\n" +
+                    "t3,09:00:00,09:00:00,A,1\nt3,09:05:00,09:05:00,B,2\nt3,09:15:00,09:15:00,C,3\n" +
+                    "corta,07:00:00,07:00:00,B,1\ncorta,07:10:00,07:10:00,C,2\n" +
+                    // dopo mezzanotte resta nel giorno di servizio prima
+                    "notte,25:10:00,25:10:00,A,1\nnotte,25:15:00,25:15:00,B,2\nnotte,25:25:00,25:25:00,C,3\n" +
+                    "rotta,10:00:00,10:00:00,A,1\n",
+                "calendar.txt" to "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n" +
+                    "F,1,1,1,1,1,0,0,20261221,20261227\nS,0,0,0,0,0,1,0,20261221,20261227\n",
+                "calendar_dates.txt" to "service_id,date,exception_type\nF,20261225,2\nS,20261225,1\nN,20261224,1\n",
+            ),
+        )
+        val r = Raccolta()
+        ZipFile(file).use { CostruttoreOrario(it, r).costruisci() }
+        file.delete()
+
+        assertEquals(setOf("64/0" to listOf("A", "B", "C"), "64/0" to listOf("B", "C")), r.schemi.values.toSet())
+        val lungo = r.schemi.entries.single { it.value.second.size == 3 }.key
+        val corto = r.schemi.entries.single { it.value.second.size == 2 }.key
+        assertEquals(listOf(0, 360, 1200), r.secondi[lungo])
+        assertEquals(30, r.durate.getValue(lungo).size)
+        assertEquals("la media delle due corse delle 8", 1500, r.durate.getValue(lungo)[8])
+        assertEquals(900, r.durate.getValue(lungo)[25])
+        assertEquals(0, r.durate.getValue(lungo)[7])
+        // i servizi sono numerati come compaiono: F 0, S 1, N 2
+        assertEquals(mapOf((lungo to 0) to listOf(480, 500), (lungo to 1) to listOf(540), (lungo to 2) to listOf(1510), (corto to 0) to listOf(420)), r.partenze)
+        assertEquals(
+            setOf("20261221" to 0, "20261222" to 0, "20261223" to 0, "20261224" to 0, "20261224" to 2, "20261225" to 1, "20261226" to 1),
+            r.servizi,
+        )
     }
 }

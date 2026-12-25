@@ -173,6 +173,9 @@ object Widget {
     fun chiediDati(context: Context, forza: Boolean) {
         if (!ciSonoWidget(context)) return
         val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
+        // ne aspetta gia' uno (per esempio la rete): rimetterlo ogni minuto lo farebbe ricominciare da capo,
+        // e un calcolo in corso si fermerebbe a meta'
+        if (!forza && pianificatore.getPendingJob(LAVORO) != null) return
         val lavoro = JobInfo.Builder(LAVORO, ComponentName(context, LavoroWidget::class.java))
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
             .setExtras(PersistableBundle().apply { putBoolean("forza", forza) })
@@ -225,6 +228,7 @@ object Widget {
             tragittiWidget = scelte(context, WidgetTragitto::class.java),
             nomi = Archivio.nomi.value,
             abitudini = Archivio.abitudini.value,
+            tabellonePrima = prima?.tabellone,
         )
         Archivio.salvaDatiWidget(CodificaWidget.scrivi(dati))
         disegnaTutti(context)

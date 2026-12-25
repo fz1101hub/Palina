@@ -73,13 +73,20 @@ object Sincronia {
         app = context.applicationContext
         val dispositivo = InfoDispositivo(idDispositivo(app), Build.MODEL.orEmpty().ifBlank { "Android" }, "android")
         val m = MotoreSincronia(CartellaFile(File(app.filesDir, "utente")), dispositivo)
-        runCatching { m.avvia(Archivio.vistaUtente(), System.currentTimeMillis()) }
-            .onFailure { Log.e("Sincronia", "avvio", it) }
         motore = m
+        runCatching {
+            // dati uniti l'ultima volta ma non ancora scritti nelle impostazioni (app chiusa in quel momento)
+            m.avvia(Archivio.vistaUtente(), System.currentTimeMillis())?.let { Archivio.applicaVistaUtente(it) }
+        }.onFailure { Log.e("Sincronia", "avvio", it) }
         _versione.value++
     }
 
     val pronta: Boolean get() = motore != null
+
+    /** Le impostazioni contengono la vista unita. */
+    fun applicata() {
+        runCatching { motore?.applicata() }.onFailure { Log.e("Sincronia", "applicata", it) }
+    }
 
     /** Dopo ogni modifica di preferite, nomi, tragitti, luoghi, promemoria o "senza gradini". */
     fun cambiati() {
@@ -196,16 +203,6 @@ object Sincronia {
     fun ricevi(testi: List<String>, canale: String) {
         val m = motore ?: return
         m.riceviTesti(testi, canale, System.currentTimeMillis())?.let { Archivio.applicaVistaUtente(it) }
-        _versione.value++
-    }
-
-    /** Il file di questo telefono per i canali (tutti i dati gia' uniti). */
-    fun fileDaInviare(): String? = motore?.fileDaInviare(System.currentTimeMillis())
-
-    val daInviare: Boolean get() = motore?.daInviare == true
-
-    fun inviato() {
-        motore?.inviato(System.currentTimeMillis())
         _versione.value++
     }
 

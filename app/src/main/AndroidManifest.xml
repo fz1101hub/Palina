@@ -16,6 +16,13 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- da Android 11 senza questo la sintesi vocale ("Quanto manca" letto a voce) non si trova -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".PalinaApp"
         android:dataExtractionRules="@xml/regole_estrazione"

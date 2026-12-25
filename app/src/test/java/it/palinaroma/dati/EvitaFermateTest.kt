@@ -115,11 +115,13 @@ class EvitaFermateTest {
         fermate: Set<String> = emptySet(),
         effetto: Int = 1,
         titolo: String = "Metro A sospesa per sciopero",
+        testo: String = "",
         periodi: List<Pair<Long, Long>> = emptyList(),
-    ) = AvvisoServizio("a1", periodi, linee, fermate, false, effetto, mapOf("it" to titolo), emptyMap(), null)
+        causa: Int = 0,
+    ) = AvvisoServizio("a1", periodi, linee, fermate, false, effetto, mapOf("it" to titolo), mapOf("it" to testo), null, causa)
 
     private fun interruzioni(avvisi: List<AvvisoServizio>, tragitti: List<Tragitto>, evitate: List<LineaEvitata> = emptyList()) =
-        interruzioniDeiTragitti(avvisi, tragitti, evitate, t0 / 1000, { lineaAppDelTratto(it, null) }, { fermataAppDellaTappa(it, null) })
+        interruzioniDeiTragitti(avvisi, tragitti, evitate, { lineaAppDelTratto(it, null) }, { fermataAppDellaTappa(it, null) })
 
     @Test
     fun lineaSospesaDagliAvvisi() {
@@ -131,15 +133,54 @@ class EvitaFermateTest {
         assertEquals("Metro A sospesa per sciopero", sospesa.dettaglio)
         assertFalse(sospesa.evitata.eFermata)
         assertEquals("SUBWAY|metro a", sospesa.evitata.chiave)
-        // una deviazione non e' un'interruzione; nemmeno un avviso che comincia piu' avanti, o di un'altra linea
-        assertTrue(interruzioni(listOf(avviso(setOf("MEA"), effetto = 4, titolo = "Deviazione")), listOf(scendeABarberini)).isEmpty())
-        assertTrue(interruzioni(listOf(avviso(setOf("MEA"), periodi = listOf(t0 / 1000 + 86_400 to 0L))), listOf(scendeABarberini)).isEmpty())
         assertTrue(interruzioni(listOf(avviso(setOf("MEB"))), listOf(scendeABarberini)).isEmpty())
         // gia' evitata: niente
         assertTrue(interruzioni(listOf(avviso(setOf("MEA"))), listOf(scendeABarberini), listOf(sospesa.evitata)).isEmpty())
-        // senza effetto, dalle parole: "interrotta"
-        assertEquals(1, interruzioni(listOf(avviso(setOf("MEA"), effetto = 0, titolo = "Metro A interrotta tra Termini e Anagnina")), listOf(scendeABarberini)).size)
-        assertTrue(interruzioni(listOf(avviso(setOf("MEA"), effetto = 0, titolo = "Lavori notturni")), listOf(scendeABarberini)).isEmpty())
+        // conta l'ora del viaggio, non adesso: un avviso che comincia dopo o e' finito prima non c'entra
+        assertTrue(interruzioni(listOf(avviso(setOf("MEA"), periodi = listOf(t0 / 1000 + 86_400 to 0L))), listOf(scendeABarberini)).isEmpty())
+        assertTrue(interruzioni(listOf(avviso(setOf("MEA"), periodi = listOf(0L to t0 / 1000 - 60))), listOf(scendeABarberini)).isEmpty())
+        // senza effetto, dal titolo
+        for (titolo in listOf("Metro A interrotta tra Termini e Anagnina", "Interruzione della metro A", "Servizio sospeso sulla linea A")) {
+            val i = interruzioni(listOf(avviso(setOf("MEA"), effetto = 0, titolo = titolo)), listOf(scendeABarberini)).single()
+            assertFalse(titolo, i.evitata.eFermata)
+        }
+    }
+
+    /** Avvisi veri di Roma Mobilita' del 24 dicembre 2026: vie chiuse e lavori, la linea passa. */
+    @Test
+    fun unaViaChiusaNonFermaLaLinea() {
+        val veri = listOf(
+            avviso(setOf("62"), effetto = 6, titolo = "Chiusura temporanea al transito di Via Inzago", testo = "Direzione Ponderano: normale percorso di linea fino a Via Casal del Marmo"),
+            avviso(setOf("62"), effetto = 6, titolo = "Chiuso al traffico ai mezzi pesanti via Gaspara Stampa", testo = "viene chiuso al traffico via Gaspara Stampa. Modifichiamo il percorso della linea bus"),
+            avviso(setOf("62"), effetto = 4, titolo = "Chiusura via Gregorovius"),
+            avviso(setOf("62"), effetto = 6, titolo = "Ripristino servizio Tranviario intera tratta linea 3"),
+            avviso(setOf("62"), effetto = 6, titolo = "Attiva linea 514 sulla tratta Termini-largo Preneste"),
+            avviso(setOf("62"), effetto = 0, titolo = "PIAZZA VENEZIA: MODIFICA PERCORSO", testo = "in uscita dal capolinea imbocca subito la nuova viabilita'"),
+            avviso(setOf("MEA"), effetto = 0, titolo = "Metro A: ascensore chiuso alla stazione Barberini"),
+        )
+        assertTrue(interruzioni(veri, listOf(busABarberini, scendeABarberini)).isEmpty())
+    }
+
+    @Test
+    fun fermateSaltateDaiTestiVeri() {
+        fun saltate(testo: String) = fermateSaltate(avviso(setOf("62"), effetto = 4, titolo = "PIAZZA VENEZIA: MODIFICA PERCORSO", testo = testo))
+        assertEquals(setOf("80610"), saltate("Saltano la fermata 80610 Aracoeli/piazza Venezia e fanno la fermata provvisoria di via delle Botteghe Oscure."))
+        assertEquals(setOf("79711"), saltate("La linea non fa la fermata 79711 di largo Argentina di fronte al teatro. In alternativa, utilizzare la fermata precedente 70638."))
+        assertEquals(
+            setOf("70583", "70584", "70585", "70586", "78881", "70587", "78856"),
+            saltate("devia da via Siria, normale percorso. Temporaneamente sospese fermate 70583-70584-70585-7058678881-70587-78856. (@romamobilita)"),
+        )
+        // la fermata che si fa non e' saltata
+        assertTrue(saltate("La linea fa anche la fermata 20513 di via del Plebiscito").isEmpty())
+        assertTrue(saltate("Fa la fermata 79711 Torre Argentina e la fermata provvisorio di via delle Botteghe Oscure.").isEmpty())
+        // il 62 non ferma dove il tragitto scende: si propone di evitare quella fermata, anche con l'effetto "deviazione"
+        val i = interruzioni(
+            listOf(avviso(setOf("62"), effetto = 4, titolo = "Lavori", testo = "La linea non fa la fermata 70241.")), listOf(busABarberini),
+        ).single()
+        assertTrue(i.evitata.eFermata)
+        assertEquals("Barberini: fermata chiusa", i.titolo)
+        // di un'altra linea: niente
+        assertTrue(interruzioni(listOf(avviso(setOf("63"), effetto = 4, testo = "La linea non fa la fermata 70241.")), listOf(busABarberini)).isEmpty())
     }
 
     @Test
@@ -152,9 +193,60 @@ class EvitaFermateTest {
         // la fermata detta solo nel testo
         val nelTesto = interruzioni(listOf(avviso(setOf("MEA"), effetto = 1, titolo = "Chiusa la stazione Barberini per lavori")), listOf(saleABarberini)).single()
         assertEquals(stazione.chiave, nelTesto.evitata.chiave)
-        // una fermata chiusa da cui il tragitto passa soltanto non conta
+        // una fermata chiusa da cui il tragitto passa soltanto non conta, ne' quella di un'altra linea
         assertTrue(interruzioni(listOf(avviso(setOf("MEA"), setOf("AD14"))), listOf(passaDaBarberini)).isEmpty())
-        // avviso su un'altra fermata della linea: non si evita tutta la linea
         assertTrue(interruzioni(listOf(avviso(setOf("MEA"), setOf("AD01"))), listOf(scendeABarberini)).isEmpty())
+        // solo un'uscita chiusa: la stazione funziona
+        assertTrue(interruzioni(listOf(avviso(setOf("MEA"), effetto = 0, titolo = "Stazione Barberini: chiusa l'uscita su via Veneto")), listOf(scendeABarberini)).isEmpty())
+        // "interrotta tra Termini e Anagnina" non chiude Termini: si evita la linea
+        assertFalse(interruzioni(listOf(avviso(setOf("MEA"), effetto = 0, titolo = "Metro A interrotta tra Termini e Anagnina")), listOf(scendeABarberini)).single().evitata.eFermata)
+    }
+
+    @Test
+    fun scioperoNelGiornoDelViaggio() {
+        val inizio = t0 / 1000
+        val sciopero = avviso(
+            emptySet(), effetto = 2, causa = 4, titolo = "Sciopero di 24 ore",
+            testo = "Il servizio e' garantito da inizio servizio alle 8.30 e dalle 17 alle 20. Metro, bus e tram a rischio",
+            periodi = listOf(inizio to inizio + 24 * 3600),
+        )
+        val oggi = scioperoAllaPartenza(listOf(sciopero), t0 + 3_600_000L, t0)!!
+        assertEquals("Sciopero oggi", oggi.titolo)
+        assertTrue(oggi.dettaglio, "Sciopero di 24 ore" in oggi.dettaglio && "8.30" in oggi.dettaglio)
+        // cercato oggi per domani
+        assertEquals("Sciopero domani", scioperoAllaPartenza(listOf(sciopero), t0 + 23 * 3_600_000L, t0)!!.titolo)
+        // il viaggio e' dopo lo sciopero
+        assertNull(scioperoAllaPartenza(listOf(sciopero), t0 + 30 * 3_600_000L, t0))
+        assertNull(scioperoAllaPartenza(listOf(avviso(setOf("62"), effetto = 4, titolo = "Lavori")), t0, t0))
+    }
+
+    @Test
+    fun caratteriDegliAvvisi() {
+        assertEquals("nell'area è necessario", pulisciTestoAvviso("nell&#039;area è necessario"))
+        assertEquals("l’incrocio & via", pulisciTestoAvviso("l&#8217;incrocio &amp; via"))
+    }
+
+    @Test
+    fun evitateNeiTragittiSalvati() {
+        val prima = PartenzeTragitto("a", t0, partenzeDaTragitti("a", listOf(scendeABarberini), t0), null)
+        assertTrue(partenzeAncoraBuone(prima, t0 - 60_000))
+        // vecchie, o con una linea evitata nel frattempo: da rifare
+        assertFalse(partenzeAncoraBuone(prima.copy(calcolato = t0 - 600_000), t0 - 60_000))
+        try {
+            OpzioniTragitti.lineeEvitate = listOf(lineaDelTratto(scendeABarberini.mezzi.single(), t0))
+            assertFalse(partenzeAncoraBuone(prima, t0 - 60_000))
+            val senza = prima.copy(evitate = chiaviEvitateAdesso(t0 - 60_000), senza = "Senza Metro A")
+            assertTrue(partenzeAncoraBuone(senza, t0 - 60_000))
+            // senza rete non si torna alle partenze con la linea evitata
+            val vuote = PartenzeTragitto("a", t0, emptyList(), "senza rete", senza.evitate)
+            assertEquals(vuote, partenzeDaTenere(prima, vuote, t0 - 60_000))
+            assertEquals(senza, partenzeDaTenere(senza, vuote, t0 - 60_000))
+            // la carta in Home dice perche' il tragitto e' diverso, e resta cosi' salvata
+            val salvato = TragittoSalvato("a", "Casa", Luogo("Termini", "", 41.9, 12.5, TipoLuogo.FERMATA), Luogo("Casa", "", 41.9, 12.4, TipoLuogo.INDIRIZZO))
+            assertTrue("Senza Metro A" in cartaTragittoSalvato(salvato, senza, t0 - 60_000).viaggio)
+            assertEquals(senza, CodificaPartenze.daJson(CodificaPartenze.inJson(senza)))
+        } finally {
+            OpzioniTragitti.lineeEvitate = emptyList()
+        }
     }
 }

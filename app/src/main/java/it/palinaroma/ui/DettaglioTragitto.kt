@@ -72,6 +72,7 @@ import it.palinaroma.dati.noteTratto
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.SchedaAvviso
 import it.palinaroma.dati.avvisiPerTragitto
+import it.palinaroma.dati.lineeUsateNelTragitto
 import it.palinaroma.dati.testoCondivisione
 import it.palinaroma.dati.BusOne
 import it.palinaroma.dati.Rete
@@ -118,6 +119,13 @@ fun DettaglioTragittoSchermo(indice: Int, indietro: () -> Unit, apriFermata: (St
     val avvisiRoma by produceState(initialValue = emptyList<SchedaAvviso>(), tragitto, orarioAperto) {
         val o = orarioAperto
         value = if (tragitto != null && o != null && tragitto.mezzi.isNotEmpty()) avvisiPerTragitto(o, tragitto) else emptyList()
+    }
+
+    // il tragitto scelto: le sue linee sono tra quelle che usi
+    LaunchedEffect(tragitto, orarioAperto) {
+        val t = tragitto ?: return@LaunchedEffect
+        val o = orarioAperto ?: return@LaunchedEffect
+        Archivio.registraLinee(withContext(Dispatchers.IO) { runCatching { lineeUsateNelTragitto(o, t) }.getOrDefault(emptyList()) })
     }
 
     // le vetture dei bus e tram del tragitto, se Roma Mobilita' (o BusOne per Cotral) le segue via GPS

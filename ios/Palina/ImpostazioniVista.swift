@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import Motore
 
 /** Aspetto, cifre a punti, orario e da dove vengono i dati: gli stessi testi dell'app Android. */
@@ -7,14 +8,128 @@ struct ImpostazioniVista: View {
     @AppStorage("aspetto") private var aspetto = "AUTOMATICO"
     @AppStorage("cifre_led") private var cifreLed = true
     @AppStorage("lingua") private var lingua = ""
-    @AppStorage("avvisi_linee") private var avvisiLinee = true
+    /** Di cosa avvisare: gli interruttori vengono dal motore, uguali su Android. */
+    @ObservedObject private var scelteAvvisi = ScelteAvvisi.condivise
+    /** "Adesso: 64, 70, Metro A": le linee che ti interessano. */
+    @State private var lineeConAvvisi: String?
+    @EnvironmentObject private var preferiti: Preferiti
+    @EnvironmentObject private var salvati: Salvati
+    /** Il permesso per le notifiche (nil finche' non si sa): si rilegge tornando dalle Impostazioni. */
+    @State private var permessoNotifiche: UNAuthorizationStatus?
+    @Environment(\.scenePhase) private var fase
     @EnvironmentObject private var promemorie: Promemorie
     @State private var promemoriaAperto: PromemoriaAperto?
     @State private var provato = false
     @ObservedObject private var sincronia = Sincronia.condivisa
     private let testi = TestiImpostazioni.shared
 
+    private func leggiPermesso() async {
+        permessoNotifiche = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+    }
+
+    private func chiediNotifiche() {
+        Task {
+            let si = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+            await leggiPermesso()
+            // senza il permesso i promemoria non si erano potuti programmare, e gli avvisi non si guardavano
+            if si {
+                await promemorie.programma()
+                controllaAvvisi()
+            }
+        }
+    }
+
+    /** Con le scelte nuove si guarda subito: la metro puo' essere ferma adesso. */
+    private func controllaAvvisi() {
+        guard let orario = archivio.orario else { return }
+        Task { await AvvisiLinee.subito(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie) }
+    }
+
+    /** "Solo in certi orari": i giorni e le due fasce. */
+    @ViewBuilder
+    private var interruttoreOrari: some View {
+        let scelta = scelteAvvisi.scelta
+        let voce = SceltaAvvisiKt.voceOrariAvvisi(s: scelta)
+        Toggle(isOn: Binding(
+            get: { voce.accesa },
+            set: { scelteAvvisi.imposta(scelteAvvisi.scelta.conVoce(chiave: voce.chiave, accesa: $0)) }
+        )) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(voce.titolo)
+                Text(voce.testo).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .tint(Tavolozza.oro)
+        .accessibilityIdentifier("avvisi-orari")
+        if scelta.soloOrari {
+            let giorni = Set(SceltaAvvisiKt.giorniAvvisi(s: scelta).map { Int(truncating: $0) })
+            HStack(spacing: 6) {
+                ForEach(Array(PromemoriaKt.inizialiGiorni().enumerated()), id: \.offset) { i, lettera in
+                    let scelto = giorni.contains(i + 1)
+                    Button {
+                        scelteAvvisi.imposta(scelteAvvisi.scelta.conGiorno(giorno: Int32(i + 1), acceso: !scelto))
+                    } label: {
+                        Text(lettera).font(.subheadline.bold())
+                            .foregroundStyle(scelto ? Tavolozza.inchiostro : Color.primary)
+                            .frame(maxWidth: .infinity, minHeight: 36)
+                            .background(scelto ? Tavolozza.oro : Color(.tertiarySystemFill), in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(AvvisiPerTeKt.nomeGiornoSettimana(n: Int32(i + 1)))
+                    .accessibilityAddTraits(scelto ? .isSelected : [])
+                }
+            }
+            .id("giorni-avvisi")
+            ForEach(Array(scelta.orari.fasce.enumerated()), id: \.offset) { i, f in
+                HStack {
+                    Text(SceltaAvvisiKt.nomeFasciaAvvisi(indice: Int32(i)))
+                    Spacer()
+                    oraFascia(f.inizio) { scelteAvvisi.imposta(scelteAvvisi.scelta.conFascia(indice: Int32(i), inizio: $0, fine: f.fine)) }
+                    Text("–")
+                    oraFascia(f.fine) { scelteAvvisi.imposta(scelteAvvisi.scelta.conFascia(indice: Int32(i), inizio: f.inizio, fine: $0)) }
+                }
+            }
+        }
+    }
+
+    /** Un'ora della giornata, in minuti dalla mezzanotte (a Roma). */
+    private func oraFascia(_ minuti: Int32, cambia: @escaping (Int32) -> Void) -> some View {
+        DatePicker("", selection: Binding(
+            get: {
+                var parti = Calendar.diRoma.dateComponents([.year, .month, .day], from: Date())
+                parti.hour = Int(minuti) / 60
+                parti.minute = Int(minuti) % 60
+                return Calendar.diRoma.date(from: parti) ?? Date()
+            },
+            set: { data in
+                let parti = Calendar.diRoma.dateComponents([.hour, .minute], from: data)
+                cambia(Int32((parti.hour ?? 0) * 60 + (parti.minute ?? 0)))
+            }
+        ), displayedComponents: .hourAndMinute)
+        .labelsHidden()
+        .environment(\.timeZone, Calendar.diRoma.timeZone)
+    }
+
+    private func leggiLineeConAvvisi() {
+        lineeConAvvisi = SceltaAvvisiKt.testoLineeConAvvisi(
+            s: scelteAvvisi.scelta,
+            tue: AvvisiLinee.leMie(orario: archivio.orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie),
+            frequenti: scelteAvvisi.frequenti, orario: archivio.orario
+        )
+    }
+
     var body: some View {
+        ScrollViewReader { vista in
+            elenco.task {
+                // prove sul simulatore: i giorni e le ore degli avvisi, in fondo alla schermata
+                guard Prova.avvisi else { return }
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                vista.scrollTo("giorni-avvisi", anchor: .center)
+            }
+        }
+    }
+
+    private var elenco: some View {
         List {
             Section {
                 ForEach(testi.aspetti, id: \.chiave) { scelta in
@@ -28,7 +143,7 @@ struct ImpostazioniVista: View {
                             }
                             Spacer()
                             if aspetto == scelta.chiave {
-                                Image(systemName: "checkmark").foregroundStyle(Tavolozza.oro).bold()
+                                Image(systemName: "checkmark").foregroundStyle(Tavolozza.accento).bold()
                             }
                         }
                     }
@@ -46,7 +161,7 @@ struct ImpostazioniVista: View {
                 HStack {
                     Text(tx("Esempio")).foregroundStyle(.secondary)
                     Spacer()
-                    Text("7′").font(Tavolozza.cifre(26, aPunti: cifreLed)).foregroundStyle(Tavolozza.oro)
+                    Text("7′").font(Tavolozza.cifre(26, aPunti: cifreLed)).foregroundStyle(Tavolozza.accento)
                 }
                 .accessibilityHidden(true)
             } header: {
@@ -66,16 +181,43 @@ struct ImpostazioniVista: View {
                 .accessibilityIdentifier("apri-backup")
             }
 
-            // notifiche anche ad app chiusa: avvisi sulle tue linee (e scioperi), promemoria ricorrenti
+            // notifiche anche ad app chiusa: gli avvisi di servizio e i promemoria ricorrenti
             Section {
-                Toggle(isOn: $avvisiLinee) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(tx("Avvisi sulle tue linee"))
-                        Text(tx("Deviazioni e lavori sulle linee fissate, dei tragitti salvati e dei promemoria; gli scioperi la sera prima."))
-                            .font(.footnote).foregroundStyle(.secondary)
+                ForEach(SceltaAvvisiKt.vociAvvisi(s: scelteAvvisi.scelta), id: \.chiave) { voce in
+                    Toggle(isOn: Binding(
+                        get: { voce.accesa },
+                        set: { accesa in
+                            scelteAvvisi.imposta(scelteAvvisi.scelta.conVoce(chiave: voce.chiave, accesa: accesa))
+                            // accendendoli si chiede il permesso per le notifiche, come su Android
+                            if accesa, permessoNotifiche == .notDetermined { chiediNotifiche() } else { controllaAvvisi() }
+                        }
+                    )) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(voce.titolo)
+                            Text(voce.testo).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    .tint(Tavolozza.oro)
+                    .accessibilityIdentifier("avvisi-" + voce.chiave)
+                }
+                interruttoreOrari
+                if scelteAvvisi.scelta.attiva {
+                    if let linee = lineeConAvvisi { Text(linee).font(.footnote).foregroundStyle(.secondary) }
+                    Text(SceltaAvvisiKt.testoQuandoArrivano(android: false)).font(.footnote).foregroundStyle(.secondary)
+                }
+                if permessoNotifiche == .notDetermined, scelteAvvisi.scelta.attiva || !promemorie.elenco.isEmpty {
+                    Button(tx("Consenti le notifiche")) { chiediNotifiche() }
+                        .accessibilityIdentifier("consenti-notifiche")
+                } else if permessoNotifiche == .denied, scelteAvvisi.scelta.attiva || !promemorie.elenco.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(tx("Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."))
+                            .font(.footnote).foregroundStyle(Tavolozza.accento)
+                        Button(tx("Apri le impostazioni")) {
+                            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { UIApplication.shared.open(url) }
+                        }
+                        .buttonStyle(.borderless)
                     }
                 }
-                .tint(Tavolozza.oro)
                 Text(tx("Promemoria ricorrenti")).font(.subheadline.weight(.semibold))
                 let voci = promemorie.voci()
                 if voci.isEmpty {
@@ -114,6 +256,8 @@ struct ImpostazioniVista: View {
             } header: {
                 Text(tx("Notifiche"))
             }
+            .onAppear { leggiLineeConAvvisi() }
+            .onChange(of: scelteAvvisi.scelta) { leggiLineeConAvvisi() }
             .sheet(item: $promemoriaAperto) { PromemoriaVista(aperto: $0) }
             Section(testi.LINGUA) {
                 ForEach(testi.lingue, id: \.chiave) { scelta in
@@ -129,7 +273,7 @@ struct ImpostazioniVista: View {
                             }
                             Spacer()
                             if lingua == scelta.chiave {
-                                Image(systemName: "checkmark").foregroundStyle(Tavolozza.oro).bold()
+                                Image(systemName: "checkmark").foregroundStyle(Tavolozza.accento).bold()
                             }
                         }
                         .contentShape(Rectangle())
@@ -149,7 +293,7 @@ struct ImpostazioniVista: View {
                 case .inCorso(let fase):
                     HStack(spacing: 10) { ProgressView(); Text(fase) }
                 case .errore(let messaggio):
-                    Text(testi.nonRiuscito(messaggio: messaggio)).foregroundStyle(Tavolozza.oro)
+                    Text(testi.nonRiuscito(messaggio: messaggio)).foregroundStyle(Tavolozza.accento)
                 case .completato:
                     Text(testi.AGGIORNATO).foregroundStyle(.secondary)
                 case .giaAggiornato:
@@ -176,6 +320,7 @@ struct ImpostazioniVista: View {
         .listStyle(.insetGrouped)
         .navigationTitle(testi.TITOLO)
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: fase) { await leggiPermesso() }
         .task(id: archivio.versione) {
             // prove: scarica l'orario pubblicato nella release, come "Aggiorna ora" (una volta, a orario aperto)
             if Prova.aggiorna, archivio.orario != nil, !provato {

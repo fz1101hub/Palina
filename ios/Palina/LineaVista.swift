@@ -1,5 +1,6 @@
 import SwiftUI
 import MapKit
+import UserNotifications
 import Motore
 
 /** Una linea: direzione, mappa con il percorso e le vetture GPS, e l'elenco delle fermate. */
@@ -7,7 +8,15 @@ struct LineaVista: View {
     let richiesta: RichiestaLinea
     @EnvironmentObject private var archivio: Archivio
     @EnvironmentObject private var posizione: Posizione
+    @EnvironmentObject private var preferiti: Preferiti
+    @EnvironmentObject private var salvati: Salvati
+    @ObservedObject private var scelteAvvisi = ScelteAvvisi.condivise
+    /** Nil per le linee di cui non ci sono avvisi (bus Cotral, treni Trenitalia). */
+    @State private var campanella: Campanella?
+    /** Cosa si e' detto toccando la campanella (sparisce da solo). */
+    @State private var messaggio: String?
     @State private var motore: MotoreLinea?
+    @State private var versioneMotore = -1
     @State private var direzioni: [VoceDirezione] = []
     @State private var fermate: [Fermata] = []
     @State private var forma: [CLLocationCoordinate2D] = []
@@ -18,6 +27,11 @@ struct LineaVista: View {
     @State private var giro = 0
     @State private var avvisi: [SchedaAvviso] = []
     @State private var affidabilita: AffidabilitaLinea?
+    /** Le fermate dove adesso non ferma, con la piu' vicina buona (id -> testo). */
+    @State private var sospese: [String: String] = [:]
+    /** Metro, ferrovie e tram: quante volte si sono fermati nell'ultimo mese. */
+    @State private var storico: StoricoLinea?
+    @State private var storicoAperto = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -52,6 +66,8 @@ struct LineaVista: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 List {
+                    // la linea ferma o una stazione chiusa adesso: prima di tutto
+                    SezioneAvvisi(avvisi: avvisi.filter { $0.ferma })
                     // di solito a quest'ora: quante corse in orario e il ritardo medio
                     if let affidabilita {
                         VStack(alignment: .leading, spacing: 2) {
@@ -61,15 +77,16 @@ struct LineaVista: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("affidabilita")
                     }
+                    if let storico { rigaStorico(storico) }
                     ForEach(Array(fermate.enumerated()), id: \.offset) { i, f in
                         NavigationLink(value: Destinazione.fermata(f.id)) {
                             RigaPercorso(nome: f.nome, prima: i == 0, ultima: i == fermate.count - 1,
-                                         attesa: f.id == richiesta.fermata, colore: Color(argb: motore.colore))
+                                         attesa: f.id == richiesta.fermata, colore: Color(argb: motore.colore), sospesa: sospese[f.id])
                         }
                         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                     }
-                    // gli avvisi di Roma Mobilita' dopo il percorso, che resta in cima
-                    SezioneAvvisi(avvisi: avvisi)
+                    // gli altri avvisi di Roma Mobilita' dopo il percorso, che resta in cima
+                    SezioneAvvisi(avvisi: avvisi.filter { !$0.ferma })
                 }
                 .listStyle(.plain)
                 .frame(maxHeight: .infinity)
@@ -77,9 +94,20 @@ struct LineaVista: View {
                 ProgressView().frame(maxHeight: .infinity)
             }
         }
-        .navigationTitle(motore.map { tx("Linea {0}", $0.nome) } ?? tx("Linea"))
+        .navigationTitle(motore.map { InfomobilitaKt.titoloLinea(id: $0.lineaId, nome: $0.nome) } ?? tx("Linea"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            // la campanella: piena se arrivano gli avvisi di questa linea
+            if let campanella {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { tocca(campanella) } label: {
+                        Image(systemName: campanella.accesa ? "bell.fill" : "bell.slash")
+                            .foregroundStyle(campanella.accesa ? Tavolozza.oro : Color.secondary)
+                    }
+                    .accessibilityLabel(campanella.etichetta)
+                    .accessibilityIdentifier("campanella-linea")
+                }
+            }
             if direzioni.count > 1 {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(tx("Cambia direzione"), systemImage: "arrow.left.arrow.right") {
@@ -89,10 +117,87 @@ struct LineaVista: View {
                 }
             }
         }
-        .task(id: archivio.versione) { prepara() }
+        .overlay(alignment: .bottom) {
+            if let messaggio {
+                Text(messaggio)
+                    .font(.footnote)
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                    .background(.thinMaterial, in: Capsule())
+                    .padding(.horizontal, 16).padding(.bottom, 24)
+                    .transition(.opacity)
+                    .accessibilityHidden(true)
+            }
+        }
+        // il telefono si ricorda le linee che apri: se sono tante volte, arrivano gli avvisi
+        .onAppear { scelteAvvisi.registra([richiesta.lineaId]) }
+        .task(id: archivio.versione) {
+            prepara()
+            aggiornaCampanella()
+        }
+        .onChange(of: scelteAvvisi.scelta) { aggiornaCampanella() }
         .task(id: giro) { await seguiVetture() }
+        .task(id: "\(archivio.versione)-\(motore?.direzione ?? -1)") { await leggiSospese() }
+        .task { storico = try? await StoricoMetroKt.storicoPerLinea(lineaId: richiesta.lineaId, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) }
         .task { avvisi = (try? await AvvisiServizioKt.avvisiPerLinea(lineaId: richiesta.lineaId)) ?? [] }
         .task { affidabilita = try? await AffidabilitaKt.affidabilitaLinea(lineaId: richiesta.lineaId, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) }
+    }
+
+    private func leggiSospese() async {
+        guard let orario = archivio.orario, let motore else { return }
+        let elenco = (try? await FermateSospeseKt.fermateSospese(
+            orario: orario, lineaId: richiesta.lineaId, direzione: motore.direzione, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)
+        )) ?? []
+        sospese = Dictionary(elenco.map { ($0.fermataId, $0.testo) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    /** "Ultimi 30 giorni: 2 interruzioni, 6 stazioni chiuse": toccandola si vedono una per una. */
+    @ViewBuilder
+    private func rigaStorico(_ s: StoricoLinea) -> some View {
+        if s.stop.isEmpty {
+            Text(s.testo).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("storico")
+        } else {
+            elencoStorico(s)
+        }
+    }
+
+    private func elencoStorico(_ s: StoricoLinea) -> some View {
+        DisclosureGroup(isExpanded: $storicoAperto) {
+            ForEach(Array(s.stop.prefix(20).enumerated()), id: \.offset) { _, v in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(v.titolo).font(.footnote)
+                    Text(v.sotto).font(.caption2).foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        } label: {
+            Text(s.testo).font(.footnote)
+        }
+        .accessibilityIdentifier("storico")
+    }
+
+    private func aggiornaCampanella() {
+        campanella = SceltaAvvisiKt.campanella(
+            lineaId: richiesta.lineaId,
+            attive: AvvisiLinee.attive(orario: archivio.orario, preferiti: preferiti, salvati: salvati),
+            orario: archivio.orario
+        )
+    }
+
+    private func tocca(_ c: Campanella) {
+        scelteAvvisi.imposta(scelteAvvisi.scelta.conCampanella(lineaId: richiesta.lineaId, accesa: !c.accesa))
+        withAnimation { messaggio = c.messaggio }
+        UIAccessibility.post(notification: .announcement, argument: c.messaggio)
+        Task {
+            // accendendola si chiede il permesso per le notifiche, se non si e' ancora risposto
+            if !c.accesa { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) }
+            if let orario = archivio.orario {
+                await AvvisiLinee.subito(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: Promemorie.condivisi)
+            }
+        }
+        Task {
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            withAnimation { messaggio = nil }
+        }
     }
 
     private func intestazione(_ motore: MotoreLinea) -> some View {
@@ -123,7 +228,7 @@ struct LineaVista: View {
             NavigationLink(value: Destinazione.partenze(motore.lineaId, Int(motore.direzione))) {
                 Label(TestiPartenze.shared.DAL_CAPOLINEA, systemImage: "clock")
                     .font(.subheadline)
-                    .foregroundStyle(Tavolozza.oro)
+                    .foregroundStyle(Tavolozza.accento)
             }
             .accessibilityIdentifier("apri-partenze")
         }
@@ -166,8 +271,8 @@ struct LineaVista: View {
         if let chiave = scelta ?? stato?.vetture.first(where: { $0.attesa })?.chiave, let s = motore.scheda(chiave: chiave) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(s.titolo).font(.headline)
-                Text(s.rilevata).font(.caption).foregroundStyle(s.vecchia ? Tavolozza.oro : .secondary)
-                ForEach(s.avvisi, id: \.self) { Text($0).font(.caption).foregroundStyle(Tavolozza.oro) }
+                Text(s.rilevata).font(.caption).foregroundStyle(s.vecchia ? Tavolozza.accento : .secondary)
+                ForEach(s.avvisi, id: \.self) { Text($0).font(.caption).foregroundStyle(Tavolozza.accento) }
                 if let altra = s.altraDirezione {
                     Button(altra) {
                         motore.cambiaDirezione()
@@ -194,11 +299,13 @@ struct LineaVista: View {
     }
 
     private func prepara() {
-        guard motore == nil, let orario = archivio.orario else { return }
+        guard let orario = archivio.orario, motore == nil || versioneMotore != archivio.versione else { return }
+        versioneMotore = archivio.versione
         motore = MotoreLinea(
             orario: orario,
             lineaId: richiesta.lineaId,
-            direzioneIniziale: Int32(richiesta.direzione),
+            // un orario nuovo con la linea aperta: resta la direzione che si guardava
+            direzioneIniziale: motore?.direzione ?? Int32(richiesta.direzione),
             corsaEvidenziata: richiesta.corsa,
             fermataEvidenziata: richiesta.fermata
         )
@@ -269,6 +376,8 @@ struct RigaPercorso: View {
     let ultima: Bool
     let attesa: Bool
     let colore: Color
+    /** "Saltata · la più vicina: Argentina, 180 m", se adesso non ferma. */
+    var sospesa: String? = nil
 
     var body: some View {
         HStack(spacing: 12) {
@@ -283,9 +392,14 @@ struct RigaPercorso: View {
                     .frame(width: 14, height: 14)
             }
             .frame(width: 20, height: 48)
-            Text(nome)
-                .font(prima || ultima || attesa ? .body.bold() : .body)
-                .lineLimit(2)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(nome)
+                    .font(prima || ultima || attesa ? .body.bold() : .body)
+                    .strikethrough(sospesa != nil)
+                    .foregroundStyle(sospesa == nil ? Color.primary : Color.secondary)
+                    .lineLimit(2)
+                if let sospesa { Text(sospesa).font(.caption).foregroundStyle(Tavolozza.accento) }
+            }
         }
     }
 }

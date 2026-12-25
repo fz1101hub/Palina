@@ -13,13 +13,17 @@
 
 const ORIGINI = ["https://fz1101hub.github.io", "http://localhost:8000"];
 
-/** Le fonti ammesse e quanto restano in cache (secondi). */
+/** Le fonti ammesse, quanto restano in cache (secondi) e se la domanda si manda con POST (ASTRAL). */
 const FONTI = [
   ["https://romamobilita.it/sites/default/files/rome_rtgtfs_trip_updates_feed.pb", 15],
   ["https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb", 15],
   ["https://romamobilita.it/sites/default/files/rome_rtgtfs_service_alerts_feed.pb", 60],
+  // le notizie su metro, ferrovie, tram e scioperi
+  ["https://romamobilita.it/wp-json/wp/v2/infomobilita?", 120],
+  ["https://romamobilita.it/wp-json/wp/v2/primo-piano?", 600],
   ["https://maas.zeus.cooltra.com/", 60],
-  ["https://gestionecorse.astralspa.it/", 20],
+  ["https://gestionecorse.astralspa.it/", 20, "POST"],
+  ["https://www.atac.roma.it/tempo-reale/", 300],
   ["https://github.com/fz1101hub/Palina/releases/download/", 600],
 ];
 
@@ -39,6 +43,7 @@ export default {
     const origine = richiesta.headers.get("Origin");
     const testate = intestazioniCors(origine);
     if (richiesta.method === "OPTIONS") return new Response(null, { status: 204, headers: testate });
+    if (await troppe(env.LIMITE, richiesta)) return risposta("troppe richieste", 429, testate);
     if (url.pathname === "/salute") return risposta("ok", 200, testate);
     if (url.pathname === "/vapid") {
       const chiavi = await chiaviVapid(env);
@@ -46,8 +51,13 @@ export default {
     }
     // il resto solo dal sito di Palina
     if (!origine || !ORIGINI.includes(origine)) return risposta("origine non ammessa", 403, testate);
-    if (url.pathname === "/promemoria" && richiesta.method === "POST") return salvaPromemoria(richiesta, env, testate);
-    if (richiesta.method === "GET" && url.searchParams.has("u")) return ponte(url.searchParams.get("u"), ctx, testate);
+    if (url.pathname === "/promemoria" && richiesta.method === "POST") {
+      if (await troppe(env.LIMITE_PROMEMORIA, richiesta)) return risposta("troppe richieste", 429, testate);
+      return salvaPromemoria(richiesta, env, testate);
+    }
+    if ((richiesta.method === "GET" || richiesta.method === "POST") && url.searchParams.has("u")) {
+      return ponte(url.searchParams.get("u"), richiesta, ctx, testate);
+    }
     return risposta("non trovato", 404, testate);
   },
 
@@ -55,6 +65,17 @@ export default {
     ctx.waitUntil(mandaPromemoria(env, evento.scheduledTime));
   },
 };
+
+/** Oltre il limite per indirizzo (wrangler.toml); senza il limite configurato si passa. */
+async function troppe(limite, richiesta) {
+  if (!limite) return false;
+  try {
+    const { success } = await limite.limit({ key: richiesta.headers.get("CF-Connecting-IP") || "?" });
+    return !success;
+  } catch (e) {
+    return false;
+  }
+}
 
 function intestazioniCors(origine) {
   const t = { "Vary": "Origin" };
@@ -73,22 +94,47 @@ function risposta(testo, stato, testate) {
 
 // --- il ponte
 
-async function ponte(destinazione, ctx, testate) {
-  const fonte = FONTI.find(([prefisso]) => destinazione.startsWith(prefisso));
-  if (!fonte || destinazione.includes("..") || destinazione.includes("@")) return risposta("fonte non ammessa", 403, testate);
+/** La fonte ammessa per [destinazione] e l'indirizzo da leggere, o null. Si confronta l'indirizzo gia' normalizzato ("%2e%2e" e' ".."). */
+function fonteAmmessa(destinazione, metodo) {
+  let u;
+  try { u = new URL(destinazione); } catch (e) { return null; }
+  if (u.username || u.password || u.port) return null;
+  const fonte = FONTI.find(([prefisso]) => u.href.startsWith(prefisso));
+  if (!fonte || (fonte[2] || "GET") !== metodo) return null;
+  // un indirizzo cifrato due volte (%252e%252e) lo aprirebbe il server della fonte
+  let aperto = u.pathname;
+  for (let i = 0; i < 3; i++) {
+    try { aperto = decodeURIComponent(aperto); } catch (e) { return null; }
+  }
+  if (aperto.split("/").includes("..")) return null;
+  u.hash = "";
+  return { indirizzo: u.href, secondi: fonte[1] };
+}
+
+async function ponte(destinazione, richiesta, ctx, testate) {
+  const fonte = fonteAmmessa(destinazione, richiesta.method);
+  if (!fonte) return risposta("fonte non ammessa", 403, testate);
+  let corpo = null;
+  if (richiesta.method === "POST") {
+    corpo = await richiesta.text();
+    if (corpo.length > 2000) return risposta("troppo grande", 413, testate);
+    try { JSON.parse(corpo); } catch (e) { return risposta("JSON non valido", 400, testate); }
+  }
   const cache = caches.default;
-  const chiave = new Request("https://ponte.palina.cache/" + encodeURIComponent(destinazione));
+  const chiave = new Request("https://ponte.palina.cache/" + encodeURIComponent(fonte.indirizzo) + (corpo === null ? "" : "?corpo=" + (await impronta(corpo))));
   let copia = await cache.match(chiave);
   if (!copia) {
     let fuori;
     try {
-      fuori = await fetch(destinazione, { headers: { "User-Agent": AGENTE, "Accept": "*/*" }, redirect: "follow" });
+      const intestazioni = { "User-Agent": AGENTE, "Accept": "*/*" };
+      if (corpo !== null) intestazioni["Content-Type"] = "application/json";
+      fuori = await fetch(fonte.indirizzo, { method: richiesta.method, headers: intestazioni, body: corpo, redirect: "follow" });
     } catch (e) {
       return risposta("fonte non raggiungibile", 502, testate);
     }
     copia = new Response(fuori.body, { status: fuori.status, headers: { "Content-Type": fuori.headers.get("Content-Type") || "application/octet-stream" } });
     if (fuori.headers.get("Last-Modified")) copia.headers.set("Last-Modified", fuori.headers.get("Last-Modified"));
-    copia.headers.set("Cache-Control", "public, max-age=" + fonte[1]);
+    copia.headers.set("Cache-Control", "public, max-age=" + fonte.secondi);
     if (fuori.ok) ctx.waitUntil(cache.put(chiave, copia.clone()));
   }
   const uscita = new Response(copia.body, copia);
@@ -99,7 +145,12 @@ async function ponte(destinazione, ctx, testate) {
 
 // --- promemoria con Web Push
 
-/** "s:<id>": la sottoscrizione e i suoi promemoria; "t:<giorno>:<HHMM>": chi avvisare in quel minuto. */
+/**
+ * "s:<id>": la sottoscrizione e i suoi promemoria; "t:<giorno>:<HHMM>:<x>": chi avvisare in quel
+ * minuto. L'elenco e' diviso in 16 parti (x = la prima cifra dell'id): due browser che salvano
+ * insieme lo stesso orario non si cancellano a vicenda (KV non ha scritture atomiche, e un
+ * elenco con "list" ogni minuto supererebbe il piano gratuito).
+ */
 async function salvaPromemoria(richiesta, env, testate) {
   let dati;
   try {
@@ -117,7 +168,8 @@ async function salvaPromemoria(richiesta, env, testate) {
   const vecchie = new Set(prima ? turni(prima.voci) : []);
   const nuove = new Set(turni(voci));
   for (const turno of vecchie) if (!nuove.has(turno)) await cambiaTurno(env, turno, id, false);
-  for (const turno of nuove) if (!vecchie.has(turno)) await cambiaTurno(env, turno, id, true);
+  // anche quelli che c'erano gia': se ne mancava uno (scritture insieme) si rimette
+  for (const turno of nuove) await cambiaTurno(env, turno, id, true);
   if (voci.length === 0) {
     await env.PROMEMORIA.delete("s:" + id);
   } else {
@@ -165,16 +217,27 @@ function chiaveTurno(giorno, minuti) {
 }
 
 async function cambiaTurno(env, turno, id, aggiungi) {
-  const elenco = new Set((await env.PROMEMORIA.get(turno, "json")) || []);
+  const chiave = turno + ":" + id[0];
+  const elenco = new Set((await env.PROMEMORIA.get(chiave, "json")) || []);
+  if (elenco.has(id) === aggiungi) return;
   if (aggiungi) elenco.add(id); else elenco.delete(id);
-  if (elenco.size === 0) await env.PROMEMORIA.delete(turno);
-  else await env.PROMEMORIA.put(turno, JSON.stringify([...elenco]));
+  if (elenco.size === 0) await env.PROMEMORIA.delete(chiave);
+  else await env.PROMEMORIA.put(chiave, JSON.stringify([...elenco]));
 }
 
-async function idSottoscrizione(endpoint) {
-  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint)));
+/** Tutti quelli da avvisare nel turno, dalle 16 parti. */
+async function delTurno(env, turno) {
+  const parti = await Promise.all([..."0123456789abcdef"].map((x) => env.PROMEMORIA.get(turno + ":" + x, "json")));
+  return parti.flatMap((p) => p || []);
+}
+
+/** Le prime 32 cifre esadecimali dello SHA-256. */
+async function impronta(testo) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(testo)));
   return [...h.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+
+const idSottoscrizione = impronta;
 
 /** Giorno (1 = lunedi') e minuti dalla mezzanotte, ora di Roma. */
 function oraDiRoma(ms) {
@@ -188,7 +251,7 @@ function oraDiRoma(ms) {
 
 async function mandaPromemoria(env, ms) {
   const { giorno, minuti } = oraDiRoma(ms);
-  const ids = (await env.PROMEMORIA.get(chiaveTurno(giorno, minuti), "json")) || [];
+  const ids = await delTurno(env, chiaveTurno(giorno, minuti));
   for (const id of ids) {
     const s = await env.PROMEMORIA.get("s:" + id, "json");
     if (!s) {
@@ -301,4 +364,4 @@ async function inviaPush(env, sotto, dati) {
 }
 
 // per le prove (node): le funzioni pure
-export const _prove = { cifra, oraDiRoma, chiaveTurno, pulisciVoce, sottoscrizioneValida, b64u, da64u, hkdf };
+export const _prove = { fonteAmmessa, cifra, oraDiRoma, chiaveTurno, pulisciVoce, sottoscrizioneValida, b64u, da64u, hkdf };
