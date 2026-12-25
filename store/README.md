@@ -35,6 +35,13 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   L'ultima resta sul dispositivo per i widget e l'orologio (6 ore).
 - **Attività nell'app** («Di solito a quest'ora»): solo sul dispositivo, non
   raccolta. Con la posizione è esclusa dal backup di Android (`solo_qui.xml`).
+- **Calendario** (facoltativo, si accende nelle Impostazioni): letto sul
+  dispositivo; a Transitous va solo l'indirizzo di un appuntamento, per il
+  tragitto. Non conservato, non collegato all'identità, trasmesso cifrato. Per
+  Play: «Eventi del calendario», raccolti facoltativamente per la funzionalità
+  dell'app. App Store: *Dati non collegati a te* → Altri contenuti dell'utente.
+- **«Il tuo mese»** e il biglietto timbrato: solo sul dispositivo, non raccolti
+  (il mese è escluso dal backup di Android e si cancella spegnendolo).
 - **Backup e sincronizzazione**: i dati dell'utente (preferite, tragitti,
   promemoria…) vanno solo dove sceglie lui (backup del telefono, file esportato,
   il *suo* Google Drive con `drive.file`, il *suo* iCloud): lo sviluppatore non

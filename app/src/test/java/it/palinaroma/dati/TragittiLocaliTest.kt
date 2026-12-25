@@ -85,7 +85,7 @@ class TragittiLocaliTest {
     private fun il(giorno: Int, ore: Int, minuti: Int) = istanteARoma(2026, 12, giorno, ore, minuti)
 
     private fun rete(istante: Long, base: CittaFinta = CittaFinta()): ReteOraria =
-        Orario(base).reteOraria(if (oraDelGiornoARoma(istante) < 3) giornoARoma(istante - 4 * 3600_000L) else giornoARoma(istante))!!
+        reteDiServizio(Orario(base), istante)!!
 
     private fun cerca(da: Luogo, a: Luogo, istante: Long, entro: Boolean = false, evitate: List<LineaEvitata> = emptyList()) =
         CercaLocale(rete(istante), evitate).tragitti(da, a, istante, entro)
@@ -161,7 +161,7 @@ class TragittiLocaliTest {
     @Test
     fun orarioVecchioESecondaLettura() = runBlocking {
         val vecchio = Orario(CittaFinta(conPartenze = false))
-        assertNull(vecchio.reteOraria(giornoARoma(il(22, 10, 0))))
+        assertNull(reteDiServizio(vecchio, il(22, 10, 0)))
         assertNull(tragittiSenzaRete(vecchio, ovest, est, il(22, 10, 1), false, emptyList()))
         val base = CittaFinta()
         val orario = Orario(base)

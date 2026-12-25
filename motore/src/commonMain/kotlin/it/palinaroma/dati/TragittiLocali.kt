@@ -390,9 +390,11 @@ private fun tuttoAPiedi(da: Luogo, a: Luogo, istante: Long, arrivaEntro: Boolean
 /** Il giorno di servizio di un istante: prima delle 3 di notte e' ancora la sera prima. */
 internal fun giornoDiServizio(istante: Long) = if (oraDelGiornoARoma(istante) < 3) giornoARoma(istante - 4 * 3600_000L) else giornoARoma(istante)
 
-/** L'orario ha le partenze programmate (non e' di una versione vecchia dell'app)? Legge il database: fuori dall'interfaccia. */
-fun conPartenzeProgrammate(orario: Orario, adessoMs: Long): Boolean =
-    runCatching { orario.reteOraria(giornoDiServizio(adessoMs)) }.getOrNull() != null
+/** L'orario programmato del giorno di servizio di un istante. Legge il database: fuori dall'interfaccia. */
+fun reteDiServizio(orario: Orario, istante: Long): ReteOraria? = runCatching { orario.reteOraria(giornoDiServizio(istante)) }.getOrNull()
+
+/** L'orario ha le partenze programmate (non e' di una versione vecchia dell'app)? */
+fun conPartenzeProgrammate(orario: Orario, adessoMs: Long): Boolean = reteDiServizio(orario, adessoMs) != null
 
 /** Il tracciato di uno schema dall'orario (quello del percorso tipico della linea nella stessa direzione). */
 internal fun formeDellOrario(orario: Orario): (SchemaLinea) -> List<Punto> {

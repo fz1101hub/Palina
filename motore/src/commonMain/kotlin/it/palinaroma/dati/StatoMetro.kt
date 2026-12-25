@@ -141,7 +141,7 @@ fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Lon
 /** Lo stato adesso. Senza rete restano gli orari programmati, e le interruzioni non si sanno. */
 suspend fun statoFerroAdesso(orario: Orario?, adessoMs: Long): StatoFerro {
     val notizie = Infomobilita.inCorso()
-    val rete = orario?.let { o -> withContext(dispatcherDati) { runCatching { o.reteOraria(giornoDiServizio(adessoMs)) }.getOrNull() } }
+    val rete = orario?.let { o -> withContext(dispatcherDati) { reteDiServizio(o, adessoMs) } }
     return statoFerro(notizie, rete, adessoMs)
 }
 
