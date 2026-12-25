@@ -445,7 +445,9 @@ class ProvaSchermate {
         // piazza Venezia aperta alla stessa ora nelle tre settimane prima
         strumenti.runOnMainSync { Archivio.impostaAbitudini(abitudiniDiProva("70078", System.currentTimeMillis())) }
         try {
-            // la Home segue le abitudini salvate: la sezione compare da sola
+            // la Home segue le abitudini salvate: la sezione compare da sola (sotto i tragitti salvati)
+            attendi(3_000)
+            scorriFinoA(By.text(Pattern.compile("(?i)di solito a quest.*")))
             aspetta(By.text(Pattern.compile("(?i)di solito a quest.*")), 30_000, "«Di solito a quest'ora» in Home")
             attendi(6_000)
             schermata("38-home-di-solito")
@@ -832,8 +834,14 @@ class ProvaSchermate {
             aspetta(By.text("FERMATE"), 30_000, "le fermate trovate")
             attendi(1_500)
             premi(By.res("luogo"), 10_000, "Cipro")
-            scorriFinoA(By.res("ultimo-mezzo-stasera"))
-            aspetta(By.res("ultimo-mezzo-stasera"), 30_000, "cosa direbbe stasera")
+            // il calcolo prende qualche secondo su un emulatore: si riguarda finche' non c'e'
+            for (i in 1..6) {
+                scorriFinoA(By.res("scegli-casa"))
+                attendi(4_000)
+                scorriFinoA(By.res("ultimo-mezzo-stasera"))
+                if (telefono.hasObject(By.res("ultimo-mezzo-stasera"))) break
+            }
+            aspetta(By.res("ultimo-mezzo-stasera"), 5_000, "cosa direbbe stasera")
             attendi(1_000)
             schermata("59-ultimo-mezzo")
             assertTrue("non e' pronto", Archivio.ultimoMezzo.value.pronto)
