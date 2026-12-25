@@ -178,9 +178,12 @@ struct HomeVista: View {
 
     @ViewBuilder
     private var contenuto: some View {
-        PulsantiHome()
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(Color.clear)
+        // una sezione sua: se no l'avviso che segue perde gli angoli tondi in alto
+        Section {
+            PulsantiHome()
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+        }
         if let s = seguito.stato {
             Section(s.quando.isEmpty ? tx("Stai seguendo") : tx("Avviso in corso")) {
                 SchedaSeguito(stato: s)

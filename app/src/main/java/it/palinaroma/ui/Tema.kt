@@ -412,7 +412,7 @@ fun RigaFermata(
                 // con i tempi la riga della palina non c'e': il numero va qui, per distinguere
                 // le fermate con lo stesso nome (le paline ai due lati della strada)
                 Text(
-                    (if (rete == Rete.ROMA) sotto.replaceFirstChar { it.lowercase() } else sotto) +
+                    (if (rete == Rete.ROMA) tx("palina {0}", fermata.codice) else sotto) +
                         (distanza?.let { " · ${it.roundToInt()} m" } ?: ""),
                     color = Secondario,
                     style = MaterialTheme.typography.bodySmall,
