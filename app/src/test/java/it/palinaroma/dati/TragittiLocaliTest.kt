@@ -237,6 +237,19 @@ class TragittiLocaliTest {
         assertEquals("Chiusa: riparte alle 05:30", di(notte, "MEA").stato)
         // l'ultima partita dal capolinea e' ancora in giro
         assertEquals("Ultime corse", di(statoFerro(emptyList(), rete(il(22, 23, 33)), il(22, 23, 33)), "MEA").stato)
+        // l'avviso della notte segue l'orario di quel giorno, non le ore di sempre
+        assertEquals("Metro chiusa fino alle 05:30: di notte passano i bus notturni (le linee n).", avvisoNotte(il(23, 1, 0), notte))
+        assertEquals(0L, di(bene, "MEA").riapre)
+        assertNull(avvisoNotte(giorno, bene))
+        val pausa = bene.copy(linee = bene.linee.map { it.copy(riapre = il(22, 16, 30)) })
+        assertEquals("Metro chiusa fino alle 16:30.", avvisoNotte(giorno, pausa))
+        val sera = bene.copy(linee = bene.linee.map { it.copy(chiude = il(22, 10, 30)) })
+        assertEquals("La metro chiude: ultime partenze dai capolinea alle 10:30.", avvisoNotte(giorno, sera))
+        // uno stato vecchio non conta: valgono le ore di sempre
+        assertNull(avvisoNotte(giorno, pausa.copy(calcolato = giorno - 60 * 60_000)))
+        // con un orario senza le partenze, la notte la metro non e' "regolare"
+        assertEquals("chiusa", di(statoFerro(emptyList(), null, il(23, 1, 0)), "MEA").codice)
+        assertEquals("regolare", di(statoFerro(emptyList(), null, giorno), "MEA").codice)
         // senza rete non si inventa niente
         val ignoto = statoFerro(null, null, giorno)
         assertTrue(ignoto.linee.all { it.codice == "ignoto" } && !ignoto.conNotizie)

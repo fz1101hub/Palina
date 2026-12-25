@@ -409,7 +409,7 @@ fun SceltaUltimoMezzoCasa(scegliCasa: () -> Unit) {
     }
     if (!scelta.attivo) return
     Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(TestiUltimoMezzo.CASA, Modifier.weight(1f))
+        Text(TestiUltimoMezzo.DOVE, Modifier.weight(1f))
         TextButton(onClick = scegliCasa, modifier = Modifier.testTag("scegli-casa")) {
             Text(scelta.casa?.nome ?: TestiUltimoMezzo.SCEGLI, color = Accento, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 220.dp))
         }

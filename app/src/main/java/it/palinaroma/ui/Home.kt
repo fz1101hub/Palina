@@ -538,7 +538,7 @@ private fun Tabellone(
         }
 
         // la notte: la metro chiude, poi i notturni
-        avvisoNotte(adessoMs)?.let { testo ->
+        avvisoNotte(adessoMs, statoFerro)?.let { testo ->
             item(key = "notte") { AvvisoFonte(testo, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
         }
 

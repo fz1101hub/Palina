@@ -23,6 +23,10 @@ data class StatoLineaFerro(
     /** Il titolo della notizia, o vuoto. */
     val dettaglio: String,
     val perVoce: String,
+    /** Dall'orario programmato: 0 se adesso corre, quando riapre se e' chiusa, null se non si sa. */
+    val riapre: Long? = null,
+    /** L'ultima partenza da un capolinea prima della prossima chiusura, anche se appena passata (0: non si sa). */
+    val chiude: Long = 0L,
 ) {
     /** Verde, oro, rosso o grigio. */
     val coloreStato: Long
@@ -85,8 +89,11 @@ private val LINEE_STATO = listOf(
 /** Se la prossima partenza dai capolinea manca piu' di cosi', il servizio e' fermo (la notte, Natale dopo pranzo). */
 private const val PAUSA_CHIUSA_S = 50 * 60
 
-/** Il servizio programmato di una linea: [aperta], le [ultime] corse sono in giro ma non ne partono altre, e quando [riapre] (0: non si sa). */
-data class ServizioProgrammato(val aperta: Boolean, val ultime: Boolean, val riapre: Long)
+/**
+ * Il servizio programmato di una linea: [aperta], le [ultime] corse sono in giro ma non ne partono
+ * altre, quando [riapre] (0: non si sa) e quando parte l'ultima corsa prima della chiusura ([chiude], anche appena passata; 0 da chiusa).
+ */
+data class ServizioProgrammato(val aperta: Boolean, val ultime: Boolean, val riapre: Long, val chiude: Long = 0L)
 
 /** Null se l'orario non conosce la linea. */
 fun servizioProgrammato(rete: ReteOraria, lineaId: String, adessoMs: Long): ServizioProgrammato? {
@@ -96,7 +103,16 @@ fun servizioProgrammato(rete: ReteOraria, lineaId: String, adessoMs: Long): Serv
     val inGiro = schemi.any { s -> s.partenze.any { it <= adesso && s.passaggio(it, s.fermate.size - 1) >= adesso } }
     val prossima = schemi.mapNotNull { s -> s.partenze.firstOrNull { it > adesso } }.minOrNull()
     val riparte = prossima != null && prossima - adesso < if (inGiro) PAUSA_CHIUSA_S else 15 * 60
-    return ServizioProgrammato(inGiro || riparte, inGiro && !riparte, prossima?.let { rete.istante(it) } ?: 0L)
+    // le partenze di fila, fino alla prima pausa lunga
+    var ultima = schemi.mapNotNull { s -> s.partenze.lastOrNull { it <= adesso } }.maxOrNull() ?: 0
+    if (riparte) {
+        ultima = prossima!!
+        for (p in schemi.flatMap { s -> s.partenze.filter { it > adesso } }.sorted()) {
+            if (p - ultima >= PAUSA_CHIUSA_S) break
+            ultima = p
+        }
+    }
+    return ServizioProgrammato(inGiro || riparte, inGiro && !riparte, prossima?.let { rete.istante(it) } ?: 0L, if (riparte || inGiro) rete.istante(ultima) else 0L)
 }
 
 fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Long): StatoFerro {
@@ -117,6 +133,8 @@ fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Lon
                 giornoARoma(riapre) == giornoARoma(adessoMs) || riapre - adessoMs < 12 * 3600_000L -> tx("Chiusa: riparte alle {0}", oraARoma(riapre))
                 else -> tx("Chiusa: riparte {0}", giornoEOra(riapre, adessoMs))
             }
+            // senza le partenze programmate (un orario vecchio) si sa almeno quando la metro dorme
+            servizio == null && id in LineeFerro.METRO && metroChiusaDiNotte(adessoMs) -> "chiusa" to tx("Chiusa adesso")
             stazione != null -> "stazione" to tx("Stazione chiusa")
             notizie == null -> "ignoto" to tx("Non si sa")
             sue.isNotEmpty() -> "avviso" to tx("Con avvisi")
@@ -124,7 +142,9 @@ fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Lon
             else -> "regolare" to tx("Regolare")
         }
         val notizia = (ferma ?: stazione ?: sue.firstOrNull())?.titolo.orEmpty()
-        StatoLineaFerro(id, nome, sigla, colore, codice, stato, notizia, listOf(nome, stato, notizia).filter { it.isNotEmpty() }.joinToString(". ") + ".")
+        StatoLineaFerro(id, nome, sigla, colore, codice, stato, notizia, listOf(nome, stato, notizia).filter { it.isNotEmpty() }.joinToString(". ") + ".",
+            riapre = servizio?.let { if (it.aperta) 0L else it.riapre.takeIf { r -> r > 0 } }, chiude = servizio?.chiude ?: 0L,
+        )
     }
     val ferme = linee.filter { it.codice == "ferma" }
     val riassunto = when {
@@ -157,6 +177,7 @@ object CodificaStatoFerro {
                     "stato" to it.stato, "dettaglio" to it.dettaglio, "voce" to it.perVoce,
                     // per l'iPhone: l'estensione dei widget non ha il motore
                     "segno" to it.segno, "coloreStato" to it.coloreStato,
+                    "riapre" to it.riapre, "chiude" to it.chiude,
                 )
             },
         ),
@@ -169,6 +190,7 @@ object CodificaStatoFerro {
                 StatoLineaFerro(
                     it.testo("id").orEmpty(), it.testo("nome").orEmpty(), it.testo("sigla").orEmpty(), it.numero("colore")?.toLong() ?: Colori.PORPORA,
                     it.testo("codice").orEmpty(), it.testo("stato").orEmpty(), it.testo("dettaglio").orEmpty(), it.testo("voce").orEmpty(),
+                    it.numero("riapre")?.toLong(), it.numero("chiude")?.toLong() ?: 0L,
                 )
             },
             o.testo("riassunto").orEmpty(), o.numero("calcolato")?.toLong() ?: 0L, o.vero("notizie"),

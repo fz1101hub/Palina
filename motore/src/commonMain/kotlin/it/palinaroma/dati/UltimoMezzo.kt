@@ -40,6 +40,7 @@ object TestiUltimoMezzo {
     val TITOLO: String get() = tx("L'ultimo mezzo per casa")
     val SPIEGAZIONE: String get() = tx("La sera una notifica ti dice entro quando uscire, prima che restino solo i bus notturni. Palina parte dall'ultima posizione che conosce e calcola tutto nel telefono.")
     val CASA: String get() = tx("Casa")
+    val DOVE: String get() = tx("Dove torni")
     val SCEGLI: String get() = tx("Scegli dove torni")
     val SONO_QUI: String get() = tx("Sono a casa adesso")
     val SONO_QUI_NOTA: String get() = tx("Casa è dove sei ora: resta su questo telefono")

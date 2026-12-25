@@ -781,7 +781,7 @@ struct SceltaLuogoVista: View {
     private var titolo: String {
         switch campo {
         case "da": return tx("Da dove parti?")
-        case "casa": return TestiUltimoMezzo.shared.CASA
+        case "casa": return TestiUltimoMezzo.shared.DOVE
         case "sosta": return TestiSosta.shared.AGGIUNGI
         default: return tx("Dove vai?")
         }

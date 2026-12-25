@@ -71,7 +71,8 @@ object TestiBiglietto {
 fun cartaBiglietto(b: BigliettoTimbrato?, adessoMs: Long): CartaBiglietto? {
     if (b == null || !b.valido(adessoMs)) return null
     val nome = tipiBiglietto().first { it.codice == b.tipo }.nome
-    val resta = b.scade - adessoMs
+    // appena timbrato l'ora della schermata puo' essere indietro di qualche secondo
+    val resta = (b.scade - adessoMs).coerceAtMost(b.scade - b.dal)
     val minuti = ((resta + 59_999) / 60_000).toInt()
     val testo = if (minuti >= 48 * 60) txn("{0} giorno", "{0} giorni", minuti / 1440) else testoDurata(minuti * 60)
     val fino = if (giornoARoma(b.scade) == giornoARoma(adessoMs)) tx("Vale fino alle {0}", oraARoma(b.scade)) else tx("Vale fino a {0}", giornoEOra(b.scade, adessoMs))

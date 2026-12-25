@@ -85,10 +85,13 @@ fun titoloAbituale(nome: String?): String =
     if (nome.isNullOrBlank()) tx("Di solito a quest'ora") else tx("Di solito a quest'ora") + " · " + nome
 
 /**
- * Per le prove su emulatore e simulatore: [fermataId] aperta alla stessa ora nello
- * stesso giorno della settimana delle tre settimane prima, cosi' adesso e' "di solito".
+ * Per le prove su emulatore e simulatore: [fermataId] aperta alla stessa ora negli ultimi
+ * tre giorni dello stesso tipo (a Natale le domeniche), cosi' adesso e' "di solito".
  */
-fun abitudiniDiProva(fermataId: String, adessoMs: Long): Map<String, List<Long>> =
-    mapOf(fermataId to (3 downTo 1).map { settimane -> adessoMs / 1000 - settimane * 7 * 86_400L })
+fun abitudiniDiProva(fermataId: String, adessoMs: Long): Map<String, List<Long>> {
+    val oggi = tipoGiorno(giornoARoma(adessoMs))
+    val giorni = (1 until GIORNI_RICORDATI).filter { tipoGiorno(giornoARoma(adessoMs - it * 86_400_000L)) == oggi }.take(GIORNI_MINIMI)
+    return mapOf(fermataId to giorni.reversed().map { adessoMs / 1000 - it * 86_400L })
+}
 
 fun abitudiniDiProvaTesto(fermataId: String, adessoMs: Long): String = CodificaAbitudini.scrivi(abitudiniDiProva(fermataId, adessoMs))

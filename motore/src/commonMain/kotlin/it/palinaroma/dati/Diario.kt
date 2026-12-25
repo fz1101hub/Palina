@@ -152,7 +152,7 @@ fun riassuntoMese(d: Diario, chiave: String, orario: Orario?, nomiFermate: Map<S
         chiave, nomeMese(chiave), numeri,
         linee.map { (id, n) ->
             val l = orario?.linea(id)
-            BarraMese(id, titoloLinea(id, l?.nome ?: idOriginale(id)), txn("{0} giorno", "{0} giorni", n), barra(n, linee.first().value), leggiColore(l?.colore)?.toLong()?.and(0xFFFFFFFFL) ?: Colori.PORPORA)
+            BarraMese(id, if (Rete.di(id) == Rete.TRENITALIA) "Trenitalia " + (l?.nome ?: "") else titoloLinea(id, l?.nome ?: idOriginale(id)), txn("{0} giorno", "{0} giorni", n), barra(n, linee.first().value), leggiColore(l?.colore)?.toLong()?.and(0xFFFFFFFFL) ?: Colori.PORPORA)
         },
         fermate.mapNotNull { (id, n) ->
             val nome = nomiFermate[id]?.takeIf { it.isNotBlank() } ?: conosciute[id]?.nome ?: return@mapNotNull null

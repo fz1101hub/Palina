@@ -118,6 +118,7 @@ struct HomeVista: View {
         }
         .task(id: archivio.versione) {
             // lo stato della metro: ogni 5 minuti, solo mentre la Home si vede
+            if let orario = archivio.orario { servizi.prepara(orario: orario) }
             while !Task.isCancelled {
                 await servizi.aggiornaStatoMetro()
                 try? await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
@@ -318,7 +319,7 @@ struct HomeVista: View {
             }
         }
         // la notte: la metro chiude, poi i notturni
-        if let notte = stato?.notte {
+        if let notte = NotteKt.avvisoNotte(adessoMs: Int64(Date().timeIntervalSince1970 * 1000), stato: servizi.statoMetro) {
             Label(notte, systemImage: "moon.stars").font(.footnote).foregroundStyle(.secondary)
         }
         // "DI SOLITO A QUEST'ORA · LAVORO": la fermata che apri di solito adesso

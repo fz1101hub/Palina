@@ -1148,7 +1148,7 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
 
 private fun titoloCampo(campo: String): String = when (campo) {
     "da" -> tx("Da dove parti?")
-    "casa" -> TestiUltimoMezzo.CASA
+    "casa" -> TestiUltimoMezzo.DOVE
     "sosta" -> TestiSosta.AGGIUNGI
     else -> tx("Dove vai?")
 }

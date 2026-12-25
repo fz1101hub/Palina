@@ -88,7 +88,6 @@ struct PulsantiHome: View {
                         .accessibilityIdentifier("mese")
                 }
             }
-            .padding(.horizontal, 16)
         }
     }
 
@@ -180,6 +179,7 @@ struct CartaAppuntamento: View {
 
 struct StatoMetroVista: View {
     @ObservedObject private var servizi = Servizi.condivisi
+    @EnvironmentObject private var archivio: Archivio
 
     var body: some View {
         List {
@@ -222,7 +222,9 @@ struct StatoMetroVista: View {
                     .accessibilityLabel(tx("Aggiorna"))
             }
         }
-        .task {
+        // appena c'e' l'orario si sa anche quando la metro e' chiusa
+        .task(id: archivio.versione) {
+            if let orario = archivio.orario { servizi.prepara(orario: orario) }
             while !Task.isCancelled {
                 await servizi.aggiornaStatoMetro()
                 try? await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
@@ -345,7 +347,7 @@ struct SceltaUltimoMezzoVista: View {
         if scelta.attivo {
             NavigationLink(value: Destinazione.luogo(campo: "casa", testo: "")) {
                 HStack {
-                    Text(testi.CASA)
+                    Text(testi.DOVE)
                     Spacer()
                     Text(scelta.casa?.nome ?? testi.SCEGLI).foregroundStyle(Tavolozza.accento).lineLimit(1)
                 }
