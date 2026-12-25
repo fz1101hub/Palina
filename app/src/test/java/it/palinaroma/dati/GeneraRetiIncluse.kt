@@ -86,6 +86,23 @@ class FiltroRete(
         forme[id] = punti
     }
 
+    /** Le partenze solo per le ferrovie Cotral (poche corse, molto usate in citta'): i bus peserebbero troppo. */
+    private val schemiTenuti = HashSet<Int>()
+
+    override fun schema(id: Int, linea: String, direzione: Int, capolinea: String, fermate: List<String>, secondi: List<Int>, durate: List<Int>) {
+        if (rete != Rete.COTRAL_TRENI || fermate.any { it !in fermateTenute }) return
+        schemiTenuti.add(id)
+        dentro.schema(id, p(linea), direzione, pulisciNome(capolinea), fermate.map { p(it) }, secondi, durate)
+    }
+
+    override fun partenze(schema: Int, servizio: Int, minuti: List<Int>) {
+        if (schema in schemiTenuti) dentro.partenze(schema, servizio, minuti)
+    }
+
+    override fun servizio(giorno: String, servizio: Int) {
+        if (rete == Rete.COTRAL_TRENI) dentro.servizio(giorno, servizio)
+    }
+
     fun completa() {
         val usate = if (area == null) linee.keys else lineeUsate
         for (id in linee.keys) {

@@ -13,6 +13,19 @@ interface DestinazioneOrario {
     fun percorso(linea: String, direzione: Int, capolinea: String, forma: String, fermate: List<String>)
     fun fermataLinea(fermata: String, linea: String, direzione: Int, capolinea: String)
     fun forma(id: String, punti: List<Punto>)
+
+    /**
+     * Una sequenza di fermate ([fermate]) fatta da qualche corsa della linea: [secondi] sono i tempi
+     * dal capolinea di una corsa tipica, [durate] quanto dura la corsa (secondi) per ogni ora di
+     * partenza (0..29, 0 se a quell'ora non parte).
+     */
+    fun schema(id: Int, linea: String, direzione: Int, capolinea: String, fermate: List<String>, secondi: List<Int>, durate: List<Int>) = Unit
+
+    /** I minuti dalla mezzanotte (anche oltre 1440) delle partenze di uno schema in un servizio. */
+    fun partenze(schema: Int, servizio: Int, minuti: List<Int>) = Unit
+
+    /** Nel [giorno] ("20261225") vale il servizio. */
+    fun servizio(giorno: String, servizio: Int) = Unit
 }
 
 /**
@@ -27,6 +40,9 @@ interface DestinazioneOrario {
  * Il percorso tipico e' quello della corsa con piu' fermate tra quelle della
  * stessa linea e direzione. stop_times.txt viene letto due volte in streaming
  * per non tenerlo in memoria.
+ *
+ * In piu', per i tragitti senza rete, ogni sequenza di fermate diversa con le
+ * sue partenze programmate, compatte: per linea, giorno di servizio e minuti.
  */
 class CostruttoreOrario(
     private val zip: ZipFile,
@@ -39,6 +55,10 @@ class CostruttoreOrario(
     private val corsaDirezioneGrezza = ArrayList<Int>()
     private val corsaForma = ArrayList<String>()
     private val corsaCapolinea = ArrayList<String>()
+    private val corsaServizio = ArrayList<Int>()
+    private val servizi = LinkedHashMap<String, Int>()
+    private var iArrivo = -1
+    private var iPartenza = -1
     private val testiUnici = HashMap<String, String>()
     private val nomiFermate = HashMap<String, String>()
     private val posizioniFermate = HashMap<String, Punto>()
@@ -59,16 +79,23 @@ class CostruttoreOrario(
         val ultimaPosizione = IntArray(n) { Int.MIN_VALUE }
         val primaFermata = arrayOfNulls<String>(n)
         val ultimaFermata = arrayOfNulls<String>(n)
-        leggiOrari(0.25f, 0.55f) { corsa, fermata, posizione ->
+        val parte = IntArray(n) { -1 }
+        val arriva = IntArray(n) { -1 }
+        // la somma (in qualunque ordine arrivino le righe) distingue le sequenze di fermate
+        val impronta = LongArray(n)
+        leggiOrari(0.25f, 0.55f) { corsa, fermata, posizione, r ->
             conteggi[corsa]++
             val p = posizione ?: conteggi[corsa]
+            impronta[corsa] += mescola(fermata.hashCode() * 100_003L + p)
             if (p < primaPosizione[corsa]) {
                 primaPosizione[corsa] = p
                 primaFermata[corsa] = unico(fermata)
+                parte[corsa] = secondiGtfs(r.campo(iPartenza))
             }
             if (p > ultimaPosizione[corsa]) {
                 ultimaPosizione[corsa] = p
                 ultimaFermata[corsa] = unico(fermata)
+                arriva[corsa] = secondiGtfs(r.campo(iArrivo))
             }
         }
 
@@ -98,15 +125,31 @@ class CostruttoreOrario(
             }
         }
 
+        // le sequenze di fermate diverse di ogni linea, e una corsa che le rappresenta
+        val sequenzaDi = IntArray(n) { -1 }
+        val rappresentante = ArrayList<Int>()
+        val trovate = HashMap<Long, Int>()
+        for (c in 0 until n) {
+            if (conteggi[c] < 2 || parte[c] < 0 || arriva[c] < parte[c]) continue
+            sequenzaDi[c] = trovate.getOrPut(mescola(impronta[c] + corsaSchema[c] * 1_000_003L + conteggi[c])) {
+                rappresentante.add(c)
+                rappresentante.size - 1
+            }
+        }
+
         // 3. le fermate di ogni linea e la sequenza del percorso tipico
         avanzamento(tx("Fermate delle linee (2/2)"), 0.55f)
         val fermateSchemi = HashMap<String, HashSet<Int>>()
         val sequenze = HashMap<Int, ArrayList<Pair<Int, String>>>()
         for (corsa in migliore) if (corsa >= 0) sequenze[corsa] = ArrayList()
-        leggiOrari(0.55f, 0.85f) { corsa, fermata, posizione ->
+        val tempi = HashMap<Int, ArrayList<Triple<Int, String, Int>>>()
+        for (corsa in rappresentante) tempi[corsa] = ArrayList()
+        leggiOrari(0.55f, 0.85f) { corsa, fermata, posizione, r ->
             fermateSchemi.getOrPut(unico(fermata)) { HashSet() }.add(corsaSchema[corsa])
             sequenze[corsa]?.let { it.add((posizione ?: it.size) to fermata) }
+            tempi[corsa]?.let { it.add(Triple(posizione ?: it.size, unico(fermata), secondiGtfs(r.campo(iPartenza)))) }
         }
+        scriviPartenze(rappresentante, sequenzaDi, tempi, direzioni, capolinea, parte, arriva)
 
         for (schema in migliore.indices) {
             val corsa = migliore[schema]
@@ -129,6 +172,81 @@ class CostruttoreOrario(
         val forme = migliore.filter { it >= 0 }.map { corsaForma[it] }.filter { it.isNotEmpty() }.toHashSet()
         leggiForme(forme)
         avanzamento(tx("Fatto"), 1f)
+    }
+
+    /** Le sequenze con i loro tempi, le partenze per giorno di servizio e i giorni in cui vale ogni servizio. */
+    private fun scriviPartenze(
+        rappresentante: List<Int>,
+        sequenzaDi: IntArray,
+        tempi: Map<Int, List<Triple<Int, String, Int>>>,
+        direzioni: IntArray,
+        capolinea: Array<String>,
+        parte: IntArray,
+        arriva: IntArray,
+    ) {
+        val somme = Array(rappresentante.size) { LongArray(ORE_DURATE) }
+        val quante = Array(rappresentante.size) { IntArray(ORE_DURATE) }
+        val minuti = HashMap<Long, ArrayList<Int>>()
+        for (c in sequenzaDi.indices) {
+            val s = sequenzaDi[c]
+            if (s < 0) continue
+            val ora = (parte[c] / 3600).coerceIn(0, ORE_DURATE - 1)
+            somme[s][ora] += (arriva[c] - parte[c]).toLong()
+            quante[s][ora]++
+            minuti.getOrPut(s.toLong() * 100_000L + corsaServizio[c]) { ArrayList() }.add(parte[c] / 60)
+        }
+        for ((s, c) in rappresentante.withIndex()) {
+            val righe = tempi[c].orEmpty().sortedBy { it.first }
+            var prima = parte[c]
+            // alcune fermate possono non avere l'ora: quella della fermata prima
+            val secondi = righe.map { (_, _, t) ->
+                if (t > prima) prima = t
+                prima - parte[c]
+            }
+            destinazione.schema(
+                s, corsaLinea[c], direzioni[c], capolinea[c], righe.map { it.second }, secondi,
+                List(ORE_DURATE) { h -> if (quante[s][h] == 0) 0 else (somme[s][h] / quante[s][h]).toInt() },
+            )
+        }
+        for ((chiave, elenco) in minuti) destinazione.partenze((chiave / 100_000L).toInt(), (chiave % 100_000L).toInt(), elenco.sorted())
+        leggiCalendario()
+    }
+
+    /** I giorni di ogni servizio usato da qualche corsa: calendar.txt (i giorni della settimana) corretto da calendar_dates.txt. */
+    private fun leggiCalendario() {
+        val giorni = HashMap<Int, HashSet<String>>()
+        apri("calendar.txt")?.use { csv ->
+            val iId = csv.indice("service_id")
+            val iSettimana = listOf("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday").map { csv.indice(it) }
+            val iDa = csv.indice("start_date")
+            val iA = csv.indice("end_date")
+            while (true) {
+                val r = csv.prossima() ?: break
+                val servizio = servizi[r.campo(iId)] ?: continue
+                val da = giornoGtfs(r.campo(iDa)) ?: continue
+                val a = giornoGtfs(r.campo(iA)) ?: continue
+                val attivi = iSettimana.map { r.campo(it) == "1" }
+                var g = da
+                // al massimo quattro mesi: l'orario si aggiorna molto prima
+                while (!g.isAfter(a) && g.isBefore(da.plusDays(GIORNI_CALENDARIO))) {
+                    if (attivi[g.dayOfWeek.value - 1]) giorni.getOrPut(servizio) { HashSet() }.add(testoGiorno(g))
+                    g = g.plusDays(1)
+                }
+            }
+        }
+        apri("calendar_dates.txt")?.use { csv ->
+            val iId = csv.indice("service_id")
+            val iGiorno = csv.indice("date")
+            val iTipo = csv.indice("exception_type")
+            while (true) {
+                val r = csv.prossima() ?: break
+                val servizio = servizi[r.campo(iId)] ?: continue
+                val giorno = r.campo(iGiorno)
+                if (giorno.length != 8) continue
+                if (r.campo(iTipo) == "2") giorni[servizio]?.remove(giorno) else giorni.getOrPut(servizio) { HashSet() }.add(giorno)
+            }
+        }
+        for ((servizio, elenco) in giorni) for (g in elenco) destinazione.servizio(g, servizio)
     }
 
     /**
@@ -222,6 +340,7 @@ class CostruttoreOrario(
             val iCapolinea = csv.indice("trip_headsign")
             val iDirezione = csv.indice("direction_id")
             val iForma = csv.indice("shape_id")
+            val iServizio = csv.indice("service_id")
             while (true) {
                 val r = csv.prossima() ?: break
                 val id = r.campo(iId)
@@ -233,16 +352,19 @@ class CostruttoreOrario(
                 corsaDirezioneGrezza.add(r.campo(iDirezione).toIntOrNull() ?: -1)
                 corsaForma.add(unico(r.campo(iForma)))
                 corsaCapolinea.add(unico(r.campo(iCapolinea)))
+                corsaServizio.add(servizi.getOrPut(r.campo(iServizio)) { servizi.size })
             }
         } ?: error("Nell'orario manca trips.txt")
     }
 
-    /** Scorre stop_times.txt chiamando [azione] con (indice corsa, fermata, stop_sequence). */
-    private inline fun leggiOrari(da: Float, a: Float, azione: (Int, String, Int?) -> Unit) {
+    /** Scorre stop_times.txt chiamando [azione] con (indice corsa, fermata, stop_sequence, la riga per gli orari). */
+    private inline fun leggiOrari(da: Float, a: Float, azione: (Int, String, Int?, List<String>) -> Unit) {
         apri("stop_times.txt")?.use { csv ->
             val iCorsa = csv.indice("trip_id")
             val iFermata = csv.indice("stop_id")
             val iPosizione = csv.indice("stop_sequence")
+            iArrivo = csv.indice("arrival_time")
+            iPartenza = csv.indice("departure_time")
             var righe = 0L
             while (true) {
                 val r = csv.prossima() ?: break
@@ -252,7 +374,7 @@ class CostruttoreOrario(
                     avanzamento(tx("Fermate delle linee"), da + (a - da) * minOf(0.95f, righe / 9_000_000f))
                 }
                 val corsa = indiceCorse[r.campo(iCorsa)] ?: continue
-                azione(corsa, r.campo(iFermata), r.campo(iPosizione).toIntOrNull())
+                azione(corsa, r.campo(iFermata), r.campo(iPosizione).toIntOrNull(), r)
             }
         } ?: error("Nell'orario manca stop_times.txt")
     }
@@ -293,3 +415,32 @@ class CostruttoreOrario(
         return risultato
     }
 }
+
+/** Le ore di partenza di una giornata di servizio: le corse della notte arrivano alle 29. */
+private const val ORE_DURATE = 30
+
+private const val GIORNI_CALENDARIO = 120L
+
+/** Mescola i bit di un numero (splitmix64): due sequenze diverse danno somme diverse. */
+private fun mescola(valore: Long): Long {
+    var x = valore + -0x61c8864680b583ebL
+    x = (x xor (x ushr 30)) * -0x40a7b892e31b1a47L
+    x = (x xor (x ushr 27)) * -0x6b2fb644ecceee15L
+    return x xor (x ushr 31)
+}
+
+/** "25:04:30" in secondi dalla mezzanotte del giorno di servizio, -1 se non si legge. */
+private fun secondiGtfs(ora: String): Int {
+    val a = ora.indexOf(':')
+    val b = ora.indexOf(':', a + 1)
+    if (a <= 0 || b <= a) return -1
+    val h = ora.substring(0, a).trim().toIntOrNull() ?: return -1
+    val m = ora.substring(a + 1, b).toIntOrNull() ?: return -1
+    val s = ora.substring(b + 1).trim().toIntOrNull() ?: 0
+    return h * 3600 + m * 60 + s
+}
+
+private fun giornoGtfs(testo: String): java.time.LocalDate? =
+    runCatching { java.time.LocalDate.parse(testo, java.time.format.DateTimeFormatter.BASIC_ISO_DATE) }.getOrNull()
+
+private fun testoGiorno(g: java.time.LocalDate): String = g.format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
