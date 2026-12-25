@@ -54,6 +54,33 @@ object TestiCalendario {
     fun codice(id: String): String = "calendario-$id"
 }
 
+/** Le partenze calcolate, da salvare: la notifica arriva anche senza rete. */
+object CodificaAppuntamenti {
+    fun scrivi(elenco: List<PartenzaAppuntamento>): String = ScriviJson.testo(
+        elenco.map {
+            mapOf(
+                "id" to it.id, "titolo" to it.titolo, "esci" to it.esci, "viaggio" to it.viaggio, "partenza" to it.partenza, "inizio" to it.inizio,
+                "avvisoAlle" to it.avvisoAlle, "avvisoTitolo" to it.avvisoTitolo, "avvisoTesto" to it.avvisoTesto, "apri" to it.apri, "voce" to it.perVoce,
+            )
+        },
+    )
+
+    fun leggi(testo: String?): List<PartenzaAppuntamento> = runCatching {
+        (Json.leggi(testo?.takeIf { it.isNotBlank() } ?: return emptyList()) as? List<*>).orEmpty().mapNotNull { v ->
+            val o = v.comeOggetto()
+            PartenzaAppuntamento(
+                o.testo("id") ?: return@mapNotNull null, o.testo("titolo").orEmpty(), o.testo("esci").orEmpty(), o.testo("viaggio").orEmpty(),
+                o.numero("partenza")?.toLong() ?: 0L, o.numero("inizio")?.toLong() ?: 0L, o.numero("avvisoAlle")?.toLong() ?: 0L,
+                o.testo("avvisoTitolo").orEmpty(), o.testo("avvisoTesto").orEmpty(), o.testo("apri").orEmpty(), o.testo("voce").orEmpty(),
+            )
+        }
+    }.getOrDefault(emptyList())
+}
+
+/** Quelli ancora da dire o da vedere: non si e' ancora usciti. */
+fun appuntamentiInVista(elenco: List<PartenzaAppuntamento>, adessoMs: Long): List<PartenzaAppuntamento> =
+    elenco.filter { it.partenza > adessoMs - 5 * 60_000 }
+
 /** Si arriva cinque minuti prima, e la notifica arriva dieci minuti prima di uscire. */
 private const val MARGINE_ARRIVO_MS = 5 * 60_000L
 private const val ANTICIPO_USCITA_MS = 10 * 60_000L

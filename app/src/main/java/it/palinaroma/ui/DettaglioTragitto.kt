@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,6 +75,9 @@ import it.palinaroma.dati.SchedaAvviso
 import it.palinaroma.dati.avvisiPerTragitto
 import it.palinaroma.dati.lineeUsateNelTragitto
 import it.palinaroma.dati.testoCondivisione
+import it.palinaroma.dati.testoSosta
+import it.palinaroma.dati.BigliettoTragitto
+import it.palinaroma.dati.bigliettoDelTragitto
 import it.palinaroma.dati.BusOne
 import it.palinaroma.dati.Rete
 import it.palinaroma.dati.corsaApp
@@ -119,6 +123,13 @@ fun DettaglioTragittoSchermo(indice: Int, indietro: () -> Unit, apriFermata: (St
     val avvisiRoma by produceState(initialValue = emptyList<SchedaAvviso>(), tragitto, orarioAperto) {
         val o = orarioAperto
         value = if (tragitto != null && o != null && tragitto.mezzi.isNotEmpty()) avvisiPerTragitto(o, tragitto) else emptyList()
+    }
+
+    // che biglietto serve, e se basta quello gia' timbrato
+    val timbrato by Archivio.biglietto.collectAsStateWithLifecycle()
+    val bigliettoServe by produceState<BigliettoTragitto?>(initialValue = null, tragitto, orarioAperto, timbrato) {
+        val o = orarioAperto
+        value = if (tragitto == null || o == null) null else bigliettoDelTragitto(tragitto, o, timbrato)
     }
 
     // il tragitto scelto: le sue linee sono tra quelle che usi
@@ -215,11 +226,23 @@ fun DettaglioTragittoSchermo(indice: Int, indietro: () -> Unit, apriFermata: (St
             ) {
                 item { RigaEstremo(true, tragitto.tratti.first().da.nome, tragitto.partenza) }
                 tragitto.tratti.forEachIndexed { i, tratto ->
+                    // "Passa per...": la sosta tra i due pezzi del viaggio
+                    if (tragitto.sosta?.tratto == i) {
+                        item(key = "sosta") {
+                            Text(
+                                testoSosta(tragitto.sosta!!),
+                                fontWeight = FontWeight.Bold,
+                                color = Accento,
+                                modifier = Modifier.padding(start = 52.dp, end = 16.dp, top = 8.dp, bottom = 8.dp).testTag("sosta-dettaglio"),
+                            )
+                        }
+                    }
                     item(key = "tratto-$i") {
                         if (tratto.aPiedi) BloccoAPiedi(tratto) else BloccoMezzo(tratto, vetture[i], adesso, apriFermata)
                     }
                 }
                 item { RigaEstremo(false, tragitto.tratti.last().a.nome, tragitto.arrivo) }
+                bigliettoServe?.let { b -> item(key = "biglietto") { RigaBiglietto(b) } }
                 // gli avvisi di Roma Mobilita' dopo il viaggio, che resta in cima
                 if (avvisiRoma.isNotEmpty()) item { SchedaAvvisiRoma(avvisiRoma) }
                 item { Attribuzione() }

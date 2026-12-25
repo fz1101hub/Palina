@@ -19,8 +19,8 @@ android {
         targetSdk = 37
         // diverso da quello del telefono (stesso applicationId): Google Play vuole un
         // numero per pacchetto; 1.000.000 + quello del telefono
-        versionCode = 1_000_035
-        versionName = "0.34"
+        versionCode = 1_000_036
+        versionName = "0.35"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

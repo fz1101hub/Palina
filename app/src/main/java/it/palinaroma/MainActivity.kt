@@ -42,7 +42,9 @@ import it.palinaroma.dati.rispostaQuantoManca
 import it.palinaroma.dati.fermataDaNome
 import it.palinaroma.dati.leggiRichiestaAvvisami
 import it.palinaroma.dati.Aspetto
+import it.palinaroma.ui.MeseSchermo
 import it.palinaroma.ui.OrarioSchermo
+import it.palinaroma.ui.StatoMetroSchermo
 import it.palinaroma.ui.BackupSchermo
 import it.palinaroma.ui.SceltaLuogoSchermo
 import it.palinaroma.ui.StatoTragitto
@@ -53,8 +55,11 @@ import it.palinaroma.ui.rotta
 import it.palinaroma.ui.SceltaDiscesaSchermo
 import it.palinaroma.avviso.Avvisatore
 import it.palinaroma.sfondo.AvvisiLinee
+import it.palinaroma.sfondo.Sveglie
 import it.palinaroma.dati.PIANO_B
 import it.palinaroma.dati.leggiPianoB
+import it.palinaroma.dati.VAI
+import it.palinaroma.dati.leggiVai
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.posizioneAttuale
 import it.palinaroma.widget.Widget
@@ -128,12 +133,15 @@ class MainActivity : ComponentActivity() {
         Avvisatore.appInPrimoPiano(applicationContext)
         // la metro si e' fermata mentre l'app era chiusa? (al massimo ogni cinque minuti)
         AvvisiLinee.subito(applicationContext)
+        // l'ultimo mezzo per casa si ricalcola da dove sei adesso
+        Sveglie.aggiorna(applicationContext)
     }
 
     override fun onStop() {
         super.onStop()
         // uscendo da Palina i widget prendono i dati piu' recenti
         Widget.chiediDati(this, forza = false)
+        Sveglie.aggiorna(applicationContext)
     }
 
     companion object {
@@ -205,6 +213,16 @@ private fun Navigazione() {
                     }
                 }
                 apriTragitto()
+            }
+            // dall'ultimo mezzo per casa o da un appuntamento: il tragitto fin li'
+            cosa.startsWith(VAI) -> {
+                tornaAllaHome()
+                leggiVai(cosa)?.let { v -> StatoTragitto.vai(v) }
+                apriTragitto()
+            }
+            cosa == "stato" -> {
+                tornaAllaHome()
+                vai("stato")
             }
             cosa.startsWith("tragitto:") -> {
                 val salvato = Archivio.salvati.value.firstOrNull { it.id == cosa.removePrefix("tragitto:") }
@@ -292,6 +310,9 @@ private fun Navigazione() {
                 apriTragitto = apriTragitto,
                 apriTragittoVerso = apriTragittoVerso,
                 apriScendi = { vai("scendi") },
+                apriStato = { vai("stato") },
+                apriMese = { vai("mese") },
+                apriRichiesta = { Richieste.vai(it) },
             )
         }
         composable(
@@ -372,7 +393,13 @@ private fun Navigazione() {
             )
         }
         composable("orario") {
-            OrarioSchermo(indietro = indietro, apriBackup = { vai("backup") })
+            OrarioSchermo(indietro = indietro, apriBackup = { vai("backup") }, scegliCasa = { vai("luogo/casa") })
+        }
+        composable("stato") {
+            StatoMetroSchermo(indietro = indietro, apriLinea = { apriLinea(it, null) })
+        }
+        composable("mese") {
+            MeseSchermo(indietro = indietro)
         }
         composable(
             "partenze/{id}?dir={dir}",

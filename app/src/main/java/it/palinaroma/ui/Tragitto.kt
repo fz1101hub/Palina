@@ -115,7 +115,15 @@ import it.palinaroma.dati.altriTragitti
 import it.palinaroma.dati.attribuzioneTransitous
 import it.palinaroma.dati.avvisoPermessoTragitti
 import it.palinaroma.dati.cartaTragitto
-import it.palinaroma.dati.cercaTragitti
+import it.palinaroma.dati.cercaPerSchermata
+import it.palinaroma.dati.luoghiPerCasa
+import it.palinaroma.dati.casaQui
+import it.palinaroma.dati.minutiSosta
+import it.palinaroma.dati.noteRicerca
+import it.palinaroma.dati.RichiestaVai
+import it.palinaroma.dati.SostaRichiesta
+import it.palinaroma.dati.TestiSosta
+import it.palinaroma.dati.TestiUltimoMezzo
 import it.palinaroma.dati.ultimeCorseTragitti
 import it.palinaroma.dati.suggerimentiCondivisione
 import it.palinaroma.dati.giornoEOra
@@ -170,6 +178,8 @@ object StatoTragitto {
     var da by mutableStateOf<Luogo?>(Luogo.posizione())
     var a by mutableStateOf<Luogo?>(null)
     var quando by mutableStateOf<Quando>(Quando.Adesso)
+    /** "Passa per...": dove fermarsi lungo il tragitto, o null. */
+    var sosta by mutableStateOf<SostaRichiesta?>(null)
     var esito by mutableStateOf<EsitoTragitti>(EsitoTragitti.Vuoto)
     var caricandoAltri by mutableStateOf(false)
     /** L'ordine dei risultati: "" (prima le partenze piu' vicine), "cambi", "piedi". */
@@ -184,7 +194,7 @@ object StatoTragitto {
     var sciopero by mutableStateOf<ScioperoViaggio?>(null)
 
     /** I tragitti nell'ordine scelto: l'elenco e il dettaglio usano questo. */
-    fun ordinati(): List<Tragitto> = (esito as? EsitoTragitti.Pronto)?.let { ordinaTragitti(it.tragitti, ordine) }.orEmpty()
+    fun ordinati(): List<Tragitto> = (esito as? EsitoTragitti.Pronto)?.let { ordinaTragitti(it.tragitti, ordine, it.risultato.piove) }.orEmpty()
 
     private data class Richiesta(val da: Luogo, val a: Luogo, val istante: Long?, val arrivaEntro: Boolean)
 
@@ -196,6 +206,14 @@ object StatoTragitto {
         if (da == null) da = Luogo.posizione()
     }
 
+    /** Dall'ultimo mezzo per casa o da un appuntamento: da qui fin li', per l'ora detta. */
+    fun vai(richiesta: RichiestaVai) {
+        da = Luogo.posizione()
+        a = richiesta.arrivo
+        sosta = null
+        quando = richiesta.entro?.takeIf { it > System.currentTimeMillis() }?.let { Quando.Arrivo(it) } ?: Quando.Adesso
+    }
+
     fun inverti() {
         val vecchioDa = da
         da = a
@@ -204,7 +222,7 @@ object StatoTragitto {
 
     private fun chiave(): String =
         listOf(
-            da?.inRiga(), a?.inRiga(), quando.toString(), OpzioniTragitti.senzaGradini.toString(),
+            da?.inRiga(), a?.inRiga(), sosta?.let { it.luogo.inRiga() + it.minuti }, quando.toString(), OpzioniTragitti.conPioggia.toString(), OpzioniTragitti.senzaGradini.toString(),
             lineeEvitateAttive(OpzioniTragitti.lineeEvitate, System.currentTimeMillis()).joinToString(",") { it.chiave },
         ).joinToString("#")
 
@@ -242,8 +260,9 @@ object StatoTragitto {
             is Quando.Partenza -> q.istante to false
             is Quando.Arrivo -> q.istante to true
         }
-        val r = cercaTragitti(partenza, arrivo, istante, arrivaEntro, Archivio.orario.value)
+        val r = cercaPerSchermata(partenza, arrivo, sosta, istante, arrivaEntro, Archivio.orario.value)
         if (questa != ricerca) return
+        if (r.errore == null) Archivio.registraRicerca()
         val errore = r.errore
         if (errore != null) {
             esito = EsitoTragitti.Errore(errore)
@@ -332,7 +351,7 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
     val senzaGradini by Archivio.senzaGradini.collectAsStateWithLifecycle()
     val tutteEvitate by Archivio.lineeEvitate.collectAsStateWithLifecycle()
     val evitate = lineeEvitateAttive(tutteEvitate, adesso)
-    LaunchedEffect(stato.da, stato.a, stato.quando, permesso, senzaGradini, evitate.map { it.chiave }) {
+    LaunchedEffect(stato.da, stato.a, stato.quando, stato.sosta, permesso, senzaGradini, evitate.map { it.chiave }) {
         if (stato.da == null || stato.a == null) return@LaunchedEffect
         if (serveLaPosizione && !permesso) return@LaunchedEffect
         stato.cercaSeServe(context)
@@ -405,6 +424,8 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                         ),
                         modifier = Modifier.testTag("senza-gradini"),
                     )
+                    // "Passa per...": una sosta lungo la strada
+                    SceltaSosta(stato.sosta, scegliLuogo = { scegliLuogo("sosta") }, cambia = { stato.sosta = it })
                     // le linee e le fermate evitate (per 24 ore): tocca per usarle di nuovo
                     evitate.forEach { l ->
                         FilterChip(
@@ -517,6 +538,16 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                         item(key = "interruzione-" + i.evitata.chiave) { 
                             CartaAvvisoTragitti(i.titolo, i.dettaglio, i.perVoce, "interruzione") { Archivio.evitaLinea(i.evitata) }
                          }
+                    }
+                    // senza rete, pioggia: come sono stati calcolati e ordinati
+                    noteRicerca(esito.risultato, stato.ordine).forEach { nota ->
+                        item(key = "nota-" + nota.hashCode()) {
+                            Text(
+                                nota,
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.fillMaxWidth().background(AccentoFondo, RoundedCornerShape(12.dp)).padding(12.dp).testTag("nota-tragitti"),
+                            )
+                        }
                     }
                     if (esito.cursorePrima != null) {
                         item {
@@ -839,6 +870,7 @@ private fun CartaTragitto(t: Tragitto, adesso: Long, ultime: Map<String, String>
             }
             carta.partiTra?.let { Text(it, color = Accento, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium) }
             SequenzaTratti(t.tratti)
+            carta.sosta?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Accento, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("sosta")) }
             carta.condivisione?.let { Text("🛴 " + it, style = MaterialTheme.typography.bodySmall, color = Accento) }
             carta.primoMezzo?.let { testo ->
                 Text(
@@ -965,6 +997,8 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
     var fermate by remember { mutableStateOf<List<Fermata>>(emptyList()) }
     var cercando by remember { mutableStateOf(false) }
     var errore by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val ambito = rememberCoroutineScope()
     val recenti = remember { Archivio.luoghiRecenti() }
     val fermatePreferite by produceState(initialValue = emptyList<Fermata>(), preferiti, orario) {
         value = withContext(Dispatchers.IO) {
@@ -974,9 +1008,22 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
     val fuoco = remember { FocusRequester() }
     LaunchedEffect(Unit) { fuoco.requestFocus() }
 
+    // la casa e una sosta sono posti fermi: "la mia posizione" non vale
+    val fermo = campo == "casa" || campo == "sosta"
+    val salvati by Archivio.salvati.collectAsStateWithLifecycle()
+    // per la casa: i posti dei tragitti salvati, i recenti e le preferite
+    val proposte = remember(fermatePreferite, salvati) {
+        if (campo == "casa") luoghiPerCasa(salvati, recenti, fermatePreferite) else emptyList()
+    }
+
     fun scegli(luogo: Luogo) {
-        Archivio.ricordaLuogo(luogo)
-        if (campo == "da") StatoTragitto.da = luogo else StatoTragitto.a = luogo
+        if (campo != "casa") Archivio.ricordaLuogo(luogo)
+        when (campo) {
+            "da" -> StatoTragitto.da = luogo
+            "casa" -> Archivio.impostaUltimoMezzo(Archivio.ultimoMezzo.value.conCasa(luogo))
+            "sosta" -> StatoTragitto.sosta = SostaRichiesta(luogo, StatoTragitto.sosta?.minuti ?: 15)
+            else -> StatoTragitto.a = luogo
+        }
         indietro()
     }
 
@@ -1005,7 +1052,7 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
     }
 
     Scaffold(
-        topBar = { BarraSuperiore(if (campo == "da") tx("Da dove parti?") else tx("Dove vai?"), indietro = indietro) },
+        topBar = { BarraSuperiore(titoloCampo(campo), indietro = indietro) },
     ) { margini ->
         Column(
             Modifier
@@ -1037,16 +1084,34 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
             }
             LazyColumn(Modifier.fillMaxSize()) {
                 if (testo.trim().length < 3) {
-                    item {
+                    if (campo == "casa") {
+                        item {
+                            RigaLuogo(
+                                icona = { Icon(Icons.Filled.LocationOn, contentDescription = null, tint = Accento) },
+                                nome = TestiUltimoMezzo.SONO_QUI,
+                                dettaglio = TestiUltimoMezzo.SONO_QUI_NOTA,
+                            ) {
+                                ambito.launch {
+                                    val p = posizioneAttuale(context)?.let { Punto(it.latitude, it.longitude) } ?: Archivio.posizioneRicordata()
+                                    if (p != null) scegli(casaQui(p.lat, p.lon)) else errore = tx("Posizione non disponibile: attiva la localizzazione e riprova.")
+                                }
+                            }
+                        }
+                        errore?.let { e -> item { Text(e, color = Secondario, modifier = Modifier.padding(16.dp)) } }
+                        items(proposte) { l -> RigaLuogo(icona = { IconaLuogo(l.tipo) }, nome = l.nome, dettaglio = l.dettaglio) { scegli(l) } }
+                        return@LazyColumn
+                    }
+                    if (!fermo) item {
                         RigaLuogo(
                             icona = { Icon(Icons.Filled.LocationOn, contentDescription = null, tint = Accento) },
                             nome = tx("La mia posizione"),
                             dettaglio = tx("Dal telefono: va a Transitous solo per calcolare il tragitto"),
                         ) { scegli(Luogo.posizione()) }
                     }
-                    if (recenti.isNotEmpty()) {
+                    val conosciuti = if (fermo) recenti.filter { it.haCoordinate } else recenti
+                    if (conosciuti.isNotEmpty()) {
                         item { Intestazione(tx("Recenti")) }
-                        items(recenti) { l -> RigaLuogo(icona = { IconaLuogo(l.tipo) }, nome = l.nome, dettaglio = l.dettaglio) { scegli(l) } }
+                        items(conosciuti) { l -> RigaLuogo(icona = { IconaLuogo(l.tipo) }, nome = l.nome, dettaglio = l.dettaglio) { scegli(l) } }
                     }
                     if (fermatePreferite.isNotEmpty()) {
                         item { Intestazione(tx("Fermate preferite")) }
@@ -1077,6 +1142,62 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
                     }
                 }
             }
+        }
+    }
+}
+
+private fun titoloCampo(campo: String): String = when (campo) {
+    "da" -> tx("Da dove parti?")
+    "casa" -> TestiUltimoMezzo.CASA
+    "sosta" -> TestiSosta.AGGIUNGI
+    else -> tx("Dove vai?")
+}
+
+/** "Passa per...": senza sosta apre la scelta del posto; con la sosta il menu di quanto fermarsi, e per toglierla. */
+@Composable
+private fun SceltaSosta(sosta: SostaRichiesta?, scegliLuogo: () -> Unit, cambia: (SostaRichiesta?) -> Unit) {
+    var aperto by remember { mutableStateOf(false) }
+    Box {
+        FilterChip(
+            selected = sosta != null,
+            onClick = { if (sosta == null) scegliLuogo() else aperto = true },
+            label = { Text(sosta?.let { TestiSosta.etichetta(it) } ?: TestiSosta.AGGIUNGI) },
+            trailingIcon = if (sosta == null) null else {
+                {
+                    Icon(
+                        Icons.Default.Clear,
+                        contentDescription = TestiSosta.TOGLI,
+                        modifier = Modifier.size(18.dp).clickable { cambia(null) },
+                    )
+                }
+            },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = Oro,
+                selectedLabelColor = Inchiostro,
+                selectedTrailingIconColor = Inchiostro,
+                containerColor = Superficie,
+            ),
+            modifier = Modifier.testTag("passa-per"),
+        )
+        DropdownMenu(expanded = aperto && sosta != null, onDismissRequest = { aperto = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            TitoloMenu(TestiSosta.DURATA)
+            minutiSosta().forEach { m ->
+                DropdownMenuItem(
+                    text = { Text(TestiSosta.minuti(m), fontWeight = if (m == sosta?.minuti) FontWeight.Bold else FontWeight.Normal) },
+                    onClick = {
+                        aperto = false
+                        sosta?.let { cambia(it.copy(minuti = m)) }
+                    },
+                )
+            }
+            DropdownMenuItem(
+                text = { Text(TestiSosta.TOGLI, color = Accento) },
+                onClick = {
+                    aperto = false
+                    cambia(null)
+                },
+                modifier = Modifier.testTag("togli-sosta"),
+            )
         }
     }
 }

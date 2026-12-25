@@ -99,6 +99,9 @@ import it.palinaroma.dati.fermataAbituale
 import it.palinaroma.dati.cartaTragittoSalvato
 import it.palinaroma.dati.tragittoDiRitorno
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.TestiCalendario
+import it.palinaroma.dati.appuntamentiInVista
+import it.palinaroma.sfondo.Sveglie
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.Arrivo
 import it.palinaroma.dati.ArriviFermate
@@ -144,6 +147,9 @@ fun HomeSchermo(
     apriTragitto: () -> Unit,
     apriTragittoVerso: (String) -> Unit,
     apriScendi: () -> Unit = {},
+    apriStato: () -> Unit = {},
+    apriMese: () -> Unit = {},
+    apriRichiesta: (String) -> Unit = {},
 ) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val pronto by Archivio.pronto.collectAsStateWithLifecycle()
@@ -205,7 +211,10 @@ fun HomeSchermo(
             if (cercando) {
                 SchedaCerca(o, apriFermata, apriLinea, apriTragittoVerso, chiudi = chiudiRicerca, numeri = cercaPalina)
             } else {
-                Tabellone(o, apriFermata, apriCerca = { cercando = true }, apriOrario = apriOrario, apriTragitto = apriTragitto, apriScendi = apriScendi)
+                Tabellone(
+                    o, apriFermata, apriCerca = { cercando = true }, apriOrario = apriOrario, apriTragitto = apriTragitto, apriScendi = apriScendi,
+                    apriStato = apriStato, apriMese = apriMese, apriRichiesta = apriRichiesta,
+                )
             }
         }
     }
@@ -304,6 +313,9 @@ private fun Tabellone(
     apriOrario: () -> Unit,
     apriTragitto: () -> Unit,
     apriScendi: () -> Unit,
+    apriStato: () -> Unit,
+    apriMese: () -> Unit,
+    apriRichiesta: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val avvisoInCorso by Avvisatore.stato.collectAsStateWithLifecycle()
@@ -376,6 +388,15 @@ private fun Tabellone(
             }
         }
     }
+    val statoFerro = rememberStatoFerro(orario)
+    val biglietto by Archivio.biglietto.collectAsStateWithLifecycle()
+    val contaMese by Archivio.contaMese.collectAsStateWithLifecycle()
+    val appuntamenti by Archivio.appuntamenti.collectAsStateWithLifecycle()
+    // gli appuntamenti si rileggono tornando in Palina: la posizione e il calendario possono essere cambiati
+    val conCalendario by Archivio.conCalendario.collectAsStateWithLifecycle()
+    LaunchedEffect(conCalendario, orario) {
+        if (conCalendario) cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) { seRiesce { Sveglie.leggiCalendario(context.applicationContext) } }
+    }
     var riprova by remember { mutableIntStateOf(0) }
     var adessoMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) {
@@ -424,8 +445,22 @@ private fun Tabellone(
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = SOTTO_IL_PULSANTE) {
         item { CampoCerca(apriCerca) }
+        item(key = "pulsanti") {
+            PulsantiHome(statoFerro, biglietto?.valido(adessoMs) == true, contaMese, apriStato, apriMese)
+        }
         avvisoInCorso?.let { s ->
             item(key = "avviso") { SchedaAvvisoInCorso(s, apriScendi, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+        }
+        if (biglietto?.valido(adessoMs) == true) {
+            item(key = "biglietto") { BigliettoInCorso(adessoMs, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+        }
+        // "Dal calendario": quando uscire per gli appuntamenti
+        val inVista = appuntamentiInVista(appuntamenti, adessoMs)
+        if (inVista.isNotEmpty()) {
+            item(key = "titolo-calendario") { Intestazione(TestiCalendario.SEZIONE) }
+            items(inVista, key = { "c-" + it.id }) { a ->
+                CartaAppuntamento(a, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { apriRichiesta(a.apri) }
+            }
         }
         if (salvati.isNotEmpty()) {
             item(key = "titolo-tragitti") { Intestazione(tx("I tuoi tragitti")) }

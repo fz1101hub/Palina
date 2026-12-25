@@ -51,10 +51,23 @@ data class StatoFerro(
     val calcolato: Long,
     /** Le notizie di Roma Mobilita' si sono lette. */
     val conNotizie: Boolean,
-)
+) {
+    /** Per il pulsante della Home: le linee che non vanno come al solito, dalla piu' grave; vuoto se dicono tutte la stessa cosa ([segno]). */
+    val inBreve: List<StatoLineaFerro>
+        get() = if (linee.map { it.codice }.distinct().size <= 1) emptyList()
+        else linee.filter { it.codice != "regolare" }.sortedBy { GRAVITA.indexOf(it.codice) }.take(3)
+
+    val segno: String get() = linee.firstOrNull()?.segno ?: "?"
+
+    private companion object {
+        val GRAVITA = listOf("ferma", "stazione", "avviso", "chiusa", "ignoto")
+    }
+}
 
 object TestiStatoMetro {
     val TITOLO: String get() = tx("Stato della metro")
+    /** Nel pulsante della Home. */
+    val BREVE: String get() = tx("Metro")
     val FONTE: String get() = tx("Dalle notizie di Roma Mobilità e dall'orario programmato.")
     fun aggiornato(ms: Long): String = tx("Aggiornato alle {0}", oraARoma(ms))
 }

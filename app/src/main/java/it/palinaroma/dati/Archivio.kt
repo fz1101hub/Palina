@@ -7,6 +7,7 @@ import android.net.NetworkCapabilities
 import android.util.Log
 import it.palinaroma.BuildConfig
 import it.palinaroma.ponte.CodificaWidget
+import it.palinaroma.ponte.seguimentoDaJson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -132,6 +133,35 @@ object Archivio {
     private val _lineeEvitate = MutableStateFlow<List<LineaEvitata>>(emptyList())
     val lineeEvitate: StateFlow<List<LineaEvitata>> = _lineeEvitate.asStateFlow()
 
+    /** "L'ultimo mezzo per casa": spento finche' non lo si accende. */
+    private val _ultimoMezzo = MutableStateFlow(SceltaUltimoMezzo())
+    val ultimoMezzo: StateFlow<SceltaUltimoMezzo> = _ultimoMezzo.asStateFlow()
+
+    /** Il biglietto timbrato, o null. */
+    private val _biglietto = MutableStateFlow<BigliettoTimbrato?>(null)
+    val biglietto: StateFlow<BigliettoTimbrato?> = _biglietto.asStateFlow()
+
+    /** Se piove, prima i tragitti con meno strada a piedi. */
+    private val _conPioggia = MutableStateFlow(true)
+    val conPioggia: StateFlow<Boolean> = _conPioggia.asStateFlow()
+
+    /** Quando uscire per gli appuntamenti del calendario (serve il permesso: spento finche' non lo si accende). */
+    private val _conCalendario = MutableStateFlow(false)
+    val conCalendario: StateFlow<Boolean> = _conCalendario.asStateFlow()
+
+    /** Le partenze calcolate per gli appuntamenti. */
+    private val _appuntamenti = MutableStateFlow<List<PartenzaAppuntamento>>(emptyList())
+    val appuntamenti: StateFlow<List<PartenzaAppuntamento>> = _appuntamenti.asStateFlow()
+
+    /** "Il tuo mese": acceso, si puo' spegnere (e si cancella tutto). Solo su questo telefono. */
+    private val _contaMese = MutableStateFlow(true)
+    val contaMese: StateFlow<Boolean> = _contaMese.asStateFlow()
+    private val _diario = MutableStateFlow<Diario>(emptyMap())
+    val diario: StateFlow<Diario> = _diario.asStateFlow()
+
+    /** Chi deve rimettere le sveglie (ultimo mezzo, biglietto, appuntamenti) quando cambia una scelta. */
+    var quandoCambianoSveglie: ((Context) -> Unit)? = null
+
     /** Chi deve sapere che preferiti, linee fissate o tragitti sono cambiati (widget e scorciatoie). */
     var quandoCambia: ((Context) -> Unit)? = null
 
@@ -182,6 +212,14 @@ object Archivio {
         )
         OpzioniTragitti.lineeEvitate = _lineeEvitate.value
         _promemoriaQui.value = impostazioni.getBoolean("promemoria_qui", true)
+        _ultimoMezzo.value = CodificaUltimoMezzo.leggi(impostazioni.getString("ultimo_mezzo", null))
+        _biglietto.value = CodificaBiglietto.leggi(impostazioni.getString("biglietto", null))
+        _conPioggia.value = impostazioni.getBoolean("tragitti_pioggia", true)
+        OpzioniTragitti.conPioggia = _conPioggia.value
+        _conCalendario.value = impostazioni.getBoolean("calendario", false)
+        _appuntamenti.value = CodificaAppuntamenti.leggi(memoriaQui.getString("appuntamenti", null))
+        _contaMese.value = impostazioni.getBoolean("conta_mese", true)
+        _diario.value = CodificaDiario.leggi(memoriaQui.getString("diario", null))
         impostaLingua(app, _lingua.value)
         // backup e sincronizzazione: la prima volta i dati di oggi diventano voci
         Sincronia.inizializza(app)
@@ -431,6 +469,7 @@ object Archivio {
 
     /** Si sono aperte, seguite o prese le [linee]: il telefono lo ricorda (le ultime 4 settimane), se servono per gli avvisi. */
     fun registraLinee(linee: Collection<String>) {
+        scriviDiario { diarioConLinee(it, linee, System.currentTimeMillis()) }
         val nuove = conUsoLinee(_lineeUsate.value, linee, System.currentTimeMillis())
         if (nuove == _lineeUsate.value) return
         impostaLineeUsate(nuove)
@@ -485,6 +524,7 @@ object Archivio {
 
     /** Si e' aperta la fermata [id]: il telefono lo ricorda (le ultime 4 settimane). */
     fun registraApertura(id: String) {
+        scriviDiario { diarioConFermata(it, id, System.currentTimeMillis()) }
         val nuove = conApertura(_abitudini.value, id, System.currentTimeMillis())
         if (nuove == _abitudini.value) return
         _abitudini.value = nuove
@@ -495,6 +535,73 @@ object Archivio {
     fun impostaAbitudini(storico: Map<String, List<Long>>) {
         _abitudini.value = storico
         memoriaQui.edit().putString("abitudini", CodificaAbitudini.scrivi(storico)).apply()
+    }
+
+    // --- ultimo mezzo per casa, biglietto, pioggia, calendario, il tuo mese
+
+    fun impostaUltimoMezzo(scelta: SceltaUltimoMezzo) {
+        _ultimoMezzo.value = scelta
+        impostazioni.edit().putString("ultimo_mezzo", CodificaUltimoMezzo.scrivi(scelta)).apply()
+        quandoCambianoSveglie?.invoke(app)
+    }
+
+    /** "Ho timbrato": il conto alla rovescia parte adesso ([tipo] null: via il biglietto). */
+    fun timbra(tipo: String?) {
+        val b = tipo?.let { BigliettoTimbrato(it, System.currentTimeMillis()) }
+        _biglietto.value = b
+        impostazioni.edit().putString("biglietto", CodificaBiglietto.scrivi(b)).apply()
+        quandoCambianoSveglie?.invoke(app)
+    }
+
+    fun impostaConPioggia(si: Boolean) {
+        _conPioggia.value = si
+        OpzioniTragitti.conPioggia = si
+        impostazioni.edit().putBoolean("tragitti_pioggia", si).apply()
+    }
+
+    fun impostaConCalendario(si: Boolean) {
+        _conCalendario.value = si
+        impostazioni.edit().putBoolean("calendario", si).apply()
+        if (!si) salvaAppuntamenti(emptyList())
+        quandoCambianoSveglie?.invoke(app)
+    }
+
+    fun salvaAppuntamenti(elenco: List<PartenzaAppuntamento>) {
+        _appuntamenti.value = elenco
+        memoriaQui.edit().putString("appuntamenti", CodificaAppuntamenti.scrivi(elenco)).apply()
+    }
+
+    /** Spegnendolo si cancella quello che c'era. */
+    fun impostaContaMese(si: Boolean) {
+        _contaMese.value = si
+        impostazioni.edit().putBoolean("conta_mese", si).apply()
+        if (!si) {
+            _diario.value = emptyMap()
+            memoriaQui.edit().remove("diario").apply()
+        }
+    }
+
+    private fun scriviDiario(cambia: (Diario) -> Diario) {
+        if (!_contaMese.value) return
+        val nuovo = cambia(_diario.value)
+        if (nuovo == _diario.value) return
+        _diario.value = nuovo
+        memoriaQui.edit().putString("diario", CodificaDiario.scrivi(nuovo)).apply()
+    }
+
+    fun registraRicerca() = scriviDiario { diarioConRicerca(it, System.currentTimeMillis()) }
+
+    /** Un viaggio seguito con Avvisami e' finito ([json]: il seguimento salvato). */
+    fun registraViaggio(json: String?) {
+        val s = seguimentoDaJson(json) ?: return
+        scriviDiario { diarioConViaggio(it, s, System.currentTimeMillis()) }
+    }
+
+    /** L'ultimo stato della metro, per il widget. */
+    fun statoFerro(): StatoFerro? = if (::app.isInitialized) CodificaStatoFerro.leggi(memoriaQui.getString("stato_ferro", null)) else null
+
+    fun salvaStatoFerro(s: StatoFerro) {
+        memoriaQui.edit().putString("stato_ferro", CodificaStatoFerro.scrivi(s)).apply()
     }
 
     /** "Evita una linea" nei tragitti, o "Usa di nuovo" se e' gia' evitata. */
@@ -581,6 +688,9 @@ object Archivio {
         val lon = parti.getOrNull(1)?.toDoubleOrNull() ?: return null
         return Punto(lat, lon)
     }
+
+    /** Quando si e' saputa l'ultima posizione (0: mai). */
+    fun posizioneRicordataMs(): Long = if (::app.isInitialized) memoriaQui.getLong("posizione_ms", 0L) else 0L
 
     /** I dati dei widget, salvati in JSON: si ridisegnano ogni minuto anche se l'app e' stata chiusa. */
     fun datiWidget(): String? = if (::app.isInitialized) memoriaQui.getString("widget", null) else null

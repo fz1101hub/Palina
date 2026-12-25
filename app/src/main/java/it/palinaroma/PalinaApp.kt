@@ -9,6 +9,7 @@ import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.Segnalazioni
 import it.palinaroma.sfondo.AvvisiLinee
 import it.palinaroma.sfondo.Promemorie
+import it.palinaroma.sfondo.Sveglie
 import it.palinaroma.widget.Widget
 import org.osmdroid.config.Configuration as ConfigurazioneMappe
 import java.io.File
@@ -44,6 +45,9 @@ class PalinaApp : Application() {
             AvvisiLinee.programma(context)
         }
         Archivio.quandoCambianoAvvisi = { context -> AvvisiLinee.cambiati(context) }
+        // ultimo mezzo per casa, biglietto, appuntamenti
+        Archivio.quandoCambianoSveglie = { context -> Sveglie.aggiorna(context) }
+        Sveglie.aggiorna(this)
         Promemorie.programma(this)
         AvvisiLinee.programma(this)
         // Google Drive (se collegato): un giro ogni 15 minuti anche ad app chiusa

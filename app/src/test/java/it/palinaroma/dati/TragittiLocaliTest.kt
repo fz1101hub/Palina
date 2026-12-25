@@ -203,6 +203,15 @@ class TragittiLocaliTest {
         assertNull(avvisoUltimoMezzo(orario, scelta, qui, il(22, 9, 0), il(22, 10, 0)))
         assertNull(avvisoUltimoMezzo(orario, scelta, qui, il(21, 22, 0), il(22, 18, 0)))
         assertNull(avvisoUltimoMezzo(orario, scelta, qui, il(23, 0, 30), il(23, 0, 40)))
+        // una posizione di qualche ora fa si dice
+        assertTrue("Calcolato da dove eri alle 17:00." in avviso.testo)
+        // si riguarda ogni tre quarti d'ora, all'ora giusta si dice, poi domani pomeriggio
+        assertEquals(il(22, 18, 45), prossimoControlloUltimoMezzo(avviso, false, il(22, 18, 0)))
+        assertEquals(avviso.quando, prossimoControlloUltimoMezzo(avviso, false, avviso.quando - 10 * 60_000))
+        assertEquals(il(23, 17, 0), prossimoControlloUltimoMezzo(null, true, il(22, 23, 0)))
+        assertEquals(il(23, 17, 0), prossimoControlloUltimoMezzo(null, true, il(23, 1, 0)))
+        assertEquals(il(22, 17, 0), prossimoControlloUltimoMezzo(null, false, il(22, 9, 0)))
+        assertEquals("2026-12-22", seraDi(il(23, 1, 0)))
         // si salva e si rilegge; di base e' spento
         assertEquals(scelta, CodificaUltimoMezzo.leggi(CodificaUltimoMezzo.scrivi(scelta)))
         assertFalse(CodificaUltimoMezzo.leggi(null).attivo)
@@ -334,6 +343,8 @@ class TragittiLocaliTest {
         assertEquals("64 · nessun cambio · 32 min · arrivi 14:54", p.viaggio)
         assertEquals(il(22, 14, 12), p.avvisoAlle)
         assertEquals(il(22, 14, 55), leggiVai(p.apri)!!.entro)
+        assertEquals(listOf(p), CodificaAppuntamenti.leggi(CodificaAppuntamenti.scrivi(listOf(p))))
+        assertTrue(appuntamentiInVista(listOf(p), il(22, 14, 0)).isNotEmpty() && appuntamentiInVista(listOf(p), il(22, 14, 40)).isEmpty())
     }
 
     @Test

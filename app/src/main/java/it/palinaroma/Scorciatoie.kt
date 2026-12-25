@@ -93,6 +93,11 @@ object Richieste {
         _apri.value = cosa
     }
 
+    /** Una richiesta dall'interno dell'app (la carta di un appuntamento). */
+    fun vai(cosa: String) {
+        _apri.value = cosa
+    }
+
     /** La chiave delle richieste che vengono da Palina stessa (notifiche dei promemoria). */
     const val CHIAVE = "chiave"
 

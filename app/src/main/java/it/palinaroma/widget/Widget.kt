@@ -27,6 +27,10 @@ import android.widget.RemoteViews
 import it.palinaroma.MainActivity
 import it.palinaroma.R
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.StatoFerro
+import it.palinaroma.dati.TestiStatoMetro
+import it.palinaroma.dati.oraARoma
+import it.palinaroma.dati.statoFerroAdesso
 import it.palinaroma.dati.tx
 import it.palinaroma.ponte.CodificaWidget
 import it.palinaroma.ponte.DatiWidget
@@ -62,6 +66,9 @@ class WidgetVicina : WidgetPalina()
 
 /** Il widget "esci tra" del tragitto salvato. */
 class WidgetTragitto : WidgetPalina()
+
+/** Lo stato della metro: sei linee a colpo d'occhio. */
+class WidgetMetro : WidgetPalina()
 
 abstract class WidgetPalina : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -142,7 +149,7 @@ object Widget {
     const val TOCCA = "it.palinaroma.widget.TOCCA"
     private const val LAVORO = 4711
 
-    private val classi = listOf(WidgetTabellone::class.java, WidgetVicina::class.java, WidgetTragitto::class.java)
+    private val classi = listOf(WidgetTabellone::class.java, WidgetVicina::class.java, WidgetTragitto::class.java, WidgetMetro::class.java)
 
     private fun ids(context: Context, classe: Class<*>): IntArray =
         AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, classe))
@@ -231,6 +238,7 @@ object Widget {
             tabellonePrima = prima?.tabellone,
         )
         Archivio.salvaDatiWidget(CodificaWidget.scrivi(dati))
+        if (ids(context, WidgetMetro::class.java).isNotEmpty()) Archivio.salvaStatoFerro(statoFerroAdesso(orario, System.currentTimeMillis()))
         disegnaTutti(context)
     }
 
@@ -246,6 +254,7 @@ object Widget {
                 val vista = when (classe) {
                     WidgetTabellone::class.java -> tabellone(context, dati, adesso, scelta, id)
                     WidgetVicina::class.java -> vicina(context, dati, adesso)
+                    WidgetMetro::class.java -> metro(context, Archivio.statoFerro())
                     else -> tragitto(context, dati, adesso, scelta, id)
                 }
                 runCatching { gestore.updateAppWidget(id, vista) }
@@ -253,10 +262,37 @@ object Widget {
         }
     }
 
+    private val celle = listOf(
+        intArrayOf(R.id.cella1, R.id.fondo1, R.id.sigla1, R.id.stato1), intArrayOf(R.id.cella2, R.id.fondo2, R.id.sigla2, R.id.stato2),
+        intArrayOf(R.id.cella3, R.id.fondo3, R.id.sigla3, R.id.stato3), intArrayOf(R.id.cella4, R.id.fondo4, R.id.sigla4, R.id.stato4),
+        intArrayOf(R.id.cella5, R.id.fondo5, R.id.sigla5, R.id.stato5), intArrayOf(R.id.cella6, R.id.fondo6, R.id.sigla6, R.id.stato6),
+    )
+
+    /** Lo stato della metro: per ogni linea il bollino e un segno (il colore da solo non basta a tutti). */
+    internal fun metro(context: Context, s: StatoFerro?): RemoteViews {
+        val v = RemoteViews(context.packageName, R.layout.widget_metro)
+        v.setTextViewText(R.id.etichetta, TestiStatoMetro.TITOLO.uppercase())
+        v.setTextViewText(R.id.ora, s?.let { oraARoma(it.calcolato) }.orEmpty())
+        v.setTextViewText(R.id.nota, s?.riassunto ?: tx("Tocca per aggiornare"))
+        celle.forEachIndexed { i, id ->
+            val l = s?.linee?.getOrNull(i)
+            v.setViewVisibility(id[0], if (l == null) View.INVISIBLE else View.VISIBLE)
+            if (l == null) return@forEachIndexed
+            v.setInt(id[1], "setColorFilter", l.colore.toInt())
+            v.setTextViewText(id[2], l.sigla)
+            v.setTextViewText(id[3], l.segno)
+            v.setTextColor(id[3], l.coloreStato.toInt())
+            v.setContentDescription(id[0], l.perVoce)
+        }
+        v.setOnClickPendingIntent(R.id.radice, if (s == null) tocca(context) else apri(context, 14, "stato"))
+        return v
+    }
+
     /** Un widget disegnato ([tipo] "tabellone", "vicina", "tragitto"): per le prove. */
     internal fun vista(context: Context, tipo: String, dati: DatiWidget?, adessoMs: Long, scelta: String = ""): RemoteViews = when (tipo) {
         "tabellone" -> tabellone(context, dati, adessoMs, scelta, 0)
         "vicina" -> vicina(context, dati, adessoMs)
+        "metro" -> metro(context, Archivio.statoFerro())
         else -> tragitto(context, dati, adessoMs, scelta, 0)
     }
 

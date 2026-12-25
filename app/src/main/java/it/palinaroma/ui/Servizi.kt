@@ -1,0 +1,559 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
+package it.palinaroma.ui
+
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.BarraMese
+import it.palinaroma.dati.BigliettoTragitto
+import it.palinaroma.dati.CartaBiglietto
+import it.palinaroma.dati.Orario
+import it.palinaroma.dati.PartenzaAppuntamento
+import it.palinaroma.dati.StatoFerro
+import it.palinaroma.dati.StatoLineaFerro
+import it.palinaroma.dati.TestiBiglietto
+import it.palinaroma.dati.TestiCalendario
+import it.palinaroma.dati.TestiDiario
+import it.palinaroma.dati.TestiPioggia
+import it.palinaroma.dati.TestiStatoMetro
+import it.palinaroma.dati.TestiUltimoMezzo
+import it.palinaroma.dati.anticipiUltimoMezzo
+import it.palinaroma.dati.avvisoUltimoMezzo
+import it.palinaroma.dati.cartaBiglietto
+import it.palinaroma.dati.conPartenzeProgrammate
+import it.palinaroma.dati.mesiDelDiario
+import it.palinaroma.dati.riassuntoMese
+import it.palinaroma.dati.statoFerroAdesso
+import it.palinaroma.dati.tipiBiglietto
+import it.palinaroma.dati.tx
+import it.palinaroma.sfondo.Sveglie
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/*
+ * Lo stato della metro, il biglietto, l'ultimo mezzo per casa, gli appuntamenti e "Il tuo
+ * mese": le schermate e gli interruttori. Testi e calcoli sono nel motore, uguali
+ * sull'iPhone.
+ */
+
+// --- lo stato della metro
+
+/** Lo stato della metro, ogni cinque minuti finche' la schermata si vede. [giro] cambia per rifarlo subito. */
+@Composable
+fun rememberStatoFerro(orario: Orario?, giro: Int = 0): StatoFerro? {
+    val ciclo = LocalLifecycleOwner.current
+    val stato by produceState<StatoFerro?>(initialValue = null, orario, giro) {
+        ciclo.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                seRiesce { withContext(Dispatchers.IO) { statoFerroAdesso(orario, System.currentTimeMillis()) } }?.let { value = it }
+                delay(5 * 60_000L)
+            }
+        }
+    }
+    return stato
+}
+
+/** Il bollino di una linea ("A", "MM") con il suo colore. */
+@Composable
+private fun Bollino(l: StatoLineaFerro, grande: Boolean = false) {
+    Box(
+        Modifier
+            .heightIn(min = if (grande) 34.dp else 22.dp)
+            .widthIn(min = if (grande) 46.dp else 26.dp)
+            .background(Color(l.colore), RoundedCornerShape(7.dp))
+            .padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(l.sigla, color = Color.White, fontWeight = FontWeight.Bold, fontSize = if (grande) 17.sp else 13.sp, maxLines = 1)
+    }
+}
+
+/**
+ * Sotto la ricerca della Home: lo stato della metro ("Metro ✓", o le linee che non vanno),
+ * "Ho timbrato" e "Il tuo mese". Una riga sola, che scorre se non ci sta.
+ */
+@Composable
+fun PulsantiHome(stato: StatoFerro?, conBiglietto: Boolean, conMese: Boolean, apriStato: () -> Unit, apriMese: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FilterChip(
+            selected = false,
+            onClick = apriStato,
+            label = {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    val brevi = stato?.inBreve.orEmpty()
+                    Text(TestiStatoMetro.BREVE)
+                    if (stato != null && brevi.isEmpty()) stato.linee.firstOrNull()?.let { Text(stato.segno, color = coloreStato(it), fontWeight = FontWeight.Bold) }
+                    brevi.forEach { l ->
+                        Bollino(l)
+                        Text(l.segno, color = coloreStato(l), fontWeight = FontWeight.Bold)
+                    }
+                }
+            },
+            colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
+            modifier = Modifier
+                .testTag("stato-metro")
+                .semantics { contentDescription = listOfNotNull(TestiStatoMetro.TITOLO, stato?.riassunto).joinToString(". ") },
+        )
+        if (!conBiglietto) PulsanteTimbra()
+        if (conMese) {
+            FilterChip(
+                selected = false,
+                onClick = apriMese,
+                label = { Text(TestiDiario.TITOLO) },
+                colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
+                modifier = Modifier.testTag("mese"),
+            )
+        }
+    }
+}
+
+/** Sul tema scuro i colori dello stato si schiariscono, se no non si leggono. */
+@Composable
+private fun coloreStato(l: StatoLineaFerro): Color = if (LocalTavolozza.current === TavolozzaScura) {
+    when (l.codice) {
+        "regolare" -> Color(0xFF81C784)
+        "avviso", "stazione" -> Oro
+        "ferma" -> Color(0xFFEF9A9A)
+        else -> Secondario
+    }
+} else {
+    Color(l.coloreStato)
+}
+
+@Composable
+fun StatoMetroSchermo(indietro: () -> Unit, apriLinea: (String) -> Unit) {
+    val orario by Archivio.orario.collectAsStateWithLifecycle()
+    var giro by remember { mutableIntStateOf(0) }
+    val stato = rememberStatoFerro(orario, giro)
+    Scaffold(
+        topBar = {
+            BarraSuperiore(
+                titolo = TestiStatoMetro.TITOLO,
+                sottotitolo = stato?.riassunto,
+                indietro = indietro,
+                azioni = { IconButton(onClick = { giro++ }) { Icon(Icons.Filled.Refresh, contentDescription = tx("Aggiorna")) } },
+            )
+        },
+    ) { margini ->
+        LazyColumn(Modifier.padding(margini).fillMaxSize().testTag("schermo-stato"), verticalArrangement = Arrangement.spacedBy(0.dp)) {
+            if (stato == null) {
+                item { Text(tx("Controllo gli avvisi…"), color = Secondario, modifier = Modifier.padding(16.dp)) }
+                return@LazyColumn
+            }
+            items(stato.linee, key = { it.lineaId }) { l ->
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 64.dp)
+                        .clickable { apriLinea(l.lineaId) }
+                        .semantics(mergeDescendants = true) { contentDescription = l.perVoce }
+                        .testTag("stato-" + l.lineaId)
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Bollino(l, grande = true)
+                    Column(Modifier.weight(1f).clearAndSetSemantics { }) {
+                        Text(l.nome, fontWeight = FontWeight.Bold)
+                        Text(l.stato, color = coloreStato(l), fontWeight = FontWeight.Medium)
+                        if (l.dettaglio.isNotEmpty()) Text(l.dettaglio, style = MaterialTheme.typography.bodySmall, color = Secondario)
+                    }
+                    Text(l.segno, color = coloreStato(l), fontWeight = FontWeight.Bold, fontSize = 22.sp, modifier = Modifier.clearAndSetSemantics { })
+                }
+                HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp))
+            }
+            item {
+                Text(
+                    TestiStatoMetro.aggiornato(stato.calcolato) + ". " + TestiStatoMetro.FONTE,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Secondario,
+                    modifier = Modifier.padding(16.dp),
+                )
+            }
+        }
+    }
+}
+
+// --- il biglietto
+
+/** Il biglietto in corso, che scorre da solo; vuoto se non c'e' o e' scaduto. */
+@Composable
+fun BigliettoInCorso(adessoMs: Long, modifier: Modifier = Modifier) {
+    val biglietto by Archivio.biglietto.collectAsStateWithLifecycle()
+    biglietto?.let { cartaBiglietto(it, adessoMs) }?.let { SchedaBiglietto(it, modifier) }
+}
+
+/** Il biglietto in corso: quanto resta e fino a quando. Toccandolo si puo' togliere. */
+@Composable
+fun SchedaBiglietto(c: CartaBiglietto, modifier: Modifier = Modifier) {
+    var menu by remember { mutableStateOf(false) }
+    Box(modifier) {
+        Card(
+            onClick = { menu = true },
+            colors = CardDefaults.cardColors(containerColor = if (c.quasi) AccentoFondo else Superficie),
+            border = BorderStroke(1.dp, if (c.quasi) Oro else Bordo),
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth().testTag("biglietto").semantics(mergeDescendants = true) { contentDescription = c.perVoce },
+        ) {
+            Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp).clearAndSetSemantics { }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(c.titolo, fontWeight = FontWeight.Bold)
+                        Text(c.sotto, style = MaterialTheme.typography.bodySmall, color = Secondario)
+                    }
+                    Text(c.resta, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = Accento)
+                }
+                LinearProgressIndicator(
+                    progress = { c.parte.toFloat() },
+                    color = if (c.quasi) Porpora else Oro,
+                    trackColor = Divisore,
+                    drawStopIndicator = {},
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenuItem(
+                text = { Text(TestiBiglietto.TOGLI) },
+                onClick = {
+                    menu = false
+                    Archivio.timbra(null)
+                },
+            )
+        }
+    }
+}
+
+/** "Ho timbrato": si sceglie quale biglietto e parte il conto alla rovescia. */
+@Composable
+fun PulsanteTimbra(modifier: Modifier = Modifier) {
+    var menu by remember { mutableStateOf(false) }
+    val chiediNotifiche = rememberChiediNotifiche()
+    Box(modifier) {
+        FilterChip(
+            selected = false,
+            onClick = { menu = true },
+            label = { Text(TestiBiglietto.TIMBRATO) },
+            colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
+            modifier = Modifier.testTag("timbra"),
+        )
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            tipiBiglietto().forEach { t ->
+                DropdownMenuItem(
+                    text = {
+                        Column(Modifier.padding(vertical = 4.dp)) {
+                            Text(t.nome, fontWeight = FontWeight.Bold)
+                            Text(t.spiegazione, style = MaterialTheme.typography.bodySmall, color = Secondario)
+                        }
+                    },
+                    onClick = {
+                        menu = false
+                        // l'avviso prima che scada
+                        chiediNotifiche()
+                        Archivio.timbra(t.codice)
+                    },
+                )
+            }
+        }
+    }
+}
+
+/** Nel dettaglio di un tragitto: che biglietto serve, con "Ho timbrato" quando si sale. */
+@Composable
+fun RigaBiglietto(b: BigliettoTragitto) {
+    val chiediNotifiche = rememberChiediNotifiche()
+    Row(
+        Modifier.fillMaxWidth().padding(start = 52.dp, end = 16.dp, top = 4.dp, bottom = 4.dp).testTag("biglietto-tragitto"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(b.testo, style = MaterialTheme.typography.bodySmall, color = Secondario, modifier = Modifier.weight(1f))
+        if (b.codice == "bit" || b.codice == "due") {
+            TextButton(
+                onClick = {
+                    chiediNotifiche()
+                    Archivio.timbra("BIT")
+                },
+            ) { Text(TestiBiglietto.TIMBRATO, color = Accento) }
+        }
+    }
+}
+
+// --- gli appuntamenti
+
+@Composable
+fun CartaAppuntamento(a: PartenzaAppuntamento, modifier: Modifier = Modifier, apri: () -> Unit) {
+    Card(
+        onClick = apri,
+        colors = CardDefaults.cardColors(containerColor = Superficie),
+        border = BorderStroke(1.dp, Bordo),
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.fillMaxWidth().testTag("appuntamento").semantics(mergeDescendants = true) { contentDescription = a.perVoce },
+    ) {
+        Column(Modifier.padding(14.dp).clearAndSetSemantics { }, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(a.titolo, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(a.esci, color = Accento, fontWeight = FontWeight.Bold)
+            Text(a.viaggio, style = MaterialTheme.typography.bodySmall, color = Secondario)
+        }
+    }
+}
+
+// --- gli interruttori nelle Impostazioni
+
+@Composable
+fun RigaInterruttore(titolo: String, testo: String, acceso: Boolean, tag: String, cambia: (Boolean) -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .toggleable(value = acceso, onValueChange = cambia, role = Role.Switch)
+            .testTag(tag)
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(titolo)
+            Text(testo, style = MaterialTheme.typography.bodySmall, color = Secondario)
+        }
+        Switch(checked = acceso, onCheckedChange = null)
+    }
+}
+
+/** "L'ultimo mezzo per casa": spento finche' non lo si accende; poi la casa, quanto prima e cosa direbbe stasera. */
+@Composable
+fun SceltaUltimoMezzoCasa(scegliCasa: () -> Unit) {
+    val scelta by Archivio.ultimoMezzo.collectAsStateWithLifecycle()
+    val orario by Archivio.orario.collectAsStateWithLifecycle()
+    val chiediNotifiche = rememberChiediNotifiche()
+    RigaInterruttore(TestiUltimoMezzo.TITOLO, TestiUltimoMezzo.SPIEGAZIONE, scelta.attivo, "ultimo-mezzo") { acceso ->
+        Archivio.impostaUltimoMezzo(scelta.conAttivo(acceso))
+        if (acceso) {
+            chiediNotifiche()
+            if (scelta.casa == null) scegliCasa()
+        }
+    }
+    if (!scelta.attivo) return
+    Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(TestiUltimoMezzo.CASA, Modifier.weight(1f))
+        TextButton(onClick = scegliCasa, modifier = Modifier.testTag("scegli-casa")) {
+            Text(scelta.casa?.nome ?: TestiUltimoMezzo.SCEGLI, color = Accento, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 220.dp))
+        }
+    }
+    FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        anticipiUltimoMezzo().forEach { m ->
+            FilterChip(
+                selected = scelta.anticipo == m,
+                onClick = { Archivio.impostaUltimoMezzo(scelta.conAnticipo(m)) },
+                label = { Text(TestiUltimoMezzo.anticipo(m)) },
+                colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Oro, selectedLabelColor = Inchiostro),
+            )
+        }
+    }
+    // cosa direbbe stasera, con quello che Palina sa adesso
+    val stasera by produceState<String?>(initialValue = null, scelta, orario) {
+        val o = orario
+        value = if (!scelta.pronto || o == null) null else withContext(Dispatchers.IO) {
+            val adesso = System.currentTimeMillis()
+            seRiesce {
+                avvisoUltimoMezzo(o, scelta, Archivio.posizioneRicordata(8 * 3600_000L), Archivio.posizioneRicordataMs(), adesso)?.let { it.titolo + ". " + it.testo }
+                    ?: if (conPartenzeProgrammate(o, adesso)) TestiUltimoMezzo.NIENTE_STASERA else TestiUltimoMezzo.ORARIO_VECCHIO
+            }
+        }
+    }
+    stasera?.let {
+        Text(it, style = MaterialTheme.typography.bodySmall, color = Secondario, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("ultimo-mezzo-stasera"))
+    }
+}
+
+/** "Quando uscire per gli appuntamenti": accendendolo si chiede il permesso del calendario. */
+@Composable
+fun SceltaCalendario() {
+    val acceso by Archivio.conCalendario.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val ambito = rememberCoroutineScope()
+    val chiediNotifiche = rememberChiediNotifiche()
+    var negato by remember { mutableStateOf(false) }
+    fun accendi() {
+        Archivio.impostaConCalendario(true)
+        ambito.launch { seRiesce { Sveglie.leggiCalendario(context.applicationContext) } }
+        chiediNotifiche()
+    }
+    val permesso = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { si ->
+        negato = !si
+        if (si) accendi()
+    }
+    RigaInterruttore(TestiCalendario.TITOLO, TestiCalendario.SPIEGAZIONE, acceso && Sveglie.puoLeggereCalendario(context), "calendario") { si ->
+        when {
+            !si -> Archivio.impostaConCalendario(false)
+            Sveglie.puoLeggereCalendario(context) -> accendi()
+            else -> permesso.launch(Manifest.permission.READ_CALENDAR)
+        }
+    }
+    if (negato) Text(TestiCalendario.NEGATO, style = MaterialTheme.typography.bodySmall, color = Accento, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+}
+
+@Composable
+fun SceltaPioggia() {
+    val acceso by Archivio.conPioggia.collectAsStateWithLifecycle()
+    RigaInterruttore(TestiPioggia.TITOLO, TestiPioggia.SPIEGAZIONE, acceso, "pioggia") { Archivio.impostaConPioggia(it) }
+}
+
+@Composable
+fun SceltaMese() {
+    val acceso by Archivio.contaMese.collectAsStateWithLifecycle()
+    RigaInterruttore(TestiDiario.INTERRUTTORE, TestiDiario.SPIEGAZIONE, acceso, "conta-mese") { Archivio.impostaContaMese(it) }
+}
+
+// --- il tuo mese
+
+@Composable
+private fun RigaBarra(b: BarraMese) {
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 5.dp).clearAndSetSemantics { contentDescription = b.nome + ": " + b.valore },
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Row {
+            Text(b.nome, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(b.valore, color = Secondario, style = MaterialTheme.typography.bodySmall)
+        }
+        Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Divisore)) {
+            Box(Modifier.fillMaxWidth(b.parte.toFloat().coerceIn(0.02f, 1f)).fillMaxHeight().background(Color(b.colore), RoundedCornerShape(4.dp)))
+        }
+    }
+}
+
+@Composable
+fun MeseSchermo(indietro: () -> Unit) {
+    val diario by Archivio.diario.collectAsStateWithLifecycle()
+    val orario by Archivio.orario.collectAsStateWithLifecycle()
+    val nomi by Archivio.nomi.collectAsStateWithLifecycle()
+    val conta by Archivio.contaMese.collectAsStateWithLifecycle()
+    val adesso = remember { System.currentTimeMillis() }
+    val mesi = remember(diario) { mesiDelDiario(diario, adesso) }
+    var scelto by rememberSaveable { mutableStateOf(mesi.first()) }
+    val r by produceState(riassuntoMese(diario, scelto, null, nomi), diario, scelto, orario, nomi) {
+        value = withContext(Dispatchers.IO) { riassuntoMese(diario, scelto, orario, nomi) }
+    }
+    Scaffold(topBar = { BarraSuperiore(titolo = TestiDiario.TITOLO, sottotitolo = r.titolo, indietro = indietro) }) { margini ->
+        Column(
+            Modifier.padding(margini).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("schermo-mese"),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            if (mesi.size > 1) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    mesi.take(6).forEach { m ->
+                        FilterChip(
+                            selected = m == scelto,
+                            onClick = { scelto = m },
+                            label = { Text(riassuntoMese(emptyMap(), m, null).titolo) },
+                            colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Oro, selectedLabelColor = Inchiostro),
+                        )
+                    }
+                }
+            }
+            r.vuoto?.takeIf { conta }?.let { Text(it, color = Secondario) }
+            if (r.vuoto == null) {
+                r.numeri.chunked(2).forEach { coppia ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        coppia.forEach { n ->
+                            Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.weight(1f).semantics(mergeDescendants = true) { }) {
+                                Column(Modifier.fillMaxWidth().padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(n.valore, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Accento)
+                                    Text(n.etichetta, style = MaterialTheme.typography.bodySmall, color = Secondario, textAlign = TextAlign.Center)
+                                }
+                            }
+                        }
+                    }
+                }
+                listOf(TestiDiario.LINEE to r.linee, TestiDiario.FERMATE to r.fermate).filter { it.second.isNotEmpty() }.forEach { (titolo, barre) ->
+                    Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(14.dp)) {
+                            Text(titolo, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 4.dp))
+                            barre.forEach { RigaBarra(it) }
+                        }
+                    }
+                }
+            }
+            Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(vertical = 8.dp)) {
+                    SceltaMese()
+                }
+            }
+        }
+    }
+}

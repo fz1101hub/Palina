@@ -50,7 +50,7 @@ import it.palinaroma.dati.Promemoria
 import it.palinaroma.dati.tx
 
 @Composable
-fun OrarioSchermo(indietro: () -> Unit, apriBackup: () -> Unit = {}) {
+fun OrarioSchermo(indietro: () -> Unit, apriBackup: () -> Unit = {}, scegliCasa: () -> Unit = {}) {
     Scaffold(containerColor = Sfondo, topBar = { BarraSuperiore(TestiImpostazioni.TITOLO, indietro = indietro) }) { margini ->
         Column(
             Modifier
@@ -62,7 +62,14 @@ fun OrarioSchermo(indietro: () -> Unit, apriBackup: () -> Unit = {}) {
         ) {
             PannelloAspetto()
             PannelloBackup(apriBackup)
-            PannelloNotifiche()
+            PannelloNotifiche(scegliCasa)
+            Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(vertical = 8.dp)) {
+                    SceltaPioggia()
+                    HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+                    SceltaMese()
+                }
+            }
             PannelloLingua()
             PannelloOrario(Modifier.fillMaxWidth(), primaVolta = false)
             // i testi sono nel motore, uguali sull'iPhone
@@ -157,7 +164,7 @@ private fun PannelloAspetto() {
 
 /** Le notifiche anche ad app chiusa: gli avvisi di servizio e i promemoria ricorrenti. */
 @Composable
-private fun PannelloNotifiche() {
+private fun PannelloNotifiche(scegliCasa: () -> Unit) {
     val promemoria by Archivio.promemoria.collectAsStateWithLifecycle()
     val salvati by Archivio.salvati.collectAsStateWithLifecycle()
     val nomi by Archivio.nomi.collectAsStateWithLifecycle()
@@ -180,6 +187,10 @@ private fun PannelloNotifiche() {
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
             InterruttoriAvvisi()
+            HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+            SceltaUltimoMezzoCasa(scegliCasa)
+            HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+            SceltaCalendario()
             HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
             Text(
                 tx("Promemoria ricorrenti"),

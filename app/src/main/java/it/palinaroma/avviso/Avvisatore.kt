@@ -54,6 +54,8 @@ object Avvisatore {
     /** Lo stato nuovo: lo si salva e lo vedono schermate e notifica. */
     fun pubblica(context: Context, s: StatoSegui?) {
         _stato.value = s
+        // finito (o smesso) un viaggio seguito: se il mezzo e' passato conta per "Il tuo mese"
+        if (s == null) memoria(context).getString("avviso", null)?.let { Archivio.registraViaggio(it) }
         memoria(context).edit().apply {
             if (s == null) remove("avviso") else putString("avviso", s.json)
         }.apply()

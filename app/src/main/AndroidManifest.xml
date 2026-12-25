@@ -15,6 +15,8 @@
     <!-- i promemoria ricorrenti all'ora esatta (se lo consenti) e dopo il riavvio del telefono -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- "Quando uscire per gli appuntamenti": si chiede solo se lo accendi nelle Impostazioni -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
 
     <!-- da Android 11 senza questo la sintesi vocale ("Quanto manca" letto a voce) non si trova -->
     <queries>
@@ -89,6 +91,17 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_tragitto" />
+        </receiver>
+        <receiver
+            android:name=".widget.WidgetMetro"
+            android:exported="false"
+            android:label="@string/widget_metro_nome">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_metro" />
         </receiver>
         <!-- la scelta della fermata o del tragitto di un widget -->
         <activity

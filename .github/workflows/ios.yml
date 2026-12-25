@@ -107,6 +107,7 @@ jobs:
           mkdir -p /tmp/apk app/src/main/assets
           gh release download ultima -p app-release.apk -D /tmp/apk
           unzip -o -j /tmp/apk/app-release.apk assets/orario.db assets/orario-incluso.txt assets/reti.db assets/reti-incluse.txt -d app/src/main/assets
+          python3 strumenti/orario_di_prova.py app/src/main/assets
       - name: Accelerazione dell'emulatore (KVM)
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
@@ -160,6 +161,7 @@ jobs:
           mkdir -p /tmp/apk
           gh release download ultima -p app-release.apk -D /tmp/apk
           unzip -o -j /tmp/apk/app-release.apk assets/orario.db assets/reti.db assets/orario-incluso.txt assets/reti-incluse.txt -d ios/Risorse
+          python3 strumenti/orario_di_prova.py ios/Risorse | tee -a /tmp/esito/risorse.txt
           # l'orario per l'aggiornamento dall'iPhone: si deve aprire con NSData.decompressed(.zlib)
           python3 strumenti/orari_iphone.py ios/Risorse /tmp/iphone | tee -a /tmp/esito/risorse.txt
           swift strumenti/prova-deflate.swift /tmp/iphone/orario.db.deflate ios/Risorse/orario.db | tee -a /tmp/esito/risorse.txt

@@ -41,18 +41,23 @@ object TestiUltimoMezzo {
     val SPIEGAZIONE: String get() = tx("La sera una notifica ti dice entro quando uscire, prima che restino solo i bus notturni. Palina parte dall'ultima posizione che conosce e calcola tutto nel telefono.")
     val CASA: String get() = tx("Casa")
     val SCEGLI: String get() = tx("Scegli dove torni")
+    val SONO_QUI: String get() = tx("Sono a casa adesso")
+    val SONO_QUI_NOTA: String get() = tx("Casa è dove sei ora: resta su questo telefono")
     val ANTICIPO: String get() = tx("Quanto prima")
-    val NESSUN_LUOGO: String get() = tx("Salva un tragitto verso casa, o cerca il tuo indirizzo in «Come arrivo»: poi lo trovi qui.")
-    val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: aggiornalo in «Orario e dati».")
+    val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: tocca «Aggiorna l'orario» qui sotto.")
+    val NIENTE_STASERA: String get() = tx("Per stasera niente da dire: sei già a casa, è presto, o Palina non sa dove sei.")
     fun anticipo(minuti: Int): String = tx("{0} min prima", minuti)
 }
 
 /** Le scelte per "quanto prima". */
 fun anticipiUltimoMezzo(): List<Int> = listOf(15, 30, 45, 60)
 
+/** "Sono a casa adesso": la casa e' dove sei, senza cercare l'indirizzo. */
+fun casaQui(lat: Double, lon: Double): Luogo = Luogo(TestiUltimoMezzo.CASA, "", lat, lon, TipoLuogo.INDIRIZZO)
+
 /** Tra cosa scegliere la casa: gli arrivi e le partenze dei tragitti salvati, i luoghi cercati, le fermate preferite. */
-fun luoghiPerCasa(salvati: List<TragittoSalvato>, recenti: List<Luogo>, preferite: List<Fermata>, adesso: Luogo?): List<Luogo> =
-    (listOfNotNull(adesso) + salvati.map { it.arrivo } + salvati.map { it.partenza } + recenti + preferite.map { luogoDaFermata(it) })
+fun luoghiPerCasa(salvati: List<TragittoSalvato>, recenti: List<Luogo>, preferite: List<Fermata>): List<Luogo> =
+    (salvati.map { it.arrivo } + salvati.map { it.partenza } + recenti + preferite.map { luogoDaFermata(it) })
         .filter { it.haCoordinate && it.tipo != TipoLuogo.POSIZIONE }
         .distinctBy { it.nome + "|" + decimali(it.lat, 3) + "|" + decimali(it.lon, 3) }
         .take(20)
@@ -138,7 +143,30 @@ suspend fun avvisoUltimoMezzo(orario: Orario?, scelta: SceltaUltimoMezzo, posizi
     // l'app chiusa puo' svegliarsi tardi: finche' si fa in tempo a uscire si dice subito
     if (ultimo.partenza < adessoMs) return null
     val nome = casa.nome.substringBefore(",").trim().take(28)
-    return AvvisoUltimoMezzo(maxOf(quando, adessoMs), ultimo.partenza, tx("Ultimo mezzo per {0}", nome), testoUltimoMezzo(ultimo, dopo), scriviVai(casa, null))
+    // con l'app chiusa la posizione puo' essere di qualche ora fa: lo si dice
+    val daDove = if (maxOf(quando, adessoMs) - posizioneMs > 60 * 60_000L) " " + tx("Calcolato da dove eri alle {0}.", oraARoma(posizioneMs)) else ""
+    return AvvisoUltimoMezzo(
+        maxOf(quando, adessoMs), ultimo.partenza, tx("Ultimo mezzo per {0}", nome), testoUltimoMezzo(ultimo, dopo) + daDove, scriviVai(casa, null),
+    )
+}
+
+/** La sera di un istante ("2026-12-25"): dopo mezzanotte e' ancora quella di prima. Per dirlo una volta sola. */
+fun seraDi(adessoMs: Long): String = giornoARoma(adessoMs - 5 * 3600_000L).toString()
+
+/**
+ * Quando guardare di nuovo: all'ora della notifica, o prima perche' nel frattempo ci si puo'
+ * essere spostati; dette le cose di stasera ([detto]), domani pomeriggio.
+ */
+fun prossimoControlloUltimoMezzo(avviso: AvvisoUltimoMezzo?, detto: Boolean, adessoMs: Long): Long {
+    val giorno = giornoARoma(adessoMs)
+    val pomeriggio = secondiARoma(giorno, 17, 0) * 1000
+    val domani = secondiARoma(giorno, 17, 0, giorniDopo = 1) * 1000
+    val ora = oraDelGiornoARoma(adessoMs)
+    return when {
+        adessoMs < pomeriggio && ora >= 3 -> pomeriggio
+        detto || (ora < 3 && avviso == null) -> if (ora < 3) pomeriggio else domani
+        else -> minOf(avviso?.quando?.takeIf { it > adessoMs } ?: Long.MAX_VALUE, adessoMs + 45 * 60_000L)
+    }
 }
 
 // --- le notifiche che aprono "Come arrivo"
