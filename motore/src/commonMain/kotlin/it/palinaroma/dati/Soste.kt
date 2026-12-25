@@ -116,12 +116,12 @@ suspend fun cercaPerSchermata(
     istante: Long?,
     arrivaEntro: Boolean,
     orario: Orario?,
-): EsitoRicercaTragitti = coroutineScope {
-    val pioggia = async { OpzioniTragitti.conPioggia && Meteo.piove(istante ?: adessoMs()) }
+): EsitoRicercaTragitti {
+    if (OpzioniTragitti.conPioggia) Meteo.prepara()
     val esito = if (sosta == null || !sosta.luogo.haCoordinate) cercaTragitti(partenza, arrivo, istante, arrivaEntro, orario)
     else cercaConSosta(partenza, arrivo, sosta, istante, arrivaEntro, orario)
-    // se gli orari sono gia' pronti il meteo non li fa aspettare: al massimo un paio di secondi (vedi Meteo)
-    if (esito.errore == null && pioggia.await()) esito.copy(piove = true) else esito.also { pioggia.cancel() }
+    val piove = esito.errore == null && OpzioniTragitti.conPioggia && Meteo.piove(istante ?: adessoMs())
+    return if (piove) esito.copy(piove = true) else esito
 }
 
 /** Le note da leggere sopra i risultati: senza rete, pioggia. */

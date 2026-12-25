@@ -92,6 +92,10 @@ async function prova(tema) {
     registro.push(`[${tema}] fermata: nessuna linea da aprire`);
   }
 
+  // le previsioni della pioggia arrivano davvero al browser? (se piove i tragitti cambiano ordine)
+  pagina.on("response", async (r) => {
+    if (r.url().includes("open-meteo")) registro.push(`[${tema}] meteo: ${r.status()} ${(await r.text().catch(() => "")).slice(0, 200)}`);
+  });
   // un tragitto da Termini al Colosseo: la scelta del luogo, i risultati e il dettaglio
   await pagina.goto(indirizzo + "#/luogo/da/termini");
   await pagina.waitForSelector(".voce.scegli", { timeout: 30000 });
@@ -109,6 +113,14 @@ async function prova(tema) {
     await pagina.waitForTimeout(500);
     await pagina.waitForSelector(".carta-tragitto", { timeout: 60000 });
     registro.push(`[${tema}] tragitti senza gradini: ${(await pagina.$$(".carta-tragitto")).length} carte`);
+    // "Passa per…": una sosta lungo la strada, e il tragitto in due pezzi
+    await pagina.goto(indirizzo + "#/luogo/sosta/navona");
+    await pagina.waitForSelector(".voce.scegli", { timeout: 30000 });
+    await pagina.waitForTimeout(1500);
+    await (await pagina.$$(".voce.scegli"))[0].click();
+    await pagina.waitForFunction(() => /Sosta a /.test(document.querySelector(".risultati")?.textContent || ""), null, { timeout: 60000 });
+    registro.push(`[${tema}] tragitti con la sosta: ${(await pagina.$$(".carta-tragitto")).length} carte`);
+    await pagina.screenshot({ path: `${cartella}/sosta-${tema}.png`, fullPage: true });
     await (await pagina.$$(".carta-tragitto"))[0].click();
     await pagina.waitForSelector(".dettaglio-tragitto", { timeout: 30000 });
     await pagina.waitForTimeout(5000);

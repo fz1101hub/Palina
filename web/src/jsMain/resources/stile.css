@@ -184,6 +184,7 @@ h1:focus { outline: none; }
   position: relative; border: 1px solid var(--bordo); background: var(--superficie); color: var(--testo);
   border-radius: 18px; min-height: 36px; padding: 6px 14px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center;
 }
+a.scelta { text-decoration: none; color: inherit; }
 .scelta.attiva { background: var(--accento); color: var(--sopra-accento); border-color: var(--accento); font-weight: 700; }
 .scelte .spiegazione { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--tenue); }
 .nascosto-ora { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; border: 0; }

@@ -1,6 +1,11 @@
 package it.palinaroma.dati
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.withTimeoutOrNull
 
 /*
@@ -52,16 +57,34 @@ object Meteo {
         diProva = piove
     }
 
-    /** Se non si sa (senza rete, o Open-Meteo e' lento) non piove: i tragitti restano come sempre. */
+    // la lettura va avanti anche se chi cerca non l'aspetta piu': serve alla ricerca dopo
+    private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private var lettura: Deferred<List<OraDiPioggia>?>? = null
+    private var fallita = 0L
+
+    /** Comincia a leggere le previsioni mentre si cercano i tragitti (se non si riesce si riprova dopo cinque minuti). */
+    fun prepara() {
+        if (diProva != null || lettura?.isActive == true || adessoMs() - fallita in 0..5 * 60_000L) return
+        lettura = ambito.async {
+            try {
+                memoria.ottieni()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                fallita = adessoMs()
+                null
+            }
+        }
+    }
+
+    /**
+     * Se non si sa (senza rete, o Open-Meteo e' lento) non piove: i tragitti restano come
+     * sempre. Quelli gia' pronti aspettano le previsioni al massimo un secondo.
+     */
     suspend fun piove(istanteMs: Long): Boolean {
         diProva?.let { return it }
-        return try {
-            withTimeoutOrNull(3_000) { pioveAlle(memoria.ottieni(), istanteMs) } ?: false
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            false
-        }
+        prepara()
+        return withTimeoutOrNull(1_000) { lettura?.await() }?.let { pioveAlle(it, istanteMs) } ?: false
     }
 }
 
