@@ -43,7 +43,7 @@ object TestiUltimoMezzo {
     val DOVE: String get() = tx("Dove torni")
     val SCEGLI: String get() = tx("Scegli dove torni")
     val SONO_QUI: String get() = tx("Sono a casa adesso")
-    val SONO_QUI_NOTA: String get() = tx("Casa è dove sei ora: resta su questo telefono")
+    val SONO_QUI_NOTA: String get() = tx("Casa è dove sei ora: il calcolo si fa nel telefono")
     val ANTICIPO: String get() = tx("Quanto prima")
     val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: tocca «Aggiorna ora» qui sotto.")
     val NIENTE_STASERA: String get() = tx("Per stasera niente da dire: sei già a casa, o Palina non sa dove sei.")
