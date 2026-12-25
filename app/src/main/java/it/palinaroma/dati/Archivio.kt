@@ -354,8 +354,9 @@ object Archivio {
 
     fun ultimoAggiornamento(): Long = impostazioni.getLong("orario_aggiornato", 0L)
 
+    /** Ogni settimana, o subito se quello scaricato e' di una versione dell'app che non teneva le partenze. */
     fun daAggiornare(): Boolean =
-        System.currentTimeMillis() - ultimoAggiornamento() > GIORNI_VALIDITA * 24L * 3600 * 1000
+        System.currentTimeMillis() - ultimoAggiornamento() > GIORNI_VALIDITA * 24L * 3600 * 1000 || _orario.value?.conPartenze == false
 
     /** Scarica e prepara l'orario nuovo. Una sola volta per volta, e solo dopo l'avvio. */
     @Synchronized

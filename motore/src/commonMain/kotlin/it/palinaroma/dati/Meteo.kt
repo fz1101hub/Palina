@@ -24,7 +24,8 @@ fun leggiMeteo(json: String): List<OraDiPioggia> {
     val mm = numeri("precipitation")
     val prob = numeri("precipitation_probability")
     return tempi.mapIndexedNotNull { i, t ->
-        t?.let { OraDiPioggia(it.toLong(), mm.getOrNull(i) ?: 0.0, (prob.getOrNull(i) ?: 0.0).toInt()) }
+        // Open-Meteo alle 16 dice quanta ne cade tra le 15 e le 16
+        t?.let { OraDiPioggia(it.toLong() - 3600, mm.getOrNull(i) ?: 0.0, (prob.getOrNull(i) ?: 0.0).toInt()) }
     }
 }
 

@@ -56,6 +56,8 @@ data class PartenzaAppuntamento(
     val perVoce: String,
     /** L'indirizzo com'e' nel calendario: se cambia si ricalcola. */
     val luogo: String = "",
+    /** Il posto trovato per quell'indirizzo ("Via Nazionale 10, Roma"): se non e' quello giusto si vede. */
+    val dove: String = "",
 )
 
 object TestiCalendario {
@@ -73,7 +75,7 @@ object CodificaAppuntamenti {
             mapOf(
                 "id" to it.id, "titolo" to it.titolo, "esci" to it.esci, "viaggio" to it.viaggio, "partenza" to it.partenza, "inizio" to it.inizio,
                 "avvisoAlle" to it.avvisoAlle, "avvisoTitolo" to it.avvisoTitolo, "avvisoTesto" to it.avvisoTesto, "apri" to it.apri, "voce" to it.perVoce,
-                "luogo" to it.luogo,
+                "luogo" to it.luogo, "dove" to it.dove,
             )
         },
     )
@@ -85,7 +87,7 @@ object CodificaAppuntamenti {
                 o.testo("id") ?: return@mapNotNull null, o.testo("titolo").orEmpty(), o.testo("esci").orEmpty(), o.testo("viaggio").orEmpty(),
                 o.numero("partenza")?.toLong() ?: 0L, o.numero("inizio")?.toLong() ?: 0L, o.numero("avvisoAlle")?.toLong() ?: 0L,
                 o.testo("avvisoTitolo").orEmpty(), o.testo("avvisoTesto").orEmpty(), o.testo("apri").orEmpty(), o.testo("voce").orEmpty(),
-                o.testo("luogo").orEmpty(),
+                o.testo("luogo").orEmpty(), o.testo("dove").orEmpty(),
             )
         }
     }.getOrDefault(emptyList())
@@ -148,10 +150,13 @@ fun partenzaAppuntamento(a: Appuntamento, luogo: Luogo, t: Tragitto): PartenzaAp
         avvisoAlle = t.partenza - ANTICIPO_USCITA_MS,
         avvisoTitolo = titolo, avvisoTesto = "$esci: $viaggio",
         apri = scriviVai(luogo, a.inizio - MARGINE_ARRIVO_MS),
-        perVoce = "$titolo. $esci. $viaggio.",
-        luogo = a.luogo,
+        perVoce = "$titolo. $esci. $viaggio. ${dovePerIntero(luogo)}.",
+        luogo = a.luogo, dove = dovePerIntero(luogo),
     )
 }
+
+private fun dovePerIntero(l: Luogo): String =
+    if (l.dettaglio.isEmpty() || normalizza(l.dettaglio) in normalizza(l.nome)) l.nome else l.nome + ", " + l.dettaglio
 
 /** Quanto puo' essere vecchia la posizione da cui si parte: la mattina vale quella della sera prima. */
 const val POSIZIONE_APPUNTAMENTI_MS = 14 * 3600_000L

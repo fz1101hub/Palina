@@ -295,7 +295,8 @@ object StatoTragitto {
         interruzioni = interrotte
         sciopero = sciopera
         seRiesce { suggerimentiCondivisione(tragitti) }?.let { condivisione = condivisione + it }
-        val trovate = seRiesce { ultimeCorseTragitti(tragitti) }
+        // calcolati nel telefono: Transitous non risponde
+        val trovate = if ((esito as? EsitoTragitti.Pronto)?.risultato?.senzaRete == true) emptyMap() else seRiesce { ultimeCorseTragitti(tragitti) }
         if ((esito as? EsitoTragitti.Pronto)?.tragitti !== tragitti) return
         if (trovate != null) ultime = ultime + trovate
         segnati = tragitti

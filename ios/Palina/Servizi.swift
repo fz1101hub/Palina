@@ -319,8 +319,8 @@ final class Servizi: ObservableObject {
         }
         await metti(voci, mia) { $0 != UltimoMezzoKt.ID_ULTIMO_MEZZO }
         let avviso = await avvisoUltimoMezzo()
-        // non si e' riusciti a calcolarlo perche' iOS ha fermato Palina: resta quello di prima
-        guard !Task.isCancelled else { return }
+        // non si e' potuto calcolare (iOS ha fermato Palina, o l'orario non e' ancora aperto): resta quello di prima
+        guard !Task.isCancelled, orario != nil || !ultimoMezzo.pronto else { return }
         await metti(avviso.map { a in
             // la sera della notifica, non di adesso: preparata alle quattro del mattino e' gia' quella dopo
             [Voce(

@@ -183,7 +183,9 @@ class CostruttoreOrarioTest {
                     "notte,25:10:00,25:10:00,A,1\nnotte,25:15:00,25:15:00,B,2\nnotte,25:25:00,25:25:00,C,3\n" +
                     "rotta,10:00:00,10:00:00,A,1\n",
                 "calendar.txt" to "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n" +
-                    "F,1,1,1,1,1,0,0,20261221,20261227\nS,0,0,0,0,0,1,0,20261221,20261227\n",
+                    "F,1,1,1,1,1,0,0,20261221,20261227\nS,0,0,0,0,0,1,0,20261221,20261227\n" +
+                    // cominciato piu' di quattro mesi fa e ancora in corso: deve arrivare a oggi
+                    "N,1,1,1,1,1,1,1,20200101,20991231\n",
                 "calendar_dates.txt" to "service_id,date,exception_type\nF,20261225,2\nS,20261225,1\nN,20261224,1\n",
             ),
         )
@@ -201,9 +203,13 @@ class CostruttoreOrarioTest {
         assertEquals(0, r.durate.getValue(lungo)[7])
         // i servizi sono numerati come compaiono: F 0, S 1, N 2
         assertEquals(mapOf((lungo to 0) to listOf(480, 500), (lungo to 1) to listOf(540), (lungo to 2) to listOf(1510), (corto to 0) to listOf(420)), r.partenze)
+        val oggi = java.time.LocalDate.now()
+        val lunghi = r.servizi.filter { it.second == 2 }.map { it.first }.toSet()
+        assertTrue((-7L..100L).all { oggi.plusDays(it).toString().replace("-", "") in lunghi })
+        assertTrue("al massimo quattro mesi", lunghi.size in 100..130)
         assertEquals(
-            setOf("20261221" to 0, "20261222" to 0, "20261223" to 0, "20261224" to 0, "20261224" to 2, "20261225" to 1, "20261226" to 1),
-            r.servizi,
+            setOf("20261221" to 0, "20261222" to 0, "20261223" to 0, "20261224" to 0, "20261225" to 1, "20261226" to 1),
+            r.servizi.filter { it.second != 2 }.toSet(),
         )
     }
 }

@@ -57,8 +57,11 @@ private class Giro(n: Int) {
     val daFermata = IntArray(n) { -1 }
 }
 
-/** La ricerca in una [rete], senza le linee e le fermate [evitate] e, con [senzaNotturni], senza i bus della notte. */
-class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = emptyList(), senzaNotturni: Boolean = false) {
+/**
+ * La ricerca in una [rete], senza le linee e le fermate [evitate] e, con [senzaNotturni], senza i
+ * bus della notte. [agio]: secondi in piu' a ogni cambio, quando perdere la coincidenza costa caro.
+ */
+class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = emptyList(), senzaNotturni: Boolean = false, private val agio: Int = 0) {
     private val n = rete.fermate.size
 
     private val vietati = BooleanArray(rete.schemi.size).also { v ->
@@ -128,7 +131,7 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
             for ((numero, da1) in linee) {
                 val s = rete.schemi[numero]
                 val chiuseQui = chiusePerSchema[numero]
-                val margine = attesa(s)
+                val margine = attesa(s) + if (giro > 1) agio else 0
                 var corsa = -1
                 var salita = 0
                 for (i in da1 until s.fermate.size) {
@@ -224,7 +227,7 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
         for (i in corse.size - 2 downTo 0) {
             val dopo = corse[i + 1]
             val c = corse[i]
-            val entro = dopo.inizio - attesa(dopo.schema) - secondiAPiedi(metriCambio(c, dopo))
+            val entro = dopo.inizio - attesa(dopo.schema) - agio - secondiAPiedi(metriCambio(c, dopo))
             val k = c.schema.ultimaCorsa(c.scende, entro)
             if (k >= 0 && c.schema.partenze[k] > c.partenza) corse[i] = Corsa(c.schema, c.schema.partenze[k], c.sale, c.scende)
         }

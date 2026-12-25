@@ -117,7 +117,9 @@ private const val CAMBIO_IN_STAZIONE_S = 6 * 60
 private fun ingressi(t: Tragitto, modi: Set<String>): Int {
     var n = 0
     var dentro = false
-    for (tr in t.tratti) {
+    for ((i, tr) in t.tratti.withIndex()) {
+        // dopo una sosta si rientra: e' un'altra corsa
+        if (i == t.sosta?.tratto) dentro = false
         when {
             !tr.aPiedi && famigliaMezzo(tr.modo) in modi -> {
                 if (!dentro) n++
@@ -147,13 +149,22 @@ fun bigliettoPerTragitto(t: Tragitto, dentroRoma: (Tappa) -> Boolean, timbrato: 
     // conta l'ultima volta che si sale: timbrando li' il BIT vale fino alla fine di quella corsa
     val minuti = ((mezzi.last().partenza - mezzi.first().partenza) / 60_000).toInt()
     val metro = ingressi(t, setOf("SUBWAY"))
-    if (timbrato != null && timbrato.dal <= t.partenza + 60_000 && mezzi.last().partenza < timbrato.scade) {
-        val gia = if (timbrato.tipo == "BIT" && metro > 0) " " + tx("Se l'hai già usato in metro ne serve un altro.") else ""
+    val treno = ingressi(t, setOf("RAIL"))
+    // con un BIT solo, anche gia' timbrato, in metro e in treno si entra una volta sola
+    val nonBastaUno = (timbrato == null || timbrato.tipo == "BIT") && (metro > 1 || treno > 1)
+    if (timbrato != null && !nonBastaUno && timbrato.dal <= t.partenza + 60_000 && mezzi.last().partenza < timbrato.scade) {
+        val gia = when {
+            timbrato.tipo != "BIT" -> ""
+            metro > 0 && treno > 0 -> " " + tx("Se l'hai già usato in metro o in treno ne serve un altro.")
+            metro > 0 -> " " + tx("Se l'hai già usato in metro ne serve un altro.")
+            treno > 0 -> " " + tx("Se l'hai già usato in treno ne serve un altro.")
+            else -> ""
+        }
         return BigliettoTragitto("mio", tx("Il tuo biglietto basta: vale fino alle {0}.", oraARoma(timbrato.scade)) + gia)
     }
     return when {
         metro > 1 -> BigliettoTragitto("due", tx("Servono due BIT: con uno si entra in metro una volta sola."))
-        ingressi(t, setOf("RAIL")) > 1 -> BigliettoTragitto("due", tx("Servono due BIT: con uno si prende il treno una volta sola."))
+        treno > 1 -> BigliettoTragitto("due", tx("Servono due BIT: con uno si prende il treno una volta sola."))
         minuti >= 100 -> BigliettoTragitto("due", tx("Un BIT può scadere prima dell'ultimo cambio: dura 100 minuti."))
         else -> BigliettoTragitto("bit", tx("Basta un BIT."))
     }

@@ -16,7 +16,8 @@ class TragittiLocaliTest {
      * Una citta' piccola: la metro A va da Ovest a Est (quattro stazioni a un chilometro), il bus 10
      * fa la stessa strada piu' lento, il bus 20 parte dal centro verso nord, il notturno nMA di notte.
      */
-    private class CittaFinta(val conPartenze: Boolean = true) : BaseDati {
+    /** [metroFinoAl]: le partenze della metro finiscono prima di quelle dei bus, e il bus 20 il giorno prima. */
+    private class CittaFinta(val conPartenze: Boolean = true, val metroFinoAl: String? = null) : BaseDati {
         val fermate = listOf(
             listOf("A1", "A1", "Ovest", 41.900, 12.400), listOf("A2", "A2", "Centro", 41.900, 12.412),
             listOf("A3", "A3", "Mercato", 41.900, 12.424), listOf("A4", "A4", "Est", 41.900, 12.436),
@@ -38,13 +39,16 @@ class TragittiLocaliTest {
             listOf(4, "MEA", 1, "OVEST", "A4,A3,A2,A1", "0,120,240,360", durate(360)),
         )
         private fun ogni(da: Int, a: Int, passo: Int) = (da..a step passo).joinToString(",")
-        val partenze = listOf(
+        private val tutte = listOf(
             // il servizio 0 e' quello di tutti i giorni; l'1 solo della domenica
             listOf(0, 0, ogni(330, 1410, 5)), listOf(1, 0, ogni(330, 1440, 15)), listOf(2, 0, ogni(360, 1200, 20)),
             listOf(3, 0, ogni(1440, 1740, 30)), listOf(4, 0, ogni(330, 1410, 5)),
             listOf(0, 1, ogni(337, 1400, 10)), listOf(4, 1, ogni(337, 1400, 10)),
         )
-        val servizi = (20..27).map { listOf("202612$it", 0) } - setOf(listOf("20261227", 0)) + listOf(listOf("20261227", 1))
+        private val giorni = (20..27).map { listOf("202612$it", 0) } - setOf(listOf("20261227", 0)) + listOf(listOf("20261227", 1))
+        private val aParte = if (metroFinoAl == null) emptyMap() else mapOf(0 to metroFinoAl, 4 to metroFinoAl, 2 to (metroFinoAl.toInt() - 1).toString())
+        val partenze = tutte.map { p -> if (p[0] in aParte) listOf(p[0], (p[1] as Int) + 10 * (p[0] as Int + 1), p[2]) else p }
+        val servizi = giorni + aParte.flatMap { (schema, fine) -> giorni.filter { (it[0] as String) <= fine }.map { listOf(it[0], (it[1] as Int) + 10 * (schema + 1)) } }
         var letture = 0
 
         @Suppress("UNCHECKED_CAST")
@@ -63,7 +67,8 @@ class TragittiLocaliTest {
                     letture++
                     righe(schemi)
                 }
-                "GROUP BY s.giorno" in sql -> righe(servizi.groupBy { it[0] }.map { (g, s) -> listOf(g, s.sumOf { x -> partenze.filter { it[1] == x[1] }.sumOf { (it[2] as String).length } }) })
+                "GROUP BY p.servizio" in sql -> righe(partenze.map { p -> listOf(p[1], schemi.first { it[0] == p[0] }[1], (p[2] as String).length) })
+                "SELECT giorno, servizio" in sql -> righe(servizi)
                 "s.giorno = ?" in sql -> righe(servizi.filter { it[0] == argomenti[0] }.flatMap { s -> partenze.filter { it[1] == s[1] }.map { listOf(it[0], it[2]) } })
                 "FROM percorsi" in sql -> emptyList()
                 "FROM fermate WHERE lat BETWEEN" in sql -> {
@@ -284,6 +289,42 @@ class TragittiLocaliTest {
         assertEquals("mio", serve(bus, mio = BigliettoTimbrato("BIT", t0 - 30 * 60_000)))
         assertEquals("bit", serve(bus, mio = BigliettoTimbrato("BIT", t0 - 110 * 60_000)))
         assertNull(bigliettoPerTragitto(viaggio(piedi), { true }, null))
+        // un BIT gia' timbrato non fa entrare in metro due volte; quello da 24 ore si'
+        val dueMetro = viaggio(mezzo("Metro A", "SUBWAY", t0, 10), mezzo("64", "BUS", t0 + 15 * 60_000, 10), mezzo("Metro B", "SUBWAY", t0 + 30 * 60_000, 10))
+        assertEquals("due", serve(dueMetro))
+        assertEquals("due", serve(dueMetro, mio = BigliettoTimbrato("BIT", t0)))
+        assertEquals("mio", serve(dueMetro, mio = BigliettoTimbrato("24H", t0)))
+        // uscendo per una sosta si rientra: due corse, anche se la stazione e' la stessa
+        val inStazione = viaggio(mezzo("Metro A", "SUBWAY", t0, 15), piedi, mezzo("Metro B", "SUBWAY", t0 + 60 * 60_000, 10))
+        assertEquals("due", serve(inStazione.copy(sosta = SostaTragitto("Farmacia", t0 + 20 * 60_000, t0 + 50 * 60_000, 2))))
+        val treno = viaggio(mezzo("FL3", "REGIONAL_RAIL", t0, 20))
+        assertTrue("usato in treno" in bigliettoPerTragitto(treno, { true }, BigliettoTimbrato("BIT", t0 - 60_000))!!.testo)
+    }
+
+    /** I dati della metro finiscono prima di quelli dei bus (a Capodanno 2027): si va avanti con un giorno uguale. */
+    @Test
+    fun laMetroNonSparisceQuandoFinisconoISuoiDati() {
+        fun rete(giorno: Int) = reteDiServizio(Orario(CittaFinta(metroFinoAl = "20261223")), il(giorno, 10, 0))!!
+        fun partenze(giorno: Int, linea: String) = rete(giorno).let { r -> r.schemi.filter { it.linea.id == linea && it.direzione == 0 }.sumOf { s -> s.partenze.count { it in 0 until 86_400 } } }
+        val normale = partenze(22, "MEA")
+        assertTrue(normale > 200)
+        assertEquals(normale, partenze(24, "MEA"))
+        assertEquals("regolare", statoFerro(emptyList(), rete(24), il(24, 10, 0)).linee.first { it.lineaId == "MEA" }.codice)
+        // il bus provvisorio che finisce da solo invece non c'e' piu'
+        assertTrue(partenze(22, "20") > 0)
+        assertEquals(0, partenze(24, "20"))
+        // un orario di Roma senza le partenze: le ferrovie da sole non bastano
+        assertNull(reteDiServizio(Orario(CittaFinta(conPartenze = false), CittaFinta()), il(22, 10, 0)))
+    }
+
+    /** Una metro ferma non riporta a casa. */
+    @Test
+    fun leLineeFermeSiEvitano() {
+        val ferme = lineeFerme(listOf(notizia("Metro A, stop Battistini-Ottaviano", mapOf("MEA" to StatoServizio.INTERROTTA))), il(22, 10, 0))
+        assertEquals(listOf("Metro A"), ferme.map { it.nome })
+        val t = CercaLocale(rete(il(22, 12, 0)), ferme).tragitti(ovest, est, il(22, 10, 1), false)
+        assertTrue(t.isNotEmpty() && t.none { x -> x.mezzi.any { it.modo == "SUBWAY" } })
+        assertTrue(lineeFerme(null, il(22, 10, 0)).isEmpty())
     }
 
     @Test
@@ -308,7 +349,7 @@ class TragittiLocaliTest {
 
     @Test
     fun seNonCeLaReteESePiove() {
-        val meteo = leggiMeteo("""{"hourly":{"time":[${il(22, 10, 0) / 1000},${il(22, 11, 0) / 1000}],"precipitation":[0.0,1.4],"precipitation_probability":[10,80]}}""")
+        val meteo = leggiMeteo("""{"hourly":{"time":[${il(22, 11, 0) / 1000},${il(22, 12, 0) / 1000}],"precipitation":[0.0,1.4],"precipitation_probability":[10,80]}}""")
         assertFalse(pioveAlle(meteo, il(22, 10, 30)))
         assertTrue(pioveAlle(meteo, il(22, 11, 30)))
         assertFalse("oltre le previsioni non si sa", pioveAlle(meteo, il(22, 12, 30)))

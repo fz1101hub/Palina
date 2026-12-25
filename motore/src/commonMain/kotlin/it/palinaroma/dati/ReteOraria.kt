@@ -2,6 +2,7 @@ package it.palinaroma.dati
 
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.daysUntil
 import kotlinx.datetime.minus
 import kotlinx.datetime.number
 import kotlinx.datetime.plus
@@ -207,30 +208,89 @@ private fun numeri(testo: String): IntArray {
     return r
 }
 
-/** Le partenze di un giorno (schema -> minuti); [giorni]: quelli che l'orario ha. */
-private fun partenzeDelGiorno(base: BaseDati, giorni: Set<String>, giorno: LocalDate): Map<Int, List<IntArray>> {
-    fun leggi(g: LocalDate): List<Pair<Int, String>> = base.elenco(
-        "SELECT p.schema, p.minuti FROM servizi s JOIN partenze p ON p.servizio = s.servizio WHERE s.giorno = ?",
-        listOf(testoGiorno(g)),
-    ) { it.intero(0) to it.testo(1) }
-    // un giorno che l'orario non ha (e' vecchio, o e' troppo lontano): lo stesso giorno della settimana piu' vicino che c'e'
-    val scelto = if (testoGiorno(giorno) in giorni) giorno
-    else (1..12).firstNotNullOfOrNull { n ->
-        listOf(giorno.minus(DatePeriod(days = 7 * n)), giorno.plus(DatePeriod(days = 7 * n))).firstOrNull { testoGiorno(it) in giorni }
-    } ?: return emptyMap()
-    return leggi(scelto).groupBy({ it.first }, { numeri(it.second) })
-}
+/** I giorni che non somigliano agli altri: non si prendono a modello. */
+private val GIORNI_SPECIALI = setOf(12 to 24, 12 to 25, 12 to 31, 1 to 1, 5 to 1, 8 to 15)
+
+/** Per quanti giorni dopo la fine dei dati si va avanti con un giorno simile: poi l'orario e' troppo vecchio. */
+private const val OLTRE_LA_FINE = 84
+
+/** Quante linee devono finire lo stesso giorno perche' siano i dati di un'azienda a finire, non le linee. */
+private const val STESSA_FINE = 8
 
 /**
- * I giorni che l'orario copre davvero: ai bordi ci sono giorni con le corse di una
- * sola azienda, che non bastano (meno di un quinto delle partenze di un giorno normale; a Natale sono un terzo).
+ * In che giorni c'e' ogni linea. Roma Mobilita' pubblica ogni azienda per conto suo: a
+ * fine dicembre 2026 la metro A arriva al 31, i bus di ATAC al 27 gennaio. Per una linea
+ * i cui dati sono finiti si va avanti con l'ultimo giorno dello stesso tipo (un sabato, un
+ * festivo...); una linea provvisoria che finisce da sola invece non c'e' piu'.
  */
-private fun giorniConOrario(base: BaseDati): Set<String> {
-    val quante = base.elenco(
-        "SELECT s.giorno, SUM(LENGTH(p.minuti)) FROM servizi s JOIN partenze p ON p.servizio = s.servizio GROUP BY s.giorno", emptyList(),
-    ) { it.testo(0) to it.intero(1) }
-    val massimo = quante.maxOfOrNull { it.second } ?: return emptySet()
-    return quante.filter { it.second * 5 >= massimo }.map { it.first }.toSet()
+private class GiorniDelleLinee(private val base: BaseDati, private val lineaDi: Map<Int, String>, linee: (String) -> Linea?) {
+    /** linea -> i giorni ("20261225") in cui ha partenze. */
+    private val giorniDi = HashMap<String, HashSet<String>>()
+    private val date = HashMap<String, LocalDate>()
+    private val ultimi: Map<String, String>
+    private val primoCoperto: String
+    private val continua: Set<String>
+
+    init {
+        val perServizio = HashMap<Int, ArrayList<Pair<String, Int>>>()
+        base.elenco("SELECT p.servizio, c.linea, SUM(LENGTH(p.minuti)) FROM partenze p JOIN schemi c ON c.id = p.schema GROUP BY p.servizio, c.linea", emptyList()) {
+            Triple(it.intero(0), it.testo(1), it.intero(2))
+        }.forEach { (servizio, linea, quante) -> perServizio.getOrPut(servizio) { ArrayList() }.add(linea to quante) }
+        val pesi = HashMap<String, Int>()
+        base.elenco("SELECT giorno, servizio FROM servizi", emptyList()) { it.testo(0) to it.intero(1) }.forEach { (giorno, servizio) ->
+            for ((linea, quante) in perServizio[servizio].orEmpty()) {
+                giorniDi.getOrPut(linea) { HashSet() }.add(giorno)
+                pesi[giorno] = (pesi[giorno] ?: 0) + quante
+            }
+        }
+        for (g in pesi.keys) if (g.length == 8) date[g] = LocalDate(g.substring(0, 4).toInt(), g.substring(4, 6).toInt(), g.substring(6, 8).toInt())
+        // ai bordi ci sono giorni con le corse di una sola azienda, che non bastano (meno di un quinto
+        // delle partenze di un giorno normale; a Natale sono un terzo)
+        val massimo = pesi.values.maxOrNull() ?: 0
+        val coperti = pesi.filterValues { it * 5 >= massimo }.keys
+        primoCoperto = coperti.minOrNull().orEmpty()
+        val ultimoCoperto = coperti.maxOrNull().orEmpty()
+        ultimi = giorniDi.mapValues { (_, g) -> g.max() }
+        val insieme = ultimi.values.groupingBy { it }.eachCount()
+        continua = ultimi.filter { (linea, ultimo) ->
+            // metro e ferrovie non spariscono da un giorno all'altro
+            ultimo >= ultimoCoperto || insieme.getValue(ultimo) >= STESSA_FINE || linee(linea)?.tipo in 1..2
+        }.keys
+    }
+
+    /** Il giorno da leggere per [linea] nel giorno [giorno]: quello, uno simile, o nessuno. */
+    private fun modello(linea: String, giorno: LocalDate): LocalDate? {
+        val g = testoGiorno(giorno)
+        val suoi = giorniDi.getValue(linea)
+        if (g in suoi) return giorno
+        val dopo = g > ultimi.getValue(linea)
+        val prima = g < primoCoperto && g < suoi.min()
+        if (!(dopo && linea in continua) && !prima) return null
+        val tipo = tipoGiorno(giorno)
+        fun lontano(d: LocalDate) = if (d > giorno) giorno.daysUntil(d) else d.daysUntil(giorno)
+        val possibili = suoi.mapNotNull { date[it] }.filter { lontano(it) <= OLTRE_LA_FINE }
+        val normali = possibili.filter { (it.month.number to it.day) !in GIORNI_SPECIALI }
+        val simili = normali.filter { tipoGiorno(it) == tipo }
+        // il venerdi' la metro chiude piu' tardi: prima lo stesso giorno della settimana
+        val stesso = if (tipo == "F") simili.filter { it.dayOfWeek == giorno.dayOfWeek } else simili
+        return listOf(stesso, simili, normali.filter { it.dayOfWeek == giorno.dayOfWeek }, normali, possibili).firstOrNull { it.isNotEmpty() }?.minByOrNull { lontano(it) }
+    }
+
+    /** Le partenze di un giorno: schema -> minuti dalla mezzanotte, un elenco per servizio. */
+    fun partenze(giorno: LocalDate): Map<Int, List<IntArray>> {
+        val daLeggere = HashMap<LocalDate, HashSet<String>>()
+        for (linea in giorniDi.keys) modello(linea, giorno)?.let { daLeggere.getOrPut(it) { HashSet() }.add(linea) }
+        val trovate = HashMap<Int, ArrayList<IntArray>>()
+        for ((g, linee) in daLeggere) {
+            base.elenco(
+                "SELECT p.schema, p.minuti FROM servizi s JOIN partenze p ON p.servizio = s.servizio WHERE s.giorno = ?",
+                listOf(testoGiorno(g)),
+            ) { it.intero(0) to it.testo(1) }.forEach { (schema, minuti) ->
+                if (lineaDi[schema] in linee) trovate.getOrPut(schema) { ArrayList() }.add(numeri(minuti))
+            }
+        }
+        return trovate
+    }
 }
 
 /** Dopo quante ore della mattina dopo non serve guardare: chi cerca la notte trova il primo mezzo. */
@@ -241,8 +301,9 @@ private const val SERA_PRIMA = 1440 - 150
 
 /**
  * L'orario del [giorno] dalle [basi] (Roma e ferrovie Cotral), con le corse di ieri
- * ancora in giro dopo mezzanotte e quelle della mattina dopo. Null se nessuna base
- * ha le partenze programmate.
+ * ancora in giro dopo mezzanotte e quelle della mattina dopo. Null se la prima base
+ * (Roma) non ha le partenze programmate, o sono di mesi fa: le ferrovie da sole
+ * farebbero attraversare la citta' a piedi.
  */
 fun leggiReteOraria(basi: List<BaseDati>, linee: (String) -> Linea?, giorno: LocalDate): ReteOraria? {
     val inizio = inizioServizio(giorno)
@@ -253,18 +314,21 @@ fun leggiReteOraria(basi: List<BaseDati>, linee: (String) -> Linea?, giorno: Loc
     val fermate = ArrayList<Fermata>()
     val indice = HashMap<String, Int>()
     val schemi = ArrayList<SchemaLinea>()
-    for (base in basi) {
-        // un database senza queste tabelle (scaricato da una versione vecchia) si salta
+    for ((quale, base) in basi.withIndex()) {
+        // un database scaricato da una versione vecchia non ha queste tabelle
         val letti = runCatching {
             val grezzi = base.elenco("SELECT id, linea, direzione, capolinea, fermate, secondi, durate FROM schemi", emptyList()) {
                 GrezzoSchema(it.intero(0), it.testo(1), it.intero(2), it.testo(3), it.testo(4), it.testo(5), it.testo(6))
             }
-            val giorni = giorniConOrario(base)
-            grezzi to listOf(ieri, giorno, domani).map { partenzeDelGiorno(base, giorni, it) }
-        }.getOrNull() ?: continue
+            val giorni = GiorniDelleLinee(base, grezzi.associate { it.id to it.linea }, linee)
+            grezzi to listOf(ieri, giorno, domani).map { giorni.partenze(it) }
+        }.getOrNull()
+        if (letti == null || letti.second[1].isEmpty()) {
+            if (quale == 0) return null
+            continue
+        }
         val (grezzi, giornate) = letti
         val (diIeri, diOggi, diDomani) = giornate
-        if (grezzi.isEmpty() || diOggi.isEmpty()) continue
         val posti = HashMap<String, Fermata>()
         base.elenco("SELECT id, codice, nome, lat, lon FROM fermate WHERE id NOT LIKE 'C:%' AND id NOT LIKE 'T:%'", emptyList()) { c ->
             Fermata(c.testo(0), c.testo(1), c.testo(2), c.decimale(3), c.decimale(4))

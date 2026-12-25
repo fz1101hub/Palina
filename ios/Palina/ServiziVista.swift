@@ -173,6 +173,7 @@ struct CartaAppuntamento: View {
             Text(appuntamento.titolo).font(.body.bold()).lineLimit(2).foregroundStyle(Color.primary)
             Text(appuntamento.esci).font(.subheadline.bold()).foregroundStyle(Tavolozza.accento)
             Text(appuntamento.viaggio).font(.footnote).foregroundStyle(Color.secondary)
+            if !appuntamento.dove.isEmpty { Text(appuntamento.dove).font(.footnote).foregroundStyle(Color.secondary).lineLimit(1) }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(appuntamento.perVoce)

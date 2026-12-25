@@ -258,6 +258,9 @@ class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
         return leggiReteOraria(basi, { linee[it] }, giorno).also { orariaPronta = giorno to it }
     }
 
+    /** L'orario di Roma ha le partenze programmate? Uno scaricato da una versione vecchia dell'app no. */
+    val conPartenze: Boolean by lazy { runCatching { db.elenco("SELECT id FROM schemi LIMIT 1", emptyList()) { it.intero(0) }.isNotEmpty() }.getOrDefault(false) }
+
     private val unaRete = Mutex()
 
     /** Come [reteOraria], fuori dal thread dell'interfaccia e una lettura sola anche se la chiedono in due (la Home e le sveglie). */

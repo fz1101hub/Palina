@@ -40,8 +40,8 @@ data class StatoLineaFerro(
      * chiusa; all'ora in cui riapre lo stato non si sa finche' non si rileggono gli avvisi.
      */
     fun alle(ms: Long): StatoLineaFerro = when {
-        codice in listOf("regolare", "avviso", "stazione") && chiude > 0 && ms > chiude + ULTIMA_CORSA_MS -> copy(codice = "chiusa", perVoce = nome + ". " + tx("Chiusa adesso") + ".")
-        codice == "chiusa" && riapre != null && riapre in 1..ms -> copy(codice = "ignoto", perVoce = nome + ". " + tx("Non si sa") + ".")
+        codice in listOf("regolare", "avviso", "stazione") && chiude > 0 && ms > chiude + ULTIMA_CORSA_MS -> copy(codice = "chiusa", stato = tx("Chiusa adesso"), perVoce = nome + ". " + tx("Chiusa adesso") + ".")
+        codice == "chiusa" && riapre != null && riapre in 1..ms -> copy(codice = "ignoto", stato = tx("Non si sa"), perVoce = nome + ". " + tx("Non si sa") + ".")
         else -> this
     }
 
@@ -100,6 +100,8 @@ private val LINEE_STATO = listOf(
 /** Se la prossima partenza dai capolinea manca piu' di cosi', il servizio e' fermo (la notte, Natale dopo pranzo). */
 private const val PAUSA_CHIUSA_S = 50 * 60
 
+private const val TRA_DUE_TRENI_S = 10 * 60
+
 /**
  * Il servizio programmato di una linea: [aperta], le [ultime] corse sono in giro ma non ne partono
  * altre, quando [riapre] (0: non si sa) e quando parte l'ultima corsa prima della chiusura ([chiude], anche appena passata; 0 da chiusa).
@@ -111,7 +113,8 @@ fun servizioProgrammato(rete: ReteOraria, lineaId: String, adessoMs: Long): Serv
     val schemi = rete.schemi.filter { it.linea.id == lineaId }
     if (schemi.isEmpty()) return null
     val adesso = rete.secondi(adessoMs)
-    val inGiro = schemi.any { s -> s.partenze.any { it <= adesso && s.passaggio(it, s.fermate.size - 1) >= adesso } }
+    // tra un treno e l'altro di una ferrovia possono passare minuti senza nessuno in viaggio: non e' chiusa
+    val inGiro = schemi.any { s -> s.partenze.any { it <= adesso && s.passaggio(it, s.fermate.size - 1) >= adesso - TRA_DUE_TRENI_S } }
     val prossima = schemi.mapNotNull { s -> s.partenze.firstOrNull { it > adesso } }.minOrNull()
     val riparte = prossima != null && prossima - adesso < if (inGiro) PAUSA_CHIUSA_S else 15 * 60
     // le partenze di fila, fino alla prima pausa lunga
@@ -126,10 +129,21 @@ fun servizioProgrammato(rete: ReteOraria, lineaId: String, adessoMs: Long): Serv
     return ServizioProgrammato(inGiro || riparte, inGiro && !riparte, prossima?.let { rete.istante(it) } ?: 0L, if (riparte || inGiro) rete.istante(ultima) else 0L)
 }
 
-fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Long): StatoFerro {
+/** Le notizie che valgono in questo momento. */
+private fun valideAdesso(notizie: List<NotiziaMobilita>?, adessoMs: Long): List<NotiziaMobilita> {
     val oggi = giornoARoma(adessoMs).toString()
-    val adesso = adessoMs / 1000
-    val valide = ancoraValide(notizie.orEmpty()).filter { n -> !n.annunciata(oggi) && n.comeAvviso()?.attivo(adesso) == true }
+    return ancoraValide(notizie.orEmpty()).filter { n -> !n.annunciata(oggi) && n.comeAvviso()?.attivo(adessoMs / 1000) == true }
+}
+
+/** Metro e ferrovie interrotte adesso, come linee da evitare. */
+fun lineeFerme(notizie: List<NotiziaMobilita>?, adessoMs: Long): List<LineaEvitata> {
+    val valide = valideAdesso(notizie, adessoMs)
+    return LINEE_STATO.filter { (id, _, _) -> valide.any { it.stati[id] == StatoServizio.INTERROTTA } }
+        .map { (id, _, colore) -> LineaEvitata(nomeLineaPerTe(id, null), if (id in LineeFerro.METRO) "SUBWAY" else "REGIONAL_RAIL", colore, adessoMs) }
+}
+
+fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Long): StatoFerro {
+    val valide = valideAdesso(notizie, adessoMs)
     val linee = LINEE_STATO.map { (id, sigla, colore) ->
         val nome = nomeLineaPerTe(id, null)
         val sue = valide.filter { (it.stati[id] ?: StatoServizio.REGOLARE) != StatoServizio.REGOLARE }

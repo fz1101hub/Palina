@@ -382,6 +382,7 @@ fun CartaAppuntamento(a: PartenzaAppuntamento, modifier: Modifier = Modifier, ap
             Text(a.titolo, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(a.esci, color = Accento, fontWeight = FontWeight.Bold)
             Text(a.viaggio, style = MaterialTheme.typography.bodySmall, color = Secondario)
+            if (a.dove.isNotEmpty()) Text(a.dove, style = MaterialTheme.typography.bodySmall, color = Secondario, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

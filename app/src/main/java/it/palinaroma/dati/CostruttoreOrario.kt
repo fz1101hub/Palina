@@ -226,9 +226,11 @@ class CostruttoreOrario(
                 val da = giornoGtfs(r.campo(iDa)) ?: continue
                 val a = giornoGtfs(r.campo(iA)) ?: continue
                 val attivi = iSettimana.map { r.campo(it) == "1" }
-                var g = da
-                // al massimo quattro mesi: l'orario si aggiorna molto prima
-                while (!g.isAfter(a) && g.isBefore(da.plusDays(GIORNI_CALENDARIO))) {
+                // un servizio cominciato da mesi si legge da adesso, e al massimo per quattro mesi:
+                // l'orario si aggiorna molto prima
+                val inizio = maxOf(da, minOf(a, java.time.LocalDate.now()).minusDays(7))
+                var g = inizio
+                while (!g.isAfter(a) && g.isBefore(inizio.plusDays(GIORNI_CALENDARIO))) {
                     if (attivi[g.dayOfWeek.value - 1]) giorni.getOrPut(servizio) { HashSet() }.add(testoGiorno(g))
                     g = g.plusDays(1)
                 }

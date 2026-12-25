@@ -2,6 +2,7 @@ package it.palinaroma.dati
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /*
  * "L'ultimo mezzo per casa" (Impostazioni, spento finche' non lo si accende): la sera
@@ -98,6 +99,15 @@ private const val TROPPO_LUNGO = 150 * 60
 /** Dopo otto ore l'ultima posizione non dice piu' dove si e' la sera. */
 private const val POSIZIONE_BUONA_MS = 8 * 3600_000L
 
+/** All'ora della notifica puo' essere piu' vecchia (la notifica lo dice): il sabato l'ultima metro e' all'1:30, e l'app si e' aperta il pomeriggio. */
+private const val POSIZIONE_ALLA_NOTIFICA_MS = 11 * 3600_000L
+
+/** Perdere una coincidenza dell'ultimo giro vuol dire restare fuori: tre minuti in piu' a ogni cambio. */
+private const val AGIO_CAMBI = 180
+
+/** Una metro ferma adesso conta se la notifica e' tra poco: tra qualche ora puo' avere ripreso. */
+private const val PRESTO_MS = 3 * 3600_000L
+
 /** La sera comincia alle 18: prima e' presto per dire "l'ultimo". */
 private const val INIZIO_SERA = 18
 
@@ -112,16 +122,24 @@ suspend fun ultimoMezzo(orario: Orario, da: Luogo, casa: Luogo, adessoMs: Long, 
     val giorno = giornoDiServizio(adessoMs)
     val rete = orario.caricaReteOraria(giorno) ?: return@withContext null
     // si cerca senza i notturni, non tra i risultati: se no il notturno che arriva un minuto prima nasconde la metro
-    val diGiorno = CercaLocale(rete, evitate, senzaNotturni = true)
+    val diGiorno = CercaLocale(rete, evitate, senzaNotturni = true, agio = AGIO_CAMBI)
+    val tutti = CercaLocale(rete, evitate, agio = AGIO_CAMBI)
     val sera = secondiARoma(giorno, INIZIO_SERA, 30) * 1000
     val fine = secondiARoma(giorno, 3, 0, giorniDopo = 1) * 1000
     val normale = diGiorno.tragitti(da, casa, sera, false, quanti = 4).minOfOrNull { it.durata }
         ?: return@withContext null
-    val limite = normale * 7 / 5 + 8 * 60
-    val ultimo = diGiorno.ultimo(da, casa, maxOf(adessoMs, sera), fine, limite)
-        ?: return@withContext null
-    val dopo = CercaLocale(rete, evitate).tragitti(da, casa, ultimo.partenza + 2 * 60_000L, false, quanti = 3).filter { it.partenza > ultimo.partenza }.minByOrNull { it.arrivo }
-    ultimo to dopo
+    var limite = normale * 7 / 5 + 8 * 60
+    var primo: Pair<Tragitto, Tragitto?>? = null
+    repeat(3) {
+        val ultimo = diGiorno.ultimo(da, casa, maxOf(adessoMs, sera), fine, limite) ?: return@withContext primo
+        val dopo = tutti.tragitti(da, casa, ultimo.partenza + 2 * 60_000L, false, quanti = 3).filter { it.partenza > ultimo.partenza }.minByOrNull { it.arrivo }
+        // il notturno subito dopo ci mette meno: l'ultimo che conta e' uno prima, che non perde contro il notturno
+        val vale = dopo == null || dopo.mezzi.none { eNotturno(it) } || dopo.durata + 5 * 60 >= ultimo.durata || dopo.partenza - ultimo.partenza > 60 * 60_000L
+        if (vale) return@withContext ultimo to dopo
+        if (primo == null) primo = ultimo to dopo
+        limite = dopo!!.durata + 5 * 60
+    }
+    primo
 }
 
 /** "nMA", "n70 → n913": i mezzi in ordine. */
@@ -139,6 +157,15 @@ fun testoUltimoMezzo(ultimo: Tragitto, dopo: Tragitto?): String {
     return "$base $poi"
 }
 
+/** Le notizie di Roma Mobilita', senza aspettarle troppo; senza rete vale l'orario. */
+private suspend fun notizieSeCiSono(): List<NotiziaMobilita>? = try {
+    withTimeoutOrNull(4_000) { Infomobilita.inCorso() }
+} catch (e: CancellationException) {
+    throw e
+} catch (_: Throwable) {
+    null
+}
+
 /**
  * La notifica di stasera, o null se non serve (spento, senza posizione, gia' a casa, troppo tardi).
  * [posizioneMs]: quando Palina ha saputo dov'eri; una posizione di ieri non vale.
@@ -154,7 +181,12 @@ suspend fun avvisoUltimoMezzo(orario: Orario?, scelta: SceltaUltimoMezzo, posizi
     if (ora in 3..14 && !presto) return null
     val da = Luogo(tx("La mia posizione"), "", posizione.lat, posizione.lon, TipoLuogo.POSIZIONE)
     val (ultimo, dopo) = try {
-        ultimoMezzo(orario, da, casa, adessoMs, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs))
+        val evitate = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs)
+        val trovato = ultimoMezzo(orario, da, casa, adessoMs, evitate)
+        // la metro ferma adesso non riporta a casa: se e' ora di dirlo si guarda senza
+        val ferme = if (trovato == null || trovato.first.partenza - scelta.anticipo * 60_000L - adessoMs > PRESTO_MS) emptyList()
+        else lineeFerme(notizieSeCiSono(), adessoMs).filter { f -> trovato.first.mezzi.any { lineaDelTratto(it).chiave == f.chiave } }
+        if (ferme.isEmpty()) trovato else ultimoMezzo(orario, da, casa, adessoMs, evitate + ferme)
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {
@@ -165,7 +197,7 @@ suspend fun avvisoUltimoMezzo(orario: Orario?, scelta: SceltaUltimoMezzo, posizi
     // l'app chiusa puo' svegliarsi tardi: finche' si fa in tempo a uscire si dice subito
     if (ultimo.partenza < adessoMs) return null
     // all'ora della notifica la posizione sarebbe di mezza giornata prima: meglio niente
-    if (maxOf(quando, adessoMs) - posizioneMs > POSIZIONE_BUONA_MS) return null
+    if (maxOf(quando, adessoMs) - posizioneMs > POSIZIONE_ALLA_NOTIFICA_MS) return null
     val nome = casa.nome.substringBefore(",").trim().take(28)
     // con l'app chiusa la posizione puo' essere di qualche ora fa: lo si dice
     val daDove = if (maxOf(quando, adessoMs) - posizioneMs > 60 * 60_000L) " " + tx("Calcolato da dove eri alle {0}.", oraARoma(posizioneMs)) else ""

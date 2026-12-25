@@ -263,7 +263,8 @@ class MotoreTragitti(private var orario: Orario) {
                 emptyMap()
             }
             condivisione = condivisione + vicini
-            val trovate = try {
+            // calcolati nel telefono: Transitous non risponde, e l'orario lo si e' gia' letto
+            val trovate = if (r.senzaRete) emptyMap() else try {
                 ultimeCorseTragitti(r.tragitti)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
