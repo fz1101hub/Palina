@@ -1,28 +1,52 @@
 name: Sonda dei dati
 
-# Prove sui dati delle fonti, lanciate a mano o dal ramo di sviluppo: niente
-# compilazione, solo cosa rispondono le fonti (per decidere cosa si puo' fare).
+# Prove sui dati delle fonti, lanciate a mano: prepara l'orario con il codice di questo
+# ramo e lo mette nella release di prova, per provare i tragitti senza rete prima di pubblicare.
 on:
   workflow_dispatch:
-  push:
-    branches: [ios]
-    paths:
-      - ".github/workflows/sonda.yml"
-      - "strumenti/sonda.py"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
-          sparse-checkout: strumenti
-      - name: Prova le fonti
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Orario
         run: |
-          python3 -m venv /tmp/venv
-          /tmp/venv/bin/pip install -q gtfs-realtime-bindings==3.0.0
-          /tmp/venv/bin/python strumenti/sonda.py
+          set -eo pipefail
+          mkdir -p /tmp/o /tmp/assets
+          A="PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"
+          curl -fsSL --retry 2 --max-time 600 -A "$A" -o /tmp/o/gtfs.zip https://romamobilita.it/sites/default/files/rome_static_gtfs.zip
+          curl -fsSL --retry 2 --max-time 600 -A "$A" -o /tmp/o/ferro.zip http://travel.mob.cotralspa.it:7777/GTFS/GTFS_FERRO.zip
+          time ORARIO_GTFS=/tmp/o/gtfs.zip ORARIO_SQL=/tmp/o/orario.sql \
+            ./gradlew --no-daemon --console=plain :app:testDebugUnitTest --tests it.palinaroma.dati.GeneraOrarioIncluso --rerun 2>&1 | tail -15
+          python3 strumenti/crea_orario.py /tmp/o/orario.sql /tmp/assets
+          RETI_FERRO=/tmp/o/ferro.zip RETI_SQL=/tmp/o/reti.sql \
+            ./gradlew --no-daemon --console=plain :app:testDebugUnitTest --tests it.palinaroma.dati.GeneraRetiIncluse --rerun 2>&1 | tail -5
+          python3 strumenti/crea_reti.py /tmp/o/reti.sql /tmp/assets
+          ls -la /tmp/assets
+          python3 - <<'FINE'
+          import sqlite3, zlib
+          for f in ("orario.db", "reti.db"):
+              p = "/tmp/assets/" + f
+              c = sqlite3.connect(p)
+              for t in ("schemi", "partenze", "servizi"):
+                  print(f, t, c.execute(f"select count(*) from {t}").fetchone()[0])
+              print(f, "minuti:", c.execute("select sum(length(minuti)) from partenze").fetchone(), "schemi:", c.execute("select sum(length(fermate)+length(secondi)+length(durate)) from schemi").fetchone())
+              z = zlib.compressobj(9, zlib.DEFLATED, -15)
+              dati = z.compress(open(p, "rb").read()) + z.flush()
+              open("/tmp/assets/prova-" + f + ".deflate", "wb").write(dati)
+              print(f, "compresso", len(dati))
+          FINE
+      - name: Nella release di prova
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload ios-prova /tmp/assets/prova-orario.db.deflate /tmp/assets/prova-reti.db.deflate --clobber
