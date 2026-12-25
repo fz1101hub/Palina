@@ -46,10 +46,17 @@ object StatoWeb {
     /** Senza gradini: salvato nel browser come sulle app, impostato all'avvio. */
     fun leggiOpzioni() {
         OpzioniTragitti.senzaGradini = runCatching { localStorage.getItem("tragitti_senza_gradini") == "si" }.getOrDefault(false)
+        OpzioniTragitti.conPioggia = runCatching { localStorage.getItem("tragitti_pioggia") != "no" }.getOrDefault(true)
         OpzioniTragitti.lineeEvitate = lineeEvitateAttive(
             CodificaLineeEvitate.leggi(runCatching { localStorage.getItem("tragitti_linee_evitate") }.getOrNull()),
             adessoMs(),
         )
+    }
+
+    /** Con la pioggia prima i tragitti con meno strada a piedi (acceso finche' non lo si spegne). */
+    fun impostaPioggia(si: Boolean) {
+        OpzioniTragitti.conPioggia = si
+        runCatching { if (si) localStorage.removeItem("tragitti_pioggia") else localStorage.setItem("tragitti_pioggia", "no") }
     }
 
     /** "Evita una linea" (o "Usa di nuovo"): 24 ore, salvato nel browser. */

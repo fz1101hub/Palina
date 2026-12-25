@@ -65,10 +65,11 @@ struct PalinaApp: App {
                     tragitti.prepara(orario: orario)
                     seguito.prepara(orario: orario)
                     Servizi.condivisi.prepara(orario: orario)
+                    if primo, let fermata = Prova.tragittoVerso { tragitti.versoFermata(fermata) }
+                    // dopo: "Come arrivare" toglie la sosta di prima
                     if primo, Prova.sosta {
                         tragitti.impostaSosta(Luogo(nome: "Piazza Navona", dettaglio: "Roma", lat: 41.8992, lon: 12.4731, tipo: .luogo), minuti: 10)
                     }
-                    if primo, let fermata = Prova.tragittoVerso { tragitti.versoFermata(fermata) }
                     // prove: -provaSalvato YES salva il tragitto da piazza Venezia a Termini
                     if primo, Prova.salvato, let t = tragitti.stato, let da = t.da, let a = t.a { salvati.salva(da: da, a: a, nome: "") }
                     // i widget e le scorciatoie dell'icona
@@ -78,8 +79,9 @@ struct PalinaApp: App {
                     // promemoria ricorrenti (si riprogrammano a ogni apertura) e avvisi di servizio
                     promemorie.prepara(orario: orario, preferiti: preferiti, salvati: salvati)
                     await promemorie.programma()
-                    await Servizi.condivisi.aggiorna()
+                    await Servizi.condivisi.programma()
                     await AvvisiLinee.controlla(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie)
+                    await Servizi.condivisi.leggiCalendario()
                 }
                 .onChange(of: preferiti.fermate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
                 .onChange(of: preferiti.fissate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
@@ -87,7 +89,17 @@ struct PalinaApp: App {
                     // l'ultimo mezzo per casa e gli appuntamenti da dove sei adesso
                     if nuova != .inactive, archivio.orario != nil {
                         if let qui = posizione.recente { PosizioneRicordata.salva(qui.lat, qui.lon, qui.rilevata) }
-                        Task { await Servizi.condivisi.aggiorna() }
+                        if nuova == .background {
+                            Servizi.condivisi.aggiornaUscendo()
+                        } else {
+                            // la prima posizione nuova rifa' i conti: quella di prima puo' essere di stamattina
+                            Servizi.condivisi.tornata()
+                            posizione.rinnova()
+                            Task {
+                                await Servizi.condivisi.aggiornaStatoMetroSeVecchio()
+                                await Servizi.condivisi.aggiorna()
+                            }
+                        }
                     }
                     if nuova == .background {
                         DatiWidgetIphone.condiviso.chiedi(forza: false)

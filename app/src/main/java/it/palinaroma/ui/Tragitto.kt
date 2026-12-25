@@ -48,6 +48,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import it.palinaroma.dati.TestiLineeEvitate
+import it.palinaroma.dati.etaMs
 import it.palinaroma.dati.lineeDaEvitare
 import it.palinaroma.dati.fermateDaEvitare
 import it.palinaroma.dati.Interruzione
@@ -139,6 +140,7 @@ import it.palinaroma.dati.distanzaMetri
 import it.palinaroma.dati.inRiga
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.posizioneAttuale
+import it.palinaroma.dati.precisione
 import it.palinaroma.dati.ultimaPosizioneNota
 import it.palinaroma.dati.testoDurata
 import it.palinaroma.dati.testoMetri
@@ -201,9 +203,20 @@ object StatoTragitto {
     private var richiesta: Richiesta? = null
     private var chiaveUltima: String? = null
 
+    /** "Come arrivare" da una fermata: la sosta e l'ora della ricerca di prima non c'entrano. */
     fun verso(luogo: Luogo) {
         a = luogo
         if (da == null) da = Luogo.posizione()
+        sosta = null
+        quando = Quando.Adesso
+    }
+
+    /** Un tragitto salvato, il suo ritorno, un piano B: da capo, adesso. */
+    fun nuovo(partenza: Luogo, arrivo: Luogo) {
+        da = partenza
+        a = arrivo
+        sosta = null
+        quando = Quando.Adesso
     }
 
     /** Dall'ultimo mezzo per casa o da un appuntamento: da qui fin li', per l'ora detta. */
@@ -1092,8 +1105,9 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
                                 dettaglio = TestiUltimoMezzo.SONO_QUI_NOTA,
                             ) {
                                 ambito.launch {
-                                    val p = posizioneAttuale(context)?.let { Punto(it.latitude, it.longitude) } ?: Archivio.posizioneRicordata()
-                                    if (p != null) scegli(casaQui(p.lat, p.lon)) else errore = tx("Posizione non disponibile: attiva la localizzazione e riprova.")
+                                    // la casa resta per sempre: solo una posizione di adesso e precisa, mai quella di prima
+                                    val p = posizioneAttuale(context)?.takeIf { it.etaMs() < 2 * 60_000L && it.precisione() <= 150f }
+                                    if (p != null) scegli(casaQui(p.latitude, p.longitude)) else errore = tx("Posizione non disponibile: attiva la localizzazione e riprova.")
                                 }
                             }
                         }

@@ -1,5 +1,8 @@
 package it.palinaroma.dati
 
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
 import kotlin.math.cos
 
@@ -253,6 +256,13 @@ class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
     fun reteOraria(giorno: LocalDate): ReteOraria? {
         orariaPronta?.let { (g, r) -> if (g == giorno) return r }
         return leggiReteOraria(basi, { linee[it] }, giorno).also { orariaPronta = giorno to it }
+    }
+
+    private val unaRete = Mutex()
+
+    /** Come [reteOraria], fuori dal thread dell'interfaccia e una lettura sola anche se la chiedono in due (la Home e le sveglie). */
+    suspend fun caricaReteOraria(giorno: LocalDate): ReteOraria? = unaRete.withLock {
+        withContext(dispatcherDati) { runCatching { reteOraria(giorno) }.getOrNull() }
     }
 
     fun chiudi() {

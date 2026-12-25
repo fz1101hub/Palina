@@ -207,10 +207,7 @@ private fun Navigazione() {
                 tornaAllaHome()
                 if (piano != null) {
                     Archivio.applicaPianoB(piano.evitate)
-                    Archivio.salvati.value.firstOrNull { it.id == piano.tragittoId }?.let {
-                        StatoTragitto.da = it.partenza
-                        StatoTragitto.a = it.arrivo
-                    }
+                    Archivio.salvati.value.firstOrNull { it.id == piano.tragittoId }?.let { StatoTragitto.nuovo(it.partenza, it.arrivo) }
                 }
                 apriTragitto()
             }
@@ -227,10 +224,7 @@ private fun Navigazione() {
             cosa.startsWith("tragitto:") -> {
                 val salvato = Archivio.salvati.value.firstOrNull { it.id == cosa.removePrefix("tragitto:") }
                 tornaAllaHome()
-                if (salvato != null) {
-                    StatoTragitto.da = salvato.partenza
-                    StatoTragitto.a = salvato.arrivo
-                }
+                if (salvato != null) StatoTragitto.nuovo(salvato.partenza, salvato.arrivo)
                 apriTragitto()
             }
             cosa.startsWith("fermata:") -> {

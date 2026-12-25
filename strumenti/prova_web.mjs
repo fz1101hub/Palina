@@ -135,6 +135,10 @@ async function prova(tema) {
   await pagina.goto(indirizzo + "#/impostazioni");
   await pagina.waitForSelector("select.seleziona", { timeout: 30000 });
   await pagina.screenshot({ path: `${cartella}/impostazioni-${tema}.png`, fullPage: true });
+  if (!(await pagina.isChecked("#pioggia"))) {
+    fallita = true;
+    registro.push(`[${tema}] impostazioni: «Se piove, meno strada a piedi» dovrebbe essere acceso`);
+  }
   await pagina.selectOption("select.seleziona", "en");
   await pagina.waitForSelector(".sezione h2", { timeout: 60000 });
   await pagina.goto(indirizzo + "#/impostazioni");

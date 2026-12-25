@@ -168,6 +168,8 @@ class ProvaSchermate {
             60_000,
             "il conteggio delle vetture",
             By.textContains("GPS in questa direzione"),
+            // la mattina di Natale non gira ancora niente, e il flusso e' vuoto
+            By.textContains("ora non pubblica le posizioni"),
         )
         attendi(4_000) // la mappa carica le immagini
         schermata("05-linea")
@@ -751,6 +753,8 @@ class ProvaSchermate {
             tocca(By.res("biglietto"))
             tocca(By.text("Togli il biglietto"))
             aspetta(By.res("timbra"), 10_000, "di nuovo «Ho timbrato»")
+            attendi(2_000)
+            assertFalse("l'avviso e' rimasto senza biglietto", centro.activeNotifications.any { it.notification.extras.getCharSequence("android.title").toString() == "Il biglietto sta per scadere" })
 
             tocca(By.res("mese"))
             aspetta(By.res("schermo-mese"), 10_000, "«Il tuo mese»")

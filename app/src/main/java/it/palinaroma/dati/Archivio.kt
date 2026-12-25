@@ -212,8 +212,8 @@ object Archivio {
         )
         OpzioniTragitti.lineeEvitate = _lineeEvitate.value
         _promemoriaQui.value = impostazioni.getBoolean("promemoria_qui", true)
-        _ultimoMezzo.value = CodificaUltimoMezzo.leggi(impostazioni.getString("ultimo_mezzo", null))
-        _biglietto.value = CodificaBiglietto.leggi(impostazioni.getString("biglietto", null))
+        _ultimoMezzo.value = CodificaUltimoMezzo.leggi(memoriaQui.getString("ultimo_mezzo", null))
+        _biglietto.value = CodificaBiglietto.leggi(memoriaQui.getString("biglietto", null))
         _conPioggia.value = impostazioni.getBoolean("tragitti_pioggia", true)
         OpzioniTragitti.conPioggia = _conPioggia.value
         _conCalendario.value = impostazioni.getBoolean("calendario", false)
@@ -541,7 +541,8 @@ object Archivio {
 
     fun impostaUltimoMezzo(scelta: SceltaUltimoMezzo) {
         _ultimoMezzo.value = scelta
-        impostazioni.edit().putString("ultimo_mezzo", CodificaUltimoMezzo.scrivi(scelta)).apply()
+        // dove torni la sera non finisce nel backup di Google
+        memoriaQui.edit().putString("ultimo_mezzo", CodificaUltimoMezzo.scrivi(scelta)).apply()
         quandoCambianoSveglie?.invoke(app)
     }
 
@@ -549,7 +550,7 @@ object Archivio {
     fun timbra(tipo: String?, quando: Long = System.currentTimeMillis()) {
         val b = tipo?.let { BigliettoTimbrato(it, quando) }
         _biglietto.value = b
-        impostazioni.edit().putString("biglietto", CodificaBiglietto.scrivi(b)).apply()
+        memoriaQui.edit().putString("biglietto", CodificaBiglietto.scrivi(b)).apply()
         quandoCambianoSveglie?.invoke(app)
     }
 
@@ -668,14 +669,18 @@ object Archivio {
 
     // --- l'ultima posizione, anche dopo che l'app si e' chiusa (per i widget)
 
-    fun ricordaPosizione(lat: Double, lon: Double) {
+    /** [precisione] in metri: una stima larga non prende il posto di una buona di poco fa, una migliore si salva subito. */
+    fun ricordaPosizione(lat: Double, lon: Double, precisione: Float) {
         if (!::app.isInitialized) return
-        val ultima = memoriaQui.getLong("posizione_ms", 0L)
         val adesso = System.currentTimeMillis()
-        if (adesso - ultima < 30_000) return
+        val passati = adesso - memoriaQui.getLong("posizione_ms", 0L)
+        val di = memoriaQui.getFloat("posizione_precisione", 5_000f)
+        if (passati in 0 until 30_000 && precisione > di / 2) return
+        if (passati in 0 until 5 * 60_000 && precisione > 500f && precisione > di * 2) return
         memoriaQui.edit()
             .putString("posizione", "$lat,$lon")
             .putLong("posizione_ms", adesso)
+            .putFloat("posizione_precisione", precisione)
             .apply()
     }
 

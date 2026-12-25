@@ -11,7 +11,17 @@ import kotlinx.coroutines.CancellationException
  */
 
 /** Un appuntamento letto dal calendario del telefono. Orari in millisecondi. */
-data class Appuntamento(val id: String, val titolo: String, val luogo: String, val inizio: Long, val fine: Long, val tuttoIlGiorno: Boolean)
+data class Appuntamento(
+    val id: String,
+    val titolo: String,
+    val luogo: String,
+    val inizio: Long,
+    val fine: Long,
+    val tuttoIlGiorno: Boolean,
+    /** Le coordinate, se il calendario le ha (su iPhone scegliendo il posto dalla mappa); NaN: si cerca l'indirizzo. */
+    val lat: Double = Double.NaN,
+    val lon: Double = Double.NaN,
+)
 
 /** Quanto avanti si guarda. */
 const val ORE_CALENDARIO = 18
@@ -44,11 +54,13 @@ data class PartenzaAppuntamento(
     /** "Come arrivo" verso l'appuntamento, arrivando in tempo (vedi [leggiVai]). */
     val apri: String,
     val perVoce: String,
+    /** L'indirizzo com'e' nel calendario: se cambia si ricalcola. */
+    val luogo: String = "",
 )
 
 object TestiCalendario {
     val TITOLO: String get() = tx("Quando uscire per gli appuntamenti")
-    val SPIEGAZIONE: String get() = tx("Se un appuntamento del calendario ha un indirizzo, Palina ti dice a che ora uscire. Il titolo e le note restano nel telefono: per cercare il tragitto va a Transitous solo l'indirizzo.")
+    val SPIEGAZIONE: String get() = tx("Se un appuntamento del calendario ha un indirizzo, Palina ti dice a che ora uscire. Il titolo e le note restano nel telefono: per cercare il tragitto, anche ad app chiusa, vanno a Transitous solo l'indirizzo e il punto da cui parti.")
     val SEZIONE: String get() = tx("Dal calendario")
     val NEGATO: String get() = tx("Serve il permesso di leggere il calendario: puoi darlo dalle impostazioni del telefono.")
     fun codice(id: String): String = "calendario-$id"
@@ -61,6 +73,7 @@ object CodificaAppuntamenti {
             mapOf(
                 "id" to it.id, "titolo" to it.titolo, "esci" to it.esci, "viaggio" to it.viaggio, "partenza" to it.partenza, "inizio" to it.inizio,
                 "avvisoAlle" to it.avvisoAlle, "avvisoTitolo" to it.avvisoTitolo, "avvisoTesto" to it.avvisoTesto, "apri" to it.apri, "voce" to it.perVoce,
+                "luogo" to it.luogo,
             )
         },
     )
@@ -72,6 +85,7 @@ object CodificaAppuntamenti {
                 o.testo("id") ?: return@mapNotNull null, o.testo("titolo").orEmpty(), o.testo("esci").orEmpty(), o.testo("viaggio").orEmpty(),
                 o.numero("partenza")?.toLong() ?: 0L, o.numero("inizio")?.toLong() ?: 0L, o.numero("avvisoAlle")?.toLong() ?: 0L,
                 o.testo("avvisoTitolo").orEmpty(), o.testo("avvisoTesto").orEmpty(), o.testo("apri").orEmpty(), o.testo("voce").orEmpty(),
+                o.testo("luogo").orEmpty(),
             )
         }
     }.getOrDefault(emptyList())
@@ -91,15 +105,31 @@ private const val LONTANO_DA_ROMA = 80_000.0
 /** Gli indirizzi gia' cercati: lo stesso appuntamento si guarda tante volte in un giorno. */
 private val indirizzi = HashMap<String, Luogo?>()
 
+/** Quello che resta togliendo CAP e citta': "00184 Roma" non e' un posto dove andare. */
+private val SOLO_CITTA = Regex("\\b(\\d{5}|roma|rm|rome|lazio|italia|italy)\\b")
+
+private fun eUnPosto(testo: String): Boolean = SOLO_CITTA.replace(normalizza(testo), "").count { it.isLetterOrDigit() } >= 4
+
+/** Cosa cercare per "Studio Rossi (a capo) Via Nazionale 10, 00184 Roma": tutto, poi senza il nome dello studio. */
+fun proveIndirizzo(testo: String): List<String> {
+    val righe = testo.split('\n', '\r').map { it.trim().trim(',').trim() }.filter { it.isNotEmpty() }
+    val tutto = righe.joinToString(", ")
+    return listOf(tutto, righe.drop(1).joinToString(", "), tutto.substringAfter(',', "").trim()).map { it.take(120) }.filter { eUnPosto(it) }.distinct()
+}
+
 /** Il posto di un appuntamento: "Studio Rossi, Via Nazionale 10" -> le coordinate. Null se Transitous non lo trova. */
-private suspend fun luogoDaIndirizzo(testo: String): Luogo? {
-    val chiave = testo.replace('\n', ' ').trim()
+private suspend fun luogoDaIndirizzo(a: Appuntamento): Luogo? {
+    fun vicinoARoma(lat: Double, lon: Double) = distanzaMetri(lat, lon, Transitous.ROMA.lat, Transitous.ROMA.lon) < LONTANO_DA_ROMA
+    val prove = proveIndirizzo(a.luogo)
+    if (!a.lat.isNaN() && !a.lon.isNaN()) {
+        return Luogo(prove.firstOrNull() ?: a.luogo.trim(), "", a.lat, a.lon, TipoLuogo.INDIRIZZO).takeIf { vicinoARoma(a.lat, a.lon) }
+    }
+    val chiave = a.luogo
     if (chiave in indirizzi) return indirizzi[chiave]
-    // prima tutto, poi senza quello che viene prima della virgola (il nome dello studio)
-    val prove = listOf(chiave, chiave.substringAfter(',', "").trim()).filter { it.length >= 4 }.distinct()
     var trovato: Luogo? = null
     for (p in prove) {
-        trovato = Transitous.cerca(p.take(120), null).firstOrNull { distanzaMetri(it.lat, it.lon, Transitous.ROMA.lat, Transitous.ROMA.lon) < LONTANO_DA_ROMA }
+        // "Roma" e basta e' una risposta che non serve
+        trovato = Transitous.cerca(p, null).firstOrNull { vicinoARoma(it.lat, it.lon) && eUnPosto(it.nome + " " + it.dettaglio) }
         if (trovato != null) break
     }
     if (indirizzi.size > 40) indirizzi.clear()
@@ -119,30 +149,38 @@ fun partenzaAppuntamento(a: Appuntamento, luogo: Luogo, t: Tragitto): PartenzaAp
         avvisoTitolo = titolo, avvisoTesto = "$esci: $viaggio",
         apri = scriviVai(luogo, a.inizio - MARGINE_ARRIVO_MS),
         perVoce = "$titolo. $esci. $viaggio.",
+        luogo = a.luogo,
     )
 }
 
+/** Quanto puo' essere vecchia la posizione da cui si parte: la mattina vale quella della sera prima. */
+const val POSIZIONE_APPUNTAMENTI_MS = 14 * 3600_000L
+
 /**
  * Quando uscire per i prossimi appuntamenti, da [posizione]. Quelli di cui non si trova
- * l'indirizzo, o a due passi, non ci sono; senza posizione nessuno.
+ * l'indirizzo, o a due passi, non ci sono. Se adesso non si riesce a calcolare (senza
+ * rete, senza posizione) resta quello che si sapeva ([prima]): la notifica non si perde.
  */
-suspend fun partenzeAppuntamenti(orario: Orario?, appuntamenti: List<Appuntamento>, posizione: Punto?, adessoMs: Long): List<PartenzaAppuntamento> {
-    if (posizione == null) return emptyList()
-    val da = Luogo(tx("La mia posizione"), "", posizione.lat, posizione.lon, TipoLuogo.POSIZIONE)
-    val trovate = ArrayList<PartenzaAppuntamento>()
-    for (a in appuntamentiUtili(appuntamenti, adessoMs)) {
-        try {
-            val luogo = luogoDaIndirizzo(a.luogo) ?: continue
-            if (metriVicini(da.lat, da.lon, luogo.lat, luogo.lon) < 400) continue
-            val esito = cercaTragitti(da, luogo, a.inizio - MARGINE_ARRIVO_MS, true, orario)
-            val t = esito.tragitti.filter { it.arrivo <= a.inizio && it.partenza >= adessoMs - 60_000 }.maxByOrNull { it.partenza }
-                ?: esito.soloAPiedi?.takeIf { it.partenza >= adessoMs - 60_000 } ?: continue
-            trovate += partenzaAppuntamento(a, luogo, t)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            // senza rete questo appuntamento si salta: si riprova la volta dopo
-        }
+suspend fun partenzeAppuntamenti(
+    orario: Orario?,
+    appuntamenti: List<Appuntamento>,
+    posizione: Punto?,
+    adessoMs: Long,
+    prima: List<PartenzaAppuntamento>,
+): List<PartenzaAppuntamento> = appuntamentiUtili(appuntamenti, adessoMs).mapNotNull { a ->
+    val vecchia = prima.firstOrNull { it.id == a.id && it.inizio == a.inizio && it.luogo == a.luogo }
+    if (posizione == null) return@mapNotNull vecchia
+    try {
+        val luogo = luogoDaIndirizzo(a) ?: return@mapNotNull null
+        if (metriVicini(posizione.lat, posizione.lon, luogo.lat, luogo.lon) < 400) return@mapNotNull null
+        val da = Luogo(tx("La mia posizione"), "", posizione.lat, posizione.lon, TipoLuogo.POSIZIONE)
+        val esito = cercaTragitti(da, luogo, a.inizio - MARGINE_ARRIVO_MS, true, orario)
+        val t = esito.tragitti.filter { it.arrivo <= a.inizio && it.partenza >= adessoMs - 60_000 }.maxByOrNull { it.partenza }
+            ?: esito.soloAPiedi?.takeIf { it.partenza >= adessoMs - 60_000 }
+        if (t == null) vecchia else partenzaAppuntamento(a, luogo, t)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        vecchia
     }
-    return trovate
 }

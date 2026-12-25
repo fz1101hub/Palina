@@ -2,6 +2,8 @@ package it.palinaroma.sfondo
 
 import android.Manifest
 import android.app.AlarmManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.job.JobInfo
 import android.app.job.JobScheduler
@@ -22,15 +24,21 @@ import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.ID_BIGLIETTO
 import it.palinaroma.dati.ID_ULTIMO_MEZZO
 import it.palinaroma.dati.ORE_CALENDARIO
+import it.palinaroma.dati.POSIZIONE_APPUNTAMENTI_MS
+import it.palinaroma.dati.Punto
 import it.palinaroma.dati.TestiCalendario
+import it.palinaroma.dati.TestiUltimoMezzo
 import it.palinaroma.dati.appuntamentiInVista
 import it.palinaroma.dati.avvisoBiglietto
 import it.palinaroma.dati.avvisoUltimoMezzo
+import it.palinaroma.dati.metriVicini
 import it.palinaroma.dati.partenzeAppuntamenti
 import it.palinaroma.dati.prossimoControlloUltimoMezzo
 import it.palinaroma.dati.seraDi
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -47,25 +55,65 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 object Sveglie {
     const val SCATTA = "it.palinaroma.sveglie.SCATTA"
+    const val CANALE = "sveglie"
     private const val LAVORO = 4714
+    private const val LAVORO_SUBITO = 4715
+
+    /** Se un giro si interrompe (il sistema chiude Palina a meta') si riprova: la catena non si spezza. */
+    private const val RISERVA_MS = 10 * 60_000L
+
+    /** Senza il permesso per le sveglie esatte Android puo' tardare di dieci minuti: si parte prima. */
+    private const val ANTICIPO_INESATTE_MS = 10 * 60_000L
+
+    /** Il calendario riletto da poco, uguale e dallo stesso posto, non si ricalcola: ogni volta sono richieste a Transitous. */
+    private const val RILEGGI_MS = 10 * 60_000L
     private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val unaAllaVolta = Mutex()
+    private val unCalendario = Mutex()
 
     private fun memoria(context: Context) = context.getSharedPreferences("sfondo", Context.MODE_PRIVATE)
 
+    fun preparaCanale(context: Context) {
+        context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+            NotificationChannel(CANALE, TestiUltimoMezzo.CANALE, NotificationManager.IMPORTANCE_HIGH).apply {
+                description = TestiUltimoMezzo.CANALE_NOTA
+                setShowBadge(false)
+            },
+        )
+    }
+
     /** Una scelta e' cambiata, l'app si apre o si chiude, il telefono si riavvia. */
-    fun aggiorna(context: Context) {
+    fun aggiorna(context: Context): Job {
         val app = context.applicationContext
         programmaCalendario(app)
-        ambito.launch { giro(app) }
+        return ambito.launch { giro(app) }
     }
 
     /** Dice quello che e' ora di dire e mette la prossima sveglia. */
     suspend fun giro(context: Context) = unaAllaVolta.withLock {
-        withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
-        val prossime = listOfNotNull(biglietto(context), appuntamenti(context), ultimoMezzo(context))
-        programma(context, prossime.minOrNull())
+        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value
+        if (serve) programma(context, System.currentTimeMillis() + RISERVA_MS)
+        // il biglietto e gli appuntamenti sono gia' pronti; l'ultimo mezzo aspetta l'orario
+        val subito = listOfNotNull(biglietto(context), appuntamenti(context))
+        if (Archivio.ultimoMezzo.value.pronto) withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
+        programma(context, (subito + listOfNotNull(ultimoMezzo(context))).minOrNull())
     }
+
+    /** Il ricevitore ha pochi secondi: se non bastano (un telefono lento, l'orario da aprire) finisce un lavoro. */
+    fun finisciDopo(context: Context) {
+        val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
+        val lavoro = JobInfo.Builder(LAVORO_SUBITO, ComponentName(context, LavoroSfondo::class.java))
+            .setExtras(PersistableBundle().apply { putString("cosa", "sveglie") })
+            .setOverrideDeadline(60_000L)
+        runCatching { pianificatore.schedule(lavoro.build()) }
+    }
+
+    /** Quanto prima si puo' dire: con le sveglie inesatte aspettare la prossima vorrebbe dire arrivare tardi. */
+    private fun margine(context: Context): Long = if (Promemorie.oraEsatta(context)) 30_000L else ANTICIPO_INESATTE_MS
+
+    /** Quando mettere la sveglia per qualcosa da dire a [quando]. */
+    private fun svegliaPer(context: Context, quando: Long, adesso: Long): Long =
+        if (Promemorie.oraEsatta(context)) quando else maxOf(quando - ANTICIPO_INESATTE_MS, adesso + 60_000L)
 
     private fun programma(context: Context, quando: Long?) {
         val allarmi = context.getSystemService(AlarmManager::class.java) ?: return
@@ -93,12 +141,15 @@ object Sveglie {
 
     /** Il biglietto: la notifica prima della scadenza. */
     private fun biglietto(context: Context): Long? {
-        val b = Archivio.biglietto.value ?: return null
+        val b = Archivio.biglietto.value
+        val chiave = b?.dal?.toString()
+        // tolto, o timbrato di nuovo: la notifica di quello di prima non vale piu'
+        if (memoria(context).contains("detta_$ID_BIGLIETTO") && (chiave == null || !giaDetta(context, ID_BIGLIETTO, chiave))) nonServePiu(context, ID_BIGLIETTO)
+        if (b == null || chiave == null) return null
         val a = avvisoBiglietto(b, b.dal) ?: return null
         val adesso = System.currentTimeMillis()
-        if (a.quando > adesso + 30_000) return a.quando
+        if (a.quando > adesso + margine(context)) return svegliaPer(context, a.quando, adesso)
         // la sveglia puo' tardare: finche' il biglietto vale serve ancora
-        val chiave = b.dal.toString()
         if (b.valido(adesso) && !giaDetta(context, ID_BIGLIETTO, chiave) && puoDire(context)) {
             segnaDetta(context, ID_BIGLIETTO, chiave)
             mostra(context, ID_BIGLIETTO, a.titolo, a.testo, "home", b.scade - adesso)
@@ -109,7 +160,10 @@ object Sveglie {
     /** L'ultimo mezzo per casa: si ricalcola ogni volta, dall'ultima posizione nota. */
     private suspend fun ultimoMezzo(context: Context): Long? {
         val scelta = Archivio.ultimoMezzo.value
-        if (!scelta.pronto) return null
+        if (!scelta.pronto) {
+            if (memoria(context).contains("detta_$ID_ULTIMO_MEZZO")) nonServePiu(context, ID_ULTIMO_MEZZO)
+            return null
+        }
         val adesso = System.currentTimeMillis()
         val sera = seraDi(adesso)
         var detto = giaDetta(context, ID_ULTIMO_MEZZO, sera)
@@ -118,12 +172,15 @@ object Sveglie {
                 avvisoUltimoMezzo(Archivio.orario.value, scelta, Archivio.posizioneRicordata(8 * 3600_000L), Archivio.posizioneRicordataMs(), adesso, presto = false)
             }.getOrNull()
         }
-        if (avviso != null && avviso.quando <= adesso + 30_000 && puoDire(context)) {
+        // mentre si calcolava la scelta e' cambiata: il giro di quel cambio aspetta gia'
+        if (Archivio.ultimoMezzo.value != scelta) return adesso + RISERVA_MS
+        if (avviso != null && avviso.quando <= adesso + margine(context) && puoDire(context)) {
             segnaDetta(context, ID_ULTIMO_MEZZO, sera)
             detto = true
             mostra(context, ID_ULTIMO_MEZZO, avviso.titolo, avviso.testo, avviso.apri, avviso.esci - adesso + 10 * 60_000L)
         }
-        return prossimoControlloUltimoMezzo(avviso, detto, adesso)
+        val prossimo = prossimoControlloUltimoMezzo(avviso, detto, adesso)
+        return if (!detto && avviso != null && prossimo == avviso.quando) svegliaPer(context, prossimo, adesso) else prossimo
     }
 
     // --- gli appuntamenti del calendario
@@ -147,19 +204,45 @@ object Sveglie {
         runCatching { pianificatore.schedule(lavoro.build()) }
     }
 
+    /** Quello da cui si e' calcolato l'ultima volta. */
+    private class Lettura(val quando: Long, val trovati: List<Appuntamento>, val posizione: Punto?)
+
+    private var ultimaLettura: Lettura? = null
+
     /** Rilegge il calendario e ricalcola quando uscire. */
-    suspend fun leggiCalendario(context: Context) {
-        if (!Archivio.conCalendario.value || !puoLeggereCalendario(context)) return
+    suspend fun leggiCalendario(context: Context) = unCalendario.withLock {
+        if (!Archivio.conCalendario.value) {
+            ultimaLettura = null
+            return@withLock
+        }
+        if (!puoLeggereCalendario(context)) {
+            // il permesso tolto dalle impostazioni del telefono: niente deve restare
+            ultimaLettura = null
+            if (Archivio.appuntamenti.value.isNotEmpty()) Archivio.salvaAppuntamenti(emptyList())
+            giro(context)
+            return@withLock
+        }
         withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
         val adesso = System.currentTimeMillis()
-        val partenze = withContext(Dispatchers.IO) {
-            val trovati = runCatching { appuntamentiDelCalendario(context, adesso) }.getOrDefault(emptyList())
-            partenzeAppuntamenti(Archivio.orario.value, trovati, Archivio.posizioneRicordata(), adesso)
+        val posizione = Archivio.posizioneRicordata(POSIZIONE_APPUNTAMENTI_MS)
+        val trovati = try {
+            withContext(Dispatchers.IO) { appuntamentiDelCalendario(context, adesso) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // il calendario non risponde: resta quello che si sapeva
+            return@withLock
         }
-        if (!Archivio.conCalendario.value) return
+        val prima = ultimaLettura
+        if (prima != null && prima.trovati == trovati && adesso - prima.quando in 0 until RILEGGI_MS && vicine(prima.posizione, posizione)) return@withLock
+        val partenze = withContext(Dispatchers.IO) { partenzeAppuntamenti(Archivio.orario.value, trovati, posizione, adesso, Archivio.appuntamenti.value) }
+        if (!Archivio.conCalendario.value) return@withLock
+        ultimaLettura = Lettura(adesso, trovati, posizione)
         Archivio.salvaAppuntamenti(partenze)
         giro(context)
     }
+
+    private fun vicine(a: Punto?, b: Punto?): Boolean = if (a == null || b == null) a == b else metriVicini(a.lat, a.lon, b.lat, b.lon) < 250
 
     private fun appuntamentiDelCalendario(context: Context, adesso: Long): List<Appuntamento> {
         val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().also {
@@ -188,24 +271,32 @@ object Sveglie {
 
     /** "Esci alle 14:22" dieci minuti prima, dalle partenze gia' calcolate. */
     private fun appuntamenti(context: Context): Long? {
-        if (!Archivio.conCalendario.value) return null
         val adesso = System.currentTimeMillis()
-        val inVista = appuntamentiInVista(Archivio.appuntamenti.value, adesso)
-        for (a in inVista.filter { it.avvisoAlle <= adesso + 30_000 }) {
+        val tutti = if (Archivio.conCalendario.value && puoLeggereCalendario(context)) Archivio.appuntamenti.value else emptyList()
+        // spostato, cancellato, o spento tutto: la notifica gia' uscita non vale piu'; le tracce degli appuntamenti passati si tolgono
+        val validi = tutti.associate { "detta_" + TestiCalendario.codice(it.id) to it.inizio.toString() }
+        for ((chiave, valore) in memoria(context).all) {
+            if (!chiave.startsWith("detta_calendario-") || validi[chiave] == valore) continue
+            nonServePiu(context, chiave.removePrefix("detta_"))
+        }
+        val inVista = appuntamentiInVista(tutti, adesso)
+        for (a in inVista.filter { it.avvisoAlle <= adesso + margine(context) }) {
             // l'ora di uscire puo' cambiare: si ridice solo se cambia l'appuntamento
             val cosa = TestiCalendario.codice(a.id)
             if (giaDetta(context, cosa, a.inizio.toString()) || !puoDire(context)) continue
             segnaDetta(context, cosa, a.inizio.toString())
             mostra(context, cosa, a.avvisoTitolo, a.avvisoTesto, a.apri, a.inizio - adesso)
         }
-        // le tracce degli appuntamenti passati non servono piu'
-        val tenute = inVista.map { "detta_" + TestiCalendario.codice(it.id) }.toSet()
-        val vecchie = memoria(context).all.keys.filter { it.startsWith("detta_calendario-") && it !in tenute }
-        if (vecchie.isNotEmpty()) memoria(context).edit().apply { vecchie.forEach { remove(it) } }.apply()
-        return inVista.map { it.avvisoAlle }.filter { it > adesso + 30_000 }.minOrNull()
+        return inVista.map { it.avvisoAlle }.filter { it > adesso + margine(context) }.minOrNull()?.let { svegliaPer(context, it, adesso) }
     }
 
     // --- la notifica
+
+    /** Via la notifica e la traccia di averla detta. */
+    private fun nonServePiu(context: Context, cosa: String) {
+        memoria(context).edit().remove("detta_$cosa").apply()
+        runCatching { NotificationManagerCompat.from(context).cancel("sveglie", cosa.hashCode()) }
+    }
 
     private fun mostra(context: Context, cosa: String, titolo: String, testo: String, apri: String, durataMs: Long) {
         val tocco = PendingIntent.getActivity(
@@ -215,7 +306,7 @@ object Sveglie {
                 .putExtra(MainActivity.APRI, apri),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val b = NotificationCompat.Builder(context, Promemorie.CANALE)
+        val b = NotificationCompat.Builder(context, CANALE)
             .setSmallIcon(R.drawable.ic_notifica)
             .setContentTitle(titolo)
             .setContentText(testo)

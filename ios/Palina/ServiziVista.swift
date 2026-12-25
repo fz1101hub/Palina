@@ -124,9 +124,14 @@ struct SchedaBiglietto: View {
                         }
                         Spacer()
                         Text(c.resta).font(.title3.bold()).monospacedDigit().foregroundStyle(Tavolozza.accento)
-                        Button { servizi.timbra(nil) } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
-                            .buttonStyle(.borderless)
-                            .accessibilityLabel(TestiBiglietto.shared.TOGLI)
+                        Menu {
+                            Button(TestiBiglietto.shared.DI_NUOVO) { servizi.timbra(servizi.biglietto?.tipo) }
+                            Button(TestiBiglietto.shared.TOGLI, role: .destructive) { servizi.timbra(nil) }
+                        } label: {
+                            Image(systemName: "ellipsis.circle").foregroundStyle(.secondary).frame(minWidth: 32, minHeight: 32)
+                        }
+                        .accessibilityLabel(TestiBiglietto.shared.TITOLO)
+                        .accessibilityIdentifier("menu-biglietto")
                     }
                     ProgressView(value: c.parte).tint(c.quasi ? Tavolozza.porpora : Tavolozza.oro).accessibilityHidden(true)
                 }
@@ -243,7 +248,8 @@ struct MeseVista: View {
 
     var body: some View {
         let mesi = DiarioKt.mesiDelDiario(d: servizi.diario, adessoMs: adessoMs())
-        let mese = scelto ?? mesi.first ?? ""
+        // spento e riacceso, i mesi di prima non ci sono piu'
+        let mese = scelto.flatMap { mesi.contains($0) ? $0 : nil } ?? mesi.first ?? ""
         let r = DiarioKt.riassuntoMese(d: servizi.diario, chiave: mese, orario: archivio.orario, nomiFermate: preferiti.nomi)
         List {
             if mesi.count > 1 {
@@ -359,6 +365,22 @@ struct SceltaUltimoMezzoVista: View {
                 }
             }
             if let stasera { Text(stasera).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("ultimo-mezzo-stasera") }
+            ServePosizione()
+        }
+    }
+}
+
+/** L'ultimo mezzo e gli appuntamenti partono da dove sei: senza il permesso di localizzazione non arrivano. */
+private struct ServePosizione: View {
+    @EnvironmentObject private var posizione: Posizione
+
+    var body: some View {
+        if posizione.negata {
+            Text(TestiUltimoMezzo.shared.SERVE_POSIZIONE).font(.footnote).foregroundStyle(Tavolozza.accento)
+            Button(tx("Apri le impostazioni")) {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
+            .buttonStyle(.borderless)
         }
     }
 }
@@ -369,7 +391,7 @@ struct SceltaCalendarioVista: View {
 
     var body: some View {
         let testi = TestiCalendario.shared
-        InterruttoreServizio(titolo: testi.TITOLO, testo: testi.SPIEGAZIONE, acceso: servizi.conCalendario, codice: "calendario") { si in
+        InterruttoreServizio(titolo: testi.TITOLO, testo: testi.SPIEGAZIONE, acceso: servizi.conCalendario && !servizi.calendarioNegato, codice: "calendario") { si in
             Task { await servizi.impostaCalendario(si) }
         }
         if servizi.calendarioNegato {
@@ -378,6 +400,9 @@ struct SceltaCalendarioVista: View {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
             }
             .buttonStyle(.borderless)
+        } else if servizi.conCalendario, !servizi.ultimoMezzo.attivo {
+            // lo stesso avviso c'e' gia' sotto l'ultimo mezzo, se e' acceso
+            ServePosizione()
         }
     }
 }

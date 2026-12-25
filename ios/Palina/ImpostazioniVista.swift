@@ -21,6 +21,12 @@ struct ImpostazioniVista: View {
     @State private var promemoriaAperto: PromemoriaAperto?
     @State private var provato = false
     @ObservedObject private var sincronia = Sincronia.condivisa
+    @ObservedObject private var servizi = Servizi.condivisi
+
+    /** C'e' qualcosa di acceso che arriva con una notifica. */
+    private var conNotifiche: Bool {
+        scelteAvvisi.scelta.attiva || !promemorie.elenco.isEmpty || servizi.ultimoMezzo.attivo || servizi.conCalendario
+    }
     private let testi = TestiImpostazioni.shared
 
     private func leggiPermesso() async {
@@ -205,10 +211,10 @@ struct ImpostazioniVista: View {
                     if let linee = lineeConAvvisi { Text(linee).font(.footnote).foregroundStyle(.secondary) }
                     Text(SceltaAvvisiKt.testoQuandoArrivano(android: false)).font(.footnote).foregroundStyle(.secondary)
                 }
-                if permessoNotifiche == .notDetermined, scelteAvvisi.scelta.attiva || !promemorie.elenco.isEmpty {
+                if permessoNotifiche == .notDetermined, conNotifiche {
                     Button(tx("Consenti le notifiche")) { chiediNotifiche() }
                         .accessibilityIdentifier("consenti-notifiche")
-                } else if permessoNotifiche == .denied, scelteAvvisi.scelta.attiva || !promemorie.elenco.isEmpty {
+                } else if permessoNotifiche == .denied, conNotifiche {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(tx("Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone."))
                             .font(.footnote).foregroundStyle(Tavolozza.accento)

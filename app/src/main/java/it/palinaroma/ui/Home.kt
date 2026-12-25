@@ -333,8 +333,7 @@ private fun Tabellone(
         }
     }
     val apriSalvato: (Luogo, Luogo) -> Unit = { da, a ->
-        StatoTragitto.da = da
-        StatoTragitto.a = a
+        StatoTragitto.nuovo(da, a)
         apriTragitto()
     }
     val preferiti by Archivio.preferiti.collectAsStateWithLifecycle()
@@ -394,7 +393,8 @@ private fun Tabellone(
     val appuntamenti by Archivio.appuntamenti.collectAsStateWithLifecycle()
     // gli appuntamenti si rileggono tornando in Palina: la posizione e il calendario possono essere cambiati
     val conCalendario by Archivio.conCalendario.collectAsStateWithLifecycle()
-    LaunchedEffect(conCalendario, orario) {
+    // e quando ci si e' spostati (mezzo chilometro circa); se non e' cambiato niente non si ricalcola
+    LaunchedEffect(conCalendario, orario, vicino.lat?.let { (it * 200).toInt() }, vicino.lon?.let { (it * 200).toInt() }) {
         if (conCalendario) cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) { seRiesce { Sveglie.leggiCalendario(context.applicationContext) } }
     }
     var riprova by remember { mutableIntStateOf(0) }

@@ -223,21 +223,24 @@ class RicevitoreSfondo : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             Promemorie.SCATTA -> Promemorie.scatta(context)
-            // si calcola tutto nel telefono: bastano i secondi del ricevitore
-            Sveglie.SCATTA -> {
-                val inSospeso = goAsync()
-                ambito.launch {
-                    try {
-                        withTimeoutOrNull(9_000) { Sveglie.giro(context.applicationContext) }
-                    } finally {
-                        inSospeso.finish()
-                    }
-                }
-            }
+            // si calcola tutto nel telefono: di solito bastano i secondi del ricevitore
+            Sveglie.SCATTA -> sveglie(context)
             else -> {
                 Promemorie.programma(context)
                 AvvisiLinee.programma(context)
-                Sveglie.aggiorna(context)
+                sveglie(context)
+            }
+        }
+    }
+
+    private fun sveglie(context: Context) {
+        val app = context.applicationContext
+        val inSospeso = goAsync()
+        ambito.launch {
+            try {
+                withTimeoutOrNull(8_000) { Sveglie.aggiorna(app).join() } ?: Sveglie.finisciDopo(app)
+            } finally {
+                inSospeso.finish()
             }
         }
     }
@@ -258,6 +261,7 @@ class LavoroSfondo : JobService() {
                     "promemoria" -> Promemorie.esegui(applicationContext)
                     "avvisi" -> AvvisiLinee.esegui(applicationContext)
                     "calendario" -> Sveglie.leggiCalendario(applicationContext)
+                    "sveglie" -> Sveglie.giro(applicationContext)
                     "sincronia" -> Sincronia.sincronizzaGoogle()
                 }
             } finally {

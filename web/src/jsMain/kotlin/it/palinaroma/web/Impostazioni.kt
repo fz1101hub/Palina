@@ -11,7 +11,9 @@ import it.palinaroma.dati.minutiProposti
 import it.palinaroma.dati.promemoriaPerLinea
 import it.palinaroma.dati.senzaPromemoria
 import it.palinaroma.dati.testoMinutiDelGiorno
+import it.palinaroma.dati.OpzioniTragitti
 import it.palinaroma.dati.TestiImpostazioni
+import it.palinaroma.dati.TestiPioggia
 import it.palinaroma.dati.nomeGiornoSettimana
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.vociPromemoria
@@ -36,7 +38,7 @@ fun mostraImpostazioni() {
         dentro("span")
     }
     val promemoria = el("section")
-    App.radice.sostituisci(testata, sezioneLingua(), promemoria, sezioneInformazioni())
+    App.radice.sostituisci(testata, sezioneLingua(), promemoria, sezionePioggia(), sezioneInformazioni())
 
     fun disegnaPromemoria() {
         val parti = ArrayList<HTMLElement>()
@@ -84,6 +86,20 @@ private fun sezioneLingua(): HTMLElement = el("section") {
             window.location.reload()
         }
     }
+}
+
+/** Come sulle app: se piove, prima i tragitti con meno strada a piedi. */
+private fun sezionePioggia(): HTMLElement = el("section") {
+    appendChild(sezione(tx("Come arrivo")))
+    dentro("label", "interruttore rientro") {
+        val casella = dentro("input") as HTMLInputElement
+        casella.type = "checkbox"
+        casella.id = "pioggia"
+        casella.checked = OpzioniTragitti.conPioggia
+        casella.addEventListener("change", { StatoWeb.impostaPioggia(casella.checked) })
+        dentro("span", testo = TestiPioggia.TITOLO)
+    }
+    dentro("p", "piede", TestiPioggia.SPIEGAZIONE)
 }
 
 private fun sezioneInformazioni(): HTMLElement = el("section") {

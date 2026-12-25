@@ -128,8 +128,7 @@ final class Tragitti: ObservableObject {
 
     func scegliRitorno(_ t: TragittoSalvato) {
         guard let ritorno = TragittiSalvatiKt.tragittoDiRitorno(t: t) else { return }
-        motore?.scegliDa(luogo: ritorno.first!)
-        motore?.scegliA(luogo: ritorno.second!)
+        motore?.scegliTragitto(partenza: ritorno.first!, arrivo: ritorno.second!)
         aggiorna()
     }
 
@@ -708,6 +707,9 @@ struct SceltaLuogoVista: View {
     @Environment(\.dismiss) private var chiudi
     @State private var trovati: LuoghiTrovati?
     @State private var cercando = false
+    /** "Sono a casa adesso": si aspetta una posizione precisa, o non e' arrivata. */
+    @State private var cercoCasa = false
+    @State private var senzaPosizione = false
     @FocusState private var fuoco: Bool
 
     var body: some View {
@@ -738,13 +740,31 @@ struct SceltaLuogoVista: View {
                 let recenti = tragitti.recenti.filter { !fermo || $0.haCoordinate }
                 let preferite = tragitti.motore?.preferite(ids: preferiti.fermate) ?? []
                 if campo == "casa" {
-                    if let lat = posizione.lat, let lon = posizione.lon {
-                        Section {
-                            riga(
-                                UltimoMezzoKt.casaQui(lat: lat, lon: lon), icona: "house.fill",
-                                titolo: TestiUltimoMezzo.shared.SONO_QUI, dettaglio: TestiUltimoMezzo.shared.SONO_QUI_NOTA
-                            )
+                    Section {
+                        Button {
+                            Task {
+                                // la casa resta per sempre: solo una posizione di adesso e precisa
+                                guard !cercoCasa else { return }
+                                cercoCasa = true
+                                senzaPosizione = false
+                                let qui = await posizione.adesso()
+                                cercoCasa = false
+                                if let qui { scegli(UltimoMezzoKt.casaQui(lat: qui.lat, lon: qui.lon)) } else { senzaPosizione = true }
+                            }
+                        } label: {
+                            HStack(spacing: 12) {
+                                Group { if cercoCasa { ProgressView() } else { Image(systemName: "house.fill").foregroundStyle(Tavolozza.accento) } }.frame(width: 28)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(TestiUltimoMezzo.shared.SONO_QUI).font(.body.weight(.semibold)).foregroundStyle(Color.primary)
+                                    Text(TestiUltimoMezzo.shared.SONO_QUI_NOTA).font(.footnote).foregroundStyle(Color.secondary)
+                                }
+                                Spacer(minLength: 0)
+                            }
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("sono-a-casa")
+                        if senzaPosizione { Text(tx("Posizione non disponibile: attiva la localizzazione e riprova.")).font(.footnote).foregroundStyle(Tavolozza.accento) }
                     }
                     let proposte = UltimoMezzoKt.luoghiPerCasa(salvati: salvati.elenco, recenti: recenti + preferite, preferite: [])
                     if !proposte.isEmpty {

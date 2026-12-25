@@ -100,6 +100,30 @@ struct LineaMetroWidget: Codable, Hashable {
     var segno: String
     var coloreStato: Int64
     var voce: String
+    /** Dall'orario programmato, in millisecondi: quando riapre se e' chiusa, e l'ultima partenza prima della chiusura. */
+    var riapre: Int64?
+    var chiude: Int64?
+
+    /** Quanto ci mette l'ultima corsa ad arrivare in fondo (come StatoLineaFerro.alle nel motore). */
+    static let ultimaCorsa: Int64 = 40 * 60_000
+
+    /** Il momento in cui quello che si vede smette di essere vero, se si sa. */
+    var cambia: Int64? {
+        if codice == "chiusa" { return riapre.flatMap { $0 > 0 ? $0 : nil } }
+        guard ["regolare", "avviso", "stazione"].contains(codice), let chiude, chiude > 0 else { return nil }
+        return chiude + Self.ultimaCorsa
+    }
+
+    /** La stessa linea piu' tardi, senza ricalcolare: chiusa dopo le ultime corse, "?" da quando riapre. */
+    func alle(_ ms: Int64) -> LineaMetroWidget {
+        guard let cambia, ms >= cambia else { return self }
+        var l = self
+        l.codice = codice == "chiusa" ? "ignoto" : "chiusa"
+        l.segno = codice == "chiusa" ? "?" : "–"
+        l.coloreStato = 0xFF757575
+        l.voce = nome
+        return l
+    }
 }
 
 enum GruppoWidget {

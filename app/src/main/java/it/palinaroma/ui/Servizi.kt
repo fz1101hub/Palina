@@ -3,6 +3,10 @@
 package it.palinaroma.ui
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -46,6 +50,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -96,6 +101,7 @@ import it.palinaroma.dati.riassuntoMese
 import it.palinaroma.dati.statoFerroAdesso
 import it.palinaroma.dati.tipiBiglietto
 import it.palinaroma.dati.tx
+import it.palinaroma.sfondo.Promemorie
 import it.palinaroma.sfondo.Sveglie
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -290,6 +296,13 @@ fun SchedaBiglietto(c: CartaBiglietto, modifier: Modifier = Modifier) {
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(
+                text = { Text(TestiBiglietto.DI_NUOVO) },
+                onClick = {
+                    menu = false
+                    Archivio.biglietto.value?.let { Archivio.timbra(it.tipo) }
+                },
+            )
+            DropdownMenuItem(
                 text = { Text(TestiBiglietto.TOGLI) },
                 onClick = {
                     menu = false
@@ -394,6 +407,41 @@ fun RigaInterruttore(titolo: String, testo: String, acceso: Boolean, tag: String
     }
 }
 
+/** Quello che manca per una notifica all'ora giusta e dal posto giusto: la posizione e le sveglie esatte. */
+@Composable
+private fun PermessiCheMancano() {
+    val context = LocalContext.current
+    val posizione by rememberPermessoPosizione()
+    val chiediPosizione = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        // rifiutata per sempre: si puo' dare solo dalle impostazioni
+        if (it.values.none { si -> si } && permessoNegatoPerSempre(context)) apriImpostazioniApp(context)
+    }
+    var esatta by remember { mutableStateOf(Promemorie.oraEsatta(context)) }
+    val ciclo = LocalLifecycleOwner.current
+    LaunchedEffect(ciclo) { ciclo.repeatOnLifecycle(Lifecycle.State.RESUMED) { esatta = Promemorie.oraEsatta(context) } }
+    if (!posizione) RigaPermesso(TestiUltimoMezzo.SERVE_POSIZIONE) { chiediPosizione.launch(PERMESSI_POSIZIONE) }
+    if (!esatta && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        RigaPermesso(tx("Senza il permesso per sveglie e promemoria la notifica può arrivare qualche minuto dopo.")) {
+            runCatching { context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName))) }
+        }
+    }
+}
+
+@Composable
+private fun RigaPermesso(testo: String, consenti: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .background(AccentoFondo, RoundedCornerShape(14.dp))
+            .padding(start = 12.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(testo, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+        TextButton(onClick = consenti) { Text(tx("Consenti"), color = Accento, fontWeight = FontWeight.Bold) }
+    }
+}
+
 /** "L'ultimo mezzo per casa": spento finche' non lo si accende; poi la casa, quanto prima e cosa direbbe stasera. */
 @Composable
 fun SceltaUltimoMezzoCasa(scegliCasa: () -> Unit) {
@@ -438,6 +486,7 @@ fun SceltaUltimoMezzoCasa(scegliCasa: () -> Unit) {
     stasera?.let {
         Text(it, style = MaterialTheme.typography.bodySmall, color = Secondario, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("ultimo-mezzo-stasera"))
     }
+    PermessiCheMancano()
 }
 
 /** "Quando uscire per gli appuntamenti": accendendolo si chiede il permesso del calendario. */
@@ -465,6 +514,9 @@ fun SceltaCalendario() {
         }
     }
     if (negato) Text(TestiCalendario.NEGATO, style = MaterialTheme.typography.bodySmall, color = Accento, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+    // lo stesso avviso c'e' gia' sotto l'ultimo mezzo, se e' acceso
+    val ultimo by Archivio.ultimoMezzo.collectAsStateWithLifecycle()
+    if (acceso && !ultimo.attivo) PermessiCheMancano()
 }
 
 @Composable
@@ -505,7 +557,9 @@ fun MeseSchermo(indietro: () -> Unit) {
     val conta by Archivio.contaMese.collectAsStateWithLifecycle()
     val adesso = remember { System.currentTimeMillis() }
     val mesi = remember(diario) { mesiDelDiario(diario, adesso) }
-    var scelto by rememberSaveable { mutableStateOf(mesi.first()) }
+    var sceltoPrima by rememberSaveable { mutableStateOf(mesi.first()) }
+    // spento e riacceso, i mesi di prima non ci sono piu'
+    val scelto = if (sceltoPrima in mesi) sceltoPrima else mesi.first()
     val r by produceState(riassuntoMese(diario, scelto, null, nomi), diario, scelto, orario, nomi) {
         value = withContext(Dispatchers.IO) { riassuntoMese(diario, scelto, orario, nomi) }
     }
@@ -519,7 +573,7 @@ fun MeseSchermo(indietro: () -> Unit) {
                     mesi.take(6).forEach { m ->
                         FilterChip(
                             selected = m == scelto,
-                            onClick = { scelto = m },
+                            onClick = { sceltoPrima = m },
                             label = { Text(riassuntoMese(emptyMap(), m, null).titolo) },
                             colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Oro, selectedLabelColor = Inchiostro),
                         )

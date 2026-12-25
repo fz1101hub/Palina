@@ -1,5 +1,7 @@
+import CoreLocation
 import EventKit
 import Foundation
+import UIKit
 import UserNotifications
 import WidgetKit
 import Motore
@@ -31,7 +33,7 @@ final class Servizi: ObservableObject {
 
     private let memoria = UserDefaults.standard
     private var orario: Orario?
-    private static let prefisso = "servizi:"
+    private nonisolated static let prefisso = "servizi:"
 
     private var adesso: Int64 { Int64(Date().timeIntervalSince1970 * 1000) }
 
@@ -50,9 +52,49 @@ final class Servizi: ObservableObject {
         self.orario = orario
     }
 
-    /** L'app si apre, si chiude o e' in sottofondo: appuntamenti e notifiche con i dati di adesso. */
+    /**
+     * L'app si apre, si chiude o e' in sottofondo: prima le notifiche che si calcolano nel
+     * telefono, poi il calendario, che chiede i tragitti alla rete e puo' non fare in tempo.
+     */
     func aggiorna() async {
-        if conCalendario { await leggiCalendario() } else { await programma() }
+        await programma()
+        await leggiCalendario()
+    }
+
+    private var lavoroUscendo = UIBackgroundTaskIdentifier.invalid
+
+    /** Uscendo da Palina iOS la ferma dopo pochi secondi: si chiede il tempo di finire. */
+    func aggiornaUscendo() {
+        guard lavoroUscendo == .invalid else { return }
+        lavoroUscendo = UIApplication.shared.beginBackgroundTask(withName: "servizi") {
+            MainActor.assumeIsolated { Servizi.condivisi.finitoUscendo() }
+        }
+        Task {
+            await aggiorna()
+            finitoUscendo()
+        }
+    }
+
+    private func finitoUscendo() {
+        guard lavoroUscendo != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(lavoroUscendo)
+        lavoroUscendo = .invalid
+    }
+
+    /** Da dove si sono fatti gli ultimi conti con Palina aperta. */
+    private var calcolatoDa: (posto: CLLocation, quando: Date)?
+
+    /** Palina torna in primo piano: la prima posizione nuova rifa' i conti. */
+    func tornata() { calcolatoDa = nil }
+
+    /** Una posizione appena rilevata: si ricorda, e se ci si e' spostati si ricalcolano l'ultimo mezzo e gli appuntamenti. */
+    func posizioneNuova(_ p: CLLocation) {
+        guard abs(p.timestamp.timeIntervalSinceNow) < 120, p.horizontalAccuracy >= 0, p.horizontalAccuracy < 1000 else { return }
+        PosizioneRicordata.salva(p.coordinate.latitude, p.coordinate.longitude, p.timestamp)
+        guard orario != nil, ultimoMezzo.pronto || conCalendario else { return }
+        if let c = calcolatoDa, c.posto.distance(from: p) < 500 || Date().timeIntervalSince(c.quando) < 5 * 60 { return }
+        calcolatoDa = (p, Date())
+        Task { await aggiorna() }
     }
 
     // MARK: - Stato della metro
@@ -63,6 +105,12 @@ final class Servizi: ObservableObject {
         // il widget, che non ha il motore
         GruppoWidget.memoria.set(CodificaStatoFerro.shared.scrivi(s: nuovo), forKey: GruppoWidget.chiaveMetro)
         WidgetCenter.shared.reloadTimelines(ofKind: "palina-metro")
+    }
+
+    /** Tornando in Palina: se quello che si vede e' di qualche minuto fa si rilegge subito. */
+    func aggiornaStatoMetroSeVecchio() async {
+        guard let s = statoMetro, adesso - s.calcolato > 3 * 60_000 else { return }
+        await aggiornaStatoMetro()
     }
 
     // MARK: - Biglietto
@@ -90,11 +138,12 @@ final class Servizi: ObservableObject {
         guard ultimoMezzo.pronto, let orario else { return nil }
         let testi = TestiUltimoMezzo.shared
         if let a = await avvisoUltimoMezzo() { return a.titolo + ". " + a.testo }
-        return TragittiLocaliKt.conPartenzeProgrammate(orario: orario, adessoMs: adesso) ? testi.NIENTE_STASERA : testi.ORARIO_VECCHIO
+        let conPartenze = try? await TragittiLocaliKt.conPartenzeProgrammate(orario: orario, adessoMs: adesso)
+        return conPartenze?.boolValue == false ? testi.ORARIO_VECCHIO : testi.NIENTE_STASERA
     }
 
     private func avvisoUltimoMezzo() async -> AvvisoUltimoMezzo? {
-        guard ultimoMezzo.pronto, let orario, let qui = PosizioneRicordata.conOra() else { return nil }
+        guard ultimoMezzo.pronto, let orario, let qui = PosizioneRicordata.conOra(entro: 8 * 3600) else { return nil }
         // di mattina si prepara lo stesso: iOS potrebbe non svegliare piu' Palina prima di stasera
         return try? await UltimoMezzoKt.avvisoUltimoMezzo(
             orario: orario, scelta: ultimoMezzo, posizione: Punto(lat: qui.lat, lon: qui.lon), posizioneMs: qui.ms, adessoMs: adesso, presto: true
@@ -115,6 +164,8 @@ final class Servizi: ObservableObject {
     func impostaCalendario(_ si: Bool) async {
         guard si else {
             conCalendario = false
+            calendarioNegato = false
+            ultimaLettura = nil
             memoria.set(false, forKey: "calendario")
             salvaAppuntamenti([])
             await programma()
@@ -129,22 +180,46 @@ final class Servizi: ObservableObject {
         await leggiCalendario()
     }
 
+    /** Ogni lettura ha il suo numero: una piu' vecchia che finisce dopo non rimette i suoi appuntamenti. */
+    private var letture = 0
+    /** Il calendario riletto da poco, uguale e dallo stesso posto, non si ricalcola: ogni volta sono richieste a Transitous. */
+    private var ultimaLettura: (quando: Int64, trovati: [Appuntamento], qui: CLLocation?)?
+
     /** Rilegge il calendario e ricalcola quando uscire. */
     func leggiCalendario() async {
-        guard conCalendario, let orario else { return }
+        guard conCalendario else { return }
+        if !Prova.servizi {
+            calendarioNegato = EKEventStore.authorizationStatus(for: .event) != .fullAccess
+            if calendarioNegato {
+                // il permesso tolto dalle Impostazioni dell'iPhone: niente deve restare
+                ultimaLettura = nil
+                guard !appuntamenti.isEmpty else { return }
+                salvaAppuntamenti([])
+                await programma()
+                return
+            }
+        }
+        guard let orario else { return }
+        letture += 1
+        let mia = letture
         let ora = adesso
         let trovati: [Appuntamento]
         if Prova.servizi {
-            trovati = [Appuntamento(id: "prova", titolo: "Dentista", luogo: "Via Ottaviano 20, Roma", inizio: ora + 2 * 3_600_000, fine: ora + 3 * 3_600_000, tuttoIlGiorno: false)]
+            trovati = [Appuntamento(id: "prova", titolo: "Dentista", luogo: "Via Ottaviano 20, Roma", inizio: ora + 2 * 3_600_000, fine: ora + 3 * 3_600_000, tuttoIlGiorno: false, lat: .nan, lon: .nan)]
         } else {
-            guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else { return }
             trovati = Self.eventi(da: ora)
         }
-        let qui = PosizioneRicordata.conOra()
+        let qui = PosizioneRicordata.conOra(entro: Double(CalendarioKt.POSIZIONE_APPUNTAMENTI_MS) / 1000)
+        let posto = qui.map { CLLocation(latitude: $0.lat, longitude: $0.lon) }
+        if let u = ultimaLettura, u.trovati == trovati, ora - u.quando < 10 * 60_000 {
+            if u.qui == nil, posto == nil { return }
+            if let a = u.qui, let b = posto, a.distance(from: b) < 250 { return }
+        }
         guard let partenze = try? await CalendarioKt.partenzeAppuntamenti(
-            orario: orario, appuntamenti: trovati, posizione: qui.map { Punto(lat: $0.lat, lon: $0.lon) }, adessoMs: ora
+            orario: orario, appuntamenti: trovati, posizione: qui.map { Punto(lat: $0.lat, lon: $0.lon) }, adessoMs: ora, prima: appuntamenti
         ) else { return }
-        guard conCalendario else { return }
+        guard conCalendario, mia == letture else { return }
+        ultimaLettura = (ora, trovati, posto)
         salvaAppuntamenti(partenze)
         await programma()
     }
@@ -163,9 +238,12 @@ final class Servizi: ObservableObject {
             .filter { e in e.status != .canceled && !(e.attendees?.contains { $0.isCurrentUser && $0.participantStatus == .declined } ?? false) }
             .map { e in
                 let parte = Int64(e.startDate.timeIntervalSince1970 * 1000)
+                // il posto scelto sulla mappa ha gia' le coordinate: non serve cercare l'indirizzo
+                let posto = e.structuredLocation?.geoLocation?.coordinate
                 return Appuntamento(
                     id: (e.calendarItemIdentifier) + "-\(parte)", titolo: e.title ?? "", luogo: e.location ?? "",
-                    inizio: parte, fine: Int64(e.endDate.timeIntervalSince1970 * 1000), tuttoIlGiorno: e.isAllDay
+                    inizio: parte, fine: Int64(e.endDate.timeIntervalSince1970 * 1000), tuttoIlGiorno: e.isAllDay,
+                    lat: posto?.latitude ?? .nan, lon: posto?.longitude ?? .nan
                 )
             }
     }
@@ -215,42 +293,66 @@ final class Servizi: ObservableObject {
         let titolo: String
         let testo: String
         let apri: String
+        /** Quando la notifica gia' arrivata non serve piu'. */
+        let scade: Int64
     }
 
     /** Ogni programmazione ha il suo numero: una piu' vecchia che finisce dopo non rimette le sue notifiche. */
     private var generazione = 0
 
-    /** Toglie le notifiche gia' programmate e mette quelle con i dati di adesso. */
+    /** Rimette le notifiche con i dati di adesso: subito biglietto e appuntamenti, poi l'ultimo mezzo, che va calcolato. */
     func programma() async {
         generazione += 1
         let mia = generazione
         let ora = adesso
         var voci: [Voce] = []
         if let b = biglietto, b.valido(adessoMs: ora), let a = BigliettoKt.avvisoBiglietto(b: b, adessoMs: b.dal) {
-            voci.append(Voce(cosa: BigliettoKt.ID_BIGLIETTO, chiave: String(b.dal), alle: a.quando, titolo: a.titolo, testo: a.testo, apri: "home"))
+            voci.append(Voce(cosa: BigliettoKt.ID_BIGLIETTO, chiave: String(b.dal), alle: a.quando, titolo: a.titolo, testo: a.testo, apri: "home", scade: b.scade))
         }
         if conCalendario {
             for a in CalendarioKt.appuntamentiInVista(elenco: appuntamenti, adessoMs: ora) where a.avvisoAlle > 0 {
                 voci.append(Voce(
                     cosa: TestiCalendario.shared.codice(id: a.id), chiave: String(a.inizio), alle: a.avvisoAlle,
-                    titolo: a.avvisoTitolo, testo: a.avvisoTesto, apri: a.apri
+                    titolo: a.avvisoTitolo, testo: a.avvisoTesto, apri: a.apri, scade: a.inizio
                 ))
             }
         }
-        if let a = await avvisoUltimoMezzo() {
-            voci.append(Voce(
-                cosa: UltimoMezzoKt.ID_ULTIMO_MEZZO, chiave: UltimoMezzoKt.seraDi(adessoMs: ora), alle: a.quando,
-                titolo: a.titolo, testo: a.testo, apri: a.apri
-            ))
-        }
+        await metti(voci, mia) { $0 != UltimoMezzoKt.ID_ULTIMO_MEZZO }
+        let avviso = await avvisoUltimoMezzo()
+        // non si e' riusciti a calcolarlo perche' iOS ha fermato Palina: resta quello di prima
+        guard !Task.isCancelled else { return }
+        await metti(avviso.map { a in
+            // la sera della notifica, non di adesso: preparata alle quattro del mattino e' gia' quella dopo
+            [Voce(
+                cosa: UltimoMezzoKt.ID_ULTIMO_MEZZO, chiave: UltimoMezzoKt.seraDi(adessoMs: a.quando), alle: a.quando,
+                titolo: a.titolo, testo: a.testo, apri: a.apri, scade: a.esci + 10 * 60_000
+            )]
+        } ?? [], mia) { $0 == UltimoMezzoKt.ID_ULTIMO_MEZZO }
+    }
+
+    /** Programma [voci] e toglie le altre tra quelle [mie], in attesa o gia' arrivate e non piu' vere. */
+    private func metti(_ voci: [Voce], _ mia: Int, mie: (String) -> Bool) async {
         let centro = UNUserNotificationCenter.current()
         // senza il permesso niente diventa "gia' detto"
         let permesso = await centro.notificationSettings().authorizationStatus
-        let inAttesa = await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefisso) }
+        let ora = adesso
+        let inAttesa = await centro.pendingNotificationRequests().map(\.identifier).compactMap(Self.cosa).filter(mie)
+        let arrivate = await centro.deliveredNotifications().map(\.request)
         guard mia == generazione else { return }
-        centro.removePendingNotificationRequests(withIdentifiers: inAttesa)
-        guard permesso == .authorized || permesso == .provisional || permesso == .ephemeral else { return }
+        centro.removePendingNotificationRequests(withIdentifiers: inAttesa.map { Self.prefisso + $0 })
         var dette = memoria.dictionary(forKey: "servizi_dette") as? [String: String] ?? [:]
+        // quelle in attesa non sono ancora scattate: togliendole non sono "gia' dette"
+        for cosa in inAttesa { dette[cosa] = nil }
+        // quelle arrivate che non valgono piu': biglietto tolto, appuntamento spostato, ora passata
+        centro.removeDeliveredNotifications(withIdentifiers: arrivate.filter { r in
+            guard let cosa = Self.cosa(r.identifier), mie(cosa) else { return false }
+            if let scade = r.content.userInfo["scade"] as? Int64, scade <= ora { return true }
+            if cosa == UltimoMezzoKt.ID_ULTIMO_MEZZO { return !ultimoMezzo.pronto }
+            return !voci.contains { $0.cosa == cosa && $0.chiave == r.content.userInfo["chiave"] as? String }
+        }.map(\.identifier))
+        // quelle di due giorni fa non servono piu'
+        defer { memoria.set(dette.filter { _, v in (Int64(v.split(separator: "|").last ?? "") ?? 0) > ora - 48 * 3_600_000 }, forKey: "servizi_dette") }
+        guard permesso == .authorized || permesso == .provisional || permesso == .ephemeral else { return }
         for v in voci {
             // "chiave|quando": quella programmata prima e' gia' scattata
             if let prima = dette[v.cosa]?.split(separator: "|").map(String.init), prima.count == 2, prima[0] == v.chiave,
@@ -260,7 +362,7 @@ final class Servizi: ObservableObject {
             contenuto.body = v.testo
             contenuto.sound = .default
             contenuto.interruptionLevel = .timeSensitive
-            contenuto.userInfo = ["apri": v.apri]
+            contenuto.userInfo = ["apri": v.apri, "chiave": v.chiave, "scade": v.scade]
             let tra = Double(v.alle - ora) / 1000
             let richiesta = UNNotificationRequest(
                 identifier: Self.prefisso + v.cosa, content: contenuto,
@@ -269,8 +371,11 @@ final class Servizi: ObservableObject {
             centro.add(richiesta, withCompletionHandler: nil)
             dette[v.cosa] = "\(v.chiave)|\(max(v.alle, ora))"
         }
-        // quelle di due giorni fa non servono piu'
-        memoria.set(dette.filter { _, v in (Int64(v.split(separator: "|").last ?? "") ?? 0) > ora - 48 * 3_600_000 }, forKey: "servizi_dette")
+    }
+
+    /** "servizi:biglietto" -> "biglietto"; nil se la notifica non e' di qui. */
+    private nonisolated static func cosa(_ codice: String) -> String? {
+        codice.hasPrefix(prefisso) ? String(codice.dropFirst(prefisso.count)) : nil
     }
 
     // MARK: - Prove sul simulatore

@@ -9,6 +9,8 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published private(set) var negata = false
     /** Quando il telefono l'ha rilevata. */
     private(set) var rilevata: Date?
+    /** In metri. */
+    private(set) var precisione: Double = 5_000
 
     /** Dove sei, se rilevato da meno di 6 ore: con l'app sospesa resta in memoria quella di stamattina. */
     var recente: (lat: Double, lon: Double, rilevata: Date)? {
@@ -24,6 +26,7 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
             self.lat = lat
             self.lon = lon
             rilevata = Date()
+            precisione = 10
             return
         }
         gestore.delegate = self
@@ -40,6 +43,24 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
         }
     }
 
+    /** Tornando in Palina: una posizione di adesso anche se non ci si e' mossi (il telefono da solo avvisa ogni 25 metri). */
+    func rinnova() {
+        guard Prova.posizione == nil, gestore.authorizationStatus == .authorizedWhenInUse || gestore.authorizationStatus == .authorizedAlways else { return }
+        gestore.stopUpdatingLocation()
+        gestore.startUpdatingLocation()
+    }
+
+    /** Dove sei adesso, con precisione da casa (entro 150 metri); nil se in qualche secondo non si sa. */
+    func adesso() async -> (lat: Double, lon: Double)? {
+        rinnova()
+        for giro in 0..<17 {
+            if let lat, let lon, let rilevata, abs(rilevata.timeIntervalSinceNow) < 60 || Prova.posizione != nil, precisione <= 150 { return (lat, lon) }
+            if negata || giro == 16 { return nil }
+            try? await Task.sleep(nanoseconds: 500_000_000)
+        }
+        return nil
+    }
+
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         let stato = manager.authorizationStatus
         Task { @MainActor in
@@ -52,8 +73,10 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
         guard let ultima = locations.last else { return }
         Task { @MainActor in
             self.rilevata = ultima.timestamp
+            self.precisione = ultima.horizontalAccuracy >= 0 ? ultima.horizontalAccuracy : 5_000
             self.lat = ultima.coordinate.latitude
             self.lon = ultima.coordinate.longitude
+            Servizi.condivisi.posizioneNuova(ultima)
         }
     }
 

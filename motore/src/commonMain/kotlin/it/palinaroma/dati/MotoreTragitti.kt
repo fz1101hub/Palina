@@ -96,6 +96,7 @@ class MotoreTragitti(private var orario: Orario) {
     /** "Come arrivare" da una fermata: l'arrivo e' la fermata, la partenza resta (o e' la posizione). */
     fun versoFermata(fermataId: String) {
         val f = orario.fermata(fermataId) ?: return
+        daCapo()
         a = luogoDaFermata(f)
         if (da == null) da = Luogo.posizione()
     }
@@ -116,7 +117,8 @@ class MotoreTragitti(private var orario: Orario) {
         da = Luogo.posizione()
         a = richiesta.arrivo
         sosta = null
-        if (richiesta.entro == null) adesso() else arriva(richiesta.entro)
+        // la notifica toccata tardi: "arriva entro" un'ora gia' passata non trova niente
+        if (richiesta.entro == null || richiesta.entro <= adessoMs()) adesso() else arriva(richiesta.entro)
     }
 
     fun inverti() {
@@ -302,8 +304,22 @@ class MotoreTragitti(private var orario: Orario) {
     /** Le linee dell'app del tragitto [indice], da ricordare tra quelle che si usano. */
     fun lineeUsate(indice: Int): List<String> = tragitto(indice)?.let { lineeUsateNelTragitto(orario, it) }.orEmpty()
 
+    /** Un tragitto nuovo (salvato, di ritorno, da una fermata): la sosta e l'ora di quello di prima non c'entrano. */
+    private fun daCapo() {
+        sosta = null
+        adesso()
+    }
+
+    /** Da [partenza] ad [arrivo], adesso (il ritorno di un tragitto salvato). */
+    fun scegliTragitto(partenza: Luogo, arrivo: Luogo) {
+        daCapo()
+        da = partenza
+        a = arrivo
+    }
+
     /** Parte e arriva come il tragitto salvato [t]. */
     fun scegliSalvato(t: TragittoSalvato) {
+        daCapo()
         da = t.partenza
         a = t.arrivo
     }

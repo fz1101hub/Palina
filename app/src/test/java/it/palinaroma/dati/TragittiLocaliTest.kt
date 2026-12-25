@@ -360,6 +360,71 @@ class TragittiLocaliTest {
         assertTrue(appuntamentiInVista(listOf(p), il(22, 14, 0)).isNotEmpty() && appuntamentiInVista(listOf(p), il(22, 14, 40)).isEmpty())
     }
 
+    /** Il widget mostra lo stato di prima: dopo le ultime corse una linea non e' piu' "regolare". */
+    @Test
+    fun loStatoInvecchia() {
+        val l = StatoLineaFerro("MEA", "Metro A", "A", 0L, "regolare", "Regolare", "", "Metro A. Regolare.", 0L, il(22, 23, 30))
+        assertEquals("✓", l.alle(il(22, 23, 0)).segno)
+        assertEquals("✓", l.alle(il(22, 23, 59)).segno)
+        assertEquals("–", l.alle(il(23, 0, 30)).segno)
+        assertEquals("✕", l.copy(codice = "ferma").alle(il(23, 0, 30)).segno)
+        val chiusa = l.copy(codice = "chiusa", riapre = il(23, 5, 30), chiude = 0L)
+        assertEquals("–", chiusa.alle(il(23, 5, 0)).segno)
+        assertEquals("?", chiusa.alle(il(23, 5, 31)).segno)
+        assertEquals("–", chiusa.copy(riapre = null).alle(il(23, 12, 0)).segno)
+    }
+
+    /** Senza rete o senza posizione l'appuntamento gia' calcolato resta (e la sua notifica); se cambia posto o ora no. */
+    @Test
+    fun appuntamentiSenzaRete() = runBlocking {
+        val adesso = il(22, 10, 0)
+        val a = Appuntamento("x", "Dentista", "Via Nazionale 10, Roma", il(22, 15, 0), il(22, 16, 0), false)
+        val prima = listOf(partenzaAppuntamento(a, est, viaggio(mezzo("64", "BUS", il(22, 14, 22), 32))))
+        assertEquals("Via Nazionale 10, Roma", prima.single().luogo)
+        assertEquals(prima, partenzeAppuntamenti(null, listOf(a), null, adesso, prima))
+        Transitous.prova(spento = true)
+        try {
+            val qui = Punto(ovest.lat, ovest.lon)
+            assertEquals(prima, partenzeAppuntamenti(null, listOf(a), qui, adesso, prima))
+            assertTrue(partenzeAppuntamenti(null, listOf(a.copy(luogo = "Via Appia 1")), qui, adesso, prima).isEmpty())
+            assertTrue("tolto dal calendario", partenzeAppuntamenti(null, emptyList(), qui, adesso, prima).isEmpty())
+            // con le coordinate del calendario non serve cercare l'indirizzo: basta l'orario del telefono
+            val conPosto = a.copy(lat = est.lat, lon = est.lon)
+            val p = partenzeAppuntamenti(Orario(CittaFinta()), listOf(conPosto), qui, adesso, emptyList()).single()
+            assertTrue(p.partenza in il(22, 14, 20)..il(22, 14, 55))
+            assertTrue(leggiVai(p.apri)!!.arrivo.nome.startsWith("Via Nazionale 10"))
+        } finally {
+            Transitous.prova(spento = false)
+        }
+    }
+
+    @Test
+    fun indirizziDelCalendario() {
+        assertEquals(listOf("Studio Rossi, Via Nazionale 10, 00184 Roma", "Via Nazionale 10, 00184 Roma"), proveIndirizzo("Studio Rossi\nVia Nazionale 10, 00184 Roma"))
+        // "00184 Roma" da solo porterebbe nel posto sbagliato
+        assertEquals(listOf("Via Nazionale 10, 00184 Roma"), proveIndirizzo("Via Nazionale 10, 00184 Roma"))
+        assertEquals(listOf("Bar Rossi, Via Appia 1", "Via Appia 1"), proveIndirizzo("Bar Rossi, Via Appia 1"))
+        assertTrue(proveIndirizzo("Roma, Italia").isEmpty())
+    }
+
+    /** L'ultima partenza buona e' davvero l'ultima: ci si arriva in tempo, un minuto dopo no. */
+    @Test
+    fun ultimoEArrivaEntroSonoEsatti() {
+        val r = rete(il(22, 12, 0))
+        val cerca = CercaLocale(r)
+        for (minuti in listOf(0, 7, 13, 21, 38, 52)) {
+            val entro = il(22, 9, minuti)
+            val ultima = cerca.tragitti(ovest, collina, entro, true).maxOf { it.partenza }
+            assertTrue(cerca.tragitti(ovest, collina, ultima - 1000, false).any { it.arrivo <= entro })
+            assertTrue("dopo $minuti", cerca.tragitti(ovest, collina, ultima + 90_000, false).none { it.arrivo <= entro })
+        }
+        // i notturni non contano: si cercano solo i mezzi di sempre
+        val diSera = CercaLocale(r, emptyList(), senzaNotturni = true)
+        val ultimo = diSera.ultimo(ovest, est, il(22, 18, 30), il(23, 3, 0), 40 * 60)!!
+        assertTrue(ultimo.mezzi.none { eNotturno(it) })
+        assertTrue(diSera.tragitti(ovest, est, ultimo.partenza + 60_000, false).none { it.partenza <= il(23, 3, 0) && it.durata <= 40 * 60 })
+    }
+
     @Test
     fun ilTuoMese() {
         val t0 = il(22, 10, 0)

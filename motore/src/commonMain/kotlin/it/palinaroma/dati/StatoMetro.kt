@@ -1,7 +1,5 @@
 package it.palinaroma.dati
 
-import kotlinx.coroutines.withContext
-
 /*
  * Lo stato della metro a colpo d'occhio: una schermata e un widget con le quattro
  * metro, la Metromare e la Roma Nord. Le interruzioni e le stazioni chiuse vengono
@@ -37,6 +35,16 @@ data class StatoLineaFerro(
             else -> 0xFF757575
         }
 
+    /**
+     * La stessa linea piu' tardi, senza ricalcolare (il widget): passate le ultime corse e'
+     * chiusa; all'ora in cui riapre lo stato non si sa finche' non si rileggono gli avvisi.
+     */
+    fun alle(ms: Long): StatoLineaFerro = when {
+        codice in listOf("regolare", "avviso", "stazione") && chiude > 0 && ms > chiude + ULTIMA_CORSA_MS -> copy(codice = "chiusa", perVoce = nome + ". " + tx("Chiusa adesso") + ".")
+        codice == "chiusa" && riapre != null && riapre in 1..ms -> copy(codice = "ignoto", perVoce = nome + ". " + tx("Non si sa") + ".")
+        else -> this
+    }
+
     /** Chi non distingue i colori legge il segno. */
     val segno: String
         get() = when (codice) {
@@ -47,6 +55,9 @@ data class StatoLineaFerro(
             else -> "?"
         }
 }
+
+/** Quanto ci mette l'ultima corsa ad arrivare in fondo. */
+private const val ULTIMA_CORSA_MS = 40 * 60_000L
 
 data class StatoFerro(
     val linee: List<StatoLineaFerro>,
@@ -161,7 +172,7 @@ fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Lon
 /** Lo stato adesso. Senza rete restano gli orari programmati, e le interruzioni non si sanno. */
 suspend fun statoFerroAdesso(orario: Orario?, adessoMs: Long): StatoFerro {
     val notizie = Infomobilita.inCorso()
-    val rete = orario?.let { o -> withContext(dispatcherDati) { reteDiServizio(o, adessoMs) } }
+    val rete = orario?.caricaReteOraria(giornoDiServizio(adessoMs))
     return statoFerro(notizie, rete, adessoMs)
 }
 

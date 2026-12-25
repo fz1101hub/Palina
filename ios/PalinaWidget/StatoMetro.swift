@@ -16,8 +16,11 @@ struct FornitoreMetro: TimelineProvider {
     func placeholder(in context: Context) -> VoceMetro { VoceMetro(date: Date(), stato: Self.esempio, vecchio: false) }
 
     func getSnapshot(in context: Context, completion: @escaping (VoceMetro) -> Void) {
-        let letto = GruppoWidget.statoMetro()
-        completion(VoceMetro(date: Date(), stato: letto ?? (context.isPreview ? Self.esempio : nil), vecchio: false))
+        guard let letto = GruppoWidget.statoMetro() else {
+            completion(VoceMetro(date: Date(), stato: context.isPreview ? Self.esempio : nil, vecchio: false))
+            return
+        }
+        completion(Self.voce(letto, Date()))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<VoceMetro>) -> Void) {
@@ -25,11 +28,21 @@ struct FornitoreMetro: TimelineProvider {
             completion(Timeline(entries: [VoceMetro(date: Date(), stato: nil, vecchio: false)], policy: .never))
             return
         }
-        let scade = Date(timeIntervalSince1970: Double(s.calcolato) / 1000).addingTimeInterval(Self.vale)
-        let voci = scade > Date()
-            ? [VoceMetro(date: Date(), stato: s, vecchio: false), VoceMetro(date: scade, stato: s, vecchio: true)]
-            : [VoceMetro(date: Date(), stato: s, vecchio: true)]
-        completion(Timeline(entries: voci, policy: .never))
+        let ora = Date()
+        let scade = Self.scade(s)
+        // si ridisegna quando una linea chiude o riapre, e quando lo stato e' troppo vecchio
+        let cambi = Set(s.linee.compactMap(\.cambia)).map { Date(timeIntervalSince1970: Double($0) / 1000) }.filter { $0 > ora && $0 < scade }
+        let momenti = [ora] + (cambi + (scade > ora ? [scade] : [])).sorted()
+        completion(Timeline(entries: momenti.map { Self.voce(s, $0) }, policy: .never))
+    }
+
+    private static func scade(_ s: StatoMetroWidget) -> Date { Date(timeIntervalSince1970: Double(s.calcolato) / 1000).addingTimeInterval(vale) }
+
+    /** Lo stato [s] come va mostrato alle [quando]. */
+    private static func voce(_ s: StatoMetroWidget, _ quando: Date) -> VoceMetro {
+        var allora = s
+        allora.linee = s.linee.map { $0.alle(Int64(quando.timeIntervalSince1970 * 1000)) }
+        return VoceMetro(date: quando, stato: allora, vecchio: quando >= scade(s))
     }
 
     private static func linea(_ nome: String, _ sigla: String, _ colore: Int64) -> LineaMetroWidget {

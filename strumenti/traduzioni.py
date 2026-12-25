@@ -82,7 +82,7 @@ SIRI_IPHONE = [
 INFO_PLIST = {
     "Palina": {
         "NSLocationWhenInUseUsageDescription": "Palina usa la tua posizione per mostrarti le fermate vicine e per calcolare i tragitti.",
-        "NSCalendarsFullAccessUsageDescription": "Palina legge gli appuntamenti con un indirizzo per dirti a che ora uscire. Il titolo e le note restano sull'iPhone.",
+        "NSCalendarsFullAccessUsageDescription": "Palina legge gli appuntamenti con un indirizzo per dirti a che ora uscire. Per cercare il tragitto va a Transitous solo l'indirizzo: il titolo e le note restano sull'iPhone.",
     },
 }
 # I testi dei widget dell'Apple Watch (l'estensione non ha il motore)

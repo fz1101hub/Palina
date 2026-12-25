@@ -87,9 +87,9 @@ enum PosizioneRicordata {
     }
 
     /** Con quando e' stata rilevata (in millisecondi): per l'ultimo mezzo per casa, che dice da dove l'ha calcolato. */
-    static func conOra() -> (lat: Double, lon: Double, ms: Int64)? {
+    static func conOra(entro secondi: TimeInterval) -> (lat: Double, lon: Double, ms: Int64)? {
         let parti = UserDefaults.standard.string(forKey: "posizione_widget")?.split(separator: ",").compactMap { Double($0) } ?? []
-        guard parti.count == 3, abs(Date().timeIntervalSince1970 - parti[2]) < 8 * 3600 else { return nil }
+        guard parti.count == 3, abs(Date().timeIntervalSince1970 - parti[2]) < secondi else { return nil }
         return (parti[0], parti[1], Int64(parti[2] * 1000))
     }
 }
@@ -208,12 +208,16 @@ final class DatiWidgetIphone {
         let promemorie = Promemorie.condivisi
         promemorie.prepara(orario: orario, preferiti: preferiti, salvati: salvati)
         await promemorie.programma()
-        // il biglietto, l'ultimo mezzo per casa, gli appuntamenti e lo stato della metro nel widget
+        // il biglietto, l'ultimo mezzo per casa e gli appuntamenti gia' noti: si calcolano nel telefono
         Servizi.condivisi.prepara(orario: orario)
-        await Servizi.condivisi.aggiorna()
-        await Servizi.condivisi.aggiornaStatoMetro()
+        await Servizi.condivisi.programma()
         guard !Task.isCancelled else { return }
         await AvvisiLinee.controlla(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie)
+        guard !Task.isCancelled else { return }
+        // lo stato della metro nel widget, poi il calendario, che fa piu' richieste
+        await Servizi.condivisi.aggiornaStatoMetro()
+        guard !Task.isCancelled else { return }
+        await Servizi.condivisi.leggiCalendario()
     }
 
     /** Le voci per la prossima ora dai dati salvati (anche senza rete), poi WidgetKit le ridisegna. */

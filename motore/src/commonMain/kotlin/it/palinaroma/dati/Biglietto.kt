@@ -65,6 +65,8 @@ object TestiBiglietto {
     val TITOLO: String get() = tx("Biglietto")
     val TIMBRATO: String get() = tx("Ho timbrato")
     val TOGLI: String get() = tx("Togli il biglietto")
+    /** Un altro biglietto uguale mentre il primo vale ancora: il conto riparte. */
+    val DI_NUOVO: String get() = tx("Ho timbrato di nuovo")
 }
 
 /** Null se il biglietto non c'e' o e' scaduto. */

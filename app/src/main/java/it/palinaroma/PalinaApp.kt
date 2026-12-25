@@ -40,6 +40,7 @@ class PalinaApp : Application() {
         // promemoria ricorrenti e avvisi di servizio: le notifiche anche ad app chiusa
         Promemorie.preparaCanale(this)
         AvvisiLinee.preparaCanale(this)
+        Sveglie.preparaCanale(this)
         Archivio.quandoCambianoPromemoria = { context ->
             Promemorie.cambiati(context)
             AvvisiLinee.programma(context)

@@ -41,25 +41,31 @@ private const val MAI = Int.MAX_VALUE / 2
 
 /** Un giro del calcolo: come si e' arrivati a ogni fermata. */
 private class Giro(n: Int) {
+    /** Da quando si puo' salire su un altro mezzo a questa fermata: scesi qui, o arrivati a piedi da un'altra. */
     val quando = IntArray(n) { MAI }
 
-    /** Con un mezzo: lo schema (-1: a piedi), la partenza della corsa, dove si e' saliti e scesi. */
+    /** Quando ci si arriva con un mezzo: resta anche se a piedi da un'altra fermata si fa prima. */
+    val colMezzo = IntArray(n) { MAI }
+
+    /** Il mezzo di [colMezzo]: lo schema, la partenza della corsa, dove si e' saliti e scesi. */
     val schema = IntArray(n) { -1 }
     val partenza = IntArray(n)
     val sale = IntArray(n)
     val scende = IntArray(n)
 
-    /** A piedi da questa fermata, dove si era scesi nello stesso giro (-1: scesi qui). */
+    /** Per [quando]: a piedi da questa fermata, dove si era scesi nello stesso giro (-1: scesi qui). */
     val daFermata = IntArray(n) { -1 }
 }
 
-/** La ricerca in una [rete], senza le linee e le fermate [evitate]. */
-class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = emptyList()) {
+/** La ricerca in una [rete], senza le linee e le fermate [evitate] e, con [senzaNotturni], senza i bus della notte. */
+class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = emptyList(), senzaNotturni: Boolean = false) {
     private val n = rete.fermate.size
 
     private val vietati = BooleanArray(rete.schemi.size).also { v ->
         val linee = evitate.filter { !it.eFermata }
-        if (linee.isNotEmpty()) for ((i, s) in rete.schemi.withIndex()) v[i] = linee.any { stessaLinea(s.linea, it) }
+        if (linee.isNotEmpty() || senzaNotturni) for ((i, s) in rete.schemi.withIndex()) {
+            v[i] = linee.any { stessaLinea(s.linea, it) } || (senzaNotturni && eNotturno(s.modo, s.linea.nome))
+        }
     }
 
     /** Per ogni famiglia di mezzi, le fermate dove non si puo' salire ne' scendere. */
@@ -80,10 +86,16 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
     private fun fermateIntorno(p: Punto): List<Pair<Int, Double>> =
         rete.vicinoA(p.lat, p.lon, METRI_ALLA_FERMATA).ifEmpty { rete.vicinoA(p.lat, p.lon, METRI_ALLA_FERMATA_LONTANA).take(6) }
 
-    /** I modi di arrivare da [da] ad [a] partendo non prima di [dopo] (secondi del giorno): uno per numero di cambi, se conviene. */
-    private fun cerca(da: List<Pair<Int, Double>>, a: List<Pair<Int, Double>>, dopo: Int): List<Percorso1> {
+    /**
+     * I modi di arrivare da [da] ad [a] partendo non prima di [dopo] (secondi del giorno) e arrivando
+     * prima di [nonOltre]: uno per numero di cambi, se conviene.
+     */
+    private fun cerca(da: List<Pair<Int, Double>>, a: List<Pair<Int, Double>>, dopo: Int, nonOltre: Int = MAI): List<Percorso1> {
         val giri = ArrayList<Giro>()
+        // da quando si puo' ripartire da una fermata, e quando ci si scende da un mezzo: sono due cose,
+        // perche' scendendo si puo' ancora camminare fino a un'altra fermata, arrivando a piedi no
         val migliore = IntArray(n) { MAI }
+        val scesi = IntArray(n) { MAI }
         val inizio = Giro(n)
         var segnate = HashSet<Int>()
         for ((f, m) in da) {
@@ -95,7 +107,7 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
         giri.add(inizio)
         val versoArrivo = HashMap<Int, Int>()
         for ((f, m) in a) versoArrivo[f] = secondiAPiedi(m)
-        var entro = MAI
+        var entro = nonOltre
         val trovati = ArrayList<Percorso1>()
 
         for (giro in 1..GIRI) {
@@ -112,6 +124,7 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
                 }
             }
             val raggiunte = HashSet<Int>()
+            val pronte = HashSet<Int>()
             for ((numero, da1) in linee) {
                 val s = rete.schemi[numero]
                 val chiuseQui = chiusePerSchema[numero]
@@ -123,15 +136,19 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
                     val chiusa = chiuseQui != null && f in chiuseQui
                     if (corsa >= 0 && !chiusa) {
                         val t = s.passaggio(s.partenze[corsa], i)
-                        if (t < migliore[f] && t < entro) {
-                            ora.quando[f] = t
+                        if (t < scesi[f] && t < entro) {
+                            scesi[f] = t
+                            ora.colMezzo[f] = t
                             ora.schema[f] = numero
                             ora.partenza[f] = s.partenze[corsa]
                             ora.sale[f] = salita
                             ora.scende[f] = i
-                            ora.daFermata[f] = -1
-                            migliore[f] = t
                             raggiunte.add(f)
+                            if (t < migliore[f]) {
+                                migliore[f] = t
+                                ora.quando[f] = t
+                                pronte.add(f)
+                            }
                         }
                     }
                     if (chiusa || i == s.fermate.size - 1) continue
@@ -150,31 +167,28 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
             var meglio = -1
             for ((f, passi) in versoArrivo) {
                 if (f !in raggiunte) continue
-                if (ora.quando[f] + passi < entro) {
-                    entro = ora.quando[f] + passi
+                if (ora.colMezzo[f] + passi < entro) {
+                    entro = ora.colMezzo[f] + passi
                     meglio = f
                 }
             }
-            val aPiedi = HashSet<Int>()
             for (f in raggiunte) {
                 val vicine = rete.cambi(f)
                 for (j in vicine.fermate.indices) {
                     val g = vicine.fermate[j]
-                    val t = ora.quando[f] + vicine.secondi[j]
                     // un cambio parte da dove si e' scesi, non da un'altra camminata
-                    if (ora.daFermata[f] < 0 && t < migliore[g] && t < entro) {
+                    val t = ora.colMezzo[f] + vicine.secondi[j]
+                    if (t < migliore[g] && t < entro) {
                         ora.quando[g] = t
-                        ora.schema[g] = -1
                         ora.daFermata[g] = f
                         migliore[g] = t
-                        aPiedi.add(g)
+                        pronte.add(g)
                     }
                 }
             }
             giri.add(ora)
             if (meglio >= 0) ricostruisci(giri, giro, meglio, da, a)?.let { trovati.add(it) }
-            segnate = HashSet(raggiunte)
-            segnate.addAll(aPiedi)
+            segnate = pronte
             if (segnate.isEmpty()) break
         }
         return trovati
@@ -186,7 +200,8 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
         var f = fermata
         for (k in giro downTo 1) {
             val g = giri[k]
-            if (g.daFermata[f] >= 0) f = g.daFermata[f]
+            // all'arrivo si scende dal mezzo; prima di un altro mezzo si puo' essere arrivati a piedi
+            if (k < giro && g.daFermata[f] >= 0) f = g.daFermata[f]
             if (g.schema[f] < 0) return null
             val s = rete.schemi[g.schema[f]]
             corse.add(Corsa(s, g.partenza[f], g.sale[f], g.scende[f]))
@@ -233,18 +248,29 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
         return convenienti(tutti).take(quanti)
     }
 
-    /** Quelli che arrivano entro [entro]: gli ultimi [quanti], cercando sempre piu' indietro. */
+    /** Quelli che arrivano entro [entro]: gli ultimi [quanti]. */
     private fun arrivando(da: Punto, a: Punto, entro: Int, quanti: Int): List<Percorso1> {
         val partenze = fermateIntorno(da)
         val arrivi = fermateIntorno(a)
         if (partenze.isEmpty() || arrivi.isEmpty()) return emptyList()
         val tutti = ArrayList<Percorso1>()
-        var t = entro - 15 * 60
-        for (passo in 1..16) {
-            tutti.addAll(cerca(partenze, arrivi, t).filter { it.arriva <= entro })
-            val buoni = convenienti(tutti)
-            if (buoni.size >= quanti) return buoni.takeLast(quanti)
-            t -= 12 * 60
+        fun inTempo(t: Int): Boolean {
+            val trovati = cerca(partenze, arrivi, t, entro + 1)
+            tutti.addAll(trovati)
+            return trovati.isNotEmpty()
+        }
+        // piu' tardi si parte e piu' tardi si arriva: l'ultimo momento buono si trova dimezzando
+        var basso = entro - ORE_INDIETRO * 3600
+        var alto = entro
+        if (!inTempo(basso)) return emptyList()
+        while (alto - basso > 45) {
+            val meta = (basso + alto) / 2
+            if (inTempo(meta)) basso = meta else alto = meta
+        }
+        // poi quelli prima, un po' alla volta
+        for (passo in 1..10) {
+            if (convenienti(tutti).size >= quanti) break
+            inTempo(basso - passo * 8 * 60)
         }
         return convenienti(tutti).takeLast(quanti)
     }
@@ -272,25 +298,27 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
     }
 
     /**
-     * L'ultimo modo di arrivare a [a] partendo da [da] tra [dopo] e [fino], tra quelli che [vanno]
-     * bene (per l'ultimo mezzo per casa: senza bus notturni, senza aspettare un'ora).
+     * L'ultimo modo di arrivare a [a] partendo da [da] tra [dopo] e [fino] in non piu' di
+     * [durata] secondi (per l'ultimo mezzo per casa: senza aspettare un'ora a meta' strada).
      */
-    fun ultimo(da: Luogo, a: Luogo, dopo: Long, fino: Long, forma: (SchemaLinea) -> List<Punto> = { emptyList() }, vanno: (Tragitto) -> Boolean): Tragitto? {
+    fun ultimo(da: Luogo, a: Luogo, dopo: Long, fino: Long, durata: Int, forma: (SchemaLinea) -> List<Punto> = { emptyList() }): Tragitto? {
         val partenze = fermateIntorno(Punto(da.lat, da.lon))
         val arrivi = fermateIntorno(Punto(a.lat, a.lon))
         if (partenze.isEmpty() || arrivi.isEmpty()) return null
-        var t = rete.secondi(dopo)
+        val inizio = rete.secondi(dopo)
         val fine = rete.secondi(fino)
-        var trovato: Tragitto? = null
-        while (t <= fine) {
-            val quelli = cerca(partenze, arrivi, t)
-            if (quelli.isEmpty()) break
-            val buono = quelli.map { inTragitto(it, da, a, forma) }.filter { it.partenza <= fino && vanno(it) }.maxByOrNull { it.partenza }
-            if (buono != null && buono.partenza > (trovato?.partenza ?: 0L)) trovato = buono
-            // avanti di almeno cinque minuti: di sera i mezzi passano ogni dieci, e i giri restano pochi
-            t = maxOf(t + 5 * 60, quelli.minOf { it.parte } + 60)
+        fun buono(t: Int): Percorso1? =
+            cerca(partenze, arrivi, t, t + PASSO_ULTIMO + durata).filter { it.parte <= fine && it.arriva - it.parte <= durata }.maxByOrNull { it.parte }
+        // all'indietro dalla fine: il primo che va bene e' l'ultimo, a meno di qualche minuto
+        var t = fine
+        var trovato = buono(t)
+        while (trovato == null && t > inizio) {
+            t = maxOf(inizio, t - PASSO_ULTIMO)
+            trovato = buono(t)
         }
-        return trovato
+        if (trovato == null) return null
+        for (dopoDi in 60 until PASSO_ULTIMO step 60) buono(t + dopoDi)?.let { if (it.parte > trovato!!.parte) trovato = it }
+        return inTragitto(trovato!!, da, a, forma)
     }
 
     private fun tappa(f: Fermata, istante: Long): Tappa =
@@ -347,6 +375,12 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
     companion object {
         /** Sotto questa distanza si e' gia' li'. */
         private const val METRI_DA_DIRE = 25.0
+
+        /** Per "arriva entro": da quante ore prima si comincia a cercare. */
+        private const val ORE_INDIETRO = 4
+
+        /** L'ultimo mezzo si cerca di cinque minuti in cinque minuti, poi al minuto. */
+        private const val PASSO_ULTIMO = 300
     }
 }
 
@@ -394,7 +428,7 @@ internal fun giornoDiServizio(istante: Long) = if (oraDelGiornoARoma(istante) < 
 fun reteDiServizio(orario: Orario, istante: Long): ReteOraria? = runCatching { orario.reteOraria(giornoDiServizio(istante)) }.getOrNull()
 
 /** L'orario ha le partenze programmate (non e' di una versione vecchia dell'app)? */
-fun conPartenzeProgrammate(orario: Orario, adessoMs: Long): Boolean = reteDiServizio(orario, adessoMs) != null
+suspend fun conPartenzeProgrammate(orario: Orario, adessoMs: Long): Boolean = orario.caricaReteOraria(giornoDiServizio(adessoMs)) != null
 
 /** Il tracciato di uno schema dall'orario (quello del percorso tipico della linea nella stessa direzione). */
 internal fun formeDellOrario(orario: Orario): (SchemaLinea) -> List<Punto> {
@@ -422,7 +456,7 @@ suspend fun tragittiSenzaRete(
     evitate: List<LineaEvitata>,
 ): EsitoRicercaTragitti? = withContext(dispatcherDati) {
     val quando = istante ?: adessoMs()
-    val rete = runCatching { orario.reteOraria(giornoDiServizio(quando)) }.getOrNull() ?: return@withContext null
+    val rete = orario.caricaReteOraria(giornoDiServizio(quando)) ?: return@withContext null
     val senzaEvitare = CercaLocale(rete)
     val forme = formeDellOrario(orario)
     val trovati = (if (evitate.isEmpty()) senzaEvitare else CercaLocale(rete, evitate)).tragitti(partenza, arrivo, quando, arrivaEntro, forma = forme)

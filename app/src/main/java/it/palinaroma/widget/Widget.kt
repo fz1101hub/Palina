@@ -273,18 +273,27 @@ object Widget {
         val v = RemoteViews(context.packageName, R.layout.widget_metro)
         v.setTextViewText(R.id.etichetta, TestiStatoMetro.TITOLO.uppercase())
         v.setTextViewText(R.id.ora, s?.let { oraARoma(it.calcolato) }.orEmpty())
-        v.setTextViewText(R.id.nota, s?.riassunto ?: tx("Tocca per aggiornare"))
+        // dopo tre ore senza notizie (niente rete) un segno verde sarebbe una bugia
+        val vecchio = s != null && System.currentTimeMillis() - s.calcolato > 3 * 3600_000L
+        v.setTextViewText(R.id.nota, s?.riassunto?.takeIf { !vecchio } ?: tx("Tocca per aggiornare"))
         celle.forEachIndexed { i, id ->
-            val l = s?.linee?.getOrNull(i)
+            val l = s?.linee?.getOrNull(i)?.alle(System.currentTimeMillis())
             v.setViewVisibility(id[0], if (l == null) View.INVISIBLE else View.VISIBLE)
             if (l == null) return@forEachIndexed
             v.setInt(id[1], "setColorFilter", l.colore.toInt())
             v.setTextViewText(id[2], l.sigla)
-            v.setTextViewText(id[3], l.segno)
-            v.setTextColor(id[3], l.coloreStato.toInt())
-            v.setContentDescription(id[0], l.perVoce)
+            v.setTextViewText(id[3], if (vecchio) "?" else l.segno)
+            val colore = when (if (vecchio) "" else l.codice) {
+                "regolare" -> R.color.widget_regolare
+                "avviso", "stazione" -> R.color.widget_avviso
+                "ferma" -> R.color.widget_ferma
+                else -> R.color.widget_tenue
+            }
+            // da Android 12 il colore lo sceglie la schermata Home, col suo tema chiaro o scuro
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) v.setColor(id[3], "setTextColor", colore) else v.setTextColor(id[3], context.getColor(colore))
+            v.setContentDescription(id[0], if (vecchio) l.nome + ". " + tx("Non si sa") else l.perVoce)
         }
-        v.setOnClickPendingIntent(R.id.radice, if (s == null) tocca(context) else apri(context, 14, "stato"))
+        v.setOnClickPendingIntent(R.id.radice, if (s == null || vecchio) tocca(context) else apri(context, 14, "stato"))
         return v
     }
 

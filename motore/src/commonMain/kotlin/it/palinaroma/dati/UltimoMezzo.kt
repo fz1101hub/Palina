@@ -1,5 +1,6 @@
 package it.palinaroma.dati
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 
 /*
@@ -46,7 +47,12 @@ object TestiUltimoMezzo {
     val SONO_QUI_NOTA: String get() = tx("Casa è dove sei ora: il calcolo si fa nel telefono")
     val ANTICIPO: String get() = tx("Quanto prima")
     val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: tocca «Aggiorna ora» qui sotto.")
-    val NIENTE_STASERA: String get() = tx("Per stasera niente da dire: sei già a casa, o Palina non sa dove sei.")
+    /** Ultimo mezzo e appuntamenti partono da dove sei. */
+    val SERVE_POSIZIONE: String get() = tx("Serve anche la posizione: Palina deve sapere da dove parti.")
+    /** Il canale delle notifiche su Android (ultimo mezzo, biglietto, appuntamenti). */
+    val CANALE: String get() = tx("Quando uscire e biglietto")
+    val CANALE_NOTA: String get() = tx("L'ultimo mezzo per casa, gli appuntamenti del calendario e il biglietto che scade")
+    val NIENTE_STASERA: String get() = tx("Per stasera niente da dire: sei già a casa, o Palina non sa ancora da dove parti. Aprila nel pomeriggio.")
     fun anticipo(minuti: Int): String = tx("{0} min prima", minuti)
 }
 
@@ -80,12 +86,17 @@ const val ID_ULTIMO_MEZZO = "ultimo-mezzo"
 private val NOTTURNO = Regex("^n[A-Z0-9]", RegexOption.IGNORE_CASE)
 
 /** Un bus notturno di Roma ("nMA", "n70"). */
-fun eNotturno(t: Tratto): Boolean = !t.aPiedi && t.modo == "BUS" && NOTTURNO.containsMatchIn(t.linea)
+fun eNotturno(t: Tratto): Boolean = !t.aPiedi && eNotturno(t.modo, t.linea)
+
+fun eNotturno(modo: String, linea: String): Boolean = modo == "BUS" && NOTTURNO.containsMatchIn(linea)
 
 /** A casa, o quasi: non serve nessun mezzo. */
 private const val GIA_A_CASA = 900.0
 
 private const val TROPPO_LUNGO = 150 * 60
+
+/** Dopo otto ore l'ultima posizione non dice piu' dove si e' la sera. */
+private const val POSIZIONE_BUONA_MS = 8 * 3600_000L
 
 /** La sera comincia alle 18: prima e' presto per dire "l'ultimo". */
 private const val INIZIO_SERA = 18
@@ -99,16 +110,17 @@ private const val INIZIO_SERA = 18
 suspend fun ultimoMezzo(orario: Orario, da: Luogo, casa: Luogo, adessoMs: Long, evitate: List<LineaEvitata>): Pair<Tragitto, Tragitto?>? = withContext(dispatcherDati) {
     if (metriVicini(da.lat, da.lon, casa.lat, casa.lon) < GIA_A_CASA) return@withContext null
     val giorno = giornoDiServizio(adessoMs)
-    val rete = runCatching { orario.reteOraria(giorno) }.getOrNull() ?: return@withContext null
-    val cerca = CercaLocale(rete, evitate)
+    val rete = orario.caricaReteOraria(giorno) ?: return@withContext null
+    // si cerca senza i notturni, non tra i risultati: se no il notturno che arriva un minuto prima nasconde la metro
+    val diGiorno = CercaLocale(rete, evitate, senzaNotturni = true)
     val sera = secondiARoma(giorno, INIZIO_SERA, 30) * 1000
     val fine = secondiARoma(giorno, 3, 0, giorniDopo = 1) * 1000
-    val normale = cerca.tragitti(da, casa, sera, false, quanti = 4).filter { t -> t.mezzi.none { eNotturno(it) } }.minOfOrNull { it.durata }
+    val normale = diGiorno.tragitti(da, casa, sera, false, quanti = 4).minOfOrNull { it.durata }
         ?: return@withContext null
     val limite = normale * 7 / 5 + 8 * 60
-    val ultimo = cerca.ultimo(da, casa, maxOf(adessoMs, sera), fine) { t -> t.durata <= limite && t.mezzi.none { eNotturno(it) } }
+    val ultimo = diGiorno.ultimo(da, casa, maxOf(adessoMs, sera), fine, limite)
         ?: return@withContext null
-    val dopo = cerca.tragitti(da, casa, ultimo.partenza + 2 * 60_000L, false, quanti = 3).filter { it.partenza > ultimo.partenza }.minByOrNull { it.arrivo }
+    val dopo = CercaLocale(rete, evitate).tragitti(da, casa, ultimo.partenza + 2 * 60_000L, false, quanti = 3).filter { it.partenza > ultimo.partenza }.minByOrNull { it.arrivo }
     ultimo to dopo
 }
 
@@ -136,15 +148,24 @@ fun testoUltimoMezzo(ultimo: Tragitto, dopo: Tragitto?): String {
 suspend fun avvisoUltimoMezzo(orario: Orario?, scelta: SceltaUltimoMezzo, posizione: Punto?, posizioneMs: Long, adessoMs: Long, presto: Boolean = false): AvvisoUltimoMezzo? {
     val casa = scelta.casa
     if (orario == null || !scelta.pronto || casa == null || posizione == null) return null
-    if (adessoMs - posizioneMs > 8 * 3600_000L) return null
+    if (adessoMs - posizioneMs > POSIZIONE_BUONA_MS) return null
     val ora = oraDelGiornoARoma(adessoMs)
     // dalla mattina presto si aspetta il pomeriggio: la giornata puo' portare altrove
     if (ora in 3..14 && !presto) return null
     val da = Luogo(tx("La mia posizione"), "", posizione.lat, posizione.lon, TipoLuogo.POSIZIONE)
-    val (ultimo, dopo) = ultimoMezzo(orario, da, casa, adessoMs, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs)) ?: return null
+    val (ultimo, dopo) = try {
+        ultimoMezzo(orario, da, casa, adessoMs, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        // un orario chiuso a meta' (se ne e' appena scaricato uno nuovo): si riprova al prossimo giro
+        null
+    } ?: return null
     val quando = ultimo.partenza - scelta.anticipo * 60_000L
     // l'app chiusa puo' svegliarsi tardi: finche' si fa in tempo a uscire si dice subito
     if (ultimo.partenza < adessoMs) return null
+    // all'ora della notifica la posizione sarebbe di mezza giornata prima: meglio niente
+    if (maxOf(quando, adessoMs) - posizioneMs > POSIZIONE_BUONA_MS) return null
     val nome = casa.nome.substringBefore(",").trim().take(28)
     // con l'app chiusa la posizione puo' essere di qualche ora fa: lo si dice
     val daDove = if (maxOf(quando, adessoMs) - posizioneMs > 60 * 60_000L) " " + tx("Calcolato da dove eri alle {0}.", oraARoma(posizioneMs)) else ""
