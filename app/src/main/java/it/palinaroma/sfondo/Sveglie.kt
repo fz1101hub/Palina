@@ -83,6 +83,9 @@ object Sveglie {
         }
     }
 
+    /** Senza il permesso per le notifiche niente diventa "gia' detto", come sull'iPhone. */
+    private fun puoDire(context: Context): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
+
     /** Una notifica si dice una volta: [chiave] cambia quando cambia la cosa da dire. */
     private fun giaDetta(context: Context, cosa: String, chiave: String): Boolean = memoria(context).getString("detta_$cosa", null) == chiave
 
@@ -96,7 +99,7 @@ object Sveglie {
         if (a.quando > adesso + 30_000) return a.quando
         // la sveglia puo' tardare: finche' il biglietto vale serve ancora
         val chiave = b.dal.toString()
-        if (b.valido(adesso) && !giaDetta(context, ID_BIGLIETTO, chiave)) {
+        if (b.valido(adesso) && !giaDetta(context, ID_BIGLIETTO, chiave) && puoDire(context)) {
             segnaDetta(context, ID_BIGLIETTO, chiave)
             mostra(context, ID_BIGLIETTO, a.titolo, a.testo, "home", b.scade - adesso)
         }
@@ -115,7 +118,7 @@ object Sveglie {
                 avvisoUltimoMezzo(Archivio.orario.value, scelta, Archivio.posizioneRicordata(8 * 3600_000L), Archivio.posizioneRicordataMs(), adesso, presto = false)
             }.getOrNull()
         }
-        if (avviso != null && avviso.quando <= adesso + 30_000) {
+        if (avviso != null && avviso.quando <= adesso + 30_000 && puoDire(context)) {
             segnaDetta(context, ID_ULTIMO_MEZZO, sera)
             detto = true
             mostra(context, ID_ULTIMO_MEZZO, avviso.titolo, avviso.testo, avviso.apri, avviso.esci - adesso + 10 * 60_000L)
@@ -191,7 +194,7 @@ object Sveglie {
         for (a in inVista.filter { it.avvisoAlle <= adesso + 30_000 }) {
             // l'ora di uscire puo' cambiare: si ridice solo se cambia l'appuntamento
             val cosa = TestiCalendario.codice(a.id)
-            if (giaDetta(context, cosa, a.inizio.toString())) continue
+            if (giaDetta(context, cosa, a.inizio.toString()) || !puoDire(context)) continue
             segnaDetta(context, cosa, a.inizio.toString())
             mostra(context, cosa, a.avvisoTitolo, a.avvisoTesto, a.apri, a.inizio - adesso)
         }
