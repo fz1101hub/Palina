@@ -20,7 +20,7 @@ val SCHEMA_ORARIO = listOf(
     // di fermate di una linea con i suoi tempi, e per ogni giorno di servizio i minuti dal capolinea
     "CREATE TABLE schemi(id INTEGER PRIMARY KEY, linea TEXT, direzione INTEGER, capolinea TEXT, " +
         "fermate TEXT, secondi TEXT, durate TEXT)",
-    "CREATE TABLE partenze(schema INTEGER, servizio INTEGER, minuti TEXT, PRIMARY KEY(schema, servizio)) WITHOUT ROWID",
+    "CREATE TABLE partenze(schema INTEGER, servizio INTEGER, minuti TEXT, PRIMARY KEY(servizio, schema)) WITHOUT ROWID",
     "CREATE TABLE servizi(giorno TEXT, servizio INTEGER, PRIMARY KEY(giorno, servizio)) WITHOUT ROWID",
 )
 

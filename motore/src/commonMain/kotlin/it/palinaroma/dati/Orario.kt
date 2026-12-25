@@ -1,5 +1,6 @@
 package it.palinaroma.dati
 
+import kotlinx.datetime.LocalDate
 import kotlin.math.cos
 
 /**
@@ -240,6 +241,18 @@ class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
                 .forEach { (id, info) -> risultato[id] = info }
         }
         return risultato
+    }
+
+    /** L'ultimo giorno letto: chi cerca di solito cerca per oggi. */
+    private var orariaPronta: Pair<LocalDate, ReteOraria?>? = null
+
+    /**
+     * L'orario programmato di un giorno, per i tragitti senza rete (da chiamare fuori dal thread
+     * dell'interfaccia: la prima volta legge tutte le linee). Null se questo orario non ha le partenze.
+     */
+    fun reteOraria(giorno: LocalDate): ReteOraria? {
+        orariaPronta?.let { (g, r) -> if (g == giorno) return r }
+        return leggiReteOraria(basi, { linee[it] }, giorno).also { orariaPronta = giorno to it }
     }
 
     fun chiudi() {

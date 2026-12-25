@@ -170,7 +170,7 @@ suspend fun partenzeTragittoSalvato(t: TragittoSalvato, posizione: Punto?, orari
     val esito = cercaTragitti(partenza, t.arrivo, null, false, orario)
     val adesso = adessoMs()
     // la sera: e' l'ultima corsa? (le prime tre partenze bastano per la Home e il widget)
-    val ultime = try {
+    val ultime = if (esito.senzaRete) emptyMap() else try {
         ultimeDeiTragitti(esito.tragitti.filter { it.partenza >= adesso - 60_000 }.sortedBy { it.partenza }.take(3))
     } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
@@ -322,10 +322,10 @@ fun tragittoPerWidget(elenco: List<TragittoSalvato>, posizione: Punto?): Tragitt
 fun ordiniTragitti(): List<Pair<String, String>> =
     listOf("" to tx("Prima"), "cambi" to tx("Meno cambi"), "piedi" to tx("Meno a piedi"))
 
-fun ordinaTragitti(tragitti: List<Tragitto>, ordine: String): List<Tragitto> = when (ordine) {
+fun ordinaTragitti(tragitti: List<Tragitto>, ordine: String, piove: Boolean = false): List<Tragitto> = when (ordine) {
     "cambi" -> tragitti.sortedWith(compareBy({ it.cambi }, { it.arrivo }, { it.partenza }))
     "piedi" -> tragitti.sortedWith(compareBy({ it.minutiAPiedi }, { it.arrivo }, { it.partenza }))
-    else -> tragitti.sortedBy { it.partenza }
+    else -> if (piove) ordinaConPioggia(tragitti) else tragitti.sortedBy { it.partenza }
 }
 
 /** "parti tra 4 min", "parti ora", o null se manca piu' di un'ora. */
@@ -344,7 +344,8 @@ fun testoCondivisione(t: Tragitto, da: String, a: String): String = buildString 
     appendLine("Palina Roma · $da → $a")
     val cambi = if (t.cambi == 0) tx("nessun cambio") else txn("{0} cambio", "{0} cambi", t.cambi)
     appendLine("${giornoEOra(t.partenza)} – ${oraARoma(t.arrivo)} · ${testoDurata(t.durata)} · $cambi")
-    for (tr in t.tratti) {
+    for ((i, tr) in t.tratti.withIndex()) {
+        if (t.sosta?.tratto == i) appendLine("• " + testoSosta(t.sosta))
         if (tr.aPiedi) {
             appendLine("• " + tx("A piedi {0} fino a {1}", testoDurata(tr.durata), tr.a.nome))
         } else {

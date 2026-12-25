@@ -41,6 +41,11 @@ data class StatoTragitti(
     val interruzioni: List<Interruzione> = emptyList(),
     /** Lo sciopero nel giorno del viaggio, o null. */
     val sciopero: ScioperoViaggio? = null,
+    /** Da leggere sopra i risultati: calcolati senza rete, ordinati per la pioggia. */
+    val note: List<String> = emptyList(),
+    /** La sosta scelta ("Passa per Farmacia · 15 min di sosta"), o null. */
+    val sosta: SostaRichiesta? = null,
+    val etichettaSosta: String? = null,
 )
 
 /** Un pezzo della mappa del tragitto: a piedi (tratteggiato) o con un mezzo. */
@@ -95,6 +100,25 @@ class MotoreTragitti(private var orario: Orario) {
         if (da == null) da = Luogo.posizione()
     }
 
+    private var sosta: SostaRichiesta? = null
+
+    /** "Passa per...": un posto dove fermarsi [minuti] lungo il tragitto. */
+    fun impostaSosta(luogo: Luogo, minuti: Int) {
+        sosta = SostaRichiesta(luogo, minuti)
+    }
+
+    fun togliSosta() {
+        sosta = null
+    }
+
+    /** Verso [arrivo] dalla posizione, dalle notifiche ("Ultimo mezzo per casa", un appuntamento): [entro] e' l'ora d'arrivo. */
+    fun vai(richiesta: RichiestaVai) {
+        da = Luogo.posizione()
+        a = richiesta.arrivo
+        sosta = null
+        if (richiesta.entro == null) adesso() else arriva(richiesta.entro)
+    }
+
     fun inverti() {
         val vecchio = da
         da = a
@@ -118,7 +142,7 @@ class MotoreTragitti(private var orario: Orario) {
     private fun chiave(): String =
         listOf(
             da?.inRiga(), a?.inRiga(), quando.toString(), istante.toString(), OpzioniTragitti.senzaGradini.toString(),
-            evitateAdesso().joinToString(",") { it.chiave },
+            evitateAdesso().joinToString(",") { it.chiave }, sosta?.let { it.luogo.inRiga() + it.minuti }, OpzioniTragitti.conPioggia.toString(),
         ).joinToString("#")
 
     /** Senza gradini (l'app la salva e la reimposta all'avvio): la prossima ricerca ne tiene conto. */
@@ -181,7 +205,7 @@ class MotoreTragitti(private var orario: Orario) {
         condivisione = emptyMap()
         interruzioni = emptyList()
         sciopero = null
-        val r = cercaTragitti(partenza, arrivo, ist, quando == 2, orario)
+        val r = cercaPerSchermata(partenza, arrivo, sosta, ist, quando == 2, orario)
         if (mia != generazione) return@withContext stato()
         risultato = r
         if (r.errore == null && partenza != null && arrivo != null) richiesta = Richiesta(partenza, arrivo, ist, quando == 2)
@@ -256,7 +280,7 @@ class MotoreTragitti(private var orario: Orario) {
     }
 
     /** I tragitti nell'ordine scelto (l'elenco e il dettaglio usano questo). */
-    private fun ordinati(): List<Tragitto> = risultato?.let { ordinaTragitti(it.tragitti, ordine) }.orEmpty()
+    private fun ordinati(): List<Tragitto> = risultato?.let { ordinaTragitti(it.tragitti, ordine, it.piove) }.orEmpty()
 
     /** Il tragitto [indice] in testo semplice, da condividere. */
     fun condividi(indice: Int): String? {
@@ -268,6 +292,11 @@ class MotoreTragitti(private var orario: Orario) {
     suspend fun avvisi(indice: Int): List<SchedaAvviso> = withContext(Dispatchers.Main) {
         val t = tragitto(indice) ?: return@withContext emptyList()
         if (t.mezzi.isEmpty()) emptyList() else avvisiPerTragitto(orario, t)
+    }
+
+    /** Che biglietto serve per il tragitto [indice], anche con quello gia' timbrato ([biglietto]: il testo salvato). */
+    suspend fun biglietto(indice: Int, biglietto: String?): BigliettoTragitto? = withContext(Dispatchers.Main) {
+        tragitto(indice)?.let { bigliettoDelTragitto(it, orario, CodificaBiglietto.leggi(biglietto)) }
     }
 
     /** Le linee dell'app del tragitto [indice], da ricordare tra quelle che si usano. */
@@ -315,6 +344,9 @@ class MotoreTragitti(private var orario: Orario) {
             fermateDaEvitare = if (pronto) fermateDaEvitare(r.tragitti, evitateAdesso()) else emptyList(),
             interruzioni = if (pronto) evitateAdesso().map { it.chiave }.toSet().let { gia -> interruzioni.filter { it.evitata.chiave !in gia } } else emptyList(),
             sciopero = if (pronto) sciopero else null,
+            note = if (pronto) noteRicerca(r, ordine) else emptyList(),
+            sosta = sosta,
+            etichettaSosta = sosta?.let { TestiSosta.etichetta(it) },
         )
     }
 

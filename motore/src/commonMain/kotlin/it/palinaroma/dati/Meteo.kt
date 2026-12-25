@@ -1,0 +1,78 @@
+package it.palinaroma.dati
+
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.withTimeoutOrNull
+
+/*
+ * Se piove, prima i tragitti con meno strada a piedi. Le previsioni sono di Open-Meteo
+ * (gratuito per le app non commerciali, dati CC BY 4.0: va citato). Si chiedono sempre per
+ * il centro di Roma: la posizione non esce dal telefono.
+ */
+
+/** Un'ora di previsione: quando comincia (secondi), quanta pioggia (mm) e quanto e' probabile (%). */
+data class OraDiPioggia(val inizio: Long, val millimetri: Double, val probabilita: Int)
+
+fun leggiMeteo(json: String): List<OraDiPioggia> {
+    val ore = Json.leggi(json).comeOggetto().oggetto("hourly") ?: return emptyList()
+    fun numeri(chiave: String): List<Double?> = (ore[chiave] as? List<*>).orEmpty().map { (it as? Number)?.toDouble() }
+    val tempi = numeri("time")
+    val mm = numeri("precipitation")
+    val prob = numeri("precipitation_probability")
+    return tempi.mapIndexedNotNull { i, t ->
+        t?.let { OraDiPioggia(it.toLong(), mm.getOrNull(i) ?: 0.0, (prob.getOrNull(i) ?: 0.0).toInt()) }
+    }
+}
+
+/** All'ora [istanteMs] piove: almeno due decimi di millimetro, e piu' probabile che no. */
+fun pioveAlle(previsioni: List<OraDiPioggia>, istanteMs: Long): Boolean {
+    val s = istanteMs / 1000
+    val ora = previsioni.lastOrNull { it.inizio <= s }?.takeIf { s - it.inizio < 3600 } ?: return false
+    return ora.millimetri >= 0.2 && ora.probabilita >= 50
+}
+
+object Meteo {
+    const val FONTE = "Open-Meteo.com"
+    const val SITO = "https://open-meteo.com/"
+
+    /** Le ore passate servono per quella in corso. */
+    const val URL = "https://api.open-meteo.com/v1/forecast?latitude=41.90&longitude=12.50" +
+        "&hourly=precipitation,precipitation_probability&timeformat=unixtime&forecast_days=3"
+
+    private val memoria = FeedInMemoria(
+        validitaMs = 30 * 60_000L,
+        tolleranzaMs = 3 * 60 * 60_000L,
+        scarica = { etag, modificato -> scaricaFeed(URL, etag, modificato) },
+        decodifica = { leggiMeteo(it.decodeToString()) },
+    )
+
+    private var diProva: Boolean? = null
+
+    /** Per le prove su emulatore e simulatore: piove (o no) sempre; null, di nuovo le previsioni. */
+    fun prova(piove: Boolean?) {
+        diProva = piove
+    }
+
+    /** Se non si sa (senza rete, o Open-Meteo e' lento) non piove: i tragitti restano come sempre. */
+    suspend fun piove(istanteMs: Long): Boolean {
+        diProva?.let { return it }
+        return try {
+            withTimeoutOrNull(3_000) { pioveAlle(memoria.ottieni(), istanteMs) } ?: false
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+    }
+}
+
+object TestiPioggia {
+    val TITOLO: String get() = tx("Se piove, meno strada a piedi")
+    val SPIEGAZIONE: String get() = tx("Con la pioggia i tragitti con meno strada a piedi vengono per primi. Le previsioni sono di Open-Meteo per il centro di Roma: la tua posizione non serve.")
+    val NOTA: String get() = tx("Piove: prima i tragitti con meno strada a piedi. Meteo: {0}", Meteo.FONTE)
+}
+
+/** Con la pioggia un minuto a piedi pesa come quattro di attesa: vince chi cammina poco, ma non chi parte tra un'ora. */
+private const val PESO_PIOGGIA = 4
+
+fun ordinaConPioggia(tragitti: List<Tragitto>): List<Tragitto> =
+    tragitti.sortedWith(compareBy({ it.arrivo + it.minutiAPiedi * PESO_PIOGGIA * 60_000L }, { it.partenza }))

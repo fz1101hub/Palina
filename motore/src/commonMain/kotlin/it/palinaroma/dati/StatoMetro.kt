@@ -1,0 +1,161 @@
+package it.palinaroma.dati
+
+import kotlinx.coroutines.withContext
+
+/*
+ * Lo stato della metro a colpo d'occhio: una schermata e un widget con le quattro
+ * metro, la Metromare e la Roma Nord. Le interruzioni e le stazioni chiuse vengono
+ * dalle notizie di Roma Mobilita' (Infomobilita.kt), "adesso e' chiusa" e "riparte
+ * alle" dall'orario programmato del telefono.
+ */
+
+/** Lo stato di una linea: [codice] "regolare", "avviso", "stazione", "ferma", "chiusa", "ignoto". */
+data class StatoLineaFerro(
+    val lineaId: String,
+    /** "Metro A". */
+    val nome: String,
+    /** "A": per il bollino. */
+    val sigla: String,
+    val colore: Long,
+    val codice: String,
+    /** "Regolare", "Interrotta", "Riparte alle 5:30". */
+    val stato: String,
+    /** Il titolo della notizia, o vuoto. */
+    val dettaglio: String,
+    val perVoce: String,
+) {
+    /** Verde, oro, rosso o grigio. */
+    val coloreStato: Long
+        get() = when (codice) {
+            "regolare" -> 0xFF2E7D32
+            "avviso", "stazione" -> 0xFFB26A00
+            "ferma" -> 0xFFC62828
+            else -> 0xFF757575
+        }
+
+    /** Chi non distingue i colori legge il segno. */
+    val segno: String
+        get() = when (codice) {
+            "regolare" -> "✓"
+            "avviso", "stazione" -> "!"
+            "ferma" -> "✕"
+            "chiusa" -> "–"
+            else -> "?"
+        }
+}
+
+data class StatoFerro(
+    val linee: List<StatoLineaFerro>,
+    /** "Tutto regolare", "Metro A ferma", "Non riesco a leggere gli avvisi". */
+    val riassunto: String,
+    val calcolato: Long,
+    /** Le notizie di Roma Mobilita' si sono lette. */
+    val conNotizie: Boolean,
+)
+
+object TestiStatoMetro {
+    val TITOLO: String get() = tx("Stato della metro")
+    val FONTE: String get() = tx("Dalle notizie di Roma Mobilità e dall'orario programmato.")
+    fun aggiornato(ms: Long): String = tx("Aggiornato alle {0}", oraARoma(ms))
+}
+
+/** Le linee della schermata, in ordine, con la sigla e il colore ufficiale (usato se l'orario non lo dice). */
+private val LINEE_STATO = listOf(
+    Triple("MEA", "A", 0xFFF68B1F),
+    Triple("MEB", "B", 0xFF0072BC),
+    Triple("MEB1", "B1", 0xFF0072BC),
+    Triple("MEC", "C", 0xFF00954C),
+    Triple(LineeFerro.METROMARE, "MM", 0xFF00A6D6),
+    Triple("F:RVURB", "RN", 0xFF7A5CA8),
+)
+
+/** Se la prossima partenza dai capolinea manca piu' di cosi', il servizio e' fermo (la notte, Natale dopo pranzo). */
+private const val PAUSA_CHIUSA_S = 50 * 60
+
+/** Il servizio programmato di una linea: [aperta], le [ultime] corse sono in giro ma non ne partono altre, e quando [riapre] (0: non si sa). */
+data class ServizioProgrammato(val aperta: Boolean, val ultime: Boolean, val riapre: Long)
+
+/** Null se l'orario non conosce la linea. */
+fun servizioProgrammato(rete: ReteOraria, lineaId: String, adessoMs: Long): ServizioProgrammato? {
+    val schemi = rete.schemi.filter { it.linea.id == lineaId }
+    if (schemi.isEmpty()) return null
+    val adesso = rete.secondi(adessoMs)
+    val inGiro = schemi.any { s -> s.partenze.any { it <= adesso && s.passaggio(it, s.fermate.size - 1) >= adesso } }
+    val prossima = schemi.mapNotNull { s -> s.partenze.firstOrNull { it > adesso } }.minOrNull()
+    val riparte = prossima != null && prossima - adesso < if (inGiro) PAUSA_CHIUSA_S else 15 * 60
+    return ServizioProgrammato(inGiro || riparte, inGiro && !riparte, prossima?.let { rete.istante(it) } ?: 0L)
+}
+
+fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Long): StatoFerro {
+    val oggi = giornoARoma(adessoMs).toString()
+    val adesso = adessoMs / 1000
+    val valide = ancoraValide(notizie.orEmpty()).filter { n -> !n.annunciata(oggi) && n.comeAvviso()?.attivo(adesso) == true }
+    val linee = LINEE_STATO.map { (id, sigla, colore) ->
+        val nome = nomeLineaPerTe(id, null)
+        val sue = valide.filter { (it.stati[id] ?: StatoServizio.REGOLARE) != StatoServizio.REGOLARE }
+        val ferma = sue.firstOrNull { it.stati[id] == StatoServizio.INTERROTTA }
+        val stazione = sue.firstOrNull { it.stati[id] == StatoServizio.STAZIONE_CHIUSA }
+        val servizio = rete?.let { servizioProgrammato(it, id, adessoMs) }
+        val riapre = servizio?.takeIf { !it.aperta }?.riapre
+        val (codice, stato) = when {
+            ferma != null -> "ferma" to tx("Servizio interrotto")
+            riapre != null -> "chiusa" to when {
+                riapre == 0L -> tx("Chiusa adesso")
+                giornoARoma(riapre) == giornoARoma(adessoMs) || riapre - adessoMs < 12 * 3600_000L -> tx("Chiusa: riparte alle {0}", oraARoma(riapre))
+                else -> tx("Chiusa: riparte {0}", giornoEOra(riapre, adessoMs))
+            }
+            stazione != null -> "stazione" to tx("Stazione chiusa")
+            notizie == null -> "ignoto" to tx("Non si sa")
+            sue.isNotEmpty() -> "avviso" to tx("Con avvisi")
+            servizio?.ultime == true -> "regolare" to tx("Ultime corse")
+            else -> "regolare" to tx("Regolare")
+        }
+        val notizia = (ferma ?: stazione ?: sue.firstOrNull())?.titolo.orEmpty()
+        StatoLineaFerro(id, nome, sigla, colore, codice, stato, notizia, listOf(nome, stato, notizia).filter { it.isNotEmpty() }.joinToString(". ") + ".")
+    }
+    val ferme = linee.filter { it.codice == "ferma" }
+    val riassunto = when {
+        ferme.isNotEmpty() -> tx("{0}: servizio interrotto", ferme.joinToString(", ") { it.nome })
+        notizie == null -> tx("Non riesco a leggere gli avvisi di Roma Mobilità.")
+        linee.any { it.codice == "stazione" } -> tx("Qualche stazione è chiusa")
+        linee.all { it.codice == "chiusa" } -> tx("Adesso è tutto chiuso")
+        linee.any { it.codice == "avviso" } -> tx("Il servizio è attivo, con qualche avviso")
+        else -> tx("Nessuna interruzione")
+    }
+    return StatoFerro(linee, riassunto, adessoMs, notizie != null)
+}
+
+/** Lo stato adesso. Senza rete restano gli orari programmati, e le interruzioni non si sanno. */
+suspend fun statoFerroAdesso(orario: Orario?, adessoMs: Long): StatoFerro {
+    val notizie = Infomobilita.inCorso()
+    val rete = orario?.let { o -> withContext(dispatcherDati) { runCatching { o.reteOraria(giornoDiServizio(adessoMs)) }.getOrNull() } }
+    return statoFerro(notizie, rete, adessoMs)
+}
+
+/** Per il widget, che legge l'ultimo stato senza calcolarlo. */
+object CodificaStatoFerro {
+    fun scrivi(s: StatoFerro): String = ScriviJson.testo(
+        mapOf(
+            "riassunto" to s.riassunto, "calcolato" to s.calcolato, "notizie" to s.conNotizie,
+            "linee" to s.linee.map {
+                mapOf(
+                    "id" to it.lineaId, "nome" to it.nome, "sigla" to it.sigla, "colore" to it.colore, "codice" to it.codice,
+                    "stato" to it.stato, "dettaglio" to it.dettaglio, "voce" to it.perVoce,
+                )
+            },
+        ),
+    )
+
+    fun leggi(testo: String?): StatoFerro? = runCatching {
+        val o = Json.leggi(testo?.takeIf { it.isNotBlank() } ?: return null).comeOggetto()
+        StatoFerro(
+            o.oggetti("linee").map {
+                StatoLineaFerro(
+                    it.testo("id").orEmpty(), it.testo("nome").orEmpty(), it.testo("sigla").orEmpty(), it.numero("colore")?.toLong() ?: Colori.PORPORA,
+                    it.testo("codice").orEmpty(), it.testo("stato").orEmpty(), it.testo("dettaglio").orEmpty(), it.testo("voce").orEmpty(),
+                )
+            },
+            o.testo("riassunto").orEmpty(), o.numero("calcolato")?.toLong() ?: 0L, o.vero("notizie"),
+        )
+    }.getOrNull()
+}

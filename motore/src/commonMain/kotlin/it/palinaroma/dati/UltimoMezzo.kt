@@ -1,0 +1,158 @@
+package it.palinaroma.dati
+
+import kotlinx.coroutines.withContext
+
+/*
+ * "L'ultimo mezzo per casa" (Impostazioni, spento finche' non lo si accende): la sera
+ * una notifica dice entro quando uscire per tornare con i mezzi di sempre, prima che
+ * chiuda la metro e restino solo i bus notturni. Si calcola nel telefono con l'orario
+ * programmato (vedi TragittiLocali.kt), dall'ultima posizione che Palina conosce: non
+ * esce niente dal telefono e funziona anche senza rete.
+ */
+
+data class SceltaUltimoMezzo(
+    val attivo: Boolean = false,
+    /** Dove si torna. */
+    val casa: Luogo? = null,
+    /** Quanti minuti prima di dover uscire arriva la notifica. */
+    val anticipo: Int = 30,
+) {
+    /** Acceso e con una casa: si puo' calcolare. */
+    val pronto: Boolean get() = attivo && casa?.haCoordinate == true
+
+    // per Swift, che non vede copy() con i valori predefiniti
+    fun conAttivo(si: Boolean) = copy(attivo = si)
+    fun conCasa(luogo: Luogo) = copy(casa = luogo)
+    fun conAnticipo(minuti: Int) = copy(anticipo = minuti)
+}
+
+object CodificaUltimoMezzo {
+    fun scrivi(s: SceltaUltimoMezzo): String =
+        ScriviJson.testo(mapOf("attivo" to s.attivo, "anticipo" to s.anticipo, "casa" to s.casa?.let { luogoInJson(it) }))
+
+    fun leggi(testo: String?): SceltaUltimoMezzo = runCatching {
+        val o = Json.leggi(testo?.takeIf { it.isNotBlank() } ?: return SceltaUltimoMezzo()).comeOggetto()
+        SceltaUltimoMezzo(o.vero("attivo"), o.oggetto("casa")?.let { luogoDaJson(it) }, o.numero("anticipo")?.toInt() ?: 30)
+    }.getOrDefault(SceltaUltimoMezzo())
+}
+
+object TestiUltimoMezzo {
+    val TITOLO: String get() = tx("L'ultimo mezzo per casa")
+    val SPIEGAZIONE: String get() = tx("La sera una notifica ti dice entro quando uscire, prima che restino solo i bus notturni. Palina parte dall'ultima posizione che conosce e calcola tutto nel telefono.")
+    val CASA: String get() = tx("Casa")
+    val SCEGLI: String get() = tx("Scegli dove torni")
+    val ANTICIPO: String get() = tx("Quanto prima")
+    val NESSUN_LUOGO: String get() = tx("Salva un tragitto verso casa, o cerca il tuo indirizzo in «Come arrivo»: poi lo trovi qui.")
+    val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: aggiornalo in «Orario e dati».")
+    fun anticipo(minuti: Int): String = tx("{0} min prima", minuti)
+}
+
+/** Le scelte per "quanto prima". */
+fun anticipiUltimoMezzo(): List<Int> = listOf(15, 30, 45, 60)
+
+/** Tra cosa scegliere la casa: gli arrivi e le partenze dei tragitti salvati, i luoghi cercati, le fermate preferite. */
+fun luoghiPerCasa(salvati: List<TragittoSalvato>, recenti: List<Luogo>, preferite: List<Fermata>, adesso: Luogo?): List<Luogo> =
+    (listOfNotNull(adesso) + salvati.map { it.arrivo } + salvati.map { it.partenza } + recenti + preferite.map { luogoDaFermata(it) })
+        .filter { it.haCoordinate && it.tipo != TipoLuogo.POSIZIONE }
+        .distinctBy { it.nome + "|" + decimali(it.lat, 3) + "|" + decimali(it.lon, 3) }
+        .take(20)
+
+/** Quando arriva la notifica, cosa dice e cosa apre. */
+data class AvvisoUltimoMezzo(
+    val quando: Long,
+    /** Entro quando uscire. */
+    val esci: Long,
+    val titolo: String,
+    val testo: String,
+    /** Vedi [leggiVai]. */
+    val apri: String,
+)
+
+/** Il codice delle notifiche dell'ultimo mezzo: una sola, quella nuova prende il posto di quella di prima. */
+const val ID_ULTIMO_MEZZO = "ultimo-mezzo"
+
+private val NOTTURNO = Regex("^n[A-Z0-9]", RegexOption.IGNORE_CASE)
+
+/** Un bus notturno di Roma ("nMA", "n70"). */
+fun eNotturno(t: Tratto): Boolean = !t.aPiedi && t.modo == "BUS" && NOTTURNO.containsMatchIn(t.linea)
+
+/** A casa, o quasi: non serve nessun mezzo. */
+private const val GIA_A_CASA = 900.0
+
+private const val TROPPO_LUNGO = 150 * 60
+
+/** La sera comincia alle 18: prima e' presto per dire "l'ultimo". */
+private const val INIZIO_SERA = 18
+
+/**
+ * L'ultimo mezzo per [casa] stasera partendo da [da], o null: gia' a casa, ormai restano solo i
+ * notturni, o l'orario non dice niente. Con il primo modo di tornare dopo, se c'e'.
+ * Va bene un viaggio che non dura molto piu' di quello di inizio serata: se la metro ha
+ * chiuso e il bus ci mette il triplo, l'ultimo era la metro.
+ */
+suspend fun ultimoMezzo(orario: Orario, da: Luogo, casa: Luogo, adessoMs: Long, evitate: List<LineaEvitata>): Pair<Tragitto, Tragitto?>? = withContext(dispatcherDati) {
+    if (metriVicini(da.lat, da.lon, casa.lat, casa.lon) < GIA_A_CASA) return@withContext null
+    val giorno = giornoDiServizio(adessoMs)
+    val rete = runCatching { orario.reteOraria(giorno) }.getOrNull() ?: return@withContext null
+    val cerca = CercaLocale(rete, evitate)
+    val sera = secondiARoma(giorno, INIZIO_SERA, 30) * 1000
+    val fine = secondiARoma(giorno, 3, 0, giorniDopo = 1) * 1000
+    val normale = cerca.tragitti(da, casa, sera, false, quanti = 4).filter { t -> t.mezzi.none { eNotturno(it) } }.minOfOrNull { it.durata }
+        ?: return@withContext null
+    val limite = normale * 7 / 5 + 8 * 60
+    val ultimo = cerca.ultimo(da, casa, maxOf(adessoMs, sera), fine) { t -> t.durata <= limite && t.mezzi.none { eNotturno(it) } }
+        ?: return@withContext null
+    val dopo = cerca.tragitti(da, casa, ultimo.partenza + 2 * 60_000L, false, quanti = 3).filter { it.partenza > ultimo.partenza }.minByOrNull { it.arrivo }
+    ultimo to dopo
+}
+
+/** "nMA", "n70 → n913": i mezzi in ordine. */
+private fun mezziInFila(t: Tragitto): String = t.mezzi.joinToString(" → ") { it.linea.ifEmpty { it.nomeMezzo } }
+
+fun testoUltimoMezzo(ultimo: Tragitto, dopo: Tragitto?): String {
+    val primo = ultimo.mezzi.first()
+    // il primo mezzo di solito e' vicino: conta di piu' quello che poi non passa piu'
+    val base = tx("Esci entro le {0}: {1} alle {2} da {3}, arrivi alle {4}.", oraARoma(ultimo.partenza), mezziInFila(ultimo), oraARoma(primo.partenza), primo.da.nome, oraARoma(ultimo.arrivo))
+    val poi = when {
+        // tre ore in giro per la notte non sono un modo di tornare
+        dopo == null || dopo.durata > TROPPO_LUNGO || dopo.partenza - ultimo.partenza > 3 * 3600_000L -> tx("Dopo non ci sono altri mezzi fino al mattino.")
+        else -> tx("Dopo: {0}, {1}.", mezziInFila(dopo), testoDurata(dopo.durata))
+    }
+    return "$base $poi"
+}
+
+/**
+ * La notifica di stasera, o null se non serve (spento, senza posizione, gia' a casa, troppo tardi).
+ * [posizioneMs]: quando Palina ha saputo dov'eri; una posizione di ieri non vale.
+ */
+suspend fun avvisoUltimoMezzo(orario: Orario?, scelta: SceltaUltimoMezzo, posizione: Punto?, posizioneMs: Long, adessoMs: Long): AvvisoUltimoMezzo? {
+    val casa = scelta.casa
+    if (orario == null || !scelta.pronto || casa == null || posizione == null) return null
+    if (adessoMs - posizioneMs > 8 * 3600_000L) return null
+    val ora = oraDelGiornoARoma(adessoMs)
+    // dalla mattina presto si aspetta il pomeriggio: la giornata puo' portare altrove
+    if (ora in 3..14) return null
+    val da = Luogo(tx("La mia posizione"), "", posizione.lat, posizione.lon, TipoLuogo.POSIZIONE)
+    val (ultimo, dopo) = ultimoMezzo(orario, da, casa, adessoMs, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs)) ?: return null
+    val quando = ultimo.partenza - scelta.anticipo * 60_000L
+    // l'app chiusa puo' svegliarsi tardi: finche' si fa in tempo a uscire si dice subito
+    if (ultimo.partenza < adessoMs) return null
+    val nome = casa.nome.substringBefore(",").trim().take(28)
+    return AvvisoUltimoMezzo(maxOf(quando, adessoMs), ultimo.partenza, tx("Ultimo mezzo per {0}", nome), testoUltimoMezzo(ultimo, dopo), scriviVai(casa, null))
+}
+
+// --- le notifiche che aprono "Come arrivo"
+
+/** "Come arrivo" verso [arrivo], con "arriva entro" se [entro] c'e'. */
+data class RichiestaVai(val arrivo: Luogo, val entro: Long?)
+
+const val VAI = "vai:"
+
+fun scriviVai(arrivo: Luogo, entro: Long?): String = VAI + (entro ?: 0L) + ":" + arrivo.inRiga()
+
+fun leggiVai(testo: String?): RichiestaVai? {
+    if (testo == null || !testo.startsWith(VAI)) return null
+    val resto = testo.removePrefix(VAI)
+    val arrivo = luogoDaRiga(resto.substringAfter(':', "")) ?: return null
+    return RichiestaVai(arrivo, resto.substringBefore(':').toLongOrNull()?.takeIf { it > 0 })
+}

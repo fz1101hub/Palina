@@ -145,6 +145,8 @@ data class Tragitto(
     val durata: Int,
     val cambi: Int,
     val tratti: List<Tratto>,
+    /** Dove ci si ferma in mezzo ("passa per la farmacia"), se si e' chiesto (vedi Soste.kt). */
+    val sosta: SostaTragitto? = null,
 ) {
     val mezzi: List<Tratto> get() = tratti.filter { !it.aPiedi }
     val minutiAPiedi: Int get() = tratti.filter { it.aPiedi }.sumOf { it.durata } / 60
@@ -263,6 +265,9 @@ object OpzioniTragitti {
 
     /** Le linee e le fermate da evitare ("Metro A" chiusa per sciopero): valgono 24 ore (vedi LineeEvitate.kt). */
     var lineeEvitate: List<LineaEvitata> = emptyList()
+
+    /** Se piove, prima i tragitti con meno strada a piedi (vedi Meteo.kt). */
+    var conPioggia: Boolean = true
 }
 
 /** [modi]: i tipi di mezzo ammessi (transitModes), null per tutti. */
@@ -475,7 +480,7 @@ private fun leggiTappa(m: Map<String, Any?>?, nomeAlternativo: String?, arrivo: 
     )
 }
 
-private fun leggiColore(esadecimale: String?): Int? {
+internal fun leggiColore(esadecimale: String?): Int? {
     val pulito = esadecimale?.trim()?.removePrefix("#") ?: return null
     if (pulito.length != 6) return null
     val valore = pulito.toLongOrNull(16) ?: return null

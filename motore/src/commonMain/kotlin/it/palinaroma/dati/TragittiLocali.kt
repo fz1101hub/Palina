@@ -1,0 +1,444 @@
+package it.palinaroma.dati
+
+import kotlinx.coroutines.withContext
+
+/*
+ * I tragitti senza rete: quando Transitous non risponde (niente internet, in
+ * metropolitana, o il servizio e' fermo) Palina li calcola da sola con l'orario
+ * programmato che ha nel telefono: metro, bus, tram, Metromare, Roma Nord e
+ * Roma-Viterbo, con le strade a piedi stimate in linea d'aria. Niente tempo reale,
+ * ne' treni di Trenitalia: e' un percorso di riserva, e la schermata lo dice.
+ *
+ * Il calcolo va a giri (algoritmo RAPTOR): al primo si vede dove si arriva con un
+ * mezzo solo, al secondo con un cambio, e cosi' via. Resta, per ogni numero di cambi,
+ * il modo di arrivare prima.
+ */
+
+/** Un pezzo con un mezzo: lo schema, quale corsa, dove si sale e dove si scende. */
+private class Corsa(val schema: SchemaLinea, val partenza: Int, val sale: Int, val scende: Int) {
+    val inizio: Int get() = schema.passaggio(partenza, sale)
+    val fine: Int get() = schema.passaggio(partenza, scende)
+}
+
+/** Un percorso trovato: i mezzi in ordine, con i secondi a piedi all'inizio e alla fine. */
+private class Percorso1(val corse: List<Corsa>, val metriPrima: Double, val metriDopo: Double) {
+    val parte: Int get() = corse.first().inizio - secondiAPiedi(metriPrima) - attesa(corse.first().schema)
+    val arriva: Int get() = corse.last().fine + secondiAPiedi(metriDopo)
+}
+
+/** Quanto prima bisogna essere alla fermata: in metropolitana ci sono le scale e i tornelli. */
+private fun attesa(s: SchemaLinea): Int = when (s.modo) {
+    "SUBWAY" -> 150
+    "REGIONAL_RAIL" -> 180
+    else -> 60
+}
+
+/** Fin dove si cammina per la prima fermata e dall'ultima. */
+private const val METRI_ALLA_FERMATA = 900.0
+private const val METRI_ALLA_FERMATA_LONTANA = 2_000.0
+private const val GIRI = 4
+private const val MAI = Int.MAX_VALUE / 2
+
+/** Un giro del calcolo: come si e' arrivati a ogni fermata. */
+private class Giro(n: Int) {
+    val quando = IntArray(n) { MAI }
+
+    /** Con un mezzo: lo schema (-1: a piedi), la partenza della corsa, dove si e' saliti e scesi. */
+    val schema = IntArray(n) { -1 }
+    val partenza = IntArray(n)
+    val sale = IntArray(n)
+    val scende = IntArray(n)
+
+    /** A piedi da questa fermata, dove si era scesi nello stesso giro (-1: scesi qui). */
+    val daFermata = IntArray(n) { -1 }
+}
+
+/** La ricerca in una [rete], senza le linee e le fermate [evitate]. */
+class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = emptyList()) {
+    private val n = rete.fermate.size
+
+    private val vietati = BooleanArray(rete.schemi.size).also { v ->
+        val linee = evitate.filter { !it.eFermata }
+        if (linee.isNotEmpty()) for ((i, s) in rete.schemi.withIndex()) v[i] = linee.any { stessaLinea(s.linea, it) }
+    }
+
+    /** Per ogni famiglia di mezzi, le fermate dove non si puo' salire ne' scendere. */
+    private val chiuse: Map<String, Set<Int>> = evitate.filter { it.eFermata }.groupBy { famigliaMezzo(it.modo) }.mapValues { (_, elenco) ->
+        elenco.flatMap { f ->
+            val p = f.fermata!!
+            rete.vicinoA(p.lat, p.lon, 450.0).map { it.first }.filter { i ->
+                val x = rete.fermate[i]
+                eFermataEvitata(Tappa(x.nome, x.lat, x.lon, null, null, null, null, null), f.modo, f)
+            }
+        }.toSet()
+    }
+
+    private val chiusePerSchema = arrayOfNulls<Set<Int>>(rete.schemi.size).also { v ->
+        if (chiuse.isNotEmpty()) for ((i, s) in rete.schemi.withIndex()) v[i] = chiuse[famigliaMezzo(s.modo)]
+    }
+
+    private fun fermateIntorno(p: Punto): List<Pair<Int, Double>> =
+        rete.vicinoA(p.lat, p.lon, METRI_ALLA_FERMATA).ifEmpty { rete.vicinoA(p.lat, p.lon, METRI_ALLA_FERMATA_LONTANA).take(6) }
+
+    /** I modi di arrivare da [da] ad [a] partendo non prima di [dopo] (secondi del giorno): uno per numero di cambi, se conviene. */
+    private fun cerca(da: List<Pair<Int, Double>>, a: List<Pair<Int, Double>>, dopo: Int): List<Percorso1> {
+        val giri = ArrayList<Giro>()
+        val migliore = IntArray(n) { MAI }
+        val inizio = Giro(n)
+        var segnate = HashSet<Int>()
+        for ((f, m) in da) {
+            val t = dopo + secondiAPiedi(m)
+            inizio.quando[f] = t
+            migliore[f] = t
+            segnate.add(f)
+        }
+        giri.add(inizio)
+        val versoArrivo = HashMap<Int, Int>()
+        for ((f, m) in a) versoArrivo[f] = secondiAPiedi(m)
+        var entro = MAI
+        val trovati = ArrayList<Percorso1>()
+
+        for (giro in 1..GIRI) {
+            val prima = giri.last()
+            val ora = Giro(n)
+            // le linee che passano dalle fermate raggiunte, dalla prima fermata utile
+            val linee = HashMap<Int, Int>()
+            for (f in segnate) {
+                for (p in rete.passanoDa[f]) {
+                    val s = p / ReteOraria.PASSO
+                    if (vietati[s]) continue
+                    val i = p % ReteOraria.PASSO
+                    if (i < (linee[s] ?: MAI)) linee[s] = i
+                }
+            }
+            val raggiunte = HashSet<Int>()
+            for ((numero, da1) in linee) {
+                val s = rete.schemi[numero]
+                val chiuseQui = chiusePerSchema[numero]
+                val margine = attesa(s)
+                var corsa = -1
+                var salita = 0
+                for (i in da1 until s.fermate.size) {
+                    val f = s.fermate[i]
+                    val chiusa = chiuseQui != null && f in chiuseQui
+                    if (corsa >= 0 && !chiusa) {
+                        val t = s.passaggio(s.partenze[corsa], i)
+                        if (t < migliore[f] && t < entro) {
+                            ora.quando[f] = t
+                            ora.schema[f] = numero
+                            ora.partenza[f] = s.partenze[corsa]
+                            ora.sale[f] = salita
+                            ora.scende[f] = i
+                            ora.daFermata[f] = -1
+                            migliore[f] = t
+                            raggiunte.add(f)
+                        }
+                    }
+                    if (chiusa || i == s.fermate.size - 1) continue
+                    val pronto = prima.quando[f]
+                    if (pronto >= MAI) continue
+                    // restando a bordo (dalla fermata prima) non serve il margine
+                    if (corsa >= 0 && s.passaggio(s.partenze[corsa], i) <= pronto + margine) continue
+                    val k = s.primaCorsa(i, pronto + margine)
+                    if (k >= 0 && (corsa < 0 || s.partenze[k] < s.partenze[corsa])) {
+                        corsa = k
+                        salita = i
+                    }
+                }
+            }
+            // l'arrivo, e i cambi a piedi
+            var meglio = -1
+            for ((f, passi) in versoArrivo) {
+                if (f !in raggiunte) continue
+                if (ora.quando[f] + passi < entro) {
+                    entro = ora.quando[f] + passi
+                    meglio = f
+                }
+            }
+            val aPiedi = HashSet<Int>()
+            for (f in raggiunte) {
+                val vicine = rete.cambi(f)
+                for (j in vicine.fermate.indices) {
+                    val g = vicine.fermate[j]
+                    val t = ora.quando[f] + vicine.secondi[j]
+                    // un cambio parte da dove si e' scesi, non da un'altra camminata
+                    if (ora.daFermata[f] < 0 && t < migliore[g] && t < entro) {
+                        ora.quando[g] = t
+                        ora.schema[g] = -1
+                        ora.daFermata[g] = f
+                        migliore[g] = t
+                        aPiedi.add(g)
+                    }
+                }
+            }
+            giri.add(ora)
+            if (meglio >= 0) ricostruisci(giri, giro, meglio, da, a)?.let { trovati.add(it) }
+            segnate = HashSet(raggiunte)
+            segnate.addAll(aPiedi)
+            if (segnate.isEmpty()) break
+        }
+        return trovati
+    }
+
+    /** Dal giro [giro], i mezzi presi per arrivare a [fermata]. */
+    private fun ricostruisci(giri: List<Giro>, giro: Int, fermata: Int, da: List<Pair<Int, Double>>, a: List<Pair<Int, Double>>): Percorso1? {
+        val corse = ArrayList<Corsa>()
+        var f = fermata
+        for (k in giro downTo 1) {
+            val g = giri[k]
+            if (g.daFermata[f] >= 0) f = g.daFermata[f]
+            if (g.schema[f] < 0) return null
+            val s = rete.schemi[g.schema[f]]
+            corse.add(Corsa(s, g.partenza[f], g.sale[f], g.scende[f]))
+            f = s.fermate[g.sale[f]]
+        }
+        val metriPrima = da.firstOrNull { it.first == f }?.second ?: return null
+        val metriDopo = a.firstOrNull { it.first == fermata }?.second ?: return null
+        return stringi(Percorso1(corse.asReversed().toList(), metriPrima, metriDopo))
+    }
+
+    private fun metriCambio(da: Corsa, a: Corsa): Double {
+        val x = rete.fermate[da.schema.fermate[da.scende]]
+        val y = rete.fermate[a.schema.fermate[a.sale]]
+        return if (x === y) 0.0 else metriVicini(x.lat, x.lon, y.lat, y.lon)
+    }
+
+    /** Senza attese inutili: ogni mezzo prima dell'ultimo e' il piu' tardi che fa prendere quello dopo. */
+    private fun stringi(p: Percorso1): Percorso1 {
+        val corse = p.corse.toMutableList()
+        for (i in corse.size - 2 downTo 0) {
+            val dopo = corse[i + 1]
+            val c = corse[i]
+            val entro = dopo.inizio - attesa(dopo.schema) - secondiAPiedi(metriCambio(c, dopo))
+            val k = c.schema.ultimaCorsa(c.scende, entro)
+            if (k >= 0 && c.schema.partenze[k] > c.partenza) corse[i] = Corsa(c.schema, c.schema.partenze[k], c.sale, c.scende)
+        }
+        return Percorso1(corse, p.metriPrima, p.metriDopo)
+    }
+
+    /** I percorsi da [da] ad [a] partendo da [dopo] in poi (secondi del giorno), senza quelli che non convengono. */
+    private fun partendo(da: Punto, a: Punto, dopo: Int, quanti: Int): List<Percorso1> {
+        val partenze = fermateIntorno(da)
+        val arrivi = fermateIntorno(a)
+        if (partenze.isEmpty() || arrivi.isEmpty()) return emptyList()
+        val tutti = ArrayList<Percorso1>()
+        var t = dopo
+        repeat(quanti + 2) {
+            val trovati = cerca(partenze, arrivi, t)
+            if (trovati.isEmpty()) return@repeat
+            tutti.addAll(trovati)
+            t = maxOf(t, trovati.minOf { it.parte }) + 60
+            if (convenienti(tutti).size >= quanti) return convenienti(tutti).take(quanti)
+        }
+        return convenienti(tutti).take(quanti)
+    }
+
+    /** Quelli che arrivano entro [entro]: gli ultimi [quanti], cercando sempre piu' indietro. */
+    private fun arrivando(da: Punto, a: Punto, entro: Int, quanti: Int): List<Percorso1> {
+        val partenze = fermateIntorno(da)
+        val arrivi = fermateIntorno(a)
+        if (partenze.isEmpty() || arrivi.isEmpty()) return emptyList()
+        val tutti = ArrayList<Percorso1>()
+        var t = entro - 15 * 60
+        for (passo in 1..16) {
+            tutti.addAll(cerca(partenze, arrivi, t).filter { it.arriva <= entro })
+            val buoni = convenienti(tutti)
+            if (buoni.size >= quanti) return buoni.takeLast(quanti)
+            t -= 12 * 60
+        }
+        return convenienti(tutti).takeLast(quanti)
+    }
+
+    /** Senza doppioni e senza chi parte prima, arriva dopo e cambia di piu' di un altro. */
+    private fun convenienti(tutti: List<Percorso1>): List<Percorso1> {
+        val unici = tutti.distinctBy { p -> p.corse.joinToString("|") { "${it.schema.linea.id}@${it.inizio}" } }
+        return unici.filter { p ->
+            unici.none { q ->
+                q !== p && q.corse.size <= p.corse.size && q.parte >= p.parte && q.arriva <= p.arriva + 60 &&
+                    (q.parte > p.parte || q.arriva < p.arriva || q.corse.size < p.corse.size)
+            } &&
+                // un cambio in piu' deve far guadagnare qualcosa
+                unici.none { q -> q.corse.size < p.corse.size && q.parte >= p.parte - 120 && q.arriva <= p.arriva + 180 }
+        }.sortedBy { it.parte }
+    }
+
+    /** I tragitti pronti da mostrare. [istante] in millisecondi; [arrivaEntro]: e' l'arrivo. */
+    fun tragitti(da: Luogo, a: Luogo, istante: Long, arrivaEntro: Boolean, quanti: Int = 5, forma: (SchemaLinea) -> List<Punto> = { emptyList() }): List<Tragitto> {
+        val t = rete.secondi(istante)
+        val p = Punto(da.lat, da.lon)
+        val q = Punto(a.lat, a.lon)
+        val percorsi = if (arrivaEntro) arrivando(p, q, t, quanti) else partendo(p, q, t, quanti)
+        return percorsi.map { inTragitto(it, da, a, forma) }
+    }
+
+    /**
+     * L'ultimo modo di arrivare a [a] partendo da [da] tra [dopo] e [fino], tra quelli che [vanno]
+     * bene (per l'ultimo mezzo per casa: senza bus notturni, senza aspettare un'ora).
+     */
+    fun ultimo(da: Luogo, a: Luogo, dopo: Long, fino: Long, forma: (SchemaLinea) -> List<Punto> = { emptyList() }, vanno: (Tragitto) -> Boolean): Tragitto? {
+        val partenze = fermateIntorno(Punto(da.lat, da.lon))
+        val arrivi = fermateIntorno(Punto(a.lat, a.lon))
+        if (partenze.isEmpty() || arrivi.isEmpty()) return null
+        var t = rete.secondi(dopo)
+        val fine = rete.secondi(fino)
+        var trovato: Tragitto? = null
+        while (t <= fine) {
+            val quelli = cerca(partenze, arrivi, t)
+            if (quelli.isEmpty()) break
+            val buono = quelli.map { inTragitto(it, da, a, forma) }.filter { it.partenza <= fino && vanno(it) }.maxByOrNull { it.partenza }
+            if (buono != null && buono.partenza > (trovato?.partenza ?: 0L)) trovato = buono
+            // avanti di almeno cinque minuti: di sera i mezzi passano ogni dieci, e i giri restano pochi
+            t = maxOf(t + 5 * 60, quelli.minOf { it.parte } + 60)
+        }
+        return trovato
+    }
+
+    private fun tappa(f: Fermata, istante: Long): Tappa =
+        Tappa(f.nome, f.lat, f.lon, fermataTransitous(f.id), f.codice.takeIf { Rete.di(f.id) == Rete.ROMA }, null, istante, istante)
+
+    private fun tappa(l: Luogo, istante: Long): Tappa = Tappa(l.nome, l.lat, l.lon, null, null, null, istante, istante)
+
+    private fun aPiedi(da: Tappa, a: Tappa, inizio: Long, metri: Double): Tratto {
+        val durata = secondiAPiedi(metri)
+        return Tratto(
+            modo = "WALK", partenza = inizio, arrivo = inizio + durata * 1000L, partenzaPrevista = inizio, arrivoPrevisto = inizio + durata * 1000L,
+            tempoReale = false, durata = durata, metri = metriAPiedi(metri), da = da, a = a, linea = "", direzione = "", colore = null, gestore = "",
+            intermedie = emptyList(), forma = listOf(Punto(da.lat, da.lon), Punto(a.lat, a.lon)), passi = emptyList(), cancellato = false, avvisi = emptyList(),
+        )
+    }
+
+    private fun conMezzo(c: Corsa, forma: List<Punto>): Tratto {
+        val s = c.schema
+        fun t(i: Int) = rete.istante(s.passaggio(c.partenza, i))
+        val fermate = (c.sale..c.scende).map { rete.fermate[s.fermate[it]] }
+        val rete1 = Rete.di(s.linea.id)
+        return Tratto(
+            modo = s.modo, partenza = t(c.sale), arrivo = t(c.scende), partenzaPrevista = t(c.sale), arrivoPrevisto = t(c.scende),
+            tempoReale = false, durata = ((t(c.scende) - t(c.sale)) / 1000).toInt(), metri = null,
+            da = tappa(fermate.first(), t(c.sale)), a = tappa(fermate.last(), t(c.scende)),
+            linea = nomeLinea(s.linea.nome, s.linea.descrizione, s.modo), direzione = s.capolinea, colore = leggiColore(s.linea.colore), gestore = "",
+            intermedie = (c.sale + 1 until c.scende).map { tappa(rete.fermate[s.fermate[it]], t(it)) },
+            forma = pezzoDiForma(forma, fermate.map { Punto(it.lat, it.lon) }), passi = emptyList(), cancellato = false, avvisi = emptyList(),
+            lineaId = rete1.datiTransitous + "_" + idOriginale(s.linea.id), direzioneId = s.direzione,
+        )
+    }
+
+    private fun inTragitto(p: Percorso1, da: Luogo, a: Luogo, forma: (SchemaLinea) -> List<Punto>): Tragitto {
+        val tratti = ArrayList<Tratto>()
+        val primo = p.corse.first()
+        val sali = rete.fermate[primo.schema.fermate[primo.sale]]
+        val parte = rete.istante(p.parte)
+        if (p.metriPrima >= METRI_DA_DIRE) tratti.add(aPiedi(tappa(da, parte), tappa(sali, parte), parte, p.metriPrima))
+        for ((i, c) in p.corse.withIndex()) {
+            val tratto = conMezzo(c, forma(c.schema))
+            if (i > 0) {
+                val prima = p.corse[i - 1]
+                val metri = metriCambio(prima, c)
+                if (metri >= METRI_DA_DIRE) tratti.add(aPiedi(tratti.last().a, tratto.da, rete.istante(prima.fine), metri))
+            }
+            tratti.add(tratto)
+        }
+        val fine = rete.istante(p.corse.last().fine)
+        val arriva = rete.istante(p.arriva)
+        if (p.metriDopo >= METRI_DA_DIRE) tratti.add(aPiedi(tratti.last().a, tappa(a, arriva), fine, p.metriDopo))
+        return Tragitto(parte, arriva, ((arriva - parte) / 1000).toInt(), p.corse.size - 1, tratti)
+    }
+
+    companion object {
+        /** Sotto questa distanza si e' gia' li'. */
+        private const val METRI_DA_DIRE = 25.0
+    }
+}
+
+/** Il pezzo di tracciato tra la prima e l'ultima delle [fermate]; se non si trova, le fermate unite. */
+fun pezzoDiForma(forma: List<Punto>, fermate: List<Punto>): List<Punto> {
+    if (forma.size < 2 || fermate.size < 2) return fermate
+    fun vicino(p: Punto, da: Int): Pair<Int, Double> {
+        var i = da
+        var d = Double.MAX_VALUE
+        for (k in da until forma.size) {
+            val x = metriVicini(p.lat, p.lon, forma[k].lat, forma[k].lon)
+            if (x < d) {
+                d = x
+                i = k
+            }
+        }
+        return i to d
+    }
+    val (i, di) = vicino(fermate.first(), 0)
+    val (j, dj) = vicino(fermate.last(), i)
+    if (di > 250 || dj > 250 || j <= i) return fermate
+    return forma.subList(i, j + 1).toList()
+}
+
+/** Tutto a piedi, se e' una passeggiata ragionevole. */
+private fun tuttoAPiedi(da: Luogo, a: Luogo, istante: Long, arrivaEntro: Boolean): Tragitto? {
+    val metri = metriVicini(da.lat, da.lon, a.lat, a.lon)
+    if (metriAPiedi(metri) > 3_500) return null
+    val durata = secondiAPiedi(metri)
+    val parte = if (arrivaEntro) istante - durata * 1000L else istante
+    val arriva = parte + durata * 1000L
+    val x = Tappa(da.nome, da.lat, da.lon, null, null, null, parte, parte)
+    val y = Tappa(a.nome, a.lat, a.lon, null, null, null, arriva, arriva)
+    val tratto = Tratto(
+        "WALK", parte, arriva, parte, arriva, false, durata, metriAPiedi(metri), x, y, "", "", null, "", emptyList(),
+        listOf(Punto(da.lat, da.lon), Punto(a.lat, a.lon)), emptyList(), false, emptyList(),
+    )
+    return Tragitto(parte, arriva, durata, 0, listOf(tratto))
+}
+
+/** Il giorno di servizio di un istante: prima delle 3 di notte e' ancora la sera prima. */
+internal fun giornoDiServizio(istante: Long) = if (oraDelGiornoARoma(istante) < 3) giornoARoma(istante - 4 * 3600_000L) else giornoARoma(istante)
+
+/** Il tracciato di uno schema dall'orario (quello del percorso tipico della linea nella stessa direzione). */
+internal fun formeDellOrario(orario: Orario): (SchemaLinea) -> List<Punto> {
+    val lette = HashMap<String, List<Punto>>()
+    return { s ->
+        lette.getOrPut(s.linea.id + "/" + s.direzione) {
+            runCatching { orario.percorsi(s.linea.id).firstOrNull { it.direzione == s.direzione }?.let { orario.forma(it.forma) } }.getOrNull().orEmpty()
+        }
+    }
+}
+
+/** I cursori dei risultati calcolati qui: "orario:" e da quando cercare. */
+internal const val CURSORE_LOCALE = "orario:"
+
+/**
+ * I tragitti con l'orario del telefono, o null se non ce ne sono (o se questo orario
+ * non ha le partenze: e' stato scaricato da una versione vecchia).
+ */
+suspend fun tragittiSenzaRete(
+    orario: Orario,
+    partenza: Luogo,
+    arrivo: Luogo,
+    istante: Long?,
+    arrivaEntro: Boolean,
+    evitate: List<LineaEvitata>,
+): EsitoRicercaTragitti? = withContext(dispatcherDati) {
+    val quando = istante ?: adessoMs()
+    val rete = runCatching { orario.reteOraria(giornoDiServizio(quando)) }.getOrNull() ?: return@withContext null
+    val senzaEvitare = CercaLocale(rete)
+    val forme = formeDellOrario(orario)
+    val trovati = (if (evitate.isEmpty()) senzaEvitare else CercaLocale(rete, evitate)).tragitti(partenza, arrivo, quando, arrivaEntro, forma = forme)
+    val piedi = tuttoAPiedi(partenza, arrivo, quando, arrivaEntro)
+    if (trovati.isEmpty() && piedi == null) return@withContext null
+    val usate = if (evitate.isEmpty()) emptyList() else {
+        val come = senzaEvitare.tragitti(partenza, arrivo, quando, arrivaEntro)
+        evitate.filter { e -> come.any { usaLineeEvitate(it, listOf(e)) } }
+    }
+    EsitoRicercaTragitti(
+        tragitti = trovati,
+        soloAPiedi = piedi,
+        cursorePrima = null,
+        cursoreDopo = if (arrivaEntro) null else trovati.maxOfOrNull { it.partenza }?.let { CURSORE_LOCALE + (it + 60_000) },
+        calcolatoAlle = adessoMs(),
+        errore = null,
+        evitateUsate = usate,
+        nota = notaSenzaRete(),
+    )
+}
+
+/** Quello che si legge sopra i risultati calcolati nel telefono. */
+fun notaSenzaRete(): String =
+    tx("Transitous non risponde: questi tragitti li ha calcolati Palina con l'orario nel telefono. Sono orari programmati, senza ritardi, deviazioni e treni di Trenitalia.") +
+        if (OpzioniTragitti.senzaGradini) " " + tx("Non si sa se sono senza gradini.") else ""

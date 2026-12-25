@@ -24,7 +24,13 @@ data class EsitoRicercaTragitti(
     val errore: String?,
     /** Le linee e le fermate evitate che questa ricerca avrebbe usato: senza di loro i risultati sono diversi. */
     val evitateUsate: List<LineaEvitata> = emptyList(),
-)
+    /** Calcolati nel telefono perche' Transitous non risponde (vedi TragittiLocali.kt): da dire sopra i risultati. */
+    val nota: String? = null,
+    /** All'ora del viaggio piove: i tragitti con meno strada a piedi vengono per primi. */
+    val piove: Boolean = false,
+) {
+    val senzaRete: Boolean get() = nota != null
+}
 
 private fun conErrore(messaggio: String) = EsitoRicercaTragitti(emptyList(), null, null, null, adessoMs(), messaggio)
 
@@ -52,6 +58,14 @@ suspend fun cercaTragitti(
         return conErrore(tx("Partenza e arrivo sono nello stesso punto."))
     }
     val evitate = (lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs()) + evitateInPiu).distinctBy { it.chiave }
+    // Transitous non risponde: i tragitti con l'orario del telefono; se non si puo', l'errore
+    suspend fun nelTelefono(errore: String): EsitoRicercaTragitti = try {
+        orario?.let { tragittiSenzaRete(it, partenza, arrivo, istante, arrivaEntro, evitate) } ?: conErrore(errore)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        conErrore(errore)
+    }
     return try {
         if (evitate.isEmpty()) {
             val r = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, null)
@@ -62,9 +76,9 @@ suspend fun cercaTragitti(
     } catch (e: CancellationException) {
         throw e
     } catch (e: ErroreTransitous) {
-        conErrore(e.message ?: tx("Transitous non ha risposto."))
+        nelTelefono(e.message ?: tx("Transitous non ha risposto."))
     } catch (_: Exception) {
-        conErrore(tx("Non riesco a contattare Transitous. Controlla la connessione e riprova."))
+        nelTelefono(tx("Non riesco a contattare Transitous. Controlla la connessione e riprova."))
     }
 }
 
@@ -184,6 +198,14 @@ suspend fun altriTragitti(
     val cursore = (if (dopo) attuale.cursoreDopo else attuale.cursorePrima) ?: return attuale
     return try {
         val evitate = lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs())
+        if (cursore.startsWith(CURSORE_LOCALE)) {
+            val da = cursore.removePrefix(CURSORE_LOCALE).toLongOrNull() ?: return attuale
+            val altri = orario?.let { tragittiSenzaRete(it, partenza, arrivo, da, false, evitate) } ?: return attuale.copy(cursoreDopo = null)
+            return attuale.copy(
+                tragitti = (attuale.tragitti + altri.tragitti).distinctBy { it.chiave }.sortedBy { it.partenza },
+                cursoreDopo = altri.cursoreDopo,
+            )
+        }
         // con linee evitate anche nelle altre pagine servono le alternative, se no potrebbe non comparire niente
         val r = if (evitate.isEmpty()) {
             val t = Transitous.tragitti(partenza, arrivo, istante, arrivaEntro, cursore)
@@ -260,6 +282,8 @@ data class CartaTragitto(
     val ultimaCorsa: String? = null,
     /** "Monopattino Bird a 60 m: 4 min invece di 12 a piedi", o null. */
     val condivisione: String? = null,
+    /** "Sosta a Farmacia: 10:12 – 10:30", o null. */
+    val sosta: String? = null,
 )
 
 /** Il colore di un tratto: quello della linea, se Transitous lo da', o porpora. */
@@ -302,10 +326,11 @@ fun cartaTragitto(
             (testoPartiTra(t, adessoMs)?.let { "$it. " } ?: "") +
             (testoPrimo?.let { "$it. " } ?: "") + txn("{1}, {0} minuto a piedi.", "{1}, {0} minuti a piedi.", t.minutiAPiedi, cambi) +
             (if (t.mezzi.any { it.cancellato }) " " + tx("Corsa soppressa.") else "") +
-            (ultime[t.chiave]?.let { " $it." } ?: ""),
+            (ultime[t.chiave]?.let { " $it." } ?: "") + (t.sosta?.let { " " + testoSosta(it) + "." } ?: ""),
         partiTra = testoPartiTra(t, adessoMs),
         ultimaCorsa = ultime[t.chiave],
         condivisione = condivisione[t.chiave],
+        sosta = t.sosta?.let { testoSosta(it) },
     )
 }
 
@@ -377,6 +402,8 @@ data class BloccoTragitto(
     val corsaId: String,
     /** "mezzo accessibile · di solito +3′" ([noteTratto]). */
     val note: String = "",
+    /** "Sosta a Farmacia: 10:12 – 10:30", se prima di questo pezzo ci si ferma. */
+    val sostaPrima: String? = null,
 )
 
 /** Il dettaglio di un tragitto: intestazione, estremi e blocchi. */
@@ -433,7 +460,7 @@ fun dettaglioTragitto(t: Tragitto, affidabilita: DatiAffidabilita? = null): Dett
                 note = noteTratto(tr, affidabilita),
             )
         }
-    },
+    }.mapIndexed { i, b -> if (t.sosta?.tratto == i) b.copy(sostaPrima = testoSosta(t.sosta)) else b },
 )
 
 /** "La vettura 4012 è a 300 m dalla fermata · rilevata 20 s fa". */
