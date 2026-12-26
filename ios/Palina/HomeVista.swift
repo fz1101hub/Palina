@@ -199,7 +199,10 @@ struct HomeVista: View {
         // il volo salvato: quando uscire per l'aeroporto
         if let p = VoloKt.voloInVista(p: servizi.partenzaVolo, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) {
             Section(TestiVolo.shared.SEZIONE) {
-                Button { Richieste.condivise.apri = p.apri } label: { CartaAppuntamento(appuntamento: p) }
+                Button {
+                    SceltaVolo.condivisa.apri()
+                    navigazione.percorso.append(.volo)
+                } label: { CartaAppuntamento(appuntamento: p) }
             }
         }
         // "Dal calendario": quando uscire per gli appuntamenti

@@ -223,6 +223,24 @@ class ViaggiTest {
     }
 
     @Test
+    fun abbonamentoRinnovatoEVoloInHome() {
+        // rinnovato prima che scada: il mese dopo; scaduto da cinque giorni: quello di adesso
+        assertEquals("2027-01-31", abbonamentoRinnovato(Abbonamento("mese", "2026-12-31"), il(29, 10, 0)).scade)
+        assertEquals("2027-01-31", abbonamentoRinnovato(Abbonamento("mese", "2026-12-31"), istanteARoma(2027, 1, 5, 10, 0)).scade)
+        assertEquals("2027-12-31", abbonamentoRinnovato(Abbonamento("anno", "2026-12-31"), il(31, 10, 0)).scade)
+        // il volo di domani: "Domani" fino a mezzanotte, poi no, anche se non si e' ricalcolato
+        val parte = il(23, 7, 5)
+        val p = PartenzaAppuntamento(ID_VOLO, "Volo da Fiumicino · 10:00", "Esci alle 7:05", "FL1", parte, il(23, 8, 0), parte - 30 * 60_000, "", "", "", "Esci alle 7:05.")
+        assertEquals("Domani · Esci alle 7:05", voloInVista(p, il(22, 23, 0))!!.esci)
+        assertEquals("Esci alle 7:05", voloInVista(p, il(23, 0, 10))!!.esci)
+        assertEquals("23 dicembre · Esci alle 7:05", voloInVista(p, il(20, 9, 0))!!.esci)
+        assertNull(voloInVista(p, il(23, 7, 20)))
+        assertNull(voloInVista(null, il(23, 7, 0)))
+        val v = voloNuovo(il(22, 23, 30))
+        assertEquals(il(23, 10, 0), v.decollo)
+    }
+
+    @Test
     fun mappaDalVivo() {
         val orario = Orario(TragittiLocaliTest.CittaFinta())
         val adesso = t0 / 1000

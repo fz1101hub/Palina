@@ -312,7 +312,9 @@ private fun Navigazione() {
     ) {
         composable("home") {
             val semplice by Archivio.semplice.collectAsStateWithLifecycle()
-            if (semplice) {
+            // la scorciatoia "Numero della palina" apre la ricerca, che sta nella Home di sempre
+            val cercaPalina by Richieste.cercaPalina.collectAsStateWithLifecycle()
+            if (semplice && !cercaPalina) {
                 HomeSempliceSchermo(
                     apriMeta = { vai("semplice") },
                     scegliLuogo = { campo -> vai("luogo/$campo") },

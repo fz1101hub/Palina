@@ -94,7 +94,7 @@ object Sveglie {
 
     /** Dice quello che e' ora di dire e mette la prossima sveglia. */
     suspend fun giro(context: Context) = unaAllaVolta.withLock {
-        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null
+        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null || Archivio.abbonamento.value != null
         if (serve) programma(context, System.currentTimeMillis() + RISERVA_MS)
         // il biglietto e gli appuntamenti sono gia' pronti; l'ultimo mezzo aspetta l'orario
         val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context))

@@ -374,6 +374,7 @@ class MotoreSegui(private val orario: Orario) {
     /** Il viaggio guidato (allora [seguito] e' null: si segue una cosa sola). */
     private var viaggio: Viaggio? = null
     private var ultimiTempi = 0L
+    private var ultimoGiro = 0L
     private var dubbio: String? = null
 
     /** Riprende un seguimento o un viaggio salvato (null se e' gia' finito). */
@@ -393,6 +394,7 @@ class MotoreSegui(private val orario: Orario) {
         seguito = null
         mancanti = null
         ultimiTempi = 0L
+        ultimoGiro = 0L
         dubbio = null
         return stato()
     }
@@ -665,6 +667,9 @@ class MotoreSegui(private val orario: Orario) {
     private suspend fun aggiornaViaggio() {
         val v = viaggio ?: return
         val adesso = adessoMs()
+        // finche' manca piu' di mezz'ora all'uscita bastano i tempi ogni cinque minuti
+        if (v.uscito == 0L && v.daQui == 0L && v.esci() - adesso > 30 * 60_000L && adesso - ultimoGiro in 0 until 5 * 60_000L) return
+        ultimoGiro = adesso
         val tempi = tempiViaggio(v, adesso)
         // intanto si puo' aver toccato "Sto uscendo" o "L'ho perso": i tempi valgono solo per gli stessi tratti
         val attuale = viaggio ?: return

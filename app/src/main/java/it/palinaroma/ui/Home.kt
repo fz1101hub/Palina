@@ -485,7 +485,7 @@ private fun Tabellone(
         // il volo salvato: quando uscire per l'aeroporto
         voloInVista(partenzaVolo, adessoMs)?.let { p ->
             item(key = "titolo-volo") { Intestazione(TestiVolo.SEZIONE) }
-            item(key = "volo") { CartaAppuntamento(p, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { apriRichiesta(p.apri) } }
+            item(key = "volo") { CartaAppuntamento(p, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), apriVolo) }
         }
         // "Dal calendario": quando uscire per gli appuntamenti
         val inVista = appuntamentiInVista(appuntamenti, adessoMs)
