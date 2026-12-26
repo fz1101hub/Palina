@@ -25,7 +25,7 @@ struct ImpostazioniVista: View {
 
     /** C'e' qualcosa di acceso che arriva con una notifica. */
     private var conNotifiche: Bool {
-        scelteAvvisi.scelta.attiva || !promemorie.elenco.isEmpty || servizi.ultimoMezzo.attivo || servizi.conCalendario
+        scelteAvvisi.scelta.attiva || !promemorie.elenco.isEmpty || servizi.ultimoMezzo.attivo || servizi.conCalendario || servizi.abbonamento != nil || servizi.volo != nil
     }
     private let testi = TestiImpostazioni.shared
 
@@ -128,8 +128,12 @@ struct ImpostazioniVista: View {
         ScrollViewReader { vista in
             elenco.task {
                 // prove sul simulatore: i giorni e le ore degli avvisi, in fondo alla schermata
-                guard Prova.avvisi || Prova.servizi else { return }
+                guard Prova.avvisi || Prova.servizi || Prova.abbonamento else { return }
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
+                if Prova.abbonamento {
+                    vista.scrollTo("abbonamento", anchor: .top)
+                    return
+                }
                 vista.scrollTo(Prova.servizi ? "ultimo-mezzo" : "giorni-avvisi", anchor: Prova.servizi ? .top : .center)
             }
         }
@@ -267,7 +271,10 @@ struct ImpostazioniVista: View {
             .onAppear { leggiLineeConAvvisi() }
             .onChange(of: scelteAvvisi.scelta) { leggiLineeConAvvisi() }
             .sheet(item: $promemoriaAperto) { PromemoriaVista(aperto: $0) }
+            Section { SceltaAbbonamento().id("abbonamento") } header: { Text(TestiAbbonamento.shared.TITOLO) } footer: { Text(TestiAbbonamento.shared.SPIEGAZIONE) }
             Section {
+                InterruttoreSemplice()
+                InterruttoreMappa()
                 InterruttorePioggia()
                 InterruttoreMese()
             }

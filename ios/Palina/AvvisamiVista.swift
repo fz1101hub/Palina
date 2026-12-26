@@ -181,6 +181,8 @@ struct AvvisamiVista: View {
 /** L'avviso in corso (in Home): come nella Live Activity, con i pulsanti. */
 struct SchedaSeguito: View {
     let stato: StatoSegui
+    /** Fuori dalla schermata del viaggio: il pulsante per aprirla. */
+    var conPassi = true
     @EnvironmentObject private var seguito: Seguito
     @EnvironmentObject private var navigazione: Navigazione
     @AppStorage("cifre_led") private var cifreLed = true
@@ -189,7 +191,7 @@ struct SchedaSeguito: View {
         let conto = Date(timeIntervalSince1970: Double(stato.contoMs) / 1000)
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
-                BadgeLinea(nome: stato.linea, colore: stato.colore, grande: true)
+                if !stato.linea.isEmpty { BadgeLinea(nome: stato.linea, colore: stato.colore, grande: true) }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(stato.titoloScheda).font(.headline).foregroundStyle(Tavolozza.accento).lineLimit(2)
                     Text(stato.testoScheda).font(.footnote).foregroundStyle(.secondary).lineLimit(3)
@@ -220,13 +222,17 @@ struct SchedaSeguito: View {
                 .tint(Tavolozza.oro)
             }
             Text(stato.dettaglio).font(.caption).foregroundStyle(.secondary)
-            HStack(spacing: 14) {
-                Spacer(minLength: 0)
+            DisposizioneACapo(spazio: 14) {
+                if conPassi, stato.viaggio != nil {
+                    Button(TestiViaggio.shared.APRI) { navigazione.percorso.append(.viaggio) }
+                        .buttonStyle(.borderless)
+                        .accessibilityIdentifier("tutti-i-passi")
+                }
                 if stato.mostraUscito {
                     Button(tx("Sto uscendo")) { seguito.stoUscendo() }.buttonStyle(.borderless)
                 }
                 if stato.mostraSuccessivo {
-                    Button(tx("Prendo il successivo")) { Task { await seguito.prendiSuccessivo() } }.buttonStyle(.borderless)
+                    Button(stato.testoSuccessivo) { Task { await seguito.prendiSuccessivo() } }.buttonStyle(.borderless)
                 }
                 if stato.mostraScegli {
                     Button(tx("Scegli dove scendi")) { navigazione.percorso.append(.scendi) }

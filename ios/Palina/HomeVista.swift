@@ -192,6 +192,16 @@ struct HomeVista: View {
         if servizi.biglietto?.valido(adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) == true {
             Section { SchedaBiglietto() }
         }
+        // l'abbonamento che sta per scadere, o scaduto da poco
+        if let a = servizi.abbonamento, let c = AbbonamentoKt.cartaAbbonamento(a: a, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)), c.inHome {
+            Section { SchedaAbbonamento(abbonamento: a, carta: c) }
+        }
+        // il volo salvato: quando uscire per l'aeroporto
+        if let p = VoloKt.voloInVista(p: servizi.partenzaVolo, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) {
+            Section(TestiVolo.shared.SEZIONE) {
+                Button { Richieste.condivise.apri = p.apri } label: { CartaAppuntamento(appuntamento: p) }
+            }
+        }
         // "Dal calendario": quando uscire per gli appuntamenti
         let inVista = CalendarioKt.appuntamentiInVista(elenco: servizi.appuntamenti, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
         if !inVista.isEmpty {

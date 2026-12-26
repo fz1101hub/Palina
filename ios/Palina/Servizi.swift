@@ -30,6 +30,15 @@ final class Servizi: ObservableObject {
     @Published private(set) var contaMese: Bool
     @Published private(set) var diario: [String: MeseDiario]
     @Published private(set) var statoMetro: StatoFerro?
+    /** L'abbonamento Metrebus, scritto da chi lo ha. */
+    @Published private(set) var abbonamento: Abbonamento?
+    /** La mappa dal vivo in Home: accesa, si puo' spegnere. */
+    @Published private(set) var mappaDalVivo: Bool
+    /** La modalita' semplice al posto della Home. */
+    @Published private(set) var semplice: Bool
+    /** Il volo salvato, e quando uscire per prenderlo. */
+    @Published private(set) var volo: Volo?
+    @Published private(set) var partenzaVolo: PartenzaAppuntamento?
 
     private let memoria = UserDefaults.standard
     private var orario: Orario?
@@ -45,7 +54,17 @@ final class Servizi: ObservableObject {
         appuntamenti = CodificaAppuntamenti.shared.leggi(testo: memoria.string(forKey: "appuntamenti"))
         contaMese = memoria.object(forKey: "conta_mese") as? Bool ?? true
         diario = CodificaDiario.shared.leggi(testo: memoria.string(forKey: "diario"))
+        abbonamento = CodificaAbbonamento.shared.leggi(testo: memoria.string(forKey: "abbonamento"))
+        mappaDalVivo = memoria.object(forKey: "mappa_dal_vivo") as? Bool ?? true
+        semplice = memoria.bool(forKey: "semplice")
+        volo = CodificaVolo.shared.leggi(testo: memoria.string(forKey: "volo"))
+        partenzaVolo = CodificaAppuntamenti.shared.leggi(testo: memoria.string(forKey: "partenza_volo")).first
         if Prova.servizi { prova() }
+        if Prova.abbonamento { abbonamento = AbbonamentoKt.conScadenza(a: Abbonamento(tipo: "anno", scade: ""), ms: adesso + 86_400_000) }
+        if Prova.semplice {
+            semplice = true
+            ultimoMezzo = ultimoMezzo.conCasa(luogo: UltimoMezzoKt.casaQui(lat: 41.9075, lon: 12.4470))
+        }
     }
 
     func prepara(orario: Orario) {
@@ -58,6 +77,7 @@ final class Servizi: ObservableObject {
      */
     func aggiorna() async {
         await programma()
+        await leggiVolo()
         await leggiCalendario()
     }
 
@@ -91,7 +111,7 @@ final class Servizi: ObservableObject {
     func posizioneNuova(_ p: CLLocation) {
         guard abs(p.timestamp.timeIntervalSinceNow) < 120, p.horizontalAccuracy >= 0, p.horizontalAccuracy < 1000 else { return }
         PosizioneRicordata.salva(p.coordinate.latitude, p.coordinate.longitude, p.timestamp)
-        guard orario != nil, ultimoMezzo.pronto || conCalendario else { return }
+        guard orario != nil, ultimoMezzo.pronto || conCalendario || volo != nil else { return }
         if let c = calcolatoDa, c.posto.distance(from: p) < 500 || Date().timeIntervalSince(c.quando) < 5 * 60 { return }
         calcolatoDa = (p, Date())
         Task { await aggiorna() }
@@ -148,6 +168,68 @@ final class Servizi: ObservableObject {
         return try? await UltimoMezzoKt.avvisoUltimoMezzo(
             orario: orario, scelta: ultimoMezzo, posizione: Punto(lat: qui.lat, lon: qui.lon), posizioneMs: qui.ms, adessoMs: adesso, presto: true
         )
+    }
+
+    // MARK: - Abbonamento, mappa dal vivo, modalita' semplice
+
+    func impostaAbbonamento(_ a: Abbonamento?) {
+        abbonamento = a
+        memoria.set(CodificaAbbonamento.shared.scrivi(a: a), forKey: "abbonamento")
+        Task { await programma() }
+    }
+
+    func impostaMappaDalVivo(_ si: Bool) {
+        mappaDalVivo = si
+        memoria.set(si, forKey: "mappa_dal_vivo")
+    }
+
+    func impostaSemplice(_ si: Bool) {
+        semplice = si
+        memoria.set(si, forKey: "semplice")
+    }
+
+    // MARK: - Il volo
+
+    private var ultimoVolo: Int64 = 0
+
+    /** Il volo da non perdere (nil: si toglie). */
+    func salvaVolo(_ v: Volo?) {
+        volo = v
+        memoria.set(CodificaVolo.shared.scrivi(v: v), forKey: "volo")
+        salvaPartenzaVolo(nil)
+        Task {
+            if v != nil { await chiediNotifiche() }
+            await leggiVolo(subito: true)
+            await programma()
+        }
+    }
+
+    private func salvaPartenzaVolo(_ p: PartenzaAppuntamento?) {
+        partenzaVolo = p
+        memoria.set(CodificaAppuntamenti.shared.scrivi(elenco: p.map { [$0] } ?? []), forKey: "partenza_volo")
+    }
+
+    /** Quando uscire per il volo salvato: ogni ora nel giorno del volo, ogni sei prima. Dopo il decollo si toglie da solo. */
+    func leggiVolo(subito: Bool = false) async {
+        guard let v = volo else { return }
+        let ora = adesso
+        if v.decollo < ora {
+            volo = nil
+            memoria.removeObject(forKey: "volo")
+            salvaPartenzaVolo(nil)
+            await programma()
+            return
+        }
+        guard let orario else { return }
+        let ogni: Int64 = v.decollo - ora < 24 * 3_600_000 ? 3_600_000 : 6 * 3_600_000
+        guard subito || ora - ultimoVolo >= ogni else { return }
+        let qui = PosizioneRicordata.conOra(entro: Double(CalendarioKt.POSIZIONE_APPUNTAMENTI_MS) / 1000)
+        let p = try? await VoloKt.partenzaPerVolo(orario: orario, v: v, qui: qui.map { Punto(lat: $0.lat, lon: $0.lon) }, adessoMs: ora, prima: partenzaVolo)
+        // tolto o cambiato intanto
+        guard volo == v, !Task.isCancelled else { return }
+        ultimoVolo = ora
+        salvaPartenzaVolo(p)
+        await programma()
     }
 
     // MARK: - Pioggia
@@ -274,8 +356,7 @@ final class Servizi: ObservableObject {
 
     /** Un viaggio seguito con Avvisami e' finito ([json]: il seguimento salvato). */
     func registraViaggio(_ json: String?) {
-        guard let s = SeguiKt.seguimentoDaJson(testo: json) else { return }
-        scriviDiario { DiarioKt.diarioConViaggio(d: $0, s: s, adessoMs: adesso) }
+        scriviDiario { DiarioKt.diarioDaSalvato(d: $0, json: json, adessoMs: adesso) }
     }
 
     // MARK: - Notifiche
@@ -309,8 +390,16 @@ final class Servizi: ObservableObject {
         if let b = biglietto, b.valido(adessoMs: ora), let a = BigliettoKt.avvisoBiglietto(b: b, adessoMs: b.dal) {
             voci.append(Voce(cosa: BigliettoKt.ID_BIGLIETTO, chiave: String(b.dal), alle: a.quando, titolo: a.titolo, testo: a.testo, apri: "home", scade: b.scade))
         }
-        if conCalendario {
-            for a in CalendarioKt.appuntamentiInVista(elenco: appuntamenti, adessoMs: ora) where a.avvisoAlle > 0 {
+        // l'abbonamento: tre giorni prima e l'ultimo giorno, di mattina (vale tutto il giorno)
+        for (i, a) in AbbonamentoKt.avvisiAbbonamento(a: abbonamento).enumerated() where a.quando > ora - 14 * 3_600_000 {
+            voci.append(Voce(
+                cosa: "\(AbbonamentoKt.ID_ABBONAMENTO)-\(i)", chiave: abbonamento?.scade ?? "", alle: a.quando,
+                titolo: a.titolo, testo: a.testo, apri: "home", scade: a.quando + 14 * 3_600_000
+            ))
+        }
+        let daSeguire = (conCalendario ? appuntamenti : []) + (partenzaVolo.map { [$0] } ?? [])
+        if !daSeguire.isEmpty {
+            for a in CalendarioKt.appuntamentiInVista(elenco: daSeguire, adessoMs: ora) where a.avvisoAlle > 0 {
                 voci.append(Voce(
                     cosa: TestiCalendario.shared.codice(id: a.id), chiave: String(a.inizio), alle: a.avvisoAlle,
                     titolo: a.avvisoTitolo, testo: a.avvisoTesto, apri: a.apri, scade: a.inizio

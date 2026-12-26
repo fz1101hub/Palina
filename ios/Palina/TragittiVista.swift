@@ -66,6 +66,13 @@ final class Tragitti: ObservableObject {
         Sincronia.condivisa.cambiati()
     }
 
+    /** Un posto scelto per un'altra cosa (il volo, "Dove ci vediamo"): resta tra i recenti. */
+    func ricorda(_ luogo: Luogo) {
+        guard let motore, luogo.tipo != .posizione else { return }
+        memoria.set(motore.ricorda(salvati: memoria.string(forKey: "luoghi_recenti") ?? "", luogo: luogo), forKey: "luoghi_recenti")
+        Sincronia.condivisa.cambiati()
+    }
+
     var recenti: [Luogo] { motore?.recenti(salvati: memoria.string(forKey: "luoghi_recenti") ?? "") ?? [] }
 
     /** "Passa per...": una sosta lungo il tragitto ([minuti] nil: quelli di prima, o un quarto d'ora). */
@@ -77,6 +84,16 @@ final class Tragitti: ObservableObject {
     }
 
     func togliSosta() { motore?.togliSosta(); aggiorna() }
+
+    /** Partenza, arrivo e ora insieme (dal volo, dal parcheggio, da "Dove ci vediamo"); senza ora: adesso. */
+    func imposta(da: Luogo, a: Luogo, parte: Int64? = nil, arriva: Int64? = nil) {
+        guard let motore else { return }
+        motore.togliSosta()
+        motore.scegliDa(luogo: da)
+        motore.scegliA(luogo: a)
+        if let arriva { motore.arriva(istante: arriva) } else if let parte { motore.parti(istante: parte) } else { motore.adesso() }
+        aggiorna()
+    }
 
     /** Dall'ultimo mezzo per casa o da un appuntamento: da qui fin li', per l'ora detta. */
     func vai(_ richiesta: RichiestaVai) { motore?.vai(richiesta: richiesta); aggiorna() }
@@ -177,6 +194,16 @@ struct TragittiVista: View {
                     .tint(Tavolozza.oro)
                     .accessibilityIdentifier("senza-gradini")
                     sosta(stato)
+                    // in macchina fino a un parcheggio di scambio, poi coi mezzi: gli stessi posti e la stessa ora
+                    if stato.da != nil, stato.a != nil {
+                        Button {
+                            SceltaAuto.condivisa.apri(stato)
+                            navigazione.percorso.append(.auto)
+                        } label: {
+                            Label(TestiAuto.shared.TITOLO, systemImage: "car")
+                        }
+                        .accessibilityIdentifier("auto-metro")
+                    }
                     lineeEvitate(stato)
                 }
                 if tragitti.motore?.servePosizione() == true && posizione.negata {
@@ -236,6 +263,10 @@ struct TragittiVista: View {
             await tragitti.cercaSeServe(posizione: posizione)
             if Prova.apriPrimoTragitto, tragitti.stato?.carte.isEmpty == false, navigazione.percorso.last == .tragitti {
                 navigazione.percorso.append(.dettaglioTragitto(0))
+            }
+            if Prova.auto, let stato = tragitti.stato, stato.a != nil, navigazione.percorso.last == .tragitti {
+                SceltaAuto.condivisa.apri(stato)
+                navigazione.percorso.append(.auto)
             }
         }
         // "Parti tra 4 min" segue l'ora anche restando su questa schermata
@@ -559,7 +590,7 @@ private struct SceltaQuando: View {
 }
 
 /** Oggi o domani e l'ora, per partire o arrivare. */
-private struct DialogoOrario: View {
+struct DialogoOrario: View {
     let arrivo: Bool
     let conferma: (Date) -> Void
     @Environment(\.dismiss) private var chiudi
@@ -731,7 +762,7 @@ struct SceltaLuogoVista: View {
             }
             if testo.trimmingCharacters(in: .whitespaces).count < 3 {
                 // la casa e una sosta sono posti fermi: "la mia posizione" non vale
-                let fermo = campo == "casa" || campo == "sosta"
+                let fermo = ["casa", "sosta", "incontro-suo", "semplice"].contains(campo)
                 if !fermo {
                     Section {
                         riga(Luogo.companion.posizione(), icona: "location.fill", dettaglio: tx("Dal telefono: va a Transitous solo per calcolare il tragitto"))
@@ -803,6 +834,8 @@ struct SceltaLuogoVista: View {
         case "da": return tx("Da dove parti?")
         case "casa": return TestiUltimoMezzo.shared.DOVE
         case "sosta": return TestiSosta.shared.AGGIUNGI
+        case "volo", "incontro-mio": return tx("Da dove parti?")
+        case "incontro-suo": return TestiIncontro.shared.ALTRO
         default: return tx("Dove vai?")
         }
     }
@@ -811,6 +844,10 @@ struct SceltaLuogoVista: View {
         switch campo {
         case "casa": Servizi.condivisi.impostaUltimoMezzo(Servizi.condivisi.ultimoMezzo.conCasa(luogo: luogo))
         case "sosta": tragitti.impostaSosta(luogo, minuti: nil)
+        case "volo": tragitti.ricorda(luogo); SceltaVolo.condivisa.parti(luogo)
+        case "incontro-mio": tragitti.ricorda(luogo); SceltaIncontro.condivisa.scegliMio(luogo)
+        case "incontro-suo": tragitti.ricorda(luogo); SceltaIncontro.condivisa.scegliSuo(luogo)
+        case "semplice": tragitti.ricorda(luogo); SceltaSemplice.condivisa.scelta = luogo
         default: tragitti.scegli(luogo, campo: campo)
         }
         chiudi()
@@ -882,6 +919,7 @@ struct DettaglioTragittoVista: View {
                     mappa
                         .frame(height: g.size.height * 0.45)
                     List {
+                        PulsanteGuidami(indice: indice)
                         RigaEstremo(partenza: true, testo: dettaglio.partenza, ora: dettaglio.oraPartenza)
                         ForEach(Array(dettaglio.blocchi.enumerated()), id: \.offset) { i, blocco in
                             // "Passa per...": la sosta tra i due pezzi del viaggio
@@ -932,8 +970,10 @@ struct DettaglioTragittoVista: View {
         }
         // il tragitto scelto: le sue linee sono tra quelle che usi
         .onAppear { ScelteAvvisi.condivise.registra(tragitti.motore?.lineeUsate(indice: Int32(indice)) ?? []) }
-        .task(id: servizi.biglietto?.dal) {
-            biglietto = try? await tragitti.motore?.biglietto(indice: Int32(indice), biglietto: CodificaBiglietto.shared.scrivi(b: servizi.biglietto))
+        .task(id: "\(servizi.biglietto?.dal ?? 0)#\(CodificaAbbonamento.shared.scrivi(a: servizi.abbonamento))") {
+            biglietto = try? await tragitti.motore?.biglietto(
+                indice: Int32(indice), biglietto: CodificaBiglietto.shared.scrivi(b: servizi.biglietto), abbonamento: CodificaAbbonamento.shared.scrivi(a: servizi.abbonamento)
+            )
         }
         .task { avvisi = (try? await tragitti.motore?.avvisi(indice: Int32(indice))) ?? [] }
         .task { await seguiVetture() }

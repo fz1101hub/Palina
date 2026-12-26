@@ -69,7 +69,8 @@ struct PulsantiHome: View {
                     .accessibilityAddTraits(.isButton)
                     .accessibilityLabel([TestiStatoMetro.shared.TITOLO, servizi.statoMetro?.riassunto].compactMap { $0 }.joined(separator: ". "))
                     .accessibilityIdentifier("stato-metro")
-                if servizi.biglietto?.valido(adessoMs: adessoMs()) != true {
+                if servizi.mappaDalVivo { pulsante(TestiMezziVicini.shared.BREVE, "mappa") { navigazione.percorso.append(.mappa) } }
+                if servizi.biglietto?.valido(adessoMs: adessoMs()) != true, servizi.abbonamento?.valido(ms: adessoMs()) != true {
                     Menu {
                         ForEach(BigliettoKt.tipiBiglietto(), id: \.codice) { t in
                             Button { servizi.timbra(t.codice) } label: {
@@ -82,13 +83,20 @@ struct PulsantiHome: View {
                     }
                     .accessibilityIdentifier("timbra")
                 }
-                if servizi.contaMese {
-                    Button { navigazione.percorso.append(.mese) } label: { Pillolone { Text(TestiDiario.shared.TITOLO) } }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("mese")
+                pulsante(TestiIncontro.shared.TITOLO, "incontro") { navigazione.percorso.append(.incontro) }
+                pulsante(TestiVolo.shared.TITOLO, "volo") {
+                    SceltaVolo.condivisa.apri()
+                    navigazione.percorso.append(.volo)
                 }
+                if servizi.contaMese { pulsante(TestiDiario.shared.TITOLO, "mese") { navigazione.percorso.append(.mese) } }
             }
         }
+    }
+
+    private func pulsante(_ testo: String, _ codice: String, _ azione: @escaping () -> Void) -> some View {
+        Button(action: azione) { Pillolone { Text(testo) } }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier(codice)
     }
 
     private var stato: some View {
@@ -160,6 +168,65 @@ struct RigaBiglietto: View {
             }
         }
         .accessibilityIdentifier("biglietto-tragitto")
+    }
+}
+
+// MARK: - L'abbonamento
+
+/** In Home, quando sta per scadere o e' scaduto da poco. */
+struct SchedaAbbonamento: View {
+    let abbonamento: Abbonamento
+    let carta: CartaAbbonamento
+
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(carta.titolo).font(.body.bold())
+                Text(carta.sotto).font(.footnote).foregroundStyle(carta.valido ? Color.secondary : Tavolozza.accento)
+            }
+            Spacer(minLength: 8)
+            Button(TestiAbbonamento.shared.RINNOVATO) {
+                Servizi.condivisi.impostaAbbonamento(AbbonamentoKt.abbonamentoRinnovato(a: abbonamento, adessoMs: adessoMs()))
+            }
+            .buttonStyle(.borderless)
+            .font(.subheadline.bold())
+            .foregroundStyle(Tavolozza.accento)
+        }
+        .accessibilityIdentifier("scheda-abbonamento")
+    }
+}
+
+/** Nelle Impostazioni: quale abbonamento e fino a quando. */
+struct SceltaAbbonamento: View {
+    @ObservedObject private var servizi = Servizi.condivisi
+
+    var body: some View {
+        let testi = TestiAbbonamento.shared
+        let a = servizi.abbonamento
+        Picker(testi.TITOLO, selection: Binding(
+            get: { a?.tipo ?? "" },
+            set: { tipo in
+                guard tipo != (a?.tipo ?? "") else { return }
+                servizi.impostaAbbonamento(tipo.isEmpty ? nil : AbbonamentoKt.abbonamentoNuovo(tipo: tipo, adessoMs: adessoMs()))
+                if !tipo.isEmpty { Task { await servizi.chiediNotifiche(); await servizi.programma() } }
+            }
+        )) {
+            Text(testi.NESSUNO).tag("")
+            ForEach(AbbonamentoKt.tipiAbbonamento(), id: \.codice) { t in Text(t.nome).tag(t.codice) }
+        }
+        .accessibilityIdentifier("abbonamento")
+        if let a {
+            DatePicker(testi.SCADE, selection: Binding(
+                get: { Date(timeIntervalSince1970: Double(a.mezzogiorno()) / 1000) },
+                set: { servizi.impostaAbbonamento(AbbonamentoKt.conScadenza(a: a, ms: Int64($0.timeIntervalSince1970 * 1000))) }
+            ), displayedComponents: .date)
+            .environment(\.locale, Locale(identifier: Lingue.shared.attuale.codice))
+            .environment(\.timeZone, Calendar.diRoma.timeZone)
+            .accessibilityIdentifier("scadenza-abbonamento")
+            if let c = AbbonamentoKt.cartaAbbonamento(a: a, adessoMs: adessoMs()) {
+                Text(c.sotto).font(.footnote).foregroundStyle(c.valido ? Color.secondary : Tavolozza.accento)
+            }
+        }
     }
 }
 
@@ -404,6 +471,27 @@ struct SceltaCalendarioVista: View {
         } else if servizi.conCalendario, !servizi.ultimoMezzo.attivo {
             // lo stesso avviso c'e' gia' sotto l'ultimo mezzo, se e' acceso
             ServePosizione()
+        }
+    }
+}
+
+/** La mappa dal vivo in Home: accesa, si puo' spegnere. */
+struct InterruttoreMappa: View {
+    @ObservedObject private var servizi = Servizi.condivisi
+
+    var body: some View {
+        InterruttoreServizio(titolo: TestiMezziVicini.shared.INTERRUTTORE, testo: TestiMezziVicini.shared.SPIEGAZIONE, acceso: servizi.mappaDalVivo, codice: "mappa-dal-vivo") {
+            servizi.impostaMappaDalVivo($0)
+        }
+    }
+}
+
+struct InterruttoreSemplice: View {
+    @ObservedObject private var servizi = Servizi.condivisi
+
+    var body: some View {
+        InterruttoreServizio(titolo: TestiSemplice.shared.TITOLO, testo: TestiSemplice.shared.SPIEGAZIONE, acceso: servizi.semplice, codice: "modalita-semplice") {
+            servizi.impostaSemplice($0)
         }
     }
 }

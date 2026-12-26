@@ -36,6 +36,12 @@ final class Seguito: NSObject, ObservableObject {
     private let memoria = UserDefaults.standard
     private static let idAvviso = "segui-arrivo"
     private static let idDiscesa = "segui-discesa"
+    /** Gli avvisi di un viaggio guidato: uno per ogni discesa, piu' "Esci ora". */
+    private static let prefissoViaggio = "segui-viaggio-"
+    /** Quelli gia' programmati: per ognuno l'ora e il testo ("alle|testo"), salvati come i due qui sopra. */
+    private var viaggioProgrammato: [String: String] = UserDefaults.standard.dictionary(forKey: "segui_viaggio") as? [String: String] ?? [:] {
+        didSet { UserDefaults.standard.set(viaggioProgrammato, forKey: "segui_viaggio") }
+    }
 
     override init() {
         super.init()
@@ -102,6 +108,30 @@ final class Seguito: NSObject, ObservableObject {
         } else if !consentite {
             messaggio = tx("Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone.")
         }
+    }
+
+    /** Il viaggio guidato [json] (dal motore): prende il posto di quello che si seguiva. False se non si puo' piu' fare. */
+    func guida(_ json: String) async -> Bool {
+        guard let motore else { return false }
+        let consentite = Prova.guida ? true
+            : (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+        guard let nuovo = motore.avviaViaggio(json: json) else {
+            messaggio = tx("Questo tragitto non è più disponibile: torna indietro e cercalo di nuovo.")
+            return false
+        }
+        await chiudi()
+        stato = nuovo
+        await mostra(nuovo)
+        if !consentite {
+            messaggio = tx("Le notifiche di Palina sono spente: niente avvisi. Puoi attivarle nelle Impostazioni dell'iPhone.")
+        }
+        return true
+    }
+
+    /** Con la schermata del viaggio aperta: se si e' ancora alla fermata col mezzo gia' passato, lo si chiede. */
+    func doveSono(lat: Double, lon: Double, precisione: Double) {
+        guard stato?.viaggio != nil, let s = motore?.posizioneViaggio(lat: lat, lon: lon, precisione: precisione), s.viaggio != nil else { return }
+        stato = s
     }
 
     func smetti() {
@@ -180,7 +210,7 @@ final class Seguito: NSObject, ObservableObject {
         case .successivo: Task { await prendiSuccessivo() }
         case .scendi: apriScendi = true
         case .fine: smetti()
-        case .apri: break
+        case .apri: if stato?.viaggio != nil { Richieste.condivise.apri = "viaggio" }
         }
     }
 
@@ -237,8 +267,13 @@ final class Seguito: NSObject, ObservableObject {
             daTesto: s.daTesto,
             aTesto: s.aTesto,
             verso: s.verso,
-            arrivi: s.arrivi
+            arrivi: s.arrivi,
+            linea: s.viaggio != nil ? s.linea : nil,
+            colore: s.viaggio != nil ? s.colore : nil,
+            testoSuccessivo: s.viaggio != nil ? s.testoSuccessivo : nil
         )
+        // in un viaggio guidato la linea cambia: la Live Activity resta la stessa
+        let lineaFissa = s.viaggio != nil ? "" : s.linea
         // "Seguilo sulla schermata di blocco" spento: solo gli avvisi, niente Live Activity
         if !s.blocco {
             for attivita in Activity<SeguiAttributi>.activities { await attivita.end(nil, dismissalPolicy: .immediate) }
@@ -249,12 +284,12 @@ final class Seguito: NSObject, ObservableObject {
             ultimoMostrato = contenuto
             let scade = (s.fase == "scegli" ? Date().addingTimeInterval(15 * 60) : contenuto.arrivo.addingTimeInterval(90))
             let attivita = ActivityContent(state: contenuto, staleDate: scade)
-            if let aperta = Activity<SeguiAttributi>.activities.first(where: { $0.attributes.fermata == s.fermata && $0.attributes.linea == s.linea }) {
+            if let aperta = Activity<SeguiAttributi>.activities.first(where: { $0.attributes.fermata == s.fermata && $0.attributes.linea == lineaFissa }) {
                 await aperta.update(attivita)
             } else if ActivityAuthorizationInfo().areActivitiesEnabled {
                 for vecchia in Activity<SeguiAttributi>.activities { await vecchia.end(nil, dismissalPolicy: .immediate) }
                 let attributi = SeguiAttributi(
-                    linea: s.linea, capolinea: s.capolinea, fermata: s.fermata, colore: s.colore,
+                    linea: lineaFissa, capolinea: s.capolinea, fermata: s.fermata, colore: s.colore,
                     testoOra: tx("ora§adesso"), testoScaduto: tx("tempi da aggiornare: apri Palina"),
                     intestazione: s.intestazione,
                     testoUscito: tx("Sto uscendo"), testoSuccessivo: tx("Prendo il successivo"),
@@ -266,6 +301,48 @@ final class Seguito: NSObject, ObservableObject {
         }
         programma(id: Self.idAvviso, alle: s.avvisoAlleMs, titolo: s.avvisoTitolo, testo: s.avvisoTesto, ultimo: &avvisoProgrammato)
         programma(id: Self.idDiscesa, alle: s.discesaAlleMs, titolo: s.discesaTitolo, testo: s.discesaTesto, ultimo: &discesaProgrammata)
+        programmaViaggio(s.futuri)
+    }
+
+    /**
+     * Gli avvisi di un viaggio guidato, tutti in anticipo: ad app chiusa arrivano lo stesso.
+     * Con un tempo nuovo si spostano; di un percorso cambiato si tolgono.
+     */
+    private func programmaViaggio(_ futuri: [AvvisoFuturo]) {
+        guard !futuri.isEmpty || !viaggioProgrammato.isEmpty else { return }
+        let centro = UNUserNotificationCenter.current()
+        let ora = Int64(Date().timeIntervalSince1970 * 1000)
+        var programmati = viaggioProgrammato
+        func alle(_ id: String) -> Int64 { Int64(programmati[id]?.split(separator: "|").first ?? "") ?? 0 }
+        let ancora = Set(futuri.map(\.id))
+        // quelli gia' scattati restano segnati: non si ripetono
+        let via = programmati.keys.filter { !ancora.contains($0) && alle($0) > ora }
+        if !via.isEmpty {
+            centro.removePendingNotificationRequests(withIdentifiers: via.map { Self.prefissoViaggio + $0 })
+            for id in via { programmati[id] = nil }
+        }
+        for a in futuri {
+            let tra = Double(a.alleMs - ora) / 1000
+            guard tra > 1 else { continue }
+            if let prima = programmati[a.id], abs(alle(a.id) - a.alleMs) < 20_000, prima.hasSuffix("|" + a.testo) { continue }
+            let contenuto = Self.contenutoViaggio(titolo: a.titolo, testo: a.testo)
+            centro.add(UNNotificationRequest(
+                identifier: Self.prefissoViaggio + a.id, content: contenuto,
+                trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)
+            ))
+            programmati[a.id] = "\(a.alleMs)|\(a.testo)"
+        }
+        if programmati != viaggioProgrammato { viaggioProgrammato = programmati }
+    }
+
+    private static func contenutoViaggio(titolo: String, testo: String) -> UNMutableNotificationContent {
+        let contenuto = UNMutableNotificationContent()
+        contenuto.title = titolo
+        contenuto.body = testo
+        contenuto.sound = .default
+        contenuto.interruptionLevel = .timeSensitive
+        contenuto.userInfo = ["apri": "viaggio"]
+        return contenuto
     }
 
     /**
@@ -274,6 +351,18 @@ final class Seguito: NSObject, ObservableObject {
      * era gia' passata quando si e' cominciato) si mostra subito.
      */
     private func avvisaOra(_ avviso: AvvisoOra) {
+        if stato?.viaggio != nil {
+            let ora = Int64(Date().timeIntervalSince1970 * 1000)
+            let alle = Int64(viaggioProgrammato[avviso.id]?.split(separator: "|").first ?? "") ?? 0
+            if alle > 0 && alle <= ora + 2_000 { return }
+            let id = Self.prefissoViaggio + avviso.id
+            let centro = UNUserNotificationCenter.current()
+            centro.removePendingNotificationRequests(withIdentifiers: [id])
+            centro.add(UNNotificationRequest(identifier: id, content: Self.contenutoViaggio(titolo: avviso.titolo, testo: avviso.testo), trigger: nil))
+            // un percorso nuovo si puo' dire piu' volte: gli altri una sola
+            if avviso.id != "ricalcolo" { viaggioProgrammato[avviso.id] = "\(ora)|\(avviso.testo)" }
+            return
+        }
         let discesa = avviso.id == "scendi"
         let id = discesa ? Self.idDiscesa : Self.idAvviso
         let programmato = discesa ? discesaProgrammata : avvisoProgrammato
@@ -325,7 +414,10 @@ final class Seguito: NSObject, ObservableObject {
         ultimoMostrato = nil
         avvisoProgrammato = 0
         discesaProgrammata = 0
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.idAvviso, Self.idDiscesa])
+        UNUserNotificationCenter.current().removePendingNotificationRequests(
+            withIdentifiers: [Self.idAvviso, Self.idDiscesa] + viaggioProgrammato.keys.map { Self.prefissoViaggio + $0 }
+        )
+        viaggioProgrammato = [:]
         for attivita in Activity<SeguiAttributi>.activities {
             await attivita.end(nil, dismissalPolicy: .immediate)
         }

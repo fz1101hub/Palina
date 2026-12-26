@@ -14,6 +14,13 @@ import it.palinaroma.dati.testoMinutiDelGiorno
 import it.palinaroma.dati.OpzioniTragitti
 import it.palinaroma.dati.TestiImpostazioni
 import it.palinaroma.dati.TestiPioggia
+import it.palinaroma.dati.CodificaAbbonamento
+import it.palinaroma.dati.TestiAbbonamento
+import it.palinaroma.dati.TestiMezziVicini
+import it.palinaroma.dati.abbonamentoNuovo
+import it.palinaroma.dati.adessoMs
+import it.palinaroma.dati.cartaAbbonamento
+import it.palinaroma.dati.tipiAbbonamento
 import it.palinaroma.dati.nomeGiornoSettimana
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.vociPromemoria
@@ -38,7 +45,7 @@ fun mostraImpostazioni() {
         dentro("span")
     }
     val promemoria = el("section")
-    App.radice.sostituisci(testata, sezioneLingua(), promemoria, sezionePioggia(), sezioneInformazioni())
+    App.radice.sostituisci(testata, sezioneLingua(), promemoria, sezionePioggia(), sezioneMappa(), sezioneAbbonamento(), sezioneInformazioni())
 
     fun disegnaPromemoria() {
         val parti = ArrayList<HTMLElement>()
@@ -100,6 +107,54 @@ private fun sezionePioggia(): HTMLElement = el("section") {
         dentro("span", testo = TestiPioggia.TITOLO)
     }
     dentro("p", "piede", TestiPioggia.SPIEGAZIONE)
+}
+
+/** La mappa dal vivo in Home: accesa finche' non la si spegne (serve il ponte: senza, non c'e'). */
+private fun sezioneMappa(): HTMLElement = el("section") {
+    if (Ponte.indirizzo.isEmpty()) return@el
+    appendChild(sezione(TestiMezziVicini.BREVE))
+    dentro("label", "interruttore rientro") {
+        val casella = dentro("input") as HTMLInputElement
+        casella.type = "checkbox"
+        casella.id = "mappa-dal-vivo"
+        casella.checked = MappaAccesa.si
+        casella.addEventListener("change", { MappaAccesa.imposta(casella.checked) })
+        dentro("span", testo = TestiMezziVicini.INTERRUTTORE)
+    }
+    dentro("p", "piede", TestiMezziVicini.SPIEGAZIONE)
+}
+
+/** L'abbonamento: nei tragitti non si parla piu' di biglietti. Resta nel browser. */
+private fun sezioneAbbonamento(): HTMLElement = el("section") {
+    appendChild(sezione(TestiAbbonamento.TITOLO))
+    val riga = dentro("div", "riga-modulo rientro")
+    val tipo = riga.dentro("select", "seleziona") as HTMLSelectElement
+    tipo.id = "abbonamento"
+    tipo.setAttribute("aria-label", TestiAbbonamento.TITOLO)
+    tipo.dentro("option", testo = TestiAbbonamento.NESSUNO) { setAttribute("value", "") }
+    tipiAbbonamento().forEach { t -> tipo.dentro("option", testo = t.nome) { setAttribute("value", t.codice) } }
+    val scade = riga.dentro("input") as HTMLInputElement
+    scade.type = "date"
+    scade.setAttribute("aria-label", TestiAbbonamento.SCADE)
+    val stato = dentro("p", "messaggio rientro")
+    fun disegna() {
+        val a = CodificaAbbonamento.leggi(Memoria.abbonamento)
+        tipo.value = a?.tipo.orEmpty()
+        scade.style.display = if (a == null) "none" else ""
+        scade.value = a?.scade.orEmpty()
+        stato.textContent = cartaAbbonamento(a, adessoMs())?.sotto.orEmpty()
+    }
+    disegna()
+    tipo.allaScelta {
+        Memoria.impostaAbbonamento(if (tipo.value.isEmpty()) "" else CodificaAbbonamento.scrivi(abbonamentoNuovo(tipo.value, adessoMs())))
+        disegna()
+    }
+    scade.addEventListener("change", {
+        CodificaAbbonamento.leggi(Memoria.abbonamento)?.let { a ->
+            CodificaAbbonamento.leggi(CodificaAbbonamento.scrivi(a.copy(scade = scade.value)))?.let { Memoria.impostaAbbonamento(CodificaAbbonamento.scrivi(it)) }
+            disegna()
+        }
+    })
 }
 
 private fun sezioneInformazioni(): HTMLElement = el("section") {

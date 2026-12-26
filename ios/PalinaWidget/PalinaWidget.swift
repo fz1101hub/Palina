@@ -31,6 +31,8 @@ struct SeguiLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SeguiAttributi.self) { contesto in
             SchermataBlocco(attributi: contesto.attributes, stato: contesto.state, scaduto: contesto.isStale)
+                // toccandola fuori dai pulsanti, un viaggio guidato si apre sui suoi passi
+                .widgetURL(AzioneSegui.apri.url)
                 .activityBackgroundTint(Color(hex: 0x0E0B0B))
                 .activitySystemActionForegroundColor(.oroPalina)
         } dynamicIsland: { contesto in
@@ -38,7 +40,7 @@ struct SeguiLiveActivity: Widget {
             let s = contesto.state
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Linea(nome: a.linea, colore: a.colore, grande: true)
+                    Linea(nome: s.linea ?? a.linea, colore: s.colore ?? a.colore, grande: true)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Conto(arrivo: s.arrivo, tempoReale: s.tempoReale, testoOra: a.testoOra)
@@ -54,7 +56,7 @@ struct SeguiLiveActivity: Widget {
                         .lineLimit(2)
                 }
             } compactLeading: {
-                Linea(nome: a.linea, colore: a.colore, grande: false)
+                Linea(nome: s.linea ?? a.linea, colore: s.colore ?? a.colore, grande: false)
             } compactTrailing: {
                 Conto(arrivo: s.arrivo, tempoReale: s.tempoReale, testoOra: a.testoOra)
                     .font(.caption.bold())
@@ -63,7 +65,8 @@ struct SeguiLiveActivity: Widget {
                 Conto(arrivo: s.arrivo, tempoReale: s.tempoReale, testoOra: a.testoOra)
                     .font(.caption2.bold())
             }
-            .keylineTint(Color(argb: a.colore))
+            .widgetURL(AzioneSegui.apri.url)
+            .keylineTint(Color(argb: s.colore ?? a.colore))
         }
     }
 }
@@ -320,7 +323,7 @@ private struct SchermataBlocco: View {
     @ViewBuilder
     private var bordo: some View {
         HStack(spacing: 10) {
-            Numero(nome: attributi.linea, colore: attributi.colore, grandezza: 17, altezza: 28)
+            Numero(nome: stato.linea ?? attributi.linea, colore: stato.colore ?? attributi.colore, grandezza: 17, altezza: 28)
             Text(stato.verso ?? attributi.capolinea).font(.system(size: 16, weight: .bold)).foregroundStyle(.white).lineLimit(1)
             Spacer(minLength: 4)
             Text(stato.arrivi ?? "").font(.system(size: 14)).foregroundStyle(Blocco.tenue)
@@ -354,7 +357,7 @@ private struct SchermataBlocco: View {
     /** I pulsanti del disegno: "Prendo il successivo" e "Sto uscendo"; a bordo "Fine viaggio" e "Apri". */
     private var pulsanti: [DatiPulsante] {
         var elenco: [DatiPulsante] = []
-        if stato.mostraSuccessivo == true { elenco.append(DatiPulsante(testo: attributi.testoSuccessivo, azione: .successivo, pieno: false)) }
+        if stato.mostraSuccessivo == true { elenco.append(DatiPulsante(testo: stato.testoSuccessivo ?? attributi.testoSuccessivo, azione: .successivo, pieno: false)) }
         if stato.mostraUscito == true { elenco.append(DatiPulsante(testo: attributi.testoUscito, azione: .uscito, pieno: true)) }
         if stato.mostraScegli == true { elenco.append(DatiPulsante(testo: attributi.testoScegli, azione: .scendi, pieno: true)) }
         if stato.mostraFine == true { elenco.append(DatiPulsante(testo: attributi.testoFine, azione: .fine, pieno: false)) }

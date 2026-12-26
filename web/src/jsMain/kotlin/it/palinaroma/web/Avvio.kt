@@ -119,7 +119,7 @@ private suspend fun avvia() {
 
 /**
  * Apre la schermata dell'indirizzo: #/, #/fermata/70078, #/linea/64/1[/70078],
- * #/partenze/64/0, #/tragitti, #/luogo/a, #/tragitto/0, #/stato, #/impostazioni.
+ * #/partenze/64/0, #/tragitti, #/luogo/a, #/tragitto/0, #/stato, #/mappa, #/impostazioni.
  */
 fun mostra() {
     App.lavoro?.cancel()
@@ -131,7 +131,7 @@ fun mostra() {
     val parti = runCatching { percorso.trim('/').split("/").map { decodeURIComponent(it) } }.getOrNull().orEmpty()
     val schermata = parti.firstOrNull().orEmpty()
     // la posizione serve in Home e per partire da dove sei: altrove il GPS non resta acceso
-    if (schermata != "" && schermata != "tragitti" && schermata != "luogo") Posizione.ferma()
+    if (schermata != "" && schermata != "tragitti" && schermata != "luogo" && schermata != "mappa") Posizione.ferma()
     when {
         schermata == "fermata" && parti.size >= 2 -> mostraFermata(parti[1])
         schermata == "linea" && parti.size >= 3 && parti[2].toIntOrNull() != null ->
@@ -142,6 +142,7 @@ fun mostra() {
         schermata == "tragitto" && parti.size >= 2 && parti[1].toIntOrNull() != null -> mostraDettaglioTragitto(parti[1].toInt())
         schermata == "impostazioni" -> mostraImpostazioni()
         schermata == "stato" -> mostraStatoMetro()
+        schermata == "mappa" -> mostraMappaDalVivo()
         else -> mostraHome()
     }
     // il lettore dello schermo parte dal titolo della schermata nuova; dove si scrive, dal campo

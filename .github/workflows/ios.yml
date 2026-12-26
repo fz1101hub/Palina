@@ -408,6 +408,19 @@ jobs:
           prova_schermata ios-46-senza-rete-dettaglio 18 -apri "tragitto:$cipro" -provaSenzaRete YES -apriPrimoTragitto YES
           prova_schermata ios-47-sosta-pioggia 25 -apri "tragitto:$cipro" -provaSosta YES -provaPioggia YES
           prova_schermata ios-48-sosta-dettaglio 32 -apri "tragitto:$cipro" -provaSosta YES -apriPrimoTragitto YES
+          # 23. Le funzioni della 0.36: viaggio guidato, mappa dal vivo, dove ci vediamo, volo, auto piu'
+          # metro, modalita' semplice, abbonamento e interruttori
+          prova_schermata ios-50-tragitto-guidami 32 -apri "tragitto:$cipro" -apriPrimoTragitto YES
+          prova_schermata ios-51-viaggio 40 -apri "tragitto:$cipro" -apriPrimoTragitto YES -provaGuida YES
+          prova_schermata ios-52-viaggio-home 20
+          prova_schermata ios-53-mappa-dal-vivo 30 -apri mappa:1
+          prova_schermata ios-54-incontro 25 -apri incontro:1 -provaIncontro YES
+          prova_schermata ios-55-volo 40 -apri volo:1
+          prova_schermata ios-56-auto 50 -apri "tragitto:$cipro" -posizione 41.8330,12.4680 -provaAuto YES
+          prova_schermata ios-57-semplice 20 -provaSemplice YES
+          prova_schermata ios-58-semplice-percorso 35 -provaSemplice YES -apri semplice:1
+          prova_schermata ios-59-impostazioni 14 -apri impostazioni:1 -provaAbbonamento YES
+          prova_schermata ios-60-abbonamento-home 20 -provaAbbonamento YES
           # 16. iPad: la Home e una fermata, in orizzontale
           tavoletta=$(xcrun simctl create prova-ipad "iPad Air 11-inch (M3)" 2>/dev/null || xcrun simctl create prova-ipad "iPad (A16)" 2>/dev/null || xcrun simctl create prova-ipad "iPad Air 11-inch (M2)" 2>/dev/null || true)
           if [ -n "$tavoletta" ]; then

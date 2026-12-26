@@ -255,6 +255,14 @@ enum Destinazione: Hashable {
     /** Lo stato della metro e "Il tuo mese". */
     case stato
     case mese
+    /** Il viaggio guidato con tutti i passi, e il percorso facile della modalita' semplice. */
+    case viaggio
+    case percorsoSemplice
+    /** La mappa dal vivo, "Dove ci vediamo", il volo, auto piu' metro. */
+    case mappa
+    case incontro
+    case volo
+    case auto
 }
 
 /** Una linea da aprire: la direzione e, se si arriva da una fermata, la corsa da evidenziare. */
@@ -280,10 +288,12 @@ struct Principale: View {
     @EnvironmentObject private var tragitti: Tragitti
     @EnvironmentObject private var archivio: Archivio
     @EnvironmentObject private var posizione: Posizione
+    @ObservedObject private var servizi = Servizi.condivisi
 
     var body: some View {
         NavigationStack(path: $navigazione.percorso) {
-            HomeVista()
+            // la modalita' semplice: pochi pulsanti grandi al posto della Home
+            Group { if servizi.semplice { HomeSempliceVista() } else { HomeVista() } }
                 .navigationDestination(for: Destinazione.self) { destinazione in
                     switch destinazione {
                     case .fermata(let id): FermataVista(fermataId: id)
@@ -299,6 +309,12 @@ struct Principale: View {
                     case .cercaPalina: CercaPalinaVista()
                     case .stato: StatoMetroVista()
                     case .mese: MeseVista()
+                    case .viaggio: ViaggioVista()
+                    case .percorsoSemplice: PercorsoSempliceVista()
+                    case .mappa: MappaDalVivoVista()
+                    case .incontro: IncontroVista()
+                    case .volo: VoloVista()
+                    case .auto: AutoMetroVista()
                     }
                 }
         }
@@ -346,6 +362,9 @@ struct Principale: View {
             navigazione.percorso = [.tragitti]
         } else if cosa == "stato" {
             navigazione.percorso = [.stato]
+        } else if cosa == "viaggio" {
+            // dalla notifica o dalla Live Activity del viaggio guidato
+            navigazione.percorso = [.viaggio]
         } else if let v = UltimoMezzoKt.leggiVai(testo: cosa) {
             // dall'ultimo mezzo per casa o da un appuntamento: il tragitto fin li'
             await aspetta { tragitti.motore != nil }
@@ -431,6 +450,10 @@ enum Prova {
         case "palina": return [.cercaPalina]
         case "stato": return [.stato]
         case "mese": return [.mese]
+        case "mappa": return [.mappa]
+        case "incontro": return [.incontro]
+        case "volo": return [.volo]
+        case "semplice": return [.percorsoSemplice]
         case "linea":
             // la direzione a parte (-direzione 0): gli id Cotral hanno gia' i due punti ("C:12")
             let dir = UserDefaults.standard.object(forKey: "direzione") != nil ? UserDefaults.standard.integer(forKey: "direzione") : -1
@@ -480,6 +503,21 @@ enum Prova {
 
     /** `-provaSenzaRete YES`: Transitous non risponde, i tragitti li calcola l'iPhone. */
     static var senzaRete: Bool { UserDefaults.standard.bool(forKey: "provaSenzaRete") }
+
+    /** `-provaGuida YES`: nel tragitto aperto parte il viaggio guidato (senza chiedere le notifiche). */
+    static var guida: Bool { UserDefaults.standard.bool(forKey: "provaGuida") }
+
+    /** `-provaIncontro YES`: in "Dove ci vediamo" l'altra persona parte dall'EUR. */
+    static var incontro: Bool { UserDefaults.standard.bool(forKey: "provaIncontro") }
+
+    /** `-provaAbbonamento YES`: un abbonamento annuale che scade domani. */
+    static var abbonamento: Bool { UserDefaults.standard.bool(forKey: "provaAbbonamento") }
+
+    /** `-provaAuto YES`: dai tragitti si apre "Auto piu' metro". */
+    static var auto: Bool { UserDefaults.standard.bool(forKey: "provaAuto") }
+
+    /** `-provaSemplice YES`: la modalita' semplice, con casa a Cipro. */
+    static var semplice: Bool { UserDefaults.standard.bool(forKey: "provaSemplice") }
 
     /** `-provaSosta YES`: nei tragitti passa per piazza Navona, dieci minuti. */
     static var sosta: Bool { UserDefaults.standard.bool(forKey: "provaSosta") }

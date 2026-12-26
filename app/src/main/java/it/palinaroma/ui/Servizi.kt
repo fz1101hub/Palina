@@ -90,7 +90,6 @@ import it.palinaroma.dati.abbonamentoNuovo
 import it.palinaroma.dati.abbonamentoRinnovato
 import it.palinaroma.dati.cartaAbbonamento
 import it.palinaroma.dati.conScadenzaUtc
-import it.palinaroma.dati.mezzogiorno
 import it.palinaroma.dati.tipiAbbonamento
 import it.palinaroma.dati.BarraMese
 import it.palinaroma.dati.BigliettoTragitto

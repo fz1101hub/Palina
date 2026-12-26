@@ -1,5 +1,6 @@
 import CoreLocation
 import Foundation
+import Motore
 
 /** Dove sei, per le fermate vicine. */
 @MainActor
@@ -59,6 +60,16 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
             try? await Task.sleep(nanoseconds: 500_000_000)
         }
         return nil
+    }
+
+    /** [luogo] con le coordinate: "La mia posizione" diventa dove si e' adesso; nil se non si sa. */
+    func risolvi(_ luogo: Luogo) async -> Luogo? {
+        guard luogo.tipo == .posizione else { return luogo }
+        avvia()
+        var qui = await adesso()
+        if qui == nil { qui = recente.map { ($0.lat, $0.lon) } }
+        guard let qui else { return nil }
+        return Luogo(nome: luogo.nome, dettaglio: luogo.dettaglio, lat: qui.lat, lon: qui.lon, tipo: .posizione)
     }
 
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {

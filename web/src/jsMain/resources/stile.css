@@ -192,6 +192,7 @@ a.scelta { text-decoration: none; color: inherit; }
 /* mappa (Leaflet) */
 .mappa { height: 46vh; min-height: 260px; margin: 0 16px; border-radius: 18px; overflow: hidden; border: 1px solid var(--bordo); background: var(--superficie); color: var(--tenue); display: flex; align-items: center; justify-content: center; text-align: center; }
 .mappa.leaflet-container { display: block; }
+.mappa.grande { height: 66vh; }
 .leaflet-container { font: inherit; }
 
 /* linea */
@@ -256,7 +257,7 @@ a.scelta { text-decoration: none; color: inherit; }
 .giorno span { width: 36px; height: 36px; border-radius: 18px; border: 1px solid var(--bordo); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; }
 .giorno input:checked + span { background: var(--accento); color: var(--sopra-accento); border-color: var(--accento); }
 .giorno input:focus-visible + span { outline: 2px solid var(--accento); outline-offset: 2px; }
-.riga-modulo input[type=time] { flex: 0 0 auto; min-width: 110px; }
+.riga-modulo input[type=time], .riga-modulo input[type=date] { flex: 0 0 auto; min-width: 110px; }
 .nota .riga-modulo { margin-top: 8px; }
 .toast {
   position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);

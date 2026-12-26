@@ -65,9 +65,11 @@ fun iconaVettura(
     val raggio = diametro / 2f
     val pennello = Paint(Paint.ANTI_ALIAS_FLAG)
 
+    // sulla mappa con tutte le linee il porpora e' gia' di molti bus: quello scelto e' d'oro
+    val scelta = if (colore != null) Oro else Porpora
     // alone
     if (alone > 0f) {
-        pennello.color = (if (evidenziata) Porpora else Inchiostro).copy(alpha = if (evidenziata) 0.28f else 0.2f).toArgb()
+        pennello.color = (if (evidenziata) scelta else Inchiostro).copy(alpha = if (evidenziata) 0.28f else 0.2f).toArgb()
         tela.drawCircle(cx, cy, raggio + alone, pennello)
     }
 
@@ -82,7 +84,7 @@ fun iconaVettura(
             close()
         }
         pennello.color = when {
-            evidenziata -> Porpora.toArgb()
+            evidenziata -> scelta.toArgb()
             altraDirezione -> GrigioMappa.toArgb()
             else -> Inchiostro.toArgb()
         }
@@ -94,7 +96,7 @@ fun iconaVettura(
     pennello.color = android.graphics.Color.WHITE
     tela.drawCircle(cx, cy, raggio, pennello)
     pennello.color = when {
-        evidenziata -> Porpora.toArgb()
+        evidenziata -> scelta.toArgb()
         altraDirezione -> android.graphics.Color.rgb(0xCF, 0xC9, 0xC2)
         colore != null -> colore.toInt()
         else -> Oro.toArgb()
@@ -102,7 +104,7 @@ fun iconaVettura(
     tela.drawCircle(cx, cy, raggio - 3 * densita, pennello)
 
     // numero di linea, rimpicciolito se non ci sta
-    pennello.color = if (evidenziata || (colore != null && scuro(colore.toInt()))) android.graphics.Color.WHITE else Inchiostro.toArgb()
+    pennello.color = if (if (colore == null) evidenziata else !evidenziata && scuro(colore.toInt())) android.graphics.Color.WHITE else Inchiostro.toArgb()
     pennello.typeface = Typeface.DEFAULT_BOLD
     pennello.textAlign = Paint.Align.CENTER
     var dimensione = (if (evidenziata) 17f else if (altraDirezione) 12f else 14f) * densita

@@ -59,6 +59,8 @@ private const val MEZZO_PERSO_S = 15 * 60L
 
 private const val MEZZO_VECCHIO_S = 180L
 
+private const val COLORE_TRAM = 0xFF00695CL
+
 /** I mezzi di [mezzi] entro [raggio] metri dal centro della mappa, dal piu' vicino. [qui] null se la posizione non si sa. */
 fun mezziVicini(mezzi: List<MezzoRT>, orario: Orario, centro: Punto, raggio: Double, qui: Punto?, soloLinea: String?, adesso: Long): StatoMezziVicini {
     val dentro = mezzi
@@ -75,7 +77,8 @@ fun mezziVicini(mezzi: List<MezzoRT>, orario: Orario, centro: Punto, raggio: Dou
         val direzione = corsa?.direzione ?: m.direzione
         val capolinea = corsa?.capolinea?.takeIf { it.isNotEmpty() }
             ?: percorsi.getOrPut(linea.id) { orario.percorsi(linea.id) }.firstOrNull { it.direzione == direzione }?.capolinea.orEmpty()
-        val titolo = linea.nome + if (capolinea.isEmpty()) "" else " · " + tx("verso {0}", capolinea)
+        val tram = linea.tipo == 0
+        val titolo = (if (tram) tx("Tram") + " " else "") + linea.nome + if (capolinea.isEmpty()) "" else " · " + tx("verso {0}", capolinea)
         val sotto = listOfNotNull(
             qui?.let { tx("a {0} da te", testoMetri(distanzaMetri(it.lat, it.lon, m.lat, m.lon))) },
             etaRilevamento(m.rilevato, adesso)?.let { tx("rilevata {0}", it) },
@@ -84,7 +87,8 @@ fun mezziVicini(mezzi: List<MezzoRT>, orario: Orario, centro: Punto, raggio: Dou
         MezzoVicino(
             id = m.lineaId + "|" + m.etichetta.ifEmpty { m.corsaId }, lineaId = linea.id, linea = linea.nome, direzione = direzione ?: -1,
             lat = m.lat, lon = m.lon, rotta = m.rotta?.toDouble() ?: -1.0,
-            colore = leggiColore(linea.colore)?.let { it.toLong() and 0xFFFFFFFFL } ?: coloreReteArgb(linea.id), tram = linea.tipo == 0,
+            // nell'orario di Roma bus e tram non hanno un colore: i tram si distinguono dai bus
+            colore = leggiColore(linea.colore)?.let { it.toLong() and 0xFFFFFFFFL } ?: if (tram) COLORE_TRAM else coloreReteArgb(linea.id), tram = tram,
             titolo = titolo, sotto = sotto, vecchio = m.rilevato > 0 && adesso - m.rilevato > MEZZO_VECCHIO_S, perVoce = "$titolo. $sotto.",
         )
     }.distinctBy { it.id }

@@ -1,6 +1,7 @@
 package it.palinaroma.web
 
 import it.palinaroma.dati.Punto
+import it.palinaroma.dati.raggioMappa
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
 import kotlinx.coroutines.CompletableDeferred
@@ -105,6 +106,27 @@ class Mappa(contenitore: HTMLElement) {
         strati.clearLayers()
         vetture.clearLayers()
         inquadrata = false
+    }
+
+    fun vai(centro: Punto, zoom: Int) {
+        mappa.setView(arrayOf(centro.lat, centro.lon), zoom)
+    }
+
+    /** Il centro e il raggio di quello che si vede. */
+    class Zona(val centro: Punto, val raggio: Double)
+
+    fun zona(): Zona {
+        val c = mappa.getCenter()
+        val b = mappa.getBounds()
+        return Zona(
+            Punto((c.lat as Number).toDouble(), (c.lng as Number).toDouble()),
+            raggioMappa((b.getNorth() as Number).toDouble(), (b.getWest() as Number).toDouble(), (b.getSouth() as Number).toDouble(), (b.getEast() as Number).toDouble()),
+        )
+    }
+
+    /** Dopo che la mappa e' stata spostata o ingrandita. */
+    fun quandoSiFerma(azione: () -> Unit) {
+        mappa.on("moveend", { azione() })
     }
 
     /** Dopo che il contenitore ha cambiato misura. */

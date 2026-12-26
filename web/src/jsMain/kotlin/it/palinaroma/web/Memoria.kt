@@ -67,6 +67,15 @@ object Memoria {
             runCatching { if (valore) localStorage.setItem("posizione", "si") else localStorage.removeItem("posizione") }
         }
 
+    /** L'abbonamento Metrebus, scritto da chi lo ha (solo nel browser). */
+    var abbonamento: String? = runCatching { localStorage.getItem("abbonamento") }.getOrNull()
+        private set
+
+    fun impostaAbbonamento(testo: String) {
+        abbonamento = testo.ifEmpty { null }
+        runCatching { if (testo.isEmpty()) localStorage.removeItem("abbonamento") else localStorage.setItem("abbonamento", testo) }
+    }
+
     /** La lingua scelta ("en"...), o null per quella del browser. */
     val lingua: String? get() = runCatching { localStorage.getItem("lingua") }.getOrNull()
 }

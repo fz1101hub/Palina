@@ -29,6 +29,9 @@ data class Abbonamento(val tipo: String, val scade: String) {
     val fine: Long get() = ultimoGiorno?.let { secondiARoma(it.plus(DatePeriod(days = 1)), 0, 0) * 1000 } ?: 0L
 
     fun valido(ms: Long): Boolean = ms < fine
+
+    /** Il giorno di scadenza a mezzogiorno, per aprire il selettore di date li'. */
+    fun mezzogiorno(): Long = ultimoGiorno?.let { secondiARoma(it, 12, 0) * 1000 } ?: 0L
 }
 
 private fun giornoDaTesto(testo: String): LocalDate? {
@@ -60,9 +63,6 @@ fun conScadenza(a: Abbonamento, ms: Long): Abbonamento = a.copy(scade = giornoAR
 
 /** Dal selettore di date di Android, che da' la mezzanotte UTC del giorno scelto. */
 fun conScadenzaUtc(a: Abbonamento, msUtc: Long): Abbonamento = a.copy(scade = testoIstante(msUtc).take(10))
-
-/** Il giorno di scadenza a mezzogiorno, per aprire il selettore di date li'. */
-fun Abbonamento.mezzogiorno(): Long = ultimoGiorno?.let { secondiARoma(it, 12, 0) * 1000 } ?: 0L
 
 object TestiAbbonamento {
     val TITOLO: String get() = tx("Abbonamento")

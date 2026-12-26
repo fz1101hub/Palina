@@ -139,6 +139,22 @@ async function prova(tema) {
     fallita = true;
     registro.push(`[${tema}] impostazioni: «Se piove, meno strada a piedi» dovrebbe essere acceso`);
   }
+  // l'abbonamento: scelto il mensile compare fino a quando vale
+  await pagina.selectOption("#abbonamento", "mese");
+  const vale = await pagina.textContent("section:has(#abbonamento) .messaggio");
+  if (!/\d|domani|ultimo giorno/.test(vale ?? "")) {
+    fallita = true;
+    registro.push(`[${tema}] abbonamento: "${vale}"`);
+  }
+  await pagina.selectOption("#abbonamento", "");
+  // la mappa dal vivo (anche senza ponte la pagina si apre e dice cosa succede)
+  await pagina.goto(indirizzo + "#/mappa");
+  await pagina.waitForSelector(".mappa.leaflet-container", { timeout: 30000 });
+  await pagina.waitForTimeout(8000);
+  await pagina.screenshot({ path: `${cartella}/mappa-${tema}.png` });
+  registro.push(`[${tema}] mappa dal vivo: ${await pagina.textContent("p.messaggio.rientro")}`);
+  await pagina.goto(indirizzo + "#/impostazioni");
+  await pagina.waitForSelector("select.seleziona", { timeout: 30000 });
   await pagina.selectOption("select.seleziona", "en");
   await pagina.waitForSelector(".sezione h2", { timeout: 60000 });
   await pagina.goto(indirizzo + "#/impostazioni");

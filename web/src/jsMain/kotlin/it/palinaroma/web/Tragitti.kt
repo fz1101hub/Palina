@@ -564,7 +564,7 @@ fun mostraDettaglioTragitto(indice: Int) {
     }
     val biglietto = el("p", "messaggio rientro")
     elenco.appendChild(biglietto)
-    ambito.launch { biglietto.textContent = runCatching { motore.biglietto(indice, null) }.getOrNull()?.testo.orEmpty() }
+    ambito.launch { biglietto.textContent = runCatching { motore.biglietto(indice, null, Memoria.abbonamento) }.getOrNull()?.testo.orEmpty() }
     val vetture = el("p", "messaggio rientro")
     App.radice.sostituisci(testata, riquadro, vetture, elenco, attribuzione())
 

@@ -35,6 +35,11 @@ struct SeguiAttributi: ActivityAttributes {
         /** A bordo: "Verso Labicana/Colosseo" e "arrivi 18:46". */
         var verso: String? = nil
         var arrivi: String? = nil
+        /** In un viaggio guidato la linea cambia a ogni tratto (nil: quella di [SeguiAttributi]). */
+        var linea: String? = nil
+        var colore: Int64? = nil
+        /** "L'ho perso" in un viaggio guidato (nil: "Prendo il successivo"). */
+        var testoSuccessivo: String? = nil
     }
 
     var linea: String
