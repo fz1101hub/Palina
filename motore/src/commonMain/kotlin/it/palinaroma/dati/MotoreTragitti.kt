@@ -1,5 +1,8 @@
 package it.palinaroma.dati
 
+import it.palinaroma.ponte.testoJson
+import it.palinaroma.ponte.viaggioDaTragitto
+import it.palinaroma.ponte.viaggioPossibile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -297,9 +300,9 @@ class MotoreTragitti(private var orario: Orario) {
         if (t.mezzi.isEmpty()) emptyList() else avvisiPerTragitto(orario, t)
     }
 
-    /** Che biglietto serve per il tragitto [indice], anche con quello gia' timbrato ([biglietto]: il testo salvato). */
-    suspend fun biglietto(indice: Int, biglietto: String?): BigliettoTragitto? = withContext(Dispatchers.Main) {
-        tragitto(indice)?.let { bigliettoDelTragitto(it, orario, CodificaBiglietto.leggi(biglietto)) }
+    /** Che biglietto serve per il tragitto [indice], anche con quello gia' timbrato o con l'abbonamento (i testi salvati). */
+    suspend fun biglietto(indice: Int, biglietto: String?, abbonamento: String?): BigliettoTragitto? = withContext(Dispatchers.Main) {
+        tragitto(indice)?.let { bigliettoDelTragitto(it, orario, CodificaBiglietto.leggi(biglietto), CodificaAbbonamento.leggi(abbonamento)) }
     }
 
     /** Le linee dell'app del tragitto [indice], da ricordare tra quelle che si usano. */
@@ -371,6 +374,12 @@ class MotoreTragitti(private var orario: Orario) {
     private fun tragitto(indice: Int): Tragitto? {
         val r = risultato ?: return null
         return if (indice < 0) r.soloAPiedi else ordinati().getOrNull(indice)
+    }
+
+    /** Il viaggio guidato sul tragitto [indice], da dare a MotoreSegui.avviaViaggio. Null se e' troppo presto o e' gia' passato. */
+    fun viaggio(indice: Int): String? {
+        val t = tragitto(indice)?.takeIf { viaggioPossibile(it, adessoMs()) } ?: return null
+        return viaggioDaTragitto(t, a ?: return null, adessoMs()).testoJson()
     }
 
     fun dettaglio(indice: Int): DettaglioTragitto? = tragitto(indice)?.let { dettaglioTragitto(it, affidabilita) }

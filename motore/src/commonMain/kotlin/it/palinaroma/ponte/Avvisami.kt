@@ -1,5 +1,7 @@
 package it.palinaroma.ponte
 
+import it.palinaroma.dati.cercaTragitti
+import it.palinaroma.dati.Transitous
 import it.palinaroma.dati.Orario
 import it.palinaroma.dati.Rete
 import it.palinaroma.dati.TempoReale
@@ -201,6 +203,12 @@ data class StatoSegui(
     val arrivi: String,
     /** Il messaggio da mandare a chi ti aspetta ([testoCondividi]). */
     val condividi: String = "",
+    /** Il pulsante per il mezzo perso: "Prendo il successivo", o "L'ho perso" nel viaggio guidato. */
+    val testoSuccessivo: String = tx("Prendo il successivo"),
+    /** Il viaggio guidato con tutti i passi (null: si segue una linea sola). */
+    val viaggio: SchedaViaggio? = null,
+    /** Gli avvisi del viaggio guidato ancora da dare: l'iPhone li programma tutti. */
+    val futuri: List<AvvisoFuturo> = emptyList(),
 )
 
 /** Il testo dell'avviso per uscire o per il mezzo vicino. [adesso] in secondi. */
@@ -363,14 +371,38 @@ class MotoreSegui(private val orario: Orario) {
     private var seguito: Seguimento? = null
     private var mancanti: Int? = null
 
-    /** Riprende un seguimento salvato (null se e' gia' finito). */
+    /** Il viaggio guidato (allora [seguito] e' null: si segue una cosa sola). */
+    private var viaggio: Viaggio? = null
+    private var ultimiTempi = 0L
+    private var dubbio: String? = null
+
+    /** Riprende un seguimento o un viaggio salvato (null se e' gia' finito). */
     fun riprendi(json: String): StatoSegui? {
-        seguito = seguimentoDaJson(json)?.let { ricalcola(it, null, adessoMs() / 1000) }
+        viaggio = viaggioDaJson(json)
+        seguito = if (viaggio != null) null else seguimentoDaJson(json)?.let { ricalcola(it, null, adessoMs() / 1000) }
         return stato()
     }
 
-    /** Il seguimento in corso (per l'orologio e le prove). */
-    fun seguimentoAttuale(): Seguimento? = seguito
+    /** Quello che si segue adesso, da passare a un altro motore ([riprendi]) quando cambia l'orario. */
+    fun testoAttuale(): String? = viaggio?.testoJson() ?: seguito?.testoJson()
+
+    /** Il viaggio guidato [json] (da [MotoreTragitti.viaggio] o [viaggioDaTragitto]). Null se non si puo' piu' fare. */
+    fun avviaViaggio(json: String): StatoSegui? {
+        val nuovo = viaggioDaJson(json)?.takeIf { it.momento(adessoMs()) != null } ?: return null
+        viaggio = nuovo
+        seguito = null
+        mancanti = null
+        ultimiTempi = 0L
+        dubbio = null
+        return stato()
+    }
+
+    /** Dove si e', con Palina davanti: serve solo a chiedere "Sei ancora a Termini?". */
+    fun posizioneViaggio(lat: Double, lon: Double, precisione: Double): StatoSegui? {
+        val v = viaggio ?: return stato()
+        dubbio = dubbioViaggio(v, lat, lon, precisione, adessoMs())
+        return stato()
+    }
 
     /**
      * Cosa propone "Avvisami" per la linea [lineaId] verso [capolinea] alla
@@ -444,6 +476,7 @@ class MotoreSegui(private val orario: Orario) {
         }
         if (nuovo == null) return@withContext null
         seguito = nuovo
+        viaggio = null
         mancanti = null
         mancanti = fermateMancanti(nuovo)
         stato()
@@ -451,6 +484,10 @@ class MotoreSegui(private val orario: Orario) {
 
     /** Chiede di nuovo i tempi: il passaggio seguito si sposta col tempo reale. Null quando e' finito. */
     suspend fun aggiorna(): StatoSegui? = withContext(Dispatchers.Main) {
+        if (viaggio != null) {
+            aggiornaViaggio()
+            return@withContext stato()
+        }
         val s = seguito ?: return@withContext null
         val adesso = adessoMs()
         val d = s.discesa
@@ -483,17 +520,26 @@ class MotoreSegui(private val orario: Orario) {
 
     fun smetti() {
         seguito = null
+        viaggio = null
+        dubbio = null
         mancanti = null
     }
 
     /** "Sto uscendo": niente piu' "Esci ora", resta il conto alla rovescia del mezzo. */
     fun stoUscendo(): StatoSegui? {
+        viaggio?.let { viaggio = it.copy(uscito = adessoMs()) }
         seguito = seguito?.copy(uscito = true, avvisato = true)
         return stato()
     }
 
     /** "Prendo il successivo": si segue il passaggio dopo quello di adesso. */
     suspend fun prendiSuccessivo(): StatoSegui? = withContext(Dispatchers.Main) {
+        viaggio?.let { v ->
+            val adesso = adessoMs()
+            v.mezzoDaPerdere(adesso)?.let { k -> cambiaPercorso(v, k, true, maxOf(adesso, v.tratti[k].partenza + 60_000)) }
+            dubbio = null
+            return@withContext stato()
+        }
         val s = seguito ?: return@withContext null
         val adesso = adessoMs()
         val t = tabellone(s.fermataId, s.lineaId, adesso)
@@ -570,6 +616,12 @@ class MotoreSegui(private val orario: Orario) {
 
     /** Lo stato per adesso (null se non si segue niente o e' finito). */
     fun stato(): StatoSegui? {
+        viaggio?.let { v ->
+            val s = statoViaggio(v, adessoMs())
+            if (s == null) viaggio = null
+            val d = dubbio
+            return if (s != null && d != null) s.copy(viaggio = s.viaggio?.copy(nota = d)) else s
+        }
         val adesso = adessoMs() / 1000
         val s = seguito?.let { ricalcola(it, null, adesso) } ?: run {
             seguito = null
@@ -583,6 +635,11 @@ class MotoreSegui(private val orario: Orario) {
      * programma prima con [StatoSegui.avvisoAlleMs]). Ognuno una volta sola.
      */
     fun avvisiDaMostrare(): List<AvvisoOra> {
+        viaggio?.let { v ->
+            val adesso = avvisiViaggioAdesso(v, adessoMs())
+            viaggio = v.copy(detti = v.detti + adesso.map { it.id }, daDire = null)
+            return listOfNotNull(v.daDire) + adesso.map { AvvisoOra(it.id, it.titolo, it.testo) }
+        }
         val s = seguito ?: return emptyList()
         val adesso = adessoMs() / 1000
         val avvisi = ArrayList<AvvisoOra>()
@@ -600,6 +657,85 @@ class MotoreSegui(private val orario: Orario) {
         }
         seguito = nuovo
         return avvisi
+    }
+
+    // --- il viaggio guidato
+
+    /** I tempi veri dei mezzi del viaggio; se si perde una coincidenza, un percorso nuovo. */
+    private suspend fun aggiornaViaggio() {
+        val v = viaggio ?: return
+        val adesso = adessoMs()
+        val tempi = tempiViaggio(v, adesso)
+        // intanto si puo' aver toccato "Sto uscendo" o "L'ho perso": i tempi valgono solo per gli stessi tratti
+        val attuale = viaggio ?: return
+        if (attuale.tratti.map { it.corsaId } != v.tratti.map { it.corsaId }) return
+        val nuovo = attuale.conTempi(tempi)
+        viaggio = nuovo
+        val saltato = tempi.entries.firstOrNull { (i, t) -> t.saltato && nuovo.tratti[i].partenza + 60_000 > adesso }?.key
+        val perso = saltato ?: nuovo.coincidenzaPersa(adesso) ?: return
+        // al massimo un ricalcolo ogni due minuti
+        if (adesso - nuovo.ricalcolato < 120_000) return
+        val prima = nuovo.tratti.take(perso).lastOrNull { !it.aPiedi }
+        // il primo mezzo soppresso: si riparte da dove si doveva salire
+        if (prima == null) cambiaPercorso(nuovo, perso, true, adesso) else cambiaPercorso(nuovo, perso, false, maxOf(prima.arrivo, adesso))
+    }
+
+    /** Un percorso nuovo verso l'arrivo senza il mezzo [perso], da [daMs]: da dove si doveva salire, o da dove si scende dal mezzo prima. */
+    private suspend fun cambiaPercorso(v: Viaggio, perso: Int, daQui: Boolean, daMs: Long) {
+        val partenza = if (daQui) v.tratti[perso].da else v.tratti.take(perso).last { !it.aPiedi }.a
+        val esito = try {
+            cercaTragitti(partenza, v.arrivo, daMs, false, orario)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+        val persa = v.tratti[perso].corsaId
+        val scelto = esito?.tragitti.orEmpty()
+            .filter { t -> t.partenza >= daMs - 60_000 && (persa.isEmpty() || t.mezzi.none { it.corsaId == persa }) }
+            .minWithOrNull(compareBy({ it.arrivo }, { it.cambi }))
+            ?: esito?.soloAPiedi
+        // "Fine viaggio" o un altro cambio mentre si cercava
+        val attuale = viaggio ?: return
+        if (attuale.tratti.map { it.corsaId } != v.tratti.map { it.corsaId }) return
+        val adesso = adessoMs()
+        viaggio = if (scelto == null) attuale.senzaAlternativa(perso, adesso) else attuale.conPercorso(scelto, perso, daQui, daMs, adesso)
+        ultimiTempi = 0L
+    }
+
+    /** I tempi veri dei tratti in corso e di quelli entro un'ora e mezza: dal feed di Roma, e per gli altri da Transitous (una volta al minuto). */
+    private suspend fun tempiViaggio(v: Viaggio, adesso: Long): Map<Int, TempiTratto> {
+        val daGuardare = v.tratti.indices.filter { i ->
+            val t = v.tratti[i]
+            !t.aPiedi && t.corsaId.isNotEmpty() && t.arrivo > adesso - 60_000 && t.partenza < adesso + 90 * 60_000L
+        }
+        if (daGuardare.isEmpty()) return emptyMap()
+        val trovati = HashMap<Int, TempiTratto>()
+        if (daGuardare.any { v.tratti[it].diRoma() }) {
+            val corse = try {
+                TempoReale.utili(TempoReale.corse()).orEmpty()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                emptyList()
+            }
+            for (i in daGuardare) if (v.tratti[i].diRoma()) tempiDaRoma(v.tratti[i], corse)?.let { trovati[i] = it }
+        }
+        if (adesso - ultimiTempi >= 60_000) {
+            ultimiTempi = adesso
+            // quelli di Roma che nel feed non ci sono ancora restano come da orario
+            for (i in daGuardare) {
+                if (v.tratti[i].diRoma()) continue
+                try {
+                    Transitous.corsa(v.tratti[i].corsaId)?.let { c -> tempiDaTransitous(v.tratti[i], c) }?.let { trovati[i] = it }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    // senza rete restano i tempi di prima
+                }
+            }
+        }
+        return trovati
     }
 
     // --- calcoli

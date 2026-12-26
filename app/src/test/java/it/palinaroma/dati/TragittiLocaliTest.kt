@@ -17,7 +17,7 @@ class TragittiLocaliTest {
      * fa la stessa strada piu' lento, il bus 20 parte dal centro verso nord, il notturno nMA di notte.
      */
     /** [metroFinoAl]: le partenze della metro finiscono prima di quelle dei bus, e il bus 20 il giorno prima. */
-    private class CittaFinta(val conPartenze: Boolean = true, val metroFinoAl: String? = null) : BaseDati {
+    class CittaFinta(val conPartenze: Boolean = true, val metroFinoAl: String? = null) : BaseDati {
         val fermate = listOf(
             listOf("A1", "A1", "Ovest", 41.900, 12.400), listOf("A2", "A2", "Centro", 41.900, 12.412),
             listOf("A3", "A3", "Mercato", 41.900, 12.424), listOf("A4", "A4", "Est", 41.900, 12.436),

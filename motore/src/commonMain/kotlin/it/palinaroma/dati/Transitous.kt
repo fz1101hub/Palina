@@ -235,6 +235,13 @@ object Transitous {
         return withContext(Dispatchers.Default) { leggiCorsa(testoJson) }
     }
 
+    /** I secondi in auto da [da] a ognuno dei punti [verso], senza traffico; null dove non si arriva entro un'ora e mezza. */
+    suspend fun secondiInAuto(da: Punto, verso: List<Punto>): List<Int?> {
+        val testoJson = scarica(urlInAuto(da, verso), Attesa.BREVE)
+        val voci = (Json.leggi(testoJson) as? List<*>).orEmpty().map { it.comeOggetto().numero("duration")?.toInt() }
+        return verso.indices.map { voci.getOrNull(it) }
+    }
+
     private var spento = false
 
     /** Per le prove su emulatore e simulatore: come se Transitous non rispondesse. */
@@ -265,6 +272,13 @@ fun urlLuoghi(testo: String, vicino: Punto): String =
     Transitous.API + "/v1/geocode?text=" + codifica(testo.trim()) +
         "&language=" + Lingue.perServizi + "&numResults=8&place=" +
         codifica(decimali(vicino.lat, 2) + "," + decimali(vicino.lon, 2))
+
+/** Il tempo in auto da un punto a tanti, in una richiesta sola. */
+fun urlInAuto(da: Punto, verso: List<Punto>): String {
+    fun coppia(p: Punto) = decimali(p.lat, 6) + ";" + decimali(p.lon, 6)
+    return Transitous.API + "/v1/one-to-many?mode=CAR&max=5400&maxMatchingDistance=250&arriveBy=false&one=" + codifica(coppia(da)) +
+        "&many=" + codifica(verso.joinToString(",") { coppia(it) })
+}
 
 /** Le scelte per i tragitti, salvate da ogni app e impostate all'avvio (uguali su Android, iPhone e web). */
 object OpzioniTragitti {

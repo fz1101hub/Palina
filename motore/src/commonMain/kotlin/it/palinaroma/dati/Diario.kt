@@ -1,5 +1,7 @@
 package it.palinaroma.dati
 
+import it.palinaroma.ponte.viaggioDaJson
+import it.palinaroma.ponte.seguimentoDaJson
 import it.palinaroma.ponte.Seguimento
 
 /*
@@ -84,6 +86,17 @@ fun diarioConRicerca(d: Diario, adessoMs: Long): Diario = d.con(adessoMs) { it.c
 
 /** Oltre un'ora non si aspettava alla fermata: l'avviso era stato messo molto prima. */
 private const val ATTESA_MASSIMA = 60
+
+/** Il viaggio seguito appena finito, da come era salvato: un "Avvisami" o un viaggio guidato. */
+fun diarioDaSalvato(d: Diario, json: String?, adessoMs: Long): Diario {
+    val v = viaggioDaJson(json) ?: return seguimentoDaJson(json)?.let { diarioConViaggio(d, it, adessoMs) } ?: d
+    // un viaggio guidato conta una volta sola, coi mezzi gia' presi
+    val presi = (v.fatti + v.tratti).filter { !it.aPiedi && it.partenza <= adessoMs }
+    if (presi.isEmpty()) return d
+    val aBordo = presi.sumOf { ((minOf(it.arrivo, adessoMs) - it.partenza) / 60_000).toInt().coerceIn(0, 180) }
+    val linee = presi.mapNotNull { candidatiLinea(it.lineaId).firstOrNull() }.filter { it.isNotEmpty() }.distinct()
+    return diarioConLinee(d, linee, adessoMs).con(adessoMs) { it.copy(viaggi = it.viaggi + 1, minutiViaggio = it.minutiViaggio + aBordo) }
+}
 
 /**
  * Un viaggio seguito e' finito ([Seguimento] arrivato al passaggio): conta il viaggio, l'attesa

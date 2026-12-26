@@ -133,17 +133,26 @@ private fun ingressi(t: Tragitto, modi: Set<String>): Int {
 }
 
 /** [dentroRoma]: una fermata e' nel territorio del biglietto di Roma. */
-fun bigliettoPerTragitto(t: Tragitto, dentroRoma: (Tappa) -> Boolean, timbrato: BigliettoTimbrato?): BigliettoTragitto? {
+fun bigliettoPerTragitto(t: Tragitto, dentroRoma: (Tappa) -> Boolean, timbrato: BigliettoTimbrato?, abbonamento: Abbonamento? = null): BigliettoTragitto? {
     val mezzi = t.mezzi
     if (mezzi.isEmpty()) return null
+    val abbonato = abbonamento?.takeIf { it.valido(mezzi.last().partenza) }
     if (mezzi.any { m -> AEROPORTO.containsMatchIn(normalizza(m.linea + " " + m.da.nome + " " + m.a.nome)) && famigliaMezzo(m.modo) == "RAIL" }) {
-        return BigliettoTragitto("treno", tx("Per l'aeroporto di Fiumicino serve il biglietto del treno: il BIT non vale."))
+        return BigliettoTragitto(
+            "treno",
+            if (abbonato != null) tx("Per l'aeroporto di Fiumicino serve il biglietto del treno: l'abbonamento di Roma non vale.")
+            else tx("Per l'aeroporto di Fiumicino serve il biglietto del treno: il BIT non vale."),
+        )
     }
     if (mezzi.any { modoTransitous(it.modo) in ALTRO_TRENO }) return BigliettoTragitto("treno", tx("Serve anche il biglietto del treno o del pullman."))
     val fuori = mezzi.any { m ->
         val rete = Rete.daTransitous(m.lineaId)
         val sempreRoma = rete == Rete.ROMA || (rete == Rete.COTRAL_TRENI && m.linea in setOf("Metromare", "Roma Nord"))
         !sempreRoma && !(dentroRoma(m.da) && dentroRoma(m.a))
+    }
+    if (abbonato != null) {
+        // quello del Lazio dipende dalle zone scelte: non si dice niente che potrebbe essere sbagliato
+        return if (fuori && !abbonato.lazio) BigliettoTragitto("regionale", tx("Esce da Roma: per quel pezzo l'abbonamento di Roma non vale.")) else null
     }
     if (fuori) return BigliettoTragitto("regionale", tx("Esce da Roma: il BIT non basta, serve un biglietto regionale (BIRG) o quello della tratta."))
     // conta l'ultima volta che si sale: timbrando li' il BIT vale fino alla fine di quella corsa
@@ -176,6 +185,6 @@ private fun dentroRoma(orario: Orario, tappa: Tappa): Boolean {
     return orario.fermateVicine(tappa.lat, tappa.lon, 450.0).any { (f, _) -> Rete.di(f.id) == Rete.ROMA }
 }
 
-suspend fun bigliettoDelTragitto(t: Tragitto, orario: Orario, timbrato: BigliettoTimbrato?): BigliettoTragitto? = withContext(dispatcherDati) {
-    runCatching { bigliettoPerTragitto(t, { dentroRoma(orario, it) }, timbrato) }.getOrNull()
+suspend fun bigliettoDelTragitto(t: Tragitto, orario: Orario, timbrato: BigliettoTimbrato?, abbonamento: Abbonamento?): BigliettoTragitto? = withContext(dispatcherDati) {
+    runCatching { bigliettoPerTragitto(t, { dentroRoma(orario, it) }, timbrato, abbonamento) }.getOrNull()
 }

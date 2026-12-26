@@ -93,7 +93,7 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
      * I modi di arrivare da [da] ad [a] partendo non prima di [dopo] (secondi del giorno) e arrivando
      * prima di [nonOltre]: uno per numero di cambi, se conviene.
      */
-    private fun cerca(da: List<Pair<Int, Double>>, a: List<Pair<Int, Double>>, dopo: Int, nonOltre: Int = MAI): List<Percorso1> {
+    private fun cerca(da: List<Pair<Int, Double>>, a: List<Pair<Int, Double>>, dopo: Int, nonOltre: Int = MAI, tempi: IntArray? = null): List<Percorso1> {
         val giri = ArrayList<Giro>()
         // da quando si puo' ripartire da una fermata, e quando ci si scende da un mezzo: sono due cose,
         // perche' scendendo si puo' ancora camminare fino a un'altra fermata, arrivando a piedi no
@@ -194,7 +194,15 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
             segnate = pronte
             if (segnate.isEmpty()) break
         }
+        tempi?.let { migliore.copyInto(it) }
         return trovati
+    }
+
+    /** Quando si arriva a ogni fermata della rete (secondi del giorno), partendo da [da] a [istante]: MAI dove non si arriva. */
+    fun arriviOvunque(da: Punto, istante: Long): IntArray {
+        val tempi = IntArray(n) { MAI }
+        cerca(fermateIntorno(da), emptyList(), rete.secondi(istante), tempi = tempi)
+        return tempi
     }
 
     /** Dal giro [giro], i mezzi presi per arrivare a [fermata]. */
