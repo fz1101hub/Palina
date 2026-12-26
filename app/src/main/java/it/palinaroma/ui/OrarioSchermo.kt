@@ -65,10 +65,17 @@ fun OrarioSchermo(indietro: () -> Unit, apriBackup: () -> Unit = {}, scegliCasa:
             PannelloNotifiche(scegliCasa)
             Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(vertical = 8.dp)) {
+                    SceltaModalitaSemplice()
+                    HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+                    SceltaMappaDalVivo()
+                    HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
                     SceltaPioggia()
                     HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
                     SceltaMese()
                 }
+            }
+            Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(vertical = 8.dp)) { SceltaAbbonamento() }
             }
             PannelloLingua()
             PannelloOrario(Modifier.fillMaxWidth(), primaVolta = false)

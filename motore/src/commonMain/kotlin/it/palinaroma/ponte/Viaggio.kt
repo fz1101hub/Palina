@@ -360,6 +360,7 @@ object TestiViaggio {
     val PERSO: String get() = tx("L'ho perso")
     val FINE: String get() = tx("Fine viaggio")
     val APRI: String get() = tx("Tutti i passi")
+    val NESSUNO: String get() = tx("Nessun viaggio in corso.")
     val TROPPO_PRESTO: String get() = tx("Si può cominciare da tre ore prima della partenza.")
 }
 

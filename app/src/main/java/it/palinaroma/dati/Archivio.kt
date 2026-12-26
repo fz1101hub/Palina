@@ -7,7 +7,6 @@ import android.net.NetworkCapabilities
 import android.util.Log
 import it.palinaroma.BuildConfig
 import it.palinaroma.ponte.CodificaWidget
-import it.palinaroma.ponte.seguimentoDaJson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -141,6 +140,24 @@ object Archivio {
     private val _biglietto = MutableStateFlow<BigliettoTimbrato?>(null)
     val biglietto: StateFlow<BigliettoTimbrato?> = _biglietto.asStateFlow()
 
+    /** L'abbonamento Metrebus, scritto da chi lo ha, o null. */
+    private val _abbonamento = MutableStateFlow<Abbonamento?>(null)
+    val abbonamento: StateFlow<Abbonamento?> = _abbonamento.asStateFlow()
+
+    /** La mappa dal vivo in Home: accesa, si puo' spegnere. */
+    private val _mappaDalVivo = MutableStateFlow(true)
+    val mappaDalVivo: StateFlow<Boolean> = _mappaDalVivo.asStateFlow()
+
+    /** La modalita' semplice al posto della Home. */
+    private val _semplice = MutableStateFlow(false)
+    val semplice: StateFlow<Boolean> = _semplice.asStateFlow()
+
+    /** Il volo salvato, e quando uscire per prenderlo. */
+    private val _volo = MutableStateFlow<Volo?>(null)
+    val volo: StateFlow<Volo?> = _volo.asStateFlow()
+    private val _partenzaVolo = MutableStateFlow<PartenzaAppuntamento?>(null)
+    val partenzaVolo: StateFlow<PartenzaAppuntamento?> = _partenzaVolo.asStateFlow()
+
     /** Se piove, prima i tragitti con meno strada a piedi. */
     private val _conPioggia = MutableStateFlow(true)
     val conPioggia: StateFlow<Boolean> = _conPioggia.asStateFlow()
@@ -214,6 +231,11 @@ object Archivio {
         _promemoriaQui.value = impostazioni.getBoolean("promemoria_qui", true)
         _ultimoMezzo.value = CodificaUltimoMezzo.leggi(memoriaQui.getString("ultimo_mezzo", null))
         _biglietto.value = CodificaBiglietto.leggi(memoriaQui.getString("biglietto", null))
+        _abbonamento.value = CodificaAbbonamento.leggi(impostazioni.getString("abbonamento", null))
+        _mappaDalVivo.value = impostazioni.getBoolean("mappa_dal_vivo", true)
+        _semplice.value = impostazioni.getBoolean("semplice", false)
+        _volo.value = CodificaVolo.leggi(memoriaQui.getString("volo", null))
+        _partenzaVolo.value = CodificaAppuntamenti.leggi(memoriaQui.getString("partenza_volo", null)).firstOrNull()
         _conPioggia.value = impostazioni.getBoolean("tragitti_pioggia", true)
         OpzioniTragitti.conPioggia = _conPioggia.value
         _conCalendario.value = impostazioni.getBoolean("calendario", false)
@@ -555,6 +577,35 @@ object Archivio {
         quandoCambianoSveglie?.invoke(app)
     }
 
+    fun impostaAbbonamento(a: Abbonamento?) {
+        _abbonamento.value = a
+        impostazioni.edit().putString("abbonamento", CodificaAbbonamento.scrivi(a)).apply()
+        quandoCambianoSveglie?.invoke(app)
+    }
+
+    fun impostaMappaDalVivo(si: Boolean) {
+        _mappaDalVivo.value = si
+        impostazioni.edit().putBoolean("mappa_dal_vivo", si).apply()
+    }
+
+    fun impostaSemplice(si: Boolean) {
+        _semplice.value = si
+        impostazioni.edit().putBoolean("semplice", si).apply()
+    }
+
+    /** Il volo da non perdere (null: si toglie), con la partenza gia' calcolata se c'e'. */
+    fun salvaVolo(v: Volo?, partenza: PartenzaAppuntamento? = null) {
+        _volo.value = v
+        memoriaQui.edit().putString("volo", CodificaVolo.scrivi(v)).apply()
+        salvaPartenzaVolo(partenza)
+        quandoCambianoSveglie?.invoke(app)
+    }
+
+    fun salvaPartenzaVolo(p: PartenzaAppuntamento?) {
+        _partenzaVolo.value = p
+        memoriaQui.edit().putString("partenza_volo", CodificaAppuntamenti.scrivi(listOfNotNull(p))).apply()
+    }
+
     fun impostaConPioggia(si: Boolean) {
         _conPioggia.value = si
         OpzioniTragitti.conPioggia = si
@@ -595,8 +646,7 @@ object Archivio {
 
     /** Un viaggio seguito con Avvisami e' finito ([json]: il seguimento salvato). */
     fun registraViaggio(json: String?) {
-        val s = seguimentoDaJson(json) ?: return
-        scriviDiario { diarioConViaggio(it, s, System.currentTimeMillis()) }
+        scriviDiario { diarioDaSalvato(it, json, System.currentTimeMillis()) }
     }
 
     /** L'ultimo stato della metro, per il widget. */

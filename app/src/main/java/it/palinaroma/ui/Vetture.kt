@@ -45,9 +45,11 @@ fun iconaVettura(
     vecchia: Boolean,
     densita: Float,
     altraDirezione: Boolean = false,
+    /** Il colore della linea (0xAARRGGBB), sulla mappa con tutte le linee; null: oro. */
+    colore: Long? = null,
 ): Drawable {
     val rottaArrotondata = rotta?.let { (it / 10f).roundToInt() * 10 }
-    val chiave = "$linea|$rottaArrotondata|$evidenziata|$vecchia|$densita|$altraDirezione"
+    val chiave = "$linea|$rottaArrotondata|$evidenziata|$vecchia|$densita|$altraDirezione|$colore"
     cacheIcone[chiave]?.let { return it }
     if (cacheIcone.size > 300) cacheIcone.clear()
 
@@ -94,12 +96,13 @@ fun iconaVettura(
     pennello.color = when {
         evidenziata -> Porpora.toArgb()
         altraDirezione -> android.graphics.Color.rgb(0xCF, 0xC9, 0xC2)
+        colore != null -> colore.toInt()
         else -> Oro.toArgb()
     }
     tela.drawCircle(cx, cy, raggio - 3 * densita, pennello)
 
     // numero di linea, rimpicciolito se non ci sta
-    pennello.color = if (evidenziata) android.graphics.Color.WHITE else Inchiostro.toArgb()
+    pennello.color = if (evidenziata || (colore != null && scuro(colore.toInt()))) android.graphics.Color.WHITE else Inchiostro.toArgb()
     pennello.typeface = Typeface.DEFAULT_BOLD
     pennello.textAlign = Paint.Align.CENTER
     var dimensione = (if (evidenziata) 17f else if (altraDirezione) 12f else 14f) * densita
@@ -118,6 +121,10 @@ fun iconaVettura(
     cacheIcone[chiave] = icona
     return icona
 }
+
+/** Un fondo su cui il testo va bianco. */
+private fun scuro(argb: Int): Boolean =
+    android.graphics.Color.red(argb) * 0.299 + android.graphics.Color.green(argb) * 0.587 + android.graphics.Color.blue(argb) * 0.114 < 150
 
 /** Pallino oro "GPS" (per i treni "tempo reale") oppure scritta grigia tx("da orario"). */
 @Composable

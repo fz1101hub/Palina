@@ -52,6 +52,9 @@ fun abbonamentoNuovo(tipo: String, adessoMs: Long): Abbonamento {
     return Abbonamento(tipo, fine.toString())
 }
 
+/** "L'ho rinnovato": il periodo dopo quello che c'era, o da oggi se e' gia' scaduto. */
+fun abbonamentoRinnovato(a: Abbonamento, adessoMs: Long): Abbonamento = abbonamentoNuovo(a.tipo, maxOf(adessoMs, a.fine + 12 * 3600_000L))
+
 /** Con la scadenza scelta dal calendario dell'app ([ms]: un istante di quel giorno). */
 fun conScadenza(a: Abbonamento, ms: Long): Abbonamento = a.copy(scade = giornoARoma(ms).toString())
 
@@ -67,7 +70,6 @@ object TestiAbbonamento {
     val SPIEGAZIONE: String get() = tx("Se hai l'abbonamento Metrebus, Palina smette di parlarti di biglietti e ti avvisa prima che scada.")
     val SCADE: String get() = tx("Ultimo giorno")
     val RINNOVATO: String get() = tx("L'ho rinnovato")
-    val TOGLI: String get() = tx("Togli l'abbonamento")
 }
 
 /** L'abbonamento in Home (solo se scade presto o e' scaduto) e nelle impostazioni. */
@@ -100,7 +102,7 @@ fun cartaAbbonamento(a: Abbonamento?, adessoMs: Long): CartaAbbonamento? {
 }
 
 /** "31 dicembre". */
-private fun giornoLungo(g: LocalDate): String = tx("{0} {1}", g.day, nomeMese(g.month.number))
+internal fun giornoLungo(g: LocalDate): String = tx("{0} {1}", g.day, nomeMese(g.month.number))
 
 private fun giorniTra(a: LocalDate, b: LocalDate): Int =
     ((secondiARoma(b, 12, 0) - secondiARoma(a, 12, 0) + 43_200).floorDiv(86_400L)).toInt()

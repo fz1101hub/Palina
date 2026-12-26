@@ -83,6 +83,7 @@ import it.palinaroma.dati.Rete
 import it.palinaroma.dati.corsaApp
 import it.palinaroma.dati.Fermata
 import it.palinaroma.dati.MezzoRT
+import it.palinaroma.dati.Luogo
 import it.palinaroma.dati.Orario
 import it.palinaroma.dati.TempoReale
 import it.palinaroma.dati.Tappa
@@ -115,7 +116,7 @@ import org.osmdroid.views.overlay.Overlay
 import org.osmdroid.views.overlay.Polyline
 
 @Composable
-fun DettaglioTragittoSchermo(indice: Int, indietro: () -> Unit, apriFermata: (String) -> Unit) {
+fun DettaglioTragittoSchermo(indice: Int, indietro: () -> Unit, apriFermata: (String) -> Unit, apriViaggio: () -> Unit = {}) {
     val esito = StatoTragitto.esito as? EsitoTragitti.Pronto
     val tragitto = esito?.let { if (indice < 0) it.soloAPiedi else StatoTragitto.ordinati().getOrNull(indice) }
     val context = LocalContext.current
@@ -127,9 +128,10 @@ fun DettaglioTragittoSchermo(indice: Int, indietro: () -> Unit, apriFermata: (St
 
     // che biglietto serve, e se basta quello gia' timbrato
     val timbrato by Archivio.biglietto.collectAsStateWithLifecycle()
-    val bigliettoServe by produceState<BigliettoTragitto?>(initialValue = null, tragitto, orarioAperto, timbrato) {
+    val abbonamento by Archivio.abbonamento.collectAsStateWithLifecycle()
+    val bigliettoServe by produceState<BigliettoTragitto?>(initialValue = null, tragitto, orarioAperto, timbrato, abbonamento) {
         val o = orarioAperto
-        value = if (tragitto == null || o == null) null else bigliettoDelTragitto(tragitto, o, timbrato)
+        value = if (tragitto == null || o == null) null else bigliettoDelTragitto(tragitto, o, timbrato, abbonamento)
     }
 
     // il tragitto scelto: le sue linee sono tra quelle che usi
@@ -224,6 +226,9 @@ fun DettaglioTragittoSchermo(indice: Int, indietro: () -> Unit, apriFermata: (St
                     .weight(1.1f),
                 contentPadding = PaddingValues(vertical = 8.dp),
             ) {
+                item(key = "guidami") {
+                    PulsanteGuidami(tragitto, StatoTragitto.arrivoTrovato ?: StatoTragitto.a ?: Luogo.posizione(), adesso * 1000, apriViaggio)
+                }
                 item { RigaEstremo(true, tragitto.tratti.first().da.nome, tragitto.partenza) }
                 tragitto.tratti.forEachIndexed { i, tratto ->
                     // "Passa per...": la sosta tra i due pezzi del viaggio

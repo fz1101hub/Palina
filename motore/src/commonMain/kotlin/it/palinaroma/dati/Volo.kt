@@ -22,6 +22,16 @@ data class Volo(val aeroporto: String, val decollo: Long, val margine: Int, val 
     val dove: Aeroporto get() = aeroporti().firstOrNull { it.codice == aeroporto } ?: aeroporti().first()
 }
 
+/** Per cominciare: domani alle dieci da Fiumicino, partendo da dove si e'. */
+fun voloNuovo(adessoMs: Long): Volo = Volo("FCO", secondiARoma(domaniARoma(adessoMs), 10, 0) * 1000, 120, Luogo.posizione())
+
+/** Il giorno di [ms] sul pulsante: "Oggi", "Domani", "29 dicembre". */
+fun testoGiorno(ms: Long, adessoMs: Long): String = when (val g = giornoARoma(ms)) {
+    giornoARoma(adessoMs) -> tx("Oggi")
+    domaniARoma(adessoMs) -> tx("Domani")
+    else -> giornoLungo(g)
+}
+
 object CodificaVolo {
     fun scrivi(v: Volo?): String =
         if (v == null) "" else ScriviJson.testo(mapOf("aeroporto" to v.aeroporto, "decollo" to v.decollo, "margine" to v.margine, "da" to luogoInJson(v.da)))
@@ -41,7 +51,6 @@ object TestiVolo {
     val SALVA: String get() = tx("Avvisami quando uscire")
     val SALVATO: String get() = tx("Ti avviso io. Lo trovi anche in Home.")
     val TOGLI: String get() = tx("Togli il volo")
-    val CERCA: String get() = tx("Confronta i modi di arrivare")
     val SEZIONE: String get() = tx("Il tuo volo")
 }
 
@@ -146,8 +155,8 @@ suspend fun partenzaPerVolo(orario: Orario?, v: Volo, qui: Punto?, adessoMs: Lon
         val r = cercaTragitti(da, v.dove.luogo, v.entro, true, orario)
         val t = r.tragitti.filter { it.arrivo <= v.entro && it.partenza >= adessoMs - 60_000 }.maxByOrNull { it.partenza } ?: return vecchia
         val nomi = t.mezzi.joinToString(" → ") { nomeVersoAeroporto(it) }
-        val esci = tx("Esci alle {0}", giornoEOra(t.partenza, adessoMs))
-        val titolo = tx("Volo delle {0} da {1}", giornoEOra(v.decollo, adessoMs), v.dove.nome)
+        val esci = tx("Esci alle {0}", oraARoma(t.partenza))
+        val titolo = tx("Volo da {0}", v.dove.nome) + " · " + oraARoma(v.decollo)
         val viaggio = nomi + " · " + tx("arrivi {0}", oraARoma(t.arrivo))
         val anticipo = 30 * 60_000L
         PartenzaAppuntamento(
@@ -160,4 +169,12 @@ suspend fun partenzaPerVolo(orario: Orario?, v: Volo, qui: Punto?, adessoMs: Lon
     } catch (_: Exception) {
         vecchia
     }
+}
+
+/** La carta del volo in Home, con il giorno: "Domani · Esci alle 7:05". Null se non c'e' o se e' passato. */
+fun voloInVista(p: PartenzaAppuntamento?, adessoMs: Long): PartenzaAppuntamento? {
+    val x = appuntamentiInVista(listOfNotNull(p), adessoMs).firstOrNull() ?: return null
+    if (giornoARoma(x.partenza) == giornoARoma(adessoMs)) return x
+    val giorno = testoGiorno(x.partenza, adessoMs)
+    return x.copy(esci = giorno + " · " + x.esci, perVoce = "$giorno. " + x.perVoce)
 }

@@ -79,7 +79,6 @@ object TestiAuto {
     val NOTA: String get() = tx("Il tempo in auto è una stima: Palina non conosce il traffico. Posti liberi, orari e tariffe dei parcheggi li dice ATAC. Posizioni: © OpenStreetMap.")
     val NAVIGA: String get() = tx("Guidami in auto")
     val MEZZI: String get() = tx("Dal parcheggio")
-    val CERCA: String get() = tx("Cerca un parcheggio")
 }
 
 /** Parcheggiare e arrivare al binario. */

@@ -260,7 +260,10 @@ class LavoroSfondo : JobService() {
                 when (params.extras.getString("cosa")) {
                     "promemoria" -> Promemorie.esegui(applicationContext)
                     "avvisi" -> AvvisiLinee.esegui(applicationContext)
-                    "calendario" -> Sveglie.leggiCalendario(applicationContext)
+                    "calendario" -> {
+                        Sveglie.leggiVolo(applicationContext)
+                        Sveglie.leggiCalendario(applicationContext)
+                    }
                     "sveglie" -> Sveglie.giro(applicationContext)
                     "sincronia" -> Sincronia.sincronizzaGoogle()
                 }

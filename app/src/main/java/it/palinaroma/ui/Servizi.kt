@@ -78,7 +78,20 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import it.palinaroma.dati.Abbonamento
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.CartaAbbonamento
+import it.palinaroma.dati.TestiAbbonamento
+import it.palinaroma.dati.TestiIncontro
+import it.palinaroma.dati.TestiMezziVicini
+import it.palinaroma.dati.TestiSemplice
+import it.palinaroma.dati.TestiVolo
+import it.palinaroma.dati.abbonamentoNuovo
+import it.palinaroma.dati.abbonamentoRinnovato
+import it.palinaroma.dati.cartaAbbonamento
+import it.palinaroma.dati.conScadenzaUtc
+import it.palinaroma.dati.mezzogiorno
+import it.palinaroma.dati.tipiAbbonamento
 import it.palinaroma.dati.BarraMese
 import it.palinaroma.dati.BigliettoTragitto
 import it.palinaroma.dati.CartaBiglietto
@@ -151,7 +164,17 @@ private fun Bollino(l: StatoLineaFerro, grande: Boolean = false) {
  * "Ho timbrato" e "Il tuo mese". Una riga sola, che scorre se non ci sta.
  */
 @Composable
-fun PulsantiHome(stato: StatoFerro?, conBiglietto: Boolean, conMese: Boolean, apriStato: () -> Unit, apriMese: () -> Unit) {
+fun PulsantiHome(
+    stato: StatoFerro?,
+    conBiglietto: Boolean,
+    conMese: Boolean,
+    conMappa: Boolean,
+    apriStato: () -> Unit,
+    apriMese: () -> Unit,
+    apriMappa: () -> Unit,
+    apriIncontro: () -> Unit,
+    apriVolo: () -> Unit,
+) {
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -176,17 +199,23 @@ fun PulsantiHome(stato: StatoFerro?, conBiglietto: Boolean, conMese: Boolean, ap
                 .testTag("stato-metro")
                 .semantics { contentDescription = listOfNotNull(TestiStatoMetro.TITOLO, stato?.riassunto).joinToString(". ") },
         )
+        if (conMappa) Pulsante(TestiMezziVicini.BREVE, "mappa", apriMappa)
         if (!conBiglietto) PulsanteTimbra()
-        if (conMese) {
-            FilterChip(
-                selected = false,
-                onClick = apriMese,
-                label = { Text(TestiDiario.TITOLO) },
-                colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
-                modifier = Modifier.testTag("mese"),
-            )
-        }
+        Pulsante(TestiIncontro.TITOLO, "incontro", apriIncontro)
+        Pulsante(TestiVolo.TITOLO, "volo", apriVolo)
+        if (conMese) Pulsante(TestiDiario.TITOLO, "mese", apriMese)
     }
+}
+
+@Composable
+private fun Pulsante(testo: String, tag: String, onClick: () -> Unit) {
+    FilterChip(
+        selected = false,
+        onClick = onClick,
+        label = { Text(testo) },
+        colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
+        modifier = Modifier.testTag(tag),
+    )
 }
 
 /** Sul tema scuro i colori dello stato si schiariscono, se no non si leggono. */
@@ -365,6 +394,91 @@ fun RigaBiglietto(b: BigliettoTragitto) {
             ) { Text(TestiBiglietto.TIMBRATO, color = Accento) }
         }
     }
+}
+
+// --- l'abbonamento
+
+/** In Home, quando sta per scadere o e' scaduto da poco. */
+@Composable
+fun SchedaAbbonamento(a: Abbonamento, c: CartaAbbonamento, modifier: Modifier = Modifier) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = AccentoFondo),
+        border = BorderStroke(1.dp, Oro),
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier.fillMaxWidth().testTag("scheda-abbonamento"),
+    ) {
+        Row(Modifier.padding(start = 14.dp, end = 6.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(c.titolo, fontWeight = FontWeight.Bold)
+                Text(c.sotto, style = MaterialTheme.typography.bodySmall)
+            }
+            TextButton(onClick = { Archivio.impostaAbbonamento(abbonamentoRinnovato(a, System.currentTimeMillis())) }) { Text(TestiAbbonamento.RINNOVATO, color = Accento) }
+        }
+    }
+}
+
+/** Nelle impostazioni: quale abbonamento e fino a quando. */
+@Composable
+fun SceltaAbbonamento() {
+    val a by Archivio.abbonamento.collectAsStateWithLifecycle()
+    val chiediNotifiche = rememberChiediNotifiche()
+    var menu by remember { mutableStateOf(false) }
+    var data by remember { mutableStateOf(false) }
+    val adesso = System.currentTimeMillis()
+    val carta = cartaAbbonamento(a, adesso)
+    a?.let { x ->
+        if (data) DialogoGiorno(maxOf(x.mezzogiorno(), adesso), chiudi = { data = false }) { utc -> Archivio.impostaAbbonamento(conScadenzaUtc(x, utc)) }
+    }
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("abbonamento"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(TestiAbbonamento.TITOLO, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(TestiAbbonamento.SPIEGAZIONE, style = MaterialTheme.typography.bodySmall, color = Secondario)
+        Box {
+            TextButton(onClick = { menu = true }, modifier = Modifier.testTag("tipo-abbonamento")) {
+                Text(carta?.titolo ?: TestiAbbonamento.NESSUNO, color = Accento, fontWeight = FontWeight.Bold)
+            }
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                DropdownMenuItem(text = { Text(TestiAbbonamento.NESSUNO) }, onClick = {
+                    menu = false
+                    Archivio.impostaAbbonamento(null)
+                })
+                tipiAbbonamento().forEach { t ->
+                    DropdownMenuItem(
+                        text = {
+                            Column(Modifier.padding(vertical = 4.dp)) {
+                                Text(t.nome, fontWeight = FontWeight.Bold)
+                                Text(t.spiegazione, style = MaterialTheme.typography.bodySmall, color = Secondario)
+                            }
+                        },
+                        onClick = {
+                            menu = false
+                            chiediNotifiche()
+                            if (a?.tipo != t.codice) Archivio.impostaAbbonamento(abbonamentoNuovo(t.codice, System.currentTimeMillis()))
+                        },
+                    )
+                }
+            }
+        }
+        if (a != null && carta != null) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(carta.sotto, Modifier.weight(1f), color = if (carta.valido) Testo else Accento)
+                TextButton(onClick = { data = true }, modifier = Modifier.testTag("scadenza-abbonamento")) { Text(TestiAbbonamento.SCADE, color = Accento) }
+            }
+        }
+    }
+}
+
+// --- la mappa dal vivo e la modalita' semplice
+
+@Composable
+fun SceltaMappaDalVivo() {
+    val acceso by Archivio.mappaDalVivo.collectAsStateWithLifecycle()
+    RigaInterruttore(TestiMezziVicini.INTERRUTTORE, TestiMezziVicini.SPIEGAZIONE, acceso, "mappa-dal-vivo") { Archivio.impostaMappaDalVivo(it) }
+}
+
+@Composable
+fun SceltaModalitaSemplice() {
+    val acceso by Archivio.semplice.collectAsStateWithLifecycle()
+    RigaInterruttore(TestiSemplice.TITOLO, TestiSemplice.SPIEGAZIONE, acceso, "modalita-semplice") { Archivio.impostaSemplice(it) }
 }
 
 // --- gli appuntamenti

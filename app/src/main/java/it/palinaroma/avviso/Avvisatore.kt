@@ -13,7 +13,6 @@ import it.palinaroma.ponte.FermataDiscesa
 import it.palinaroma.ponte.MotoreSegui
 import it.palinaroma.ponte.PropostaAvviso
 import it.palinaroma.ponte.StatoSegui
-import it.palinaroma.ponte.testoJson
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,10 +41,10 @@ object Avvisatore {
         val orario = Archivio.orario.value ?: return null
         if (orarioDelMotore !== orario || motore == null) {
             val nuovo = MotoreSegui(orario)
-            val prima = motore?.seguimentoAttuale()
+            val prima = motore?.testoAttuale()
             motore = nuovo
             orarioDelMotore = orario
-            val json = prima?.testoJson() ?: memoria(context).getString("avviso", null)
+            val json = prima ?: memoria(context).getString("avviso", null)
             if (json != null) pubblica(context, nuovo.riprendi(json))
         }
         return motore
@@ -87,6 +86,21 @@ object Avvisatore {
             avviaServizio(context)
         }
         return s
+    }
+
+    /** Il viaggio guidato [json] (dal motore): prende il posto di quello che si seguiva. Null se non si puo' piu' fare. */
+    fun avviaViaggio(context: Context, json: String): StatoSegui? {
+        val m = motore(context) ?: return null
+        val s = m.avviaViaggio(json) ?: return null
+        pubblica(context, s)
+        avviaServizio(context)
+        return s
+    }
+
+    /** Con la schermata del viaggio aperta: se si e' ancora alla fermata col mezzo gia' passato, lo si chiede. */
+    fun posizioneViaggio(context: Context, lat: Double, lon: Double, precisione: Double) {
+        val s = motore(context)?.posizioneViaggio(lat, lon, precisione) ?: return
+        if (s.viaggio != null) _stato.value = s
     }
 
     suspend fun prendiSuccessivo(context: Context) {

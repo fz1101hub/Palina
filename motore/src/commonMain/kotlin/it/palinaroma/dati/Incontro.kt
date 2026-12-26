@@ -36,7 +36,6 @@ object TestiIncontro {
     val SPIEGAZIONE: String get() = tx("Due punti di partenza: Palina propone le fermate comode per tutti e due. Si calcola nel telefono, con gli orari programmati.")
     val TU: String get() = tx("Tu parti da")
     val ALTRO: String get() = tx("L'altra persona parte da")
-    val CERCA: String get() = tx("Trova un posto")
     val MANDA: String get() = tx("Mandalo all'altra persona")
     val TRAGITTO: String get() = tx("Il tuo tragitto")
 }

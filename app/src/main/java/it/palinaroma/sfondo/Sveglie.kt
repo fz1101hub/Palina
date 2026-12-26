@@ -30,7 +30,10 @@ import it.palinaroma.dati.TestiCalendario
 import it.palinaroma.dati.TestiUltimoMezzo
 import it.palinaroma.dati.appuntamentiInVista
 import it.palinaroma.dati.avvisoBiglietto
+import it.palinaroma.dati.avvisiAbbonamento
 import it.palinaroma.dati.avvisoUltimoMezzo
+import it.palinaroma.dati.ID_ABBONAMENTO
+import it.palinaroma.dati.partenzaPerVolo
 import it.palinaroma.dati.metriVicini
 import it.palinaroma.dati.partenzeAppuntamenti
 import it.palinaroma.dati.prossimoControlloUltimoMezzo
@@ -91,10 +94,10 @@ object Sveglie {
 
     /** Dice quello che e' ora di dire e mette la prossima sveglia. */
     suspend fun giro(context: Context) = unaAllaVolta.withLock {
-        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value
+        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null
         if (serve) programma(context, System.currentTimeMillis() + RISERVA_MS)
         // il biglietto e gli appuntamenti sono gia' pronti; l'ultimo mezzo aspetta l'orario
-        val subito = listOfNotNull(biglietto(context), appuntamenti(context))
+        val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context))
         if (Archivio.ultimoMezzo.value.pronto) withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
         programma(context, (subito + listOfNotNull(ultimoMezzo(context))).minOrNull())
     }
@@ -191,7 +194,8 @@ object Sveglie {
     /** Ogni ora, con la rete: le partenze cambiano con la posizione, gli orari e gli appuntamenti. */
     private fun programmaCalendario(context: Context) {
         val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
-        if (!Archivio.conCalendario.value || !puoLeggereCalendario(context)) {
+        // anche il volo salvato si ricalcola una volta l'ora
+        if ((!Archivio.conCalendario.value || !puoLeggereCalendario(context)) && Archivio.volo.value == null) {
             pianificatore.cancel(LAVORO)
             return
         }
@@ -202,6 +206,49 @@ object Sveglie {
             .setPeriodic(60 * 60_000L)
             .setPersisted(true)
         runCatching { pianificatore.schedule(lavoro.build()) }
+    }
+
+    /** L'abbonamento: tre giorni prima e l'ultimo giorno, di mattina. */
+    private fun abbonamento(context: Context): Long? {
+        val a = Archivio.abbonamento.value
+        val avvisi = avvisiAbbonamento(a)
+        val adesso = System.currentTimeMillis()
+        // rinnovato o tolto: quella gia' uscita non vale piu'
+        val chiave = a?.scade.orEmpty()
+        val detta = memoria(context).getString("detta_$ID_ABBONAMENTO", null)
+        if (detta != null && detta.substringBefore('|') != chiave) nonServePiu(context, ID_ABBONAMENTO)
+        for ((i, x) in avvisi.withIndex()) {
+            // vale tutto il giorno: il telefono la mattina puo' essere spento
+            val scade = x.quando + 14 * 3600_000L
+            if (adesso < x.quando - margine(context) || adesso >= scade || giaDetta(context, ID_ABBONAMENTO, "$chiave|$i") || !puoDire(context)) continue
+            segnaDetta(context, ID_ABBONAMENTO, "$chiave|$i")
+            mostra(context, ID_ABBONAMENTO, x.titolo, x.testo, "home", scade - adesso)
+        }
+        return avvisi.map { it.quando }.filter { it > adesso + margine(context) }.minOrNull()?.let { svegliaPer(context, it, adesso) }
+    }
+
+    private val unVolo = Mutex()
+    private var ultimoVolo = 0L
+
+    /**
+     * Ricalcola quando uscire per il volo salvato: ogni ora nel giorno del volo, ogni sei prima
+     * ([subito] quando lo si e' appena salvato). Dopo il decollo si toglie da solo.
+     */
+    suspend fun leggiVolo(context: Context, subito: Boolean = false) = unVolo.withLock {
+        val v = Archivio.volo.value ?: return@withLock
+        val adesso = System.currentTimeMillis()
+        if (v.decollo < adesso) {
+            Archivio.salvaVolo(null)
+            return@withLock
+        }
+        val ogni = if (v.decollo - adesso < 24 * 3600_000L) 3600_000L else 6 * 3600_000L
+        if (!subito && adesso - ultimoVolo in 0 until ogni) return@withLock
+        withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
+        val p = withContext(Dispatchers.IO) { partenzaPerVolo(Archivio.orario.value, v, Archivio.posizioneRicordata(POSIZIONE_APPUNTAMENTI_MS), adesso, Archivio.partenzaVolo.value) }
+        if (Archivio.volo.value != v) return@withLock
+        ultimoVolo = adesso
+        Archivio.salvaPartenzaVolo(p)
+        giro(context)
     }
 
     /** Quello da cui si e' calcolato l'ultima volta. */
@@ -272,7 +319,8 @@ object Sveglie {
     /** "Esci alle 14:22" dieci minuti prima, dalle partenze gia' calcolate. */
     private fun appuntamenti(context: Context): Long? {
         val adesso = System.currentTimeMillis()
-        val tutti = if (Archivio.conCalendario.value && puoLeggereCalendario(context)) Archivio.appuntamenti.value else emptyList()
+        val tutti = (if (Archivio.conCalendario.value && puoLeggereCalendario(context)) Archivio.appuntamenti.value else emptyList()) +
+            listOfNotNull(Archivio.partenzaVolo.value)
         // spostato, cancellato, o spento tutto: la notifica gia' uscita non vale piu'; le tracce degli appuntamenti passati si tolgono
         val validi = tutti.associate { "detta_" + TestiCalendario.codice(it.id) to it.inizio.toString() }
         for ((chiave, valore) in memoria(context).all) {

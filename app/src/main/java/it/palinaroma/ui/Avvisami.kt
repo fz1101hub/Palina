@@ -100,6 +100,7 @@ import it.palinaroma.dati.tx
 import it.palinaroma.ponte.FermataDiscesa
 import it.palinaroma.ponte.PropostaAvviso
 import it.palinaroma.ponte.StatoSegui
+import it.palinaroma.ponte.TestiViaggio
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
@@ -294,7 +295,7 @@ fun FoglioAvvisami(
 
 /** L'avviso in corso (in Home): come nella schermata di blocco, con i pulsanti. */
 @Composable
-fun SchedaAvvisoInCorso(s: StatoSegui, apriScendi: () -> Unit, modifier: Modifier = Modifier) {
+fun SchedaAvvisoInCorso(s: StatoSegui, apriScendi: () -> Unit, modifier: Modifier = Modifier, apriViaggio: (() -> Unit)? = null) {
     val context = LocalContext.current
     val ambito = rememberCoroutineScope()
     var adesso by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -320,7 +321,8 @@ fun SchedaAvvisoInCorso(s: StatoSegui, apriScendi: () -> Unit, modifier: Modifie
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        BadgeLinea(s.linea, colore = Color(s.colore))
+                        // in un viaggio guidato, a piedi o all'arrivo, la linea non c'e'
+                        if (s.linea.isNotEmpty()) BadgeLinea(s.linea, colore = Color(s.colore))
                         Text(s.titoloScheda, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = Accento, maxLines = 2)
                     }
                     Text(s.testoScheda, style = MaterialTheme.typography.bodyMedium)
@@ -345,11 +347,14 @@ fun SchedaAvvisoInCorso(s: StatoSegui, apriScendi: () -> Unit, modifier: Modifie
             }
             Text(s.dettaglio, style = MaterialTheme.typography.bodySmall, color = Secondario)
             FlowRowPulsanti {
+                if (apriViaggio != null && s.viaggio != null) {
+                    TextButton(onClick = apriViaggio, modifier = Modifier.testTag("tutti-i-passi")) { Text(TestiViaggio.APRI, color = Accento) }
+                }
                 if (s.mostraUscito) {
                     TextButton(onClick = { Avvisatore.stoUscendo(context) }) { Text(tx("Sto uscendo"), color = Accento) }
                 }
                 if (s.mostraSuccessivo) {
-                    TextButton(onClick = { ambito.launch { Avvisatore.prendiSuccessivo(context) } }) { Text(tx("Prendo il successivo"), color = Accento) }
+                    TextButton(onClick = { ambito.launch { Avvisatore.prendiSuccessivo(context) } }) { Text(s.testoSuccessivo, color = Accento) }
                 }
                 if (s.mostraScegli) {
                     Button(onClick = apriScendi, colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro)) {

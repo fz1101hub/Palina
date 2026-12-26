@@ -100,6 +100,9 @@ import it.palinaroma.dati.cartaTragittoSalvato
 import it.palinaroma.dati.tragittoDiRitorno
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.TestiCalendario
+import it.palinaroma.dati.TestiVolo
+import it.palinaroma.dati.cartaAbbonamento
+import it.palinaroma.dati.voloInVista
 import it.palinaroma.dati.appuntamentiInVista
 import it.palinaroma.sfondo.Sveglie
 import it.palinaroma.dati.tx
@@ -150,6 +153,10 @@ fun HomeSchermo(
     apriStato: () -> Unit = {},
     apriMese: () -> Unit = {},
     apriRichiesta: (String) -> Unit = {},
+    apriViaggio: () -> Unit = {},
+    apriMappa: () -> Unit = {},
+    apriIncontro: () -> Unit = {},
+    apriVolo: () -> Unit = {},
 ) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val pronto by Archivio.pronto.collectAsStateWithLifecycle()
@@ -214,6 +221,7 @@ fun HomeSchermo(
                 Tabellone(
                     o, apriFermata, apriCerca = { cercando = true }, apriOrario = apriOrario, apriTragitto = apriTragitto, apriScendi = apriScendi,
                     apriStato = apriStato, apriMese = apriMese, apriRichiesta = apriRichiesta,
+                    apriViaggio = apriViaggio, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo,
                 )
             }
         }
@@ -316,6 +324,10 @@ private fun Tabellone(
     apriStato: () -> Unit,
     apriMese: () -> Unit,
     apriRichiesta: (String) -> Unit,
+    apriViaggio: () -> Unit,
+    apriMappa: () -> Unit,
+    apriIncontro: () -> Unit,
+    apriVolo: () -> Unit,
 ) {
     val context = LocalContext.current
     val avvisoInCorso by Avvisatore.stato.collectAsStateWithLifecycle()
@@ -389,6 +401,13 @@ private fun Tabellone(
     }
     val statoFerro = rememberStatoFerro(orario)
     val biglietto by Archivio.biglietto.collectAsStateWithLifecycle()
+    val abbonamento by Archivio.abbonamento.collectAsStateWithLifecycle()
+    val mappaDalVivo by Archivio.mappaDalVivo.collectAsStateWithLifecycle()
+    val partenzaVolo by Archivio.partenzaVolo.collectAsStateWithLifecycle()
+    val volo by Archivio.volo.collectAsStateWithLifecycle()
+    LaunchedEffect(volo, orario) {
+        if (volo != null) cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) { seRiesce { Sveglie.leggiVolo(context.applicationContext) } }
+    }
     val contaMese by Archivio.contaMese.collectAsStateWithLifecycle()
     val appuntamenti by Archivio.appuntamenti.collectAsStateWithLifecycle()
     // gli appuntamenti si rileggono tornando in Palina: la posizione e il calendario possono essere cambiati
@@ -446,13 +465,27 @@ private fun Tabellone(
     LazyColumn(Modifier.fillMaxSize(), contentPadding = SOTTO_IL_PULSANTE) {
         item { CampoCerca(apriCerca) }
         item(key = "pulsanti") {
-            PulsantiHome(statoFerro, biglietto?.valido(adessoMs) == true, contaMese, apriStato, apriMese)
+            PulsantiHome(
+                statoFerro, conBiglietto = biglietto?.valido(adessoMs) == true || abbonamento?.valido(adessoMs) == true, conMese = contaMese, conMappa = mappaDalVivo,
+                apriStato = apriStato, apriMese = apriMese, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo,
+            )
         }
         avvisoInCorso?.let { s ->
-            item(key = "avviso") { SchedaAvvisoInCorso(s, apriScendi, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+            item(key = "avviso") { SchedaAvvisoInCorso(s, apriScendi, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), apriViaggio) }
         }
         if (biglietto?.valido(adessoMs) == true) {
             item(key = "biglietto") { BigliettoInCorso(adessoMs, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+        }
+        // l'abbonamento che sta per scadere, o scaduto da poco
+        abbonamento?.let { a ->
+            cartaAbbonamento(a, adessoMs)?.takeIf { it.inHome }?.let { c ->
+                item(key = "abbonamento") { SchedaAbbonamento(a, c, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+            }
+        }
+        // il volo salvato: quando uscire per l'aeroporto
+        voloInVista(partenzaVolo, adessoMs)?.let { p ->
+            item(key = "titolo-volo") { Intestazione(TestiVolo.SEZIONE) }
+            item(key = "volo") { CartaAppuntamento(p, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { apriRichiesta(p.apri) } }
         }
         // "Dal calendario": quando uscire per gli appuntamenti
         val inVista = appuntamentiInVista(appuntamenti, adessoMs)

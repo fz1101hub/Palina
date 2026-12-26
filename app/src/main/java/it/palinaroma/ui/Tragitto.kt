@@ -123,6 +123,8 @@ import it.palinaroma.dati.minutiSosta
 import it.palinaroma.dati.noteRicerca
 import it.palinaroma.dati.RichiestaVai
 import it.palinaroma.dati.SostaRichiesta
+import it.palinaroma.dati.TestiAuto
+import it.palinaroma.dati.TestiIncontro
 import it.palinaroma.dati.TestiSosta
 import it.palinaroma.dati.TestiUltimoMezzo
 import it.palinaroma.dati.ultimeCorseTragitti
@@ -201,6 +203,9 @@ object StatoTragitto {
     private data class Richiesta(val da: Luogo, val a: Luogo, val istante: Long?, val arrivaEntro: Boolean)
 
     private var richiesta: Richiesta? = null
+
+    /** L'arrivo dei risultati, con le coordinate anche quando era "La mia posizione". */
+    val arrivoTrovato: Luogo? get() = richiesta?.a
     private var chiaveUltima: String? = null
 
     /** "Come arrivare" da una fermata: la sosta e l'ora della ricerca di prima non c'entrano. */
@@ -322,7 +327,7 @@ object StatoTragitto {
         (esito as? EsitoTragitti.Pronto)?.let { segnaUltime(it.tragitti) }
     }
 
-    private suspend fun risolvi(context: Context, luogo: Luogo): Luogo? {
+    suspend fun risolvi(context: Context, luogo: Luogo): Luogo? {
         if (luogo.tipo != TipoLuogo.POSIZIONE) return luogo
         val posizione = posizioneAttuale(context) ?: return null
         return luogo.copy(lat = posizione.latitude, lon = posizione.longitude)
@@ -336,7 +341,7 @@ fun Fermata.comeLuogo() = luogoDaFermata(this)
 // ---------------------------------------------------------------------------
 
 @Composable
-fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDettaglio: (Int) -> Unit) {
+fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDettaglio: (Int) -> Unit, apriAuto: () -> Unit = {}) {
     val context = LocalContext.current
     val ambito = rememberCoroutineScope()
     val stato = StatoTragitto
@@ -440,6 +445,16 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                     )
                     // "Passa per...": una sosta lungo la strada
                     SceltaSosta(stato.sosta, scegliLuogo = { scegliLuogo("sosta") }, cambia = { stato.sosta = it })
+                    // in macchina fino a un parcheggio di scambio, poi coi mezzi: gli stessi posti e la stessa ora
+                    if (stato.da != null && stato.a != null) {
+                        FilterChip(
+                            selected = false,
+                            onClick = apriAuto,
+                            label = { Text(TestiAuto.TITOLO) },
+                            colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
+                            modifier = Modifier.testTag("auto-metro"),
+                        )
+                    }
                     // le linee e le fermate evitate (per 24 ore): tocca per usarle di nuovo
                     evitate.forEach { l ->
                         FilterChip(
@@ -695,7 +710,7 @@ private fun CartaAvvisoTragitti(titolo: String, dettaglio: String, perVoce: Stri
 }
 
 @Composable
-private fun Avviso(testo: String, azione: @Composable () -> Unit = {}) {
+internal fun Avviso(testo: String, azione: @Composable () -> Unit = {}) {
     Card(colors = CardDefaults.cardColors(containerColor = AccentoFondo), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(testo, color = Accento)
@@ -705,7 +720,7 @@ private fun Avviso(testo: String, azione: @Composable () -> Unit = {}) {
 }
 
 @Composable
-private fun ModuloLuoghi(da: Luogo?, a: Luogo?, scegli: (String) -> Unit, inverti: () -> Unit) {
+internal fun ModuloLuoghi(da: Luogo?, a: Luogo?, scegli: (String) -> Unit, inverti: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = Superficie),
         shape = RoundedCornerShape(12.dp),
@@ -734,7 +749,7 @@ private fun ModuloLuoghi(da: Luogo?, a: Luogo?, scegli: (String) -> Unit, invert
 }
 
 @Composable
-private fun CampoLuogo(etichetta: String, luogo: Luogo?, vuoto: String, partenza: Boolean, onClick: () -> Unit) {
+internal fun CampoLuogo(etichetta: String, luogo: Luogo?, vuoto: String, partenza: Boolean, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -807,7 +822,7 @@ private fun SceltaQuando(quando: Quando, scegli: (Boolean?) -> Unit) {
 }
 
 @Composable
-private fun DialogoOrario(arrivo: Boolean, iniziale: Long, chiudi: () -> Unit, conferma: (Long) -> Unit) {
+internal fun DialogoOrario(arrivo: Boolean, iniziale: Long, chiudi: () -> Unit, conferma: (Long) -> Unit) {
     // gli orari sono di Roma, anche con il telefono impostato su un altro fuso
     val zona = ZoneId.of("Europe/Rome")
     val inizio = Instant.ofEpochMilli(iniziale).atZone(zona)
@@ -1023,7 +1038,7 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
     LaunchedEffect(Unit) { fuoco.requestFocus() }
 
     // la casa e una sosta sono posti fermi: "la mia posizione" non vale
-    val fermo = campo == "casa" || campo == "sosta"
+    val fermo = campo == "casa" || campo == "sosta" || campo == "incontro-suo" || campo == "semplice"
     val salvati by Archivio.salvati.collectAsStateWithLifecycle()
     // per la casa: i posti dei tragitti salvati, i recenti e le preferite
     val proposte = remember(fermatePreferite, salvati) {
@@ -1036,6 +1051,10 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
             "da" -> StatoTragitto.da = luogo
             "casa" -> Archivio.impostaUltimoMezzo(Archivio.ultimoMezzo.value.conCasa(luogo))
             "sosta" -> StatoTragitto.sosta = SostaRichiesta(luogo, StatoTragitto.sosta?.minuti ?: 15)
+            "volo" -> SceltaVolo.parti(luogo)
+            "incontro-mio" -> SceltaIncontro.scegliMio(luogo)
+            "incontro-suo" -> SceltaIncontro.scegliSuo(luogo)
+            "semplice" -> SceltaSemplice.scelta = luogo
             else -> StatoTragitto.a = luogo
         }
         indietro()
@@ -1165,6 +1184,8 @@ private fun titoloCampo(campo: String): String = when (campo) {
     "da" -> tx("Da dove parti?")
     "casa" -> TestiUltimoMezzo.DOVE
     "sosta" -> TestiSosta.AGGIUNGI
+    "volo", "incontro-mio" -> tx("Da dove parti?")
+    "incontro-suo" -> TestiIncontro.ALTRO
     else -> tx("Dove vai?")
 }
 

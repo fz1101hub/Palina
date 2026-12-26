@@ -68,12 +68,12 @@ object NotificheAvviso {
     }
 
     /** Apre Palina (sulla scelta della fermata dove scendere, se serve). */
-    fun apri(context: Context, scendi: Boolean): PendingIntent =
+    fun apri(context: Context, scendi: Boolean, viaggio: Boolean = false): PendingIntent =
         PendingIntent.getActivity(
-            context, if (scendi) 31 else 30,
+            context, if (scendi) 31 else if (viaggio) 32 else 30,
             Intent(context, MainActivity::class.java)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                .putExtra(MainActivity.APRI, if (scendi) "scendi" else "home"),
+                .putExtra(MainActivity.APRI, if (scendi) "scendi" else if (viaggio) "viaggio" else "home"),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 
@@ -109,7 +109,7 @@ object NotificheAvviso {
             .setVisibility(if (s.blocco) NotificationCompat.VISIBILITY_PUBLIC else NotificationCompat.VISIBILITY_SECRET)
             .setColor(s.colore.toInt())
             .setRequestPromotedOngoing(s.blocco)
-            .setContentIntent(apri(context, s.mostraScegli))
+            .setContentIntent(apri(context, s.mostraScegli, s.viaggio != null))
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         if (s.contoMs > adesso) {
             b.setWhen(s.contoMs).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
@@ -119,7 +119,7 @@ object NotificheAvviso {
         }
         if (s.fineMs > s.inizioMs) b.setProgress(100, progresso, false)
         if (s.mostraUscito) b.addAction(NotificationCompat.Action.Builder(null, tx("Sto uscendo"), azione(context, 41, ServizioAvviso.USCITO)).build())
-        if (s.mostraSuccessivo) b.addAction(NotificationCompat.Action.Builder(null, tx("Prendo il successivo"), azione(context, 42, ServizioAvviso.SUCCESSIVO)).build())
+        if (s.mostraSuccessivo) b.addAction(NotificationCompat.Action.Builder(null, s.testoSuccessivo, azione(context, 42, ServizioAvviso.SUCCESSIVO)).build())
         if (s.mostraScegli) b.addAction(NotificationCompat.Action.Builder(null, tx("Scegli dove scendi"), apri(context, true)).build())
         b.addAction(
             NotificationCompat.Action.Builder(null, if (s.mostraFine) tx("Fine viaggio") else tx("Smetti"), azione(context, 43, ServizioAvviso.FERMA)).build(),
@@ -161,7 +161,7 @@ object NotificheAvviso {
             .setCategory(Notification.CATEGORY_NAVIGATION)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setColor(s.colore.toInt())
-            .setContentIntent(apri(context, s.mostraScegli))
+            .setContentIntent(apri(context, s.mostraScegli, s.viaggio != null))
             .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
         // il Live Update in evidenza (anche nella barra di stato)
         b.extras.putBoolean(Notification.EXTRA_REQUEST_PROMOTED_ONGOING, true)
@@ -172,7 +172,7 @@ object NotificheAvviso {
             b.setShortCriticalText(s.unita)
         }
         fun azione16(testo: String, intento: PendingIntent) = Notification.Action.Builder(null as Icon?, testo, intento).build()
-        if (s.mostraSuccessivo) b.addAction(azione16(tx("Prendo il successivo"), azione(context, 42, ServizioAvviso.SUCCESSIVO)))
+        if (s.mostraSuccessivo) b.addAction(azione16(s.testoSuccessivo, azione(context, 42, ServizioAvviso.SUCCESSIVO)))
         if (s.mostraUscito) b.addAction(azione16(tx("Sto uscendo"), azione(context, 41, ServizioAvviso.USCITO)))
         if (s.mostraScegli) b.addAction(azione16(tx("Scegli dove scendi"), apri(context, true)))
         b.addAction(azione16(if (s.mostraFine) tx("Fine viaggio") else tx("Smetti"), azione(context, 43, ServizioAvviso.FERMA)))
@@ -180,7 +180,7 @@ object NotificheAvviso {
     }
 
     /** L'avviso con suono e vibrazione. */
-    fun avviso(context: Context, a: AvvisoOra, scendi: Boolean): Notification =
+    fun avviso(context: Context, a: AvvisoOra, scendi: Boolean, viaggio: Boolean): Notification =
         NotificationCompat.Builder(context, CANALE_AVVISO)
             .setSmallIcon(R.drawable.ic_notifica)
             .setContentTitle(a.titolo)
@@ -191,11 +191,11 @@ object NotificheAvviso {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setAutoCancel(true)
             .setTimeoutAfter(10 * 60_000L)
-            .setContentIntent(apri(context, scendi))
+            .setContentIntent(apri(context, scendi, viaggio))
             .build()
 
-    fun mostra(context: Context, a: AvvisoOra, scendi: Boolean) {
-        runCatching { NotificationManagerCompat.from(context).notify(ID_AVVISO, avviso(context, a, scendi)) }
+    fun mostra(context: Context, a: AvvisoOra, scendi: Boolean, viaggio: Boolean = false) {
+        runCatching { NotificationManagerCompat.from(context).notify(ID_AVVISO, avviso(context, a, scendi, viaggio)) }
     }
 }
 
@@ -270,7 +270,7 @@ class ServizioAvviso : Service() {
                     motore.stato()
                 }
                 ) ?: break
-            for (a in motore.avvisiDaMostrare()) NotificheAvviso.mostra(app, a, scendi = a.id == "scendi")
+            for (a in motore.avvisiDaMostrare()) NotificheAvviso.mostra(app, a, scendi = a.id == "scendi", viaggio = s.viaggio != null)
             val dopo = motore.stato() ?: break
             Avvisatore.pubblica(app, dopo)
             // si ripubblica solo quando cambia quello che si vede (il conto alla rovescia va da solo)
@@ -280,7 +280,7 @@ class ServizioAvviso : Service() {
                 runCatching { gestore.notify(NotificheAvviso.ID, NotificheAvviso.inCorso(app, dopo)) }
             }
             // fino al prossimo avviso, ma al massimo 15 secondi
-            val prossimo = listOf(dopo.avvisoAlleMs, dopo.discesaAlleMs).filter { it > System.currentTimeMillis() }.minOrNull()
+            val prossimo = (listOf(dopo.avvisoAlleMs, dopo.discesaAlleMs) + dopo.futuri.map { it.alleMs }).filter { it > System.currentTimeMillis() }.minOrNull()
             val attesa = prossimo?.let { (it - System.currentTimeMillis()).coerceIn(1_000, 15_000) } ?: 15_000
             if (s.fase != dopo.fase) continue
             delay(attesa)

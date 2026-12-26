@@ -50,6 +50,15 @@ import it.palinaroma.ui.SceltaLuogoSchermo
 import it.palinaroma.ui.StatoTragitto
 import it.palinaroma.ui.TemaPalina
 import it.palinaroma.ui.TragittoSchermo
+import it.palinaroma.ui.AutoMetroSchermo
+import it.palinaroma.ui.HomeSempliceSchermo
+import it.palinaroma.ui.IncontroSchermo
+import it.palinaroma.ui.MappaDalVivoSchermo
+import it.palinaroma.ui.PercorsoSempliceSchermo
+import it.palinaroma.ui.SceltaAuto
+import it.palinaroma.ui.SceltaVolo
+import it.palinaroma.ui.ViaggioSchermo
+import it.palinaroma.ui.VoloSchermo
 import it.palinaroma.ui.comeLuogo
 import it.palinaroma.ui.rotta
 import it.palinaroma.ui.SceltaDiscesaSchermo
@@ -197,6 +206,11 @@ private fun Navigazione() {
                 Richieste.cercaPalina(true)
             }
             cosa == "scendi" -> vai("scendi")
+            // dalla notifica del viaggio guidato
+            cosa == "viaggio" -> {
+                tornaAllaHome()
+                vai("viaggio")
+            }
             cosa == "tragitto" -> {
                 tornaAllaHome()
                 apriTragitto()
@@ -297,6 +311,18 @@ private fun Navigazione() {
         popExitTransition = { fadeOut(tween(DURATA_PASSAGGIO)) },
     ) {
         composable("home") {
+            val semplice by Archivio.semplice.collectAsStateWithLifecycle()
+            if (semplice) {
+                HomeSempliceSchermo(
+                    apriMeta = { vai("semplice") },
+                    scegliLuogo = { campo -> vai("luogo/$campo") },
+                    apriVicina = { Richieste.vai("vicina") },
+                    apriViaggio = { vai("viaggio") },
+                    apriScendi = { vai("scendi") },
+                    apriImpostazioni = { vai("orario") },
+                )
+                return@composable
+            }
             HomeSchermo(
                 apriFermata = apriFermata,
                 apriLinea = { apriLinea(it, null) },
@@ -307,6 +333,13 @@ private fun Navigazione() {
                 apriStato = { vai("stato") },
                 apriMese = { vai("mese") },
                 apriRichiesta = { Richieste.vai(it) },
+                apriViaggio = { vai("viaggio") },
+                apriMappa = { vai("mappa") },
+                apriIncontro = { vai("incontro") },
+                apriVolo = {
+                    SceltaVolo.apri()
+                    vai("volo")
+                },
             )
         }
         composable(
@@ -389,6 +422,32 @@ private fun Navigazione() {
         composable("orario") {
             OrarioSchermo(indietro = indietro, apriBackup = { vai("backup") }, scegliCasa = { vai("luogo/casa") })
         }
+        composable("viaggio") {
+            ViaggioSchermo(indietro = indietro, apriScendi = { vai("scendi") })
+        }
+        composable("semplice") {
+            PercorsoSempliceSchermo(
+                indietro = indietro,
+                // finito il viaggio si torna ai pulsanti grandi, non al percorso di prima
+                apriViaggio = {
+                    tornaAllaHome()
+                    vai("viaggio")
+                },
+                apriTragitto = apriTragitto,
+            )
+        }
+        composable("mappa") {
+            MappaDalVivoSchermo(indietro = indietro, apriLinea = apriLinea)
+        }
+        composable("incontro") {
+            IncontroSchermo(indietro = indietro, scegliLuogo = { campo -> vai("luogo/$campo") }, apriTragitto = apriTragitto)
+        }
+        composable("volo") {
+            VoloSchermo(indietro = indietro, scegliLuogo = { campo -> vai("luogo/$campo") }, apriTragitto = apriTragitto)
+        }
+        composable("auto") {
+            AutoMetroSchermo(indietro = indietro, apriTragitto = apriTragitto)
+        }
         composable("stato") {
             StatoMetroSchermo(indietro = indietro, apriLinea = { apriLinea(it, null) })
         }
@@ -422,6 +481,10 @@ private fun Navigazione() {
                 indietro = indietro,
                 scegliLuogo = { campo -> vai("luogo/$campo") },
                 apriDettaglio = { indice -> vai("tragitto/$indice") },
+                apriAuto = {
+                    SceltaAuto.apri()
+                    vai("auto")
+                },
             )
         }
         composable(
@@ -448,6 +511,7 @@ private fun Navigazione() {
                 indice = voce.arguments?.getInt("indice") ?: 0,
                 indietro = indietro,
                 apriFermata = apriFermata,
+                apriViaggio = { vai("viaggio") },
             )
         }
     }
