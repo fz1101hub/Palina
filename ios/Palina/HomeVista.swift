@@ -185,7 +185,7 @@ struct HomeVista: View {
                 .listRowBackground(Color.clear)
         }
         if let s = seguito.stato {
-            Section(s.quando.isEmpty ? tx("Stai seguendo") : tx("Avviso in corso")) {
+            Section(s.viaggio != nil ? TestiViaggio.shared.TITOLO : s.quando.isEmpty ? tx("Stai seguendo") : tx("Avviso in corso")) {
                 SchedaSeguito(stato: s)
             }
         }

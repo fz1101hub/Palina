@@ -1277,8 +1277,10 @@ class ProvaSchermate {
 
     /** Un pulsante a pillola in cima alla Home: la riga scorre di lato finche' non si vede. */
     private fun pulsanteHome(nome: String) {
-        aspetta(By.res("stato-metro"), 20_000, "i pulsanti della Home")
-        repeat(6) {
+        aspetta(By.res("cerca"), 20_000, "la Home")
+        attendi(500)
+        // la riga puo' essere rimasta scorsa da prima: verso la fine, poi indietro
+        repeat(10) { giro ->
             val b = telefono.findObject(By.res(nome))
             if (b != null && runCatching { b.visibleBounds.let { r -> r.width() > 60 && r.centerX() in 40 until telefono.displayWidth - 40 } }.getOrDefault(false)) {
                 premi(By.res(nome), 5_000, nome)
@@ -1286,7 +1288,8 @@ class ProvaSchermate {
                 return
             }
             val y = runCatching { telefono.findObjects(By.scrollable(true)).minByOrNull { it.visibleBounds.height() }?.visibleBounds?.centerY() }.getOrNull() ?: return@repeat
-            telefono.swipe(telefono.displayWidth * 4 / 5, y, telefono.displayWidth / 3, y, 20)
+            val (da, a) = if (giro < 5) telefono.displayWidth * 4 / 5 to telefono.displayWidth / 3 else telefono.displayWidth / 3 to telefono.displayWidth * 4 / 5
+            telefono.swipe(da, y, a, y, 20)
             attendi(600)
         }
         fail("Manca il pulsante $nome in Home")
