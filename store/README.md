@@ -40,6 +40,10 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   tragitto. Non conservato, non collegato all'identità, trasmesso cifrato. Per
   Play: «Eventi del calendario», raccolti facoltativamente per la funzionalità
   dell'app. App Store: *Dati non collegati a te* → Altri contenuti dell'utente.
+- **«Ho un volo»** e **«Auto più metro»**: a Transitous vanno i due punti del
+  tragitto (come per gli altri); l'ora del volo resta sul dispositivo.
+- **L'abbonamento**, il viaggio guidato in corso e «Dove ci vediamo»: solo sul
+  dispositivo, non raccolti.
 - **«Il tuo mese»** e il biglietto timbrato: solo sul dispositivo, non raccolti
   (il mese è escluso dal backup di Android e si cancella spegnendolo).
 - **Backup e sincronizzazione**: i dati dell'utente (preferite, tragitti,

@@ -22,6 +22,13 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **stato della metro**: Metro A, B, B1 e C, Metromare e Roma Nord in una schermata (dalla Home) e in un widget: regolari, interrotte, con stazioni chiuse, o chiuse fino a che ora, dalle notizie di Roma Mobilità e dall'orario;
 - **l'ultimo mezzo per casa** (spento finché non lo accendi nelle Impostazioni): la sera una notifica dice entro quando uscire prima che restino solo i bus notturni, e cosa c'è dopo. Si calcola sul telefono, dall'ultima posizione;
 - **biglietto**: «Ho timbrato» fa partire il conto alla rovescia (BIT, 24/48/72 ore, CIS) con l'avviso prima che scada; nel dettaglio di un tragitto si legge se basta un BIT;
+- **viaggio guidato** («Guidami» su un tragitto): passo per passo, quando uscire, dove scendere e cosa prendere dopo, con le notifiche e i passi sullo schermo. I tempi si correggono con quelli veri; se una coincidenza si perde (o tocchi «L'ho perso») Palina cerca un altro percorso dalla fermata in cui sei;
+- **mappa dal vivo** (dalla Home; si spegne nelle Impostazioni): tutti i bus e i tram col GPS che si muovono intorno a te, con il filtro per linea; i dati si leggono ogni 15 secondi e solo mentre la si guarda;
+- **abbonamento Metrebus** (Impostazioni): tipo e ultimo giorno. Finché vale, niente biglietti nei tragitti; una notifica tre giorni prima e una l'ultimo giorno;
+- **auto più metro**: dai tragitti, in macchina fino a uno dei 29 parcheggi di scambio e poi coi mezzi, confrontato con i soli mezzi. Il tempo in auto è di Transitous senza traffico, allungato nelle ore di punta; posti liberi e tariffe li dice ATAC. Posizioni dei parcheggi © OpenStreetMap;
+- **«Ho un volo»**: quando uscire per Fiumicino o Ciampino, confrontando Leonardo Express, FL1 e bus, e una notifica mezz'ora prima di uscire;
+- **«Dove ci vediamo»**: due punti di partenza e le fermate comode per tutti e due, calcolate sul telefono con l'orario programmato, con il messaggio da mandare;
+- **modalità semplice** (Impostazioni): pochi pulsanti grandi al posto della Home («Portami a casa», i bus qui vicino, i posti salvati), il percorso con meno cambi e meno strada, e poi il viaggio guidato;
 - **«Passa per…»**: una sosta lungo il tragitto (la farmacia, la scuola), con quanto ti fermi;
 - **dal calendario** (se lo accendi): per gli appuntamenti con un indirizzo, a che ora uscire; il titolo e le note restano sul telefono;
 - **se piove** i tragitti con meno strada a piedi vengono per primi (previsioni di [Open-Meteo](https://open-meteo.com/), CC BY 4.0, per il centro di Roma);
