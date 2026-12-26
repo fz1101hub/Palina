@@ -37,6 +37,16 @@ fun tragittoSemplice(elenco: List<Tragitto>): Tragitto? {
     return elenco.minByOrNull { t -> (t.arrivo - primo) / 60_000 + t.cambi * COSTO_CAMBIO + maxOf(0, t.minutiAPiedi - 5) }
 }
 
+/** Oltre questa attesa si guarda anche la strada a piedi. */
+private const val ATTESA_LUNGA_MS = 45 * 60_000L
+
+/** [mezzi] o [aPiedi]: a piedi se i mezzi non ci sono, o se fanno aspettare tanto e a piedi si arriva prima (la notte). */
+fun oAPiedi(mezzi: Tragitto?, aPiedi: Tragitto?, daMs: Long): Tragitto? = when {
+    mezzi == null -> aPiedi
+    aPiedi != null && mezzi.partenza - daMs > ATTESA_LUNGA_MS && aPiedi.arrivo < mezzi.arrivo -> aPiedi
+    else -> mezzi
+}
+
 /** [viaggio]: da dare a MotoreSegui.avviaViaggio (vuoto se e' troppo presto o non c'e' niente). */
 data class PercorsoSemplice(
     /** "Esci alle 14:22" o "Esci ora". */
@@ -54,7 +64,7 @@ suspend fun percorsoSemplice(orario: Orario?, da: Luogo, a: Luogo): PercorsoSemp
     return try {
         val r = cercaTragitti(da, a, null, false, orario)
         r.errore?.let { return niente(it) }
-        val t = tragittoSemplice(r.tragitti) ?: r.soloAPiedi ?: return niente(tx("Nessun tragitto con i mezzi in questo orario. Prova a cambiare l'ora o il luogo."))
+        val t = oAPiedi(tragittoSemplice(r.tragitti), r.soloAPiedi, adessoMs()) ?: return niente(tx("Nessun tragitto con i mezzi in questo orario. Prova a cambiare l'ora o il luogo."))
         val adesso = adessoMs()
         val v = viaggioDaTragitto(t, a, adesso)
         val s = statoViaggio(v, adesso) ?: return niente(tx("Non riesco a calcolarlo: riprova."))

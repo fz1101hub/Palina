@@ -1,6 +1,7 @@
 package it.palinaroma.ponte
 
 import it.palinaroma.dati.cercaTragitti
+import it.palinaroma.dati.oAPiedi
 import it.palinaroma.dati.Transitous
 import it.palinaroma.dati.Orario
 import it.palinaroma.dati.Rete
@@ -699,7 +700,7 @@ class MotoreSegui(private val orario: Orario) {
         val scelto = esito?.tragitti.orEmpty()
             .filter { t -> t.partenza >= daMs - 60_000 && (persa.isEmpty() || t.mezzi.none { it.corsaId == persa }) }
             .minWithOrNull(compareBy({ it.arrivo }, { it.cambi }))
-            ?: esito?.soloAPiedi
+            .let { oAPiedi(it, esito?.soloAPiedi, daMs) }
         // "Fine viaggio" o un altro cambio mentre si cercava
         val attuale = viaggio ?: return
         if (attuale.tratti.map { it.corsaId } != v.tratti.map { it.corsaId }) return

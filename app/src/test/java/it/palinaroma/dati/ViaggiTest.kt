@@ -321,5 +321,12 @@ class ViaggiTest {
         val lento = giro.copy(arrivo = t0 + 100 * minuto, cambi = 0)
         assertEquals(facile, tragittoSemplice(listOf(veloce, facile, lento)))
         assertNull(tragittoSemplice(emptyList()))
+        // di notte: il primo bus alle sei, o quaranta minuti a piedi
+        val alMattino = giro.copy(partenza = t0 + 400 * minuto, arrivo = t0 + 430 * minuto)
+        val aPiedi = giro.copy(tratti = giro.tratti.take(1), partenza = t0, arrivo = t0 + 40 * minuto)
+        assertEquals(aPiedi, oAPiedi(alMattino, aPiedi, t0))
+        assertEquals(facile, oAPiedi(facile, aPiedi, facile.partenza))
+        assertEquals(alMattino, oAPiedi(alMattino, null, t0))
+        assertEquals(aPiedi, oAPiedi(null, aPiedi, t0))
     }
 }
