@@ -147,7 +147,13 @@ final class Seguito: NSObject, ObservableObject {
         Task { await mostra(nuovo) }
     }
 
+    /** "L'ho perso": si cerca un percorso nuovo, qualche secondo. */
+    @Published private(set) var cercando = false
+
     func prendiSuccessivo() async {
+        guard !cercando else { return }
+        cercando = true
+        defer { cercando = false }
         guard let motore, let nuovo = try? await motore.prendiSuccessivo() else { return }
         stato = nuovo
         avvisoProgrammato = 0

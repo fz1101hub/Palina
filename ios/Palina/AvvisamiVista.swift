@@ -232,7 +232,9 @@ struct SchedaSeguito: View {
                     Button(tx("Sto uscendo")) { seguito.stoUscendo() }.buttonStyle(.borderless)
                 }
                 if stato.mostraSuccessivo {
-                    Button(stato.testoSuccessivo) { Task { await seguito.prendiSuccessivo() } }.buttonStyle(.borderless)
+                    Button(seguito.cercando && stato.viaggio != nil ? tx("Cerco…") : stato.testoSuccessivo) { Task { await seguito.prendiSuccessivo() } }
+                        .buttonStyle(.borderless)
+                        .disabled(seguito.cercando)
                 }
                 if stato.mostraScegli {
                     Button(tx("Scegli dove scendi")) { navigazione.percorso.append(.scendi) }

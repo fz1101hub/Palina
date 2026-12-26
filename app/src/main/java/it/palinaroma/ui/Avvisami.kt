@@ -298,6 +298,7 @@ fun FoglioAvvisami(
 fun SchedaAvvisoInCorso(s: StatoSegui, apriScendi: () -> Unit, modifier: Modifier = Modifier, apriViaggio: (() -> Unit)? = null) {
     val context = LocalContext.current
     val ambito = rememberCoroutineScope()
+    var cercando by remember { mutableStateOf(false) }
     var adesso by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -354,7 +355,20 @@ fun SchedaAvvisoInCorso(s: StatoSegui, apriScendi: () -> Unit, modifier: Modifie
                     TextButton(onClick = { Avvisatore.stoUscendo(context) }) { Text(tx("Sto uscendo"), color = Accento) }
                 }
                 if (s.mostraSuccessivo) {
-                    TextButton(onClick = { ambito.launch { Avvisatore.prendiSuccessivo(context) } }) { Text(s.testoSuccessivo, color = Accento) }
+                    // in un viaggio guidato si cerca un percorso nuovo: qualche secondo, e si dice
+                    TextButton(
+                        onClick = {
+                            cercando = true
+                            ambito.launch {
+                                try {
+                                    Avvisatore.prendiSuccessivo(context)
+                                } finally {
+                                    cercando = false
+                                }
+                            }
+                        },
+                        enabled = !cercando,
+                    ) { Text(if (cercando && s.viaggio != null) tx("Cerco…") else s.testoSuccessivo, color = if (cercando) Secondario else Accento) }
                 }
                 if (s.mostraScegli) {
                     Button(onClick = apriScendi, colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro)) {
