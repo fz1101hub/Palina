@@ -5,7 +5,10 @@ import android.os.Build
 import android.provider.CalendarContract
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import it.palinaroma.avviso.Avvisatore
+import it.palinaroma.dati.Abbonamento
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.conScadenza
 import it.palinaroma.dati.Infomobilita
 import it.palinaroma.dati.Luogo
 import it.palinaroma.dati.TipoLuogo
@@ -14,6 +17,8 @@ import it.palinaroma.dati.SceltaUltimoMezzo
 import it.palinaroma.dati.Transitous
 import it.palinaroma.dati.statoFerroAdesso
 import it.palinaroma.sfondo.Sveglie
+import it.palinaroma.ui.SceltaIncontro
+import it.palinaroma.ui.SceltaVolo
 import it.palinaroma.ui.StatoTragitto
 import it.palinaroma.dati.SceltaAvvisi
 import it.palinaroma.dati.Sincronia
@@ -740,7 +745,7 @@ class ProvaSchermate {
             aspetta(By.res("stato-MEA"), 10_000, "lo stato della metro")
             tornaA(By.res("cerca"), "la Home")
 
-            tocca(By.res("timbra"))
+            pulsanteHome("timbra")
             premi(By.textContains("BIT"), 10_000, "il BIT")
             aspetta(By.res("biglietto"), 10_000, "il biglietto in Home")
             attendi(1_000)
@@ -756,7 +761,7 @@ class ProvaSchermate {
             attendi(2_000)
             assertFalse("l'avviso e' rimasto senza biglietto", centro.activeNotifications.any { it.notification.extras.getCharSequence("android.title").toString() == "Il biglietto sta per scadere" })
 
-            tocca(By.res("mese"))
+            pulsanteHome("mese")
             aspetta(By.res("schermo-mese"), 10_000, "«Il tuo mese»")
             attendi(1_500)
             schermata("55-mese")
@@ -891,6 +896,206 @@ class ProvaSchermate {
             strumenti.runOnMainSync {
                 Archivio.impostaConCalendario(false)
                 StatoTragitto.quando = it.palinaroma.ui.Quando.Adesso
+            }
+        }
+    }
+
+    /** «Guidami» su un tragitto calcolato nel telefono: la schermata coi passi, la notifica, la Home, la fine. */
+    @Test
+    fun c6_viaggioGuidato() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        val centro = strumenti.targetContext.getSystemService(android.app.NotificationManager::class.java)
+        try {
+            Transitous.prova(spento = true)
+            strumenti.runOnMainSync { StatoTragitto.nuovo(Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO), Luogo("Cipro", "", 41.9075, 12.4470, TipoLuogo.LUOGO)) }
+            tocca(By.res("come-arrivo"))
+            aspetta(By.res("tragitto"), 60_000, "i tragitti")
+            premi(By.res("tragitto"), 10_000, "il primo tragitto")
+            aspetta(By.res("guidami"), 20_000, "«Guidami»")
+            attendi(2_000)
+            schermata("62-guidami")
+            tocca(By.res("guidami"))
+            aspetta(By.res("viaggio"), 20_000, "il viaggio guidato")
+            aspetta(By.res("passo-adesso"), 10_000, "il passo di adesso")
+            attendi(3_000)
+            schermata("63-viaggio")
+            assertTrue("mancano i passi", telefono.hasObject(By.text("Verso Cipro")))
+            val titoli = centro.activeNotifications.map { it.notification.extras.getCharSequence("android.title").toString() }
+            assertTrue("manca la notifica del viaggio: $titoli", titoli.isNotEmpty())
+            // la notifica sullo schermo
+            telefono.openNotification()
+            attendi(2_500)
+            schermata("64-viaggio-notifica")
+            telefono.pressBack()
+            aspetta(By.res("viaggio"), 10_000, "di nuovo il viaggio")
+            tornaA(By.res("cerca"), "la Home")
+            aspetta(By.res("tutti-i-passi"), 10_000, "il viaggio in Home")
+            attendi(800)
+            schermata("65-viaggio-home")
+            tocca(By.res("tutti-i-passi"))
+            aspetta(By.res("viaggio"), 10_000, "i passi")
+            premi(By.text("Fine viaggio"), 10_000, "«Fine viaggio»")
+            aspetta(By.res("cerca"), 15_000, "la Home alla fine del viaggio")
+            assertFalse("il viaggio e' ancora in Home", telefono.hasObject(By.res("avviso-in-corso")))
+        } finally {
+            Transitous.prova(spento = false)
+            strumenti.runOnMainSync {
+                Avvisatore.smetti(strumenti.targetContext)
+                StatoTragitto.a = null
+                StatoTragitto.da = Luogo.posizione()
+            }
+        }
+    }
+
+    /** La mappa dal vivo: si apre dalla Home, e spenta dalle impostazioni in Home non c'e' piu'. */
+    @Test
+    fun c7_mappaDalVivo() {
+        try {
+            pulsanteHome("mappa")
+            aspetta(By.res("mappa-dal-vivo"), 20_000, "la mappa dal vivo")
+            aspettaUnoDi(
+                60_000, "quanti mezzi ci sono", By.textContains("in questa zona"), By.textContains("non pubblica le posizioni"), By.textContains("Non riesco a leggere le posizioni"),
+            )
+            attendi(6_000)
+            schermata("66-mappa-dal-vivo")
+            telefono.findObject(By.res("linea-mappa"))?.let {
+                it.click()
+                attendi(2_500)
+                schermata("67-mappa-una-linea")
+            }
+            tornaA(By.res("cerca"), "la Home")
+            tocca(By.desc("Impostazioni"))
+            scorriFinoA(By.res("mappa-dal-vivo"))
+            attendi(500)
+            schermata("68-interruttori")
+            tocca(By.res("mappa-dal-vivo"))
+            assertFalse("la mappa dal vivo e' ancora accesa", Archivio.mappaDalVivo.value)
+            tornaA(By.res("cerca"), "la Home")
+            aspetta(By.res("stato-metro"), 10_000, "i pulsanti della Home")
+            assertFalse("la mappa dal vivo e' ancora in Home", telefono.hasObject(By.res("mappa")))
+        } finally {
+            strumenti.runOnMainSync { Archivio.impostaMappaDalVivo(true) }
+        }
+    }
+
+    /** L'abbonamento: scelto dalle impostazioni; in scadenza compare in Home, e «Ho timbrato» non serve. */
+    @Test
+    fun c8_abbonamento() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        try {
+            tocca(By.desc("Impostazioni"))
+            scorriFinoA(By.res("tipo-abbonamento"))
+            tocca(By.res("tipo-abbonamento"))
+            premi(By.text("Metrebus Roma mensile"), 10_000, "il mensile")
+            attendi(1_000)
+            assertEquals("mese", Archivio.abbonamento.value?.tipo)
+            tocca(By.res("scadenza-abbonamento"))
+            attendi(1_500)
+            schermata("69-abbonamento-data")
+            premi(By.text("Conferma"), 10_000, "«Conferma»")
+            attendi(800)
+            schermata("70-abbonamento")
+            strumenti.runOnMainSync { Archivio.impostaAbbonamento(conScadenza(Abbonamento("anno", ""), System.currentTimeMillis() + 24 * 3600_000L)) }
+            tornaA(By.res("cerca"), "la Home")
+            aspetta(By.res("scheda-abbonamento"), 10_000, "l'abbonamento che scade")
+            attendi(800)
+            schermata("71-abbonamento-home")
+            assertFalse("con l'abbonamento c'e' ancora «Ho timbrato»", telefono.hasObject(By.res("timbra")))
+            premi(By.text("L'ho rinnovato"), 5_000, "«L'ho rinnovato»")
+            attendi(1_000)
+            assertFalse("rinnovato e' ancora in Home", telefono.hasObject(By.res("scheda-abbonamento")))
+        } finally {
+            strumenti.runOnMainSync { Archivio.impostaAbbonamento(null) }
+        }
+    }
+
+    /** «Dove ci vediamo» (nel telefono), «Ho un volo» e «Auto più metro» (con Transitous, se risponde). */
+    @Test
+    fun c9_incontroVoloEAuto() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        val cipro = Luogo("Cipro", "", 41.9075, 12.4470, TipoLuogo.LUOGO)
+        val eur = Luogo("EUR Palasport", "", 41.8299, 12.4666, TipoLuogo.LUOGO)
+        try {
+            strumenti.runOnMainSync {
+                SceltaIncontro.scegliMio(cipro)
+                SceltaIncontro.scegliSuo(eur)
+            }
+            pulsanteHome("incontro")
+            aspettaUnoDi(90_000, "dove vedersi", By.res("posto-incontro"), By.textContains("non trovo un posto"))
+            attendi(1_000)
+            schermata("72-dove-ci-vediamo")
+            tornaA(By.res("cerca"), "la Home")
+
+            pulsanteHome("volo")
+            aspetta(By.res("schermo-volo"), 10_000, "«Ho un volo»")
+            strumenti.runOnMainSync { SceltaVolo.parti(Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)) }
+            val quale = aspettaUnoDi(120_000, "come arrivare a Fiumicino", By.res("salva-volo"), By.textContains("Transitous"), By.textContains("Non trovo un modo"))
+            attendi(1_000)
+            schermata("73-volo")
+            if (quale == 0) {
+                tocca(By.res("salva-volo"))
+                scorriFinoA(By.res("modo-volo"))
+                schermata("74-volo-modi")
+                assertTrue("il volo non si e' salvato", Archivio.volo.value != null)
+                tornaA(By.res("cerca"), "la Home")
+                aspettaUnoDi(90_000, "il volo in Home", By.text("IL TUO VOLO"))
+                attendi(800)
+                schermata("75-volo-home")
+            } else {
+                tornaA(By.res("cerca"), "la Home")
+            }
+
+            strumenti.runOnMainSync { StatoTragitto.nuovo(eur, cipro) }
+            tocca(By.res("come-arrivo"))
+            tocca(By.res("auto-metro"))
+            aspettaUnoDi(150_000, "i parcheggi di scambio", By.res("viaggio-auto"), By.textContains("parcheggio di scambio comodo"), By.textContains("serve la rete"), By.textContains("Non trovo un viaggio"))
+            attendi(1_000)
+            schermata("76-auto-metro")
+        } finally {
+            strumenti.runOnMainSync {
+                Archivio.salvaVolo(null)
+                SceltaVolo.volo = null
+                StatoTragitto.nuovo(Luogo.posizione(), cipro)
+                StatoTragitto.a = null
+            }
+        }
+    }
+
+    /** La modalità semplice: pulsanti grandi, «Portami a casa», il percorso facile e il viaggio. */
+    @Test
+    fun d1_modalitaSemplice() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        try {
+            strumenti.runOnMainSync {
+                Archivio.impostaUltimoMezzo(SceltaUltimoMezzo().conCasa(Luogo("Casa", "", 41.9075, 12.4470, TipoLuogo.LUOGO)))
+                Archivio.impostaSemplice(true)
+            }
+            aspetta(By.res("home-semplice"), 15_000, "la modalita' semplice")
+            attendi(1_000)
+            schermata("77-semplice")
+            tocca(By.res("a-casa"))
+            aspetta(By.res("percorso-semplice"), 10_000, "il percorso facile")
+            val quale = aspettaUnoDi(120_000, "come tornare a casa", By.res("comincia"), By.res("riprova"), By.textContains("tre ore prima"))
+            attendi(1_000)
+            schermata("78-semplice-percorso")
+            if (quale == 0) {
+                tocca(By.res("comincia"))
+                aspetta(By.res("viaggio"), 15_000, "il viaggio guidato")
+                attendi(1_500)
+                schermata("79-semplice-viaggio")
+                tornaA(By.res("home-semplice"), "i pulsanti grandi")
+            } else {
+                tornaA(By.res("home-semplice"), "i pulsanti grandi")
+            }
+            scorriFinoA(By.res("palina-completa"))
+            tocca(By.res("palina-completa"))
+            premi(By.text("Conferma"), 10_000, "«Conferma»")
+            aspetta(By.res("cerca"), 15_000, "la Home di sempre")
+        } finally {
+            strumenti.runOnMainSync {
+                Avvisatore.smetti(strumenti.targetContext)
+                Archivio.impostaSemplice(false)
+                Archivio.impostaUltimoMezzo(SceltaUltimoMezzo())
             }
         }
     }
@@ -1064,6 +1269,23 @@ class ProvaSchermate {
                 attendi(300)
             }
         }
+    }
+
+    /** Un pulsante a pillola in cima alla Home: la riga scorre di lato finche' non si vede. */
+    private fun pulsanteHome(nome: String) {
+        aspetta(By.res("stato-metro"), 20_000, "i pulsanti della Home")
+        repeat(6) {
+            val b = telefono.findObject(By.res(nome))
+            if (b != null && runCatching { b.visibleBounds.let { r -> r.width() > 60 && r.centerX() in 40 until telefono.displayWidth - 40 } }.getOrDefault(false)) {
+                premi(By.res(nome), 5_000, nome)
+                attendi(800)
+                return
+            }
+            val y = runCatching { telefono.findObjects(By.scrollable(true)).minByOrNull { it.visibleBounds.height() }?.visibleBounds?.centerY() }.getOrNull() ?: return@repeat
+            telefono.swipe(telefono.displayWidth * 4 / 5, y, telefono.displayWidth / 3, y, 20)
+            attendi(600)
+        }
+        fail("Manca il pulsante $nome in Home")
     }
 
     /** Scrive nel campo di ricerca; se lo schermo si aggiorna proprio allora, riprova. */
