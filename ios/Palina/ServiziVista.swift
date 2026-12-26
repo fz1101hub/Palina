@@ -299,6 +299,7 @@ struct StatoMetroVista: View {
         .task(id: archivio.versione) {
             if let orario = archivio.orario { servizi.prepara(orario: orario) }
             while !Task.isCancelled {
+                await Davanti.aspetta()
                 await servizi.aggiornaStatoMetro()
                 try? await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
             }
@@ -482,6 +483,26 @@ struct InterruttoreMappa: View {
     var body: some View {
         InterruttoreServizio(titolo: TestiMezziVicini.shared.INTERRUTTORE, testo: TestiMezziVicini.shared.SPIEGAZIONE, acceso: servizi.mappaDalVivo, codice: "mappa-dal-vivo") {
             servizi.impostaMappaDalVivo($0)
+        }
+    }
+}
+
+/** "Guidami" e "Avvisami" aggiornati anche a schermo spento, con la posizione. */
+struct InterruttoreVeglia: View {
+    @ObservedObject private var veglia = Veglia.condivisa
+    @EnvironmentObject private var posizione: Posizione
+
+    var body: some View {
+        let testi = TestiVeglia.shared
+        InterruttoreServizio(titolo: testi.TITOLO, testo: testi.SPIEGAZIONE, acceso: veglia.accesa, codice: "veglia") {
+            veglia.imposta(accesa: $0)
+        }
+        if veglia.accesa, posizione.negata {
+            Text(testi.SERVE).font(.footnote).foregroundStyle(Tavolozza.accento)
+            Button(tx("Apri le impostazioni")) {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
+            .buttonStyle(.borderless)
         }
     }
 }

@@ -77,6 +77,7 @@ struct PartenzeVista: View {
         }
         .task {
             while !Task.isCancelled {
+                await Davanti.aspetta()
                 try? await Task.sleep(nanoseconds: 30_000_000_000)
                 adesso = Date()
             }

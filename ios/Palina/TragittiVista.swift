@@ -272,6 +272,7 @@ struct TragittiVista: View {
         // "Parti tra 4 min" segue l'ora anche restando su questa schermata
         .task {
             while !Task.isCancelled {
+                await Davanti.aspetta()
                 try? await Task.sleep(nanoseconds: 20_000_000_000)
                 if !tragitti.inCorso { tragitti.aggiorna() }
             }
@@ -1023,6 +1024,7 @@ struct DettaglioTragittoVista: View {
     private func seguiVetture() async {
         guard let motore = tragitti.motore else { return }
         while !Task.isCancelled {
+            await Davanti.aspetta()
             if let trovate = try? await motore.vetture(indice: Int32(indice)) { vetture = trovate }
             try? await Task.sleep(nanoseconds: 15_000_000_000)
         }

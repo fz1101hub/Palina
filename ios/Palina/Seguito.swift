@@ -1,4 +1,5 @@
 import ActivityKit
+import CoreLocation
 import Foundation
 import UserNotifications
 import Motore
@@ -47,6 +48,10 @@ final class Seguito: NSObject, ObservableObject {
         super.init()
         // di solito gia' fatto all'avvio (DelegatoApp); qui per sicurezza
         DelegatoNotifiche.prepara()
+        Veglia.condivisa.nuova = { [weak self] p in
+            guard p.horizontalAccuracy >= 0, abs(p.timestamp.timeIntervalSinceNow) < 60 else { return }
+            self?.doveSono(lat: p.coordinate.latitude, lon: p.coordinate.longitude, precisione: p.horizontalAccuracy)
+        }
     }
 
     func prepara(orario: Orario) {
@@ -224,6 +229,9 @@ final class Seguito: NSObject, ObservableObject {
     func ciclo() async {
         var ultimaRichiesta = Date.distantPast
         while !Task.isCancelled {
+            // finche' c'e' qualcosa da seguire Palina resta sveglia anche a schermo spento
+            Veglia.condivisa.segui(stato != nil)
+            if Prova.guida { Prova.segna(viaggio: stato?.viaggio != nil) }
             if stato != nil, let motore {
                 let nuovo: StatoSegui?
                 if Date().timeIntervalSince(ultimaRichiesta) >= 30 {
@@ -254,6 +262,8 @@ final class Seguito: NSObject, ObservableObject {
     private func data(_ ms: Int64) -> Date { Date(timeIntervalSince1970: Double(ms) / 1000) }
 
     private func mostra(_ s: StatoSegui) async {
+        // subito, non al prossimo giro: si puo' spegnere lo schermo appena toccato "Guidami"
+        Veglia.condivisa.segui(true)
         memoria.set(s.json, forKey: "seguito")
         let contenuto = SeguiAttributi.ContentState(
             arrivo: s.contoMs > 0 ? data(s.contoMs) : data(s.arrivoMs),
@@ -424,6 +434,7 @@ final class Seguito: NSObject, ObservableObject {
             withIdentifiers: [Self.idAvviso, Self.idDiscesa] + viaggioProgrammato.keys.map { Self.prefissoViaggio + $0 }
         )
         viaggioProgrammato = [:]
+        if stato == nil { Veglia.condivisa.segui(false) }
         for attivita in Activity<SeguiAttributi>.activities {
             await attivita.end(nil, dismissalPolicy: .immediate)
         }

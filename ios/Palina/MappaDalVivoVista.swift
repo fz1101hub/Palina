@@ -54,6 +54,7 @@ struct MappaDalVivoVista: View {
             let m = motore ?? MotoreMezzi(orario: orario)
             motore = m
             while !Task.isCancelled {
+                await Davanti.aspetta()
                 _ = try? await m.aggiorna()
                 giro += 1
                 try? await Task.sleep(nanoseconds: 15_000_000_000)

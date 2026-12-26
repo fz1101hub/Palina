@@ -429,6 +429,23 @@ jobs:
           prova_schermata ios-58-semplice-percorso 35 -provaSemplice YES -apri semplice:1
           prova_schermata ios-59-impostazioni 14 -apri impostazioni:1 -provaAbbonamento YES
           prova_schermata ios-60-abbonamento-home 20 -provaAbbonamento YES
+          # 24. Il viaggio a schermo spento: con la posizione permessa Palina resta sveglia dietro un'altra
+          # app; con l'interruttore spento iOS la ferma. giri.txt dice quando ha girato il suo ciclo
+          xcrun simctl privacy "$dispositivo" grant location it.palinaroma || true
+          xcrun simctl location "$dispositivo" set 41.8958,12.4826 || true
+          for veglia in YES NO; do
+            dati=$(xcrun simctl get_app_container "$dispositivo" it.palinaroma data)
+            rm -f "$dati/tmp/giri.txt"
+            xcrun simctl launch "$dispositivo" it.palinaroma -lingua it -apri "tragitto:$cipro" -apriPrimoTragitto YES -provaGuida YES -veglia $veglia
+            sleep 50
+            xcrun simctl io "$dispositivo" screenshot "/tmp/esito/schermate/ios-61-veglia-$veglia-prima.png"
+            xcrun simctl launch "$dispositivo" com.apple.Preferences || true
+            sleep 150
+            xcrun simctl io "$dispositivo" screenshot "/tmp/esito/schermate/ios-61-veglia-$veglia-dopo.png"
+            { echo "== veglia $veglia, adesso $(date +%s)"; grep -c dietro "$dati/tmp/giri.txt"; tail -3 "$dati/tmp/giri.txt"; } 2>&1 | tee -a /tmp/esito/veglia.txt
+            xcrun simctl terminate "$dispositivo" com.apple.Preferences || true
+            xcrun simctl terminate "$dispositivo" it.palinaroma || true
+          done
           # 16. iPad: la Home e una fermata, in orizzontale
           tavoletta=$(xcrun simctl create prova-ipad "iPad Air 11-inch (M3)" 2>/dev/null || xcrun simctl create prova-ipad "iPad (A16)" 2>/dev/null || xcrun simctl create prova-ipad "iPad Air 11-inch (M2)" 2>/dev/null || true)
           if [ -n "$tavoletta" ]; then

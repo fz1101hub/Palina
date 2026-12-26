@@ -66,7 +66,8 @@ targets:
           - CFBundleURLName: it.palinaroma.google
             CFBundleURLSchemes: [com.googleusercontent.apps.$(PALINA_GOOGLE_ID)]
         # i widget si aggiornano anche con Palina chiusa, quando iOS lo permette
-        UIBackgroundModes: [fetch]
+        # la posizione solo durante "Guidami" e "Avvisami", per aggiornarli anche a schermo spento (Veglia.swift)
+        UIBackgroundModes: [fetch, location]
         BGTaskSchedulerPermittedIdentifiers: [it.palinaroma.widget]
         CFBundleDisplayName: Palina
         # iCloud chiave-valore per la sincronizzazione: si accende con l'app firmata con
@@ -81,7 +82,7 @@ targets:
         # anche per iPad: tutte le rotazioni (e Split View)
         UISupportedInterfaceOrientations~ipad:
           [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
-        NSLocationWhenInUseUsageDescription: "Palina usa la tua posizione per mostrarti le fermate vicine e per calcolare i tragitti."
+        NSLocationWhenInUseUsageDescription: "Palina usa la tua posizione per mostrarti le fermate vicine, per calcolare i tragitti e per seguire il tuo viaggio, anche a schermo spento finché dura."
         # "Quando uscire per gli appuntamenti": si chiede solo se lo accendi nelle Impostazioni
         NSCalendarsFullAccessUsageDescription: "Palina legge gli appuntamenti con un indirizzo per dirti a che ora uscire. Per cercare il tragitto va a Transitous solo l'indirizzo: il titolo e le note restano sull'iPhone."
         # le cifre a punti delle paline (Doto, SIL Open Font License)

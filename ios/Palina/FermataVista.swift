@@ -214,6 +214,7 @@ struct FermataVista: View {
         linee = m.linee()
         var ultimaRichiesta = Date.distantPast
         while !Task.isCancelled {
+            await Davanti.aspetta()
             if Date().timeIntervalSince(ultimaRichiesta) >= 30 {
                 ultimaRichiesta = Date()
                 if let nuovo = try? await m.aggiorna() { tabellone = nuovo }

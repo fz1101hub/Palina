@@ -93,6 +93,7 @@ struct HomeVista: View {
             // i mezzi in condivisione: per la posizione (a passi di circa 100 m), ogni 2 minuti
             guard let lat = posizione.lat, let lon = posizione.lon else { return }
             while !Task.isCancelled {
+                await Davanti.aspetta()
                 if let trovato = try? await CondivisioneKt.condivisioneVicino(lat: lat, lon: lon) { condivisione = trovato }
                 try? await Task.sleep(nanoseconds: 120 * 1_000_000_000)
             }
@@ -100,6 +101,7 @@ struct HomeVista: View {
         .task(id: "\(archivio.versione)-\(scelteAvvisi.scelta.hashValue)-\(preferiti.fermate.hashValue)-\(preferiti.fissate.hashValue)") {
             // le chiusure: ogni 5 minuti, sulle linee di cui vuoi gli avvisi
             while !Task.isCancelled {
+                await Davanti.aspetta()
                 let attive = AvvisiLinee.attive(orario: archivio.orario, preferiti: preferiti, salvati: salvati)
                 chiusure = (try? await AvvisiPerTeKt.chiusureInVista(orario: archivio.orario, attive: attive, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))) ?? []
                 try? await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
@@ -108,6 +110,7 @@ struct HomeVista: View {
         .task(id: "\(archivio.versione)-\(chiusure.map(\.id))-\(salvati.elenco.map(\.id))") {
             // il piano B dei tragitti salvati: ogni 10 minuti
             while !Task.isCancelled, !salvati.elenco.isEmpty {
+                await Davanti.aspetta()
                 pianiB = (try? await PianoBKt.pianiBInVista(
                     orario: archivio.orario, salvati: salvati.elenco, partenze: AvvisiLinee.partenzeNote(salvati),
                     posizione: AvvisiLinee.qui(), adessoMs: Int64(Date().timeIntervalSince1970 * 1000)
@@ -120,6 +123,7 @@ struct HomeVista: View {
             // lo stato della metro: ogni 5 minuti, solo mentre la Home si vede
             if let orario = archivio.orario { servizi.prepara(orario: orario) }
             while !Task.isCancelled {
+                await Davanti.aspetta()
                 await servizi.aggiornaStatoMetro()
                 try? await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
             }
@@ -127,6 +131,7 @@ struct HomeVista: View {
         .task {
             // gli scioperi: ogni 30 minuti (il feed degli avvisi resta in memoria)
             while !Task.isCancelled {
+                await Davanti.aspetta()
                 sciopero = try? await AvvisiPerTeKt.scioperoInVista(adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
                 try? await Task.sleep(nanoseconds: 30 * 60 * 1_000_000_000)
             }
@@ -414,6 +419,7 @@ struct HomeVista: View {
         stato = home.stato(vicine: vicine)
         var ultimaRichiesta = Date.distantPast
         while !Task.isCancelled {
+            await Davanti.aspetta()
             // la distanza dalle preferite segue la posizione di adesso
             if let lat = posizione.lat, let lon = posizione.lon { home.posizione(lat: lat, lon: lon) }
             if Date().timeIntervalSince(ultimaRichiesta) >= 30 {
@@ -432,6 +438,7 @@ struct HomeVista: View {
     /** Le partenze dei tragitti salvati: ogni minuto si guarda se servono di nuove (al massimo ogni 2 minuti). */
     private func seguiPartenze() async {
         while !Task.isCancelled {
+            await Davanti.aspetta()
             orologio = Date()
             let qui = posizione.lat.flatMap { lat in posizione.lon.map { (lat, $0) } }
             for t in salvati.elenco { await salvati.aggiornaPartenze(t, posizione: qui, orario: archivio.orario) }

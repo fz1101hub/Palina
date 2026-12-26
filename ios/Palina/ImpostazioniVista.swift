@@ -275,6 +275,7 @@ struct ImpostazioniVista: View {
             Section {
                 InterruttoreSemplice()
                 InterruttoreMappa()
+                InterruttoreVeglia()
                 InterruttorePioggia()
                 InterruttoreMese()
             }

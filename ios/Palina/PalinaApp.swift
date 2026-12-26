@@ -507,6 +507,20 @@ enum Prova {
     /** `-provaGuida YES`: nel tragitto aperto parte il viaggio guidato (senza chiedere le notifiche). */
     static var guida: Bool { UserDefaults.standard.bool(forKey: "provaGuida") }
 
+    /** Nella prova del viaggio: quando gira il ciclo, e se Palina e' dietro (per vedere che non si addormenta). */
+    @MainActor
+    static func segna(viaggio: Bool) {
+        let riga = "\(Int(Date().timeIntervalSince1970)) \(UIApplication.shared.applicationState == .background ? "dietro" : "davanti") viaggio=\(viaggio) veglia=\(Veglia.condivisa.attiva)\n"
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("giri.txt")
+        if let f = try? FileHandle(forWritingTo: file) {
+            _ = try? f.seekToEnd()
+            try? f.write(contentsOf: Data(riga.utf8))
+            try? f.close()
+        } else {
+            try? riga.write(to: file, atomically: true, encoding: .utf8)
+        }
+    }
+
     /** `-provaIncontro YES`: in "Dove ci vediamo" l'altra persona parte dall'EUR. */
     static var incontro: Bool { UserDefaults.standard.bool(forKey: "provaIncontro") }
 

@@ -30,6 +30,7 @@ struct PulsanteGuidami: View {
         .padding(.vertical, 4)
         .task {
             while !Task.isCancelled {
+                await Davanti.aspetta()
                 possibile = tragitti.motore?.viaggio(indice: Int32(indice)) != nil
                 if Prova.guida, possibile == true, seguito.stato?.viaggio == nil {
                     await comincia()
@@ -54,6 +55,7 @@ struct ViaggioVista: View {
     @EnvironmentObject private var posizione: Posizione
     @EnvironmentObject private var navigazione: Navigazione
     @ObservedObject private var servizi = Servizi.condivisi
+    @ObservedObject private var veglia = Veglia.condivisa
     @State private var visto = false
 
     var body: some View {
@@ -71,7 +73,11 @@ struct ViaggioVista: View {
                             .listRowBackground(p.stato == "adesso" ? Tavolozza.oro.opacity(0.16) : nil)
                     }
                 } footer: {
-                    Attribuzione()
+                    VStack(alignment: .leading, spacing: 8) {
+                        // senza la posizione, a schermo spento i tempi restano quelli di adesso
+                        if posizione.negata, veglia.accesa { Text(TestiVeglia.shared.SERVE).foregroundStyle(Tavolozza.accento) }
+                        Attribuzione()
+                    }
                 }
             } else {
                 Text(TestiViaggio.shared.NESSUNO).foregroundStyle(.secondary)

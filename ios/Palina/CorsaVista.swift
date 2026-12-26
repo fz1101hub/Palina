@@ -47,6 +47,7 @@ struct CorsaVista: View {
         guard let orario = archivio.orario else { return }
         let motore = MotoreCorsa(orario: orario, treno: treno)
         while !Task.isCancelled {
+            await Davanti.aspetta()
             if let nuovo = try? await motore.aggiorna() { stato = nuovo }
             try? await Task.sleep(nanoseconds: 60_000_000_000)
         }

@@ -333,6 +333,7 @@ struct LineaVista: View {
     private func seguiVetture() async {
         guard let motore else { return }
         while !Task.isCancelled {
+            await Davanti.aspetta()
             if let nuovo = try? await motore.aggiorna() { stato = nuovo }
             try? await Task.sleep(nanoseconds: 15_000_000_000)
         }

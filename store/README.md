@@ -33,6 +33,11 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   posizione» o cercare un indirizzo vicino. Funzionalità dell'app, facoltativa,
   non conservata, non collegata all'identità, trasmessa cifrata (HTTPS).
   L'ultima resta sul dispositivo per i widget e l'orologio (6 ore).
+- **Posizione in sottofondo** (solo iPhone, `UIBackgroundModes: location`): per
+  la revisione dell'App Store, serve durante «Guidami» e «Avvisami», avviati
+  dalla persona, a tenere aggiornato il viaggio e a chiedere se è ancora alla
+  fermata; permesso «Mentre usi l'app», indicatore blu visibile, si ferma da
+  sola alla fine del viaggio e si spegne nelle Impostazioni.
 - **Attività nell'app** («Di solito a quest'ora»): solo sul dispositivo, non
   raccolta. Con la posizione è esclusa dal backup di Android (`solo_qui.xml`).
 - **Calendario** (facoltativo, si accende nelle Impostazioni): letto sul

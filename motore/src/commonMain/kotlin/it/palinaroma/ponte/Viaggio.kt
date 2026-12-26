@@ -365,6 +365,13 @@ object TestiViaggio {
     val TROPPO_PRESTO: String get() = tx("Si può cominciare da tre ore prima della partenza.")
 }
 
+/** Solo per l'iPhone: a schermo spento Palina resta sveglia usando la posizione, come un navigatore. */
+object TestiVeglia {
+    val TITOLO: String get() = tx("Viaggio aggiornato anche a schermo spento")
+    val SPIEGAZIONE: String get() = tx("Durante «Guidami» e «Avvisami» Palina usa la posizione, come un navigatore, per restare sveglia: aggiorna i ritardi e, se perdi una coincidenza, cerca un altro percorso. Finché dura iOS mostra l'indicatore blu e la batteria si consuma un po' di più. La posizione resta sull'iPhone.")
+    val SERVE: String get() = tx("Per aggiornare il viaggio anche a schermo spento permetti la posizione nelle Impostazioni dell'iPhone.")
+}
+
 private fun verso(t: TrattoViaggio): String = if (t.direzione.isEmpty()) "" else tx("verso {0}", t.direzione)
 
 /** "poi Metro A alle 14:55" o "poi a piedi 5 min", dopo il mezzo [k]; vuoto se si e' arrivati. */
