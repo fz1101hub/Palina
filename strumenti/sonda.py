@@ -1,79 +1,103 @@
 #!/usr/bin/env python3
 """
 Sonda dei dati (lanciata dal workflow "Sonda dei dati"): cosa offrono le fonti.
-- affollamento: i campi occupancy_status / occupancy_percentage nel feed dei
-  mezzi di Roma Mobilita' (e nel feed delle corse, per fermata);
-- percorsi senza gradini: Transitous /v5/plan con pedestrianProfile=WHEELCHAIR.
+- parcheggi di scambio di Roma: OpenStreetMap (park_ride) e la pagina di ATAC;
+- Transitous: in auto fino a un parcheggio (CAR_PARKING), solo auto (CAR);
+- aeroporti: come risponde a "Fiumicino" e "Ciampino", e i tragitti per arrivarci entro un'ora.
 """
-import collections
+import datetime
 import json
+import re
+import urllib.parse
 import urllib.request
 
-from google.transit import gtfs_realtime_pb2 as g
-
 AGENTE = {"User-Agent": "PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"}
-MEZZI = "https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb"
-CORSE = "https://romamobilita.it/sites/default/files/rome_rtgtfs_trip_updates_feed.pb"
-TRANSITOUS = "https://api.transitous.org/api/v5/plan"
+API = "https://api.transitous.org/api"
 
 
-def leggi(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=AGENTE), timeout=60) as r:
-        return r.read()
+def leggi(url, dati=None, secondi=90):
+    r = urllib.request.Request(url, headers=AGENTE, data=dati)
+    with urllib.request.urlopen(r, timeout=secondi) as f:
+        return f.read()
 
 
-def affollamento():
-    f = g.FeedMessage()
-    f.ParseFromString(leggi(MEZZI))
-    stati = collections.Counter()
-    percentuali = 0
-    linee = collections.Counter()
-    for e in f.entity:
-        if not e.HasField("vehicle"):
-            continue
-        v = e.vehicle
-        if v.HasField("occupancy_status"):
-            stati[g.VehiclePosition.OccupancyStatus.Name(v.occupancy_status)] += 1
-            linee[v.trip.route_id] += 1
-        if v.HasField("occupancy_percentage"):
-            percentuali += 1
-        # anche per vagone
-        for c in v.multi_carriage_details:
-            if c.HasField("occupancy_status"):
-                stati["vagone:" + g.VehiclePosition.OccupancyStatus.Name(c.occupancy_status)] += 1
-    print("MEZZI: %d entita', con affollamento: %s, con percentuale: %d" % (len(f.entity), dict(stati), percentuali))
-    print("  linee con affollamento (prime 20):", linee.most_common(20))
-    f2 = g.FeedMessage()
-    f2.ParseFromString(leggi(CORSE))
-    per_fermata = 0
-    for e in f2.entity:
-        if e.HasField("trip_update"):
-            for s in e.trip_update.stop_time_update:
-                if s.HasField("departure_occupancy_status"):
-                    per_fermata += 1
-    print("CORSE: %d entita', fermate con departure_occupancy_status: %d" % (len(f2.entity), per_fermata))
+def prova(nome, f):
+    print("\n== " + nome)
+    try:
+        f()
+    except Exception as e:  # noqa: BLE001
+        corpo = e.read()[:400] if hasattr(e, "read") else b""
+        print("  errore:", type(e).__name__, e, corpo)
 
 
-def accessibile():
-    for profilo in ("FOOT", "WHEELCHAIR"):
-        url = (TRANSITOUS + "?fromPlace=41.9009,12.5016&toPlace=41.8986,12.4769&numItineraries=3"
-               "&pedestrianProfile=" + profilo)
+def piano(**p):
+    base = {"numItineraries": "4", "language": "it"}
+    base.update({k: str(v) for k, v in p.items()})
+    return json.loads(leggi(API + "/v5/plan?" + urllib.parse.urlencode(base)))
+
+
+def scrivi(r, quanti=5):
+    for nome in ("direct", "itineraries"):
+        for i in r.get(nome, [])[:quanti]:
+            tratti = []
+            for l in i["legs"]:
+                n = l.get("displayName") or l.get("routeShortName") or ""
+                tratti.append(f"{l['mode']}{'/' + n if n else ''} {l['duration'] // 60}' ({l['from'].get('name')} -> {l['to'].get('name')}{', ' + str(l['from'].get('vertexType')) + '/' + str(l['to'].get('vertexType'))})")
+            print(f"  {nome[:4]} {i['startTime']} -> {i['endTime']} {i['duration'] // 60}' {i.get('transfers')} cambi")
+            for t in tratti:
+                print("      ", t)
+
+
+def osm():
+    q = """[out:json][timeout:60];
+(nwr["amenity"="parking"]["park_ride"](41.6,12.2,42.1,12.9);
+ nwr["amenity"="parking"]["name"~"scambio",i](41.6,12.2,42.1,12.9);
+ nwr["amenity"="parking"]["operator"~"atac",i](41.6,12.2,42.1,12.9););
+out center tags;"""
+    r = None
+    for server in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
         try:
-            j = json.loads(leggi(url))
-            its = j.get("itineraries", [])
-            print("TRANSITOUS %s: %d itinerari; durate %s; chiavi %s" % (
-                profilo, len(its), [i.get("duration") for i in its], sorted(j.keys())[:8]))
-            if its:
-                gambe = its[0].get("legs", [])
-                print("  prima gamba:", {k: gambe[0].get(k) for k in ("mode", "routeShortName", "from", "wheelchairAccessible")} if gambe else None)
-                print("  chiavi di una gamba:", sorted(gambe[1].keys()) if len(gambe) > 1 else None)
+            r = json.loads(leggi(server, urllib.parse.urlencode({"data": q}).encode()))
+            break
         except Exception as e:  # noqa: BLE001
-            print("TRANSITOUS %s: errore %s" % (profilo, e))
+            print("  ", server, e)
+    for e in sorted((r or {}).get("elements", []), key=lambda e: e["tags"].get("name", "")):
+        t = e["tags"]
+        c = e.get("center", e)
+        print("  ", e["type"][0] + str(e["id"]), round(c["lat"], 5), round(c["lon"], 5), "|", t.get("name"), "|", "pr=" + str(t.get("park_ride")), "op=" + str(t.get("operator")), "cap=" + str(t.get("capacity")), "fee=" + str(t.get("fee")), "access=" + str(t.get("access")))
 
 
-if __name__ == "__main__":
-    for prova in (affollamento, accessibile):
+def atac():
+    for u in ("https://www.atac.roma.it/utenti/sosta/parcheggi-di-scambio", "https://www.atac.roma.it/sosta-e-parcheggi/parcheggi-di-scambio", "https://www.atac.roma.it/tempi-e-percorsi/parcheggi-di-scambio", "https://romamobilita.it/it/servizi/parcheggi/parcheggi-scambio"):
         try:
-            prova()
+            t = leggi(u, secondi=30).decode("utf8", "replace")
+            s = re.sub(r"<(script|style).*?</\1>", " ", t, flags=re.S)
+            s = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))
+            i = s.lower().find("scambio")
+            print("  ", u, len(t), "|", s[max(0, i - 100):i + 2500])
         except Exception as e:  # noqa: BLE001
-            print(prova.__name__, "errore:", e)
+            print("  ", u, e)
+
+
+oggi = datetime.date.today() + datetime.timedelta(days=(7 - datetime.date.today().weekday()) % 7 or 7)
+alle = lambda h, m=0: f"{oggi}T{h - 1:02d}:{m:02d}:00Z"
+INFERNETTO = "41.7395,12.3790"
+CASAL_PALOCCO = "41.7560,12.3650"
+SETTEBAGNI = "42.0030,12.5160"
+TERMINI = "41.9009,12.5020"
+COLOSSEO = "41.8902,12.4922"
+FCO = "41.7937,12.2519"
+CIA = "41.7998,12.5934"
+
+prova("parcheggi in OpenStreetMap", osm)
+prova("ATAC", atac)
+prova("auto + mezzi, Infernetto -> Colosseo", lambda: scrivi(piano(fromPlace=INFERNETTO, toPlace=COLOSSEO, time=alle(9), preTransitModes="CAR_PARKING", maxPreTransitTime=1800)))
+prova("auto + mezzi con CAR_PARKING e WALK, Settebagni -> Termini, arriva entro", lambda: scrivi(piano(fromPlace=SETTEBAGNI, toPlace=TERMINI, time=alle(9), arriveBy="true", preTransitModes="CAR_PARKING,WALK", maxPreTransitTime=1800)))
+prova("solo auto, Infernetto -> parcheggio EUR Magliana", lambda: scrivi(piano(fromPlace=INFERNETTO, toPlace="41.8396,12.4625", time=alle(9), directModes="CAR", transitModes="", maxDirectTime=5400)))
+prova("solo auto, senza transitModes", lambda: scrivi(piano(fromPlace=INFERNETTO, toPlace="41.8396,12.4625", time=alle(9), directModes="CAR", maxDirectTime=5400), 2))
+prova("rientro: dai mezzi all'auto", lambda: scrivi(piano(fromPlace=COLOSSEO, toPlace=INFERNETTO, time=alle(19), postTransitModes="CAR_PARKING", maxPostTransitTime=1800), 2))
+prova("Termini -> Fiumicino entro le 9:40", lambda: scrivi(piano(fromPlace=TERMINI, toPlace=FCO, time=alle(9, 40), arriveBy="true", numItineraries=8), 9))
+prova("Termini -> Ciampino entro le 9:40", lambda: scrivi(piano(fromPlace=TERMINI, toPlace=CIA, time=alle(9, 40), arriveBy="true", numItineraries=8), 9))
+prova("Trastevere -> Fiumicino alle 4:30", lambda: scrivi(piano(fromPlace="41.8896,12.4697", toPlace=FCO, time=alle(5, 30), arriveBy="true", numItineraries=6), 7))
+for t in ("Fiumicino Aeroporto", "Aeroporto di Ciampino", "Aeroporto Leonardo da Vinci"):
+    prova("geocode " + t, lambda t=t: [print("  ", v.get("type"), v.get("name"), v.get("lat"), v.get("lon"), v.get("id")) for v in json.loads(leggi(API + "/v1/geocode?" + urllib.parse.urlencode({"text": t, "language": "it", "place": "41.9,12.5"})))[:6]])
