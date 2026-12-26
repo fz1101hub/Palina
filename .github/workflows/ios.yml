@@ -411,7 +411,15 @@ jobs:
           # 23. Le funzioni della 0.36: viaggio guidato, mappa dal vivo, dove ci vediamo, volo, auto piu'
           # metro, modalita' semplice, abbonamento e interruttori
           prova_schermata ios-50-tragitto-guidami 32 -apri "tragitto:$cipro" -apriPrimoTragitto YES
-          prova_schermata ios-51-viaggio 40 -apri "tragitto:$cipro" -apriPrimoTragitto YES -provaGuida YES
+          # il viaggio parte da solo: la schermata coi passi e, con Palina dietro un'altra app, la Dynamic Island
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -lingua it -apri "tragitto:$cipro" -apriPrimoTragitto YES -provaGuida YES
+          sleep 40
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-51-viaggio.png
+          xcrun simctl launch "$dispositivo" com.apple.Preferences || true
+          sleep 6
+          xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-51b-viaggio-isola.png
+          xcrun simctl terminate "$dispositivo" com.apple.Preferences || true
+          xcrun simctl terminate "$dispositivo" it.palinaroma
           prova_schermata ios-52-viaggio-home 20
           prova_schermata ios-53-mappa-dal-vivo 30 -apri mappa:1
           prova_schermata ios-54-incontro 25 -apri incontro:1 -provaIncontro YES

@@ -271,7 +271,7 @@ struct ImpostazioniVista: View {
             .onAppear { leggiLineeConAvvisi() }
             .onChange(of: scelteAvvisi.scelta) { leggiLineeConAvvisi() }
             .sheet(item: $promemoriaAperto) { PromemoriaVista(aperto: $0) }
-            Section { SceltaAbbonamento().id("abbonamento") } header: { Text(TestiAbbonamento.shared.TITOLO) } footer: { Text(TestiAbbonamento.shared.SPIEGAZIONE) }
+            Section { SceltaAbbonamento().id("abbonamento") } footer: { Text(TestiAbbonamento.shared.SPIEGAZIONE) }
             Section {
                 InterruttoreSemplice()
                 InterruttoreMappa()

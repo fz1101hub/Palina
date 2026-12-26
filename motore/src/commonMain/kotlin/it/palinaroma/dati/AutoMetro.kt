@@ -71,7 +71,13 @@ data class ViaggioAuto(
 )
 
 /** [soloMezzi]: lo stesso viaggio senza auto ("Solo con i mezzi: 1 h 12 min"), se si sa. */
-data class EsitoAuto(val viaggi: List<ViaggioAuto>, val soloMezzi: String?, val messaggio: String?)
+data class EsitoAuto(
+    val viaggi: List<ViaggioAuto>,
+    val soloMezzi: String?,
+    val messaggio: String?,
+    /** Senza auto si fa prima: [soloMezzi] va in cima. */
+    val meglioSenza: Boolean = false,
+)
 
 object TestiAuto {
     val TITOLO: String get() = tx("Auto più metro")
@@ -141,11 +147,17 @@ suspend fun autoPiuMetro(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boole
                     migliore(r, if (arrivaEntro) quando else quando + prima * 1000L, arrivaEntro)?.let { viaggioAuto(p, secondi, it) }?.takeIf { it.partenza >= adessoMs() - 60_000 }
                 }
             }.awaitAll().filterNotNull()
-            val ordinati = if (arrivaEntro) viaggi.sortedByDescending { it.partenza } else viaggi.sortedBy { it.arrivo }
+            val ordinati = daProporre(viaggi, arrivaEntro)
+            val coiMezzi = solo.await()
+            val meglioSenza = coiMezzi != null && ordinati.isNotEmpty() && (if (arrivaEntro) coiMezzi.partenza >= ordinati.first().partenza else coiMezzi.arrivo <= ordinati.first().arrivo)
             EsitoAuto(
                 ordinati,
-                solo.await()?.let { tx("Solo con i mezzi: {0}, arrivi alle {1}.", testoDurata(((it.arrivo - it.partenza) / 1000).toInt()), oraARoma(it.arrivo)) },
+                coiMezzi?.let {
+                    val durata = testoDurata(((it.arrivo - it.partenza) / 1000).toInt())
+                    if (meglioSenza) tx("Senza auto fai prima: {0}, arrivi alle {1}.", durata, oraARoma(it.arrivo)) else tx("Solo con i mezzi: {0}, arrivi alle {1}.", durata, oraARoma(it.arrivo))
+                },
                 if (ordinati.isEmpty()) tx("Non trovo un viaggio comodo passando da un parcheggio di scambio a quest'ora.") else null,
+                meglioSenza,
             )
         }
     } catch (e: CancellationException) {
@@ -154,6 +166,20 @@ suspend fun autoPiuMetro(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boole
         EsitoAuto(emptyList(), null, tx("Per «Auto più metro» serve la rete: controlla la connessione e riprova."))
     }
 }
+
+/** Dal migliore; quelli che arrivano (o fanno partire) mezz'ora peggio non sono una proposta. */
+fun daProporre(viaggi: List<ViaggioAuto>, arrivaEntro: Boolean): List<ViaggioAuto> {
+    if (viaggi.isEmpty()) return emptyList()
+    return if (arrivaEntro) {
+        val ultimo = viaggi.maxOf { it.partenza }
+        viaggi.filter { ultimo - it.partenza <= PEGGIO_MS }.sortedByDescending { it.partenza }
+    } else {
+        val primo = viaggi.minOf { it.arrivo }
+        viaggi.filter { it.arrivo - primo <= PEGGIO_MS }.sortedBy { it.arrivo }
+    }
+}
+
+private const val PEGGIO_MS = 30 * 60_000L
 
 private fun migliore(r: EsitoRicercaTragitti, quando: Long, arrivaEntro: Boolean): Tragitto? =
     if (arrivaEntro) r.tragitti.filter { it.arrivo <= quando + 60_000 }.maxByOrNull { it.partenza } else r.tragitti.filter { it.partenza >= quando - 60_000 }.minByOrNull { it.arrivo }

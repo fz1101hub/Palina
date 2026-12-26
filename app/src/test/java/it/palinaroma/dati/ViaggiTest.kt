@@ -111,6 +111,9 @@ class ViaggiTest {
         assertEquals(listOf("piedi", "mezzo", "piedi", "mezzo", "piedi", "arrivo"), passi.map { it.tipo })
         assertEquals(listOf("fatto", "adesso", "dopo", "dopo", "dopo", "dopo"), passi.map { it.stato })
         assertEquals("Verso Casa", bordo.viaggio!!.titolo)
+        // la linea sta nel bollino; le fermate arrivano fino a quella dove si scende
+        assertTrue(passi[1].titolo.startsWith("verso ") && passi[1].linea == "30" && "30" in passi[1].perVoce)
+        assertTrue(passi[1].righe.last().startsWith("Termini · "))
         assertEquals("Arrivi alle 15:02", bordo.viaggio!!.arrivi)
         assertEquals("adesso", stato(63).viaggio!!.passi.last().stato)
     }
@@ -246,12 +249,13 @@ class ViaggiTest {
         val adesso = t0 / 1000
         fun m(linea: String, n: String, lat: Double, eta: Long = 20) = MezzoRT("", linea, 0, lat, 12.41, n, 90f, adesso - eta)
         val mezzi = listOf(m("10", "1", 41.901), m("20", "2", 41.903), m("10", "3", 41.990), m("10", "4", 41.9015, 3600), m("zz", "5", 41.901), m("", "6", 41.901))
-        val s = mezziVicini(mezzi, orario, Punto(41.9, 12.41), 1_000.0, Punto(41.9, 12.41), null, adesso)
+        val qui = Riquadro(41.909, 12.40, 41.891, 12.42)
+        val s = mezziVicini(mezzi, orario, qui, Punto(41.9, 12.41), null, adesso)
         // lontano, col GPS spento da un'ora, di una linea che non si conosce o senza linea: no
         assertEquals(listOf("10|1", "20|2"), s.mezzi.map { it.id })
         assertEquals(listOf("10", "20"), s.linee)
         assertTrue(s.mezzi[0].sotto.startsWith("a 11"))
-        assertEquals(listOf("20"), mezziVicini(mezzi, orario, Punto(41.9, 12.41), 1_000.0, null, "20", adesso).mezzi.map { it.linea })
+        assertEquals(listOf("20"), mezziVicini(mezzi, orario, qui, null, "20", adesso).mezzi.map { it.linea })
     }
 
     @Test

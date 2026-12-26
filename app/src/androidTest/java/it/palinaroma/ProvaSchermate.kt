@@ -952,7 +952,7 @@ class ProvaSchermate {
     fun c7_mappaDalVivo() {
         try {
             pulsanteHome("mappa")
-            aspetta(By.res("mappa-dal-vivo"), 20_000, "la mappa dal vivo")
+            aspetta(By.res("mappa-aperta"), 20_000, "la mappa dal vivo")
             aspettaUnoDi(
                 60_000, "quanti mezzi ci sono", By.textContains("in questa zona"), By.textContains("non pubblica le posizioni"), By.textContains("Non riesco a leggere le posizioni"),
             )
@@ -1001,9 +1001,13 @@ class ProvaSchermate {
             attendi(800)
             schermata("71-abbonamento-home")
             assertFalse("con l'abbonamento c'e' ancora «Ho timbrato»", telefono.hasObject(By.res("timbra")))
-            premi(By.text("L'ho rinnovato"), 5_000, "«L'ho rinnovato»")
-            attendi(1_000)
-            assertFalse("rinnovato e' ancora in Home", telefono.hasObject(By.res("scheda-abbonamento")))
+            // la Home si aggiorna di continuo: su un emulatore lento un tocco si puo' perdere
+            for (i in 1..3) {
+                if (!telefono.hasObject(By.res("scheda-abbonamento"))) break
+                premi(By.text("L'ho rinnovato"), 5_000, "«L'ho rinnovato»")
+                telefono.wait(Until.gone(By.res("scheda-abbonamento")), 5_000)
+            }
+            assertFalse("rinnovato e' ancora in Home (${Archivio.abbonamento.value})", telefono.hasObject(By.res("scheda-abbonamento")))
         } finally {
             strumenti.runOnMainSync { Archivio.impostaAbbonamento(null) }
         }

@@ -31,7 +31,7 @@ struct PulsanteGuidami: View {
         .task {
             while !Task.isCancelled {
                 possibile = tragitti.motore?.viaggio(indice: Int32(indice)) != nil
-                if Prova.guida, possibile == true, seguito.stato == nil {
+                if Prova.guida, possibile == true, seguito.stato?.viaggio == nil {
                     await comincia()
                     return
                 }

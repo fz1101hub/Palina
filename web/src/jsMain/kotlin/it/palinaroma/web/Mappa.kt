@@ -1,7 +1,7 @@
 package it.palinaroma.web
 
 import it.palinaroma.dati.Punto
-import it.palinaroma.dati.raggioMappa
+import it.palinaroma.dati.Riquadro
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
 import kotlinx.coroutines.CompletableDeferred
@@ -112,16 +112,10 @@ class Mappa(contenitore: HTMLElement) {
         mappa.setView(arrayOf(centro.lat, centro.lon), zoom)
     }
 
-    /** Il centro e il raggio di quello che si vede. */
-    class Zona(val centro: Punto, val raggio: Double)
-
-    fun zona(): Zona {
-        val c = mappa.getCenter()
+    /** Il pezzo di mappa che si vede. */
+    fun zona(): Riquadro {
         val b = mappa.getBounds()
-        return Zona(
-            Punto((c.lat as Number).toDouble(), (c.lng as Number).toDouble()),
-            raggioMappa((b.getNorth() as Number).toDouble(), (b.getWest() as Number).toDouble(), (b.getSouth() as Number).toDouble(), (b.getEast() as Number).toDouble()),
-        )
+        return Riquadro((b.getNorth() as Number).toDouble(), (b.getWest() as Number).toDouble(), (b.getSouth() as Number).toDouble(), (b.getEast() as Number).toDouble())
     }
 
     /** Dopo che la mappa e' stata spostata o ingrandita. */

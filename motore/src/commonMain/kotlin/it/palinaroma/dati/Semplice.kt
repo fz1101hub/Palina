@@ -25,7 +25,7 @@ object TestiSemplice {
     val CERCO: String get() = tx("Cerco il percorso più facile…")
     val ESCI: String get() = tx("Torna a Palina completa")
     val ESCI_DOMANDA: String get() = tx("Vuoi tornare alla schermata completa? Puoi rimettere quella semplice dalle Impostazioni.")
-    fun verso(nome: String): String = tx("Portami a {0}", nome)
+    fun verso(nome: String): String = tx("Verso {0}", nome)
 }
 
 /** Cambiare mezzo costa fatica: ogni cambio vale otto minuti, ogni minuto a piedi oltre i cinque vale doppio. */

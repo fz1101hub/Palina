@@ -78,12 +78,9 @@ struct MappaDalVivoVista: View {
 
     private func guarda() async {
         guard let motore, let z = zona else { return }
-        let raggio = MezziViciniKt.raggioMappa(
-            latSu: z.center.latitude + z.span.latitudeDelta / 2, lonSinistra: z.center.longitude - z.span.longitudeDelta / 2,
-            latGiu: z.center.latitude - z.span.latitudeDelta / 2, lonDestra: z.center.longitude + z.span.longitudeDelta / 2
-        )
         let nuovo = try? await motore.visibili(
-            lat: z.center.latitude, lon: z.center.longitude, raggio: raggio,
+            latSu: z.center.latitude + z.span.latitudeDelta / 2, lonSinistra: z.center.longitude - z.span.longitudeDelta / 2,
+            latGiu: z.center.latitude - z.span.latitudeDelta / 2, lonDestra: z.center.longitude + z.span.longitudeDelta / 2,
             quiLat: posizione.lat ?? .nan, quiLon: posizione.lon ?? .nan, linea: linea
         )
         if let nuovo, !Task.isCancelled { stato = nuovo }

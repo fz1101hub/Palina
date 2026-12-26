@@ -138,6 +138,7 @@ fun AutoMetroSchermo(indietro: () -> Unit, apriTragitto: () -> Unit) {
                     Avviso(m) { TextButton(onClick = { ambito.launch { SceltaAuto.cerca(context) } }) { Text(tx("Riprova"), color = Accento) } }
                 }
             }
+            if (esito.meglioSenza) esito.soloMezzi?.let { t -> item(key = "senza") { Text(t, fontWeight = FontWeight.Bold, color = Testo, modifier = Modifier.padding(horizontal = 4.dp).testTag("solo-mezzi")) } }
             items(esito.viaggi, key = { it.parcheggio.nome }) { v ->
                 Card(
                     colors = CardDefaults.cardColors(containerColor = Superficie),
@@ -161,7 +162,7 @@ fun AutoMetroSchermo(indietro: () -> Unit, apriTragitto: () -> Unit) {
                     }
                 }
             }
-            esito.soloMezzi?.let { t -> item { Text(t, color = Testo, modifier = Modifier.padding(horizontal = 4.dp).testTag("solo-mezzi")) } }
+            if (!esito.meglioSenza) esito.soloMezzi?.let { t -> item { Text(t, color = Testo, modifier = Modifier.padding(horizontal = 4.dp).testTag("solo-mezzi")) } }
             item { Text(TestiAuto.NOTA, style = MaterialTheme.typography.bodySmall, color = Secondario, modifier = Modifier.padding(horizontal = 4.dp)) }
         }
     }

@@ -51,7 +51,6 @@ import it.palinaroma.dati.MezzoVicino
 import it.palinaroma.dati.MotoreMezzi
 import it.palinaroma.dati.StatoMezziVicini
 import it.palinaroma.dati.TestiMezziVicini
-import it.palinaroma.dati.raggioMappa
 import it.palinaroma.dati.tx
 import kotlinx.coroutines.delay
 import org.osmdroid.events.MapListener
@@ -71,7 +70,10 @@ import org.osmdroid.views.overlay.Marker
  */
 
 /** Il pezzo di mappa che si vede. */
-private data class Zona(val lat: Double, val lon: Double, val raggio: Double)
+private data class Zona(val latSu: Double, val lonSinistra: Double, val latGiu: Double, val lonDestra: Double)
+
+/** Circa un chilometro: abbastanza vicino da leggere le strade, abbastanza largo da vedere chi arriva. */
+private const val ZOOM = 15.5
 
 @Composable
 fun MappaDalVivoSchermo(indietro: () -> Unit, apriLinea: (String, Int?) -> Unit) {
@@ -99,7 +101,7 @@ fun MappaDalVivoSchermo(indietro: () -> Unit, apriLinea: (String, Int?) -> Unit)
     LaunchedEffect(motore, zona, giro, linea, qui?.latitude, qui?.longitude) {
         val m = motore ?: return@LaunchedEffect
         val z = zona ?: return@LaunchedEffect
-        stato = m.visibili(z.lat, z.lon, z.raggio, qui?.latitude ?: Double.NaN, qui?.longitude ?: Double.NaN, linea)
+        stato = m.visibili(z.latSu, z.lonSinistra, z.latGiu, z.lonDestra, qui?.latitude ?: Double.NaN, qui?.longitude ?: Double.NaN, linea)
     }
 
     Scaffold(
@@ -121,8 +123,8 @@ fun MappaDalVivoSchermo(indietro: () -> Unit, apriLinea: (String, Int?) -> Unit)
                     }
                 }
             }
-            Box(Modifier.fillMaxWidth().weight(1f)) {
-                MappaMezzi(stato?.mezzi.orEmpty(), scelto, seiQui, sposta = { zona = it }, tocca = { scelto = it.id }, Modifier.fillMaxSize().testTag("mappa-dal-vivo"))
+            Box(Modifier.fillMaxWidth().weight(1f).testTag("mappa-aperta")) {
+                MappaMezzi(stato?.mezzi.orEmpty(), scelto, seiQui, sposta = { zona = it }, tocca = { scelto = it.id }, Modifier.fillMaxSize())
                 ComandiSeiQui(seiQui)
             }
             stato?.mezzi?.firstOrNull { it.id == scelto }?.let { m ->
@@ -157,8 +159,10 @@ private fun MappaMezzi(mezzi: List<MezzoVicino>, scelto: String, seiQui: SeiQui,
         MapView(context).apply {
             setTileSource(TileSourceFactory.MAPNIK)
             setMultiTouchControls(true)
+            // i nomi delle strade grandi come sul resto dello schermo: qui la mappa si legge, non si guarda soltanto
+            isTilesScaledToDpi = true
             zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
-            controller.setZoom(16.0)
+            controller.setZoom(ZOOM)
             controller.setCenter(GeoPoint(partenza?.lat ?: 41.9010, partenza?.lon ?: 12.5013))
         }
     }
@@ -197,8 +201,7 @@ private fun MappaMezzi(mezzi: List<MezzoVicino>, scelto: String, seiQui: SeiQui,
         delay(250)
         if (mappa.width == 0 || mappa.height == 0) return@LaunchedEffect
         val b = mappa.boundingBox
-        val c = mappa.mapCenter
-        sposta(Zona(c.latitude, c.longitude, raggioMappa(b.latNorth, b.lonWest, b.latSouth, b.lonEast)))
+        sposta(Zona(b.latNorth, b.lonWest, b.latSouth, b.lonEast))
     }
     AndroidView(factory = { mappa }, modifier = modifier.clipToBounds(), update = { m ->
         m.overlays.clear()
@@ -225,7 +228,7 @@ private fun MappaMezzi(mezzi: List<MezzoVicino>, scelto: String, seiQui: SeiQui,
         val p = seiQui.posizione ?: return@LaunchedEffect
         if (seiQui.richiestaCentra > centrataPer) {
             centrataPer = seiQui.richiestaCentra
-            centraSu(mappa, p)
+            mappa.controller.animateTo(GeoPoint(p.latitude, p.longitude), maxOf(mappa.zoomLevelDouble, ZOOM), 600L)
         }
     }
 }

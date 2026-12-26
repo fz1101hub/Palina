@@ -22,6 +22,7 @@ import it.palinaroma.dati.oggetto
 import it.palinaroma.dati.oraARoma
 import it.palinaroma.dati.passiUtili
 import it.palinaroma.dati.testo
+import it.palinaroma.dati.testoDurata
 import it.palinaroma.dati.testoMetri
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.txn
@@ -332,7 +333,7 @@ data class PassoViaggio(
     val testo: String,
     val linea: String,
     val colore: Long,
-    /** A piedi: "Gira a destra in Via Nazionale · 120 m". Sul mezzo: le fermate prima di scendere. */
+    /** A piedi: "Gira a destra in Via Nazionale · 120 m". Sul mezzo: le fermate, fino a quella dove si scende. */
     val righe: List<String>,
     val perVoce: String,
 )
@@ -382,10 +383,17 @@ private fun passi(v: Viaggio, m: MomentoViaggio): Pair<List<PassoViaggio>, Int> 
     fun passo(t: TrattoViaggio, stato: String) {
         // un minuto a piedi tra due fermate dello stesso palo non e' un passo
         if (t.aPiedi && t.durata < 45 && t.metri < 40) return
-        val righe = if (t.aPiedi) t.indicazioni else t.fermate.map { f -> if (f.ora > 0) f.nome + " · " + oraARoma(f.ora) else f.nome }
-        val titolo = if (t.aPiedi) tx("A piedi fino a {0}", t.a.nome) else unisci(t.nome, verso(t))
+        // le fermate fino a quella dove si scende: quante sono, come nel dettaglio del tragitto
+        val righe = if (t.aPiedi) {
+            t.indicazioni
+        } else {
+            t.fermate.map { f -> if (f.ora > 0) f.nome + " · " + oraARoma(f.ora) else f.nome } + (t.a.nome + " · " + oraARoma(t.arrivo))
+        }
+        // la linea e' gia' nel bollino accanto: si ripete solo se manca la direzione
+        val titolo = if (t.aPiedi) tx("A piedi fino a {0}", t.a.nome) else verso(t).ifEmpty { t.nome }
+        val perVoce = if (t.aPiedi) titolo else unisci(t.nome, verso(t))
         val testo = if (t.aPiedi) {
-            unisci(testoMinutiLungo(maxOf(1, (t.durata + 30) / 60)), if (t.metri > 0) testoMetri(t.metri.toDouble()) else "")
+            unisci(testoDurata(maxOf(60, t.durata)), if (t.metri > 0) testoMetri(t.metri.toDouble()) else "")
         } else {
             unisci(
                 tx("Sali a {0}", t.da.nome) + if (t.binario.isNotEmpty()) " (" + tx("binario {0}", t.binario) + ")" else "",
@@ -395,7 +403,7 @@ private fun passi(v: Viaggio, m: MomentoViaggio): Pair<List<PassoViaggio>, Int> 
         elenco += PassoViaggio(
             if (t.aPiedi) "piedi" else "mezzo", stato, if (t.aPiedi) "" else oraARoma(t.partenza), titolo, testo,
             if (t.aPiedi) "" else t.nome, t.colore, righe,
-            (if (t.aPiedi) "" else oraARoma(t.partenza) + ", ") + "$titolo. $testo.",
+            (if (t.aPiedi) "" else oraARoma(t.partenza) + ", ") + "$perVoce. $testo.",
         )
     }
     for (t in v.fatti) passo(t, "fatto")

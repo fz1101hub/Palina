@@ -33,13 +33,13 @@ final class SceltaAuto: ObservableObject {
         let dal = await posizione.risolvi(da)
         let al = await posizione.risolvi(a)
         guard let dal, let al else {
-            if mia == ricerca { esito = EsitoAuto(viaggi: [], soloMezzi: nil, messaggio: tx("Posizione non disponibile: attiva la localizzazione e riprova.")) }
+            if mia == ricerca { esito = EsitoAuto(viaggi: [], soloMezzi: nil, messaggio: tx("Posizione non disponibile: attiva la localizzazione e riprova."), meglioSenza: false) }
             return
         }
         let trovato = try? await AutoMetroKt.autoPiuMetro(
             da: dal, a: al, istante: quando == 0 ? nil : KotlinLong(longLong: istante), arrivaEntro: quando == 2, orario: orario
         )
-        if mia == ricerca { esito = trovato ?? EsitoAuto(viaggi: [], soloMezzi: nil, messaggio: tx("Non riesco a calcolarlo: riprova.")) }
+        if mia == ricerca { esito = trovato ?? EsitoAuto(viaggi: [], soloMezzi: nil, messaggio: tx("Non riesco a calcolarlo: riprova."), meglioSenza: false) }
     }
 
     /** I tragitti dal parcheggio, all'ora in cui ci si arriva. */
@@ -77,6 +77,7 @@ struct AutoMetroVista: View {
                         Button(tx("Riprova")) { Task { await scelta.cerca(orario: archivio.orario, posizione: posizione) } }
                     }
                 }
+                if esito.meglioSenza, let solo = esito.soloMezzi { Section { Text(solo).bold().accessibilityIdentifier("solo-mezzi") } }
                 ForEach(Array(esito.viaggi.enumerated()), id: \.offset) { _, v in
                     Section {
                         VStack(alignment: .leading, spacing: 3) {
@@ -95,7 +96,7 @@ struct AutoMetroVista: View {
                         } label: { Label(testi.MEZZI, systemImage: "tram") }
                     }
                 }
-                if let solo = esito.soloMezzi { Section { Text(solo).accessibilityIdentifier("solo-mezzi") } }
+                if !esito.meglioSenza, let solo = esito.soloMezzi { Section { Text(solo).accessibilityIdentifier("solo-mezzi") } }
             } else {
                 HStack { ProgressView(); Text(tx("Calcolo i tragitti…")).foregroundStyle(.secondary) }
             }

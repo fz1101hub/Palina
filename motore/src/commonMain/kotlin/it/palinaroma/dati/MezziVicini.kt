@@ -5,7 +5,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
-import kotlin.math.roundToInt
 
 /*
  * La mappa dal vivo intorno a te: tutti i bus e i tram col GPS nel pezzo di mappa che si
@@ -61,14 +60,19 @@ private const val MEZZO_VECCHIO_S = 180L
 
 private const val COLORE_TRAM = 0xFF00695CL
 
-/** I mezzi di [mezzi] entro [raggio] metri dal centro della mappa, dal piu' vicino. [qui] null se la posizione non si sa. */
-fun mezziVicini(mezzi: List<MezzoRT>, orario: Orario, centro: Punto, raggio: Double, qui: Punto?, soloLinea: String?, adesso: Long): StatoMezziVicini {
+/** Il pezzo di mappa che si vede, dagli angoli. */
+class Riquadro(val latSu: Double, val lonSinistra: Double, val latGiu: Double, val lonDestra: Double) {
+    val centro: Punto get() = Punto((latSu + latGiu) / 2, (lonSinistra + lonDestra) / 2)
+    fun contiene(lat: Double, lon: Double): Boolean = lat in latGiu..latSu && lon in lonSinistra..lonDestra
+}
+
+/** I mezzi di [mezzi] dentro [riquadro], dal piu' vicino al centro. [qui] null se la posizione non si sa. */
+fun mezziVicini(mezzi: List<MezzoRT>, orario: Orario, riquadro: Riquadro, qui: Punto?, soloLinea: String?, adesso: Long): StatoMezziVicini {
+    val centro = riquadro.centro
     val dentro = mezzi
         .filter { it.lineaId.isNotEmpty() && (it.lat != 0.0 || it.lon != 0.0) && (it.rilevato == 0L || adesso - it.rilevato < MEZZO_PERSO_S) }
-        .map { it to metriVicini(centro.lat, centro.lon, it.lat, it.lon) }
-        .filter { it.second <= raggio }
-        .sortedBy { it.second }
-        .map { it.first }
+        .filter { riquadro.contiene(it.lat, it.lon) }
+        .sortedBy { metriVicini(centro.lat, centro.lon, it.lat, it.lon) }
     val corse = orario.corse(dentro.map { it.corsaId }.filter { it.isNotEmpty() })
     val percorsi = HashMap<String, List<Percorso>>()
     val voci = dentro.mapNotNull { m ->
@@ -93,8 +97,8 @@ fun mezziVicini(mezzi: List<MezzoRT>, orario: Orario, centro: Punto, raggio: Dou
         )
     }.distinctBy { it.id }
     val linee = voci.groupingBy { it.linea }.eachCount().entries.sortedWith(compareBy({ -it.value }, { it.key })).map { it.key }
-    val mostrati = (if (soloLinea == null) voci else voci.filter { it.linea == soloLinea }).take(MASSIMO_MEZZI)
-    return StatoMezziVicini(mostrati, "", linee)
+    val scelti = if (soloLinea == null) voci else voci.filter { it.linea == soloLinea }
+    return StatoMezziVicini(scelti.take(MASSIMO_MEZZI), if (scelti.size > MASSIMO_MEZZI) tx("I {0} mezzi più vicini al centro della mappa", MASSIMO_MEZZI) else "", linee)
 }
 
 /** La mappa dal vivo: legge i mezzi (Roma Mobilita', BusOne per Cotral) e li tiene, cosi' spostando la mappa rispondono subito. */
@@ -126,11 +130,13 @@ class MotoreMezzi(private val orario: Orario) {
         !errore
     }
 
-    /** Quelli da disegnare nel pezzo di mappa che si vede: [raggio] dal centro all'angolo, in metri; [linea] vuota: tutte. */
-    suspend fun visibili(lat: Double, lon: Double, raggio: Double, quiLat: Double, quiLon: Double, linea: String): StatoMezziVicini = withContext(dispatcherDati) {
+    /** Quelli da disegnare nel pezzo di mappa che si vede, dagli angoli; [linea] vuota: tutte. */
+    suspend fun visibili(
+        latSu: Double, lonSinistra: Double, latGiu: Double, lonDestra: Double, quiLat: Double, quiLon: Double, linea: String,
+    ): StatoMezziVicini = withContext(dispatcherDati) {
         val adesso = adessoMs() / 1000
         val s = try {
-            mezziVicini(letti, orario, Punto(lat, lon), raggio.coerceIn(200.0, 6_000.0), if (quiLat.isNaN()) null else Punto(quiLat, quiLon), linea.ifEmpty { null }, adesso)
+            mezziVicini(letti, orario, Riquadro(latSu, lonSinistra, latGiu, lonDestra), if (quiLat.isNaN()) null else Punto(quiLat, quiLon), linea.ifEmpty { null }, adesso)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -143,6 +149,7 @@ class MotoreMezzi(private val orario: Orario) {
                 alle == 0L -> tx("Cerco i mezzi…")
                 ferma && s.mezzi.isEmpty() -> tx("Adesso Roma Mobilità non pubblica le posizioni dei mezzi.")
                 s.mezzi.isEmpty() -> tx("Nessun mezzo col GPS in questa zona.") + ora
+                s.testo.isNotEmpty() -> s.testo + ora
                 else -> txn("{0} mezzo in questa zona", "{0} mezzi in questa zona", s.mezzi.size) + ora
             },
         )
@@ -156,7 +163,3 @@ class MotoreMezzi(private val orario: Orario) {
         emptyList()
     }
 }
-
-/** Il raggio da chiedere a [MotoreMezzi.visibili] per una mappa tra questi angoli. */
-fun raggioMappa(latSu: Double, lonSinistra: Double, latGiu: Double, lonDestra: Double): Double =
-    (distanzaMetri(latSu, lonSinistra, latGiu, lonDestra) / 2).roundToInt().toDouble()

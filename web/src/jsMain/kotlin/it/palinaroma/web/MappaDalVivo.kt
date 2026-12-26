@@ -88,7 +88,7 @@ fun mostraMappaDalVivo() {
     /** I mezzi del pezzo di mappa che si vede adesso. */
     suspend fun guarda() {
         val z = mappa?.zona() ?: return
-        stato = motore.visibili(z.centro.lat, z.centro.lon, z.raggio, Posizione.lat ?: Double.NaN, Posizione.lon ?: Double.NaN, linea)
+        stato = motore.visibili(z.latSu, z.lonSinistra, z.latGiu, z.lonDestra, Posizione.lat ?: Double.NaN, Posizione.lon ?: Double.NaN, linea)
         disegna()
     }
 
