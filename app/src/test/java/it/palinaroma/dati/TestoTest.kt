@@ -20,6 +20,8 @@ class TestoTest {
         assertEquals("Staz.ne Metro Cipro (MA)", bellaScrittura("STAZ.NE METRO CIPRO (MA)"))
         assertEquals("Staz.ne S. Pietro FS", bellaScrittura("STAZ.NE S. PIETRO FS"))
         assertEquals("Ponte Mammolo", bellaScrittura("Ponte Mammolo"))
+        assertEquals("Gregorio VII/Leone XIII", bellaScrittura("GREGORIO VII/LEONE XIII"))
+        assertEquals("XXI Aprile/Via Pio X", bellaScrittura("XXI APRILE/VIA PIO X"))
         assertEquals("L.go Argentina", bellaScrittura("  L.GO   ARGENTINA "))
         // dopo la barra comincia un'altra strada
         assertEquals("Nazionale/Torino", bellaScrittura("NAZIONALE/TORINO"))

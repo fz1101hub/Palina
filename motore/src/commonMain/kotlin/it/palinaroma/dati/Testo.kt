@@ -22,6 +22,7 @@ private val MINUSCOLE = setOf(
 )
 private val ELISE = setOf("dell", "dall", "nell", "sull", "all", "l", "d")
 private val VOCALI = Regex("[aeiouy]")
+private val ROMANO = Regex("[ivx]{2,}")
 
 /** "(ma-mb-fs)": solo sigle brevi tra parentesi. */
 private fun sigleTraParentesi(p: String): Boolean =
@@ -29,6 +30,8 @@ private fun sigleTraParentesi(p: String): Boolean =
 
 /** Una parola in minuscolo scritta per bene; [prima] se apre il nome (allora mai minuscola). */
 private fun parolaScritta(p: String, prima: Boolean): String = when {
+    // "Gregorio VII", "XXI Aprile"
+    ROMANO.matches(p) -> p.uppercase()
     (p.startsWith("(") && p.endsWith(")") && (p.length <= 5 || sigleTraParentesi(p))) ||
         (p.isNotEmpty() && p.all { it.isLetter() } && p.length <= 3 && !VOCALI.containsMatchIn(p)) -> p.uppercase()
     !prima && p in MINUSCOLE -> p
