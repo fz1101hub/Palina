@@ -81,23 +81,24 @@ def atac():
 
 oggi = datetime.date.today() + datetime.timedelta(days=(7 - datetime.date.today().weekday()) % 7 or 7)
 alle = lambda h, m=0: f"{oggi}T{h - 1:02d}:{m:02d}:00Z"
-INFERNETTO = "41.7395,12.3790"
-CASAL_PALOCCO = "41.7560,12.3650"
-SETTEBAGNI = "42.0030,12.5160"
 TERMINI = "41.9009,12.5020"
-COLOSSEO = "41.8902,12.4922"
-FCO = "41.7937,12.2519"
-CIA = "41.7998,12.5934"
 
-prova("parcheggi in OpenStreetMap", osm)
-prova("ATAC", atac)
-prova("auto + mezzi, Infernetto -> Colosseo", lambda: scrivi(piano(fromPlace=INFERNETTO, toPlace=COLOSSEO, time=alle(9), preTransitModes="CAR_PARKING", maxPreTransitTime=1800)))
-prova("auto + mezzi con CAR_PARKING e WALK, Settebagni -> Termini, arriva entro", lambda: scrivi(piano(fromPlace=SETTEBAGNI, toPlace=TERMINI, time=alle(9), arriveBy="true", preTransitModes="CAR_PARKING,WALK", maxPreTransitTime=1800)))
-prova("solo auto, Infernetto -> parcheggio EUR Magliana", lambda: scrivi(piano(fromPlace=INFERNETTO, toPlace="41.8396,12.4625", time=alle(9), directModes="CAR", transitModes="", maxDirectTime=5400)))
-prova("solo auto, senza transitModes", lambda: scrivi(piano(fromPlace=INFERNETTO, toPlace="41.8396,12.4625", time=alle(9), directModes="CAR", maxDirectTime=5400), 2))
-prova("rientro: dai mezzi all'auto", lambda: scrivi(piano(fromPlace=COLOSSEO, toPlace=INFERNETTO, time=alle(19), postTransitModes="CAR_PARKING", maxPostTransitTime=1800), 2))
-prova("Termini -> Fiumicino entro le 9:40", lambda: scrivi(piano(fromPlace=TERMINI, toPlace=FCO, time=alle(9, 40), arriveBy="true", numItineraries=8), 9))
-prova("Termini -> Ciampino entro le 9:40", lambda: scrivi(piano(fromPlace=TERMINI, toPlace=CIA, time=alle(9, 40), arriveBy="true", numItineraries=8), 9))
-prova("Trastevere -> Fiumicino alle 4:30", lambda: scrivi(piano(fromPlace="41.8896,12.4697", toPlace=FCO, time=alle(5, 30), arriveBy="true", numItineraries=6), 7))
-for t in ("Fiumicino Aeroporto", "Aeroporto di Ciampino", "Aeroporto Leonardo da Vinci"):
-    prova("geocode " + t, lambda t=t: [print("  ", v.get("type"), v.get("name"), v.get("lat"), v.get("lon"), v.get("id")) for v in json.loads(leggi(API + "/v1/geocode?" + urllib.parse.urlencode({"text": t, "language": "it", "place": "41.9,12.5"})))[:6]])
+
+def molti():
+    parcheggi = ["41.82607;12.48119", "41.838;12.46272", "41.79576;12.40467", "41.84427;12.58665", "41.98808;12.49494"]
+    for sep in (",", None):
+        for extra in ({}, {"maxMatchingDistance": "250"}):
+            p = {"one": "41.7395;12.3790", "mode": "CAR", "max": "5400", "arriveBy": "false", **extra}
+            q = urllib.parse.urlencode(p) + ("&many=" + urllib.parse.quote(",".join(parcheggi)) if sep else "".join("&many=" + urllib.parse.quote(x) for x in parcheggi))
+            for v in ("v1", "v5"):
+                try:
+                    print("  ", v, sep, extra, leggi(API + f"/{v}/one-to-many?" + q)[:500])
+                except Exception as e:  # noqa: BLE001
+                    print("  ", v, sep, extra, e, e.read()[:200] if hasattr(e, "read") else "")
+
+
+prova("auto: da uno a molti", molti)
+for nome, dove in {"stazione (codice)": "it-trenitalia_08412", "T3 marciapiede": "41.79530,12.25250", "T1": "41.79390,12.24980", "T3 dentro": "41.79480,12.25120", "fermata Cotral T3": "it-Lazio-Cotral_f10921"}.items():
+    prova("Fiumicino, " + nome, lambda dove=dove: scrivi(piano(fromPlace=TERMINI, toPlace=dove, time=alle(9, 40), arriveBy="true", numItineraries=3), 3))
+prova("Fiumicino di notte (stazione)", lambda: scrivi(piano(fromPlace=TERMINI, toPlace="it-trenitalia_08412", time=alle(5, 30), arriveBy="true", numItineraries=3), 3))
+prova("fermate vicino ai terminal", lambda: [print("  ", v.get("type"), v.get("name"), v.get("lat"), v.get("lon"), v.get("id")) for v in json.loads(leggi(API + "/v1/geocode?" + urllib.parse.urlencode({"text": "Fiumicino Aeroporto Terminal", "language": "it", "place": "41.79,12.25", "numResults": "20"})))])
