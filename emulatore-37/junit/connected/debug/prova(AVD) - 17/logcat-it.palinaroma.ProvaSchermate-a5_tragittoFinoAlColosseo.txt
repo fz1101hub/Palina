@@ -1,0 +1,859 @@
+12-26 16:04:40.727  4695  4743 I TestRunner: started: a5_tragittoFinoAlColosseo(it.palinaroma.ProvaSchermate)
+12-26 16:04:40.747   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:40.747   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:40.781  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-26 16:04:40.781  1599  1599 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [nky->kzx, nky->pdq, nky->njq, nky->kxf, nky->gva, nky->kzx, nky->mvc, nky->eqa, nky->kzx, nky->kzx, nky->kzx, nky->gsc, nky->kzx, nky->kzx, nky->kzx, nky->huf, nky->kzx, nky->kzx, nky->kzx, nky->lcs, nky->ils, nky->kzx, nky->psy, nky->njz, nky->kzx, nky->mju] takes 51ms
+12-26 16:04:40.781  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-26 16:04:40.782  1599  1599 I AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():322 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-26 16:04:40.796   641  1029 E ConsumerBase: [ImageReader-864x1920f1m1-641-3] abandonLocked: ConsumerBase is abandoned!
+12-26 16:04:40.821  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-26 16:04:40.821  1599  1599 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [nky->kzx, nky->pdq, nky->njq, nky->kxf, nky->gva, nky->kzx, nky->mvc, nky->eqa, nky->kzx, nky->kzx, nky->kzx, nky->gsc, nky->kzx, nky->kzx, nky->kzx, nky->huf, nky->kzx, nky->kzx, nky->kzx, nky->lcs, nky->ils, nky->kzx, nky->psy, nky->njz, nky->kzx, nky->mju] takes 40ms
+12-26 16:04:40.823   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:40.823   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:40.908  4695  4700 W it.palinaroma: Suspending all threads took: 19.145ms
+12-26 16:04:40.951  4695  4695 D AutofillManager: onActivityFinishing(): calling cancelLocked()
+12-26 16:04:40.962  4695  4695 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-26 16:04:40.962  4695  4695 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@973b503 in: DESTROYED
+12-26 16:04:40.967   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:40.967   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:40.969  4695  4695 D ViewRootImpl: Skipping stats log for color mode
+12-26 16:04:40.976  1292  1292 D RecentsView: onTaskRemoved: 12, not handling task stack changes
+12-26 16:04:40.977  1292  1292 D RecentsView: onTaskRemoved: 12, not handling task stack changes
+12-26 16:04:40.982  1292  1292 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-26 16:04:40.986  4695  4743 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-26 16:04:41.003  4695  4743 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-26 16:04:41.008  4695  4743 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-26 16:04:41.031  4695  4743 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-26 16:04:41.032  4695  4743 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-26 16:04:41.045  4695  4743 D UiDevice: Turning on screen.
+12-26 16:04:41.045  4695  4743 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:04:41.076   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:41.076   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:41.177   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:41.178   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:41.545  1292  1292 W ApplicationInfo: Large ApplicationInfo parcel: size=17500 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-26 16:04:41.561  4695  4743 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:04:41.561  4695  4743 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:04:41.562  1292  1292 W ApplicationInfo: Large ApplicationInfo parcel: size=17500 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-26 16:04:41.565  4695  4743 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:04:41.565  4695  4743 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:04:41.567  1292  1292 W ApplicationInfo: Large ApplicationInfo parcel: size=17500 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-26 16:04:41.570  4695  4743 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:04:41.572   641  2005 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10234, packageName = null, attributionTag = null, token = android.os.Binder@66be90d, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-26 16:04:41.573  1292  1292 D RecentsView: onTaskDisplayChanged: 13, new displayId = 0
+12-26 16:04:41.575   494  1471 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x76b0ce6267f0) with descriptor: '(not cached)'
+12-26 16:04:41.578  1047  1176 D SplashScreenView: Build android.window.SplashScreenView{30a4556 V.E...... ......ID 0,0-0,0}
+12-26 16:04:41.578  1047  1176 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 16:04:41.578  1047  1176 D SplashScreenView: Branding: view: android.view.View{303e9d7 G.ED..... ......I. 0,0-0,0 #1020574 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 16:04:41.579  1292  1292 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-26 16:04:41.579  1292  1292 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-26 16:04:41.580  1047  1106 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-26 16:04:41.586   641  1952 W InputChannel-JNI: Channel already disposed.
+12-26 16:04:41.589  1047  1173 I Surface : Creating surface for consumer unnamed-1047-10 with slotExpansion=1 for 64 slots
+12-26 16:04:41.590  1047  1173 I Surface : Creating surface for consumer VRI[palinaroma]#10(BLAST Consumer)10 with slotExpansion=1 for 64 slots
+12-26 16:04:41.590  4695  4743 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-26 16:04:41.590  4695  4743 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:04:41.591  1292  1292 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] -[]
+12-26 16:04:41.591  1292  1292 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused] -[state_user_active]
+12-26 16:04:41.591  1292  1292 D BaseActivity: Launcher flags updated: [state_started|state_window_focused] -[state_resumed|state_deferred_resumed]
+12-26 16:04:41.591  1292  1292 W SplitSelectStateCtor: Missing session instanceIds
+12-26 16:04:41.591  1292  1292 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-26 16:04:41.601  1292  1292 W ApplicationInfo: Large ApplicationInfo parcel: size=17500 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-26 16:04:41.616  4695  4695 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@66fe4c9 in: PRE_ON_CREATE
+12-26 16:04:41.624  4695  4695 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@66fe4c9 in: CREATED
+12-26 16:04:41.624  4695  4695 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@66fe4c9 in: STARTED
+12-26 16:04:41.628  1292  1292 D BaseActivity: Launcher flags updated: [state_started] -[state_window_focused]
+12-26 16:04:41.629  4695  4695 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-26 16:04:41.630  4695  4695 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@66fe4c9 in: RESUMED
+12-26 16:04:41.691   641  1952 W InputChannel-JNI: Channel already disposed.
+12-26 16:04:41.715  1292  1292 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-26 16:04:41.768  4695  4695 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@bbe9239
+12-26 16:04:41.814  1292  1292 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-26 16:04:41.814  1292  1353 D PreloadThumbnailUseCase: Preloading thumbnails for task ids: [[id=13 windowingMode=1 user=0 lastActiveTime=255223] null]
+12-26 16:04:41.824  4695  4695 D VRI[MainActivity]: WindowInsets changed: 1080x2400 statusBars:[0,136,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,168,0,84] 
+12-26 16:04:41.836  1292  1292 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-26 16:04:41.841  1047  1272 D WallpaperService: onVisibilityChanged(false): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@6375c6b
+12-26 16:04:41.847  1292  1292 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-26 16:04:41.898  4695  4743 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:04:41.947  4695  4743 W UiDevice: Active window root not found.
+12-26 16:04:41.962   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:41.974  4695  4743 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Home, displayId=0, id=0, taskId=3, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,1080,2400)), bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, transitionTime=254318, hasParent=false, isAnchored=false, hasChildren=false]
+12-26 16:04:41.984  4695  4695 I Surface : Creating surface for consumer unnamed-4695-5 with slotExpansion=1 for 64 slots
+12-26 16:04:41.984  4695  4695 I Surface : Creating surface for consumer VRI[MainActivity]#5(BLAST Consumer)5 with slotExpansion=1 for 64 slots
+12-26 16:04:42.026   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:42.081  4695  4743 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:04:42.083   641   663 I ActivityTaskManager: Displayed it.palinaroma/.MainActivity for user 0: +503ms
+12-26 16:04:42.115  1292  1292 D BaseActivity: Launcher flags updated: [] -[state_started]
+12-26 16:04:42.115  1292  1292 D BaseDepthController: setSurface:
+12-26 16:04:42.115  1292  1292 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-26 16:04:42.115  1292  1292 D BaseDepthController: 	mBaseSurface: null
+12-26 16:04:42.121  1292  1292 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-26 16:04:42.125  1292  1292 D LauncherStateManager: StateManager.goToState: fromState: Normal, toState: Normal, partial trace:
+12-26 16:04:42.125  1292  1292 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme dc5b05c43537c6aa1d671c685c710819682fcc95b6af33c0ce7f88e1808452b7:26)
+12-26 16:04:42.125  1292  1292 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme dc5b05c43537c6aa1d671c685c710819682fcc95b6af33c0ce7f88e1808452b7:35)
+12-26 16:04:42.125  1292  1292 D LauncherStateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme dc5b05c43537c6aa1d671c685c710819682fcc95b6af33c0ce7f88e1808452b7:31)
+12-26 16:04:42.125  1292  1292 D LauncherStateManager: StateManager.onRepeatStateSetAborted: state: Normal
+12-26 16:04:42.125  1292  1292 D KeyboardStateManager: hideKeyboard
+12-26 16:04:42.125  1292  1292 D KeyboardStateManager: isImeShown: false
+12-26 16:04:42.125  1292  1292 D StatsLog: LAUNCHER_ONSTOP
+12-26 16:04:42.129  1292  1292 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-26 16:04:42.152   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:42.162  1376  2162 I FusedLocation: stationary throttling engaged @30s [CONTEXT service_id=6 ]
+12-26 16:04:42.171  1376  2162 I FusedLocation: stationary throttling disengaged [CONTEXT service_id=6 ]
+12-26 16:04:42.175   641  1952 W LocationManagerService: received (and ignoring) illegal worksource with no attribution tag
+12-26 16:04:42.182  1376  1964 I FusedLocation: stationary throttling engaged @10m [CONTEXT service_id=6 ]
+12-26 16:04:42.184   641   663 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda14@bdde525
+12-26 16:04:42.184   641   663 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda13@8ea06fa
+12-26 16:04:42.210  1292  1299 W System  : A resource failed to call release. 
+12-26 16:04:42.210  1292  1299 W System  : A resource failed to call release. 
+12-26 16:04:42.210  1292  1299 W System  : A resource failed to call release. 
+12-26 16:04:42.210  1292  1299 W System  : A resource failed to call HardwareBuffer.close. 
+12-26 16:04:42.253   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:42.264   641   773 W InputChannel-JNI: Channel already disposed.
+12-26 16:04:42.269  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2259 
+12-26 16:04:42.270  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-26 16:04:42.271  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=it.palinaroma, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-26 16:04:42.271  1599  1599 I AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():322 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-26 16:04:42.275  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-26 16:04:42.353   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:42.454   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:42.759   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.759   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.759   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.759   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.759   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.759   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.759   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.759   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.760   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.760   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.760   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.760   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.760   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.760   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.760   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.760   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:42.806  4695  4743 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-26 16:04:42.806  4695  4743 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-26 16:04:42.810   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:42.961   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:43.058   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:43.344   641   950 D WifiClientModeImpl[30378:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=2 freq=2437 RxLinkSpeed=2
+12-26 16:04:43.344   641   950 D WifiClientModeImpl[30378:wlan0]: reported txKbps 12000 rxKbps 30000
+12-26 16:04:43.344   641   950 D WifiDataStall: tx tput in kbps: 37000
+12-26 16:04:43.344   641   950 D WifiDataStall: rx tput in kbps: 37000
+12-26 16:04:43.344   641   950 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-26 16:04:43.344   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:43.344   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:43.344   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:43.344   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:43.344   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:43.344   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:43.344   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:43.344   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:43.346   641   950 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-26 16:04:43.346   641   950 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1437551538 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 54Mbps, Calculated Tx : 0Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Calculated Rx : 0Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 100, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-26 16:04:43.346   641   950 D WifiScoreCard: txRate: 7 txSpeed: 2
+12-26 16:04:43.346   429   453 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.05ms>
+12-26 16:04:43.346   641   950 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 246085487 RSSI -50 txSpeed 2
+12-26 16:04:43.346   641   950 D WifiClientModeImpl[30378:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=100 link=2 tx=6.6, 0.0, 0.0 rx=26.0 bcn=0 [on:0 tx:0 rx:0 period:3004] from screen [on:0 period:-1290213678] score=100
+12-26 16:04:43.347   429   453 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 5) <0.01ms>
+12-26 16:04:43.347   429   454 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.03ms>
+12-26 16:04:43.347   429   454 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 5) <0.01ms>
+12-26 16:04:43.348  3644  3644 W JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+12-26 16:04:43.349  1141  1291 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 16 up
+12-26 16:04:43.350   641  1952 I WifiService: getWifiEnabledState uid=10189 state=3
+12-26 16:04:43.351   641   956 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:43.351   641   956 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:43.352  1376  2274 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-26 16:04:43.352  1376  2274 W libbinder.Binder: Large reply transaction of 1056768 bytes, interface descriptor , function: UNKNOWN_FUNCTION_NAME, code: 1, flags: 17
+12-26 16:04:43.352   429   454 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.02ms>
+12-26 16:04:43.352   429   454 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-26 16:04:43.352   429   454 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.01ms>
+12-26 16:04:43.352   429   454 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-26 16:04:43.352  1141  1291 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 16 up
+12-26 16:04:43.354   641  2005 I WifiService: getConnectionInfo uid=10210
+12-26 16:04:43.354   641  2005 V WifiService: Clearing REDACT_FOR_LOCAL_MAC_ADDRESS for com.google.android.gms(uid=10210)
+12-26 16:04:43.354   641  2005 V WifiPermissionsUtil: checkCallersLocationPermission(com.google.android.gms): ok because uid 10210 has app-op android:fine_location
+12-26 16:04:43.354   641  2005 V WifiService: Clearing REDACT_FOR_ACCESS_FINE_LOCATION for com.google.android.gms(uid=10210)
+12-26 16:04:43.378  4695  4743 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcome-arrivo\E']].
+12-26 16:04:43.378  4695  4743 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcome-arrivo\E'].
+12-26 16:04:43.391  4695  4743 D UiObject2: Clicking on (829, 2221).
+12-26 16:04:43.399   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:43.417   641  1952 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-26 16:04:43.418   641  1952 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-26 16:04:43.419   490   538 D AudioFlinger: mixer(0x7d471cc1b790) throttle end: throttle time(22)
+12-26 16:04:43.433  4695  4695 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@36d93b1
+12-26 16:04:43.447  4695  4743 W GestureController: Gestures took longer than expected (56ms >> 16ms), device might be in a busy state.
+12-26 16:04:43.473  1599  1599 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdownVoiceInternal():148 shutdownVoiceInternal()
+12-26 16:04:43.473  1599  1599 W NotificationCenter: NotificationCenter.unregisterListener():480 Listener iyg@a1523f7 was not registered for notification class pcy
+12-26 16:04:43.499   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:43.578   490   531 I APM_AudioPolicyManager: getNewOutputDevices io 13 recent device override {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-26 16:04:43.599   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:44.247  4695  4743 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcampo-a\E']].
+12-26 16:04:44.247  4695  4743 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcampo-a\E'].
+12-26 16:04:44.257  4695  4743 D UiObject2: Clicking on (477, 592).
+12-26 16:04:44.272   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:44.287   641  1597 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-26 16:04:44.288   641  1951 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-26 16:04:44.303   490   538 D AudioFlinger: mixer(0x7d471cc1b790) throttle end: throttle time(44)
+12-26 16:04:44.311  4695  4743 W GestureController: Gestures took longer than expected (54ms >> 16ms), device might be in a busy state.
+12-26 16:04:44.371   490   538 D AudioFlinger: mixer(0x7d471cc1b790) throttle end: throttle time(2)
+12-26 16:04:44.372   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:44.431   641   773 W InputChannel-JNI: Channel already disposed.
+12-26 16:04:44.432   641   773 W InputChannel-JNI: Channel already disposed.
+12-26 16:04:44.433  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2259 
+12-26 16:04:44.434  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-26 16:04:44.435  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=it.palinaroma, inputType=208001, inputTypeString=Normal[AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[mParcelledData.dataSize=404], hintText=null, hintLocales=[]}}, false)
+12-26 16:04:44.435  1599  1599 I AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():322 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-26 16:04:44.437  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-26 16:04:44.437  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=it.palinaroma, inputType=208001, inputTypeString=Normal[AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[mParcelledData.dataSize=404], hintText=null, hintLocales=[]}}, true)
+12-26 16:04:44.437  1599  1599 W SessionManager: SessionManager.beginSession():72 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 16:04:44.437  1599  1599 I AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():322 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-26 16:04:44.438  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-26 16:04:44.440  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1532 onStartInputView(EditorInfo{EditorInfo{packageName=it.palinaroma, inputType=208001, inputTypeString=Normal[AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=11, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], hintText=null, hintLocales=[]}}, false)
+12-26 16:04:44.440  1599  1599 I KeyboardHeightUtil: KeyboardHeightUtil.getOemKeyboardHeightRatio():81 systemKeyboardHeightRatio:1.000000.
+12-26 16:04:44.445   429   454 I netd    : tetherGetStats() -> {[]} <2.58ms>
+12-26 16:04:44.446  1599  1836 W ModuleManager: ModuleManager.loadModule():634 Module pyg is not available
+12-26 16:04:44.460  4695  4695 I AssistStructure: Flattened final assist data: 512 bytes, containing 1 windows, 3 views
+12-26 16:04:44.476   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:44.485  4695  4695 W RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+12-26 16:04:44.504  1599  1599 I AndroidIME: InputBundleManager.startInput():357 startInput2 restarting=false
+12-26 16:04:44.504  1599  1599 I AndroidIME: InputBundleManager.loadActiveInputBundleId():542 loadActiveInputBundleId: en-US, ime_english_united_states
+12-26 16:04:44.505  1497  1497 D BoundBrokerSvc: onBind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-26 16:04:44.505  1497  1497 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-26 16:04:44.505  1599  1599 I InputBundle: InputBundle.activateIme():597 activateIme: INACTIVE, keyboardType=prime
+12-26 16:04:44.506  1599  1599 I AndroidIME: AbstractIme.onActivate():95 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=it.palinaroma, inputType=208001, inputTypeString=Normal[AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=11, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+12-26 16:04:44.506  1599  1599 I InputBundle: InputBundle.consumeEvent():1051 Skip consuming an event as keyboard status is INACTIVE
+12-26 16:04:44.507   490   531 I APM_AudioPolicyManager: getNewOutputDevices io 13 recent device override {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-26 16:04:44.508  1599  1599 I Delight5Facilitator: Delight5Facilitator.initializeForIme():745 initializeForIme() : Locale = [en_US], layout = qwerty
+12-26 16:04:44.510  1599  1599 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1277 inline flag updated to:false
+12-26 16:04:44.510  1599  1599 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1277 inline flag updated to:false
+12-26 16:04:44.513  1599  1599 I InputBundle: InputBundle.consumeEvent():1051 Skip consuming an event as keyboard status is INACTIVE
+12-26 16:04:44.513  1599  1599 I LatinIme: LatinIme.resetInputContext():2283 resetInputContext(): reason=1, externalEditsInfo=ExternalEditsInfo{action=0, offset=-1, text=null, originalText=null, edits=null}
+12-26 16:04:44.513  1599  1599 I InputBundle: InputBundle.consumeEvent():1051 Skip consuming an event as keyboard status is INACTIVE
+12-26 16:04:44.522  1599  1599 I InputBundle: InputBundle.activateKeyboard():652 activateKeyboard: ACTIVE, type=ocu[keyboardType=prime, payload=null]
+12-26 16:04:44.523  1599  1599 I KeyboardWrapper: KeyboardWrapper.activateKeyboard():592 activateKeyboard(): type=prime, status=INACTIVE, imeDef=obp{stringId=ime_english_united_states, language=en-US, languageTag=en-US, processedConditions={writing_helper_enable_by_word_revert=false, true=true, enable_number_row=false, device=phone, enable_pk_simulator=false}, className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, label=0, keyEventInterpreter=null, inlineComposing=true, autoCapital=true, announceAutoSelectedCandidate=true, statusIcon=0, indicatorIcon=0, indicatorLabel=US, displayAppCompletions=true, extraValues=obi{#0x7f0b02e5=TypedValue{t=0x3/d=0x0 "com.google.android.apps.inputmethod.libs.latin5.LatinIme"}}, processors=odh@979e26f, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=true, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, keyboardGroupDef=ocq@e673df0, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=true}
+12-26 16:04:44.523  1599  1599 I KeyboardManager: KeyboardManager.requestKeyboard():249 Creating keyboard prime, imeId=ime_english_united_states, cacheKey=theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=5.972393,POPUP,SCREEN_SHORTEST_WIDTH=411,SCREEN_SHORTEST_WIDTH_NO_SCALE=411,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup
+12-26 16:04:44.524  1599  1599 I KeyboardDefManager: KeyboardDefManager.requestKeyboardDef():181 requestKeyboardDef(): type=prime, info=ocn{defIds=[#0x7f1705fa, #0x7f170891], defIdsCacheKey=[2132215290, 2132215953]}
+12-26 16:04:44.524  1599  1599 I KeyboardDefManager: KeyboardDefManager.requestKeyboardDef():243 requestKeyboardDef(): getOrCreate from cache, info=ocn{defIds=[#0x7f1705fa, #0x7f170891], defIdsCacheKey=[2132215290, 2132215953]}
+12-26 16:04:44.524  1599  1599 I KeyboardDefManager: KeyboardDefManager$1.onSuccess():277 requestKeyboardDef onSuccess(): info=ocn{defIds=[#0x7f1705fa, #0x7f170891], defIdsCacheKey=[2132215290, 2132215953]}
+12-26 16:04:44.525  1599  1599 I KeyboardWrapper: KeyboardWrapper.onKeyboardReady():226 onKeyboardReady(): type=prime(prime), kb=com.google.android.apps.inputmethod.latin.keyboard.LatinPrimeKeyboard@5af328f
+12-26 16:04:44.525  1599  1599 I KeyboardWrapper: KeyboardWrapper.doActivateKeyboard():624 doActivateKeyboard(): prime
+12-26 16:04:44.528  4500  4500 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:1970158888
+12-26 16:04:44.529  1376  2051 I libbinder.IPCThreadState: oneway function results for code 1 on binder at 0x729ec143a330 will be dropped but finished with status UNKNOWN_TRANSACTION and reply parcel size 80
+12-26 16:04:44.532  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.532  1599  1599 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():153 Tooltip with id undo_access_point_promotion_banner not found in tooltipManager.
+12-26 16:04:44.532  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:44.532  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.532  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.532  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.532  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.533  1599  1599 I GlobeKeyExtension: GlobeKeyExtension.getKeyboardInitialStates():186 
+12-26 16:04:44.533  1599  1599 W Keyboard: Keyboard.getKeyboardViewHelper():607 null helper is returned: keyboardDef=oci{processedConditions={show_comma_key=true, enable_more_candidates_view_for_multilingual=false, layout_9key_split=false, enable_secondary_symbols=false, pref_enable_flick_symbols=false, enable_scrub_move=true, language=en-US, deprecate_long_press_space_for_ime_picker=false, expressions=normal, android_software_xr_api_spatial=false, variant=qwerty, free_cursor=false, show_period_key=true, device=phone, keyboard_mode=normal, show_secondary_digits=true, enable_pk_simulator=false, enable_preemptive_decode=true}, globalConditions={global_theme_key=theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=5.972393,POPUP,SCREEN_SHORTEST_WIDTH=411,SCREEN_SHORTEST_WIDTH_NO_SCALE=411,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup, global_locale=en_US, global_density_dpi=420, global_orientation=1}, className=.latin.keyboard.LatinPrimeKeyboard, resourceIds=[#0x7f1705fa, #0x7f170891], initialStates=0, keyboardViewDefs=[ocy{direction=null, id=#0x7f0b0229, isScalable=true, layoutId=#0x7f0e0383, type=BODY, touchable=true, defaultShow=true}, ocy{direction=null, id=#0x7f0b0229, isScalable=false, layoutId=#0x7f0e0218, type=FLOATING_CANDIDATES, touchable=false, defaultShow=false}, ocy{direction=LOCALE, id=#0x7f0b0229, isScalable=false, layoutId=#0x7f0e0520, type=HEADER, touchable=true, defaultShow=true}], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e0611, recentKeyLayoutId=#0x0, recentKeyPopupLayoutId=#0x0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=26388279066624}, type=WIDGET, helpersCreated={HEADER=nnb@8722f89, BODY=nnb@102b8e, FLOATING_CANDIDATES=nnb@1fbffaf}, context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.41 fontWeightAdjustment=0}
+12-26 16:04:44.533  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.535  1599  1599 I AndroidIME: InputBundleManager.startInput():372 startInput() with ocu[keyboardType=prime, payload=null]
+12-26 16:04:44.535  1599  1599 I PkModeUpdater: PkModeUpdater.onActivate():76 onActivate false true
+12-26 16:04:44.535  1599  1599 I AccessoryInputModeManager: AccessoryInputModeManager.onModeStarted():346 Accessory input mode started: null
+12-26 16:04:44.536  1599  1599 W SupplementaryKeyboardsWrapper: SupplementaryKeyboardsWrapper.deactivateKeyboard():162 keyboard accessory_candidates_consumer is not activated before!
+12-26 16:04:44.536  1599  1599 W SupplementaryKeyboardsWrapper: SupplementaryKeyboardsWrapper.deactivateKeyboard():162 keyboard composing_text_consumer is not activated before!
+12-26 16:04:44.536  1599  1599 I GlobeKeyExtension: GlobeKeyExtension.onActivate():130 
+12-26 16:04:44.537  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:44.537  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.537  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.537  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.537  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.537  1599  1599 W ExtensionWrapper: ExtensionWrapper.setExtensionViewVisibility():878 interface nqy is not activate
+12-26 16:04:44.538  1599  1599 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():109 cancelShutdown()
+12-26 16:04:44.538  1599  1599 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():121 syncLanguagePacks()
+12-26 16:04:44.539  1599  1599 I VoiceInputManager: VoiceInputManager.onKeyboardActivated():1204 onKeyboardActivated() [UD]
+12-26 16:04:44.539  1599  4940 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():221 maybeScheduleAutoPackDownloadForFallback()
+12-26 16:04:44.539  1599  1599 I UniversalDictationUiProvider: UniversalDictationUiProvider.onActivate():63 onActivate() [UD]
+12-26 16:04:44.539  1599  4940 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():213 maybeScheduleAutoPackDownload() for language tag en-US
+12-26 16:04:44.539  1599  1599 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():259 Unregister key sequence pbd{labelResId=2132020490, callback=fdy@a87aaec, lastModifier=2, keyCodes=[56], actions=[0]}
+12-26 16:04:44.539  1599  1599 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():259 Unregister key sequence pbd{labelResId=2132020490, callback=fdy@5fdeb5, lastModifier=0, keyCodes=[317], actions=[0]}
+12-26 16:04:44.539  1599  1599 I HardKeyTracker: HardKeyTracker.registerKeySequence():201 Register key sequence pbd{labelResId=2132020490, callback=fdy@bd94ad, lastModifier=2, keyCodes=[56], actions=[0]}
+12-26 16:04:44.540  1599  1599 I HardKeyTracker: HardKeyTracker.registerKeySequence():201 Register key sequence pbd{labelResId=2132020490, callback=fdy@ed333e2, lastModifier=0, keyCodes=[317], actions=[0]}
+12-26 16:04:44.540  1599  1599 W AccessPointsManager: AccessPointsManager.addAccessPoint():1097 The holder controller #0x7f0b248b is not registered
+12-26 16:04:44.540  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-26 16:04:44.541  1599  1599 I ContactNoticeModule: ContactNoticeModule.shouldPostContactPermissionNotice():148 Not post contact permission notice: not exceed waiting period since installation.
+12-26 16:04:44.541  1599  1599 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():259 Unregister key sequence pbd{labelResId=2132020490, callback=fdy@fb150bb, lastModifier=2, keyCodes=[56], actions=[0]}
+12-26 16:04:44.541  1599  1599 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():259 Unregister key sequence pbd{labelResId=2132020490, callback=fdy@ba89d8, lastModifier=0, keyCodes=[317], actions=[0]}
+12-26 16:04:44.541  1599  1599 I HardKeyTracker: HardKeyTracker.registerKeySequence():201 Register key sequence pbd{labelResId=2132020490, callback=fdy@1cbcea9, lastModifier=2, keyCodes=[56], actions=[0]}
+12-26 16:04:44.541  1599  1599 I HardKeyTracker: HardKeyTracker.registerKeySequence():201 Register key sequence pbd{labelResId=2132020490, callback=fdy@c74ac2e, lastModifier=0, keyCodes=[317], actions=[0]}
+12-26 16:04:44.542  1599  1599 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomaticallyInCurrentInputBox():384 No private IME option set to start voice input.
+12-26 16:04:44.542  1599  1599 D ImeBackCallbackSender: Register OnBackInvokedCallback with priority=-1 at app window (packageName=it.palinaroma)
+12-26 16:04:44.558  4695  4695 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@1e9b4e
+12-26 16:04:44.558  1599  1836 I NebulaeTrainingCacheMetricsProcessor: NebulaeTrainingCacheMetricsProcessor.processBeginSession():252 Begin training cache session: it.palinaroma_-1/
+12-26 16:04:44.559  1599  1599 I Surface : Creating surface for consumer unnamed-1599-2 with slotExpansion=1 for 64 slots
+12-26 16:04:44.559  1599  1677 I SystemHapticSettings: SystemHapticSettings.updateSystemVibrationState():63 update vibration state: true
+12-26 16:04:44.560  1599  1599 I Surface : Creating surface for consumer VRI[InputMethod]#2(BLAST Consumer)2 with slotExpansion=1 for 64 slots
+12-26 16:04:44.573   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:44.580  1497  1497 D BoundBrokerSvc: onBind: Intent { act=com.google.firebase.dynamiclinks.service.START xflg=0x4 pkg=com.google.android.gms }
+12-26 16:04:44.580  1497  1497 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.firebase.dynamiclinks.service.START xflg=0x4 pkg=com.google.android.gms }
+12-26 16:04:44.606  1599  1599 I GoogleInputMethodService: GoogleInputMethodService$1.onKeyboardViewShown():344 onKeyboardViewShown: keyboardType=prime, keyboardViewType=HEADER keyboardView=com.google.android.libraries.inputmethod.widgets.SoftKeyboardView{c19246f V.E...... ........ 0,0-1080,116}
+12-26 16:04:44.609  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.609  1599  1599 I GoogleInputMethodService: GoogleInputMethodService$1.onKeyboardViewShown():344 onKeyboardViewShown: keyboardType=prime, keyboardViewType=BODY keyboardView=com.google.android.libraries.inputmethod.widgets.SoftKeyboardView{7fd55b3 V.E...... ........ 0,0-1080,641}
+12-26 16:04:44.610  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.610  1599  1599 I GlobeKeyExtension: GlobeKeyExtension$1.onKeyboardViewShown():77 maybeDisableLanguageSwitchKeyPref when the keyboard is shown
+12-26 16:04:44.610  1599  1599 I GlobeKeyExtension: GlobeKeyExtension.maybeDisableLanguageSwitchKeyPref():211 maybeDisableLanguageSwitchKeyPref hasGlobeKeyBeenDisabled: true, shouldDisableLanguageSwitchKey: true
+12-26 16:04:44.610  1599  1599 I NewLanguagePromptExtension: NewLanguagePromptExtension$1.onKeyboardViewShown():98 Not show new language banner: no change in enabled input method entries
+12-26 16:04:44.610  1599  1599 I DynamicLayoutHandler: DynamicLayoutHandler.loadDynamicKeys():92 This isn't a dynamic layout.
+12-26 16:04:44.611  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:44.611  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.611  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.616  1599  2072 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():551 setKeyboardLayout()
+12-26 16:04:44.618  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:44.618  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.618  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:44.680  4695  4695 D VRI[MainActivity]: WindowInsets changed: ime:[0,0,0,883] 
+12-26 16:04:44.682   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:44.724  1599  1599 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():153 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-26 16:04:44.761  4695  4695 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: JANK_APPLICATION, vsyncId: 15412, totalDuration: 25709537, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@it.palinaroma>
+12-26 16:04:44.761  4695  4695 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: JANK_APPLICATION, vsyncId: 15412, totalDuration: 25709537, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@it.palinaroma>
+12-26 16:04:44.782   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:44.782   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:44.812  1211  1362 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-26 16:04:44.812  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-26 16:04:44.812  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:44.812  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:44.812  1211  1362 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-26 16:04:44.813  1211  1362 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-26 16:04:44.813  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-26 16:04:44.813  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:44.813  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:44.813  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-26 16:04:44.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-26 16:04:44.814  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:44.814  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:44.814  1211  1362 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-26 16:04:44.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-26 16:04:44.814  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:44.814  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:44.814  1211  1362 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-26 16:04:44.814  1211  1362 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-26 16:04:44.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-26 16:04:44.814  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:44.814  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:44.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-26 16:04:44.815  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-26 16:04:44.815  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:44.815  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:44.815  1211  1362 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-26 16:04:45.013   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.013   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.112  4695  4743 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [CLASS='\Qandroid.widget.EditText\E']].
+12-26 16:04:45.112  4695  4743 D UiDevice: Retrieving node with selector: BySelector [CLASS='\Qandroid.widget.EditText\E'].
+12-26 16:04:45.113   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.113   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.113   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.113   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.113   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.113   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.114   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.114   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.114   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.114   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.114   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.115   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.115   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.115   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.115   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.115   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:45.253  4695  4743 D UiObject2: Clicking on (540, 419).
+12-26 16:04:45.269   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.269   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.309  4695  4743 W GestureController: Gestures took longer than expected (56ms >> 16ms), device might be in a busy state.
+12-26 16:04:45.326  4695  4743 D UiObject2: Setting text to 'Colosseo'.
+12-26 16:04:45.335  1599  1599 I LatinIme: LatinIme.resetInputContext():2283 resetInputContext(): reason=5, externalEditsInfo=ExternalEditsInfo{action=0, offset=-1, text=null, originalText=null, edits=null}
+12-26 16:04:45.336  1599  1599 I UndoStack: UndoStack.offer$mayClearStack():165 InputContext OTHER_TEXT_CHANGE with content updates to clear undo
+12-26 16:04:45.370   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.370   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.427  1599  1604 I putmethod.latin: JIT allocated 52KB for compiled code of boolean gum.b(oex, java.lang.Object[])
+12-26 16:04:45.427  1599  1604 I putmethod.latin: Compiler allocated 4390KB to compile boolean gum.b(oex, java.lang.Object[])
+12-26 16:04:45.435  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:45.439  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:45.439  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:45.481   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.481   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.582   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.582   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.830   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.830   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.932   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:45.932   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:46.030   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:46.030   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:46.330  4695  4743 D UiDevice: Searching for node with selector: BySelector [TEXT='\QFERMATE\E'].
+12-26 16:04:46.350   641   950 D WifiClientModeImpl[30378:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=2 freq=2437 RxLinkSpeed=2
+12-26 16:04:46.350   641   950 D WifiDataStall: tx tput in kbps: 37000
+12-26 16:04:46.350   641   950 D WifiDataStall: rx tput in kbps: 37000
+12-26 16:04:46.350   641   950 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-26 16:04:46.350   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:46.350   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:46.350   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:46.350   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:46.350   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:46.350   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:46.350   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:46.350   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:46.351   641   950 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-26 16:04:46.351   641   950 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1437551538 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 54Mbps, Calculated Tx : 0Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Calculated Rx : 0Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 100, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-26 16:04:46.351   641   950 D WifiScoreCard: txRate: 4 txSpeed: 2
+12-26 16:04:46.351   641   950 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 246085487 RSSI -50 txSpeed 2
+12-26 16:04:46.351   641   950 D WifiClientModeImpl[30378:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=100 link=2 tx=3.0, 0.0, 0.0 rx=10.1 bcn=0 [on:0 tx:0 rx:0 period:3004] from screen [on:0 period:-1290210673] score=100
+12-26 16:04:46.425   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:46.425   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:46.922   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:46.922   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:47.374   447  4917 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1675520
+12-26 16:04:47.374   447  4917 D android.hardware.audio@7.1-impl.ranchu: ~TinyalsaSink: joining consumeThread
+12-26 16:04:47.374   447  5217 D android.hardware.audio@7.1-impl.ranchu: consumeThread: exiting
+12-26 16:04:47.421   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:47.421   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:47.837  4695  4743 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qluogo\E']].
+12-26 16:04:47.837  4695  4743 D UiDevice: Retrieving node with selector: BySelector [RES='\Qluogo\E'].
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.839   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:47.847  4695  4743 D UiObject2: Clicking on (540, 740).
+12-26 16:04:47.871   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:47.872   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:47.891   641  2005 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-26 16:04:47.892   641   657 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-26 16:04:47.922  4695  4743 W GestureController: Gestures took longer than expected (75ms >> 16ms), device might be in a busy state.
+12-26 16:04:47.922  4695  4743 D UiDevice: Searching for node with selector: BySelector [RES='\Qtragitto\E'].
+12-26 16:04:47.973   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:47.973   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.028   429  5223 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10234 0}
+12-26 16:04:48.028   429  5224 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-26 16:04:48.028   429  5225 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-26 16:04:48.045   429  5225 I resolv  : res_nsend: used send_dg 52 terrno: 0
+12-26 16:04:48.046   429  5225 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-26 16:04:48.053   490   531 I APM_AudioPolicyManager: getNewOutputDevices io 13 recent device override {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-26 16:04:48.073   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.073   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.081   429  5224 I resolv  : res_nsend: used send_dg 86 terrno: 0
+12-26 16:04:48.081   429  5224 I resolv  : doQuery: rcode=0, ancount=0, return value=86
+12-26 16:04:48.086  4695  4695 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@36d93b1
+12-26 16:04:48.087  4695  4695 D VRI[MainActivity]: WindowInsets changed: ime:null 
+12-26 16:04:48.095   641   773 W InputChannel-JNI: Channel already disposed.
+12-26 16:04:48.096  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=it.palinaroma, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-26 16:04:48.096  1599  1599 W SessionManager: SessionManager.beginSession():72 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 16:04:48.096  1599  1599 W SessionManager: SessionManager.endSession():119 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798301084506, INPUT_VIEW_SESSION=1798301084440, IME_SESSION=1798301084506, INPUT_SESSION=1798301084437}], ending it now.
+12-26 16:04:48.117  1599  1599 W SessionManager: SessionManager.endSession():119 Child session [IME_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798301084506, INPUT_VIEW_SESSION=1798301084440, IME_SESSION=1798301084506, INPUT_SESSION=1798301084437}], ending it now.
+12-26 16:04:48.118  1599  1599 I AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():322 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-26 16:04:48.122  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-26 16:04:48.122  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1532 onStartInputView(EditorInfo{EditorInfo{packageName=it.palinaroma, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-26 16:04:48.124  1599  1599 I InputBundle: InputBundle.consumeEvent():1051 Skip consuming an event as keyboard status is INACTIVE
+12-26 16:04:48.124  1599  1599 E native  : E0000 00:00:1798301088.124868    1599 key-correction-manager.cc:360] User feature cache is not ready for key correction!
+12-26 16:04:48.125  1599  1599 I AndroidIME: AbstractIme.onDeactivate():213 LatinIme.onDeactivate()
+12-26 16:04:48.125  1599  1599 W SessionManager: SessionManager.endSession():111 Try to end a not begun session [IME_SESSION].
+12-26 16:04:48.125  1599  1599 I KeyboardHeightUtil: KeyboardHeightUtil.getOemKeyboardHeightRatio():81 systemKeyboardHeightRatio:1.000000.
+12-26 16:04:48.165  1599  1836 W ModuleManager: ModuleManager.loadModule():634 Module pyg is not available
+12-26 16:04:48.165  1599  1836 I NebulaeTrainingCacheMetricsProcessor: NebulaeTrainingCacheMetricsProcessor.processEndSession():616 End training cache session: it.palinaroma_-1/
+12-26 16:04:48.168  1599  1836 W ModuleManager: ModuleManager.loadModule():634 Module pyg is not available
+12-26 16:04:48.194   429   454 I netd    : tetherGetStats() -> {[]} <0.45ms>
+12-26 16:04:48.244  1599  1599 W InputConnectionWrapper: InputConnectionWrapper.recordDuration():1689 IPC IC_GET_SURROUNDING_TEXT took 119 ms
+12-26 16:04:48.244  1599  1599 I InputContextChangeTracker: InputContextChangeTracker.fixLyingSelectionRangeFromSurroundingText():1678 fixLyingSelectionRangeFromSurroundingText(): [-1, -1]([-1, -1]) -> [0, 0]([0, 0])
+12-26 16:04:48.245  1599  1599 I AndroidIME: InputBundleManager.startInput():357 startInput2 restarting=true
+12-26 16:04:48.245  1599  1599 I AndroidIME: InputBundleManager.loadActiveInputBundleId():542 loadActiveInputBundleId: und-Latn-x-password, password
+12-26 16:04:48.245  1599  1599 I InputBundle: InputBundle.activateIme():597 activateIme: INACTIVE, keyboardType=prime
+12-26 16:04:48.245  1599  1599 I AndroidIME: AbstractIme.onActivate():95 PasswordIme.onActivate() : EditorInfo = EditorInfo{packageName=it.palinaroma, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+12-26 16:04:48.245  1599  1599 I InputBundle: InputBundle.activateKeyboard():652 activateKeyboard: ACTIVE, type=ocu[keyboardType=prime, payload=null]
+12-26 16:04:48.246  1599  1599 I KeyboardWrapper: KeyboardWrapper.activateKeyboard():592 activateKeyboard(): type=prime, status=INACTIVE, imeDef=obp{stringId=password, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={writing_helper_enable_by_word_revert=false, variant=qwerty, true=true, language=en-US, enable_number_row=true, device=phone, enable_number_row_in_password=true, enable_pk_simulator=false}, className=com.google.android.libraries.inputmethod.ime.password.PasswordIme, label=2132019351, keyEventInterpreter=null, inlineComposing=true, autoCapital=true, announceAutoSelectedCandidate=true, statusIcon=0, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=obi{}, processors=odh@979e26f, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, keyboardGroupDef=ocq@2ac8706, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false}
+12-26 16:04:48.246  1599  1599 I KeyboardManager: KeyboardManager.requestKeyboard():249 Creating keyboard prime, imeId=password, cacheKey=theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=5.972393,POPUP,SCREEN_SHORTEST_WIDTH=411,SCREEN_SHORTEST_WIDTH_NO_SCALE=411,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup
+12-26 16:04:48.246  1599  1599 I KeyboardDefManager: KeyboardDefManager.requestKeyboardDef():181 requestKeyboardDef(): type=prime, info=ocn{defIds=[#0x7f1705fa, #0x7f170891, #0x7f1706ba], defIdsCacheKey=[2132215290, 2132215953, 2132215482]}
+12-26 16:04:48.247  1599  1599 I KeyboardDefManager: KeyboardDefManager.requestKeyboardDef():243 requestKeyboardDef(): getOrCreate from cache, info=ocn{defIds=[#0x7f1705fa, #0x7f170891, #0x7f1706ba], defIdsCacheKey=[2132215290, 2132215953, 2132215482]}
+12-26 16:04:48.249  1599  1599 I KeyboardDefManager: KeyboardDefManager$1.onSuccess():277 requestKeyboardDef onSuccess(): info=ocn{defIds=[#0x7f1705fa, #0x7f170891, #0x7f1706ba], defIdsCacheKey=[2132215290, 2132215953, 2132215482]}
+12-26 16:04:48.249  1599  1599 I KeyboardWrapper: KeyboardWrapper.onKeyboardReady():226 onKeyboardReady(): type=prime(prime), kb=com.google.android.apps.inputmethod.latin.keyboard.LatinPasswordKeyboard@fa2f9aa
+12-26 16:04:48.249  1599  1599 I KeyboardWrapper: KeyboardWrapper.doActivateKeyboard():624 doActivateKeyboard(): prime
+12-26 16:04:48.253  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.253  1599  1599 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():153 Tooltip with id undo_access_point_promotion_banner not found in tooltipManager.
+12-26 16:04:48.272  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:48.272  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.272  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.273  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.273  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.273  1599  1599 I GlobeKeyExtension: GlobeKeyExtension.getKeyboardInitialStates():186 
+12-26 16:04:48.278  1599  1599 W Keyboard: Keyboard.getKeyboardViewHelper():607 null helper is returned: keyboardDef=oci{processedConditions={show_comma_key=true, enable_more_candidates_view_for_multilingual=false, layout_9key_split=false, enable_secondary_symbols=false, pref_enable_flick_symbols=false, enable_scrub_move=true, language=en-US, deprecate_long_press_space_for_ime_picker=false, show_suggestion_strip=true, expressions=normal, android_software_xr_api_spatial=false, variant=qwerty, free_cursor=false, show_period_key=true, enable_number_row=true, device=phone, keyboard_mode=normal, show_secondary_digits=false, enable_pk_simulator=false, enable_preemptive_decode=true}, globalConditions={global_theme_key=theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=5.972393,POPUP,SCREEN_SHORTEST_WIDTH=411,SCREEN_SHORTEST_WIDTH_NO_SCALE=411,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup, global_locale=en_US, global_density_dpi=420, global_orientation=1}, className=.latin.keyboard.LatinPasswordKeyboard, resourceIds=[#0x7f1705fa, #0x7f170891, #0x7f1706ba], initialStates=0, keyboardViewDefs=[ocy{direction=null, id=#0x7f0b0229, isScalable=true, layoutId=#0x7f0e02bd, type=BODY, touchable=true, defaultShow=true}, ocy{direction=null, id=#0x7f0b0229, isScalable=false, layoutId=#0x7f0e0218, type=FLOATING_CANDIDATES, touchable=false, defaultShow=false}, ocy{direction=LOCALE, id=#0x7f0b0229, isScalable=false, layoutId=#0x7f0e0520, type=HEADER, touchable=true, defaultShow=true}], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e0611, recentKeyLayoutId=#0x0, recentKeyPopupLayoutId=#0x0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=26388279066624}, type=WIDGET, helpersCreated={HEADER=nnb@da66dea, BODY=nnb@25648db, FLOATING_CANDIDATES=nnb@d51ef78}, context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.41 fontWeightAdjustment=0}
+12-26 16:04:48.279  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.284  1599  1599 I AndroidIME: InputBundleManager.startInput():372 startInput() with ocu[keyboardType=prime, payload=null]
+12-26 16:04:48.285  1599  1599 W SupplementaryKeyboardsWrapper: SupplementaryKeyboardsWrapper.deactivateKeyboard():162 keyboard composing_text_consumer is not activated before!
+12-26 16:04:48.285  1599  1599 I GlobeKeyExtension: GlobeKeyExtension.onDeactivate():154 
+12-26 16:04:48.290  1599  1599 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():131 shutdown()
+12-26 16:04:48.293  1599  1599 I PkModeUpdater: PkModeUpdater.onActivate():76 onActivate false true
+12-26 16:04:48.294  1599  1599 I AccessoryInputModeManager: AccessoryInputModeManager.onModeStarted():346 Accessory input mode started: null
+12-26 16:04:48.294  1599  1599 W SupplementaryKeyboardsWrapper: SupplementaryKeyboardsWrapper.deactivateKeyboard():162 keyboard accessory_candidates_consumer is not activated before!
+12-26 16:04:48.294  1599  1599 W SupplementaryKeyboardsWrapper: SupplementaryKeyboardsWrapper.deactivateKeyboard():162 keyboard composing_text_consumer is not activated before!
+12-26 16:04:48.294  1599  1599 I GlobeKeyExtension: GlobeKeyExtension.onActivate():130 
+12-26 16:04:48.295  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:48.295  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.295  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.295  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.295  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.295  1599  1599 W ExtensionWrapper: ExtensionWrapper.setExtensionViewVisibility():878 interface nqy is not activate
+12-26 16:04:48.295  1599  1599 I NewLanguagePromptExtension: NewLanguagePromptExtension.onActivate():189 Not activated NewLanguagePromptExtension: not a normal text input box.
+12-26 16:04:48.302   447  5222 W android.hardware.audio@7.1-impl.ranchu: consumeThread: timeout waiting for tinyalsa, error: ''
+12-26 16:04:48.305   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.305   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.315  1599  1599 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():109 cancelShutdown()
+12-26 16:04:48.315  1599  1599 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():121 syncLanguagePacks()
+12-26 16:04:48.316  1599  1599 I VoiceInputManager: VoiceInputManager.onKeyboardActivated():1204 onKeyboardActivated() [UD]
+12-26 16:04:48.316  1599  1599 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():259 Unregister key sequence pbd{labelResId=2132020490, callback=fdy@bd94ad, lastModifier=2, keyCodes=[56], actions=[0]}
+12-26 16:04:48.316  1599  1599 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():259 Unregister key sequence pbd{labelResId=2132020490, callback=fdy@ed333e2, lastModifier=0, keyCodes=[317], actions=[0]}
+12-26 16:04:48.316  1599  1599 I HardKeyTracker: HardKeyTracker.registerKeySequence():201 Register key sequence pbd{labelResId=2132020490, callback=fdy@ec72c97, lastModifier=2, keyCodes=[56], actions=[0]}
+12-26 16:04:48.316  1599  1599 I HardKeyTracker: HardKeyTracker.registerKeySequence():201 Register key sequence pbd{labelResId=2132020490, callback=fdy@e2e2e84, lastModifier=0, keyCodes=[317], actions=[0]}
+12-26 16:04:48.317  1599  1599 W AccessPointsManager: AccessPointsManager.addAccessPoint():1097 The holder controller #0x7f0b248b is not registered
+12-26 16:04:48.340  1599  4940 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():221 maybeScheduleAutoPackDownloadForFallback()
+12-26 16:04:48.341  1599  4940 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():213 maybeScheduleAutoPackDownload() for language tag en-US
+12-26 16:04:48.344  1599  1599 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-26 16:04:48.344  1599  1599 I ContactNoticeModule: ContactNoticeModule.shouldPostContactPermissionNotice():142 Not post contact permission notice: not a normal text input box.
+12-26 16:04:48.345  1599  1599 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():259 Unregister key sequence pbd{labelResId=2132020490, callback=fdy@1cbcea9, lastModifier=2, keyCodes=[56], actions=[0]}
+12-26 16:04:48.345  1599  1599 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():259 Unregister key sequence pbd{labelResId=2132020490, callback=fdy@c74ac2e, lastModifier=0, keyCodes=[317], actions=[0]}
+12-26 16:04:48.345  1599  1599 I HardKeyTracker: HardKeyTracker.registerKeySequence():201 Register key sequence pbd{labelResId=2132020490, callback=fdy@9ee366d, lastModifier=2, keyCodes=[56], actions=[0]}
+12-26 16:04:48.345  1599  1599 I HardKeyTracker: HardKeyTracker.registerKeySequence():201 Register key sequence pbd{labelResId=2132020490, callback=fdy@45092a2, lastModifier=0, keyCodes=[317], actions=[0]}
+12-26 16:04:48.346  1599  1599 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [nky->kzx, nky->pdq, nky->njq, nky->kxf, nky->gva, nky->kzx, nky->mvc, nky->eqa, nky->kzx, nky->kzx, nky->kzx, nky->gsc, nky->kzx, nky->kzx, nky->kzx, nky->huf, nky->kzx, nky->kzx, nky->kzx, nky->lcs, nky->ils, nky->kzx, nky->psy, nky->njz, nky->kzx, nky->mju, kzr->hjx] takes 23ms
+12-26 16:04:48.347  1599  1599 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomaticallyInCurrentInputBox():384 No private IME option set to start voice input.
+12-26 16:04:48.363  1599  1677 I SystemHapticSettings: SystemHapticSettings.updateSystemVibrationState():63 update vibration state: true
+12-26 16:04:48.378  1599  1599 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():1661 onFinishInputView(false)
+12-26 16:04:48.380  1599  1599 W SupplementaryKeyboardsWrapper: SupplementaryKeyboardsWrapper.deactivateKeyboard():162 keyboard composing_text_consumer is not activated before!
+12-26 16:04:48.380  1599  1599 I GlobeKeyExtension: GlobeKeyExtension.onDeactivate():154 
+12-26 16:04:48.383  1599  1599 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():153 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-26 16:04:48.383  1599  1599 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():131 shutdown()
+12-26 16:04:48.383  1599  1599 I UniversalDictationUiProvider: UniversalDictationUiProvider.onDeactivate():69 onDeactivate() [UD]
+12-26 16:04:48.383  1599  1599 I AndroidIME: AbstractIme.onDeactivate():213 PasswordIme.onDeactivate()
+12-26 16:04:48.387  1599  1599 I PrimesLoggerHolder: FrameMetricServiceImpl.stopAsFuture():213 Measurement not found: OnConfigurationChanged
+12-26 16:04:48.390  1599  1599 D ImeBackCallbackSender: Unregister OnBackInvokedCallback at app window (packageName=it.palinaroma)
+12-26 16:04:48.392  1599  1599 I GoogleInputMethodService: GoogleInputMethodService$1.onKeyboardViewShown():344 onKeyboardViewShown: keyboardType=prime, keyboardViewType=HEADER keyboardView=com.google.android.libraries.inputmethod.widgets.SoftKeyboardView{91706fe V.E...... ......ID 0,0-1080,116}
+12-26 16:04:48.395  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.398  1599  1599 I GoogleInputMethodService: GoogleInputMethodService$1.onKeyboardViewShown():344 onKeyboardViewShown: keyboardType=prime, keyboardViewType=BODY keyboardView=com.google.android.libraries.inputmethod.widgets.SoftKeyboardView{f289091 V.E...... ........ 0,0-1080,730}
+12-26 16:04:48.398  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.398  1599  1599 I GlobeKeyExtension: GlobeKeyExtension$1.onKeyboardViewShown():77 maybeDisableLanguageSwitchKeyPref when the keyboard is shown
+12-26 16:04:48.398  1599  1599 I GlobeKeyExtension: GlobeKeyExtension.maybeDisableLanguageSwitchKeyPref():211 maybeDisableLanguageSwitchKeyPref hasGlobeKeyBeenDisabled: true, shouldDisableLanguageSwitchKey: true
+12-26 16:04:48.398  1599  1599 I NewLanguagePromptExtension: NewLanguagePromptExtension$1.onKeyboardViewShown():88 Not show new language banner: not prime keyboard, or the extension not activated.
+12-26 16:04:48.399  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:48.399  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.399  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.411   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.451  4695  4695 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: JANK_APPLICATION, vsyncId: 15680, totalDuration: 241855490, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@it.palinaroma>
+12-26 16:04:48.453  4695  4695 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: JANK_APPLICATION, vsyncId: 15680, totalDuration: 241855490, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@it.palinaroma>
+12-26 16:04:48.467  4695  4743 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1f67e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2400); boundsInWindow: Rect(0, 0 - 1080, 2400); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-26 16:04:48.467  4695  4743 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:04:48.487  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:48.487  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.487  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.508   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.513  4695  4743 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cc0; boundsInParent: Rect(0, 0 - 1080, 2264); boundsInScreen: Rect(0, 136 - 1080, 2400); boundsInWindow: Rect(0, 136 - 1080, 2400); packageName: com.google.android.inputmethod.latin; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 16:04:48.515  4695  4743 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:04:48.515  4695  4743 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:04:48.518  4695  4743 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cc0; boundsInParent: Rect(0, 0 - 1080, 2264); boundsInScreen: Rect(0, 136 - 1080, 2400); boundsInWindow: Rect(0, 136 - 1080, 2400); packageName: com.google.android.inputmethod.latin; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 16:04:48.518  4695  4743 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:04:48.518  4695  4743 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:04:48.518  4695  4743 D UiDevice: Searching for node with selector: BySelector [RES='\Qtragitto-a-piedi\E'].
+12-26 16:04:48.608   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.615  4695  4700 I it.palinaroma: Background young concurrent mark compact GC freed 10MB AllocSpace bytes, 3(212KB) LOS objects, 32% free, 19MB/28MB, paused 850us,2.755ms total 220.540ms
+12-26 16:04:48.797   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.869  4695  4743 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNessun tragitto\E.*$'].
+12-26 16:04:48.892  4695  4743 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNon riesco a contattare Transitous\E.*$'].
+12-26 16:04:48.896  4695  4743 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QTransitous non\E.*$'].
+12-26 16:04:48.897  1599  1599 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():153 Tooltip with id undo_access_point_promotion_banner not found in tooltipManager.
+12-26 16:04:48.901  4695  4743 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QTransitous ha\E.*$'].
+12-26 16:04:48.903  1599  1599 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():432 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+12-26 16:04:48.903  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.903  1599  1599 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 281 height for app when ime window height:2138, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1741
+12-26 16:04:48.908  4695  4743 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNon riesco a leggere la tua posizione\E.*$'].
+12-26 16:04:48.913  4695  4743 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:04:48.919   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:48.937  4695  4743 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:04:48.938  4695  4743 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:04:48.947  4695  4743 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:04:48.947  4695  4743 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:04:48.962  4695  4743 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:04:49.019   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:49.354   641   950 D WifiClientModeImpl[30378:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=6 freq=2437 RxLinkSpeed=2
+12-26 16:04:49.354   641   950 D WifiClientModeImpl[30378:wlan0]: reported txKbps 12000 rxKbps 30000
+12-26 16:04:49.355   641   950 D WifiDataStall: tx tput in kbps: 37000
+12-26 16:04:49.355   641   950 D WifiDataStall: rx tput in kbps: 37000
+12-26 16:04:49.355   641   950 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-26 16:04:49.355   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:49.355   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:49.355   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:49.355   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:49.355   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:49.355   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:49.355   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:49.355   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:49.356  3644  3644 W JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+12-26 16:04:49.356   641   950 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-26 16:04:49.356   641   950 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1437551538 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Calculated Tx : 0Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Calculated Rx : 0Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 100, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-26 16:04:49.356   641   950 D WifiScoreCard: txRate: 6 txSpeed: 6
+12-26 16:04:49.356   641   950 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 246085487 RSSI -50 txSpeed 6
+12-26 16:04:49.357   641  1952 I WifiService: getWifiEnabledState uid=10189 state=3
+12-26 16:04:49.358   641   950 D WifiClientModeImpl[30378:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=100 link=6 tx=5.5, 0.0, 0.0 rx=8.1 bcn=0 [on:0 tx:0 rx:0 period:3007] from screen [on:0 period:-1290207666] score=100
+12-26 16:04:49.359   641   956 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.359   641   956 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.360   641   657 I WifiService: getConnectionInfo uid=10210
+12-26 16:04:49.360   641   657 V WifiService: Clearing REDACT_FOR_LOCAL_MAC_ADDRESS for com.google.android.gms(uid=10210)
+12-26 16:04:49.361   641   657 V WifiPermissionsUtil: checkCallersLocationPermission(com.google.android.gms): ok because uid 10210 has app-op android:fine_location
+12-26 16:04:49.361   641   657 V WifiService: Clearing REDACT_FOR_ACCESS_FINE_LOCATION for com.google.android.gms(uid=10210)
+12-26 16:04:49.363  1376  2051 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-26 16:04:49.363  1376  2051 W libbinder.Binder: Large reply transaction of 1056768 bytes, interface descriptor , function: UNKNOWN_FUNCTION_NAME, code: 1, flags: 17
+12-26 16:04:49.534  1376  2051 I libbinder.IPCThreadState: oneway function results for code 1 on binder at 0x729ec1447770 will be dropped but finished with status UNKNOWN_TRANSACTION and reply parcel size 80
+12-26 16:04:49.962  4695  4743 D UiDevice: Searching for node with selector: BySelector [RES='\Qtragitto\E'].
+12-26 16:04:49.963   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.963   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.963   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.963   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.963   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.963   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.963   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.964   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.965   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.965   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.965   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.965   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.965   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.965   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.965   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:49.965   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:50.479  1763  1897 D PickerSyncController: Attempting to enable cloud media queries.
+12-26 16:04:50.480  1763  1897 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@1006517[Unlocked]. Lock Name = CLOUD_SYNC_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+12-26 16:04:50.480  1763  1897 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@1006517[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_SYNC_LOCK. Threads that may be waiting to acquire this lock = []
+12-26 16:04:50.480  1763  1897 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@ef271e3[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+12-26 16:04:50.480  1763  1897 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@ef271e3[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-26 16:04:50.480  1763  1897 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@ef271e3[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-26 16:04:50.480  1763  1897 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@ef271e3[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+12-26 16:04:50.480  1763  1897 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@ef271e3[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-26 16:04:50.480  1763  1897 D PickerSyncController: getSyncRequestParams() CLOUD, auth=com.google.android.apps.photos.cloudpicker
+12-26 16:04:50.498   429   454 I netd    : tetherGetStats() -> {[]} <0.42ms>
+12-26 16:04:50.565  2549  5227 W libc    : Access denied finding property "ro.debuggable"
+12-26 16:04:50.566  1763  1897 D PickerSyncController:    Latest ID/Gen=null/0
+12-26 16:04:50.566  1763  1897 D PickerSyncController:    Cached ID/Gen=null/-1
+12-26 16:04:50.567  1763  1897 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@ef271e3[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-26 16:04:50.567  1763  1897 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@1006517[Unlocked]. Lock Name = CLOUD_SYNC_LOCK. Threads that may be waiting to acquire this lock = []
+12-26 16:04:50.568  1763  1897 D PickerSyncController: Error occurred, remaining retry count: 2
+12-26 16:04:50.568  1763  1897 D PickerSyncController: com.android.providers.media.photopicker.util.exceptions.InvalidProviderSyncParamsException: Unexpected Latest Media Collection Info: ID/Gen/AccountName=null/0/null
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at com.android.providers.media.photopicker.PickerSyncController.getSyncRequestParamsLocked(PickerSyncController.java:1687)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at com.android.providers.media.photopicker.PickerSyncController.getSyncRequestParams(PickerSyncController.java:1644)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at com.android.providers.media.photopicker.PickerSyncController.maybeEnableCloudMediaQueries(PickerSyncController.java:376)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at com.android.providers.media.photopicker.PickerSyncController.lambda$tryEnablingCloudMediaQueries$0(PickerSyncController.java:297)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at com.android.providers.media.photopicker.PickerSyncController.$r8$lambda$igHbLHRBgFxI5G0Bp5TN28PcQJ4(PickerSyncController.java:0)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at com.android.providers.media.photopicker.PickerSyncController$$ExternalSyntheticLambda1.run(R8$$SyntheticClass:0)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at android.os.Looper.loop(Looper.java:397)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-26 16:04:50.568  1763  1897 D PickerSyncController: Schedule enable cloud media query task.
+12-26 16:04:50.943   447  4917 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1824576
+12-26 16:04:50.943   447  4917 D android.hardware.audio@7.1-impl.ranchu: ~TinyalsaSink: joining consumeThread
+12-26 16:04:50.943   447  5222 D android.hardware.audio@7.1-impl.ranchu: consumeThread: exiting
+12-26 16:04:51.986  4695  4743 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api37-08-tragitti.png
+12-26 16:04:51.987   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.987   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.987   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.987   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.987   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.987   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.988   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.988   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.988   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.988   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.988   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.988   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.988   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:51.988   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:52.032  5230  5230 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-26 16:04:52.032  5230  5230 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 16:04:52.032  5230  5230 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 16:04:52.034   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:52.034   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:52.034   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:52.052  5230  5233 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-26 16:04:52.196   641   657 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-26 16:04:52.198  1763  1763 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-26 16:04:52.198  1763  1763 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-26 16:04:52.199   641   663 I ActivityManager: Broadcast completed: result=0
+12-26 16:04:52.204  4695  4743 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtragitto\E'].
+12-26 16:04:52.207  1763  1799 I FuseDaemon: Waiting for a blocking GC ProfileSaver
+12-26 16:04:52.208  1763  2065 W JobInfo : Requested important-while-foreground flag for job15 is ignored and takes no effect
+12-26 16:04:52.208  1763  2065 D WM-SystemJobScheduler: Scheduling work ID 1a55aa8e-73ee-49a0-b5af-aa1ca23f3011Job ID 15
+12-26 16:04:52.213  1763  2065 D WM-GreedyScheduler: Ignoring {WorkSpec: add47297-d85b-4f9f-b2c4-a91cbf1c9025}. Requires device idle.
+12-26 16:04:52.213  1763  2065 D WM-GreedyScheduler: Ignoring {WorkSpec: 72fdc523-3b2a-4c6d-89ff-a537a7110ca0}. Requires device idle.
+12-26 16:04:52.213  1763  2065 D WM-GreedyScheduler: Ignoring {WorkSpec: 72fc54c5-38bd-420b-9e35-5af8b9d4995d}. Requires device idle.
+12-26 16:04:52.213  1763  2065 D WM-GreedyScheduler: Starting work for 1a55aa8e-73ee-49a0-b5af-aa1ca23f3011
+12-26 16:04:52.215  1763  1763 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=1a55aa8e-73ee-49a0-b5af-aa1ca23f3011, generation=0)
+12-26 16:04:52.218  1763  2065 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=1a55aa8e-73ee-49a0-b5af-aa1ca23f3011, generation=0)
+12-26 16:04:52.218  1763  1977 D WM-Processor: Work WorkGenerationalId(workSpecId=1a55aa8e-73ee-49a0-b5af-aa1ca23f3011, generation=0) is already enqueued for processing
+12-26 16:04:52.221  1763  1763 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-26 16:04:52.221  1763  5238 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-26 16:04:52.216  1763  1763 W pool-4-thread-1: type=1400 audit(0.0:130): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c224,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-26 16:04:52.228  1763  5238 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/api37-08-tragitti.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/api37-08-tragitti.png
+12-26 16:04:52.229  1763  5238 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-26 16:04:52.229  1763  5238 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-26 16:04:52.232  1763  2065 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=1a55aa8e-73ee-49a0-b5af-aa1ca23f3011, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-26 16:04:52.233  1763  1763 D WM-Processor: Processor 1a55aa8e-73ee-49a0-b5af-aa1ca23f3011 executed; reschedule = false
+12-26 16:04:52.233  1763  1763 D WM-SystemJobService: 1a55aa8e-73ee-49a0-b5af-aa1ca23f3011 executed on JobScheduler
+12-26 16:04:52.234  1763  2065 D WM-GreedyScheduler: Cancelling work ID 1a55aa8e-73ee-49a0-b5af-aa1ca23f3011
+12-26 16:04:52.234  1763  2065 D WM-GreedyScheduler: Ignoring {WorkSpec: add47297-d85b-4f9f-b2c4-a91cbf1c9025}. Requires device idle.
+12-26 16:04:52.234  1763  2065 D WM-GreedyScheduler: Ignoring {WorkSpec: 72fdc523-3b2a-4c6d-89ff-a537a7110ca0}. Requires device idle.
+12-26 16:04:52.234  1763  2065 D WM-GreedyScheduler: Ignoring {WorkSpec: 72fc54c5-38bd-420b-9e35-5af8b9d4995d}. Requires device idle.
+12-26 16:04:52.216  1763  1763 W pool-4-thread-1: type=1400 audit(0.0:131): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c224,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-26 16:04:52.216  1763  1763 W pool-4-thread-1: type=1400 audit(0.0:132): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c224,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-26 16:04:52.216  1763  1763 W pool-4-thread-1: type=1400 audit(0.0:133): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c224,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-26 16:04:52.216  1763  1763 W pool-4-thread-1: type=1400 audit(0.0:134): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c224,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-26 16:04:52.257  4695  4743 D UiObject2: Clicking on (540, 1695).
+12-26 16:04:52.276   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:52.286   641   734 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-26 16:04:52.290   490   538 D AudioFlinger: mixer(0x7d471cc1b790) throttle end: throttle time(28)
+12-26 16:04:52.290   641  1926 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-26 16:04:52.361   641   950 D WifiClientModeImpl[30378:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=6 freq=2437 RxLinkSpeed=2
+12-26 16:04:52.362   490   538 D AudioFlinger: mixer(0x7d471cc1b790) throttle end: throttle time(22)
+12-26 16:04:52.363   641   950 D WifiDataStall: tx tput in kbps: 37000
+12-26 16:04:52.363   641   950 D WifiDataStall: rx tput in kbps: 37000
+12-26 16:04:52.363   641   950 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-26 16:04:52.363   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:52.364   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:52.364   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:52.364   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:52.364   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:52.370  4695  4743 W GestureController: Gestures took longer than expected (114ms >> 16ms), device might be in a busy state.
+12-26 16:04:52.371  4695  4743 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [TEXT='^\QParti da\E.*$']].
+12-26 16:04:52.371  4695  4743 D UiDevice: Retrieving node with selector: BySelector [TEXT='^\QParti da\E.*$'].
+12-26 16:04:52.372   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:52.372   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:52.372   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:52.373   641   950 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-26 16:04:52.374   641   950 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1437551538 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Calculated Tx : 0Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Calculated Rx : 0Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 100, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-26 16:04:52.374   641   950 D WifiScoreCard: txRate: 3 txSpeed: 6
+12-26 16:04:52.374   641   950 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 246085487 RSSI -50 txSpeed -1
+12-26 16:04:52.375   641   950 D WifiClientModeImpl[30378:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=100 link=6 tx=2.0, 0.0, 0.0 rx=2.9 bcn=0 [on:0 tx:0 rx:0 period:3017] from screen [on:0 period:-1290204649] score=100
+12-26 16:04:52.376   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:52.382  4695  4695 I OsmDroid: Using tile source: Mapnik
+12-26 16:04:52.382  4695  4695 I OsmDroid: Tile cache increased from 0 to 9
+12-26 16:04:52.438  4695  4695 I OsmDroid: Tile cache increased from 9 to 20
+12-26 16:04:52.448   490   531 I APM_AudioPolicyManager: getNewOutputDevices io 13 recent device override {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-26 16:04:52.490   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:52.549  1376  2162 I FusedLocation: stationary throttling disengaged [CONTEXT service_id=6 ]
+12-26 16:04:52.554   641  1952 W LocationManagerService: received (and ignoring) illegal worksource with no attribution tag
+12-26 16:04:52.737   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:52.808  4695  4700 I it.palinaroma: Background young concurrent mark compact GC freed 3044KB AllocSpace bytes, 254(7880KB) LOS objects, 26% free, 21MB/28MB, paused 294us,4.686ms total 133.153ms
+12-26 16:04:52.837   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:52.940   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.019  4695  4700 I it.palinaroma: Background concurrent mark compact GC freed 3480KB AllocSpace bytes, 90(3100KB) LOS objects, 50% free, 16MB/33MB, paused 502us,1.994ms total 155.831ms
+12-26 16:04:53.044   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.145   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.244   447  5239 W android.hardware.audio@7.1-impl.ranchu: consumeThread: timeout waiting for tinyalsa, error: ''
+12-26 16:04:53.247   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.348   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.448   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.548   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.649   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.749   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.847   429   454 I netd    : tetherGetStats() -> {[]} <0.79ms>
+12-26 16:04:53.871   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:53.878   429   454 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
+12-26 16:04:53.971   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:54.812  1211  1362 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-26 16:04:54.812  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-26 16:04:54.812  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:54.812  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:54.812  1211  1362 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-26 16:04:54.813  1211  1362 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-26 16:04:54.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-26 16:04:54.814  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:54.814  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:54.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-26 16:04:54.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-26 16:04:54.814  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:54.814  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:54.814  1211  1362 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-26 16:04:54.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-26 16:04:54.814  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:54.814  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:54.814  1211  1362 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-26 16:04:54.814  1211  1362 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-26 16:04:54.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-26 16:04:54.814  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:54.814  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:54.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-26 16:04:54.814  1211  1362 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-26 16:04:54.814  1211  1362 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-26 16:04:54.814  1211  1362 V SatelliteController: satelliteConfigParser is not ready
+12-26 16:04:54.814  1211  1362 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-26 16:04:55.363   447  4917 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1974720
+12-26 16:04:55.363   447  4917 D android.hardware.audio@7.1-impl.ranchu: ~TinyalsaSink: joining consumeThread
+12-26 16:04:55.363   447  5239 D android.hardware.audio@7.1-impl.ranchu: consumeThread: exiting
+12-26 16:04:55.377   641   950 D WifiClientModeImpl[30378:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=6 freq=2437 RxLinkSpeed=2
+12-26 16:04:55.378   641   950 D WifiDataStall: tx tput in kbps: 37000
+12-26 16:04:55.378   641   950 D WifiDataStall: rx tput in kbps: 37000
+12-26 16:04:55.378   641   950 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-26 16:04:55.378   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:55.378   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:55.378   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:55.378   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:55.379   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:55.379   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:55.379   641   950 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-26 16:04:55.379   641   950 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-26 16:04:55.380   641   950 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-26 16:04:55.381   641   950 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1437551538 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Calculated Tx : 0Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Calculated Rx : 0Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 100, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-26 16:04:55.381   641   950 D WifiScoreCard: txRate: 76 txSpeed: 6
+12-26 16:04:55.381   641   950 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 246085487 RSSI -50 txSpeed 6
+12-26 16:04:55.381   641   950 D WifiClientModeImpl[30378:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=100 link=6 tx=75.5, 0.0, 0.0 rx=315.6 bcn=0 [on:0 tx:0 rx:0 period:3006] from screen [on:0 period:-1290201643] score=100
+12-26 16:04:56.138  1376  1907 I FusedLocation: location delivery to 10210/com.google.android.gms[.personalsafety]/b34235f8 blocked - too fast [CONTEXT service_id=6 ]
+12-26 16:04:56.193   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:56.373   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:56.472   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:56.582   429   454 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-26 16:04:57.840  4695  4743 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api37-09-tragitto-dettaglio.png
+12-26 16:04:57.841   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.841   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.841   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.841   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.841   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.841   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.841   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.842   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.842   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.842   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.842   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.842   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.842   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.842   641   641 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-26 16:04:57.887  5284  5284 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-26 16:04:57.887  5284  5284 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 16:04:57.887  5284  5284 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 16:04:57.889   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:57.889   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:57.889   494   532 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-26 16:04:57.907  5284  5288 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-26 16:04:58.290   641  1952 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-26 16:04:58.293  1763  1763 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-26 16:04:58.293  1763  1763 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-26 16:04:58.294   641   663 I ActivityManager: Broadcast completed: result=0
+12-26 16:04:58.297  1763  2065 W JobInfo : Requested important-while-foreground flag for job16 is ignored and takes no effect
+12-26 16:04:58.298  1763  2065 D WM-SystemJobScheduler: Scheduling work ID 2db09635-932a-4abd-a616-0155ec15faaeJob ID 16
+12-26 16:04:58.302  1763  2065 D WM-GreedyScheduler: Ignoring {WorkSpec: add47297-d85b-4f9f-b2c4-a91cbf1c9025}. Requires device idle.
+12-26 16:04:58.302  1763  2065 D WM-GreedyScheduler: Ignoring {WorkSpec: 72fdc523-3b2a-4c6d-89ff-a537a7110ca0}. Requires device idle.
+12-26 16:04:58.302  1763  2065 D WM-GreedyScheduler: Ignoring {WorkSpec: 72fc54c5-38bd-420b-9e35-5af8b9d4995d}. Requires device idle.
+12-26 16:04:58.302  1763  2065 D WM-GreedyScheduler: Starting work for 2db09635-932a-4abd-a616-0155ec15faae
+12-26 16:04:58.303  1763  2065 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=2db09635-932a-4abd-a616-0155ec15faae, generation=0)
+12-26 16:04:58.304  1763  1763 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=2db09635-932a-4abd-a616-0155ec15faae, generation=0)
+12-26 16:04:58.304  1763  1977 D WM-Processor: Work WorkGenerationalId(workSpecId=2db09635-932a-4abd-a616-0155ec15faae, generation=0) is already enqueued for processing
+12-26 16:04:58.305  4695  4743 I TestRunner: finished: a5_tragittoFinoAlColosseo(it.palinaroma.ProvaSchermate)

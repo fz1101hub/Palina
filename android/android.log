@@ -1,0 +1,160 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :motore:androidPreBuild UP-TO-DATE
+> Task :motore:preAndroidMainBuild UP-TO-DATE
+> Task :motore:generateAndroidMainEmptyResourceFiles
+> Task :app:processDebugNavigationResources
+> Task :motore:kmpPartiallyResolvedDependenciesChecker
+> Task :motore:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:parseDebugLocalResources
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugRFile
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :motore:writeAndroidMainAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugDuplicateClasses
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :motore:processAndroidMainManifest
+> Task :app:mergeDebugResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugJniLibFolders
+> Task :motore:mergeAndroidMainJniLibFolders
+> Task :motore:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :app:processDebugManifestForPackage
+> Task :motore:copyAndroidMainJniLibsProjectOnly
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :orologio:preBuild UP-TO-DATE
+> Task :orologio:preDebugBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :orologio:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :orologio:generateDebugResources
+> Task :orologio:packageDebugResources
+> Task :app:mergeExtDexDebug
+> Task :orologio:processDebugNavigationResources
+> Task :orologio:generateDebugAssets UP-TO-DATE
+> Task :orologio:javaPreCompileDebug
+> Task :orologio:parseDebugLocalResources
+> Task :orologio:mergeDebugAssets
+> Task :orologio:compressDebugAssets
+> Task :orologio:generateDebugRFile
+> Task :orologio:generateDebugGlobalSynthetics
+> Task :orologio:desugarDebugFileDependencies
+> Task :orologio:checkDebugDuplicateClasses
+> Task :orologio:checkDebugAarMetadata
+> Task :motore:compileAndroidMain
+> Task :orologio:mergeExtDexDebug
+
+> Task :motore:compileAndroidMain
+w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/Corsa.kt:60:34 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/Corsa.kt:60:69 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/Corsa.kt:73:43 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/Interruzioni.kt:202:98 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/StatoMetro.kt:123:26 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/UltimoMezzo.kt:140:22 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Tragitto'.
+w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/VistaUtente.kt:246:63 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/VistaUtente.kt:254:43 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/VistaUtente.kt:255:32 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+
+> Task :motore:compressAndroidMainJavaRes
+> Task :motore:bundleAndroidMainClassesToCompileJar
+> Task :motore:bundleAndroidMainClassesToRuntimeJar
+> Task :motore:bundleLibRuntimeToDirAndroidMain
+> Task :app:mergeLibDexDebug
+> Task :orologio:mapDebugSourceSetPaths
+> Task :orologio:compileDebugNavigationResources
+> Task :orologio:mergeDebugResources
+> Task :orologio:createDebugCompatibleScreenManifests
+> Task :orologio:extractDeepLinksDebug
+> Task :orologio:processDebugMainManifest
+> Task :orologio:processDebugManifest
+> Task :orologio:processDebugManifestForPackage
+> Task :orologio:compileDebugKotlin
+> Task :orologio:compileDebugJavaWithJavac NO-SOURCE
+> Task :orologio:compressDebugJavaRes
+> Task :orologio:mergeDebugJavaResource
+> Task :orologio:mergeDebugJniLibFolders
+> Task :orologio:processDebugResources
+> Task :orologio:mergeDebugNativeLibs
+> Task :orologio:mergeLibDexDebug
+> Task :orologio:dexBuilderDebug
+> Task :orologio:validateSigningDebug
+
+> Task :orologio:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :orologio:writeDebugAppMetadata
+> Task :orologio:writeDebugSigningConfigVersions
+> Task :orologio:mergeProjectDexDebug
+> Task :orologio:bundleDebugClassesToCompileJar
+> Task :orologio:bundleDebugClassesToRuntimeJar
+> Task :orologio:preDebugUnitTestBuild UP-TO-DATE
+> Task :orologio:javaPreCompileDebugUnitTest
+> Task :orologio:packageDebug
+> Task :orologio:createDebugApkListingFileRedirect
+> Task :orologio:assembleDebug
+> Task :app:compileDebugKotlin
+> Task :orologio:compileDebugUnitTestKotlin
+> Task :orologio:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :orologio:compressDebugUnitTestJavaRes
+> Task :orologio:extractDebugUnitTestJavaRes
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by androidx.wear.protolayout.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/.gradle/caches/modules-2/files-2.1/androidx.wear.protolayout/protolayout-external-protobuf/1.4.2/59efd04f7bad47b40abf0518be3b55e9778ef55/protolayout-external-protobuf-1.4.2.jar)
+WARNING: Please consider reporting this to the maintainers of class androidx.wear.protolayout.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+> Task :orologio:testDebugUnitTest
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Palina/Palina/app/src/main/java/it/palinaroma/sfondo/Sfondo.kt:194:61 Expression is unused.
+w: file:///home/runner/work/Palina/Palina/app/src/main/java/it/palinaroma/ui/CorsaSchermo.kt:184:66 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compressDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes
+> Task :app:extractDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798300766038.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Palina/Palina/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 29s
+99 actionable tasks: 99 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.0/userguide/configuration_cache_enabling.html

@@ -1,0 +1,304 @@
+12-26 16:07:32.240  5064  5081 I TestRunner: started: b1_avvisamiDallaFermata(it.palinaroma.ProvaSchermate)
+12-26 16:07:32.245  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@be70ccb in: DESTROYED
+12-26 16:07:32.265  1765  1765 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-26 16:07:32.266  1765  1765 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-26 16:07:32.270  1765  6284 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-26 16:07:32.270  1765  6283 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.284  1637  5169 I OpenGLRenderer: Initialized EGL, version 1.4
+12-26 16:07:32.284  1637  5169 D OpenGLRenderer: Swap behavior 1
+12-26 16:07:32.287  1637  5169 D EGL_emulation: eglCreateContext: 0x7ed7b99f6240: maj 3 min 0 rcv 3
+12-26 16:07:32.290  1637  5169 D EGL_emulation: eglMakeCurrent: 0x7ed7b99f6240: ver 3 0 (tinfo 0x7ed7ad3f9000)
+12-26 16:07:32.291  5064  5081 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-26 16:07:32.296  1765  6285 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.304  5064  5081 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-26 16:07:32.318  1765  1783 I zygote64: Background concurrent copying GC freed 36243(1416KB) AllocSpace objects, 0(0B) LOS objects, 42% free, 8MB/14MB, paused 207us total 143.738ms
+12-26 16:07:32.375  1765  6284 I Places  : Converted 1 out of 1 WiFi scans
+12-26 16:07:32.380  1765  6286 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.381  1765  6285 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.382  1765  6286 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.383  1765  6283 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-26 16:07:32.383  1765  6283 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-26 16:07:32.383  1765  6283 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-26 16:07:32.383  1765  6283 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:07:32.383  1765  6283 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
+12-26 16:07:32.391  2584  2725 E PlaceStateUpdater: Received no places
+12-26 16:07:32.408  1765  1771 I zygote64: Compiler allocated 4MB to compile void ckif.run()
+12-26 16:07:32.413  1765  6285 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-26 16:07:32.413  1765  6285 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-26 16:07:32.413  1765  6285 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:07:32.419  2584  2718 E PlaceStateUpdater: Received no places
+12-26 16:07:32.420  1765  3370 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-26 16:07:32.432  1765  3973 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.438  1765  6284 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-26 16:07:32.439  1765  6284 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-26 16:07:32.441  6290  6290 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:07:32.442  1765  1765 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-26 16:07:32.442  1765  1765 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-26 16:07:32.445  1765  6284 I Places  : Converted 1 out of 1 WiFi scans
+12-26 16:07:32.446  1765  6284 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-26 16:07:32.446  1765  6282 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.454  1765  3973 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.455  1765  1765 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-26 16:07:32.456  1765  1765 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-26 16:07:32.456  1765  1765 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-26 16:07:32.456  1765  1765 W Places  : BLE failure while scanning - code 5
+12-26 16:07:32.457  1765  6284 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-26 16:07:32.469  1765  3973 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.469  1765  6293 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.470  1765  6286 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.473  6290  6290 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:07:32.473  1765  6285 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-26 16:07:32.474  1765  6285 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-26 16:07:32.474  1765  6285 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:07:32.495  6290  6290 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-26 16:07:32.495  2584  2790 E PlaceStateUpdater: Received no places
+12-26 16:07:32.498  6290  6290 I app_process: System.exit called, status: 0
+12-26 16:07:32.498  6290  6290 I AndroidRuntime: VM exiting with result code 0.
+12-26 16:07:32.502  5064  5081 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-26 16:07:32.527  1765  6284 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-26 16:07:32.527  1765  6284 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:07:32.527  1765  6284 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-26 16:07:32.527  1765  6284 W LogUtils: 
+12-26 16:07:32.527  1765  6284 W LogUtils: [CONTEXT service_id=253 ]
+12-26 16:07:32.527  1765  6284 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-26 16:07:32.527  1765  6283 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.528  1765  6298 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.535  1765  6284 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
+12-26 16:07:32.535  1765  6284 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:07:32.535  1765  6284 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-26 16:07:32.535  1765  6284 W LogUtils: 
+12-26 16:07:32.535  1765  6284 W LogUtils: [CONTEXT service_id=253 ]
+12-26 16:07:32.536  1765  6295 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:32.596  6311  6311 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:07:32.598  5726  5803 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-26 16:07:32.625  6311  6311 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:07:32.636  6311  6311 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-26 16:07:32.638  6311  6311 I app_process: System.exit called, status: 0
+12-26 16:07:32.638  6311  6311 I AndroidRuntime: VM exiting with result code 0.
+12-26 16:07:32.641  5064  5081 D UiDevice: Turning on screen.
+12-26 16:07:32.642  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:07:33.108  5064  5081 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:07:33.108  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:07:33.113  5064  5081 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:07:33.113  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:07:33.121  5064  5081 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:07:33.125  5064  5081 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-26 16:07:33.125  5064  5081 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:07:33.129  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@4b43914 in: PRE_ON_CREATE
+12-26 16:07:33.133  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@4b43914 in: CREATED
+12-26 16:07:33.134  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@4b43914 in: STARTED
+12-26 16:07:33.135  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@4b43914 in: RESUMED
+12-26 16:07:33.159  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:33.210  2584  2781 D EGL_emulation: eglMakeCurrent: 0xdf41abe0: ver 3 0 (tinfo 0xdd78bdd0)
+12-26 16:07:33.210  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:33.211  5726  5803 D EGL_emulation: eglMakeCurrent: 0x7ed7ad5fb320: ver 3 0 (tinfo 0x7ed7a3978480)
+12-26 16:07:33.219  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:33.222  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:33.233  5064  5081 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:07:33.238  2584  2711 E ContentStoreEUAS: Failed to commit the deferred actions
+12-26 16:07:33.275  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:07:33.281  1637  2627 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@72598a0)
+12-26 16:07:33.284  1637  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@72598a0)
+12-26 16:07:33.290  1637  2627 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b42ec59)
+12-26 16:07:33.303  1637  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b42ec59)
+12-26 16:07:33.324  1637  1672 I ActivityManager: Displayed it.palinaroma/.MainActivity: +199ms
+12-26 16:07:33.384  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:07:33.385  1403  1430 E SurfaceFlinger: Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-26 16:07:33.485  1403  1403 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-26 16:07:33.570  2584  2739 I PBSessionCacheImpl: Deleted sessionId[86702489257] from persistence.
+12-26 16:07:33.573  2584  2584 W SearchService: Abort, client detached.
+12-26 16:07:33.997  5064  5081 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-26 16:07:33.997  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-26 16:07:34.585  5064  5081 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
+12-26 16:07:34.668  6323  6323 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:07:34.690  6323  6323 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:07:34.699  6323  6323 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-26 16:07:34.701  6323  6323 I app_process: System.exit called, status: 1
+12-26 16:07:34.701  6323  6323 I AndroidRuntime: VM exiting with result code 1.
+12-26 16:07:34.704  5064  5081 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qriga-fermata\E']].
+12-26 16:07:34.704  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qriga-fermata\E'].
+12-26 16:07:37.711  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcome-arrivo\E'].
+12-26 16:07:37.717  5064  5081 D UiDevice: Retrieving nodes with selector: BySelector [RES='\Qriga-fermata\E'].
+12-26 16:07:37.726  5064  5081 D UiObject2: Clicking on (540, 1484).
+12-26 16:07:37.742  1387  5244 W audio_hw_generic: Not supplying enough data to HAL, expected position 5479258 , only wrote 5479200
+12-26 16:07:37.747  5064  5081 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QAggiornato\E.*$'].
+12-26 16:07:38.573  2584  6335 I EventLogSendingHelper: Sending log events.
+12-26 16:07:38.586  1765  6295 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:38.588  1765  6283 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:38.592  1765  6284 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-26 16:07:38.592  1765  1765 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-26 16:07:38.599  1765  1765 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-26 16:07:38.601  1765  6284 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-26 16:07:38.607  1765  5489 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:38.607  1765  6295 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:07:38.608  1765  1765 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-26 16:07:40.413  5064  5081 D UiDevice: Waiting 20000ms for SearchCondition[findObject=BySelector [RES='\Qavvisami\E']].
+12-26 16:07:40.413  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-26 16:07:40.421  5064  5081 D UiObject2: Clicking on (861, 541).
+12-26 16:07:40.441  1394  1415 D hwcomposer: hw_composer sent 118 syncs in 61s
+12-26 16:07:40.442  5064  5081 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qfoglio-avvisami\E']].
+12-26 16:07:40.442  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qfoglio-avvisami\E'].
+12-26 16:07:40.506  1403  1403 D SurfaceFlinger: duplicate layer name: changing it.palinaroma/it.palinaroma.MainActivity to it.palinaroma/it.palinaroma.MainActivity#1
+12-26 16:07:40.510  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:40.516  1393  1393 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-26 16:07:40.519  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:40.546  5064  5081 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Palina Romaid=37, type=TYPE_APPLICATION, layer=21010, bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]
+12-26 16:07:40.547  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72889; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1049 - 1050, 1175); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.547  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.547  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.547  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72ab7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(798, 1243 - 924, 1369); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisami; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.548  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.548  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.548  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72af5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1243 - 1050, 1369); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.549  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.549  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.549  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72d04; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(798, 1437 - 924, 1563); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisami; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.549  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.550  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.550  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72d42; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1437 - 1050, 1563); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.550  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.550  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.551  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72ddd; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(26, 1786 - 1054, 2274); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisi-roma; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-26 16:07:40.551  5064  5081 W ByMatcher: Skipping null child (0 of 5)
+12-26 16:07:40.551  5064  5081 W ByMatcher: Skipping null child (1 of 5)
+12-26 16:07:40.551  5064  5081 W ByMatcher: Skipping null child (2 of 5)
+12-26 16:07:40.551  5064  5081 W ByMatcher: Skipping null child (3 of 5)
+12-26 16:07:40.551  5064  5081 W ByMatcher: Skipping null child (4 of 5)
+12-26 16:07:40.551  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@71abb; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(478, 116 - 604, 242); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-26 16:07:40.551  5064  5081 W ByMatcher: Skipping null child (0 of 1)
+12-26 16:07:40.551  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@717b4; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 231); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-26 16:07:40.551  5064  5081 W ByMatcher: Skipping null child (0 of 1)
+12-26 16:07:40.552  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72889; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1049 - 1050, 1175); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.552  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.552  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.553  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72ab7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(798, 1243 - 924, 1369); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisami; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.553  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.553  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.553  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72af5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1243 - 1050, 1369); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.553  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.553  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.553  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72d04; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(798, 1437 - 924, 1563); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisami; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.553  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.553  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.554  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72d42; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(924, 1437 - 1050, 1563); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-26 16:07:40.554  5064  5081 W ByMatcher: Skipping null child (0 of 2)
+12-26 16:07:40.554  5064  5081 W ByMatcher: Skipping null child (1 of 2)
+12-26 16:07:40.554  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@72ddd; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(26, 1786 - 1054, 2274); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: avvisi-roma; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-26 16:07:40.554  5064  5081 W ByMatcher: Skipping null child (0 of 5)
+12-26 16:07:40.554  5064  5081 W ByMatcher: Skipping null child (1 of 5)
+12-26 16:07:40.554  5064  5081 W ByMatcher: Skipping null child (2 of 5)
+12-26 16:07:40.555  5064  5081 W ByMatcher: Skipping null child (3 of 5)
+12-26 16:07:40.555  5064  5081 W ByMatcher: Skipping null child (4 of 5)
+12-26 16:07:40.555  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@71abb; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(478, 116 - 604, 242); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-26 16:07:40.555  5064  5081 W ByMatcher: Skipping null child (0 of 1)
+12-26 16:07:40.555  5064  5081 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@717b4; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 231); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-26 16:07:40.555  5064  5081 W ByMatcher: Skipping null child (0 of 1)
+12-26 16:07:40.556  5064  5081 D UiDevice: Node not found with selector: BySelector [RES='\Qfoglio-avvisami\E'].
+12-26 16:07:40.565  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:07:40.650  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:07:40.657  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qfoglio-avvisami\E'].
+12-26 16:07:40.681  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:07:40.890  5064  5069 I zygote64: JIT allocated 75KB for stack maps of kotlin.Unit it.palinaroma.ui.AvvisamiKt.FoglioAvvisami$lambda$23(kotlin.jvm.functions.Function2, android.content.Context, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function0, androidx.activity.compose.ManagedActivityResultLauncher, kotlinx.coroutines.CoroutineScope, java.lang.String, java.lang.String, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-26 16:07:40.891  5064  5069 I zygote64: Do full code cache collection, code=4MB, data=4MB
+12-26 16:07:40.898  5064  5069 I zygote64: After code cache collection, code=4MB, data=3MB
+12-26 16:07:42.826  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:07:43.255  1637  1662 E memtrack: Couldn't load memtrack module
+12-26 16:07:43.255  1637  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-26 16:07:43.602  1765  1765 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-26 16:07:43.637  1387  1552 W audio_hw_generic: Not supplying enough data to HAL, expected position 6043117 , only wrote 5762160
+12-26 16:07:46.721  5064  5081 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-30-avvisami.png
+12-26 16:07:46.744  1403  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 16:07:46.749  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:46.750  6339  6339 D         : HostConnection::get() New Host Connection established 0x723d5662f780, tid 6339
+12-26 16:07:46.904  2665  2665 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-30-avvisami.png
+12-26 16:07:46.907  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qattiva-avviso\E'].
+12-26 16:07:46.913  5064  5081 D UiObject2: Clicking on (713, 1989).
+12-26 16:07:46.924  1387  5244 W audio_hw_generic: Not supplying enough data to HAL, expected position 5762216 , only wrote 5762160
+12-26 16:07:46.938  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:07:47.118  1835  6348 W System  : ClassLoader referenced unknown path: 
+12-26 16:07:47.122  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:07:47.133  5064  5069 I zygote64: Do partial code cache collection, code=4MB, data=3MB
+12-26 16:07:47.133  5064  5069 I zygote64: After code cache collection, code=4MB, data=3MB
+12-26 16:07:47.133  5064  5069 I zygote64: Increasing code cache capacity to 11MB
+12-26 16:07:47.146  1835  1835 I zygote64: Deoptimizing void com.android.systemui.statusbar.ViewTransformationHelper.setVisible(boolean) due to JIT inline cache
+12-26 16:07:47.836  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:07:50.150  1387  1552 W audio_hw_generic: Not supplying enough data to HAL, expected position 6069672 , only wrote 5916960
+12-26 16:07:50.931  5064  5081 D UiDevice: Pressing back button.
+12-26 16:07:50.988  5064  5069 I zygote64: Compiler allocated 6MB to compile kotlin.Unit it.palinaroma.ui.AvvisamiKt.SchedaAvvisoInCorso$lambda$7(it.palinaroma.ponte.StatoSegui, androidx.compose.runtime.MutableLongState, kotlin.jvm.functions.Function0, android.content.Context, kotlinx.coroutines.CoroutineScope, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-26 16:07:51.097  1637  2430 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@9eeb548)
+12-26 16:07:51.109  1637  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@9eeb548)
+12-26 16:07:51.136  1637  2430 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@38f4fe1)
+12-26 16:07:51.136  1637  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@38f4fe1)
+12-26 16:07:51.143  5064  5075 I zygote64: Background concurrent copying GC freed 271355(7MB) AllocSpace objects, 11(2MB) LOS objects, 26% free, 16MB/22MB, paused 1.168ms total 128.643ms
+12-26 16:07:51.935  5064  5081 W InteractionController: Timed out waiting 1000ms for command and events.
+12-26 16:07:51.935  5064  5081 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-26 16:07:51.935  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-26 16:07:51.943  5064  5081 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qavviso-in-corso\E']].
+12-26 16:07:51.943  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavviso-in-corso\E'].
+12-26 16:07:53.589  1637  1662 E memtrack: Couldn't load memtrack module
+12-26 16:07:53.589  1637  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-26 16:07:54.451  5064  5081 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-31-home-avviso.png
+12-26 16:07:54.472  1403  2122 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 16:07:54.476  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:54.477  6354  6354 D         : HostConnection::get() New Host Connection established 0x7d32a3a2f780, tid 6354
+12-26 16:07:54.605  2665  2665 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-31-home-avviso.png
+12-26 16:07:54.607  5064  5081 D UiDevice: Opening notification.
+12-26 16:07:54.610  1835  1835 D StatusBar: disable<e i a s b h r c s q >
+12-26 16:07:54.632  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:07:54.646  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:54.648  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:07:54.652  1835  1835 D StatusBar: disable<e i a s b h r c s q >
+12-26 16:07:54.663  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:54.678  1835  1835 I zygote64: Deoptimizing void com.android.systemui.statusbar.stack.ViewState.applyToView(android.view.View) due to JIT inline cache
+12-26 16:07:54.971  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:55.035  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:07:55.040  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:07:58.109  5064  5081 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-32-notifica-avviso.png
+12-26 16:07:58.132  1403  1677 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 16:07:58.136  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:07:58.138  6363  6363 D         : HostConnection::get() New Host Connection established 0x782ea5c2f780, tid 6363
+12-26 16:07:58.291  2665  2665 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-32-notifica-avviso.png
+12-26 16:07:58.297  5064  5081 D UiDevice: Pressing back button.
+12-26 16:07:58.317  1835  1835 D StatusBar: disable<e i a s b h r c s q >
+12-26 16:07:58.323  1835  1835 D StatusBar: disable<e i a s b h r c s q >
+12-26 16:07:58.370  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:07:58.375  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
+12-26 16:07:58.386  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:07:58.390  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
+12-26 16:07:58.392  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:07:58.398  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:07:58.401  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
+12-26 16:07:59.320  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QSmetti\E'].
+12-26 16:07:59.502  5064  5081 D UiObject2: Clicking on (911, 1073).
+12-26 16:07:59.503  5064  5081 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@743e7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(858, 1047 - 964, 1100); packageName: it.palinaroma; className: android.widget.TextView; text: Smetti; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-26 16:07:59.518  1387  5244 W audio_hw_generic: Not supplying enough data to HAL, expected position 5917174 , only wrote 5916960
+12-26 16:07:59.521  5064  5081 I TestRunner: finished: b1_avvisamiDallaFermata(it.palinaroma.ProvaSchermate)

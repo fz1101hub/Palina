@@ -1,0 +1,104 @@
+12-26 16:02:40.504  5064  5081 I TestRunner: started: a2_fermateVicine(it.palinaroma.ProvaSchermate)
+12-26 16:02:40.525  1637  1647 I zygote64: NativeAllocBackground concurrent copying GC freed 41265(3MB) AllocSpace objects, 26(568KB) LOS objects, 41% free, 8MB/14MB, paused 6.310ms total 41.281ms
+12-26 16:02:40.528  1403  2036 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 16:02:40.543  1637  5169 D         : HostConnection::get() New Host Connection established 0x7ed79be6f780, tid 5169
+12-26 16:02:40.580  1637  5169 I OpenGLRenderer: Initialized EGL, version 1.4
+12-26 16:02:40.580  1637  5169 D OpenGLRenderer: Swap behavior 1
+12-26 16:02:40.581  1637  5169 D EGL_emulation: eglCreateContext: 0x7ed7b99f6240: maj 3 min 0 rcv 3
+12-26 16:02:40.581  1637  5169 D EGL_emulation: eglMakeCurrent: 0x7ed7b99f6240: ver 3 0 (tinfo 0x7ed7ad3f9000)
+12-26 16:02:40.594  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@787cf21 in: DESTROYED
+12-26 16:02:40.599  1835  1848 D         : HostConnection::get() New Host Connection established 0x7ed7a03cb860, tid 1848
+12-26 16:02:40.612  5064  5075 I zygote64: Background concurrent copying GC freed 711124(13MB) AllocSpace objects, 2(84KB) LOS objects, 25% free, 17MB/23MB, paused 74us total 185.684ms
+12-26 16:02:40.703  5064  5081 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-26 16:02:40.724  5064  5081 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-26 16:02:40.803  5064  5075 I zygote64: Background concurrent copying GC freed 645992(11MB) AllocSpace objects, 0(0B) LOS objects, 26% free, 16MB/22MB, paused 606us total 114.216ms
+12-26 16:02:40.857  5173  5173 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:02:40.881  5173  5173 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:02:40.901  5173  5173 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-26 16:02:40.909  5173  5173 I app_process: System.exit called, status: 0
+12-26 16:02:40.909  5173  5173 I AndroidRuntime: VM exiting with result code 0.
+12-26 16:02:40.912  5064  5081 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-26 16:02:41.000  5184  5184 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:02:41.022  5184  5184 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:02:41.031  5184  5184 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-26 16:02:41.032  5184  5184 I app_process: System.exit called, status: 0
+12-26 16:02:41.032  5184  5184 I AndroidRuntime: VM exiting with result code 0.
+12-26 16:02:41.036  5064  5081 D UiDevice: Turning on screen.
+12-26 16:02:41.036  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:02:41.091  5064  5081 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:02:41.091  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:02:41.100  5064  5081 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:02:41.100  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:02:41.109  5064  5081 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:02:41.118  5064  5081 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-26 16:02:41.118  5064  5081 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:02:41.120  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@bf4485f in: PRE_ON_CREATE
+12-26 16:02:41.124  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@bf4485f in: CREATED
+12-26 16:02:41.124  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@bf4485f in: STARTED
+12-26 16:02:41.128  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@bf4485f in: RESUMED
+12-26 16:02:41.159  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:02:41.210  2518  2678 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-26 16:02:41.212  2584  2781 D EGL_emulation: eglMakeCurrent: 0xdf41abe0: ver 3 0 (tinfo 0xdd78bdd0)
+12-26 16:02:41.213  2518  2678 D EGL_emulation: eglMakeCurrent: 0x7ed7afa570a0: ver 3 0 (tinfo 0x7ed7afa0db60)
+12-26 16:02:41.227  2584  2584 E ContentStoreEUAS: Failed to commit the deferred actions
+12-26 16:02:41.257  5064  5081 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:02:41.258  5064  5081 W UiDevice: Active window root not found.
+12-26 16:02:41.260  5064  5081 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Pixel Launcherid=1, type=TYPE_APPLICATION, layer=21005, bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]
+12-26 16:02:41.285  5064  5069 I zygote64: Do full code cache collection, code=984KB, data=855KB
+12-26 16:02:41.286  5064  5069 I zygote64: After code cache collection, code=924KB, data=704KB
+12-26 16:02:41.294  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:02:41.299  1393  1393 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-26 16:02:41.302  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:02:41.362  5064  5081 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:02:41.400  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:02:41.422  1637  1672 I ActivityManager: Displayed it.palinaroma/.MainActivity: +305ms
+12-26 16:02:41.435  1637  1926 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@509ce70)
+12-26 16:02:41.435  1637  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@509ce70)
+12-26 16:02:41.497  5064  5069 I zygote64: Do partial code cache collection, code=1006KB, data=799KB
+12-26 16:02:41.497  5064  5069 I zygote64: After code cache collection, code=1006KB, data=799KB
+12-26 16:02:41.497  5064  5069 I zygote64: Increasing code cache capacity to 3MB
+12-26 16:02:41.506  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:02:41.518  1835  2060 I chatty  : uid=10028(u0_a28) RenderThread identical 1 line
+12-26 16:02:41.530  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:02:41.747  1403  1403 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-26 16:02:41.829  2584  2584 W SearchService: Abort, client detached.
+12-26 16:02:41.829  2584  2584 I chatty  : uid=10030(u0_a30) com.google.android.googlequicksearchbox:search identical 1 line
+12-26 16:02:41.829  2584  2584 W SearchService: Abort, client detached.
+12-26 16:02:42.074  5064  5196 D ProfileInstaller: Installing profile for it.palinaroma
+12-26 16:02:42.249  5064  5081 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-26 16:02:42.249  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-26 16:02:42.283  5064  5081 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qriga-fermata\E']].
+12-26 16:02:42.283  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qriga-fermata\E'].
+12-26 16:02:44.271  3372  4089 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-26 16:02:44.272  3372  3372 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-26 16:02:44.273  3372  3372 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-26 16:02:44.275  3372  3372 I Dialer  : VvmTaskReceiver - task received
+12-26 16:02:44.275  3372  3372 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-26 16:02:44.275  3372  3372 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-26 16:02:44.275  3372  3372 I Dialer  : RetryPolicy - retry #2 for com.android.voicemail.impl.ActivationTask@f5ae673 queued, executing in 5000
+12-26 16:02:44.275  3372  3372 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@f5ae673 added
+12-26 16:02:44.275  3372  3372 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-26 16:02:44.276  3372  3372 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-26 16:02:46.831  1765  2715 I zygote64: Deoptimizing void aabu.a(aabp) due to JIT inline cache
+12-26 16:02:46.832  2584  5198 I EventLogSendingHelper: Sending log events.
+12-26 16:02:46.860  1637  1645 D         : HostConnection::get() New Host Connection established 0x7ed79f7fe580, tid 1645
+12-26 16:02:46.871  2584  2595 I zygote  : Do partial code cache collection, code=486KB, data=329KB
+12-26 16:02:46.872  2584  2595 I zygote  : After code cache collection, code=486KB, data=329KB
+12-26 16:02:46.872  2584  2595 I zygote  : Increasing code cache capacity to 2MB
+12-26 16:02:46.889  1765  5152 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:02:46.892  1765  5150 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:02:46.906  1765  3410 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-26 16:02:46.907  1765  1765 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-26 16:02:46.907  1765  1765 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-26 16:02:46.916  1765  3410 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-26 16:02:46.920  1765  3453 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:02:46.921  1765  5151 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:02:46.924  1765  1765 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-26 16:02:48.210  2184  5202 I Vision  : Requesting optional module download of ocr.
+12-26 16:02:48.210  2184  5202 I Vision  : Checking for download completion for 166811 -- ocr
+12-26 16:02:48.806  5064  5081 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-02-home-vicino-a-te.png
+12-26 16:02:48.830  1403  2122 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 16:02:48.835  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:02:48.837  5204  5204 D         : HostConnection::get() New Host Connection established 0x77b5a322f780, tid 5204
+12-26 16:02:48.972  2665  2665 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-02-home-vicino-a-te.png
+12-26 16:02:48.974  5064  5081 I TestRunner: finished: a2_fermateVicine(it.palinaroma.ProvaSchermate)

@@ -1,0 +1,202 @@
+12-26 16:13:44.005  5064  5081 I TestRunner: started: c5_dalCalendario(it.palinaroma.ProvaSchermate)
+12-26 16:13:44.030  1637  5169 D EGL_emulation: eglCreateContext: 0x7ed7b99f6240: maj 3 min 0 rcv 3
+12-26 16:13:44.033  1637  5169 D EGL_emulation: eglMakeCurrent: 0x7ed7b99f6240: ver 3 0 (tinfo 0x7ed7ad3f9000)
+12-26 16:13:44.039  1765  7586 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-26 16:13:44.045  1765  6835 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.047  1765  1765 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-26 16:13:44.047  1765  1765 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-26 16:13:44.062  1765  7587 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.062  5064  5081 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-26 16:13:44.073  2584  2718 E PlaceStateUpdater: Received no places
+12-26 16:13:44.080  2584  6821 E PlaceStateUpdater: Received no places
+12-26 16:13:44.081  1765  7519 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-26 16:13:44.082  5064  5081 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-26 16:13:44.086  1765  7588 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.089  1765  7586 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-26 16:13:44.089  1765  7586 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-26 16:13:44.092  1765  1765 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-26 16:13:44.092  1765  1765 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-26 16:13:44.098  1765  7586 I Places  : Converted 0 out of 1 WiFi scans
+12-26 16:13:44.099  1765  7586 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-26 16:13:44.100  1765  7584 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.111  1765  1765 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-26 16:13:44.111  1765  1765 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-26 16:13:44.112  1765  7587 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.113  1765  1765 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-26 16:13:44.113  1765  1765 W Places  : BLE failure while scanning - code 5
+12-26 16:13:44.119  1765  7594 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.120  1765  7519 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.120  1765  7587 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.121  1765  7586 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-26 16:13:44.124  1765  7594 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.129  1765  7587 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-26 16:13:44.129  1765  7587 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-26 16:13:44.129  1765  7587 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-26 16:13:44.129  1765  7587 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:13:44.129  1765  7587 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
+12-26 16:13:44.132  1765  7595 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.133  1765  7588 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.150  2584  6820 E PlaceStateUpdater: Received no places
+12-26 16:13:44.156  1765  7588 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-26 16:13:44.156  1765  7588 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-26 16:13:44.156  1765  7588 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:13:44.175  1765  7588 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-26 16:13:44.175  1765  7588 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-26 16:13:44.175  1765  7588 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:13:44.217  1765  7586 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
+12-26 16:13:44.217  1765  7586 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:13:44.217  1765  7586 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-26 16:13:44.217  1765  7586 W LogUtils: 
+12-26 16:13:44.217  1765  7586 W LogUtils: [CONTEXT service_id=253 ]
+12-26 16:13:44.218  1765  7587 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.219  1765  7586 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-26 16:13:44.219  1765  7586 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-26 16:13:44.219  1765  7586 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-26 16:13:44.219  1765  7586 W LogUtils: 
+12-26 16:13:44.219  1765  7586 W LogUtils: [CONTEXT service_id=253 ]
+12-26 16:13:44.219  1765  7586 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-26 16:13:44.219  1765  7519 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.219  1765  7519 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:44.253  7593  7593 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:13:44.276  7593  7593 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:13:44.284  7593  7593 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-26 16:13:44.285  7593  7593 I app_process: System.exit called, status: 0
+12-26 16:13:44.285  7593  7593 I AndroidRuntime: VM exiting with result code 0.
+12-26 16:13:44.289  5064  5081 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-26 16:13:44.372  7609  7609 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:13:44.394  7609  7609 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:13:44.402  7609  7609 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-26 16:13:44.404  7609  7609 I app_process: System.exit called, status: 0
+12-26 16:13:44.404  7609  7609 I AndroidRuntime: VM exiting with result code 0.
+12-26 16:13:44.408  5064  5081 D UiDevice: Turning on screen.
+12-26 16:13:44.408  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:13:44.424  5726  5803 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-26 16:13:44.934  5064  5081 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-26 16:13:44.935  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:13:44.942  5064  5081 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-26 16:13:44.942  5064  5081 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:13:44.952  5064  5081 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-26 16:13:44.962  5064  5081 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-26 16:13:44.962  5064  5081 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:13:44.986  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8e5f971 in: PRE_ON_CREATE
+12-26 16:13:44.994  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8e5f971 in: CREATED
+12-26 16:13:44.994  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8e5f971 in: STARTED
+12-26 16:13:44.995  5064  5064 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8e5f971 in: RESUMED
+12-26 16:13:44.997  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:13:45.043  2584  2781 D EGL_emulation: eglMakeCurrent: 0xdf41abe0: ver 3 0 (tinfo 0xdd78bdd0)
+12-26 16:13:45.045  5726  5803 D EGL_emulation: eglMakeCurrent: 0x7ed7ad5fb320: ver 3 0 (tinfo 0x7ed7a3978480)
+12-26 16:13:45.069  2584  2711 E ContentStoreEUAS: Failed to commit the deferred actions
+12-26 16:13:45.114  5064  5081 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-26 16:13:45.117  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:13:45.119  1393  1393 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-26 16:13:45.120  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:13:45.186  1637  3967 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@c7c60dd)
+12-26 16:13:45.186  1637  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@c7c60dd)
+12-26 16:13:45.190  5064  5123 D EGL_emulation: eglMakeCurrent: 0x7ed7afa45440: ver 3 0 (tinfo 0x7ed7afa0d9c0)
+12-26 16:13:45.214  1637  4398 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@e66c452)
+12-26 16:13:45.214  1637  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@e66c452)
+12-26 16:13:45.220  1637  1672 I ActivityManager: Displayed it.palinaroma/.MainActivity: +244ms
+12-26 16:13:45.255  1835  2060 D EGL_emulation: eglMakeCurrent: 0x7ed7afa40fa0: ver 3 0 (tinfo 0x7ed7afa0d7e0)
+12-26 16:13:45.256  1403  1427 E SurfaceFlinger: Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-26 16:13:45.307  5064  5075 I zygote64: Background concurrent copying GC freed 198101(5MB) AllocSpace objects, 2(64KB) LOS objects, 25% free, 17MB/23MB, paused 167us total 143.573ms
+12-26 16:13:45.371  1403  1403 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-26 16:13:45.460  2584  5124 I PBSessionCacheImpl: Deleted sessionId[86702492975] from persistence.
+12-26 16:13:45.462  2584  2584 W SearchService: Abort, client detached.
+12-26 16:13:45.862  5064  5081 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-26 16:13:45.862  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-26 16:13:46.452  5064  5081 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.READ_CALENDAR
+12-26 16:13:46.550  7622  7622 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:13:46.572  7622  7622 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:13:46.580  7622  7622 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-26 16:13:46.582  1637  1637 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@62a8baa)
+12-26 16:13:46.582  1637  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@62a8baa)
+12-26 16:13:46.584  7622  7622 I app_process: System.exit called, status: 0
+12-26 16:13:46.584  7622  7622 I AndroidRuntime: VM exiting with result code 0.
+12-26 16:13:46.589  5064  5081 D UiDevice: Executing shell command: content insert --uri content://com.android.calendar/calendars?caller_is_syncadapter=true&account_name=prova&account_type=LOCAL --bind account_name:s:prova --bind account_type:s:LOCAL --bind name:s:prova --bind calendar_displayName:s:prova --bind calendar_access_level:i:700 --bind ownerAccount:s:prova --bind visible:i:1 --bind sync_events:i:1
+12-26 16:13:46.716  7633  7633 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:13:46.738  7633  7633 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:13:46.746  7633  7633 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-26 16:13:46.749  3295  4394 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-26 16:13:46.755  7633  7633 D AndroidRuntime: Shutting down VM
+12-26 16:13:47.766  5064  5081 D UiDevice: Executing shell command: content insert --uri content://com.android.calendar/events --bind calendar_id:i:1 --bind title:s:Dentista --bind eventLocation:s:Colosseo --bind dtstart:l:1798312427766 --bind dtend:l:1798316027766 --bind eventTimezone:s:Europe/Rome
+12-26 16:13:47.863  7643  7643 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:13:47.887  7643  7643 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:13:47.897  7643  7643 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-26 16:13:47.900  3295  4394 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-26 16:13:47.905  7643  7643 D AndroidRuntime: Shutting down VM
+12-26 16:13:48.904  2184  7598 I IcingInternalCorpora: Received calendar change notification.
+12-26 16:13:49.369  5064  5081 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qappuntamento\E']].
+12-26 16:13:49.369  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qappuntamento\E'].
+12-26 16:13:49.934  2184  2967 I IcingInternalCorpora: EventIndexer: starting incremental update
+12-26 16:13:49.936  2184  2967 I IcingInternalCorpora: EventIndexer: 1 added, 0 removed, 0 changed, 0 unchanged, 0 errors.
+12-26 16:13:49.944  2184  3825 I zygote64: Deoptimizing void bzyp.a(java.lang.Iterable, java.util.List) due to JIT inline cache
+12-26 16:13:49.956  2184  2184 I IcingInternalCorpora: EventIndexer: finished after 22 ms.
+12-26 16:13:49.969  2184  2967 I Icing   : Indexing com.google.android.gms-internal.3p:Event from com.google.android.gms
+12-26 16:13:49.978  2184  2967 I Icing   : Indexing done com.google.android.gms-internal.3p:Event
+12-26 16:13:50.176  1394  1415 D hwcomposer: hw_composer sent 257 syncs in 60s
+12-26 16:13:50.463  2584  7654 I EventLogSendingHelper: Sending log events.
+12-26 16:13:50.469  1765  7587 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:50.472  1765  7584 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:50.474  1765  7586 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-26 16:13:50.474  1765  1765 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-26 16:13:50.474  1765  1765 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-26 16:13:50.476  1765  7586 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-26 16:13:50.479  1765  7585 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:50.480  1765  7595 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-26 16:13:50.481  1765  1765 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-26 16:13:50.935  5064  5081 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-60-appuntamento.png
+12-26 16:13:50.955  1403  1677 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 16:13:50.960  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:13:50.961  7656  7656 D         : HostConnection::get() New Host Connection established 0x73f1a082f780, tid 7656
+12-26 16:13:50.973  2184  2967 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-26 16:13:50.981  2184  2967 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-26 16:13:50.981  2184  2967 I Icing   : Indexing com.google.android.gms-internal.3p:Event from com.google.android.gms
+12-26 16:13:50.982  2184  2967 I Icing   : Indexing done com.google.android.gms-internal.3p:Event
+12-26 16:13:51.099  2665  2665 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-60-appuntamento.png
+12-26 16:13:51.103  5064  5081 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qappuntamento\E']].
+12-26 16:13:51.103  5064  5081 D UiDevice: Retrieving node with selector: BySelector [RES='\Qappuntamento\E'].
+12-26 16:13:51.111  5064  5081 D UiObject2: Clicking on (540, 785).
+12-26 16:13:51.124  1387  5244 W audio_hw_generic: Not supplying enough data to HAL, expected position 13387735 , only wrote 13387680
+12-26 16:13:51.930  5064  5081 D UiDevice: Searching for node with selector: BySelector [RES='\Qtragitto\E'].
+12-26 16:13:52.912  7663  7663 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:13:52.929  7663  7663 I PerformanceMetricCollec: Logging experiments memory-false, lantency-false
+12-26 16:13:52.938  7663  7663 D PhenotypeJobService: Job scheduled successfully
+12-26 16:13:52.941  7663  7663 E PrefServiceImpl: Primary account is null
+12-26 16:13:52.942  7663  7663 I PerformanceMetricCollec: Logging experiments memory-false, lantency-false
+12-26 16:13:52.955  7663  7663 D PhenotypeManager: Registered: Status{statusCode=SUCCESS, resolution=null}
+12-26 16:13:52.961  7663  7691 I PhenotypeFlagCommitter: Experiment Configs successfully retrieved for com.google.android.calendar
+12-26 16:13:53.943  5064  5081 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-61-appuntamento-tragitto.png
+12-26 16:13:53.964  1403  1677 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-26 16:13:53.969  1393  1393 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 16:13:53.971  7696  7696 D         : HostConnection::get() New Host Connection established 0x78846742f780, tid 7696
+12-26 16:13:54.101  2665  2665 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-61-appuntamento-tragitto.png
+12-26 16:13:54.107  5064  5081 I TestRunner: finished: c5_dalCalendario(it.palinaroma.ProvaSchermate)

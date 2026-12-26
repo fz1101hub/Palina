@@ -1,0 +1,18 @@
+++ date +%s
++ echo '== veglia YES, adesso 1798303408'
+== veglia YES, adesso 1798303408
++ grep -c dietro /Users/runner/Library/Developer/CoreSimulator/Devices/7E571D09-91B5-47CB-87FA-84A3FE89F582/data/Containers/Data/Application/04A628DA-CBBC-4A3D-A209-D0EBA6D7E403/tmp/giri.txt
+27
++ tail -3 /Users/runner/Library/Developer/CoreSimulator/Devices/7E571D09-91B5-47CB-87FA-84A3FE89F582/data/Containers/Data/Application/04A628DA-CBBC-4A3D-A209-D0EBA6D7E403/tmp/giri.txt
+1798303394 dietro viaggio=true veglia=true
+1798303400 dietro viaggio=true veglia=true
+1798303406 dietro viaggio=true veglia=true
+++ date +%s
++ echo '== veglia NO, adesso 1798303617'
+== veglia NO, adesso 1798303617
++ grep -c dietro /Users/runner/Library/Developer/CoreSimulator/Devices/7E571D09-91B5-47CB-87FA-84A3FE89F582/data/Containers/Data/Application/04A628DA-CBBC-4A3D-A209-D0EBA6D7E403/tmp/giri.txt
+1
++ tail -3 /Users/runner/Library/Developer/CoreSimulator/Devices/7E571D09-91B5-47CB-87FA-84A3FE89F582/data/Containers/Data/Application/04A628DA-CBBC-4A3D-A209-D0EBA6D7E403/tmp/giri.txt
+1798303460 davanti viaggio=true veglia=false
+1798303466 davanti viaggio=true veglia=false
+1798303472 dietro viaggio=true veglia=false
