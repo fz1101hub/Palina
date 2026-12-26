@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -53,6 +54,8 @@ import it.palinaroma.dati.StatoMezziVicini
 import it.palinaroma.dati.TestiMezziVicini
 import it.palinaroma.dati.tx
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import org.osmdroid.events.MapListener
 import org.osmdroid.events.ScrollEvent
 import org.osmdroid.events.ZoomEvent
@@ -154,7 +157,11 @@ private fun MappaMezzi(mezzi: List<MezzoVicino>, scelto: String, seiQui: SeiQui,
     val densita = LocalDensity.current.density
     // finche' la posizione non arriva: l'ultima ricordata, o il centro di Roma
     val partenza = remember { Archivio.posizioneRicordata() }
-    var spostata by remember { mutableIntStateOf(0) }
+    // tornando qui da una linea la mappa e' dove la si era lasciata ("lat,lon,zoom")
+    var vista by rememberSaveable { mutableStateOf("") }
+    val lasciata = remember { vista.split(',').mapNotNull { it.toDoubleOrNull() }.takeIf { it.size == 3 } }
+    // un flusso, non uno stato: spostando la mappa arrivano decine di eventi al secondo e ognuno ridisegnerebbe tutto
+    val mosse = remember { MutableStateFlow(0) }
     val mappa = remember {
         MapView(context).apply {
             setTileSource(TileSourceFactory.MAPNIK)
@@ -162,8 +169,8 @@ private fun MappaMezzi(mezzi: List<MezzoVicino>, scelto: String, seiQui: SeiQui,
             // i nomi delle strade grandi come sul resto dello schermo: qui la mappa si legge, non si guarda soltanto
             isTilesScaledToDpi = true
             zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
-            controller.setZoom(ZOOM)
-            controller.setCenter(GeoPoint(partenza?.lat ?: 41.9010, partenza?.lon ?: 12.5013))
+            controller.setZoom(lasciata?.get(2) ?: ZOOM)
+            controller.setCenter(GeoPoint(lasciata?.get(0) ?: partenza?.lat ?: 41.9010, lasciata?.get(1) ?: partenza?.lon ?: 12.5013))
         }
     }
     val diritti = remember(mappa) { CopyrightOverlay(mappa.context) }
@@ -179,17 +186,17 @@ private fun MappaMezzi(mezzi: List<MezzoVicino>, scelto: String, seiQui: SeiQui,
         ciclo.addObserver(osservatore)
         val ascolta = object : MapListener {
             override fun onScroll(event: ScrollEvent?): Boolean {
-                spostata++
+                mosse.value++
                 return false
             }
 
             override fun onZoom(event: ZoomEvent?): Boolean {
-                spostata++
+                mosse.value++
                 return false
             }
         }
         mappa.addMapListener(ascolta)
-        mappa.addOnFirstLayoutListener { _, _, _, _, _ -> spostata++ }
+        mappa.addOnFirstLayoutListener { _, _, _, _, _ -> mosse.value++ }
         onDispose {
             ciclo.removeObserver(osservatore)
             mappa.removeMapListener(ascolta)
@@ -197,33 +204,42 @@ private fun MappaMezzi(mezzi: List<MezzoVicino>, scelto: String, seiQui: SeiQui,
         }
     }
     // quando la mappa sta ferma si guarda quali mezzi ci sono
-    LaunchedEffect(spostata) {
-        delay(250)
-        if (mappa.width == 0 || mappa.height == 0) return@LaunchedEffect
-        val b = mappa.boundingBox
-        sposta(Zona(b.latNorth, b.lonWest, b.latSouth, b.lonEast))
+    val spostaAttuale by rememberUpdatedState(sposta)
+    LaunchedEffect(mosse) {
+        mosse.collectLatest {
+            delay(250)
+            if (mappa.width == 0 || mappa.height == 0) return@collectLatest
+            val b = mappa.boundingBox
+            spostaAttuale(Zona(b.latNorth, b.lonWest, b.latSouth, b.lonEast))
+            vista = mappa.mapCenter.let { "${it.latitude},${it.longitude},${mappa.zoomLevelDouble}" }
+        }
+    }
+    // i segni si rifanno solo quando cambiano i mezzi, non a ogni passo di chi guarda
+    val toccaAttuale by rememberUpdatedState(tocca)
+    val segni = remember(mappa, mezzi, scelto) {
+        // i piu' vicini al centro sopra agli altri, quello scelto in cima a tutti
+        (mezzi.asReversed().filter { it.id != scelto } + mezzi.filter { it.id == scelto }).map { v ->
+            Marker(mappa).apply {
+                position = GeoPoint(v.lat, v.lon)
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                icon = iconaVettura(context.resources, v.linea, v.rotta.takeIf { it >= 0 }?.toFloat(), v.id == scelto, v.vecchio, densita, colore = v.colore)
+                title = v.titolo
+                setOnMarkerClickListener { _, _ ->
+                    toccaAttuale(v)
+                    true
+                }
+            }
+        }
     }
     AndroidView(factory = { mappa }, modifier = modifier.clipToBounds(), update = { m ->
         m.overlays.clear()
         seiQui.posizione?.let { disegnaMiaPosizione(m, it, densita) }
-        // i piu' vicini al centro sopra agli altri, quello scelto in cima a tutti
-        (mezzi.asReversed().filter { it.id != scelto } + mezzi.filter { it.id == scelto }).forEach { v ->
-            m.overlays.add(Marker(m).apply {
-                position = GeoPoint(v.lat, v.lon)
-                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                icon = iconaVettura(m.context.resources, v.linea, v.rotta.takeIf { it >= 0 }?.toFloat(), v.id == scelto, v.vecchio, densita, colore = v.colore)
-                title = v.titolo
-                setOnMarkerClickListener { _, _ ->
-                    tocca(v)
-                    true
-                }
-            })
-        }
+        m.overlays.addAll(segni)
         m.overlays.add(diritti)
         m.invalidate()
     })
     // la prima posizione porta la mappa li'; poi solo il pulsante col mirino
-    var centrataPer by remember { mutableIntStateOf(-1) }
+    var centrataPer by remember { mutableIntStateOf(if (lasciata == null) -1 else seiQui.richiestaCentra) }
     LaunchedEffect(seiQui.richiestaCentra, seiQui.posizione != null) {
         val p = seiQui.posizione ?: return@LaunchedEffect
         if (seiQui.richiestaCentra > centrataPer) {
