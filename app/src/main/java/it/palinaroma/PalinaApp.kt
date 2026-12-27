@@ -2,6 +2,7 @@ package it.palinaroma
 
 import android.app.Application
 import android.content.res.Configuration
+import it.palinaroma.avviso.Avvisatore
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Collegamento
 import it.palinaroma.dati.HttpAndroid
@@ -48,6 +49,7 @@ class PalinaApp : Application() {
         Archivio.quandoCambianoAvvisi = { context -> AvvisiLinee.cambiati(context) }
         // ultimo mezzo per casa, biglietto, appuntamenti
         Archivio.quandoCambianoSveglie = { context -> Sveglie.aggiorna(context) }
+        Archivio.quandoCambiaSveglia = { context -> Avvisatore.svegliaCambiata(context) }
         Sveglie.aggiorna(this)
         Promemorie.programma(this)
         AvvisiLinee.programma(this)

@@ -138,6 +138,11 @@ fun AutoMetroSchermo(indietro: () -> Unit, apriTragitto: () -> Unit) {
                     Avviso(m) { TextButton(onClick = { ambito.launch { SceltaAuto.cerca(context) } }) { Text(tx("Riprova"), color = Accento) } }
                 }
             }
+            items(esito.avvisi) { a ->
+                Card(colors = CardDefaults.cardColors(containerColor = AccentoFondo), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().testTag("avviso-auto")) {
+                    Text(a, Modifier.padding(12.dp))
+                }
+            }
             if (esito.meglioSenza) esito.soloMezzi?.let { t -> item(key = "senza") { Text(t, fontWeight = FontWeight.Bold, color = Testo, modifier = Modifier.padding(horizontal = 4.dp).testTag("solo-mezzi")) } }
             items(esito.viaggi, key = { it.parcheggio.nome }) { v ->
                 Card(

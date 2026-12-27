@@ -225,6 +225,7 @@ class RicevitoreSfondo : BroadcastReceiver() {
             Promemorie.SCATTA -> Promemorie.scatta(context)
             // si calcola tutto nel telefono: di solito bastano i secondi del ricevitore
             Sveglie.SCATTA -> sveglie(context)
+            Sveglie.SPEGNI_BUONGIORNO -> Sveglie.spegniBuongiorno(context)
             else -> {
                 Promemorie.programma(context)
                 AvvisiLinee.programma(context)
@@ -265,6 +266,7 @@ class LavoroSfondo : JobService() {
                         Sveglie.leggiCalendario(applicationContext)
                     }
                     "sveglie" -> Sveglie.giro(applicationContext)
+                    "buongiorno" -> Sveglie.diBuongiorno(applicationContext)
                     "sincronia" -> Sincronia.sincronizzaGoogle()
                 }
             } finally {

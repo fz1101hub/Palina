@@ -93,7 +93,7 @@ import kotlinx.coroutines.launch
 val OroOrologio = Color(0xFFF2A900)
 val GrigioOrologio = Color(0xFFB8B2A7)
 private val SchedaOrologio = Color(0xFF1E1C1A)
-private val OroFondo = Color(0xFF3A2E10)
+internal val OroFondo = Color(0xFF3A2E10)
 
 /**
  * L'app sull'orologio: le fermate preferite e vicine con i prossimi passaggi;
@@ -108,6 +108,7 @@ class Principale : ComponentActivity() {
         super.onCreate(savedInstanceState)
         impostaLinguaOrologio(this)
         ArchivioOrologio.carica(this)
+        ViaggioAlPolso.carica(this)
         if (savedInstanceState == null) apertura.value = rottaDa(intent)
         setContent {
             MaterialTheme {
@@ -135,6 +136,7 @@ class Principale : ComponentActivity() {
                 .putExtra(CAPOLINEA, capolinea)
 
         private fun rottaDa(intent: Intent?): String? {
+            if (intent?.getBooleanExtra(ViaggioAlPolso.VIAGGIO, false) == true) return "viaggio"
             val fermata = intent?.getStringExtra(FERMATA) ?: return null
             return rottaRiga(fermata, intent.getStringExtra(LINEA).orEmpty(), intent.getStringExtra(CAPOLINEA).orEmpty())
         }
@@ -182,7 +184,10 @@ fun AppPalina(apertura: MutableStateFlow<String?>) {
 
     SwipeDismissableNavHost(navController = navigazione, startDestination = "elenco") {
         composable("elenco") {
-            SchermataPalina(adesso) { f, r -> navigazione.navigate(rottaRiga(f.id, r.chiaveLinea, r.capolinea)) }
+            SchermataPalina(adesso, { navigazione.navigate("viaggio") }) { f, r -> navigazione.navigate(rottaRiga(f.id, r.chiaveLinea, r.capolinea)) }
+        }
+        composable("viaggio") {
+            ContenutoViaggio(adesso * 1000) { contenuto -> Schermo(contenuto = contenuto) }
         }
         // gli argomenti delle rotte sono testi (codificati nella rotta)
         composable("riga?f={f}&l={l}&c={c}") { voce ->
@@ -235,17 +240,19 @@ private fun Nota(testo: String, colore: Color = GrigioOrologio) {
 }
 
 @Composable
-fun SchermataPalina(adesso: Long, apriRiga: (FermataOrologio, RigaOrologio) -> Unit) {
+fun SchermataPalina(adesso: Long, apriViaggio: () -> Unit, apriRiga: (FermataOrologio, RigaOrologio) -> Unit) {
     val context = LocalContext.current
     val tabellone by ArchivioOrologio.tabellone.collectAsStateWithLifecycle()
     val telefono by ArchivioOrologio.telefono.collectAsStateWithLifecycle()
     val seguito by Seguito.stato.collectAsStateWithLifecycle()
+    val viaggio by ViaggioAlPolso.viaggio.collectAsStateWithLifecycle()
     val ambito = rememberCoroutineScope()
 
     Schermo {
         item {
             Text("Palina", color = OroOrologio, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
         }
+        viaggio?.let { v -> item { SchedaViaggioAlPolso(v, adesso * 1000, apriViaggio) } }
         seguito?.let { s ->
             item {
                 val t = tabellone

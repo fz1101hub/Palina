@@ -477,6 +477,7 @@ fun LineaSchermo(
                         }
                     }
                 }
+                if (Rete.di(lineaId) == Rete.ROMA) item(key = "pagella") { SchedaPagella(lineaId, linea?.nome ?: lineaId, Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) }
                 storico?.let { s -> item(key = "storico") { SchedaStorico(s) } }
                 itemsIndexed(fermate, key = { i, f -> "$i-${f.id}" }) { i, f ->
                     RigaPercorso(

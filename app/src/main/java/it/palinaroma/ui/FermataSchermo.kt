@@ -81,6 +81,7 @@ import it.palinaroma.dati.Arrivo
 import it.palinaroma.dati.ArriviDivisi
 import it.palinaroma.dati.CorsaRT
 import it.palinaroma.dati.Fermata
+import it.palinaroma.dati.PuntiUtili
 import it.palinaroma.dati.FontiFermata
 import it.palinaroma.dati.BusOne
 import it.palinaroma.dati.Rete
@@ -127,6 +128,7 @@ fun FermataSchermo(
     apriVettura: (lineaId: String, direzione: Int?, corsaId: String, fermataId: String) -> Unit,
     apriCorsa: (RichiestaCorsa) -> Unit,
     comeArrivare: (Fermata) -> Unit,
+    apriAcqua: (Fermata) -> Unit = {},
 ) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val preferiti by Archivio.preferiti.collectAsStateWithLifecycle()
@@ -410,6 +412,14 @@ fun FermataSchermo(
                 }
                 // gli avvisi di Roma Mobilita' sotto i tempi d'attesa, che restano in cima
                 if (avvisiRoma.isNotEmpty()) item { SchedaAvvisiRoma(avvisiRoma) }
+                // il nasone e il bagno a due passi, se ci sono: si tocca per la mappa
+                fermata?.let { f ->
+                    PuntiUtili.vicinoAllaFermata(f.lat, f.lon)?.let { t ->
+                        item(key = "acqua") {
+                            TextButton(onClick = { apriAcqua(f) }, modifier = Modifier.padding(horizontal = 8.dp).testTag("acqua-vicina")) { Text("💧 $t", color = Accento) }
+                        }
+                    }
+                }
                 if (linee.isNotEmpty()) {
                     item { Intestazione(tx("Linee di questa fermata"), rientro = 8.dp) }
                     item {

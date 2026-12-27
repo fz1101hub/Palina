@@ -84,6 +84,7 @@ import it.palinaroma.dati.CartaAbbonamento
 import it.palinaroma.dati.TestiAbbonamento
 import it.palinaroma.dati.TestiIncontro
 import it.palinaroma.dati.TestiMezziVicini
+import it.palinaroma.dati.TestiPunti
 import it.palinaroma.dati.TestiSemplice
 import it.palinaroma.dati.TestiVolo
 import it.palinaroma.dati.abbonamentoNuovo
@@ -173,6 +174,8 @@ fun PulsantiHome(
     apriMappa: () -> Unit,
     apriIncontro: () -> Unit,
     apriVolo: () -> Unit,
+    apriAcqua: () -> Unit,
+    apriZtl: () -> Unit,
 ) {
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
@@ -201,6 +204,8 @@ fun PulsantiHome(
         if (conMappa) Pulsante(TestiMezziVicini.BREVE, "mappa", apriMappa)
         if (!conBiglietto) PulsanteTimbra()
         Pulsante(TestiIncontro.TITOLO, "incontro", apriIncontro)
+        Pulsante(TestiPunti.TITOLO, "acqua", apriAcqua)
+        Pulsante("ZTL", "ztl", apriZtl)
         Pulsante(TestiVolo.TITOLO, "volo", apriVolo)
         if (conMese) Pulsante(TestiDiario.TITOLO, "mese", apriMese)
     }

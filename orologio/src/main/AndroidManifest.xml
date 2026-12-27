@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <!-- "Segui": il processore resta sveglio mentre si segue un bus, perche' la vibrazione arrivi in tempo -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- il viaggio in corso sul telefono: il polso vibra quando c'e' da scendere -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
         android:name=".OrologioApp"

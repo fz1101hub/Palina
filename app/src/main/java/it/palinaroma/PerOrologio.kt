@@ -26,6 +26,9 @@ import it.palinaroma.ponte.calcolaPartenzeOrologio
 import it.palinaroma.ponte.schedaConMessaggio
 import it.palinaroma.ponte.calcolaCorsaOrologio
 import it.palinaroma.ponte.calcolaTabelloneOrologio
+import it.palinaroma.avviso.Avvisatore
+import it.palinaroma.avviso.InviaPolso
+import it.palinaroma.avviso.Suoneria
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -63,6 +66,17 @@ class ServizioOrologio : WearableListenerService() {
                 val corsa = withTimeoutOrNull(40_000) { corsaOrologio(treno) }
                     ?: CorsaOrologio(treno.chiave, System.currentTimeMillis(), tx("Treno"), null, null, emptyList(), null, tx("Il telefono non ha trovato il treno in tempo: riprova."))
                 pubblica(Ponte.CORSA, CodificaCorsa.scrivi(corsa))
+            }
+            Ponte.AZIONE_VIAGGIO -> runBlocking(Dispatchers.Main) {
+                when (String(evento.data, Charsets.UTF_8)) {
+                    "uscito" -> Avvisatore.stoUscendo(applicationContext)
+                    "successivo" -> Avvisatore.prendiSuccessivo(applicationContext)
+                    "sveglio" -> {
+                        Suoneria.ferma(applicationContext)
+                        InviaPolso.sveglio(applicationContext)
+                    }
+                    "fine" -> Avvisatore.smetti(applicationContext)
+                }
             }
             Ponte.RICHIESTA_PARTENZE -> runBlocking {
                 val richiesta = RichiestaPartenze.leggi(String(evento.data, Charsets.UTF_8)) ?: return@runBlocking

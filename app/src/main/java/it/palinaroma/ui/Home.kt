@@ -157,6 +157,8 @@ fun HomeSchermo(
     apriMappa: () -> Unit = {},
     apriIncontro: () -> Unit = {},
     apriVolo: () -> Unit = {},
+    apriAcqua: () -> Unit = {},
+    apriZtl: () -> Unit = {},
 ) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val pronto by Archivio.pronto.collectAsStateWithLifecycle()
@@ -221,7 +223,7 @@ fun HomeSchermo(
                 Tabellone(
                     o, apriFermata, apriCerca = { cercando = true }, apriOrario = apriOrario, apriTragitto = apriTragitto, apriScendi = apriScendi,
                     apriStato = apriStato, apriMese = apriMese, apriRichiesta = apriRichiesta,
-                    apriViaggio = apriViaggio, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo,
+                    apriViaggio = apriViaggio, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo, apriAcqua = apriAcqua, apriZtl = apriZtl,
                 )
             }
         }
@@ -328,6 +330,8 @@ private fun Tabellone(
     apriMappa: () -> Unit,
     apriIncontro: () -> Unit,
     apriVolo: () -> Unit,
+    apriAcqua: () -> Unit,
+    apriZtl: () -> Unit,
 ) {
     val context = LocalContext.current
     val avvisoInCorso by Avvisatore.stato.collectAsStateWithLifecycle()
@@ -467,7 +471,7 @@ private fun Tabellone(
         item(key = "pulsanti") {
             PulsantiHome(
                 statoFerro, conBiglietto = biglietto?.valido(adessoMs) == true || abbonamento?.valido(adessoMs) == true, conMese = contaMese, conMappa = mappaDalVivo,
-                apriStato = apriStato, apriMese = apriMese, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo,
+                apriStato = apriStato, apriMese = apriMese, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo, apriAcqua = apriAcqua, apriZtl = apriZtl,
             )
         }
         avvisoInCorso?.let { s ->

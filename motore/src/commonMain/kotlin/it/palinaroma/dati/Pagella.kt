@@ -174,7 +174,7 @@ fun pagellaLinea(pagella: DatiPagella?, fasce: DatiAffidabilita?, lineaId: Strin
         }
         val g = giorni(colonne)
         return PagellaLinea(
-            tx("Pagella del {0}", nome), g, g.all { it.posti == 0 },
+            tx("Pagella · {0}", nome), g, g.all { it.posti == 0 },
             txn("ultima settimana, dal tempo reale di Roma Mobilità", "ultime {0} settimane, dal tempo reale di Roma Mobilità", pagella.settimane),
         )
     }
@@ -188,7 +188,7 @@ fun pagellaLinea(pagella: DatiPagella?, fasce: DatiAffidabilita?, lineaId: Strin
         }.sortedBy { ordine(if (it.first.ora == 1) 25 else it.first.ora) }
     }
     val g = giorni(colonne)
-    return if (g.isEmpty()) null else PagellaLinea(tx("Pagella del {0}", nome), g, true, fonteAffidabilita(fasce))
+    return if (g.isEmpty()) null else PagellaLinea(tx("Pagella · {0}", nome), g, true, fonteAffidabilita(fasce))
 }
 
 object Pagella {

@@ -130,3 +130,11 @@ class SpedizionePolso {
         return aggiorna(s, emptyList(), adessoMs)
     }
 }
+
+/** Un viaggio finto, per le prove sugli orologi simulati: a bordo della Metro A, o (con [sveglia]) quando c'e' da svegliarsi. */
+fun viaggioPolsoDiEsempio(adessoMs: Long, sveglia: Boolean): ViaggioPolso = ViaggioPolso(
+    titolo = tx("Verso {0}", "Casa"), passo = if (sveglia) tx("Scendi alla prossima") else tx("Scendi a {0}", "Cipro"), testo = "Cipro · " + tx("alle {0}", oraARoma(adessoMs + 5 * 60_000 + 20_000)),
+    dettaglio = tx("arrivi {0}", oraARoma(adessoMs + 14 * 60_000)) + " · " + tx("tempo reale"), linea = "Metro A", colore = 0xFFF26A21, fase = if (sveglia) "scendi" else "bordo", contoMs = adessoMs + 5 * 60_000 + 20_000,
+    poi = listOf(oraARoma(adessoMs + 9 * 60_000) + " 490 " + tx("verso {0}", "Cornelia"), tx("A piedi fino a {0}", "Casa")), mostraUscito = false, mostraSuccessivo = true, testoSuccessivo = TestiViaggio.PERSO,
+    evento = if (sveglia) "sveglia-prova@$adessoMs" else "", eventoTitolo = if (sveglia) tx("Svegliati: scendi a {0}", "Cipro") else "", eventoTesto = "", eventoMs = if (sveglia) adessoMs else 0, inviatoMs = adessoMs,
+)

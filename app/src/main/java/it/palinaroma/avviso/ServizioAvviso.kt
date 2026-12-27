@@ -18,6 +18,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import it.palinaroma.MainActivity
 import it.palinaroma.R
+import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.tx
 import it.palinaroma.ponte.AvvisoOra
 import it.palinaroma.ponte.DURATA_MASSIMA_VIAGGIO_MS
@@ -191,6 +192,8 @@ object NotificheAvviso {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setAutoCancel(true)
             .setTimeoutAfter(10 * 60_000L)
+            // con Palina al polso vibra l'orologio, col suo testo
+            .setLocalOnly(InviaPolso.collegato)
             .setContentIntent(apri(context, scendi, viaggio))
             .build()
 
@@ -217,6 +220,8 @@ class ServizioAvviso : Service() {
         when (intent?.action) {
             FERMA -> {
                 Avvisatore.smettiQui(app)
+                Suoneria.ferma(app)
+                InviaPolso.aggiorna(app, null, emptyList())
                 chiudi()
                 return START_NOT_STICKY
             }
@@ -229,6 +234,7 @@ class ServizioAvviso : Service() {
             return START_NOT_STICKY
         }
         ultimaNotifica = null
+        InviaPolso.prepara(app)
         ServiceCompat.startForeground(
             this, NotificheAvviso.ID, NotificheAvviso.inCorso(this, s),
             ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
@@ -253,6 +259,7 @@ class ServizioAvviso : Service() {
             runCatching { if (sveglio?.isHeld == true) sveglio.release() }
         }
         Avvisatore.pubblica(app, null)
+        InviaPolso.aggiorna(app, null, emptyList())
         chiudi()
     }
 
@@ -270,9 +277,15 @@ class ServizioAvviso : Service() {
                     motore.stato()
                 }
                 ) ?: break
-            for (a in motore.avvisiDaMostrare()) NotificheAvviso.mostra(app, a, scendi = a.id == "scendi", viaggio = s.viaggio != null)
+            motore.impostaSveglia(Archivio.svegliami.value)
+            val avvisi = motore.avvisiDaMostrare()
+            val sveglia = motore.svegliaAdesso()
+            for (a in avvisi) NotificheAvviso.mostra(app, a, scendi = a.id == "scendi", viaggio = s.viaggio != null)
+            sveglia?.let { Suoneria.suona(app, it) }
             val dopo = motore.stato() ?: break
             Avvisatore.pubblica(app, dopo)
+            // la sveglia per ultima: e' quella che al polso vibra finche' non la si ferma
+            InviaPolso.aggiorna(app, dopo, avvisi + listOfNotNull(sveglia))
             // si ripubblica solo quando cambia quello che si vede (il conto alla rovescia va da solo)
             val visibile = dopo.titoloScheda + dopo.testoScheda + dopo.dettaglio + dopo.fase + (System.currentTimeMillis() / 60_000)
             if (visibile != ultimaNotifica) {
@@ -280,7 +293,7 @@ class ServizioAvviso : Service() {
                 runCatching { gestore.notify(NotificheAvviso.ID, NotificheAvviso.inCorso(app, dopo)) }
             }
             // fino al prossimo avviso, ma al massimo 15 secondi
-            val prossimo = (listOf(dopo.avvisoAlleMs, dopo.discesaAlleMs) + dopo.futuri.map { it.alleMs }).filter { it > System.currentTimeMillis() }.minOrNull()
+            val prossimo = (listOf(dopo.avvisoAlleMs, dopo.discesaAlleMs) + dopo.futuri.map { it.alleMs } + listOfNotNull(dopo.sveglia?.alleMs)).filter { it > System.currentTimeMillis() }.minOrNull()
             val attesa = prossimo?.let { (it - System.currentTimeMillis()).coerceIn(1_000, 15_000) } ?: 15_000
             if (s.fase != dopo.fase) continue
             delay(attesa)

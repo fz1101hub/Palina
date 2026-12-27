@@ -50,7 +50,9 @@ import it.palinaroma.ui.SceltaLuogoSchermo
 import it.palinaroma.ui.StatoTragitto
 import it.palinaroma.ui.TemaPalina
 import it.palinaroma.ui.TragittoSchermo
+import it.palinaroma.ui.AcquaEBagniSchermo
 import it.palinaroma.ui.AutoMetroSchermo
+import it.palinaroma.ui.ZtlSchermo
 import it.palinaroma.ui.HomeSempliceSchermo
 import it.palinaroma.ui.IncontroSchermo
 import it.palinaroma.ui.MappaDalVivoSchermo
@@ -231,6 +233,11 @@ private fun Navigazione() {
                 leggiVai(cosa)?.let { v -> StatoTragitto.vai(v) }
                 apriTragitto()
             }
+            // dalla notifica del blocco del traffico, o da una scorciatoia
+            cosa == "ztl" || cosa == "acqua" -> {
+                tornaAllaHome()
+                vai(cosa)
+            }
             cosa == "stato" -> {
                 tornaAllaHome()
                 vai("stato")
@@ -342,6 +349,8 @@ private fun Navigazione() {
                     SceltaVolo.apri()
                     vai("volo")
                 },
+                apriAcqua = { vai("acqua") },
+                apriZtl = { vai("ztl") },
             )
         }
         composable(
@@ -360,6 +369,7 @@ private fun Navigazione() {
                             "&corsa=" + Uri.encode(corsa) + "&fermata=" + Uri.encode(fermata),
                     )
                 },
+                apriAcqua = { f -> vai("acqua?da=${f.lat},${f.lon}&nome=" + Uri.encode(f.nome)) },
                 comeArrivare = { fermata ->
                     StatoTragitto.verso(fermata.comeLuogo())
                     apriTragitto()
@@ -446,6 +456,19 @@ private fun Navigazione() {
         }
         composable("volo") {
             VoloSchermo(indietro = indietro, scegliLuogo = { campo -> vai("luogo/$campo") }, apriTragitto = apriTragitto)
+        }
+        composable(
+            "acqua?da={da}&nome={nome}",
+            arguments = listOf(
+                navArgument("da") { type = NavType.StringType; nullable = true; defaultValue = null },
+                navArgument("nome") { type = NavType.StringType; nullable = true; defaultValue = null },
+            ),
+        ) { voce ->
+            val da = voce.arguments?.getString("da")?.split(',')?.mapNotNull { it.toDoubleOrNull() }?.takeIf { it.size == 2 }?.let { Punto(it[0], it[1]) }
+            AcquaEBagniSchermo(da, voce.arguments?.getString("nome"), indietro = indietro)
+        }
+        composable("ztl") {
+            ZtlSchermo(indietro = indietro)
         }
         composable("auto") {
             AutoMetroSchermo(indietro = indietro, apriTragitto = apriTragitto)

@@ -176,6 +176,9 @@ object ArchivioOrologio {
         manda(context, Ponte.RICHIESTA_PARTENZE, richiesta.testoJson().toByteArray(Charsets.UTF_8))
 
     /** Un messaggio ai telefoni con Palina (o, se non si trovano, a quelli collegati). */
+    /** Un messaggio breve al telefono (i pulsanti del viaggio). */
+    suspend fun mandaAlTelefono(context: Context, percorso: String, testo: String): Boolean = manda(context, percorso, testo.toByteArray(Charsets.UTF_8))
+
     private suspend fun manda(context: Context, percorso: String, dati: ByteArray): Boolean =
         try {
             withTimeout(15_000) {
@@ -239,6 +242,7 @@ class Ricevitore : WearableListenerService() {
                 Ponte.TABELLONE -> ArchivioOrologio.salva(applicationContext, json)
                 Ponte.CORSA -> ArchivioOrologio.salvaCorsa(json)
                 Ponte.PARTENZE -> ArchivioOrologio.salvaPartenze(json)
+                Ponte.VIAGGIO -> ViaggioAlPolso.salva(applicationContext, json)
             }
         }
     }

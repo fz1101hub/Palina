@@ -16,6 +16,8 @@ import androidx.test.uiautomator.Until
 import androidx.test.uiautomator.BySelector
 import it.palinaroma.ponte.CodificaCorsa
 import it.palinaroma.ponte.CodificaOrologio
+import it.palinaroma.ponte.CodificaPolso
+import it.palinaroma.ponte.viaggioPolsoDiEsempio
 import it.palinaroma.ponte.corsaDiEsempio
 import it.palinaroma.ponte.riga
 import it.palinaroma.ponte.tabelloneDiEsempio
@@ -261,6 +263,31 @@ class ProvaOrologio {
             orologio.pressHome()
             Thread.sleep(1_000)
         }
+    }
+
+    /** Il viaggio guidato dal telefono: il passo al polso, poi la sveglia che si ferma da qui, poi la fine. */
+    @Test
+    fun a6_viaggioAlPolso() {
+        orologio.executeShellCommand("pm grant ${contesto.packageName} android.permission.POST_NOTIFICATIONS")
+        orologio.wakeUp()
+        ViaggioAlPolso.salva(contesto, CodificaPolso.scrivi(viaggioPolsoDiEsempio(System.currentTimeMillis(), false)))
+        contesto.startActivity(
+            Intent(contesto, Principale::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK).putExtra(ViaggioAlPolso.VIAGGIO, true),
+        )
+        assertTrue("compare il passo", orologio.wait(Until.hasObject(By.textContains("Scendi a Cipro")), 20_000) == true)
+        Thread.sleep(1_500)
+        schermata("15-viaggio")
+        val gestore = contesto.getSystemService(NotificationManager::class.java)
+        assertTrue("la notifica del viaggio", gestore.activeNotifications.any { it.id == 9 })
+        ViaggioAlPolso.salva(contesto, CodificaPolso.scrivi(viaggioPolsoDiEsempio(System.currentTimeMillis(), true)))
+        assertTrue("compare la sveglia", orologio.wait(Until.hasObject(By.text("Sono sveglio")), 10_000) == true)
+        Thread.sleep(1_500)
+        schermata("16-viaggio-sveglia")
+        orologio.findObject(By.text("Sono sveglio")).click()
+        assertTrue("la sveglia si ferma", orologio.wait(Until.gone(By.text("Sono sveglio")), 10_000) == true)
+        ViaggioAlPolso.salva(contesto, "")
+        assertTrue("il viaggio e' finito", orologio.wait(Until.hasObject(By.textContains("Nessun viaggio")), 10_000) == true)
+        assertTrue("via la notifica", gestore.activeNotifications.none { it.id == 9 })
     }
 
     private fun schermata(nome: String) {

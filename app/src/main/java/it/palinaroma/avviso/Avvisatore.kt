@@ -41,6 +41,7 @@ object Avvisatore {
         val orario = Archivio.orario.value ?: return null
         if (orarioDelMotore !== orario || motore == null) {
             val nuovo = MotoreSegui(orario)
+            nuovo.impostaSveglia(Archivio.svegliami.value)
             val prima = motore?.testoAttuale()
             motore = nuovo
             orarioDelMotore = orario
@@ -129,6 +130,13 @@ object Avvisatore {
     fun scegliDiscesa(context: Context, fermataId: String) {
         val app = context.applicationContext
         ambito.launch { runCatching { scendiA(app, fermataId) }.onFailure { Log.w("Avvisatore", "discesa", it) } }
+    }
+
+    /** "Svegliami alla fermata" acceso, spento o spostato: vale subito, anche a viaggio cominciato. */
+    fun svegliaCambiata(context: Context) {
+        val m = motore ?: return
+        m.impostaSveglia(Archivio.svegliami.value)
+        if (_stato.value != null) pubblica(context, m.stato())
     }
 
     fun smetti(context: Context) {

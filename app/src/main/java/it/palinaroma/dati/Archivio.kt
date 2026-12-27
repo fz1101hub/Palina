@@ -148,6 +148,18 @@ object Archivio {
     private val _mappaDalVivo = MutableStateFlow(true)
     val mappaDalVivo: StateFlow<Boolean> = _mappaDalVivo.asStateFlow()
 
+    /** "Svegliami alla fermata": quanto prima ("prima", "due", "cinque"), vuoto se e' spenta. */
+    private val _svegliami = MutableStateFlow("")
+    val svegliami: StateFlow<String> = _svegliami.asStateFlow()
+
+    /** Il buongiorno: acceso finche' non lo si spegne. */
+    private val _buongiorno = MutableStateFlow(SceltaBuongiorno())
+    val buongiorno: StateFlow<SceltaBuongiorno> = _buongiorno.asStateFlow()
+
+    /** L'avviso la sera prima di un blocco del traffico. */
+    private val _avvisoBlocco = MutableStateFlow(false)
+    val avvisoBlocco: StateFlow<Boolean> = _avvisoBlocco.asStateFlow()
+
     /** La modalita' semplice al posto della Home. */
     private val _semplice = MutableStateFlow(false)
     val semplice: StateFlow<Boolean> = _semplice.asStateFlow()
@@ -178,6 +190,9 @@ object Archivio {
 
     /** Chi deve rimettere le sveglie (ultimo mezzo, biglietto, appuntamenti) quando cambia una scelta. */
     var quandoCambianoSveglie: ((Context) -> Unit)? = null
+
+    /** "Svegliami alla fermata" cambiata. */
+    var quandoCambiaSveglia: ((Context) -> Unit)? = null
 
     /** Chi deve sapere che preferiti, linee fissate o tragitti sono cambiati (widget e scorciatoie). */
     var quandoCambia: ((Context) -> Unit)? = null
@@ -234,6 +249,9 @@ object Archivio {
         _abbonamento.value = CodificaAbbonamento.leggi(impostazioni.getString("abbonamento", null))
         _mappaDalVivo.value = impostazioni.getBoolean("mappa_dal_vivo", true)
         _semplice.value = impostazioni.getBoolean("semplice", false)
+        _svegliami.value = impostazioni.getString("svegliami", null).orEmpty()
+        _buongiorno.value = CodificaBuongiorno.leggi(memoriaQui.getString("buongiorno", null))
+        _avvisoBlocco.value = memoriaQui.getBoolean("avviso_blocco", false)
         _volo.value = CodificaVolo.leggi(memoriaQui.getString("volo", null))
         _partenzaVolo.value = CodificaAppuntamenti.leggi(memoriaQui.getString("partenza_volo", null)).firstOrNull()
         _conPioggia.value = impostazioni.getBoolean("tragitti_pioggia", true)
@@ -586,6 +604,33 @@ object Archivio {
     fun impostaMappaDalVivo(si: Boolean) {
         _mappaDalVivo.value = si
         impostazioni.edit().putBoolean("mappa_dal_vivo", si).apply()
+    }
+
+    fun impostaSvegliami(codice: String) {
+        _svegliami.value = codice
+        impostazioni.edit().putString("svegliami", codice).apply()
+        quandoCambiaSveglia?.invoke(app)
+    }
+
+    /** Il buongiorno arriva da questo telefono: la scelta resta qui, non passa sugli altri. */
+    fun impostaBuongiorno(scelta: SceltaBuongiorno) {
+        _buongiorno.value = scelta
+        // da adesso: spostando l'ora indietro non arriva subito quello di stamattina
+        memoriaQui.edit().putString("buongiorno", CodificaBuongiorno.scrivi(scelta)).putLong("buongiorno_dal", System.currentTimeMillis()).apply()
+        quandoCambianoSveglie?.invoke(app)
+    }
+
+    /** Da quando vale il buongiorno: appena installata, l'app non manda quello di un'ora fa. */
+    fun buongiornoDal(): Long {
+        val dal = memoriaQui.getLong("buongiorno_dal", 0L)
+        if (dal > 0) return dal
+        return System.currentTimeMillis().also { memoriaQui.edit().putLong("buongiorno_dal", it).apply() }
+    }
+
+    fun impostaAvvisoBlocco(si: Boolean) {
+        _avvisoBlocco.value = si
+        memoriaQui.edit().putBoolean("avviso_blocco", si).apply()
+        quandoCambianoSveglie?.invoke(app)
     }
 
     fun impostaSemplice(si: Boolean) {

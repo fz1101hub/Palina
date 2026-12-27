@@ -7,6 +7,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.job.JobInfo
 import android.app.job.JobScheduler
+import android.os.Build
 import android.content.ComponentName
 import android.content.ContentUris
 import android.content.Context
@@ -21,6 +22,12 @@ import it.palinaroma.MainActivity
 import it.palinaroma.R
 import it.palinaroma.dati.Appuntamento
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.Buongiorno
+import it.palinaroma.dati.NotificaBuongiorno
+import it.palinaroma.dati.TestiBuongiorno
+import it.palinaroma.dati.Ztl
+import it.palinaroma.dati.avvisiBlocco
+import it.palinaroma.dati.prossimiBuongiorno
 import it.palinaroma.dati.ID_BIGLIETTO
 import it.palinaroma.dati.ID_ULTIMO_MEZZO
 import it.palinaroma.dati.ORE_CALENDARIO
@@ -61,6 +68,10 @@ object Sveglie {
     const val CANALE = "sveglie"
     private const val LAVORO = 4714
     private const val LAVORO_SUBITO = 4715
+    private const val LAVORO_BUONGIORNO = 4716
+    private const val ID_BUONGIORNO = "buongiorno"
+    private const val ID_BLOCCO = "blocco"
+    const val SPEGNI_BUONGIORNO = "it.palinaroma.sveglie.SPEGNI_BUONGIORNO"
 
     /** Se un giro si interrompe (il sistema chiude Palina a meta') si riprova: la catena non si spezza. */
     private const val RISERVA_MS = 10 * 60_000L
@@ -94,10 +105,10 @@ object Sveglie {
 
     /** Dice quello che e' ora di dire e mette la prossima sveglia. */
     suspend fun giro(context: Context) = unaAllaVolta.withLock {
-        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null || Archivio.abbonamento.value != null
+        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null || Archivio.abbonamento.value != null || Archivio.buongiorno.value.attivo || Archivio.avvisoBlocco.value
         if (serve) programma(context, System.currentTimeMillis() + RISERVA_MS)
         // il biglietto e gli appuntamenti sono gia' pronti; l'ultimo mezzo aspetta l'orario
-        val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context))
+        val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context), buongiorno(context), blocco(context))
         if (Archivio.ultimoMezzo.value.pronto) withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
         programma(context, (subito + listOfNotNull(ultimoMezzo(context))).minOrNull())
     }
@@ -227,6 +238,90 @@ object Sveglie {
         return avvisi.map { it.quando }.filter { it > adesso + margine(context) }.minOrNull()?.let { svegliaPer(context, it, adesso) }
     }
 
+    // --- il buongiorno
+
+    /** Un telefono spento all'ora scelta lo dice alla riaccensione, ma non a mattina finita. */
+    private const val BUONGIORNO_ENTRO_MS = 90 * 60_000L
+
+    /** Quello di stamattina non ancora detto (l'ora scelta), o null. */
+    private fun buongiornoDaDire(context: Context, adesso: Long): Long? {
+        val s = Archivio.buongiorno.value
+        val alle = prossimiBuongiorno(s, adesso - BUONGIORNO_ENTRO_MS).firstOrNull() ?: return null
+        if (alle > adesso + margine(context) || alle < Archivio.buongiornoDal()) return null
+        return alle.takeIf { !giaDetta(context, ID_BUONGIORNO, alle.toString()) && puoDire(context) }
+    }
+
+    /** All'ora scelta parte un lavoro con la rete (i tempi, il meteo, gli avvisi); qui solo la sveglia dopo. */
+    private fun buongiorno(context: Context): Long? {
+        val s = Archivio.buongiorno.value
+        val adesso = System.currentTimeMillis()
+        if (!s.attivo) {
+            if (memoria(context).contains("detta_$ID_BUONGIORNO")) nonServePiu(context, ID_BUONGIORNO)
+            return null
+        }
+        // la prima volta si segna da quando vale
+        Archivio.buongiornoDal()
+        if (buongiornoDaDire(context, adesso) != null) scattaBuongiorno(context)
+        return prossimiBuongiorno(s, adesso + margine(context)).firstOrNull()?.let { svegliaPer(context, it, adesso) }
+    }
+
+    private fun scattaBuongiorno(context: Context) {
+        val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
+        if (pianificatore.getPendingJob(LAVORO_BUONGIORNO) != null) return
+        fun lavoro() = JobInfo.Builder(LAVORO_BUONGIORNO, ComponentName(context, LavoroSfondo::class.java))
+            .setExtras(PersistableBundle().apply { putString("cosa", "buongiorno") })
+        val urgente = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            runCatching { pianificatore.schedule(lavoro().setExpedited(true).build()) }.getOrDefault(JobScheduler.RESULT_FAILURE) == JobScheduler.RESULT_SUCCESS
+        if (!urgente) runCatching { pianificatore.schedule(lavoro().setOverrideDeadline(0).build()) }
+    }
+
+    /** Prepara e mostra il buongiorno di adesso (il lavoro di [scattaBuongiorno]). */
+    suspend fun diBuongiorno(context: Context) {
+        withTimeoutOrNull(30_000) { Archivio.pronto.first { it } }
+        val alle = buongiornoDaDire(context, System.currentTimeMillis()) ?: return
+        val n = preparaBuongiorno(alle)
+        // spento mentre si preparava
+        if (!Archivio.buongiorno.value.attivo) return
+        segnaDetta(context, ID_BUONGIORNO, alle.toString())
+        if (n != null) mostra(context, ID_BUONGIORNO, n.titolo, n.testo, n.apri, 6 * 3600_000L, spegniBuongiorno = true)
+    }
+
+    /** Il buongiorno delle [alle], con quello che si sa adesso (anche per "Prova adesso"). */
+    suspend fun preparaBuongiorno(alle: Long): NotificaBuongiorno? = withContext(Dispatchers.IO) {
+        runCatching {
+            withTimeoutOrNull(45_000) {
+                Buongiorno.notifica(Archivio.buongiorno.value, Archivio.salvati.value, Archivio.orario.value, Archivio.posizioneRicordata(24 * 3600_000L), maxOf(alle, System.currentTimeMillis()))
+            }
+        }.getOrNull()
+    }
+
+    fun mostraBuongiorno(context: Context, n: NotificaBuongiorno) = mostra(context, ID_BUONGIORNO, n.titolo, n.testo, n.apri, 6 * 3600_000L, spegniBuongiorno = true)
+
+    /** "Non mandarmelo piu'", dalla notifica. */
+    fun spegniBuongiorno(context: Context) {
+        Archivio.impostaBuongiorno(Archivio.buongiorno.value.copy(attivo = false))
+        nonServePiu(context, ID_BUONGIORNO)
+    }
+
+    /** La sera prima di una domenica ecologica; le date si rileggono al piu' una volta al giorno. */
+    private suspend fun blocco(context: Context): Long? {
+        if (!Archivio.avvisoBlocco.value) {
+            if (memoria(context).contains("detta_$ID_BLOCCO")) nonServePiu(context, ID_BLOCCO)
+            return null
+        }
+        val adesso = System.currentTimeMillis()
+        // tre ore di tolleranza: la sera fino alle 22
+        val avvisi = withTimeoutOrNull(6_000) { withContext(Dispatchers.IO) { avvisiBlocco(Ztl.situazione(adesso).blocchi, adesso - 3 * 3600_000L) } } ?: return adesso + 3600_000L
+        for (a in avvisi) {
+            if (adesso < a.alleMs - margine(context) || giaDetta(context, ID_BLOCCO, a.giorno) || !puoDire(context)) continue
+            segnaDetta(context, ID_BLOCCO, a.giorno)
+            mostra(context, ID_BLOCCO, a.titolo, a.testo, "ztl", 12 * 3600_000L)
+        }
+        // gli orari di quel giorno li dice l'ordinanza, di solito uscita la settimana stessa
+        val prossimo = avvisi.map { it.alleMs }.filter { it > adesso + margine(context) }.minOrNull()
+        return minOf(prossimo?.let { svegliaPer(context, it, adesso) } ?: Long.MAX_VALUE, adesso + 24 * 3600_000L)
+    }
+
     private val unVolo = Mutex()
     private var ultimoVolo = 0L
 
@@ -346,7 +441,7 @@ object Sveglie {
         runCatching { NotificationManagerCompat.from(context).cancel("sveglie", cosa.hashCode()) }
     }
 
-    private fun mostra(context: Context, cosa: String, titolo: String, testo: String, apri: String, durataMs: Long) {
+    private fun mostra(context: Context, cosa: String, titolo: String, testo: String, apri: String, durataMs: Long, spegniBuongiorno: Boolean = false) {
         val tocco = PendingIntent.getActivity(
             context, cosa.hashCode(),
             Intent(context, MainActivity::class.java)
@@ -365,6 +460,13 @@ object Sveglie {
             // passata l'ora non serve piu'
             .setTimeoutAfter(durataMs.coerceAtLeast(60_000L))
             .setContentIntent(tocco)
+        if (spegniBuongiorno) {
+            val spegni = PendingIntent.getBroadcast(
+                context, 7, Intent(context, RicevitoreSfondo::class.java).setAction(SPEGNI_BUONGIORNO),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+            b.addAction(NotificationCompat.Action.Builder(null, TestiBuongiorno.SPEGNI, spegni).build())
+        }
         runCatching { NotificationManagerCompat.from(context).notify("sveglie", cosa.hashCode(), b.build()) }
     }
 }

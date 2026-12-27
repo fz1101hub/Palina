@@ -6,6 +6,10 @@ import android.provider.CalendarContract
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import it.palinaroma.avviso.Avvisatore
+import it.palinaroma.avviso.Suoneria
+import it.palinaroma.dati.Pagella
+import it.palinaroma.dati.SceltaBuongiorno
+import it.palinaroma.dati.Ztl
 import it.palinaroma.dati.Abbonamento
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.conScadenza
@@ -1102,6 +1106,109 @@ class ProvaSchermate {
                 Archivio.impostaUltimoMezzo(SceltaUltimoMezzo())
             }
         }
+    }
+
+    @Test
+    fun d2_acquaEBagni() {
+        pulsanteHome("acqua")
+        aspetta(By.res("mappa-punti"), 15_000, "la mappa dei nasoni")
+        aspetta(By.res("punto"), 20_000, "il nasone piu' vicino")
+        attendi(6_000)
+        schermata("80-acqua")
+        tocca(By.res("scelta-bagni"))
+        attendi(1_000)
+        aspettaUnoDi(10_000, "i bagni vicini", By.res("punto"), By.textContains("Niente entro"))
+        attendi(1_500)
+        schermata("81-bagni")
+        tornaA(By.res("cerca"), "la Home")
+    }
+
+    @Test
+    fun d3_ztl() {
+        strumenti.runOnMainSync { Ztl.prova(1, System.currentTimeMillis()) }
+        try {
+            pulsanteHome("ztl")
+            aspetta(By.res("schermo-ztl"), 15_000, "la schermata delle ZTL")
+            aspetta(By.textContains("domenica ecologica"), 20_000, "il blocco di domani")
+            attendi(6_000)
+            schermata("82-ztl")
+            scorriFinoA(By.res("ztl-testaccio"))
+            attendi(800)
+            schermata("83-ztl-elenco")
+            scorriFinoA(By.res("avviso-blocco"))
+            attendi(800)
+            schermata("84-ztl-fascia-verde")
+        } finally {
+            strumenti.runOnMainSync { Ztl.prova(null, 0L) }
+        }
+        tornaA(By.res("cerca"), "la Home")
+    }
+
+    @Test
+    fun d4_pagellaDellaLinea() {
+        Pagella.prova(true)
+        try {
+            strumenti.runOnMainSync { Richieste.vai("linea:64") }
+            aspettaUnoDi(20_000, "la linea 64", By.res("affidabilita"), By.res("pagella"), By.scrollable(true))
+            attendi(2_000)
+            scorriFinoA(By.res("pagella"))
+            tocca(By.res("pagella"))
+            aspetta(By.res("voti"), 15_000, "i voti della linea")
+            attendi(800)
+            scorriFinoA(By.res("ora-scelta"))
+            attendi(500)
+            schermata("85-pagella")
+        } finally {
+            Pagella.prova(false)
+        }
+        tornaA(By.res("cerca"), "la Home")
+    }
+
+    @Test
+    fun d5_buongiornoESveglia() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        val prima = Archivio.salvati.value
+        strumenti.runOnMainSync {
+            Archivio.salvaTragitto(Luogo("Casa", "", 41.9075, 12.4470, TipoLuogo.LUOGO), Luogo("Lavoro", "", 41.8902, 12.4922, TipoLuogo.LUOGO), "Lavoro")
+        }
+        try {
+            tocca(By.desc("Impostazioni"))
+            scorriFinoA(By.res("prova-buongiorno"))
+            attendi(500)
+            schermata("86-buongiorno")
+            tocca(By.res("prova-buongiorno"))
+            aspetta(By.res("buongiorno-di-prova"), 90_000, "il buongiorno di prova")
+            attendi(800)
+            scorriFinoA(By.res("buongiorno-di-prova"))
+            schermata("87-buongiorno-pronto")
+            // spento: le scelte spariscono
+            scorriFinoA(By.res("buongiorno"))
+            tocca(By.res("buongiorno"))
+            attendi(800)
+            assertTrue("il buongiorno si spegne", !Archivio.buongiorno.value.attivo && telefono.findObject(By.res("scelte-buongiorno")) == null)
+            // la sveglia: si accende, si prova, si ferma
+            scorriFinoA(By.res("svegliami"))
+            tocca(By.res("svegliami"))
+            scorriFinoA(By.res("prova-sveglia"))
+            attendi(500)
+            schermata("88-svegliami")
+            tocca(By.res("prova-sveglia"))
+            aspetta(By.res("sono-sveglio"), 15_000, "la sveglia a schermo intero")
+            attendi(1_000)
+            schermata("89-sveglia")
+            assertTrue("suona", Suoneria.suona.value != null)
+            tocca(By.res("sono-sveglio"))
+            aspetta(By.res("prova-sveglia"), 15_000, "le impostazioni")
+            assertTrue("non suona piu'", Suoneria.suona.value == null)
+        } finally {
+            strumenti.runOnMainSync {
+                Suoneria.ferma(strumenti.targetContext)
+                Archivio.impostaSvegliami("")
+                Archivio.impostaBuongiorno(SceltaBuongiorno())
+                Archivio.salvati.value.filter { t -> prima.none { it.id == t.id } }.forEach { Archivio.rimuoviTragitto(it.id) }
+            }
+        }
+        tornaA(By.res("cerca"), "la Home")
     }
 
     @Test

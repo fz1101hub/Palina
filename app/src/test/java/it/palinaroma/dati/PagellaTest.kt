@@ -23,7 +23,7 @@ class PagellaTest {
     @Test
     fun oraPerOra() {
         val p = pagellaLinea(dati(), null, "64", "64", adesso)!!
-        assertEquals("Pagella del 64", p.titolo)
+        assertEquals("Pagella · 64", p.titolo)
         assertEquals(listOf("F", "S"), p.giorni.map { it.codice })
         val f = p.giorni[0]
         assertTrue(f.oggi)

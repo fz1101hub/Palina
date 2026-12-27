@@ -70,8 +70,11 @@ object PuntiUtili {
         if (lat.isNaN() || lon.isNaN()) return emptyList()
         return di(cosa).map { it to metriVicini(lat, lon, it.lat, it.lon) }.filter { it.second <= raggio }
             // un bagno solo per clienti vale meno di uno aperto a tutti poco piu' in la'
-            .sortedBy { it.second + if (it.first.clienti) 250 else 0 }.take(quanti).map { (p, m) -> voce(p, m) }
+            .sortedBy { it.second + if (it.first.clienti) 250 else 0 }.take(quanti).map { (p, m) -> voceDelPunto(p, m) }
     }
+
+    /** Il punto [p] toccato sulla mappa, con la distanza da [lat], [lon]. */
+    fun voce(p: PuntoUtile, lat: Double, lon: Double): VocePunto = voceDelPunto(p, metriVicini(lat, lon, p.lat, p.lon))
 
     /** Quelli nel riquadro della mappa, al massimo [quanti] (i piu' vicini al centro). */
     fun visibili(cosa: String, latSu: Double, lonSinistra: Double, latGiu: Double, lonDestra: Double, quanti: Int = 150): List<PuntoUtile> {
@@ -96,7 +99,7 @@ fun titoloPunto(tipo: String): String = when (tipo) {
     else -> tx("Fontanella")
 }
 
-private fun voce(p: PuntoUtile, metri: Double): VocePunto {
+private fun voceDelPunto(p: PuntoUtile, metri: Double): VocePunto {
     val titolo = titoloPunto(p.tipo)
     val distanza = tx("{0} · {1} min a piedi", testoMetri(metri), minutiAPiedi(metri))
     val note = listOfNotNull(
