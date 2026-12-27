@@ -1,0 +1,35 @@
+name: Dati fissi
+
+# I confini delle ZTL, i nasoni e i bagni pubblici che stanno dentro l'app: si
+# rifanno a mano prima di una versione nuova (o quando cambia lo script). I file
+# pronti finiscono sul ramo "dati-fissi", da copiare nel motore.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios]
+    paths:
+      - ".github/workflows/dati-fissi.yml"
+      - "strumenti/dati_fissi.py"
+
+permissions:
+  contents: write
+
+jobs:
+  dati:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: strumenti
+      - name: Prepara i file
+        run: python3 strumenti/dati_fissi.py /tmp/dati
+      - name: Mettili sul ramo dati-fissi
+        run: |
+          cd /tmp/dati
+          git init -q -b dati-fissi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Dati fissi"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dati-fissi
