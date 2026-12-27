@@ -8,7 +8,11 @@ Ne esce affidabilita.json: per ogni linea e fascia quante corse sono in orario
 (da 1 minuto in anticipo a 5 di ritardo), il ritardo medio e quante sono oltre
 i 5 minuti. L'app lo scarica e lo mostra sulla linea.
 
-Uso: affidabilita.py STATO.json.gz GTFS.zip USCITA.json [FEED.pb]
+Con le stesse letture si fa la pagella: ora per ora, quanto e' puntuale e quanto e'
+piena la linea (dalle posizioni dei mezzi, dove Roma Mobilita' dice se ci sono posti).
+Sta in 8 file (pagelle-0.json ... pagelle-7.json): l'app scarica solo quello della sua linea.
+
+Uso: affidabilita.py STATO.json.gz GTFS.zip USCITA.json [FEED.pb [MEZZI.pb]]
 """
 import csv
 import datetime as dt
@@ -25,6 +29,7 @@ from zoneinfo import ZoneInfo
 from google.transit import gtfs_realtime_pb2
 
 FEED = "https://romamobilita.it/sites/default/files/rome_rtgtfs_trip_updates_feed.pb"
+FEED_MEZZI = "https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb"
 AGENTE = "PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"
 ROMA = ZoneInfo("Europe/Rome")
 GIORNI_TENUTI = 28
@@ -226,6 +231,103 @@ def aggiungi(stato, adesso, campioni):
     return contate
 
 
+# --- la pagella, ora per ora
+
+# le settimane tenute (con quella in corso) e quante corse servono per dire qualcosa di un'ora
+SETTIMANE_TENUTE = 5
+MINIMO_ORA = 10
+QUANTI_FILE = 8
+
+
+def file_della_linea(linea):
+    """In quale file sta la linea: la somma dei codici dei caratteri (come nell'app)."""
+    return sum(ord(c) for c in linea) % QUANTI_FILE
+
+
+def quanto_pieni(feed):
+    """corsa -> 0 c'e' posto, 1 in piedi, 2 pieno, per i mezzi che lo dicono."""
+    pieni = {}
+    for e in feed.entity:
+        if not e.HasField("vehicle") or not e.vehicle.HasField("occupancy_status"):
+            continue
+        s = e.vehicle.occupancy_status
+        if e.vehicle.trip.trip_id and s in (0, 1, 2, 3, 4, 5, 6):
+            pieni[e.vehicle.trip.trip_id] = (e.vehicle.trip.route_id, 0 if s <= 2 else 1 if s == 3 else 2)
+    return pieni
+
+
+def aggiungi_ore(stato, adesso, campioni, pieni):
+    """
+    I conti per ora: [corse, secondi di ritardo, in orario, oltre 5 minuti, corse di cui si sa
+    quanto sono piene, in piedi, piene]. Una corsa conta una volta per ora: l'ultimo ritardo e
+    il momento piu' pieno. Si tengono per settimana (28 giorni di conti per ora sarebbero troppi).
+    """
+    quando = dt.datetime.fromtimestamp(adesso, ROMA)
+    giorno = (quando - dt.timedelta(hours=4)).date() if quando.hour < 4 else quando.date()
+    chiave = tipo_giorno(giorno) + "%02d" % quando.hour
+    lunedi = (giorno - dt.timedelta(days=giorno.weekday())).isoformat()
+    conti_ore = stato.setdefault("settimane", {}).setdefault(lunedi, {})
+    nome = giorno.isoformat() + "T%02d" % quando.hour
+    viste = stato.get("visteOra", {})
+    if viste.get("ora") != nome:
+        viste = {"ora": nome, "ritardi": {}, "pieni": {}}
+    stato["visteOra"] = viste
+
+    def conti(linea):
+        return conti_ore.setdefault(linea, {}).setdefault(chiave, [0] * 7)
+
+    for linea, ritardo, corsa in campioni:
+        c = conti(linea)
+        prima = viste["ritardi"].get(corsa) if corsa else None
+        if prima is not None:
+            somma(c, prima, -1)
+        somma(c, ritardo, 1)
+        if corsa:
+            viste["ritardi"][corsa] = ritardo
+    linee = {corsa: linea for linea, _, corsa in campioni}
+    for corsa, (linea, quanto) in pieni.items():
+        linea = linea or linee.get(corsa)
+        if not linea:
+            continue
+        c = conti(linea)
+        prima = viste["pieni"].get(corsa)
+        if prima is not None and prima >= quanto:
+            continue
+        if prima is None:
+            c[4] += 1
+        elif prima > 0:
+            c[4 + prima] -= 1
+        if quanto > 0:
+            c[4 + quanto] += 1
+        viste["pieni"][corsa] = quanto
+    limite = (giorno - dt.timedelta(days=giorno.weekday() + 7 * (SETTIMANE_TENUTE - 1))).isoformat()
+    for vecchia in [g for g in stato["settimane"] if g < limite]:
+        del stato["settimane"][vecchia]
+
+
+def pagelle(stato, adesso):
+    """Gli 8 file: linea -> "F07" -> [corse, ritardo medio, % in orario, % oltre 5 minuti, corse con i posti, % in piedi, % piene]."""
+    totali = {}
+    for linee in stato.get("settimane", {}).values():
+        for linea, ore in linee.items():
+            for o, conti in ore.items():
+                t = totali.setdefault(linea, {}).setdefault(o, [0] * 7)
+                for i in range(7):
+                    t[i] += conti[i]
+    file = [{} for _ in range(QUANTI_FILE)]
+    for linea, ore in totali.items():
+        voci = {}
+        for o, (n, secondi, puntuali, oltre5, visti, piedi, piene) in sorted(ore.items()):
+            tempi = [n, round(secondi / n), round(100 * puntuali / n), round(100 * oltre5 / n)] if n >= MINIMO_ORA else [0, 0, 0, 0]
+            posti = [visti, round(100 * piedi / visti), round(100 * piene / visti)] if visti >= MINIMO_ORA else []
+            if tempi[0] or posti:
+                voci[o] = tempi + posti
+        if voci:
+            file[file_della_linea(linea)][linea] = voci
+    quante = len(stato.get("settimane", {}))
+    return [{"v": 1, "aggiornato": int(adesso * 1000), "settimane": quante, "linee": f} for f in file]
+
+
 def riassunto(stato, adesso):
     totali = {}
     for linee in stato.get("giorni", {}).values():
@@ -258,6 +360,13 @@ def main():
     feed = leggi_feed(origine)
     campioni = campiona(feed, gtfs if gtfs and gtfs != "-" else None, adesso)
     contate = aggiungi(stato, adesso, campioni)
+    # le posizioni servono solo a sapere quanto sono pieni: se mancano, i ritardi si contano lo stesso
+    try:
+        pieni = quanto_pieni(leggi_feed(sys.argv[5] if len(sys.argv) > 5 else FEED_MEZZI))
+    except Exception as e:  # noqa: BLE001
+        print("posizioni non lette:", type(e).__name__, e)
+        pieni = {}
+    aggiungi_ore(stato, adesso, campioni, pieni)
     # scritti a parte e poi sostituiti: un errore a meta' non lascia un file rovinato
     with gzip.open(percorso_stato + ".nuovo", "wt") as f:
         json.dump(stato, f, separators=(",", ":"))
@@ -266,6 +375,13 @@ def main():
     with open(uscita + ".nuovo", "w") as f:
         json.dump(r, f, separators=(",", ":"))
     os.replace(uscita + ".nuovo", uscita)
+    cartella = os.path.dirname(os.path.abspath(uscita))
+    for i, p in enumerate(pagelle(stato, adesso)):
+        percorso = os.path.join(cartella, "pagelle-%d.json" % i)
+        with open(percorso + ".nuovo", "w") as f:
+            json.dump(p, f, separators=(",", ":"))
+        os.replace(percorso + ".nuovo", percorso)
+    print("pagella: %d corse di cui si sa quanto sono piene" % len(pieni))
     print("affidabilita': %d campioni ora, %d corse nuove, %d linee con abbastanza corse, %d giorni" % (len(campioni), contate, len(r["linee"]), r["giorni"]))
 
 

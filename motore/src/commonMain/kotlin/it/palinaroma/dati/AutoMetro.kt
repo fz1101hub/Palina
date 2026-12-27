@@ -4,6 +4,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.isoDayNumber
 
 /*
@@ -77,6 +78,8 @@ data class EsitoAuto(
     val messaggio: String?,
     /** Senza auto si fa prima: [soloMezzi] va in cima. */
     val meglioSenza: Boolean = false,
+    /** La domenica ecologica di quel giorno, la ZTL dov'e' l'arrivo. */
+    val avvisi: List<String> = emptyList(),
 )
 
 object TestiAuto {
@@ -137,6 +140,7 @@ suspend fun autoPiuMetro(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boole
         val scelti = parcheggiDaProvare(qui, Punto(a.lat, a.lon), PARCHEGGI_DI_SCAMBIO, auto, fattore)
         if (scelti.isEmpty()) return EsitoAuto(emptyList(), null, tx("Non c'è un parcheggio di scambio comodo per questo viaggio."))
         coroutineScope {
+            val ztl = async { withTimeoutOrNull(8_000) { Ztl.situazione() } }
             val solo = async { migliore(cercaTragitti(da, a, istante, arrivaEntro, orario), quando, arrivaEntro) }
             val viaggi = scelti.map { (p, secondi) ->
                 async {
@@ -149,6 +153,12 @@ suspend fun autoPiuMetro(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boole
             }.awaitAll().filterNotNull()
             val ordinati = daProporre(viaggi, arrivaEntro)
             val coiMezzi = solo.await()
+            val traffico = ztl.await()
+            val arriva = ordinati.firstOrNull()?.arrivo ?: quando
+            val avvisi = if (traffico == null) emptyList() else listOfNotNull(
+                bloccoPerIlViaggio(traffico.blocchi, ordinati.firstOrNull()?.partenza ?: quando),
+                ztlAllArrivo(traffico.orari, a.lat, a.lon, arriva),
+            )
             val meglioSenza = coiMezzi != null && ordinati.isNotEmpty() && (if (arrivaEntro) coiMezzi.partenza >= ordinati.first().partenza else coiMezzi.arrivo <= ordinati.first().arrivo)
             EsitoAuto(
                 ordinati,
@@ -158,6 +168,7 @@ suspend fun autoPiuMetro(da: Luogo, a: Luogo, istante: Long?, arrivaEntro: Boole
                 },
                 if (ordinati.isEmpty()) tx("Non trovo un viaggio comodo passando da un parcheggio di scambio a quest'ora.") else null,
                 meglioSenza,
+                avvisi,
             )
         }
     } catch (e: CancellationException) {

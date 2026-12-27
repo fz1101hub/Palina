@@ -1,6 +1,10 @@
 package it.palinaroma.dati
 
+import it.palinaroma.ponte.AvvisoOra
+import it.palinaroma.ponte.CodificaPolso
 import it.palinaroma.ponte.MomentoViaggio
+import it.palinaroma.ponte.SpedizionePolso
+import it.palinaroma.ponte.SvegliaDiscesa
 import it.palinaroma.ponte.TempiTratto
 import it.palinaroma.ponte.arrivoPrevisto
 import it.palinaroma.ponte.avvisiViaggio
@@ -13,6 +17,7 @@ import it.palinaroma.ponte.esci
 import it.palinaroma.ponte.mezzoDaPerdere
 import it.palinaroma.ponte.momento
 import it.palinaroma.ponte.statoViaggio
+import it.palinaroma.ponte.sveglieViaggio
 import it.palinaroma.ponte.tempiDaRoma
 import it.palinaroma.ponte.tempiDaTransitous
 import it.palinaroma.ponte.testoJson
@@ -328,5 +333,44 @@ class ViaggiTest {
         assertEquals(facile, oAPiedi(facile, aPiedi, facile.partenza))
         assertEquals(alMattino, oAPiedi(alMattino, null, t0))
         assertEquals(aPiedi, oAPiedi(null, aPiedi, t0))
+    }
+
+    // --- la sveglia e il polso
+
+    @Test
+    fun laSvegliaSuonaPrimaDiOgniDiscesa() {
+        val v = viaggioDaTragitto(giro, casa, t0)
+        fun ore(q: SvegliaDiscesa) = sveglieViaggio(v, q).map { it.alleMs }
+        val prima = ore(SvegliaDiscesa.PRIMA)
+        val due = ore(SvegliaDiscesa.DUE)
+        val cinque = ore(SvegliaDiscesa.CINQUE)
+        assertEquals(v.tratti.count { !it.aPiedi }, prima.size)
+        for (i in prima.indices) {
+            val t = v.tratti.filter { !it.aPiedi }[i]
+            assertTrue(due[i] <= prima[i] && cinque[i] <= prima[i])
+            assertTrue(listOf(prima[i], due[i], cinque[i]).all { it in t.partenza + 60_000..t.arrivo })
+        }
+    }
+
+    @Test
+    fun alPolsoArrivaIlPassoEUnAvvisoNuovoSiRiconosce() {
+        val v = viaggioDaTragitto(giro, casa, t0)
+        val quando = v.tratti.first { !it.aPiedi }.partenza + 2 * minuto
+        val s = statoViaggio(v, quando)!!
+        val sp = SpedizionePolso()
+        val a = CodificaPolso.leggi(sp.aggiorna(s, emptyList(), quando))!!
+        assertEquals(s.titoloScheda, a.passo)
+        assertEquals("", a.evento)
+        assertTrue(a.poi.toString(), a.poi.any { "Metro A" in it })
+        // niente di nuovo: non si rimanda, se non per dire "sono ancora qui"
+        assertNull(sp.aggiorna(s, emptyList(), quando + 15_000))
+        val b = CodificaPolso.leggi(sp.aggiorna(s, listOf(AvvisoOra("sveglia-1", "Svegliati", "Termini")), quando + 30_000))!!
+        assertTrue(b.daSvegliare)
+        assertEquals("Svegliati", b.eventoTitolo)
+        assertEquals("", CodificaPolso.leggi(sp.sveglio(s, quando + 40_000))!!.evento)
+        assertEquals("", sp.aggiorna(null, emptyList(), quando + 50_000))
+        assertNull(sp.aggiorna(null, emptyList(), quando + 60_000))
+        assertNull(CodificaPolso.leggi(""))
+        assertTrue(a.vecchio(quando + 11 * minuto) && !a.vecchio(quando + minuto))
     }
 }

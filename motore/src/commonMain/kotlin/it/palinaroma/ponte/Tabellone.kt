@@ -39,6 +39,15 @@ object Ponte {
 
     /** Il telefono pubblica le partenze chieste (dato condiviso, [PartenzeOrologio] in JSON). */
     const val PARTENZE = "/palina/partenze"
+
+    /** Il telefono pubblica il viaggio in corso ("Guidami", "Avvisami"), a ogni passo ([ViaggioPolso] in JSON; vuoto: e' finito). */
+    const val VIAGGIO = "/palina/viaggio"
+
+    /** L'orologio risponde: "uscito", "successivo", "fine", "sveglio" (messaggio). */
+    const val AZIONE_VIAGGIO = "/palina/azione-viaggio"
+
+    /** La "capacita'" che l'orologio dichiara: con Palina al polso le vibrazioni le fa lui. */
+    const val CAPACITA_OROLOGIO = "palina_orologio"
 }
 
 /**

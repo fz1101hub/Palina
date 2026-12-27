@@ -459,6 +459,76 @@ fun avvisiViaggio(v: Viaggio): List<AvvisoFuturo> {
     return avvisi.filter { it.id !in v.detti }.sortedBy { it.alleMs }
 }
 
+// --- la sveglia
+
+/** Quanto prima suona "Svegliami alla fermata". */
+enum class SvegliaDiscesa(val codice: String) {
+    PRIMA("prima"), DUE("due"), CINQUE("cinque");
+
+    companion object {
+        fun da(codice: String?): SvegliaDiscesa? = entries.firstOrNull { it.codice == codice }
+    }
+}
+
+object TestiSveglia {
+    val TITOLO: String get() = tx("Svegliami alla fermata")
+    val SPIEGAZIONE: String get() = tx("Prima di ogni discesa suona e vibra finché non la fermi, anche col telefono in silenzioso. Con le cuffie si sente nelle cuffie.")
+    val FERMA: String get() = tx("Sono sveglio")
+    val PROVA: String get() = tx("Prova la sveglia")
+    val PROVA_TESTO: String get() = tx("Suonerà così.")
+    val VOLUME: String get() = tx("Se il volume è basso alzalo prima di addormentarti.")
+    val CANALE: String get() = tx("Sveglia alla fermata")
+    val CANALE_NOTA: String get() = tx("Suona quando stai per scendere, se hai acceso «Svegliami alla fermata»")
+
+    /** Le scelte (codice, etichetta), nell'ordine in cui si mostrano. */
+    fun scelte(): List<Pair<String, String>> = SvegliaDiscesa.entries.map { it.codice to etichetta(it.codice) }
+
+    fun etichetta(codice: String): String = when (SvegliaDiscesa.da(codice)) {
+        SvegliaDiscesa.PRIMA -> tx("Alla fermata prima")
+        SvegliaDiscesa.DUE -> tx("Due fermate prima")
+        SvegliaDiscesa.CINQUE -> tx("5 minuti prima")
+        null -> tx("Spenta")
+    }
+
+    /** "Sveglia alle 14:55". */
+    fun alle(ms: Long): String = tx("Sveglia alle {0}", oraARoma(ms))
+}
+
+/** Una sveglia in ritardo (l'app era ferma) suona lo stesso, ma non quando si e' gia' scesi. */
+internal const val SVEGLIA_ENTRO_MS = 4 * 60_000L
+
+private fun TrattoViaggio.quandoSvegliare(quando: SvegliaDiscesa): Long {
+    val avviso = avvisoDiscesa()
+    val ms = when (quando) {
+        SvegliaDiscesa.PRIMA -> avviso
+        // quando il mezzo lascia la penultima fermata prima della discesa
+        SvegliaDiscesa.DUE -> fermate.getOrNull(fermate.size - 2)?.ora?.takeIf { it > 0 && it < avviso } ?: (avviso - 2 * 60_000)
+        SvegliaDiscesa.CINQUE -> minOf(avviso, arrivo - 5 * 60_000)
+    }
+    // su un mezzo appena preso non si dorme ancora
+    return maxOf(ms, partenza + 60_000).coerceAtMost(maxOf(avviso, partenza + 60_000))
+}
+
+/** Le sveglie del viaggio, una per ogni mezzo da cui si scende. */
+fun sveglieViaggio(v: Viaggio, quando: SvegliaDiscesa): List<AvvisoFuturo> = v.mezzi().map { k ->
+    val t = v.tratti[k]
+    AvvisoFuturo(
+        "sveglia-" + t.corsaId.ifEmpty { t.nome + t.da.nome }, t.quandoSvegliare(quando), tx("Svegliati: scendi a {0}", t.a.nome),
+        unisci(tx("arrivi {0}", oraARoma(t.arrivo)), v.poi(k)),
+    )
+}.filter { it.id !in v.detti }.sortedBy { it.alleMs }
+
+/** La sveglia di "Avvisami" con "Dove scendi?" scelto. */
+fun svegliaSeguito(s: Seguimento, quando: SvegliaDiscesa): AvvisoFuturo? {
+    val d = s.discesa?.takeIf { !it.svegliato } ?: return null
+    val alle = when (quando) {
+        SvegliaDiscesa.PRIMA -> d.avvisoAlle
+        SvegliaDiscesa.DUE -> d.avvisoAlle - (d.arrivo - d.avvisoAlle).coerceIn(60, 180)
+        SvegliaDiscesa.CINQUE -> minOf(d.avvisoAlle, d.arrivo - 300)
+    }
+    return AvvisoFuturo("sveglia-" + d.fermataId, maxOf(alle, minOf(s.obiettivo + 60, d.avvisoAlle)) * 1000, tx("Svegliati: scendi a {0}", d.nome), tx("arrivi {0}", oraARoma(d.arrivo * 1000)))
+}
+
 /** Quelli da dare adesso: l'ora e' passata da poco (tre minuti: poi non servono piu'). */
 fun avvisiViaggioAdesso(v: Viaggio, adessoMs: Long): List<AvvisoFuturo> {
     val fase = v.momento(adessoMs)?.fase

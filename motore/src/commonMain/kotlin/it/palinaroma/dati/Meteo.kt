@@ -78,6 +78,16 @@ object Meteo {
         }
     }
 
+    /** Le previsioni dei prossimi tre giorni (null se non si leggono): per il buongiorno, che puo' aspettare. */
+    suspend fun previsioni(): List<OraDiPioggia>? {
+        diProva?.let { piove ->
+            val ora = adessoMs() / 3600_000 * 3600
+            return (0 until 48).map { OraDiPioggia(ora + it * 3600, if (piove && it in 1..3) 1.2 else 0.0, if (piove) 80 else 5) }
+        }
+        prepara()
+        return withTimeoutOrNull(8_000) { lettura?.await() }
+    }
+
     /**
      * Se non si sa (senza rete, o Open-Meteo e' lento) non piove: i tragitti restano come
      * sempre. Quelli gia' pronti aspettano le previsioni al massimo un secondo.
@@ -87,6 +97,15 @@ object Meteo {
         prepara()
         return withTimeoutOrNull(1_000) { lettura?.await() }?.let { pioveAlle(it, istanteMs) } ?: false
     }
+}
+
+/** Da quando a quando piove tra [dal] e [al] (millisecondi): il primo rovescio, con pause fino a un'ora. Null se resta asciutto. */
+fun quandoPiove(previsioni: List<OraDiPioggia>, dal: Long, al: Long): Pair<Long, Long>? {
+    val bagnate = previsioni.filter { it.millimetri >= 0.2 && it.probabilita >= 50 && (it.inizio + 3600) * 1000 > dal && it.inizio * 1000 < al }.sortedBy { it.inizio }
+    val prima = bagnate.firstOrNull() ?: return null
+    var fine = prima.inizio + 3600
+    for (o in bagnate) if (o.inizio <= fine + 3600) fine = maxOf(fine, o.inizio + 3600)
+    return maxOf(prima.inizio * 1000, dal) to minOf(fine * 1000, al)
 }
 
 object TestiPioggia {

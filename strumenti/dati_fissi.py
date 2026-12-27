@@ -218,7 +218,7 @@ def main():
         f.write("package it.palinaroma.dati\n\n")
         f.write("// Scritto da strumenti/dati_fissi.py: non si cambia a mano.\n")
         f.write("// Confini di Roma Servizi per la Mobilità (CC BY 3.0 IT), del " + oggi + ".\n\n")
-        f.write("/** Per zona, gli anelli dei confini nel formato \"polyline\" (vedi [puntiDaPolyline]). */\n")
+        f.write("/** Per zona, gli anelli dei confini nel formato \"polyline\" (5 decimali). */\n")
         f.write("internal val CONFINI_ZTL: Map<String, List<String>> = mapOf(\n")
         for z, anelli in zone.items():
             f.write(f"    \"{z}\" to listOf(\n")

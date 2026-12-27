@@ -21,6 +21,8 @@ const FONTI = [
   // le notizie su metro, ferrovie, tram e scioperi
   ["https://romamobilita.it/wp-json/wp/v2/infomobilita?", 120],
   ["https://romamobilita.it/wp-json/wp/v2/primo-piano?", 600],
+  // gli orari delle ZTL
+  ["https://romamobilita.it/wp-json/wp/v2/muoversi-a-roma/237971?", 3600],
   ["https://maas.zeus.cooltra.com/", 60],
   ["https://gestionecorse.astralspa.it/", 20, "POST"],
   ["https://www.atac.roma.it/tempo-reale/", 300],

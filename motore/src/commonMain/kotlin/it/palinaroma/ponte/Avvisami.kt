@@ -210,6 +210,8 @@ data class StatoSegui(
     val viaggio: SchedaViaggio? = null,
     /** Gli avvisi del viaggio guidato ancora da dare: l'iPhone li programma tutti. */
     val futuri: List<AvvisoFuturo> = emptyList(),
+    /** "Svegliami alla fermata": la prossima volta che suona (null: spenta, o non serve piu'). */
+    val sveglia: AvvisoFuturo? = null,
 )
 
 /** Il testo dell'avviso per uscire o per il mezzo vicino. [adesso] in secondi. */
@@ -377,6 +379,39 @@ class MotoreSegui(private val orario: Orario) {
     private var ultimiTempi = 0L
     private var ultimoGiro = 0L
     private var dubbio: String? = null
+    private var quandoSveglia: SvegliaDiscesa? = null
+
+    /** "Svegliami alla fermata": [codice] di [SvegliaDiscesa], o vuoto se e' spenta. Vale da subito, anche a viaggio cominciato. */
+    fun impostaSveglia(codice: String) {
+        quandoSveglia = SvegliaDiscesa.da(codice)
+    }
+
+    /**
+     * La sveglia da far suonare adesso, una volta per mezzo; null se non e' il momento. A parte
+     * dagli avvisi: quelli passano, questa suona finche' non la si ferma.
+     */
+    fun svegliaAdesso(): AvvisoOra? {
+        val quando = quandoSveglia ?: return null
+        val adesso = adessoMs()
+        viaggio?.let { v ->
+            val fase = v.momento(adesso)?.fase
+            if (fase != "bordo" && fase != "scendi") return null
+            val s = sveglieViaggio(v, quando).lastOrNull { it.alleMs in (adesso - SVEGLIA_ENTRO_MS)..adesso } ?: return null
+            viaggio = v.copy(detti = v.detti + s.id)
+            return AvvisoOra(s.id, s.titolo, s.testo)
+        }
+        val s = seguito ?: return null
+        val prossima = svegliaSeguito(s, quando)?.takeIf { it.alleMs in (adesso - SVEGLIA_ENTRO_MS)..adesso } ?: return null
+        seguito = s.copy(discesa = s.discesa?.copy(svegliato = true))
+        return AvvisoOra(prossima.id, prossima.titolo, prossima.testo)
+    }
+
+    private fun conSveglia(s: StatoSegui): StatoSegui {
+        val quando = quandoSveglia ?: return s
+        val adesso = adessoMs()
+        val prossima = viaggio?.let { v -> sveglieViaggio(v, quando).firstOrNull { it.alleMs > adesso } } ?: seguito?.let { svegliaSeguito(it, quando) }?.takeIf { it.alleMs > adesso }
+        return s.copy(sveglia = prossima)
+    }
 
     /** Riprende un seguimento o un viaggio salvato (null se e' gia' finito). */
     fun riprendi(json: String): StatoSegui? {
@@ -509,6 +544,8 @@ class MotoreSegui(private val orario: Orario) {
                             tempoReale = stima.tempoReale,
                             // se il mezzo rallenta si avvisa di nuovo quando si avvicina
                             avvisato = dd.avvisato && (stima.avvisoAlle <= adesso / 1000 + 30 || dd.arrivo <= adesso / 1000 + 30),
+                            // la sveglia invece suona di nuovo solo se manca ancora parecchio
+                            svegliato = dd.svegliato && stima.avvisoAlle <= adesso / 1000 + 5 * 60,
                         ),
                     )
                 }
@@ -623,14 +660,14 @@ class MotoreSegui(private val orario: Orario) {
             val s = statoViaggio(v, adessoMs())
             if (s == null) viaggio = null
             val d = dubbio
-            return if (s != null && d != null) s.copy(viaggio = s.viaggio?.copy(nota = d)) else s
+            return (if (s != null && d != null) s.copy(viaggio = s.viaggio?.copy(nota = d)) else s)?.let { conSveglia(it) }
         }
         val adesso = adessoMs() / 1000
         val s = seguito?.let { ricalcola(it, null, adesso) } ?: run {
             seguito = null
             return null
         }
-        return statoSegui(s, adesso, mancanti)
+        return conSveglia(statoSegui(s, adesso, mancanti))
     }
 
     /**

@@ -75,6 +75,8 @@ data class Discesa(
     val avvisoAlle: Long,
     val tempoReale: Boolean,
     val avvisato: Boolean = false,
+    /** La sveglia ("Svegliami alla fermata") ha gia' suonato. */
+    val svegliato: Boolean = false,
 )
 
 /** Con "Scendi alla prossima" un viaggio lungo si segue fino all'arrivo, comunque non oltre questo tempo. */
@@ -181,7 +183,7 @@ fun Seguimento.testoJson(): String = ScriviJson.testo(
         "discesa" to discesa?.let {
             mapOf(
                 "fermataId" to it.fermataId, "nome" to it.nome, "arrivo" to it.arrivo, "avvisoAlle" to it.avvisoAlle,
-                "tempoReale" to it.tempoReale, "avvisato" to it.avvisato,
+                "tempoReale" to it.tempoReale, "avvisato" to it.avvisato, "svegliato" to it.svegliato,
             )
         },
     ),
@@ -222,6 +224,7 @@ fun seguimentoDaJson(testo: String?): Seguimento? {
                     avvisoAlle = m.lungo("avvisoAlle") ?: 0L,
                     tempoReale = m["tempoReale"] == true,
                     avvisato = m["avvisato"] == true,
+                    svegliato = m["svegliato"] == true,
                 ).takeIf { it.fermataId.isNotEmpty() }
             },
         ).takeIf { it.fermataId.isNotEmpty() }

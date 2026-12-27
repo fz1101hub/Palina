@@ -87,4 +87,4 @@ jobs:
           test -s /tmp/affidabilita-stato.json.gz
           cp /tmp/affidabilita-stato.json.gz /tmp/affidabilita-stato-copia.json.gz
           gh release upload ultima /tmp/affidabilita-stato-copia.json.gz --clobber -R "$GITHUB_REPOSITORY"
-          gh release upload ultima /tmp/affidabilita-stato.json.gz /tmp/affidabilita.json --clobber -R "$GITHUB_REPOSITORY"
+          gh release upload ultima /tmp/affidabilita-stato.json.gz /tmp/affidabilita.json /tmp/pagelle-*.json --clobber -R "$GITHUB_REPOSITORY"
