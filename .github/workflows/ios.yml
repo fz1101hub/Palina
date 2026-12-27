@@ -178,7 +178,8 @@ jobs:
           cd ios
           xcodebuild -project Palina.xcodeproj -scheme Palina -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/esito/xcode-simulatore.log | grep -E "error:|warning: .*swift|BUILD" || true
+            -derivedDataPath build/dd -IDEBuildingContinueBuildingAfterErrors=YES \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/esito/xcode-simulatore.log | grep -E "error:|warning: .*swift|BUILD" || true
           test -f build/dd/Build/Products/Debug-iphonesimulator/Palina.app/Palina
 
       # per le schermate degli store (solo lanciando il flusso a mano)

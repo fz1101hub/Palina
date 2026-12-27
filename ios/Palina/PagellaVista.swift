@@ -38,7 +38,7 @@ struct SchedaPagella: View {
                     .pickerStyle(.segmented)
                     giorno(p.giorni[min(quale, p.giorni.count - 1)])
                     if p.postiInArrivo { Text(testi.IN_ARRIVO).font(.footnote).foregroundStyle(.secondary) }
-                    Text(testi.LEGENDA + " " + p.fonte.prefix(1).uppercased() + p.fonte.dropFirst() + ".").font(.caption2).foregroundStyle(.secondary)
+                    Text(nota(p.fonte)).font(.caption2).foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 6)
             } else {
@@ -60,6 +60,12 @@ struct SchedaPagella: View {
             letta = true
         }
         .onChange(of: quale) { ora = nil }
+    }
+
+    /** La legenda, e da dove vengono i conti (con la maiuscola). */
+    private func nota(_ fonte: String) -> String {
+        let iniziale = String(fonte.prefix(1)).uppercased()
+        return "\(TestiPagella.shared.LEGENDA) \(iniziale)\(String(fonte.dropFirst()))."
     }
 
     @ViewBuilder

@@ -78,7 +78,7 @@ struct LineaVista: View {
                         .accessibilityIdentifier("affidabilita")
                     }
                     // la pagella c'e' per le linee di Roma (le altre hanno un prefisso: "C:", "A:", "F:")
-                    if Rete.companion.di(id: richiesta.lineaId) == .roma { SchedaPagella(lineaId: richiesta.lineaId, nome: archivio.orario?.linea(id: richiesta.lineaId)?.nome ?? richiesta.lineaId) }
+                    if Rete.companion.di(id: richiesta.lineaId) == Rete.roma { SchedaPagella(lineaId: richiesta.lineaId, nome: archivio.orario?.linea(id: richiesta.lineaId)?.nome ?? richiesta.lineaId) }
                     if let storico { rigaStorico(storico) }
                     ForEach(Array(fermate.enumerated()), id: \.offset) { i, f in
                         NavigationLink(value: Destinazione.fermata(f.id)) {

@@ -33,13 +33,13 @@ final class SceltaAuto: ObservableObject {
         let dal = await posizione.risolvi(da)
         let al = await posizione.risolvi(a)
         guard let dal, let al else {
-            if mia == ricerca { esito = EsitoAuto(viaggi: [], soloMezzi: nil, messaggio: tx("Posizione non disponibile: attiva la localizzazione e riprova."), meglioSenza: false) }
+            if mia == ricerca { esito = EsitoAuto(viaggi: [], soloMezzi: nil, messaggio: tx("Posizione non disponibile: attiva la localizzazione e riprova."), meglioSenza: false, avvisi: []) }
             return
         }
         let trovato = try? await AutoMetroKt.autoPiuMetro(
             da: dal, a: al, istante: quando == 0 ? nil : KotlinLong(longLong: istante), arrivaEntro: quando == 2, orario: orario
         )
-        if mia == ricerca { esito = trovato ?? EsitoAuto(viaggi: [], soloMezzi: nil, messaggio: tx("Non riesco a calcolarlo: riprova."), meglioSenza: false) }
+        if mia == ricerca { esito = trovato ?? EsitoAuto(viaggi: [], soloMezzi: nil, messaggio: tx("Non riesco a calcolarlo: riprova."), meglioSenza: false, avvisi: []) }
     }
 
     /** I tragitti dal parcheggio, all'ora in cui ci si arriva. */
