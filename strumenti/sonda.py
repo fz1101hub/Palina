@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
 Sonda dei dati (lanciata dal workflow "Sonda dei dati"): cosa offrono le fonti.
-- parcheggi di scambio di Roma: OpenStreetMap (park_ride) e la pagina di ATAC;
-- Transitous: in auto fino a un parcheggio (CAR_PARKING), solo auto (CAR);
-- aeroporti: come risponde a "Fiumicino" e "Ciampino", e i tragitti per arrivarci entro un'ora.
+- ZTL: orari sul sito di Roma Mobilita', stato dei varchi, confini (GeoServices), notizie;
+- quanto sono pieni i mezzi (occupancy nelle posizioni di Roma Mobilita');
+- nasoni e bagni pubblici: OpenStreetMap.
 """
-import datetime
+import collections
+import html
 import json
 import re
 import urllib.parse
 import urllib.request
 
 AGENTE = {"User-Agent": "PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"}
-API = "https://api.transitous.org/api"
 
 
 def leggi(url, dati=None, secondi=90):
@@ -22,83 +22,97 @@ def leggi(url, dati=None, secondi=90):
 
 
 def prova(nome, f):
-    print("\n== " + nome)
+    print("\n== " + nome, flush=True)
     try:
         f()
     except Exception as e:  # noqa: BLE001
-        corpo = e.read()[:400] if hasattr(e, "read") else b""
+        corpo = e.read()[:300] if hasattr(e, "read") else b""
         print("  errore:", type(e).__name__, e, corpo)
 
 
-def piano(**p):
-    base = {"numItineraries": "4", "language": "it"}
-    base.update({k: str(v) for k, v in p.items()})
-    return json.loads(leggi(API + "/v5/plan?" + urllib.parse.urlencode(base)))
+def testo(pagina):
+    p = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", pagina)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", p)))
 
 
-def scrivi(r, quanti=5):
-    for nome in ("direct", "itineraries"):
-        for i in r.get(nome, [])[:quanti]:
-            tratti = []
-            for l in i["legs"]:
-                n = l.get("displayName") or l.get("routeShortName") or ""
-                tratti.append(f"{l['mode']}{'/' + n if n else ''} {l['duration'] // 60}' ({l['from'].get('name')} -> {l['to'].get('name')}{', ' + str(l['from'].get('vertexType')) + '/' + str(l['to'].get('vertexType'))})")
-            print(f"  {nome[:4]} {i['startTime']} -> {i['endTime']} {i['duration'] // 60}' {i.get('transfers')} cambi")
-            for t in tratti:
-                print("      ", t)
+def collegamenti(pagina, chiave):
+    visti = []
+    for u, t in re.findall(r'(?is)<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', pagina):
+        if re.search(chiave, u + " " + t, re.I) and u not in visti:
+            visti.append(u)
+            print("   ", re.sub(r"<[^>]+>|\s+", " ", t).strip()[:70], "->", u)
 
 
-def osm():
-    q = """[out:json][timeout:60];
-(nwr["amenity"="parking"]["park_ride"](41.6,12.2,42.1,12.9);
- nwr["amenity"="parking"]["name"~"scambio",i](41.6,12.2,42.1,12.9);
- nwr["amenity"="parking"]["operator"~"atac",i](41.6,12.2,42.1,12.9););
-out center tags;"""
-    r = None
-    for server in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
-        try:
-            r = json.loads(leggi(server, urllib.parse.urlencode({"data": q}).encode()))
-            break
-        except Exception as e:  # noqa: BLE001
-            print("  ", server, e)
-    for e in sorted((r or {}).get("elements", []), key=lambda e: e["tags"].get("name", "")):
-        t = e["tags"]
-        c = e.get("center", e)
-        print("  ", e["type"][0] + str(e["id"]), round(c["lat"], 5), round(c["lon"], 5), "|", t.get("name"), "|", "pr=" + str(t.get("park_ride")), "op=" + str(t.get("operator")), "cap=" + str(t.get("capacity")), "fee=" + str(t.get("fee")), "access=" + str(t.get("access")))
+def pagina(url, chiave, intorno=None, quanto=1800):
+    def f():
+        p = leggi(url).decode("utf-8", "replace")
+        print("  ", len(p), "byte")
+        collegamenti(p, chiave)
+        t = testo(p)
+        if intorno:
+            for m in list(re.finditer(intorno, t, re.I))[:3]:
+                print("   ...", t[max(0, m.start() - 100):m.start() + quanto])
+        for u in sorted(set(re.findall(r'https?://[^"\'\s<>]+(?:MapServer|FeatureServer)[^"\'\s<>]*', p)))[:80]:
+            print("    gis:", u)
+        for u in sorted(set(re.findall(r'https?://[^"\'\s<>]*(?:api|json|varchi|ztl)[^"\'\s<>]*', p, re.I)))[:60]:
+            print("    api:", u)
+    return f
 
 
-def atac():
-    for u in ("https://www.atac.roma.it/utenti/sosta/parcheggi-di-scambio", "https://www.atac.roma.it/sosta-e-parcheggi/parcheggi-di-scambio", "https://www.atac.roma.it/tempi-e-percorsi/parcheggi-di-scambio", "https://romamobilita.it/it/servizi/parcheggi/parcheggi-scambio"):
-        try:
-            t = leggi(u, secondi=30).decode("utf8", "replace")
-            s = re.sub(r"<(script|style).*?</\1>", " ", t, flags=re.S)
-            s = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))
-            i = s.lower().find("scambio")
-            print("  ", u, len(t), "|", s[max(0, i - 100):i + 2500])
-        except Exception as e:  # noqa: BLE001
-            print("  ", u, e)
+def wp(url):
+    def f():
+        for p in json.loads(leggi(url))[:15]:
+            t = p.get("title", {}).get("rendered") if isinstance(p.get("title"), dict) else p.get("title")
+            c = testo(p.get("content", {}).get("rendered", "") if isinstance(p.get("content"), dict) else "")
+            print("   ", p.get("date"), "|", html.unescape(str(t)), "|", p.get("link"))
+            print("        ", c[:700])
+    return f
 
 
-oggi = datetime.date.today() + datetime.timedelta(days=(7 - datetime.date.today().weekday()) % 7 or 7)
-alle = lambda h, m=0: f"{oggi}T{h - 1:02d}:{m:02d}:00Z"
-TERMINI = "41.9009,12.5020"
+def affollamento():
+    from google.transit import gtfs_realtime_pb2
+    f = gtfs_realtime_pb2.FeedMessage()
+    f.ParseFromString(leggi("https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb"))
+    v = [e.vehicle for e in f.entity if e.HasField("vehicle")]
+    print("   mezzi", len(v), "con occupancy_status", sum(x.HasField("occupancy_status") for x in v), "con percentuale", sum(x.HasField("occupancy_percentage") for x in v))
+    print("  ", collections.Counter(gtfs_realtime_pb2.VehiclePosition.OccupancyStatus.Name(x.occupancy_status) for x in v if x.HasField("occupancy_status")))
+    print("   linee:", collections.Counter(x.trip.route_id for x in v).most_common(20))
 
 
-def molti():
-    parcheggi = ["41.82607;12.48119", "41.838;12.46272", "41.79576;12.40467", "41.84427;12.58665", "41.98808;12.49494"]
-    for sep in (",", None):
-        for extra in ({}, {"maxMatchingDistance": "250"}):
-            p = {"one": "41.7395;12.3790", "mode": "CAR", "max": "5400", "arriveBy": "false", **extra}
-            q = urllib.parse.urlencode(p) + ("&many=" + urllib.parse.quote(",".join(parcheggi)) if sep else "".join("&many=" + urllib.parse.quote(x) for x in parcheggi))
-            for v in ("v1", "v5"):
-                try:
-                    print("  ", v, sep, extra, leggi(API + f"/{v}/one-to-many?" + q)[:500])
-                except Exception as e:  # noqa: BLE001
-                    print("  ", v, sep, extra, e, e.read()[:200] if hasattr(e, "read") else "")
+def osm(filtro, nome):
+    def f():
+        q = f"[out:json][timeout:80];({filtro});out center tags;"
+        r = None
+        for server in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"):
+            try:
+                r = json.loads(leggi(server, urllib.parse.urlencode({"data": q}).encode(), 100))
+                break
+            except Exception as e:  # noqa: BLE001
+                print("   ", server, e)
+        if not r:
+            return
+        e = r["elements"]
+        print("  ", nome, len(e), "dati del", r.get("osm3s", {}).get("timestamp_osm_base"))
+        chiavi = collections.Counter(k for x in e for k in x.get("tags", {}))
+        print("  ", chiavi.most_common(40))
+        for k in ("amenity", "man_made", "fountain", "drinking_water:type", "access", "fee", "wheelchair", "charge", "seasonal", "operator", "building", "indoor", "disused", "toilets:access", "level", "operational_status"):
+            c = collections.Counter(x["tags"].get(k) for x in e if x.get("tags", {}).get(k))
+            if c:
+                print("     ", k, c.most_common(12))
+        for x in e[:12]:
+            print("     ", x["type"], x.get("lat", x.get("center", {}).get("lat")), x.get("lon", x.get("center", {}).get("lon")), x.get("tags"))
+        orari = collections.Counter(x["tags"].get("opening_hours") for x in e if x.get("tags", {}).get("opening_hours"))
+        print("      orari", orari.most_common(25))
+    return f
 
 
-prova("auto: da uno a molti", molti)
-for nome, dove in {"stazione (codice)": "it-trenitalia_08412", "T3 marciapiede": "41.79530,12.25250", "T1": "41.79390,12.24980", "T3 dentro": "41.79480,12.25120", "fermata Cotral T3": "it-Lazio-Cotral_f10921"}.items():
-    prova("Fiumicino, " + nome, lambda dove=dove: scrivi(piano(fromPlace=TERMINI, toPlace=dove, time=alle(9, 40), arriveBy="true", numItineraries=3), 3))
-prova("Fiumicino di notte (stazione)", lambda: scrivi(piano(fromPlace=TERMINI, toPlace="it-trenitalia_08412", time=alle(5, 30), arriveBy="true", numItineraries=3), 3))
-prova("fermate vicino ai terminal", lambda: [print("  ", v.get("type"), v.get("name"), v.get("lat"), v.get("lon"), v.get("id")) for v in json.loads(leggi(API + "/v1/geocode?" + urllib.parse.urlencode({"text": "Fiumicino Aeroporto Terminal", "language": "it", "place": "41.79,12.25", "numResults": "20"})))])
+R = "41.65,12.23,42.14,12.86"
+prova("ZTL: la pagina degli orari", pagina("https://romamobilita.it/it/muoversiaroma/auto-moto/ZTL-centro", "ztl|varc|fascia|ecolog", "orari", 2500))
+prova("ZTL: pagina di partenza del sito", pagina("https://romamobilita.it/", "ztl|varc|fascia|ecolog|blocco", "ztl|varchi", 500))
+prova("Dati geografici", pagina("https://romamobilita.it/node/20984", "ztl|ltz|gate|varc|confin|bound|gis|map", "licen", 500))
+for percorso in ("posts", "news", "primo-piano", "types"):
+    prova("WordPress " + percorso, wp(f"https://romamobilita.it/wp-json/wp/v2/{percorso}?search=ztl&per_page=8") if percorso != "types" else (lambda: print("  ", list(json.loads(leggi("https://romamobilita.it/wp-json/wp/v2/types")).items())[:40])))
+prova("WordPress domenica ecologica", wp("https://romamobilita.it/wp-json/wp/v2/posts?search=ecologic&per_page=6"))
+prova("Affollamento", affollamento)
+prova("Nasoni e fontanelle", osm(f'nwr["amenity"="drinking_water"]({R});nwr["man_made"="drinking_fountain"]({R});nwr["fountain"~"nasone|drinking"]({R});', "fontanelle"))
+prova("Bagni", osm(f'nwr["amenity"="toilets"]({R});', "bagni"))
