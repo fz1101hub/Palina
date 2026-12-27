@@ -162,7 +162,7 @@ fun mostraZtl() {
         )
         basso.sostituisci(
             *(
-                s.zone.map { z ->
+                s.schede.map { z ->
                     el("div", "voce ztl" + if (z.attiva) " attiva" else "") {
                         setAttribute("role", "group")
                         setAttribute("aria-label", z.perVoce)

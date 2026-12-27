@@ -424,7 +424,8 @@ data class SchermataZtl(
     val bloccoVicino: Boolean,
     val smog: String?,
     val smogUrl: String?,
-    val zone: List<SchedaZtl>,
+    // non "zone": in Swift ogni oggetto ha gia' una proprieta' con quel nome
+    val schede: List<SchedaZtl>,
     /** "Sei nella ZTL Centro Storico, attiva fino alle 18:00.", o null. */
     val qui: String?,
     val fasciaVerde: String,
@@ -526,7 +527,7 @@ fun schermataZtl(s: SituazioneZtl, dove: Punto?, adessoMs: Long): SchermataZtl {
         bloccoVicino = giorni <= 1,
         smog = s.smog?.titolo,
         smogUrl = s.smog?.url,
-        zone = zone,
+        schede = zone,
         qui = when {
             dove == null -> null
             dentro.isNotEmpty() -> dentro.sortedByDescending { it.attiva }.first().let { tx("Qui sei nella ZTL {0}: {1}.", it.nome, it.stato.replaceFirstChar { c -> c.lowercase() }) }

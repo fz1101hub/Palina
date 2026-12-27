@@ -123,8 +123,8 @@ class ZtlTest {
     fun laSchermataEChiArrivaInAuto() {
         val lunedi = istanteARoma(2027, 1, 18, 17, 0)
         val s = schermataZtl(SituazioneZtl(pagina, blocchiTraffico(emptyList(), lunedi), null), Punto(41.8992, 12.4731), lunedi)
-        assertEquals("Attiva fino alle 18:00", s.zone.first { it.codice == "centro" }.stato)
-        assertEquals("Non attiva · venerdì dalle 21:30", s.zone.first { it.codice == "sanlorenzo" }.stato)
+        assertEquals("Attiva fino alle 18:00", s.schede.first { it.codice == "centro" }.stato)
+        assertEquals("Non attiva · venerdì dalle 21:30", s.schede.first { it.codice == "sanlorenzo" }.stato)
         assertEquals("Qui sei nella ZTL Centro Storico: attiva fino alle 18:00.", s.qui)
         assertEquals("Domenica ecologica il 24 gennaio", s.bloccoTitolo)
         assertFalse(s.bloccoVicino)

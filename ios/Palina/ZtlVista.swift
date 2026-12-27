@@ -42,7 +42,7 @@ struct ZtlVista: View {
                     if let t = s.straordinario { Section { Text(t) }.listRowBackground(Tavolozza.oro.opacity(0.18)) }
                     Section { mappa(s).frame(height: 260).listRowInsets(EdgeInsets()) }
                     Section {
-                        ForEach(s.zone, id: \.codice) { z in riga(z) }
+                        ForEach(s.schede, id: \.codice) { z in riga(z) }
                     } footer: { Text(testi.NOTA) }
                     Section("Fascia Verde") {
                         Text(s.fasciaVerde)

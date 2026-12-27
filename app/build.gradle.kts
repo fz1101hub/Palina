@@ -95,6 +95,8 @@ dependencies {
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
 
+    // i giorni di kotlinx-datetime che il motore passa alle prove (stessa versione di motore/build.gradle.kts)
+    testImplementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 
