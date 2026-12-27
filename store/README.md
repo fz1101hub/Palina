@@ -38,6 +38,15 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   dalla persona, a tenere aggiornato il viaggio e a chiedere se è ancora alla
   fermata; permesso «Mentre usi l'app», indicatore blu visibile, si ferma da
   sola alla fine del viaggio e si spegne nelle Impostazioni.
+- **«Svegliami alla fermata»**. Play (Android 14 e dopo): per
+  `USE_FULL_SCREEN_INTENT` va compilata la dichiarazione sulle notifiche a
+  schermo intero: è una sveglia, accesa dalla persona, che suona prima della sua
+  fermata. Se Play non la concede la sveglia suona lo stesso, con la notifica in
+  alto. App Store: `UIBackgroundModes: audio` serve solo a far suonare questa
+  sveglia durante un viaggio avviato dalla persona (prima di iOS 26; da iOS 26 è
+  una sveglia di AlarmKit, con il suo permesso).
+- **Buongiorno, ZTL, nasoni e bagni, pagella**: niente di raccolto; il tragitto
+  del buongiorno si chiede a Transitous come gli altri tragitti salvati.
 - **Attività nell'app** («Di solito a quest'ora»): solo sul dispositivo, non
   raccolta. Con la posizione è esclusa dal backup di Android (`solo_qui.xml`).
 - **Calendario** (facoltativo, si accende nelle Impostazioni): letto sul
