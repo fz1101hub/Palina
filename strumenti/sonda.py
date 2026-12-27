@@ -106,13 +106,68 @@ def osm(filtro, nome):
     return f
 
 
-R = "41.65,12.23,42.14,12.86"
-prova("ZTL: la pagina degli orari", pagina("https://romamobilita.it/it/muoversiaroma/auto-moto/ZTL-centro", "ztl|varc|fascia|ecolog", "orari", 2500))
-prova("ZTL: pagina di partenza del sito", pagina("https://romamobilita.it/", "ztl|varc|fascia|ecolog|blocco", "ztl|varchi", 500))
-prova("Dati geografici", pagina("https://romamobilita.it/node/20984", "ztl|ltz|gate|varc|confin|bound|gis|map", "licen", 500))
-for percorso in ("posts", "news", "primo-piano", "types"):
-    prova("WordPress " + percorso, wp(f"https://romamobilita.it/wp-json/wp/v2/{percorso}?search=ztl&per_page=8") if percorso != "types" else (lambda: print("  ", list(json.loads(leggi("https://romamobilita.it/wp-json/wp/v2/types")).items())[:40])))
-prova("WordPress domenica ecologica", wp("https://romamobilita.it/wp-json/wp/v2/posts?search=ecologic&per_page=6"))
-prova("Affollamento", affollamento)
-prova("Nasoni e fontanelle", osm(f'nwr["amenity"="drinking_water"]({R});nwr["man_made"="drinking_fountain"]({R});nwr["fountain"~"nasone|drinking"]({R});', "fontanelle"))
-prova("Bagni", osm(f'nwr["amenity"="toilets"]({R});', "bagni"))
+WP = "https://romamobilita.it/wp-json/wp/v2/"
+
+
+def pagina_ztl():
+    r = json.loads(leggi(WP + "muoversi-a-roma/237971"))
+    print("   modificata", r.get("modified"), r.get("modified_gmt"), "campi", list(r))
+    h = r["content"]["rendered"]
+    print("   lungo", len(h))
+    print("   iframe:", re.findall(r'(?:src|data-[a-z-]*src[a-z-]*)="([^"]*(?:arcgis|gis|map)[^"]*)"', h, re.I))
+    print("<<<HTML")
+    # senza stili ne' attributi, a pezzi
+    h = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", "", h)
+    h = re.sub(r"<(\w+)[^>]*>", r"<\1>", h)
+    h = re.sub(r"\s+", " ", h)
+    for k in range(0, len(h), 4000):
+        print(h[k:k + 4000])
+    print("HTML>>>")
+    e = json.loads(leggi(WP + "muoversi-a-roma/237971?_fields=modified,content"))
+    print("   con _fields:", len(json.dumps(e)))
+
+
+def tipi():
+    r = json.loads(leggi(WP + "types"))
+    print("  ", {k: v["rest_base"] for k, v in r.items()})
+
+
+def cerca(tipo, parola, da="2025-09-01"):
+    def f():
+        u = WP + tipo + "?" + urllib.parse.urlencode({"search": parola, "per_page": 30, "after": da + "T00:00:00", "_fields": "id,date,modified,title,content,link"})
+        for p in json.loads(leggi(u)):
+            print("   #", p["date"], p["modified"], "|", html.unescape(p["title"]["rendered"]), "|", p["link"])
+            print("     ", testo(p["content"]["rendered"])[:1600])
+    return f
+
+
+def confini():
+    q = """[out:json][timeout:80];(
+relation["boundary"~"limited_traffic|low_emission|restricted"](41.65,12.23,42.14,12.86);
+nwr["name"~"ZTL|traffico limitato|fascia verde|anello ferroviario",i](41.65,12.23,42.14,12.86);
+relation["zone:traffic"](41.65,12.23,42.14,12.86););out tags bb;"""
+    r = json.loads(leggi("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode(), 100))
+    for x in r["elements"][:80]:
+        print("     ", x["type"], x["id"], x.get("bounds"), x.get("tags"))
+
+
+def trova(url):
+    def f():
+        p = leggi(url).decode("utf-8", "replace")
+        print("  ", url, len(p))
+        for u in sorted(set(re.findall(r'https?:[^"\'\s<>]+', p))):
+            if re.search(r"arcgis|gis|MapServer|FeatureServer|waab|opendata|dataset", u, re.I):
+                print("    ", u[:200])
+    return f
+
+
+prova("Tipi", tipi)
+prova("Pagina ZTL", pagina_ztl)
+prova("Ricerca open data", lambda: [print("   ", x["title"], x["url"], x.get("subtype")) for x in json.loads(leggi(WP + "search?search=open%20data&per_page=20"))])
+prova("Ricerca dataset", lambda: [print("   ", x["title"], x["url"], x.get("subtype")) for x in json.loads(leggi(WP + "search?search=dataset&per_page=20"))])
+for u in ("https://romamobilita.it/sistemi-e-tecnologie/open-data/", "https://romamobilita.it/it/tecnologie/open-data/dataset", "https://romamobilita.it/en/node/574", "https://romamobilita.it/muoversi-a-roma/ztl-in-centro/", "https://romamobilita.it/"):
+    prova("Cerca servizi in " + u, trova(u))
+for tipo in ("primo-piano", "infomobilita"):
+    for parola in ("domenica ecologica", "smog", "blocco", "fascia verde", "ztl"):
+        prova(f"{tipo}: {parola}", cerca(tipo, parola))
+prova("Confini in OSM", confini)
