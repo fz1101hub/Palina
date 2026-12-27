@@ -128,8 +128,12 @@ struct ImpostazioniVista: View {
         ScrollViewReader { vista in
             elenco.task {
                 // prove sul simulatore: i giorni e le ore degli avvisi, in fondo alla schermata
-                guard Prova.avvisi || Prova.servizi || Prova.abbonamento else { return }
+                guard Prova.avvisi || Prova.servizi || Prova.abbonamento || Prova.buongiorno else { return }
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
+                if Prova.buongiorno {
+                    vista.scrollTo("buongiorno", anchor: .top)
+                    return
+                }
                 if Prova.abbonamento {
                     vista.scrollTo("abbonamento", anchor: .top)
                     return
@@ -190,6 +194,9 @@ struct ImpostazioniVista: View {
                 }
                 .accessibilityIdentifier("apri-backup")
             }
+
+            Section { SceltaBuongiornoVista() }.id("buongiorno")
+            Section { SceltaSvegliamiVista() }.id("svegliami")
 
             // notifiche anche ad app chiusa: gli avvisi di servizio e i promemoria ricorrenti
             Section {

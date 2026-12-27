@@ -13,12 +13,12 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.36"
+    MARKETING_VERSION: "0.37"
     PALINA_ICLOUD: "NO"
     # Google Drive: il client iOS del progetto Google Cloud, la parte prima di
     # ".apps.googleusercontent.com" (vuoto: "Non disponibile in questa versione")
     PALINA_GOOGLE_ID: ""
-    CURRENT_PROJECT_VERSION: "37"
+    CURRENT_PROJECT_VERSION: "38"
 # l'accesso a Google solo per il permesso su Google Drive (drive.file): le chiamate a Drive sono nel motore
 packages:
   GoogleSignIn:
@@ -67,7 +67,8 @@ targets:
             CFBundleURLSchemes: [com.googleusercontent.apps.$(PALINA_GOOGLE_ID)]
         # i widget si aggiornano anche con Palina chiusa, quando iOS lo permette
         # la posizione solo durante "Guidami" e "Avvisami", per aggiornarli anche a schermo spento (Veglia.swift)
-        UIBackgroundModes: [fetch, location]
+        # l'audio: "Svegliami alla fermata" suona anche a schermo spento (Sveglia.swift)
+        UIBackgroundModes: [fetch, location, audio]
         BGTaskSchedulerPermittedIdentifiers: [it.palinaroma.widget]
         CFBundleDisplayName: Palina
         # iCloud chiave-valore per la sincronizzazione: si accende con l'app firmata con
@@ -85,6 +86,8 @@ targets:
         NSLocationWhenInUseUsageDescription: "Palina usa la tua posizione per mostrarti le fermate vicine, per calcolare i tragitti e per seguire il tuo viaggio, anche a schermo spento finché dura."
         # "Quando uscire per gli appuntamenti": si chiede solo se lo accendi nelle Impostazioni
         NSCalendarsFullAccessUsageDescription: "Palina legge gli appuntamenti con un indirizzo per dirti a che ora uscire. Per cercare il tragitto va a Transitous solo l'indirizzo: il titolo e le note restano sull'iPhone."
+        # "Svegliami alla fermata": da iOS 26 una sveglia vera, che suona anche in silenzioso
+        NSAlarmKitUsageDescription: "Palina mette una sveglia prima della tua fermata, se accendi «Svegliami alla fermata»."
         # le cifre a punti delle paline (Doto, SIL Open Font License)
         UIAppFonts: [Doto-Black.ttf]
         # "Segui": il conto alla rovescia sulla schermata di blocco e nella Dynamic Island

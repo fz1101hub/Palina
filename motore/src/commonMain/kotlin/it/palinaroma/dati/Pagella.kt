@@ -75,7 +75,6 @@ object TestiPagella {
     val POSTI: String get() = tx("Posti a sedere")
     val IN_ARRIVO: String get() = tx("Quanto è piena: sto raccogliendo i dati, servono un paio di settimane.")
     val NESSUNO: String get() = tx("Per questa linea non ci sono ancora abbastanza corse per un voto.")
-    val SOLO_ROMA: String get() = tx("La pagella c'è per i bus e i tram di Roma.")
     val LEGENDA: String get() = tx("Ogni colonna è un'ora: più è alta, più corse sono in orario (da 1 minuto in anticipo a 5 di ritardo).")
 }
 

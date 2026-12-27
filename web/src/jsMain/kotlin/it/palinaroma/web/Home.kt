@@ -3,6 +3,7 @@ package it.palinaroma.web
 import it.palinaroma.dati.FermataConTempi
 import it.palinaroma.dati.StatoHome
 import it.palinaroma.dati.TestiMezziVicini
+import it.palinaroma.dati.TestiPunti
 import it.palinaroma.dati.TestiStatoMetro
 import it.palinaroma.dati.VoceFermata
 import it.palinaroma.dati.adessoMs
@@ -232,12 +233,14 @@ fun notaPosizioneNonTrovata(): HTMLElement = el("div", "nota") {
 /** La Home sotto la ricerca: preferite, fermate vicine, suggerimenti. */
 private fun pagina(stato: StatoHome?, vicine: List<VoceFermata>): List<HTMLElement> {
     val parti = ArrayList<HTMLElement>()
-    // le notizie sulla metro si leggono solo attraverso il ponte
-    if (Ponte.indirizzo.isNotEmpty()) {
-        parti += el("div", "scelte") {
+    parti += el("div", "scelte") {
+        // le notizie sulla metro e le posizioni dei mezzi si leggono solo attraverso il ponte
+        if (Ponte.indirizzo.isNotEmpty()) {
             dentro("a", "scelta", TestiStatoMetro.TITOLO) { setAttribute("href", "#/stato") }
             if (MappaAccesa.si) dentro("a", "scelta", TestiMezziVicini.BREVE) { setAttribute("href", "#/mappa") }
         }
+        dentro("a", "scelta", TestiPunti.TITOLO) { setAttribute("href", "#/acqua") }
+        dentro("a", "scelta", "ZTL") { setAttribute("href", "#/ztl") }
     }
     stato?.avviso?.let { parti += el("p", "nota", it) }
     // la notte: la metro chiude, poi i notturni

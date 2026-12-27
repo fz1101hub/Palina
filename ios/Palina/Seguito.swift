@@ -52,6 +52,23 @@ final class Seguito: NSObject, ObservableObject {
             guard p.horizontalAccuracy >= 0, abs(p.timestamp.timeIntervalSinceNow) < 60 else { return }
             self?.doveSono(lat: p.coordinate.latitude, lon: p.coordinate.longitude, precisione: p.horizontalAccuracy)
         }
+        // "Svegliami alla fermata" acceso, spento o spostato: vale subito, anche a viaggio cominciato
+        Sveglia.condivisa.cambiata = { [weak self] in
+            guard let self, let motore = self.motore else { return }
+            motore.impostaSveglia(codice: Sveglia.condivisa.scelta)
+            guard self.stato != nil, let nuovo = motore.stato() else { return }
+            self.stato = nuovo
+            Sveglia.condivisa.programma(nuovo.sveglia)
+        }
+        PonteWatch.condiviso.azioneViaggio = { [weak self] cosa in
+            switch cosa {
+            case "uscito": self?.stoUscendo()
+            case "successivo": Task { await self?.prendiSuccessivo() }
+            case "sveglio": Sveglia.condivisa.ferma()
+            case "fine": self?.smetti()
+            default: break
+            }
+        }
     }
 
     func prepara(orario: Orario) {
@@ -59,6 +76,7 @@ final class Seguito: NSObject, ObservableObject {
         self.orario = orario
         let motore = MotoreSegui(orario: orario)
         self.motore = motore
+        motore.impostaSveglia(codice: Sveglia.condivisa.scelta)
         // un seguimento di prima (l'app era stata chiusa): si riprende, o si chiude se e' finito
         if let salvato = memoria.string(forKey: "seguito"), let ripreso = motore.riprendi(json: salvato) {
             stato = ripreso
@@ -240,13 +258,20 @@ final class Seguito: NSObject, ObservableObject {
                 } else {
                     nuovo = motore.stato()
                 }
+                var avvisi: [AvvisoOra] = []
                 if nuovo != nil {
                     // gli avvisi di adesso, con le regole del motore (come su Android): una volta sola
-                    for avviso in motore.avvisiDaMostrare() { avvisaOra(avviso) }
+                    avvisi = motore.avvisiDaMostrare()
+                    for avviso in avvisi { avvisaOra(avviso) }
+                    if let sveglia = motore.svegliaAdesso() {
+                        Sveglia.condivisa.suona(sveglia)
+                        avvisi.append(sveglia)
+                    }
                 }
                 if let aggiornato = nuovo != nil ? (motore.stato() ?? nuovo) : nil {
                     stato = aggiornato
                     await mostra(aggiornato)
+                    PonteWatch.condiviso.viaggio(aggiornato, avvisi: avvisi)
                 } else {
                     // passato da un minuto, arrivati, o si segue da due ore: finito
                     stato = nil
@@ -318,6 +343,7 @@ final class Seguito: NSObject, ObservableObject {
         programma(id: Self.idAvviso, alle: s.avvisoAlleMs, titolo: s.avvisoTitolo, testo: s.avvisoTesto, ultimo: &avvisoProgrammato)
         programma(id: Self.idDiscesa, alle: s.discesaAlleMs, titolo: s.discesaTitolo, testo: s.discesaTesto, ultimo: &discesaProgrammata)
         programmaViaggio(s.futuri)
+        Sveglia.condivisa.programma(s.sveglia)
     }
 
     /**
@@ -434,7 +460,11 @@ final class Seguito: NSObject, ObservableObject {
             withIdentifiers: [Self.idAvviso, Self.idDiscesa] + viaggioProgrammato.keys.map { Self.prefissoViaggio + $0 }
         )
         viaggioProgrammato = [:]
-        if stato == nil { Veglia.condivisa.segui(false) }
+        if stato == nil {
+            Veglia.condivisa.segui(false)
+            Sveglia.condivisa.annulla()
+            PonteWatch.condiviso.viaggio(nil, avvisi: [])
+        }
         for attivita in Activity<SeguiAttributi>.activities {
             await attivita.end(nil, dismissalPolicy: .immediate)
         }
@@ -470,6 +500,10 @@ final class DelegatoNotifiche: NSObject, UNUserNotificationCenterDelegate {
         let info = risposta.notification.request.content.userInfo
         let avvisami = info["avvisami"] as? String ?? ""
         let apri = info["apri"] as? String ?? ""
+        if risposta.actionIdentifier == Mattina.spegni {
+            await MainActor.run { Mattina.condivisa.spegniBuongiorno() }
+            return
+        }
         let cosa = risposta.actionIdentifier == "avvisami" && !avvisami.isEmpty ? avvisami : apri
         guard !cosa.isEmpty else { return }
         await MainActor.run { Richieste.condivise.apri = cosa }

@@ -79,6 +79,7 @@ struct ViaggioVista: View {
                         Attribuzione()
                     }
                 }
+                Section { SceltaSvegliamiVista(breve: true) }
             } else {
                 Text(TestiViaggio.shared.NESSUNO).foregroundStyle(.secondary)
             }

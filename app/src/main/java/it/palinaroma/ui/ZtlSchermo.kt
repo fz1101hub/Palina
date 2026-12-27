@@ -127,7 +127,7 @@ fun ZtlSchermo(indietro: () -> Unit) {
             }
             items(v.zone, key = { it.codice }) { z -> RigaZtl(z) }
             item(key = "nota") { Text(TestiZtl.NOTA, style = MaterialTheme.typography.bodySmall, color = Secondario) }
-            item(key = "verde") { RiquadroZtl("Fascia Verde", v.fasciaVerde, false) { pagine.openUri(Ztl.PAGINA_FASCIA_VERDE) } }
+            item(key = "verde") { RiquadroZtl("Fascia Verde", v.fasciaVerde, false, { pagine.openUri(Ztl.PAGINA_FASCIA_VERDE) }) }
             if (!v.bloccoVicino && v.bloccoTitolo != null) item(key = "blocco") { SchedaBlocco(v, false) { pagine.openUri(it) } }
             item(key = "avviso") {
                 Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {

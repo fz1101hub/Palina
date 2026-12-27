@@ -91,6 +91,8 @@ final class Servizi: ObservableObject {
         }
         Task {
             await aggiorna()
+            // il buongiorno di domani, con quello che si sa adesso
+            await Mattina.condivisa.programma(orario: orario)
             finitoUscendo()
         }
     }

@@ -100,6 +100,7 @@ import it.palinaroma.dati.tx
 import it.palinaroma.ponte.FermataDiscesa
 import it.palinaroma.ponte.PropostaAvviso
 import it.palinaroma.ponte.StatoSegui
+import it.palinaroma.ponte.TestiSveglia
 import it.palinaroma.ponte.TestiViaggio
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -347,6 +348,7 @@ fun SchedaAvvisoInCorso(s: StatoSegui, apriScendi: () -> Unit, modifier: Modifie
                 LinearProgressIndicator(progress = { frazione }, color = Accento, trackColor = Bordo, modifier = Modifier.fillMaxWidth())
             }
             Text(s.dettaglio, style = MaterialTheme.typography.bodySmall, color = Secondario)
+            s.sveglia?.let { Text("⏰ " + TestiSveglia.alle(it.alleMs), style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("sveglia-alle")) }
             FlowRowPulsanti {
                 if (apriViaggio != null && s.viaggio != null) {
                     TextButton(onClick = apriViaggio, modifier = Modifier.testTag("tutti-i-passi")) { Text(TestiViaggio.APRI, color = Accento) }

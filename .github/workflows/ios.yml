@@ -429,6 +429,13 @@ jobs:
           prova_schermata ios-58-semplice-percorso 35 -provaSemplice YES -apri semplice:1
           prova_schermata ios-59-impostazioni 14 -apri impostazioni:1 -provaAbbonamento YES
           prova_schermata ios-60-abbonamento-home 20 -provaAbbonamento YES
+          prova_schermata ios-61-acqua 25 -apri acqua:1
+          prova_schermata ios-62-bagni 25 -apri acqua:1 -provaBagni YES
+          prova_schermata ios-63-ztl 25 -apri ztl:1 -provaZtl 1
+          prova_schermata ios-64-ztl-fondo 20 -apri ztl:1 -provaZtl 9 -provaInfondo YES
+          prova_schermata ios-65-pagella 25 -apri linea:64 -provaPagella YES
+          prova_schermata ios-66-sveglia 15 -provaSveglia YES
+          prova_schermata ios-67-buongiorno 14 -apri impostazioni:1 -provaBuongiorno YES
           # 24. Il viaggio a schermo spento: con la posizione permessa Palina resta sveglia dietro un'altra
           # app; con l'interruttore spento iOS la ferma. giri.txt dice quando ha girato il suo ciclo
           xcrun simctl privacy "$dispositivo" grant location it.palinaroma || true
@@ -480,6 +487,15 @@ jobs:
           xcrun simctl launch "$orologio" it.palinaroma.watchkitapp -provaEsempio YES -provaPartenze YES
           sleep 8
           xcrun simctl io "$orologio" screenshot /tmp/esito/schermate/watch-03-partenze.png
+          # il viaggio in corso sull'iPhone, al polso; poi con la sveglia
+          xcrun simctl terminate "$orologio" it.palinaroma.watchkitapp
+          xcrun simctl launch "$orologio" it.palinaroma.watchkitapp -provaEsempio YES -provaViaggio YES
+          sleep 8
+          xcrun simctl io "$orologio" screenshot /tmp/esito/schermate/watch-04-viaggio.png
+          xcrun simctl terminate "$orologio" it.palinaroma.watchkitapp
+          xcrun simctl launch "$orologio" it.palinaroma.watchkitapp -provaEsempio YES -provaViaggio YES -provaSveglia YES
+          sleep 8
+          xcrun simctl io "$orologio" screenshot /tmp/esito/schermate/watch-05-sveglia.png
           xcrun simctl spawn "$dispositivo" log show --last 3m --predicate 'process == "Palina"' --style compact > /tmp/esito/log-app.txt 2>&1 || true
           ls ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i palina > /tmp/esito/crash.txt || true
           # i rapporti degli arresti dell'app, per capire dove

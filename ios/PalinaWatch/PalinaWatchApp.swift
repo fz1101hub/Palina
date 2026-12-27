@@ -18,7 +18,9 @@ struct PalinaWatchApp: App {
                 TabelloneWatch()
                     .navigationDestination(for: String.self) { voce in
                         // "partenze:" + la richiesta delle partenze dal capolinea, altrimenti un treno
-                        if voce.hasPrefix(PREFISSO_PARTENZE) {
+                        if voce == VOCE_VIAGGIO {
+                            ViaggioWatch()
+                        } else if voce.hasPrefix(PREFISSO_PARTENZE) {
                             PartenzeWatch(iniziale: String(voce.dropFirst(PREFISSO_PARTENZE.count)))
                         } else {
                             CorsaWatch(treno: voce)
@@ -26,7 +28,12 @@ struct PalinaWatchApp: App {
                     }
             }
             .environmentObject(archivio)
+            // il viaggio comincia (o e' in corso) sull'iPhone: qui si apre da solo
+            .onChange(of: archivio.viaggio == nil) { _, finito in
+                if finito { percorso.removeAll { $0 == VOCE_VIAGGIO } } else if percorso.isEmpty { percorso = [VOCE_VIAGGIO] }
+            }
             .onAppear {
+                if archivio.viaggio != nil { percorso = [VOCE_VIAGGIO] }
                 // prove sul simulatore: -provaTreno YES apre il primo treno del tabellone di esempio
                 if UserDefaults.standard.bool(forKey: "provaTreno"),
                    let treno = archivio.stato?.fermate.flatMap({ $0.righe }).compactMap({ $0.treno }).first {
@@ -49,6 +56,14 @@ struct TabelloneWatch: View {
 
     var body: some View {
         List {
+            if let v = archivio.viaggio {
+                NavigationLink(value: VOCE_VIAGGIO) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(v.titolo).font(.caption2).foregroundStyle(.secondary)
+                        Text(v.passo).font(.headline).foregroundStyle(ColoriWatch.oro)
+                    }
+                }
+            }
             if let stato = archivio.stato, !stato.fermate.isEmpty {
                 if let nota = stato.nota {
                     Text(nota).font(.footnote).foregroundStyle(ColoriWatch.oro)
@@ -128,6 +143,52 @@ struct RigaWatchVista: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(riga.perVoce)
+    }
+}
+
+/** La voce di navigazione che apre il viaggio in corso. */
+let VOCE_VIAGGIO = "viaggio"
+
+/** Il viaggio in corso sull'iPhone: il passo di adesso, grande, i pulsanti e i passi dopo. */
+struct ViaggioWatch: View {
+    @EnvironmentObject private var archivio: ArchivioWatch
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 15)) { ora in
+            List {
+                if let v = archivio.viaggio {
+                    let adesso = Int64(ora.date.timeIntervalSince1970 * 1000)
+                    if v.daSvegliare {
+                        Button(TestiSveglia.shared.FERMA) { archivio.azioneViaggio("sveglio") }.tint(ColoriWatch.oro).accessibilityIdentifier("sono-sveglio")
+                    }
+                    VStack(spacing: 3) {
+                        Text(v.passo).font(.headline).foregroundStyle(ColoriWatch.oro).multilineTextAlignment(.center)
+                        if v.contoMs > 0 {
+                            let minuti = (v.contoMs - adesso) / 60_000
+                            Text(minuti >= 1 ? "\(minuti) min" : tx("ora§adesso")).font(.system(size: 30, weight: .black, design: .rounded))
+                        }
+                        Text(v.testo).font(.footnote).multilineTextAlignment(.center)
+                        Text(v.dettaglio).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("passo-polso")
+                    if v.mostraUscito { Button(tx("Sto uscendo")) { archivio.azioneViaggio("uscito") } }
+                    if v.mostraSuccessivo { Button(v.testoSuccessivo) { archivio.azioneViaggio("successivo") } }
+                    if !v.poi.isEmpty {
+                        Section(TestiPolso.shared.POI) {
+                            ForEach(Array(v.poi.enumerated()), id: \.offset) { _, p in Text(p).font(.footnote) }
+                        }
+                    }
+                    Text(v.vecchio(adessoMs: adesso) ? TestiPolso.shared.VECCHIO : TestiPolso.shared.aggiornato(ms: v.inviatoMs)).font(.caption2).foregroundStyle(.secondary)
+                    Button(tx("Fine viaggio"), role: .destructive) { archivio.azioneViaggio("fine") }
+                } else {
+                    Text(TestiViaggio.shared.NESSUNO).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .navigationTitle(archivio.viaggio?.titolo ?? TestiPolso.shared.IN_VIAGGIO)
     }
 }
 

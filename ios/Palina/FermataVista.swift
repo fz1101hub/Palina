@@ -40,6 +40,13 @@ struct FermataVista: View {
                 tempi
                 // gli avvisi di Roma Mobilita' sotto i tempi d'attesa, che restano in cima
                 SezioneAvvisi(avvisi: avvisi)
+                // il nasone e il bagno a due passi, se ci sono: si tocca per la mappa
+                if let f = archivio.orario?.fermata(id: fermataId), let vicino = PuntiUtili.shared.vicinoAllaFermata(lat: f.lat, lon: f.lon) {
+                    NavigationLink(value: Destinazione.acqua(PostoAcqua(lat: f.lat, lon: f.lon, nome: f.nome))) {
+                        Label(vicino, systemImage: "drop.fill").foregroundStyle(Tavolozza.accento)
+                    }
+                    .accessibilityIdentifier("acqua-vicina")
+                }
                 Section(tx("Linee")) {
                     ForEach(linee, id: \.self) { l in
                         NavigationLink(value: Destinazione.linea(RichiestaLinea(lineaId: l.lineaId, direzione: Int(l.direzione), fermata: fermataId))) {

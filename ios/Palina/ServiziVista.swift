@@ -84,6 +84,8 @@ struct PulsantiHome: View {
                     .accessibilityIdentifier("timbra")
                 }
                 pulsante(TestiIncontro.shared.TITOLO, "incontro") { navigazione.percorso.append(.incontro) }
+                pulsante(TestiPunti.shared.TITOLO, "acqua") { navigazione.percorso.append(.acqua(nil)) }
+                pulsante("ZTL", "ztl") { navigazione.percorso.append(.ztl) }
                 pulsante(TestiVolo.shared.TITOLO, "volo") {
                     SceltaVolo.condivisa.apri()
                     navigazione.percorso.append(.volo)

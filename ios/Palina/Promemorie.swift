@@ -115,7 +115,10 @@ final class Promemorie: ObservableObject {
     nonisolated static func registraCategoria() {
         let avvisami = UNNotificationAction(identifier: "avvisami", title: tx("Avvisami"), options: [.foreground])
         let categoria = UNNotificationCategory(identifier: categoria, actions: [avvisami], intentIdentifiers: [])
-        UNUserNotificationCenter.current().setNotificationCategories([categoria])
+        // il buongiorno si spegne anche dalla notifica
+        let spegni = UNNotificationAction(identifier: Mattina.spegni, title: TestiBuongiorno.shared.SPEGNI, options: [])
+        let buongiorno = UNNotificationCategory(identifier: Mattina.categoria, actions: [spegni], intentIdentifiers: [])
+        UNUserNotificationCenter.current().setNotificationCategories([categoria, buongiorno])
     }
 
     /** Le voci per le Impostazioni. */

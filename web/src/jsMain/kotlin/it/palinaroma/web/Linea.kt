@@ -37,7 +37,9 @@ fun mostraLinea(lineaId: String, direzioneIniziale: Int, fermataId: String?) {
     val riquadro = riquadroMappa()
     val sotto = el("p", "messaggio rientro")
     val fermate = el("section")
-    App.radice.sostituisci(testata, capo, direzioni, riquadro, sotto, fermate)
+    // la pagella arriva attraverso il ponte (i file della release un browser non li legge)
+    val pagella = if (Ponte.indirizzo.isEmpty()) null else schedaPagella(lineaId, motore.nome)
+    App.radice.sostituisci(*listOfNotNull(testata, capo, direzioni, riquadro, sotto, pagella, fermate).toTypedArray())
 
     var mappa: Mappa? = null
     var stato: StatoLinea? = null

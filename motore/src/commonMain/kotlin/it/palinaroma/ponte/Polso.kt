@@ -79,6 +79,9 @@ object CodificaPolso {
         ),
     )
 
+    /** Fermata la sveglia al polso: lo stesso passo, senza l'avviso (Swift non ha "copy"). */
+    fun senzaEvento(v: ViaggioPolso): ViaggioPolso = v.copy(evento = "", eventoTitolo = "", eventoTesto = "")
+
     fun leggi(json: String?): ViaggioPolso? {
         if (json.isNullOrBlank()) return null
         return runCatching {

@@ -153,6 +153,21 @@ async function prova(tema) {
   await pagina.waitForTimeout(8000);
   await pagina.screenshot({ path: `${cartella}/mappa-${tema}.png` });
   registro.push(`[${tema}] mappa dal vivo: ${await pagina.textContent("p.messaggio.rientro")}`);
+  // acqua e bagni: i dati sono dentro il sito
+  await pagina.goto(indirizzo + "#/acqua");
+  await pagina.waitForSelector(".mappa.leaflet-container", { timeout: 30000 });
+  await pagina.waitForSelector(".punti .voce", { timeout: 30000 });
+  await pagina.waitForTimeout(4000);
+  await pagina.screenshot({ path: `${cartella}/acqua-${tema}.png` });
+  registro.push(`[${tema}] acqua: ${await pagina.locator(".punti .voce").count()} punti, il primo ${await pagina.textContent(".punti .voce .sotto")}`);
+  // le ZTL: sei, con lo stato di adesso
+  await pagina.goto(indirizzo + "#/ztl");
+  await pagina.waitForSelector(".voce.ztl", { timeout: 30000 });
+  await pagina.waitForTimeout(4000);
+  await pagina.screenshot({ path: `${cartella}/ztl-${tema}.png`, fullPage: true });
+  const zone = await pagina.locator(".voce.ztl").count();
+  registro.push(`[${tema}] ztl: ${zone} zone, Centro ${await pagina.textContent(".voce.ztl .stato")}`);
+  if (zone !== 6) fallita = true;
   await pagina.goto(indirizzo + "#/impostazioni");
   await pagina.waitForSelector("select.seleziona", { timeout: 30000 });
   await pagina.selectOption("select.seleziona", "en");

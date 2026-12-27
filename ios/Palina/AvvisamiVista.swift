@@ -222,6 +222,7 @@ struct SchedaSeguito: View {
                 .tint(Tavolozza.oro)
             }
             Text(stato.dettaglio).font(.caption).foregroundStyle(.secondary)
+            if let s = stato.sveglia { Label(TestiSveglia.shared.alle(ms: s.alleMs), systemImage: "alarm").font(.caption).accessibilityIdentifier("sveglia-alle") }
             DisposizioneACapo(spazio: 14) {
                 if conPassi, stato.viaggio != nil {
                     Button(TestiViaggio.shared.APRI) { navigazione.percorso.append(.viaggio) }

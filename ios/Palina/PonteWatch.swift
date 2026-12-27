@@ -17,6 +17,40 @@ final class PonteWatch: NSObject, WCSessionDelegate {
 
     private var attivata = false
 
+    // --- il viaggio al polso
+
+    /** Un pulsante del viaggio toccato sull'orologio. */
+    var azioneViaggio: (@MainActor (String) -> Void)?
+    private let spedizione = SpedizionePolso()
+    /** L'ultimo stato mandato: "Sono sveglio" lo rimanda senza la sveglia. */
+    private var ultimoViaggio: StatoSegui?
+    /** Il contesto e' uno solo: il tabellone e il viaggio insieme, se no uno cancella l'altro. */
+    private var contesto: [String: Any] = [:]
+
+    private func aggiornaContesto(_ chiave: String, _ valore: String) {
+        contesto[chiave] = valore
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, WCSession.default.isWatchAppInstalled else { return }
+        try? WCSession.default.updateApplicationContext(contesto)
+    }
+
+    /** Il passo di adesso all'orologio (nil: finito), quando cambia o c'e' un avviso nuovo. */
+    func viaggio(_ s: StatoSegui?, avvisi: [AvvisoOra]) {
+        ultimoViaggio = s
+        if let json = spedizione.aggiorna(s: s, avvisi: avvisi, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) { manda(json) }
+    }
+
+    /** "Sono sveglio" sull'iPhone: smette anche il polso. */
+    func sveglio() {
+        if let json = spedizione.sveglio(s: ultimoViaggio, adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) { manda(json) }
+    }
+
+    private func manda(_ json: String) {
+        aggiornaContesto("viaggio", json)
+        // con l'app aperta sull'orologio arriva subito
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, WCSession.default.isReachable else { return }
+        WCSession.default.sendMessage(["viaggio": json], replyHandler: nil, errorHandler: nil)
+    }
+
     /**
      * La sessione con l'orologio, all'avvio dell'app (anche quando iOS la apre in
      * sottofondo per una domanda dell'orologio, senza finestra).
@@ -85,6 +119,11 @@ final class PonteWatch: NSObject, WCSessionDelegate {
     nonisolated func sessionDidBecomeInactive(_ session: WCSession) {}
     nonisolated func sessionDidDeactivate(_ session: WCSession) { session.activate() }
 
+    nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        guard let azione = message["azioneViaggio"] as? String else { return }
+        Task { @MainActor in self.azioneViaggio?(azione) }
+    }
+
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
         let richiesta = message["richiesta"] as? String
         let treno = message["treno"] as? String
@@ -98,7 +137,7 @@ final class PonteWatch: NSObject, WCSessionDelegate {
                 let json = await self.tabellone(richiesta: richiesta ?? "")
                 replyHandler(["json": json ?? ""])
                 // anche come contesto: l'orologio lo trova all'avvio, se era spento
-                if let json { try? WCSession.default.updateApplicationContext(["json": json]) }
+                if let json { self.aggiornaContesto("json", json) }
             }
         }
     }

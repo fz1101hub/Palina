@@ -77,6 +77,9 @@ struct AutoMetroVista: View {
                         Button(tx("Riprova")) { Task { await scelta.cerca(orario: archivio.orario, posizione: posizione) } }
                     }
                 }
+                ForEach(Array(esito.avvisi.enumerated()), id: \.offset) { _, a in
+                    Section { Text(a).accessibilityIdentifier("avviso-auto") }.listRowBackground(Tavolozza.oro.opacity(0.18))
+                }
                 if esito.meglioSenza, let solo = esito.soloMezzi { Section { Text(solo).bold().accessibilityIdentifier("solo-mezzi") } }
                 ForEach(Array(esito.viaggi.enumerated()), id: \.offset) { _, v in
                     Section {

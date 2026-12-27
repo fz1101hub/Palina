@@ -83,6 +83,7 @@ INFO_PLIST = {
     "Palina": {
         "NSLocationWhenInUseUsageDescription": "Palina usa la tua posizione per mostrarti le fermate vicine, per calcolare i tragitti e per seguire il tuo viaggio, anche a schermo spento finché dura.",
         "NSCalendarsFullAccessUsageDescription": "Palina legge gli appuntamenti con un indirizzo per dirti a che ora uscire. Per cercare il tragitto va a Transitous solo l'indirizzo: il titolo e le note restano sull'iPhone.",
+        "NSAlarmKitUsageDescription": "Palina mette una sveglia prima della tua fermata, se accendi «Svegliami alla fermata».",
     },
 }
 # I testi dei widget dell'Apple Watch (l'estensione non ha il motore)

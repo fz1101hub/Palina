@@ -37,7 +37,9 @@
   <li><b>Il viaggio guidato</b>: i passi del viaggio in corso, finché dura. La posizione, con la schermata aperta, serve solo sul dispositivo a chiederti se sei ancora alla fermata; se perdi una coincidenza, a Transitous si chiede un percorso dalla fermata in cui dovresti essere, non da dove sei. Su iPhone la posizione resta accesa anche a schermo spento finché dura un viaggio guidato o un «Avvisami»: serve a iOS per non fermare Palina. Non viene salvata né mandata a nessuno, e si spegne nelle Impostazioni.</li>
   <li><b>Il volo</b>, se lo salvi: l'aeroporto, l'ora e da dove parti. Per dirti quando uscire il tragitto si chiede a Transitous circa ogni ora, anche ad app chiusa, con i due punti: la partenza (o l'ultima posizione, se parti da «La mia posizione») e l'aeroporto. Dopo il decollo si cancella; su Android è fuori dal backup.</li>
   <li><b>«Dove ci vediamo»</b>: i due punti di partenza. Il calcolo è tutto sul dispositivo.</li>
-  <li>Tra telefono e orologio (Wear OS, Apple Watch) passano le preferite e i dati per mostrarle, con la sincronizzazione del sistema (Google per Wear OS, Apple per Apple Watch).</li>
+  <li><b>Il buongiorno</b> (si spegne nelle Impostazioni o dalla notifica): l'ora, i giorni e quale tragitto salvato. Per prepararlo quel tragitto si chiede a Transitous, anche ad app chiusa, come per i tragitti salvati; gli avvisi, la pioggia e le domeniche ecologiche si scaricano uguali per tutti.</li>
+  <li><b>ZTL, nasoni e bagni</b>: i confini e i punti sono dentro l'app. Se sei in una ZTL, o qual è il nasone più vicino, si calcola sul dispositivo: la posizione non parte. «Portami lì» apre l'app di mappe che hai, con il punto scelto.</li>
+  <li>Tra telefono e orologio (Wear OS, Apple Watch) passano le preferite e i dati per mostrarle, e i passi del viaggio in corso, con la sincronizzazione del sistema (Google per Wear OS, Apple per Apple Watch).</li>
 </ul>
 
 <h2>Backup e sincronizzazione</h2>
@@ -62,14 +64,14 @@
 <h2>Le fonti dei dati</h2>
 <p>Per i tempi d'attesa, i tragitti e gli avvisi l'app chiede i dati a queste fonti, che come ogni sito ricevono l'indirizzo IP del dispositivo e il nome dell'app:</p>
 <ul>
-  <li>Roma Mobilità (tempo reale, posizione dei mezzi, avvisi e notizie su metro, ferrovie e scioperi; se le notifiche degli avvisi sono accese, anche ad app chiusa, al massimo ogni quarto d'ora);</li>
+  <li>Roma Mobilità (tempo reale, posizione dei mezzi, avvisi e notizie su metro, ferrovie e scioperi, orari delle ZTL e domeniche ecologiche; se le notifiche degli avvisi sono accese, anche ad app chiusa, al massimo ogni quarto d'ora);</li>
   <li>Transitous (tempi, tragitti, ricerca di indirizzi);</li>
   <li>Cotral e BusOne (bus regionali), ASTRAL (treni Roma–Lido, Roma Nord, Termini–Centocelle);</li>
   <li>OpenStreetMap (le mappe di linee e tragitti, su Android e sul sito; su iPhone sono le Mappe di Apple);</li>
   <li>gli operatori di monopattini e bici in condivisione (dati aperti GBFS);</li>
   <li>ATAC (stato di ascensori, scale mobili e accessi delle stazioni della metro, quando apri una stazione);</li>
-  <li>Open-Meteo (le previsioni della pioggia quando cerchi un tragitto, sempre per il centro di Roma: la tua posizione non ci arriva. Si può spegnere nelle Impostazioni);</li>
-  <li>GitHub (aggiornamenti dell'orario, dati sul ritardo tipico delle linee e, una volta al giorno, se c'è una nuova versione).</li>
+  <li>Open-Meteo (le previsioni della pioggia quando cerchi un tragitto e per il buongiorno, sempre per il centro di Roma: la tua posizione non ci arriva. Si può spegnere nelle Impostazioni);</li>
+  <li>GitHub (aggiornamenti dell'orario, dati sul ritardo tipico e la pagella delle linee e, una volta al giorno, se c'è una nuova versione).</li>
 </ul>
 
 <h2>Notifiche</h2>
@@ -104,7 +106,9 @@
   <li><b>The guided trip</b>: the steps of the trip in progress, while it lasts. With its screen open, your location is used on the device only, to ask whether you are still at the stop; if you miss a connection, Transitous is asked for a route from the stop you should be at, not from where you are. On iPhone location stays on, even with the screen off, for as long as a guided trip or an “Alert me” lasts: iOS needs it so as not to stop Palina. It is neither saved nor sent to anyone, and you can turn it off in Settings.</li>
   <li><b>Your flight</b>, if you save it: the airport, the time and where you start from. To tell you when to leave, the journey is requested from Transitous about once an hour, even with the app closed, with its two points: the start (or your last location, if you start from “My location”) and the airport. It is deleted after take-off; on Android it is left out of the backup.</li>
   <li><b>“Where to meet”</b>: the two starting points. Everything is worked out on the device.</li>
-  <li>Between phone and watch (Wear OS, Apple Watch) your favourites and the data to show them are exchanged through the system's own sync (Google for Wear OS, Apple for Apple Watch).</li>
+  <li><b>The good-morning note</b> (you can turn it off in Settings or from the notification): the time, the days and which saved journey. To prepare it, that journey is requested from Transitous, even with the app closed, as for saved journeys; alerts, rain and car-free Sundays are downloaded the same for everyone.</li>
+  <li><b>ZTL, fountains and toilets</b>: the boundaries and the points are inside the app. Whether you are in a ZTL, or which fountain is nearest, is worked out on the device: your location is not sent. “Take me there” opens your maps app with the chosen point.</li>
+  <li>Between phone and watch (Wear OS, Apple Watch) your favourites, the data to show them and the steps of the trip in progress are exchanged through the system's own sync (Google for Wear OS, Apple for Apple Watch).</li>
 </ul>
 
 <h2>Backup and sync</h2>
@@ -129,14 +133,14 @@
 <h2>Data sources</h2>
 <p>For arrival times, journeys and service alerts the app requests data from these sources, which, like any website, receive your device's IP address and the app name:</p>
 <ul>
-  <li>Roma Mobilità (real time, vehicle positions, alerts);</li>
+  <li>Roma Mobilità (real time, vehicle positions, alerts and news, ZTL hours and car-free Sundays);</li>
   <li>Transitous (times, journeys, address search);</li>
   <li>Cotral and BusOne (regional buses), ASTRAL (Roma–Lido, Roma Nord, Termini–Centocelle trains);</li>
   <li>OpenStreetMap (maps of lines and journeys, on Android and the website; on iPhone they are Apple Maps);</li>
   <li>shared scooter and bike operators (open GBFS data);</li>
   <li>ATAC (status of lifts, escalators and entrances of metro stations, when you open a station);</li>
-  <li>Open-Meteo (the rain forecast when you look for a journey, always for central Rome: your location is not sent. You can turn it off in Settings);</li>
-  <li>GitHub (timetable updates, typical-delay data and, once a day, whether there is a new version).</li>
+  <li>Open-Meteo (the rain forecast when you look for a journey and for the good-morning note, always for central Rome: your location is not sent. You can turn it off in Settings);</li>
+  <li>GitHub (timetable updates, typical-delay data and line report cards and, once a day, whether there is a new version).</li>
 </ul>
 
 <h2>Notifications</h2>

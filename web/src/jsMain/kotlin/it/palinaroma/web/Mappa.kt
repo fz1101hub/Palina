@@ -71,6 +71,15 @@ class Mappa(contenitore: HTMLElement) {
         l.polyline(punti.map { arrayOf(it.lat, it.lon) }.toTypedArray(), opzioni).addTo(strati)
     }
 
+    /** Una zona col suo contorno; [piena]: piu' marcata. */
+    fun area(punti: List<Punto>, colore: String, piena: Boolean) {
+        val opzioni: dynamic = js("({ weight: 2 })")
+        opzioni.color = colore
+        opzioni.fillColor = colore
+        opzioni.fillOpacity = if (piena) 0.28 else 0.1
+        l.polygon(punti.map { arrayOf(it.lat, it.lon) }.toTypedArray(), opzioni).addTo(strati)
+    }
+
     fun segni(elenco: List<SegnoMappa>) = elenco.forEach { aggiungi(it, strati) }
 
     /** Le vetture (al posto di quelle di prima). */

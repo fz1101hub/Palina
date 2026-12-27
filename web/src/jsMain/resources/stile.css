@@ -288,3 +288,24 @@ a.scelta { text-decoration: none; color: inherit; }
   .pulsante { height: auto; min-height: 44px; }
   .seleziona, .riga-modulo input { max-width: 100%; min-width: 0; }
 }
+
+/* acqua e bagni, ZTL, pagella */
+.voce.scelto { background: var(--accento-fondo); }
+.voce.ztl .stato { font-weight: 700; color: #81C784; }
+.voce.ztl.attiva .stato { color: #EF9A9A; }
+@media (prefers-color-scheme: light) {
+  .voce.ztl .stato { color: #2E7D32; }
+  .voce.ztl.attiva .stato { color: #C62828; }
+}
+.nota .sotto, .pagella .sotto { font-size: 13px; color: var(--tenue); }
+.scheda-pagella summary { cursor: pointer; }
+.scheda-pagella .scelte { padding-left: 0; padding-right: 0; }
+.pagella .voti { font-weight: 700; }
+.colonne { display: flex; align-items: flex-end; gap: 2px; height: 82px; }
+.colonna { flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--tenue); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 2px; height: 100%; font-size: 10px; }
+.colonna.adesso { color: var(--accento); font-weight: 700; }
+.colonna .asta { display: block; border-radius: 3px 3px 0 0; background: var(--accento); }
+.colonna .asta.bene { background: #4CAF50; }
+.colonna .asta.male { background: #E57373; }
+.colonna .asta.vuota { background: var(--divisore); }
+.colonna .ora { white-space: nowrap; overflow: visible; text-align: center; }

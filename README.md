@@ -23,6 +23,12 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **l'ultimo mezzo per casa** (spento finché non lo accendi nelle Impostazioni): la sera una notifica dice entro quando uscire prima che restino solo i bus notturni, e cosa c'è dopo. Si calcola sul telefono, dall'ultima posizione;
 - **biglietto**: «Ho timbrato» fa partire il conto alla rovescia (BIT, 24/48/72 ore, CIS) con l'avviso prima che scada; nel dettaglio di un tragitto si legge se basta un BIT;
 - **viaggio guidato** («Guidami» su un tragitto): passo per passo, quando uscire, dove scendere e cosa prendere dopo, con le notifiche e i passi sullo schermo. I tempi si correggono con quelli veri; se una coincidenza si perde (o tocchi «L'ho perso») Palina cerca un altro percorso dalla fermata in cui sei. Su iPhone, per aggiornarsi anche a schermo spento, Palina usa la posizione finché il viaggio dura, come un navigatore (si spegne nelle Impostazioni);
+- **«Svegliami alla fermata»** (nel viaggio e nelle Impostazioni): prima di ogni discesa suona e vibra finché non tocchi «Sono sveglio», anche col telefono in silenzioso; alla fermata prima, due fermate prima o 5 minuti prima. Su Android si apre sopra al blocco schermo; da iOS 26 è una sveglia di sistema (AlarmKit), prima suona Palina se il viaggio la tiene sveglia, altrimenti arrivano tre notifiche con lo stesso suono;
+- **il viaggio sull'orologio** (Wear OS e Apple Watch): il passo di adesso col conto alla rovescia, i passi dopo, «Sto uscendo» e «L'ho perso», e il polso che vibra quando c'è da uscire, scendere o cambiare;
+- **buongiorno** (acceso; si spegne nelle Impostazioni o dalla notifica): al mattino, nei giorni e all'ora che scegli, se il tuo tragitto è regolare, a che ora uscire (anche per arrivare entro un'ora), se piove, se c'è sciopero o un blocco del traffico. L'iPhone la prepara prima e la corregge quando può: se è vecchia lo dice;
+- **pagella della linea**: ora per ora, nei feriali, di sabato e nei festivi, quante corse sono in orario e quante hanno posti a sedere, con un voto e il momento migliore. I conti li fa ogni ora `strumenti/affidabilita.py` dal tempo reale di Roma Mobilità (ultime 5 settimane);
+- **ZTL e blocchi del traffico**: quali ZTL sono attive adesso e quando ripartono, sulla mappa coi confini ufficiali, se ci sei dentro, le domeniche ecologiche (con un avviso la sera prima, se lo accendi) e, in «Auto più metro», se l'arrivo è in una ZTL. Gli orari si leggono ogni volta dalla pagina di Roma Mobilità, perché nelle feste cambiano; se non si legge valgono quelli abituali, e l'app lo dice. Fa fede il pannello al varco;
+- **acqua e bagni**: nasoni, fontanelle, case dell'acqua e bagni pubblici più vicini a te o a una fermata, con distanza, accessibilità e se si paga; stanno dentro l'app, funziona senza rete (© OpenStreetMap contributors, ODbL);
 - **mappa dal vivo** (dalla Home; si spegne nelle Impostazioni): tutti i bus e i tram col GPS che si muovono intorno a te, con il filtro per linea; i dati si leggono ogni 15 secondi e solo mentre la si guarda;
 - **abbonamento Metrebus** (Impostazioni): tipo e ultimo giorno. Finché vale, niente biglietti nei tragitti; una notifica tre giorni prima e una l'ultimo giorno;
 - **auto più metro**: dai tragitti, in macchina fino a uno dei 29 parcheggi di scambio e poi coi mezzi, confrontato con i soli mezzi. Il tempo in auto è di Transitous senza traffico, allungato nelle ore di punta; posti liberi e tariffe li dice ATAC. Posizioni dei parcheggi © OpenStreetMap;
@@ -174,7 +180,8 @@ Palina c'è anche come sito, da aprire nel browser o da installare sul telefono 
 - Home con la preferita a cui sei vicino, «di solito a quest'ora», le altre preferite (con i nomi) e le fermate vicine;
 - ricerca per nome o numero di palina, e delle linee;
 - fermata con il tabellone, le linee fissate con la puntina, «ultima corsa» e le linee che ci passano;
-- linea con la mappa (Leaflet e OpenStreetMap), le fermate e le vetture col GPS;
+- linea con la mappa (Leaflet e OpenStreetMap), le fermate, le vetture col GPS e la pagella;
+- acqua e bagni vicini e le ZTL attive adesso, con la mappa;
 - tragitti con partenza e arrivo, quando partire, senza gradini e il dettaglio con la mappa;
 - impostazioni con la lingua, i promemoria (notifiche Web Push) e la [privacy](https://fz1101hub.github.io/Palina/privacy.html).
 
@@ -282,7 +289,9 @@ strumenti/      crea_orario.py: dalle istruzioni SQL al database incluso nell'AP
 Dati open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT), inclusi nell'APK
 con attribuzione. Tragitti calcolati da
 [Transitous](https://transitous.org/sources/) (uso non commerciale, con attribuzione).
-Mappe © OpenStreetMap contributors. App personale, non affiliata ad ATAC, a Roma Servizi per la
+Mappe, nasoni e bagni © OpenStreetMap contributors (ODbL); confini delle ZTL di Roma Servizi per
+la Mobilità (CC BY 3.0 IT). I confini, i nasoni e i bagni si rifanno prima di una versione nuova col
+workflow «Dati fissi» (`strumenti/dati_fissi.py`), che li mette sul ramo `dati-fissi`. App personale, non affiliata ad ATAC, a Roma Servizi per la
 Mobilità né a Transitous.
 
 Codice rilasciato con licenza MIT (vedi `LICENSE`).

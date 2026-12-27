@@ -11,6 +11,7 @@ struct PalinaApp: App {
     @StateObject private var preferiti = Preferiti()
     @StateObject private var tragitti = Tragitti()
     @StateObject private var seguito = Seguito()
+    @ObservedObject private var sveglia = Sveglia.condivisa
     @StateObject private var salvati = Salvati()
     @StateObject private var promemorie = Promemorie.condivisi
     @UIApplicationDelegateAdaptor(DelegatoApp.self) private var delegato
@@ -54,6 +55,9 @@ struct PalinaApp: App {
                     Segnalazioni.condivise.prepara()
                     // backup e sincronizzazione: la prima volta i dati di oggi diventano voci
                     Sincronia.condivisa.avvia()
+                    if let giorni = Prova.ztl { Ztl.shared.prova(tra: KotlinInt(int: Int32(giorni)), adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) }
+                    if Prova.pagella { Pagella.shared.prova(si: true) }
+                    if Prova.sveglia { Sveglia.condivisa.prova() }
                     if Prova.backup { Sincronia.condivisa.provaEsportaReinstallaImporta() }
                     // l'Apple Watch chiede il tabellone all'iPhone
                     PonteWatch.condiviso.avvia(archivio: archivio, preferiti: preferiti, posizione: posizione)
@@ -82,6 +86,7 @@ struct PalinaApp: App {
                     await Servizi.condivisi.programma()
                     await AvvisiLinee.controlla(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie)
                     await Servizi.condivisi.leggiCalendario()
+                    await Mattina.condivisa.programma(orario: orario)
                 }
                 .onChange(of: preferiti.fermate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
                 .onChange(of: preferiti.fissate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
@@ -98,6 +103,7 @@ struct PalinaApp: App {
                             Task {
                                 await Servizi.condivisi.aggiornaStatoMetroSeVecchio()
                                 await Servizi.condivisi.aggiorna()
+                                await Mattina.condivisa.programma(orario: archivio.orario)
                             }
                         }
                     }
@@ -146,8 +152,11 @@ struct PalinaApp: App {
                         await promemorie.programma()
                         await Servizi.condivisi.aggiorna()
                         await Servizi.condivisi.aggiornaStatoMetro()
+                        await Mattina.condivisa.programma(orario: archivio.orario, forza: true)
                     }
                 }
+                // "Svegliami alla fermata": sopra a tutto finche' non si tocca "Sono sveglio"
+                .fullScreenCover(isPresented: Binding(get: { sveglia.suona != nil }, set: { if !$0 { sveglia.ferma() } })) { SvegliaVista() }
         }
         // i widget si aggiornano anche con Palina chiusa, quando iOS lo permette
         .backgroundTask(.appRefresh(PalinaApp.idWidget)) {
@@ -159,6 +168,8 @@ struct PalinaApp: App {
             await DatiWidgetIphone.condiviso.calcolaInSfondo()
             guard !Task.isCancelled else { return }
             await DatiWidgetIphone.condiviso.avvisiInSfondo()
+            guard !Task.isCancelled else { return }
+            await Mattina.condivisa.inSottofondo()
             guard !Task.isCancelled else { return }
             await Sincronia.condivisa.sincronizzaGoogle()
         }
@@ -263,6 +274,9 @@ enum Destinazione: Hashable {
     case incontro
     case volo
     case auto
+    /** Nasoni e bagni (da te, o da una fermata), le ZTL. */
+    case acqua(PostoAcqua?)
+    case ztl
 }
 
 /** Una linea da aprire: la direzione e, se si arriva da una fermata, la corsa da evidenziare. */
@@ -315,6 +329,8 @@ struct Principale: View {
                     case .incontro: IncontroVista()
                     case .volo: VoloVista()
                     case .auto: AutoMetroVista()
+                    case .acqua(let da): AcquaVista(da: da)
+                    case .ztl: ZtlVista()
                     }
                 }
         }
@@ -362,6 +378,9 @@ struct Principale: View {
             navigazione.percorso = [.tragitti]
         } else if cosa == "stato" {
             navigazione.percorso = [.stato]
+        } else if cosa == "ztl" {
+            // dalla notifica del blocco del traffico
+            navigazione.percorso = [.ztl]
         } else if cosa == "viaggio" {
             // dalla notifica o dalla Live Activity del viaggio guidato
             navigazione.percorso = [.viaggio]
@@ -453,6 +472,8 @@ enum Prova {
         case "mappa": return [.mappa]
         case "incontro": return [.incontro]
         case "volo": return [.volo]
+        case "acqua": return [.acqua(nil)]
+        case "ztl": return [.ztl]
         case "semplice": return [.percorsoSemplice]
         case "linea":
             // la direzione a parte (-direzione 0): gli id Cotral hanno gia' i due punti ("C:12")
@@ -506,6 +527,25 @@ enum Prova {
 
     /** `-provaGuida YES`: nel tragitto aperto parte il viaggio guidato (senza chiedere le notifiche). */
     static var guida: Bool { UserDefaults.standard.bool(forKey: "provaGuida") }
+
+    /** `-provaSveglia YES`: "Svegliami alla fermata" acceso, e la sveglia suona subito. */
+    static var sveglia: Bool { UserDefaults.standard.bool(forKey: "provaSveglia") }
+
+    /** `-provaBuongiorno YES`: nelle impostazioni, il buongiorno. */
+    static var buongiorno: Bool { UserDefaults.standard.bool(forKey: "provaBuongiorno") }
+
+    /** `-provaPagella YES`: una pagella finta, gia' aperta. */
+    static var pagella: Bool { UserDefaults.standard.bool(forKey: "provaPagella") }
+
+    /** `-provaZtl 1`: niente rete, e una domenica ecologica tra tanti giorni. */
+    static var ztl: Int? { UserDefaults.standard.object(forKey: "provaZtl") == nil ? nil : UserDefaults.standard.integer(forKey: "provaZtl") }
+
+    /** `-provaBagni YES`: in "Acqua e bagni" si vedono i bagni. `-provaInfondo YES`: la schermata scorre fino in fondo. */
+    static var bagni: Bool { UserDefaults.standard.bool(forKey: "provaBagni") }
+    static var infondo: Bool { UserDefaults.standard.bool(forKey: "provaInfondo") }
+
+    /** Una prova qualunque: nessuno risponderebbe alle domande di iOS. */
+    static let attive: Bool = UserDefaults.standard.dictionaryRepresentation().keys.contains { $0.hasPrefix("prova") || $0 == "apri" }
 
     /** Nella prova del viaggio: quando gira il ciclo, e se Palina e' dietro (per vedere che non si addormenta). */
     @MainActor
