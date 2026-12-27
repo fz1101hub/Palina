@@ -70,10 +70,11 @@ final class Mattina: ObservableObject {
     func prova(orario: Orario?) async -> NotificaBuongiorno? { await prepara(adesso, orario) }
 
     private func prepara(_ alle: Int64, _ orario: Orario?) async -> NotificaBuongiorno? {
-        let qui = PosizioneRicordata.leggi()
+        // come su Android: dove si era la sera va bene anche per la mattina
+        let qui = PosizioneRicordata.conOra(entro: 24 * 3600)
         return try? await motore.notifica(
             s: scelta, salvati: DatiWidgetIphone.condiviso.salvatiPerOrologio().elenco, orario: orario,
-            posizione: qui.map { Punto(lat: $0.0, lon: $0.1) }, alleMs: alle, adessoMs: adesso
+            posizione: qui.map { Punto(lat: $0.lat, lon: $0.lon) }, alleMs: alle, adessoMs: adesso
         )
     }
 
