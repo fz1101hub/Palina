@@ -40,6 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.ScalingLazyListScope
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.OutlinedButton
 import androidx.wear.compose.material3.Text
 import androidx.wear.ongoing.OngoingActivity
 import androidx.wear.ongoing.Status
@@ -260,7 +261,7 @@ internal fun ContenutoViaggio(adessoMs: Long, schermo: @Composable (ScalingLazyL
         item { Text(v.titolo, color = GrigioOrologio, style = MaterialTheme.typography.bodySmall, maxLines = 1) }
         if (v.daSvegliare) {
             item {
-                Button(onClick = { ViaggioAlPolso.azione(context, "sveglio") }, modifier = Modifier.fillMaxWidth()) { Text(TestiSveglia.FERMA) }
+                Button(onClick = { ViaggioAlPolso.azione(context, "sveglio") }, modifier = Modifier.fillMaxWidth()) { Text(TestiSveglia.FERMA, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
             }
         }
         item {
@@ -274,8 +275,8 @@ internal fun ContenutoViaggio(adessoMs: Long, schermo: @Composable (ScalingLazyL
                 Text(v.dettaglio, color = GrigioOrologio, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
         }
-        if (v.mostraUscito) item { Button(onClick = { ViaggioAlPolso.azione(context, "uscito") }, modifier = Modifier.fillMaxWidth()) { Text(tx("Sto uscendo")) } }
-        if (v.mostraSuccessivo) item { Button(onClick = { ViaggioAlPolso.azione(context, "successivo") }, modifier = Modifier.fillMaxWidth()) { Text(v.testoSuccessivo) } }
+        if (v.mostraUscito) item { Button(onClick = { ViaggioAlPolso.azione(context, "uscito") }, modifier = Modifier.fillMaxWidth()) { Text(tx("Sto uscendo"), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) } }
+        if (v.mostraSuccessivo) item { Button(onClick = { ViaggioAlPolso.azione(context, "successivo") }, modifier = Modifier.fillMaxWidth()) { Text(v.testoSuccessivo, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) } }
         if (v.poi.isNotEmpty()) {
             item { Text(TestiPolso.POI, color = OroOrologio, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall) }
             v.poi.forEach { p -> item { Text(p, color = Color.White, style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth()) } }
@@ -286,6 +287,6 @@ internal fun ContenutoViaggio(adessoMs: Long, schermo: @Composable (ScalingLazyL
                 color = GrigioOrologio, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
             )
         }
-        item { Button(onClick = { ViaggioAlPolso.azione(context, "fine") }, modifier = Modifier.fillMaxWidth()) { Text(tx("Fine viaggio")) } }
+        item { OutlinedButton(onClick = { ViaggioAlPolso.azione(context, "fine") }, modifier = Modifier.fillMaxWidth()) { Text(tx("Fine viaggio"), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) } }
     }
 }

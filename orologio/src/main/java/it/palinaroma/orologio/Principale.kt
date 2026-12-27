@@ -111,7 +111,8 @@ class Principale : ComponentActivity() {
         ViaggioAlPolso.carica(this)
         if (savedInstanceState == null) apertura.value = rottaDa(intent)
         setContent {
-            MaterialTheme {
+            // i pulsanti pieni nell'oro di Palina, non nel lilla di Material
+            MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = OroOrologio, onPrimary = Color(0xFF1B1B1B))) {
                 AppPalina(apertura)
             }
         }
