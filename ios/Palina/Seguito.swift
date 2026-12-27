@@ -263,10 +263,7 @@ final class Seguito: NSObject, ObservableObject {
                     // gli avvisi di adesso, con le regole del motore (come su Android): una volta sola
                     avvisi = motore.avvisiDaMostrare()
                     for avviso in avvisi { avvisaOra(avviso) }
-                    if let sveglia = motore.svegliaAdesso() {
-                        Sveglia.condivisa.suona(sveglia)
-                        avvisi.append(sveglia)
-                    }
+                    if let sveglia = motore.svegliaAdesso(), Sveglia.condivisa.suona(sveglia) { avvisi.append(sveglia) }
                 }
                 if let aggiornato = nuovo != nil ? (motore.stato() ?? nuovo) : nil {
                     stato = aggiornato

@@ -36,7 +36,6 @@ import it.palinaroma.avviso.Suoneria
 import it.palinaroma.avviso.SvegliaActivity
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.TestiBuongiorno
-import it.palinaroma.dati.inizialiGiorni
 import it.palinaroma.dati.testoMinutiDelGiorno
 import it.palinaroma.dati.tragittoDelBuongiorno
 import it.palinaroma.ponte.AvvisoOra
@@ -68,16 +67,7 @@ fun SceltaBuongiornoVista() {
     }
     Column(Modifier.padding(horizontal = 16.dp).testTag("scelte-buongiorno")) {
         RigaScelta(TestiBuongiorno.ORA, testoMinutiDelGiorno(s.minuti), "buongiorno-ora") { ora = "alle" }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            inizialiGiorni().forEachIndexed { i, g ->
-                FilterChip(
-                    selected = i + 1 in s.giorni,
-                    onClick = { Archivio.impostaBuongiorno(s.copy(giorni = if (i + 1 in s.giorni) s.giorni - (i + 1) else s.giorni + (i + 1))) },
-                    label = { Text(g) },
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Oro, selectedLabelColor = Inchiostro),
-                )
-            }
-        }
+        RigaGiorni(s.giorni) { giorno, si -> Archivio.impostaBuongiorno(s.copy(giorni = if (si) s.giorni + giorno else s.giorni - giorno)) }
         if (salvati.isEmpty()) {
             Text(TestiBuongiorno.SENZA_TRAGITTI, style = MaterialTheme.typography.bodySmall, color = Secondario, modifier = Modifier.padding(vertical = 6.dp))
         } else {

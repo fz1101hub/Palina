@@ -34,6 +34,10 @@ final class Sveglia: ObservableObject {
     private var fine: Task<Void, Never>?
     /** La sveglia programmata: per quando e per quale discesa. */
     private var programmata: (id: String, alle: Int64)?
+    /** Suona per "Prova la sveglia": non c'entra il viaggio. */
+    private var inProva = false
+    /** Potrebbero esserci notifiche programmate (anche dall'ultima volta che Palina era aperta). */
+    private var daTogliere = true
 
     private init() {
         scelta = UserDefaults.standard.string(forKey: "svegliami") ?? ""
@@ -60,35 +64,45 @@ final class Sveglia: ObservableObject {
 
     // MARK: - Programmata
 
-    /** La prossima sveglia del viaggio (nil: nessuna): si sposta col mezzo. */
+    /** La prossima sveglia del viaggio (nil: non ce ne sono altre): si sposta col mezzo. Quella che sta suonando va avanti. */
     func programma(_ s: AvvisoFuturo?) {
         guard let s, !scelta.isEmpty else {
-            annulla()
+            togliProgrammata()
             return
         }
         if let p = programmata, p.id == s.id, abs(p.alle - s.alleMs) < 20_000 { return }
         programmata = (s.id, s.alleMs)
         let quando = Date(timeIntervalSince1970: Double(s.alleMs) / 1000)
-        togliNotifiche()
+        if suona == nil { togliNotifiche() }
         Task {
-            if #available(iOS 26.0, *), await SveglieDiSistema.metti(quando, titolo: s.titolo) { return }
+            if #available(iOS 26.0, *), await SveglieDiSistema.metti(quando, titolo: s.titolo) {
+                // intanto il viaggio e' finito, o la sveglia si e' spostata
+                if programmata == nil { SveglieDiSistema.togli() }
+                return
+            }
             // un'altra sveglia e' arrivata intanto
             guard programmata?.id == s.id, programmata?.alle == s.alleMs else { return }
             mettiNotifiche(quando, s)
         }
     }
 
-    /** Niente piu' da svegliare: viaggio finito, sveglia spenta. */
-    func annulla() {
-        guard programmata != nil || suona != nil else { return }
-        programmata = nil
-        togliNotifiche()
+    private func togliProgrammata() {
         if #available(iOS 26.0, *) { SveglieDiSistema.togli() }
-        ferma()
+        guard programmata != nil || daTogliere else { return }
+        programmata = nil
+        if suona == nil { togliNotifiche() }
+    }
+
+    /** Niente piu' da svegliare: viaggio finito, o sveglia spenta. Zittisce anche quella che suona. */
+    func annulla() {
+        togliProgrammata()
+        if #available(iOS 26.0, *) { SveglieDiSistema.zittisci() }
+        if !inProva { ferma() }
     }
 
     /** Se iOS ferma Palina: tre notifiche, mezzo minuto una dall'altra, col suono della sveglia. */
     private func mettiNotifiche(_ quando: Date, _ s: AvvisoFuturo) {
+        daTogliere = true
         for i in 0..<3 {
             let tra = quando.timeIntervalSinceNow + Double(i) * 30
             guard tra > 1 else { continue }
@@ -105,6 +119,7 @@ final class Sveglia: ObservableObject {
     }
 
     private func togliNotifiche() {
+        daTogliere = false
         let tutte = (0..<3).map { Self.prefisso + String($0) }
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: tutte)
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: tutte)
@@ -112,20 +127,25 @@ final class Sveglia: ObservableObject {
 
     // MARK: - Adesso
 
-    /** L'ora e' arrivata e Palina e' sveglia: se la sveglia di iOS c'e' suona quella, altrimenti il suono di Palina. */
-    func suona(_ a: AvvisoOra) {
-        if #available(iOS 26.0, *), SveglieDiSistema.staPerSuonare(entro: 30) {
-            programmata = nil
-            return
-        }
-        togliNotifiche()
+    /**
+     * L'ora e' arrivata e Palina e' sveglia: se la sveglia di iOS c'e' suona quella, altrimenti il
+     * suono di Palina. True: suona Palina, e deve vibrare anche il polso (quella di iOS ci arriva da sola).
+     */
+    func suona(_ a: AvvisoOra) -> Bool {
+        let alle = programmata.map { Double($0.alle) / 1000 }
         programmata = nil
+        if #available(iOS 26.0, *), SveglieDiSistema.passaAlSuono() { return false }
+        togliNotifiche()
+        // le notifiche hanno gia' suonato e adesso Palina e' aperta: chi la guarda e' sveglio
+        if let alle, Date().timeIntervalSince1970 - alle > 45, UIApplication.shared.applicationState == .active { return false }
         comincia(a)
+        return true
     }
 
     /** "Prova la sveglia". */
     func prova() {
         comincia(AvvisoOra(id: "sveglia-prova", titolo: TestiSveglia.shared.PROVA, testo: TestiSveglia.shared.PROVA_TESTO))
+        inProva = true
     }
 
     private func comincia(_ a: AvvisoOra) {
@@ -165,6 +185,7 @@ final class Sveglia: ObservableObject {
         c.sound = lettore?.isPlaying == true ? .default : UNNotificationSound(named: UNNotificationSoundName(Self.suono))
         c.interruptionLevel = .timeSensitive
         c.userInfo = ["apri": "viaggio"]
+        daTogliere = true
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: Self.prefisso + "0", content: c, trigger: nil))
     }
 
@@ -172,6 +193,7 @@ final class Sveglia: ObservableObject {
     func ferma() {
         fine?.cancel()
         fine = nil
+        inProva = false
         guard suona != nil || lettore != nil else { return }
         lettore?.stop()
         lettore = nil
@@ -192,6 +214,8 @@ struct DatiSveglia: AlarmMetadata {}
 private enum SveglieDiSistema {
     private static let chiave = "sveglia_sistema"
     private static let chiaveOra = "sveglia_sistema_ora"
+    /** Quella che sta suonando (o ha appena suonato). */
+    private static let chiaveSuona = "sveglia_sistema_suona"
 
     static func permesso(chiedi: Bool) async -> Bool {
         guard !Prova.attive else { return false }
@@ -222,16 +246,36 @@ private enum SveglieDiSistema {
         return true
     }
 
-    /** Ce n'e' una che suona adesso o tra pochi secondi. */
-    static func staPerSuonare(entro secondi: TimeInterval) -> Bool {
-        guard UserDefaults.standard.string(forKey: chiave) != nil else { return false }
-        return abs(UserDefaults.standard.double(forKey: chiaveOra) - Date().timeIntervalSince1970) < secondi
+    /**
+     * L'ora e' arrivata: true se c'e' una sveglia di iOS che suona tra pochi secondi, suona adesso
+     * o ha gia' suonato. Da qui non e' piu' quella "programmata": la prossima non la cancella.
+     */
+    static func passaAlSuono() -> Bool {
+        guard let testo = UserDefaults.standard.string(forKey: chiave) else { return false }
+        let tra = UserDefaults.standard.double(forKey: chiaveOra) - Date().timeIntervalSince1970
+        guard tra < 30, tra > -600 else { return false }
+        UserDefaults.standard.set(testo, forKey: chiaveSuona)
+        UserDefaults.standard.removeObject(forKey: chiave)
+        return true
     }
 
+    /** Via quella programmata (se l'ora e' gia' passata suona, o ha suonato: resta). */
     static func togli() {
         guard let testo = UserDefaults.standard.string(forKey: chiave), let id = UUID(uuidString: testo) else { return }
-        try? AlarmManager.shared.cancel(id: id)
+        if UserDefaults.standard.double(forKey: chiaveOra) > Date().timeIntervalSince1970 {
+            try? AlarmManager.shared.cancel(id: id)
+        } else {
+            UserDefaults.standard.set(testo, forKey: chiaveSuona)
+        }
         UserDefaults.standard.removeObject(forKey: chiave)
+    }
+
+    /** Il viaggio e' finito mentre suonava. */
+    static func zittisci() {
+        guard let testo = UserDefaults.standard.string(forKey: chiaveSuona), let id = UUID(uuidString: testo) else { return }
+        UserDefaults.standard.removeObject(forKey: chiaveSuona)
+        // non ancora suonata: si toglie; se suona adesso si ferma
+        if (try? AlarmManager.shared.stop(id: id)) == nil { try? AlarmManager.shared.cancel(id: id) }
     }
 }
 

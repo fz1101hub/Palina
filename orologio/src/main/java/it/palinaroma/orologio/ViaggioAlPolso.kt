@@ -1,14 +1,18 @@
 package it.palinaroma.orologio
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.VibratorManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -30,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.ScalingLazyListScope
 import androidx.wear.compose.material3.Button
@@ -203,6 +209,23 @@ object ViaggioAlPolso {
             runCatching { NotificationManagerCompat.from(app).cancel(ID_AVVISO) }
         }
         sfondo.launch { ArchivioOrologio.mandaAlTelefono(app, Ponte.AZIONE_VIAGGIO, cosa) }
+    }
+}
+
+/**
+ * Aperta Palina con un viaggio in corso: senza il permesso il polso vibrerebbe senza dire perche'.
+ * Android lo chiede al massimo due volte, poi non risponde piu' e non si insiste.
+ */
+@Composable
+internal fun NotifichePerIlViaggio() {
+    val context = LocalContext.current
+    val viaggio by ViaggioAlPolso.viaggio.collectAsStateWithLifecycle()
+    val permesso = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    LaunchedEffect(viaggio != null) {
+        if (viaggio == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return@LaunchedEffect
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            permesso.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 }
 

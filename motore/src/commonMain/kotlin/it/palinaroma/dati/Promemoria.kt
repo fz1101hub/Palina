@@ -180,6 +180,8 @@ fun testoGiorni(giorni: Set<Int>): String = when {
     giorni == Promemoria.FERIALI -> tx("nei giorni feriali")
     giorni == setOf(6, 7) -> tx("sabato e domenica")
     giorni.isEmpty() -> tx("mai")
+    // "lun-sab": tre giorni o piu' di fila
+    giorni.size >= 3 && giorni.max() - giorni.min() == giorni.size - 1 -> nomeBreveGiorno(giorni.min()) + "-" + nomeBreveGiorno(giorni.max())
     else -> giorni.sorted().joinToString(", ") { nomeBreveGiorno(it) }
 }
 

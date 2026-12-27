@@ -993,6 +993,7 @@ class ProvaSchermate {
             premi(By.text("Metrebus Roma mensile"), 10_000, "il mensile")
             attendi(1_000)
             assertEquals("mese", Archivio.abbonamento.value?.tipo)
+            scorriFinoA(By.res("scadenza-abbonamento"))
             tocca(By.res("scadenza-abbonamento"))
             attendi(1_500)
             schermata("69-abbonamento-data")

@@ -182,6 +182,7 @@ fun AppPalina(apertura: MutableStateFlow<String?>) {
         }
     }
 
+    NotifichePerIlViaggio()
     SwipeDismissableNavHost(navController = navigazione, startDestination = "elenco") {
         composable("elenco") {
             SchermataPalina(adesso, { navigazione.navigate("viaggio") }) { f, r -> navigazione.navigate(rottaRiga(f.id, r.chiaveLinea, r.capolinea)) }

@@ -169,25 +169,7 @@ private fun SceltaOrari(scelta: SceltaAvvisi) {
         )
     }
     Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("orari-avvisi"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            inizialiGiorni().forEachIndexed { i, lettera ->
-                val giorno = i + 1
-                val scelto = giorno in scelta.orari.giorni
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .height(44.dp)
-                        .clip(CircleShape)
-                        .background(if (scelto) Oro else Color.Transparent)
-                        .border(1.5.dp, if (scelto) Oro else Bordo, CircleShape)
-                        .toggleable(value = scelto, role = Role.Checkbox) { Archivio.impostaSceltaAvvisi(scelta.conGiorno(giorno, it)) }
-                        .clearAndSetSemantics { contentDescription = nomeGiornoSettimana(giorno) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(lettera, color = if (scelto) Inchiostro else Testo, fontWeight = FontWeight.Bold)
-                }
-            }
-        }
+        RigaGiorni(scelta.orari.giorni) { giorno, si -> Archivio.impostaSceltaAvvisi(scelta.conGiorno(giorno, si)) }
         scelta.orari.fasce.forEachIndexed { i, f ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(nomeFasciaAvvisi(i), Modifier.weight(1f))
@@ -269,5 +251,29 @@ fun CampanellaLinea(lineaId: String, orario: Orario?) {
             contentDescription = c.etichetta,
             tint = if (c.accesa) Oro else Testo,
         )
+    }
+}
+
+/** I sette giorni in una riga sola: L M M G V S D (1 = lunedi'). */
+@Composable
+internal fun RigaGiorni(giorni: Set<Int>, cambia: (Int, Boolean) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        inizialiGiorni().forEachIndexed { i, lettera ->
+            val giorno = i + 1
+            val scelto = giorno in giorni
+            Box(
+                Modifier
+                    .weight(1f)
+                    .height(44.dp)
+                    .clip(CircleShape)
+                    .background(if (scelto) Oro else Color.Transparent)
+                    .border(1.5.dp, if (scelto) Oro else Bordo, CircleShape)
+                    .toggleable(value = scelto, role = Role.Checkbox) { cambia(giorno, it) }
+                    .clearAndSetSemantics { contentDescription = nomeGiornoSettimana(giorno) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(lettera, color = if (scelto) Inchiostro else Testo, fontWeight = FontWeight.Bold)
+            }
+        }
     }
 }

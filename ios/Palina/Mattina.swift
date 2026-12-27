@@ -94,7 +94,15 @@ final class Mattina: ObservableObject {
             let mancano = alle - adesso
             let ogni: Int64 = mancano < 3 * 3_600_000 ? 10 * 60_000 : 4 * 3_600_000
             if !forza, let prima = preparate[String(alle)], adesso - Int64(prima) < ogni { continue }
-            guard let n = await prepara(alle, orario), scelta.attivo, !Task.isCancelled else { continue }
+            let pronta = await prepara(alle, orario)
+            guard scelta.attivo, !Task.isCancelled else { continue }
+            guard let n = pronta else {
+                // tolto l'ultimo tragitto: quella di prima parlerebbe ancora di lui
+                if DatiWidgetIphone.condiviso.salvatiPerOrologio().elenco.isEmpty {
+                    centro.removePendingNotificationRequests(withIdentifiers: [Self.prefisso + String(alle)])
+                }
+                continue
+            }
             let tra = Double(alle - adesso) / 1000
             guard tra > 1 else { continue }
             let c = Self.contenuto(n)

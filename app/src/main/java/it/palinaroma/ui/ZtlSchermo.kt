@@ -94,7 +94,7 @@ fun ZtlSchermo(indietro: () -> Unit) {
     }
     val avviso by Archivio.avvisoBlocco.collectAsStateWithLifecycle()
     val chiediNotifiche = rememberChiediNotifiche()
-    Scaffold(topBar = { BarraSuperiore(TestiZtl.TITOLO, sottotitolo = s?.qui, indietro = indietro) }) { margini ->
+    Scaffold(topBar = { BarraSuperiore(TestiZtl.TITOLO, indietro = indietro) }) { margini ->
         LazyColumn(
             Modifier.padding(margini).fillMaxSize().testTag("schermo-ztl"),
             contentPadding = PaddingValues(12.dp),
@@ -105,6 +105,7 @@ fun ZtlSchermo(indietro: () -> Unit) {
                 item { LinearProgressIndicator(color = Accento, trackColor = AccentoFondo, modifier = Modifier.fillMaxWidth()) }
                 return@LazyColumn
             }
+            v.qui?.let { q -> item(key = "qui") { Text(q, fontWeight = FontWeight.Medium, modifier = Modifier.testTag("qui-ztl")) } }
             if (v.bloccoVicino) item(key = "blocco") { SchedaBlocco(v, true) { pagine.openUri(it) } }
             v.smog?.let { t -> item(key = "smog") { RiquadroZtl(t, null, true, v.smogUrl?.let { u -> { pagine.openUri(u) } }) } }
             v.straordinario?.let { t -> item(key = "straordinario") { RiquadroZtl(t, null, true, null) } }
