@@ -28,9 +28,9 @@ import kotlin.math.abs
  * Android (notifica in corso) e iPhone (Live Activity).
  */
 
-/** Quando avvisare: all'ora di uscire, quando il mezzo e' a 5 minuti, o a 2. */
+/** Quando avvisare: all'ora di uscire, quando il mezzo e' a 10 minuti, a 5 o a 2. */
 enum class QuandoAvvisare(val codice: String) {
-    USCIRE("uscire"), CINQUE("cinque"), DUE("due");
+    USCIRE("uscire"), DIECI("dieci"), CINQUE("cinque"), DUE("due");
 
     companion object {
         fun da(codice: String?): QuandoAvvisare = entries.firstOrNull { it.codice == codice } ?: CINQUE
@@ -47,6 +47,7 @@ fun minutiAPiedi(metri: Double): Int = max(1, ceil(metri * GIRI / METRI_AL_MINUT
 /** Quanti secondi prima del passaggio avvisare. */
 fun anticipoAvviso(quando: QuandoAvvisare, aPiedi: Int): Long = when (quando) {
     QuandoAvvisare.USCIRE -> (aPiedi + 1) * 60L
+    QuandoAvvisare.DIECI -> 600L
     QuandoAvvisare.CINQUE -> 300L
     QuandoAvvisare.DUE -> 120L
 }
@@ -88,6 +89,7 @@ fun propostaAvviso(riga: RigaOrologio, fermata: String, aPiedi: Int?, quando: Qu
     val scelta = if (quando == QuandoAvvisare.USCIRE && aPiedi == null) QuandoAvvisare.CINQUE else quando
     val opzioni = listOf(
         OpzioneAvviso(QuandoAvvisare.USCIRE.codice, tx("Ora di uscire"), aPiedi != null),
+        OpzioneAvviso(QuandoAvvisare.DIECI.codice, tx("A 10 minuti"), true),
         OpzioneAvviso(QuandoAvvisare.CINQUE.codice, tx("A 5 minuti"), true),
         OpzioneAvviso(QuandoAvvisare.DUE.codice, tx("A 2 minuti"), true),
     )
@@ -125,6 +127,7 @@ fun propostaAvviso(riga: RigaOrologio, fermata: String, aPiedi: Int?, quando: Qu
             "Ti avviso verso le {0}: {1} a piedi più 1 di margine. Se il {2} rallenta, l'avviso si sposta con lui.",
             oraARoma(alle * 1000), testoMinutiLungo(aPiedi ?: 0), riga.linea,
         )
+        scelta == QuandoAvvisare.DIECI -> tx("Ti avviso quando il {0} è a 10 minuti dalla fermata, verso le {1}.", riga.linea, oraARoma(alle * 1000))
         scelta == QuandoAvvisare.CINQUE -> tx("Ti avviso quando il {0} è a 5 minuti dalla fermata, verso le {1}.", riga.linea, oraARoma(alle * 1000))
         else -> tx("Ti avviso quando il {0} è a 2 minuti, verso le {1}: dovrai essere già alla fermata.", riga.linea, oraARoma(alle * 1000))
     }
@@ -545,7 +548,7 @@ class MotoreSegui(private val orario: Orario) {
                             // se il mezzo rallenta si avvisa di nuovo quando si avvicina
                             avvisato = dd.avvisato && (stima.avvisoAlle <= adesso / 1000 + 30 || dd.arrivo <= adesso / 1000 + 30),
                             // la sveglia invece suona di nuovo solo se manca ancora parecchio
-                            svegliato = dd.svegliato && stima.avvisoAlle <= adesso / 1000 + 5 * 60,
+                            svegliato = dd.svegliato && stima.avvisoAlle <= adesso / 1000 + (5 + (quandoSveglia?.minuti ?: 0)) * 60,
                         ),
                     )
                 }

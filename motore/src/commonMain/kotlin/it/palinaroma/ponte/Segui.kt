@@ -42,7 +42,7 @@ data class Seguimento(
     val avvisato: Boolean = false,
     /** Quanti secondi prima del passaggio avvisare (sull'orologio 2 minuti; con "Avvisami" dipende dalla scelta). */
     val anticipo: Long = AVVISO_SECONDI,
-    /** La scelta di "Avvisami": "uscire", "cinque", "due" (vuoto per "Segui" sull'orologio). */
+    /** La scelta di "Avvisami": "uscire", "dieci", "cinque", "due" (vuoto per "Segui" sull'orologio). */
     val quando: String = "",
     /** I minuti a piedi fino alla fermata (0 se non si sanno). */
     val aPiedi: Int = 0,

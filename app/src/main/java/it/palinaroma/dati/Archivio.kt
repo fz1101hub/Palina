@@ -156,9 +156,13 @@ object Archivio {
     private val _buongiorno = MutableStateFlow(SceltaBuongiorno())
     val buongiorno: StateFlow<SceltaBuongiorno> = _buongiorno.asStateFlow()
 
-    /** L'avviso la sera prima di un blocco del traffico. */
+    /** L'avviso il giorno prima di un blocco del traffico. */
     private val _avvisoBlocco = MutableStateFlow(false)
     val avvisoBlocco: StateFlow<Boolean> = _avvisoBlocco.asStateFlow()
+
+    /** A che ora, e quanto prima, arrivano le notifiche. */
+    private val _orariNotifiche = MutableStateFlow(OrariNotifiche())
+    val orariNotifiche: StateFlow<OrariNotifiche> = _orariNotifiche.asStateFlow()
 
     /** La modalita' semplice al posto della Home. */
     private val _semplice = MutableStateFlow(false)
@@ -252,6 +256,7 @@ object Archivio {
         _svegliami.value = impostazioni.getString("svegliami", null).orEmpty()
         _buongiorno.value = CodificaBuongiorno.leggi(memoriaQui.getString("buongiorno", null))
         _avvisoBlocco.value = memoriaQui.getBoolean("avviso_blocco", false)
+        _orariNotifiche.value = CodificaOrariNotifiche.leggi(impostazioni.getString("orari_notifiche", null))
         _volo.value = CodificaVolo.leggi(memoriaQui.getString("volo", null))
         _partenzaVolo.value = CodificaAppuntamenti.leggi(memoriaQui.getString("partenza_volo", null)).firstOrNull()
         _conPioggia.value = impostazioni.getBoolean("tragitti_pioggia", true)
@@ -630,6 +635,12 @@ object Archivio {
     fun impostaAvvisoBlocco(si: Boolean) {
         _avvisoBlocco.value = si
         memoriaQui.edit().putBoolean("avviso_blocco", si).apply()
+        quandoCambianoSveglie?.invoke(app)
+    }
+
+    fun impostaOrariNotifiche(o: OrariNotifiche) {
+        _orariNotifiche.value = o
+        impostazioni.edit().putString("orari_notifiche", CodificaOrariNotifiche.scrivi(o)).apply()
         quandoCambianoSveglie?.invoke(app)
     }
 

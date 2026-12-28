@@ -55,13 +55,16 @@ object TestiVolo {
 }
 
 /** I minuti da scegliere, prima del decollo. */
-fun marginiVolo(): List<Int> = listOf(90, 120, 150, 180)
+fun marginiVolo(): List<Int> = listOf(60, 90, 120, 150, 180, 240)
 
 fun testoMargine(minuti: Int): String = when (minuti) {
+    60 -> tx("1 ora prima")
     90 -> tx("Un'ora e mezza prima")
     120 -> tx("2 ore prima")
     150 -> tx("2 ore e mezza prima")
-    else -> tx("3 ore prima")
+    180 -> tx("3 ore prima")
+    240 -> tx("4 ore prima")
+    else -> tx("{0} min prima", minuti)
 }
 
 /** Un modo di arrivare in aeroporto. */
@@ -158,7 +161,8 @@ suspend fun partenzaPerVolo(orario: Orario?, v: Volo, qui: Punto?, adessoMs: Lon
         val esci = tx("Esci alle {0}", oraARoma(t.partenza))
         val titolo = tx("Volo da {0}", v.dove.nome) + " · " + oraARoma(v.decollo)
         val viaggio = nomi + " · " + tx("arrivi {0}", oraARoma(t.arrivo))
-        val anticipo = 30 * 60_000L
+        // di solito mezz'ora prima; quello scelto da chi viaggia lo mette [PartenzaAppuntamento.quandoAvvisare]
+        val anticipo = OrariNotifiche().volo * 60_000L
         PartenzaAppuntamento(
             id = ID_VOLO, titolo = titolo, esci = esci, viaggio = viaggio, partenza = t.partenza, inizio = v.entro, avvisoAlle = t.partenza - anticipo,
             avvisoTitolo = tx("Volo: esci alle {0}", oraARoma(t.partenza)), avvisoTesto = "$viaggio. " + tx("Decollo alle {0}.", oraARoma(v.decollo)),

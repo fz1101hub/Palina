@@ -202,32 +202,36 @@ fun FoglioAvvisami(
                 }
             }
             Intestazione(tx("Quando").uppercase(), rientro = 0.dp)
-            // le tre scelte in griglia, come nel disegno
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                p.opzioni.forEach { o ->
-                    val scelta = o.codice == p.scelta
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .height(48.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(if (scelta) AccentoFondo else Color.Transparent)
-                            .border(1.5.dp, if (scelta) Accento else Bordo, RoundedCornerShape(14.dp))
-                            .selectable(selected = scelta, enabled = o.abilitata, role = Role.RadioButton, onClick = { quando = o.codice })
-                            .testTag("quando-" + o.codice),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            o.etichetta,
-                            color = when {
-                                !o.abilitata -> Secondario.copy(alpha = 0.5f)
-                                scelta -> Accento
-                                else -> Testo
-                            },
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 14.sp,
-                            maxLines = 1,
-                        )
+            // le scelte in griglia, due per riga
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                p.opzioni.chunked(2).forEach { riga ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        riga.forEach { o ->
+                            val scelta = o.codice == p.scelta
+                            Box(
+                                Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(if (scelta) AccentoFondo else Color.Transparent)
+                                    .border(1.5.dp, if (scelta) Accento else Bordo, RoundedCornerShape(14.dp))
+                                    .selectable(selected = scelta, enabled = o.abilitata, role = Role.RadioButton, onClick = { quando = o.codice })
+                                    .testTag("quando-" + o.codice),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    o.etichetta,
+                                    color = when {
+                                        !o.abilitata -> Secondario.copy(alpha = 0.5f)
+                                        scelta -> Accento
+                                        else -> Testo
+                                    },
+                                    fontWeight = FontWeight.Medium,
+                                    fontSize = 14.sp,
+                                    maxLines = 1,
+                                )
+                            }
+                        }
                     }
                 }
             }

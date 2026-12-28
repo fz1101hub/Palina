@@ -8,7 +8,7 @@ import kotlinx.datetime.number
  * Gli avvisi di Roma Mobilita' che ti riguardano, anche ad app chiusa: le
  * linee fissate, quelle dei tragitti salvati e dei promemoria, quelle usate
  * spesso, le fermate preferite, la metro (vedi SceltaAvvisi.kt). E gli
- * scioperi, con le fasce garantite: in Home e con un avviso la sera prima. Le
+ * scioperi, con le fasce garantite: in Home e con un avviso il giorno prima. Le
  * app controllano ogni tanto in sottofondo; qui le regole.
  */
 
@@ -74,7 +74,7 @@ object CodificaVisti {
         if (json.isNullOrBlank()) null else (runCatching { Json.leggi(json) as? List<*> }.getOrNull())?.mapNotNull { it as? String }?.toSet()
 }
 
-/** Un avviso va detto se vale adesso o entro due giorni; se c'e' l'avviso per domani, quelli futuri li dice lui la sera prima. */
+/** Un avviso va detto se vale adesso o entro due giorni; se c'e' l'avviso per domani, quelli futuri li dice lui il giorno prima. */
 private fun daDire(a: AvvisoServizio, adesso: Long, conDomani: Boolean): Boolean =
     a.attivo(adesso) || (!conDomani && a.periodi.any { it.first in (adesso + 1)..(adesso + 48 * 3600) })
 
@@ -384,14 +384,14 @@ fun titoloSciopero(s: Sciopero): String = when {
 }
 
 /**
- * La notifica dello sciopero: la sera prima (dalle 17) o la mattina stessa,
- * una volta sola. Null se non e' il momento o e' gia' stata data.
+ * La notifica dello sciopero: il giorno prima (dall'ora scelta, [dalle] minuti dalla mezzanotte)
+ * o la mattina stessa, una volta sola. Null se non e' il momento o e' gia' stata data.
  */
-fun notificaSciopero(elenco: List<Sciopero>, visti: Set<String>, adesso: Long): NotificaAvviso? {
-    val ora = oraDelGiornoARoma(adesso * 1000)
+fun notificaSciopero(elenco: List<Sciopero>, visti: Set<String>, adesso: Long, dalle: Int = SceltaAvvisi().oraScioperi): NotificaAvviso? {
+    val minuti = minutiDelGiornoARoma(adesso * 1000)
     // il primo non ancora notificato (due scioperi la stessa sera: arrivano tutti e due, uno per volta)
     val s = elenco.firstOrNull {
-        ((it.domani && ora >= 17) || (it.oggi && ora in 5..10)) && "sciopero:" + it.id !in visti
+        ((it.domani && minuti >= dalle) || (it.oggi && minuti / 60 in 5..10)) && "sciopero:" + it.id !in visti
     } ?: return null
     return NotificaAvviso("sciopero:" + s.id, titoloSciopero(s), listOfNotNull(s.titolo, s.fasce).joinToString(" · "), "home")
 }
@@ -433,8 +433,7 @@ suspend fun controllaAvvisi(
     val completo = adessoMs - ultimoCompletoMs !in 0 until MINUTI_FEED * 60_000L || (inOrario && !scelta.inOrario(ultimoCompletoMs))
     // fuori orario la metro si guarda solo se c'e' da dire che e' ripreso qualcosa di gia' detto
     val ferro = minutiTraControlli(scelta, attive) < 120 && (inOrario || visti.orEmpty().any { it.startsWith(METRO) && (it.endsWith(":f") || it.endsWith(":s")) })
-    val sera = oraDelGiornoARoma(adessoMs) >= ORA_DELLA_SERA
-    val conDomani = scelta.domani && sera && completo && !attive.vuote
+    val conDomani = scelta.domani && minutiDelGiornoARoma(adessoMs) >= scelta.oraDomani && completo && !attive.vuote
     val notizie = if (ferro || (completo && scelta.scioperi)) Infomobilita.ultime() else null
     val notifiche = ArrayList<NotificaAvviso>()
     var memoria: Set<String> = visti ?: setOf(FEED_MAI_LETTO)
@@ -453,7 +452,7 @@ suspend fun controllaAvvisi(
             // le notizie "In agenda" non sono sempre tra le ultime: si guardano quelle in corso
             avvisiDiDomani(avvisi, Infomobilita.inCorso().orEmpty(), attive.linee, orario, memoria, adessoMs)?.let { (n, dette) ->
                 notifiche += n
-                memoria = memoria.filter { !it.startsWith(DOMANI) }.toSet() + dette
+                memoria = senzaIeri(memoria, adessoMs) + dette
                 letto = true
             }
         }
@@ -470,7 +469,7 @@ suspend fun controllaAvvisi(
         }
         if (scelta.scioperi && visti != null) {
             val tutti = avvisi.orEmpty() + scioperiDalleNotizie(Infomobilita.annunciScioperi().orEmpty() + notizie.orEmpty(), adesso)
-            notificaSciopero(scioperi(tutti, adesso), memoria, adesso)?.let {
+            notificaSciopero(scioperi(tutti, adesso), memoria, adesso, scelta.oraScioperi)?.let {
                 notifiche.add(0, it)
                 memoria = memoria + it.id
                 letto = true
@@ -484,14 +483,17 @@ suspend fun controllaAvvisi(
 
 private const val DOMANI = "domani:"
 
-/** Dalle 18 si dice cosa succede il giorno dopo. */
-private const val ORA_DELLA_SERA = 18
+/** Senza le cose dette per i giorni passati: "domani:2026-11-27" serve fino a quel giorno. */
+private fun senzaIeri(visti: Set<String>, adessoMs: Long): Set<String> {
+    val oggi = DOMANI + giornoARoma(adessoMs)
+    return visti.filterTo(HashSet()) { !it.startsWith(DOMANI) || it >= oggi }
+}
 
 /**
  * Quello che comincia domani sulle [linee], in una notifica sola: dal feed (la
  * deviazione che parte alle 6) e dalle notizie ("Domenica temporanea deviazione
- * per la linea 53"). Con le chiavi da ricordare; null se non c'e' niente o si e'
- * gia' detto stasera.
+ * per la linea 53"). Con le chiavi da ricordare; null se non c'e' niente. Detto
+ * una volta, nello stesso giorno si dice solo quello che si e' saputo dopo.
  */
 fun avvisiDiDomani(
     feed: List<AvvisoServizio>,
@@ -502,21 +504,23 @@ fun avvisiDiDomani(
     adessoMs: Long,
 ): Pair<NotificaAvviso, Set<String>>? {
     val domani = domaniARoma(adessoMs).toString()
-    if (DOMANI + domani in visti) return null
+    val giaDetto = DOMANI + domani in visti
     val inizio = istanteDelGiorno(domani)
     // titolo -> linee: il feed ripete lo stesso avviso per ogni linea
     val voci = LinkedHashMap<String, LinkedHashSet<String>>()
     val dette = LinkedHashSet<String>()
     for (n in notizie) {
-        if (n.archiviata || n.inizio != domani) continue
+        val chiave = DOMANI + domani + ":" + n.id
+        if (n.archiviata || n.inizio != domani || chiave in visti) continue
         val mie = (n.stati.filterValues { it != StatoServizio.REGOLARE }.keys + n.bus).filter { it in linee }
         if (mie.isEmpty()) continue
         voci.getOrPut(n.titolo) { LinkedHashSet() } += mie
+        dette += chiave
         if (n.stati.values.any { it == StatoServizio.MODIFICATA }) dette += METRO + n.id + ":m"
     }
     val gia = voci.values.flatten().toSet()
     for (a in feed) {
-        if (a.id in visti || a.attivo(adessoMs / 1000) || eUnoSciopero(a)) continue
+        if (a.id in visti || impronta(a) in visti || a.attivo(adessoMs / 1000) || eUnoSciopero(a)) continue
         if (a.periodi.none { it.first in inizio until inizio + 24 * 3600 }) continue
         val mie = a.linee.filter { it in linee }
         if (mie.isEmpty()) continue
@@ -530,7 +534,76 @@ fun avvisiDiDomani(
     val altri = voci.size - righe.size
     val testo = righe + if (altri > 0) listOf(txn("e {0} altro avviso", "e altri {0} avvisi", altri)) else emptyList()
     val sola = voci.values.flatten().distinct().singleOrNull()
-    return NotificaAvviso(DOMANI + domani, tx("Domani sulle tue linee"), testo.joinToString("\n"), sola?.let { apriLineaONiente(it) } ?: "home") to (dette + (DOMANI + domani))
+    // la seconda volta un'altra notifica: la prima puo' essere ancora da leggere
+    val codice = DOMANI + domani + if (giaDetto) "+" + voci.keys.joinToString().hashCode().toString(36) else ""
+    return NotificaAvviso(codice, tx("Domani sulle tue linee"), testo.joinToString("\n"), sola?.let { apriLineaONiente(it) } ?: "home") to (dette + (DOMANI + domani))
+}
+
+// --- l'iPhone: preparati prima, perche' all'ora scelta Palina puo' non essere sveglia
+
+/** Uno sciopero o un avviso per domani gia' pronto per l'ora scelta. [chiavi]: cosa ricordare quando e' arrivato. */
+data class AvvisoProgrammato(val alleMs: Long, val notifica: NotificaAvviso, val chiavi: Set<String>)
+
+/**
+ * Quelli delle prossime due volte (oggi e domani, o domani e dopodomani), con quello che si sa
+ * adesso. Null: non si e' letto niente, restano quelli di prima. [visti] null: mai controllato.
+ */
+suspend fun avvisiProgrammati(orario: Orario?, scelta: SceltaAvvisi, tue: LeTueLinee, frequenti: Set<String>, visti: Set<String>?, adessoMs: Long): List<AvvisoProgrammato>? {
+    if (visti == null || !(scelta.scioperi || scelta.domani)) return emptyList()
+    val feed = AvvisiRoma.dalFeed()?.takeIf { it.isNotEmpty() } ?: return null
+    val linee = lineeConAvvisi(scelta, tue, frequenti).linee
+    val notizie = Infomobilita.inCorso().orEmpty()
+    val annunci = if (scelta.scioperi) Infomobilita.annunciScioperi().orEmpty() + Infomobilita.ultime().orEmpty() else emptyList()
+    return programmaAvvisi(feed, notizie, annunci, linee, orario, scelta, visti, adessoMs)
+}
+
+/** Il conto di [avvisiProgrammati], senza rete. */
+fun programmaAvvisi(
+    feed: List<AvvisoServizio>, notizie: List<NotiziaMobilita>, annunci: List<NotiziaMobilita>, linee: Set<String>, orario: Orario?,
+    scelta: SceltaAvvisi, visti: Set<String>, adessoMs: Long,
+): List<AvvisoProgrammato> {
+    val pronti = ArrayList<AvvisoProgrammato>()
+    val memoria = HashSet(visti)
+    fun prossime(minuti: Int): List<Long> =
+        (0..2).map { secondiARoma(giornoARoma(adessoMs), minuti / 60, minuti % 60, giorniDopo = it) * 1000 }.filter { it > adessoMs }.take(2)
+    if (scelta.scioperi) {
+        for (alle in prossime(scelta.oraScioperi)) {
+            val quelGiorno = scioperi(feed + scioperiDalleNotizie(annunci, alle / 1000), alle / 1000)
+            while (true) {
+                val n = notificaSciopero(quelGiorno.filter { it.domani }, memoria, alle / 1000, scelta.oraScioperi) ?: break
+                memoria += n.id
+                pronti += AvvisoProgrammato(alle, n, setOf(n.id))
+            }
+        }
+    }
+    if (scelta.domani && linee.isNotEmpty()) {
+        for (alle in prossime(scelta.oraDomani)) {
+            val (n, dette) = avvisiDiDomani(feed, notizie, linee, orario, memoria, alle) ?: continue
+            memoria += dette
+            pronti += AvvisoProgrammato(alle, n, dette)
+        }
+    }
+    return pronti
+}
+
+/** Quelli programmati la cui ora e' passata sono arrivati: non si ripetono. */
+fun conProgrammati(visti: Set<String>?, programmati: List<AvvisoProgrammato>, adessoMs: Long): Set<String>? =
+    visti?.let { v -> v + programmati.filter { it.alleMs <= adessoMs }.flatMap { it.chiavi } }
+
+/** Le notifiche programmate, da ricordare fino alla loro ora (senza i testi, che ha gia' il sistema). */
+object CodificaProgrammati {
+    fun scrivi(elenco: List<AvvisoProgrammato>): String =
+        ScriviJson.testo(elenco.map { mapOf("alle" to it.alleMs, "id" to it.notifica.id, "chiavi" to it.chiavi.sorted()) })
+
+    fun leggi(testo: String?): List<AvvisoProgrammato> = runCatching {
+        (Json.leggi(testo?.takeIf { it.isNotBlank() } ?: return emptyList()) as? List<*>).orEmpty().mapNotNull { v ->
+            val o = v.comeOggetto()
+            AvvisoProgrammato(
+                o.numero("alle")?.toLong() ?: return@mapNotNull null, NotificaAvviso(o.testo("id") ?: return@mapNotNull null, "", "", "home"),
+                (o["chiavi"] as? List<*>).orEmpty().mapNotNull { it as? String }.toSet(),
+            )
+        }
+    }.getOrDefault(emptyList())
 }
 
 /** Le linee che ti interessano ferme adesso, o con una stazione chiusa: in cima alla Home (al massimo 3). Senza rete vuoto. */

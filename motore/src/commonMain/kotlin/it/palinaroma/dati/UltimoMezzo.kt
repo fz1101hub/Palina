@@ -46,7 +46,7 @@ object TestiUltimoMezzo {
     val SCEGLI: String get() = tx("Scegli dove torni")
     val SONO_QUI: String get() = tx("Sono a casa adesso")
     val SONO_QUI_NOTA: String get() = tx("Casa è dove sei ora: il calcolo si fa nel telefono")
-    val ANTICIPO: String get() = tx("Quanto prima")
+    val ANTICIPO: String get() = TestiOrari.QUANTO_PRIMA
     val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: tocca «Aggiorna ora» qui sotto.")
     /** Ultimo mezzo e appuntamenti partono da dove sei. */
     val SERVE_POSIZIONE: String get() = tx("Serve anche la posizione: Palina deve sapere da dove parti.")
@@ -54,11 +54,7 @@ object TestiUltimoMezzo {
     val CANALE: String get() = tx("Quando uscire e biglietto")
     val CANALE_NOTA: String get() = tx("L'ultimo mezzo per casa, gli appuntamenti del calendario e il biglietto che scade")
     val NIENTE_STASERA: String get() = tx("Per stasera niente da dire: sei già a casa, o Palina non sa ancora da dove parti. Aprila nel pomeriggio.")
-    fun anticipo(minuti: Int): String = tx("{0} min prima", minuti)
 }
-
-/** Le scelte per "quanto prima". */
-fun anticipiUltimoMezzo(): List<Int> = listOf(15, 30, 45, 60)
 
 /** "Sono a casa adesso": la casa e' dove sei, senza cercare l'indirizzo. */
 fun casaQui(lat: Double, lon: Double): Luogo = Luogo(TestiUltimoMezzo.CASA, "", lat, lon, TipoLuogo.INDIRIZZO)

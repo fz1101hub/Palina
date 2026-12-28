@@ -20,6 +20,7 @@ struct ImpostazioniVista: View {
     @EnvironmentObject private var promemorie: Promemorie
     @State private var promemoriaAperto: PromemoriaAperto?
     @State private var provato = false
+    @State private var attesaOra: Task<Void, Never>?
     @ObservedObject private var sincronia = Sincronia.condivisa
     @ObservedObject private var servizi = Servizi.condivisi
 
@@ -90,30 +91,27 @@ struct ImpostazioniVista: View {
                 HStack {
                     Text(SceltaAvvisiKt.nomeFasciaAvvisi(indice: Int32(i)))
                     Spacer()
-                    oraFascia(f.inizio) { scelteAvvisi.imposta(scelteAvvisi.scelta.conFascia(indice: Int32(i), inizio: $0, fine: f.fine)) }
+                    oraFascia(f.inizio, SceltaAvvisiKt.nomeFasciaAvvisi(indice: Int32(i))) { scelteAvvisi.imposta(scelteAvvisi.scelta.conFascia(indice: Int32(i), inizio: $0, fine: f.fine)) }
                     Text("–")
-                    oraFascia(f.fine) { scelteAvvisi.imposta(scelteAvvisi.scelta.conFascia(indice: Int32(i), inizio: f.inizio, fine: $0)) }
+                    oraFascia(f.fine, SceltaAvvisiKt.nomeFasciaAvvisi(indice: Int32(i))) { scelteAvvisi.imposta(scelteAvvisi.scelta.conFascia(indice: Int32(i), inizio: f.inizio, fine: $0)) }
                 }
             }
         }
     }
 
-    /** Un'ora della giornata, in minuti dalla mezzanotte (a Roma). */
-    private func oraFascia(_ minuti: Int32, cambia: @escaping (Int32) -> Void) -> some View {
-        DatePicker("", selection: Binding(
-            get: {
-                var parti = Calendar.diRoma.dateComponents([.year, .month, .day], from: Date())
-                parti.hour = Int(minuti) / 60
-                parti.minute = Int(minuti) % 60
-                return Calendar.diRoma.date(from: parti) ?? Date()
-            },
-            set: { data in
-                let parti = Calendar.diRoma.dateComponents([.hour, .minute], from: data)
-                cambia(Int32((parti.hour ?? 0) * 60 + (parti.minute ?? 0)))
-            }
-        ), displayedComponents: .hourAndMinute)
-        .labelsHidden()
-        .environment(\.timeZone, Calendar.diRoma.timeZone)
+    /** Un'ora di una fascia. */
+    private func oraFascia(_ minuti: Int32, _ titolo: String, cambia: @escaping (Int32) -> Void) -> some View {
+        SceltaOra(titolo: titolo, minuti: Int(minuti)) { cambia(Int32($0)) }
+    }
+
+    /** L'ora degli scioperi o degli avvisi per domani: girando la rotella cambia tante volte, si riprogramma alla fine. */
+    private func cambiaOra(_ chiave: String, _ minuti: Int) {
+        scelteAvvisi.imposta(scelteAvvisi.scelta.conOra(chiave: chiave, minuti: Int32(minuti)))
+        attesaOra?.cancel()
+        attesaOra = Task {
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            if !Task.isCancelled { controllaAvvisi() }
+        }
     }
 
     private func leggiLineeConAvvisi() {
@@ -216,6 +214,9 @@ struct ImpostazioniVista: View {
                     }
                     .tint(Tavolozza.oro)
                     .accessibilityIdentifier("avvisi-" + voce.chiave)
+                    if voce.accesa, voce.ora >= 0 {
+                        RigaCheOra(minuti: Int(voce.ora), codice: "ora-avvisi-" + voce.chiave) { cambiaOra(voce.chiave, $0) }
+                    }
                 }
                 interruttoreOrari
                 if scelteAvvisi.scelta.attiva {

@@ -44,7 +44,9 @@ import it.palinaroma.dati.partenzaPerVolo
 import it.palinaroma.dati.metriVicini
 import it.palinaroma.dati.partenzeAppuntamenti
 import it.palinaroma.dati.prossimoControlloUltimoMezzo
+import it.palinaroma.dati.prossimaOraAvvisi
 import it.palinaroma.dati.seraDi
+import it.palinaroma.dati.ultimaOraAvvisi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -105,10 +107,11 @@ object Sveglie {
 
     /** Dice quello che e' ora di dire e mette la prossima sveglia. */
     suspend fun giro(context: Context) = unaAllaVolta.withLock {
-        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null || Archivio.abbonamento.value != null || Archivio.buongiorno.value.attivo || Archivio.avvisoBlocco.value
+        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null || Archivio.abbonamento.value != null || Archivio.buongiorno.value.attivo || Archivio.avvisoBlocco.value ||
+            Archivio.sceltaAvvisi.value.let { it.scioperi || it.domani }
         if (serve) programma(context, System.currentTimeMillis() + RISERVA_MS)
         // il biglietto e gli appuntamenti sono gia' pronti; l'ultimo mezzo aspetta l'orario
-        val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context), buongiorno(context), blocco(context))
+        val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context), buongiorno(context), blocco(context), avvisiAllOra(context))
         if (Archivio.ultimoMezzo.value.pronto) withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
         programma(context, (subito + listOfNotNull(ultimoMezzo(context))).minOrNull())
     }
@@ -153,6 +156,22 @@ object Sveglie {
 
     private fun segnaDetta(context: Context, cosa: String, chiave: String) = memoria(context).edit().putString("detta_$cosa", chiave).apply()
 
+    /**
+     * Gli scioperi e gli avvisi per domani, all'ora scelta: qui solo la sveglia, il controllo lo fa
+     * un lavoro con la rete. Quello periodico ci passerebbe con ore di ritardo.
+     */
+    private fun avvisiAllOra(context: Context): Long? {
+        val s = Archivio.sceltaAvvisi.value
+        val adesso = System.currentTimeMillis()
+        val ora = ultimaOraAvvisi(s, adesso + margine(context)) ?: return null
+        // il telefono era spento: dopo un'ora ci pensa il controllo periodico
+        if (ora > adesso - 3600_000L && ora > memoria(context).getLong("avvisi_ora", 0L) && puoDire(context)) {
+            memoria(context).edit().putLong("avvisi_ora", ora).apply()
+            AvvisiLinee.allOra(context, ora)
+        }
+        return prossimaOraAvvisi(s, adesso + margine(context))?.let { svegliaPer(context, it, adesso) }
+    }
+
     /** Il biglietto: la notifica prima della scadenza. */
     private fun biglietto(context: Context): Long? {
         val b = Archivio.biglietto.value
@@ -160,7 +179,7 @@ object Sveglie {
         // tolto, o timbrato di nuovo: la notifica di quello di prima non vale piu'
         if (memoria(context).contains("detta_$ID_BIGLIETTO") && (chiave == null || !giaDetta(context, ID_BIGLIETTO, chiave))) nonServePiu(context, ID_BIGLIETTO)
         if (b == null || chiave == null) return null
-        val a = avvisoBiglietto(b, b.dal) ?: return null
+        val a = avvisoBiglietto(b, b.dal, Archivio.orariNotifiche.value.biglietto) ?: return null
         val adesso = System.currentTimeMillis()
         if (a.quando > adesso + margine(context)) return svegliaPer(context, a.quando, adesso)
         // la sveglia puo' tardare: finche' il biglietto vale serve ancora
@@ -219,21 +238,20 @@ object Sveglie {
         runCatching { pianificatore.schedule(lavoro.build()) }
     }
 
-    /** L'abbonamento: tre giorni prima e l'ultimo giorno, di mattina. */
+    /** L'abbonamento: qualche giorno prima e l'ultimo giorno, all'ora scelta. */
     private fun abbonamento(context: Context): Long? {
         val a = Archivio.abbonamento.value
-        val avvisi = avvisiAbbonamento(a)
+        val avvisi = avvisiAbbonamento(a, Archivio.orariNotifiche.value)
         val adesso = System.currentTimeMillis()
         // rinnovato o tolto: quella gia' uscita non vale piu'
         val chiave = a?.scade.orEmpty()
         val detta = memoria(context).getString("detta_$ID_ABBONAMENTO", null)
         if (detta != null && detta.substringBefore('|') != chiave) nonServePiu(context, ID_ABBONAMENTO)
-        for ((i, x) in avvisi.withIndex()) {
-            // vale tutto il giorno: il telefono la mattina puo' essere spento
-            val scade = x.quando + 14 * 3600_000L
-            if (adesso < x.quando - margine(context) || adesso >= scade || giaDetta(context, ID_ABBONAMENTO, "$chiave|$i") || !puoDire(context)) continue
-            segnaDetta(context, ID_ABBONAMENTO, "$chiave|$i")
-            mostra(context, ID_ABBONAMENTO, x.titolo, x.testo, "home", scade - adesso)
+        for (x in avvisi) {
+            // vale tutto il giorno: a quell'ora il telefono puo' essere spento
+            if (adesso < x.quando - margine(context) || adesso >= x.fino || giaDetta(context, ID_ABBONAMENTO, "$chiave|g${x.giorniPrima}") || !puoDire(context)) continue
+            segnaDetta(context, ID_ABBONAMENTO, "$chiave|g${x.giorniPrima}")
+            mostra(context, ID_ABBONAMENTO, x.titolo, x.testo, "home", x.fino - adesso)
         }
         return avvisi.map { it.quando }.filter { it > adesso + margine(context) }.minOrNull()?.let { svegliaPer(context, it, adesso) }
     }
@@ -303,19 +321,20 @@ object Sveglie {
         nonServePiu(context, ID_BUONGIORNO)
     }
 
-    /** La sera prima di una domenica ecologica; le date si rileggono al piu' una volta al giorno. */
+    /** Il giorno prima di una domenica ecologica, all'ora scelta; le date si rileggono al piu' una volta al giorno. */
     private suspend fun blocco(context: Context): Long? {
         if (!Archivio.avvisoBlocco.value) {
             if (memoria(context).contains("detta_$ID_BLOCCO")) nonServePiu(context, ID_BLOCCO)
             return null
         }
         val adesso = System.currentTimeMillis()
-        // tre ore di tolleranza: la sera fino alle 22
-        val avvisi = withTimeoutOrNull(6_000) { withContext(Dispatchers.IO) { avvisiBlocco(Ztl.situazione(adesso).blocchi, adesso - 3 * 3600_000L) } } ?: return adesso + 3600_000L
+        // fino a mezzanotte: poi "domani" non sarebbe piu' vero
+        val avvisi = withTimeoutOrNull(6_000) { withContext(Dispatchers.IO) { avvisiBlocco(Ztl.situazione(adesso).blocchi, adesso, Archivio.orariNotifiche.value.blocco) } } ?: return adesso + 3600_000L
         for (a in avvisi) {
             if (adesso < a.alleMs - margine(context) || giaDetta(context, ID_BLOCCO, a.giorno) || !puoDire(context)) continue
             segnaDetta(context, ID_BLOCCO, a.giorno)
-            mostra(context, ID_BLOCCO, a.titolo, a.testo, "ztl", 12 * 3600_000L)
+            // resta fino alla mattina dopo, quando serve
+            mostra(context, ID_BLOCCO, a.titolo, a.testo, "ztl", a.fino + 8 * 3600_000L - adesso)
         }
         // gli orari di quel giorno li dice l'ordinanza, di solito uscita la settimana stessa
         val prossimo = avvisi.map { it.alleMs }.filter { it > adesso + margine(context) }.minOrNull()
@@ -411,9 +430,10 @@ object Sveglie {
         return trovati
     }
 
-    /** "Esci alle 14:22" dieci minuti prima, dalle partenze gia' calcolate. */
+    /** "Esci alle 14:22", quanto prima lo dice la scelta; dalle partenze gia' calcolate. */
     private fun appuntamenti(context: Context): Long? {
         val adesso = System.currentTimeMillis()
+        val orari = Archivio.orariNotifiche.value
         val tutti = (if (Archivio.conCalendario.value && puoLeggereCalendario(context)) Archivio.appuntamenti.value else emptyList()) +
             listOfNotNull(Archivio.partenzaVolo.value)
         // spostato, cancellato, o spento tutto: la notifica gia' uscita non vale piu'; le tracce degli appuntamenti passati si tolgono
@@ -423,14 +443,14 @@ object Sveglie {
             nonServePiu(context, chiave.removePrefix("detta_"))
         }
         val inVista = appuntamentiInVista(tutti, adesso)
-        for (a in inVista.filter { it.avvisoAlle <= adesso + margine(context) }) {
+        for (a in inVista.filter { it.quandoAvvisare(orari) <= adesso + margine(context) }) {
             // l'ora di uscire puo' cambiare: si ridice solo se cambia l'appuntamento
             val cosa = TestiCalendario.codice(a.id)
             if (giaDetta(context, cosa, a.inizio.toString()) || !puoDire(context)) continue
             segnaDetta(context, cosa, a.inizio.toString())
             mostra(context, cosa, a.avvisoTitolo, a.avvisoTesto, a.apri, a.inizio - adesso)
         }
-        return inVista.map { it.avvisoAlle }.filter { it > adesso + margine(context) }.minOrNull()?.let { svegliaPer(context, it, adesso) }
+        return inVista.map { it.quandoAvvisare(orari) }.filter { it > adesso + margine(context) }.minOrNull()?.let { svegliaPer(context, it, adesso) }
     }
 
     // --- la notifica

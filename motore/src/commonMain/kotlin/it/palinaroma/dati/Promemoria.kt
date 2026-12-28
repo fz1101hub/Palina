@@ -27,7 +27,7 @@ data class Promemoria(
     val capolinea: String = "",
     /** "64" (per i testi, anche senza l'orario). */
     val nomeLinea: String = "",
-    /** Come per "Avvisami": "uscire", "cinque", "due". */
+    /** Come per "Avvisami": "uscire", "dieci", "cinque", "due". */
     val quando: String = QuandoAvvisare.CINQUE.codice,
     val tragittoId: String = "",
     val attivo: Boolean = true,
@@ -151,6 +151,7 @@ fun promemoriaTra(elenco: List<Promemoria>, dalMs: Long, alMs: Long): List<Prome
 /** Le scelte di "Avvisami" per un promemoria: codice -> etichetta (come nel foglio "Avvisami"). */
 fun sceltePromemoria(): List<Pair<String, String>> = listOf(
     QuandoAvvisare.USCIRE.codice to tx("Ora di uscire"),
+    QuandoAvvisare.DIECI.codice to tx("A 10 minuti"),
     QuandoAvvisare.CINQUE.codice to tx("A 5 minuti"),
     QuandoAvvisare.DUE.codice to tx("A 2 minuti"),
 )

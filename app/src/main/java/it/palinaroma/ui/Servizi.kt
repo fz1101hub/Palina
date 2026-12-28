@@ -100,12 +100,13 @@ import it.palinaroma.dati.PartenzaAppuntamento
 import it.palinaroma.dati.StatoFerro
 import it.palinaroma.dati.StatoLineaFerro
 import it.palinaroma.dati.TestiBiglietto
+import it.palinaroma.dati.OrariNotifiche
 import it.palinaroma.dati.TestiCalendario
+import it.palinaroma.dati.TestiOrari
 import it.palinaroma.dati.TestiDiario
 import it.palinaroma.dati.TestiPioggia
 import it.palinaroma.dati.TestiStatoMetro
 import it.palinaroma.dati.TestiUltimoMezzo
-import it.palinaroma.dati.anticipiUltimoMezzo
 import it.palinaroma.dati.avvisoUltimoMezzo
 import it.palinaroma.dati.cartaBiglietto
 import it.palinaroma.dati.conPartenzeProgrammate
@@ -467,6 +468,13 @@ fun SceltaAbbonamento() {
                 Text(carta.sotto, Modifier.weight(1f), color = if (carta.valido) Testo else Accento)
                 TextButton(onClick = { data = true }, modifier = Modifier.testTag("scadenza-abbonamento")) { Text(TestiAbbonamento.SCADE, color = Accento) }
             }
+            RigaAnticipoNotifica(OrariNotifiche.ABBONAMENTO_GIORNI)
+            RigaOraNotifica(OrariNotifiche.ABBONAMENTO)
+        }
+        // con l'abbonamento valido non c'e' niente da timbrare
+        if (a?.valido(adesso) != true) {
+            RigaAnticipoNotifica(OrariNotifiche.BIGLIETTO, titolo = TestiOrari.BIGLIETTO)
+            Text(TestiOrari.BIGLIETTO_NOTA, style = MaterialTheme.typography.bodySmall, color = Secondario)
         }
     }
 }
@@ -581,16 +589,7 @@ fun SceltaUltimoMezzoCasa(scegliCasa: () -> Unit) {
             Text(scelta.casa?.nome ?: TestiUltimoMezzo.SCEGLI, color = Accento, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 220.dp))
         }
     }
-    FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        anticipiUltimoMezzo().forEach { m ->
-            FilterChip(
-                selected = scelta.anticipo == m,
-                onClick = { Archivio.impostaUltimoMezzo(scelta.conAnticipo(m)) },
-                label = { Text(TestiUltimoMezzo.anticipo(m)) },
-                colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Oro, selectedLabelColor = Inchiostro),
-            )
-        }
-    }
+    RigaQuantoPrima(scelta.anticipo, TestiOrari.ultimoMezzo(scelta.anticipo), "anticipo-ultimo-mezzo", Modifier.padding(start = 16.dp, end = 8.dp)) { Archivio.impostaUltimoMezzo(scelta.conAnticipo(it)) }
     // cosa direbbe stasera, con quello che Palina sa adesso
     val stasera by produceState<String?>(initialValue = null, scelta, orario) {
         val o = orario
@@ -632,6 +631,7 @@ fun SceltaCalendario() {
             else -> permesso.launch(Manifest.permission.READ_CALENDAR)
         }
     }
+    if (acceso && Sveglie.puoLeggereCalendario(context)) RigaAnticipoNotifica(OrariNotifiche.APPUNTAMENTI, Modifier.padding(start = 16.dp, end = 8.dp))
     if (negato) Text(TestiCalendario.NEGATO, style = MaterialTheme.typography.bodySmall, color = Accento, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
     // lo stesso avviso c'e' gia' sotto l'ultimo mezzo, se e' acceso
     val ultimo by Archivio.ultimoMezzo.collectAsStateWithLifecycle()

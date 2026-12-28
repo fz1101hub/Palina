@@ -77,7 +77,7 @@ struct PromemoriaVista: View {
                                 Text(etichette[i]).tag(codice)
                             }
                         }
-                        .pickerStyle(.segmented)
+                        .tint(Tavolozza.accento)
                     } header: {
                         Text(tx("Avvisami"))
                     } footer: {

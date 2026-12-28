@@ -29,10 +29,13 @@ data class SceltaAvvisi(
     val frequenti: Boolean = true,
     /** Tutta la metro e le ferrovie urbane, anche quelle che non si usano. */
     val metro: Boolean = false,
-    /** Gli scioperi, la sera prima. */
+    /** Gli scioperi, il giorno prima all'ora [oraScioperi]. */
     val scioperi: Boolean = true,
-    /** Cortei, lavori e deviazioni annunciati per il giorno dopo sulle linee scelte, la sera prima. */
+    /** Cortei, lavori e deviazioni annunciati per il giorno dopo sulle linee scelte, all'ora [oraDomani]. */
     val domani: Boolean = true,
+    /** Da che ora del giorno prima, in minuti dalla mezzanotte. */
+    val oraScioperi: Int = 17 * 60,
+    val oraDomani: Int = 18 * 60,
     /** Solo in certi orari ([orari]): fuori, le chiusure e le deviazioni aspettano. */
     val soloOrari: Boolean = false,
     val orari: OrariAvvisi = OrariAvvisi(),
@@ -42,7 +45,7 @@ data class SceltaAvvisi(
     /** C'e' qualcosa da controllare in sottofondo. */
     val attiva: Boolean get() = tue || frequenti || metro || scioperi || linee.values.any { it }
 
-    /** Adesso si puo' avvisare (gli scioperi e gli avvisi per domani arrivano comunque la sera prima). */
+    /** Adesso si puo' avvisare (gli scioperi e gli avvisi per domani hanno la loro ora). */
     fun inOrario(ms: Long): Boolean {
         if (!soloOrari) return true
         val minuti = minutiDelGiornoARoma(ms)
@@ -55,6 +58,7 @@ data class SceltaAvvisi(
 object CodificaSceltaAvvisi {
     fun scrivi(s: SceltaAvvisi): String = ScriviJson.testo(
         mapOf("tue" to s.tue, "frequenti" to s.frequenti, "metro" to s.metro, "scioperi" to s.scioperi, "domani" to s.domani, "linee" to s.linee,
+            "oraScioperi" to s.oraScioperi, "oraDomani" to s.oraDomani,
             "soloOrari" to s.soloOrari, "giorni" to s.orari.giorni.sorted(), "fasce" to s.orari.fasce.map { listOf(it.inizio, it.fine) },
         ),
     )
@@ -66,12 +70,15 @@ object CodificaSceltaAvvisi {
     fun leggi(json: String?, avvisiLinee: Boolean): SceltaAvvisi {
         val m = json?.takeIf { it.isNotBlank() }?.let { runCatching { Json.leggi(it) }.getOrNull() }.comeOggetto()
         fun vero(chiave: String, altrimenti: Boolean) = m[chiave] as? Boolean ?: altrimenti
+        fun ora(chiave: String, altrimenti: Int) = m.numero(chiave)?.toInt()?.takeIf { it in 0..1439 } ?: altrimenti
         return SceltaAvvisi(
             tue = vero("tue", avvisiLinee),
             frequenti = vero("frequenti", avvisiLinee),
             metro = vero("metro", false),
             scioperi = vero("scioperi", avvisiLinee),
             domani = vero("domani", avvisiLinee),
+            oraScioperi = ora("oraScioperi", SceltaAvvisi().oraScioperi),
+            oraDomani = ora("oraDomani", SceltaAvvisi().oraDomani),
             soloOrari = vero("soloOrari", false),
             orari = OrariAvvisi(
                 giorni = (m["giorni"] as? List<*>)?.mapNotNull { (it as? Number)?.toInt() }?.filter { it in 1..7 }?.toSet() ?: OrariAvvisi().giorni,
@@ -86,7 +93,7 @@ object CodificaSceltaAvvisi {
 }
 
 /** Una voce delle Impostazioni. */
-data class VoceAvvisi(val chiave: String, val titolo: String, val testo: String, val accesa: Boolean)
+data class VoceAvvisi(val chiave: String, val titolo: String, val testo: String, val accesa: Boolean, /** A che ora arriva (minuti dalla mezzanotte), se si sceglie; -1: quando succede. */ val ora: Int = -1)
 
 /** Gli interruttori delle Impostazioni, nell'ordine in cui si mostrano. */
 fun vociAvvisi(s: SceltaAvvisi): List<VoceAvvisi> = listOf(
@@ -102,10 +109,10 @@ fun vociAvvisi(s: SceltaAvvisi): List<VoceAvvisi> = listOf(
         "metro", tx("Tutta la metro e le ferrovie"),
         tx("Linee interrotte e stazioni chiuse di Metro A, B, B1 e C, Metromare, Roma Nord, Termini-Centocelle e FL, anche se non le usi; e quando il servizio riprende."), s.metro,
     ),
-    VoceAvvisi("scioperi", tx("Scioperi"), tx("La sera prima, con le fasce garantite."), s.scioperi),
+    VoceAvvisi("scioperi", tx("Scioperi"), tx("Il giorno prima, con le fasce garantite."), s.scioperi, s.oraScioperi),
     VoceAvvisi(
         "domani", tx("Avvisi per domani"),
-        tx("La sera prima: cortei, lavori e deviazioni già annunciati per il giorno dopo sulle linee scelte qui sopra."), s.domani,
+        tx("Il giorno prima: cortei, lavori e deviazioni già annunciati sulle linee scelte qui sopra."), s.domani, s.oraDomani,
     ),
 )
 
@@ -115,7 +122,7 @@ fun voceOrariAvvisi(s: SceltaAvvisi): VoceAvvisi = VoceAvvisi(
     if (s.soloOrari && s.orari.vuoti) {
         tx("Così non arriva nessun avviso: scegli almeno un giorno e una fascia.")
     } else if (s.soloOrari) {
-        tx("Fuori orario gli avvisi aspettano: se all'inizio della fascia la linea è ancora ferma, lo sai allora. Scioperi e avvisi per domani arrivano comunque la sera prima.")
+        tx("Fuori orario gli avvisi aspettano: se all'inizio della fascia la linea è ancora ferma, lo sai allora. Scioperi e avvisi per domani arrivano comunque, alla loro ora.")
     } else {
         tx("Per esempio nei giorni feriali, quando vai al lavoro e quando torni.")
     },
@@ -143,6 +150,26 @@ fun SceltaAvvisi.conVoce(chiave: String, accesa: Boolean): SceltaAvvisi = when (
     "orari" -> copy(soloOrari = accesa)
     else -> this
 }
+
+/** L'ora di una voce ([VoceAvvisi.ora]), in minuti dalla mezzanotte. */
+fun SceltaAvvisi.conOra(chiave: String, minuti: Int): SceltaAvvisi = when (chiave) {
+    "scioperi" -> copy(oraScioperi = minuti.coerceIn(0, 1439))
+    "domani" -> copy(oraDomani = minuti.coerceIn(0, 1439))
+    else -> this
+}
+
+/** Le ore scelte per gli scioperi e gli avvisi per domani (quelli accesi), dei giorni intorno a [ms]. */
+private fun oreScelte(s: SceltaAvvisi, ms: Long, giorni: IntRange): List<Long> {
+    val oggi = giornoARoma(ms)
+    return listOfNotNull(s.oraScioperi.takeIf { s.scioperi }, s.oraDomani.takeIf { s.domani }).distinct()
+        .flatMap { m -> giorni.map { secondiARoma(oggi, m / 60, m % 60, giorniDopo = it) * 1000 } }.sorted()
+}
+
+/** La prossima ora in cui guardare scioperi e avvisi per domani, dopo [ms]; null se sono spenti. */
+fun prossimaOraAvvisi(s: SceltaAvvisi, ms: Long): Long? = oreScelte(s, ms, 0..1).firstOrNull { it > ms }
+
+/** L'ultima passata, fino a [ms] compreso. */
+fun ultimaOraAvvisi(s: SceltaAvvisi, ms: Long): Long? = oreScelte(s, ms, -1..0).lastOrNull { it <= ms }
 
 /** Le linee e le fermate da controllare: quelle delle scelte accese, piu' le campanelle accese, meno quelle spente. */
 fun lineeConAvvisi(s: SceltaAvvisi, tue: LeTueLinee, frequenti: Set<String>): LeTueLinee {

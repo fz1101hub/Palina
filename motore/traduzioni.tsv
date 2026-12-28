@@ -16,11 +16,14 @@ it	en	fr	es	de	pt
 , {0} minuti di ritardo	, {0} minutes late	, {0} minutes de retard	, {0} minutos de retraso	, {0} Minuten Verspätung	, {0} minutos de atraso
 . Palina {0}.	. Stop {0}.	. Arrêt {0}.	. Parada {0}.	. Haltestelle {0}.	. Parada {0}.
 . Stazione.	. Station.	. Gare.	. Estación.	. Bahnhof.	. Estação.
+1 ora prima	1 hour before	1 heure avant	1 hora antes	1 Stunde vorher	1 hora antes
+15 min prima il BIT, 1 ora gli altri	15 min before for BIT, 1 hour for others	15 min avant pour le BIT, 1 h pour les autres	15 min antes el BIT, 1 hora los demás	15 min vorher beim BIT, sonst 1 Stunde	15 min antes para o BIT, 1 hora os outros
 2 ore e mezza prima	2 and a half hours before	2 h 30 avant	2 horas y media antes	2½ Stunden vorher	2 horas e meia antes
 2 ore prima	2 hours before	2 heures avant	2 horas antes	2 Stunden vorher	2 horas antes
 3 ore prima	3 hours before	3 heures avant	3 horas antes	3 Stunden vorher	3 horas antes
-5 minuti prima	5 minutes before	5 minutes avant	5 minutos antes	5 Minuten vorher	5 minutos antes
+4 ore prima	4 hours before	4 heures avant	4 horas antes	4 Stunden vorher	4 horas antes
 ; per le stazioni dopo è una stima.	; for later stations it is an estimate.	; pour les gares suivantes, c'est une estimation.	; para las estaciones siguientes es una estimación.	; für die folgenden Bahnhöfe ist es eine Schätzung.	; para as estações seguintes é uma estimativa.
+A 10 minuti	10 minutes away	À 10 minutes	A 10 minutos	10 Minuten vorher	A 10 minutos
 A 2 minuti	2 minutes away	À 2 minutes	A 2 minutos	2 Minuten vorher	A 2 minutos
 A 5 minuti	5 minutes away	À 5 minutes	A 5 minutos	5 Minuten vorher	A 5 minutos
 A che ora	What time	À quelle heure	A qué hora	Um wie viel Uhr	A que horas
@@ -77,7 +80,6 @@ All'ora scelta arriva una notifica: quando uscire, con che mezzi e a che ora arr
 Alla fermata prima	At the stop before	À l'arrêt d'avant	En la parada anterior	An der Haltestelle davor	Na parada anterior
 Alla rotonda prosegui	At the roundabout, continue	Au rond-point, continuez	En la rotonda, continúa	Im Kreisverkehr weiter	Na rotatória, continue
 Alla rotonda prosegui in {0}	At the roundabout, continue onto {0}	Au rond-point, continuez sur {0}	En la rotonda, continúa por {0}	Im Kreisverkehr weiter auf {0}	Na rotatória, continue pela {0}
-Alle 19 della sera prima di una domenica ecologica.	At 7 pm the evening before a car-free Sunday.	À 19 h la veille d'un dimanche écologique.	A las 19 de la víspera de un domingo ecológico.	Um 19 Uhr am Abend vor einem autofreien Sonntag.	Às 19h da véspera de um domingo ecológico.
 alle {0}	at {0}	à {0}	a las {0}	um {0}	às {0}
 Alle {0}: {1}	At {0}: {1}	À {0} h : {1}	A las {0}: {1}	Um {0} Uhr: {1}	Às {0}: {1}
 Allineato {0}	Synced {0}	Synchronisé {0}	Sincronizado {0}	Abgeglichen {0}	Sincronizado {0}
@@ -115,6 +117,7 @@ Apro l'orario…	Opening the timetable…	Ouverture des horaires…	Abriendo el 
 Arriva a {0} in arrivo · a {1} in linea d'aria	Arriving at {0} now · {1} away as the crow flies	Arrive à {0} maintenant · à {1} à vol d'oiseau	Llega a {0} ahora · a {1} en línea recta	Erreicht {0} jetzt · {1} Luftlinie	Chega a {0} agora · a {1} em linha reta
 Arriva a {0} tra {1} min · a {2} in linea d'aria	Arrives at {0} in {1} min · {2} away as the crow flies	Arrive à {0} dans {1} min · à {2} à vol d'oiseau	Llega a {0} en {1} min · a {2} en línea recta	Erreicht {0} in {1} Min. · {2} Luftlinie	Chega a {0} em {1} min · a {2} em linha reta
 Arriva a {0} · a {1} in linea d'aria	Heading to {0} · {1} away as the crow flies	Va vers {0} · à {1} à vol d'oiseau	Va hacia {0} · a {1} en línea recta	Fährt nach {0} · {1} Luftlinie	Indo para {0} · a {1} em linha reta
+Arriva dopo che hai toccato «Ho timbrato».	You get it after tapping “I've validated”.	Il arrive après avoir touché « J'ai validé ».	Llega después de tocar «He validado».	Kommt, nachdem du auf „Ticket entwertet“ getippt hast.	Chega depois que você toca em “Validei”.
 Arriva entro…	Arrive by…	Arriver avant…	Llegar antes de…	Ankunft bis…	Chegar até…
 Arriva {0}	Arrive {0}	Arrivée {0}	Llegada {0}	Ankunft {0}	Chegada {0}
 Arrivi a {0}	Arrive at {0}	Arrivée à {0}	Llegas a {0}	Ankunft in {0}	Chegada a {0}
@@ -140,7 +143,7 @@ Automatico	Automatic	Automatique	Automático	Automatisch	Automático
 Automatico: il tragitto che parte più vicino a dove sei	Automatic: the journey starting closest to you	Automatique : le trajet qui part le plus près de vous	Automático: el trayecto que sale más cerca de donde estás	Automatisch: die Verbindung, die am nächsten bei dir startet	Automático: o trajeto que começa mais perto de você
 Avvio	Starting	Démarrage	Iniciando	Start	Iniciando
 Avvisami	Alert me	Me prévenir	Avísame	Erinnere mich	Me avise
-Avvisami la sera prima di un blocco	Alert me the evening before a traffic ban	Me prévenir la veille d'une interdiction	Avísame la víspera de un bloqueo	Am Abend vor einem Fahrverbot erinnern	Me avise na véspera de um bloqueio
+Avvisami il giorno prima di un blocco	Alert me the day before a traffic ban	Me prévenir la veille d'une interdiction	Avísame el día antes de un bloqueo	Am Tag vor einem Fahrverbot erinnern	Me avise no dia anterior a um bloqueio
 Avvisami per il {0}	Alert me for the {0}	Me prévenir pour le {0}	Avísame del {0}	Erinnere mich an Linie {0}	Me avise do {0}
 Avvisami quando uscire	Tell me when to leave	Me prévenir quand partir	Avísame cuándo salir	Sag mir, wann ich losmuss	Avise-me quando sair
 Avvisi accesi: {0}	Alerts on: {0}	Alertes activées : {0}	Avisos activados: {0}	Hinweise an: {0}	Avisos ativados: {0}
@@ -153,6 +156,7 @@ Avviso	Notice	Avis	Aviso	Hinweis	Aviso
 Avviso di Roma Mobilità	Roma Mobilità alert	Alerte de Roma Mobilità	Aviso de Roma Mobilità	Hinweis von Roma Mobilità	Aviso da Roma Mobilità
 Avviso in corso	Active alert	Alerte en cours	Aviso activo	Aktiver Hinweis	Aviso ativo
 Avviso in corso, discreto	Alert in progress, discreet	Alerte en cours, discrète	Aviso en curso, discreto	Laufende Erinnerung, dezent	Aviso em andamento, discreto
+Avviso per il biglietto che scade	Ticket expiry alert	Alerte avant la fin du billet	Aviso del billete que caduca	Hinweis vor Ablauf des Tickets	Aviso de bilhete vencendo
 A§arrivo	To	À	A	Nach	Para
 Backup di Android	Android backup	Sauvegarde Android	Copia de seguridad de Android	Android-Sicherung	Backup do Android
 Backup e sincronizzazione	Backup and sync	Sauvegarde et synchronisation	Copia de seguridad y sincronización	Sicherung und Abgleich	Backup e sincronização
@@ -379,7 +383,7 @@ fondo color carta, cifre ambra	paper background, amber digits	fond couleur papie
 Fontanella	Drinking fountain	Fontaine à eau	Fuente	Trinkbrunnen	Bebedouro
 Fonti	Sources	Sources	Fuentes	Quellen	Fontes
 Funivia	Cable car	Téléphérique	Teleférico	Seilbahn	Teleférico
-Fuori orario gli avvisi aspettano: se all'inizio della fascia la linea è ancora ferma, lo sai allora. Scioperi e avvisi per domani arrivano comunque la sera prima.	Outside these hours alerts wait: if the line is still stopped when the next time slot starts, you'll know then. Strikes and alerts for tomorrow still arrive the evening before.	En dehors de ces horaires, les alertes attendent : si la ligne est encore arrêtée au début de la plage, vous le saurez à ce moment-là. Les grèves et les alertes pour demain arrivent quand même la veille au soir.	Fuera de ese horario los avisos esperan: si al empezar la franja la línea sigue parada, lo sabrás entonces. Las huelgas y los avisos para mañana llegan igualmente la tarde anterior.	Außerhalb dieser Zeiten warten die Hinweise: Steht die Linie zu Beginn des Zeitfensters immer noch still, erfährst du es dann. Streiks und Hinweise für morgen kommen trotzdem am Abend vorher.	Fora desse horário os avisos esperam: se a linha ainda estiver parada quando o horário começar, você fica sabendo nessa hora. Greves e avisos para amanhã chegam mesmo assim na noite anterior.
+Fuori orario gli avvisi aspettano: se all'inizio della fascia la linea è ancora ferma, lo sai allora. Scioperi e avvisi per domani arrivano comunque, alla loro ora.	Outside these hours alerts wait: if the line is still stopped when the next time slot starts, you'll know then. Strikes and alerts for tomorrow still arrive, at their own time.	En dehors de ces horaires, les alertes attendent : si la ligne est encore arrêtée au début de la plage, vous le saurez à ce moment-là. Les grèves et les alertes pour demain arrivent quand même, à leur heure.	Fuera de ese horario los avisos esperan: si al empezar la franja la línea sigue parada, lo sabrás entonces. Las huelgas y los avisos para mañana llegan igualmente, a su hora.	Außerhalb dieser Zeiten warten die Hinweise: Steht die Linie zu Beginn des Zeitfensters immer noch still, erfährst du es dann. Streiks und Hinweise für morgen kommen trotzdem, zu ihrer Uhrzeit.	Fora desse horário os avisos esperam: se a linha ainda estiver parada quando o horário começar, você fica sabendo nessa hora. Greves e avisos para amanhã chegam mesmo assim, no horário deles.
 fuori percorso	off route	hors parcours	fuera de ruta	abseits der Route	fora do percurso
 gennaio	January	janvier	enero	Januar	janeiro
 Gennaio	January	Janvier	Enero	Januar	Janeiro
@@ -429,6 +433,8 @@ Il conto alla rovescia del bus o del treno che stai seguendo	The countdown for t
 Il conto alla rovescia è sul quadrante; l'orologio vibra 2 minuti prima.	The countdown is on the watch face; the watch vibrates 2 minutes before.	Le compte à rebours est sur le cadran ; la montre vibre 2 minutes avant.	La cuenta atrás está en la esfera; el reloj vibra 2 minutos antes.	Der Countdown ist auf dem Zifferblatt; die Uhr vibriert 2 Minuten vorher.	A contagem regressiva está no mostrador; o relógio vibra 2 minutos antes.
 Il file ha più di un anno: per non far ricomparire dati cancellati non si importa.	The file is more than a year old: it isn't imported so deleted data doesn't come back.	Le fichier a plus d'un an : il n'est pas importé pour ne pas faire réapparaître des données supprimées.	El archivo tiene más de un año: no se importa para no hacer reaparecer datos borrados.	Die Datei ist älter als ein Jahr: sie wird nicht importiert, damit gelöschte Daten nicht zurückkommen.	O arquivo tem mais de um ano: não é importado para que dados apagados não reapareçam.
 il file scaricato non è completo.	the downloaded file is incomplete.	le fichier téléchargé est incomplet.	el archivo descargado está incompleto.	die heruntergeladene Datei ist unvollständig.	o arquivo baixado está incompleto.
+Il giorno prima, con le fasce garantite.	The day before, with the guaranteed service hours.	La veille, avec les plages de service garanti.	El día antes, con las franjas garantizadas.	Am Tag vorher, mit den garantierten Betriebszeiten.	No dia anterior, com os horários garantidos.
+Il giorno prima: cortei, lavori e deviazioni già annunciati sulle linee scelte qui sopra.	The day before: marches, works and diversions already announced on the lines chosen above.	La veille : manifestations, travaux et déviations déjà annoncés sur les lignes choisies ci-dessus.	El día antes: manifestaciones, obras y desvíos ya anunciados en las líneas elegidas arriba.	Am Tag vorher: Demonstrationen, Bauarbeiten und Umleitungen, die auf den oben gewählten Linien schon angekündigt sind.	No dia anterior: manifestações, obras e desvios já anunciados nas linhas escolhidas acima.
 Il momento migliore è {0}-{1}, il peggiore {2}-{3}.	The best time is {0}-{1}, the worst {2}-{3}.	Le meilleur moment est {0}-{1} h, le pire {2}-{3} h.	El mejor momento es {0}-{1}, el peor {2}-{3}.	Die beste Zeit ist {0}-{1} Uhr, die schlechteste {2}-{3} Uhr.	O melhor horário é {0}-{1}, o pior {2}-{3}.
 Il numero è sul cartello della fermata, per esempio 70078.	The number is on the stop sign, for example 70078.	Le numéro est sur le panneau de l'arrêt, par exemple 70078.	El número está en el cartel de la parada, por ejemplo 70078.	Die Nummer steht am Haltestellenschild, zum Beispiel 70078.	O número está na placa da parada, por exemplo 70078.
 Il percorso di questa linea non è nell'orario.	This line's route is not in the timetable.	Le parcours de cette ligne n'est pas dans l'horaire.	El recorrido de esta línea no está en el horario.	Der Linienweg dieser Linie ist nicht im Fahrplan.	O percurso desta linha não está no horário.
@@ -482,6 +488,7 @@ Indirizzo non valido	Invalid address	Adresse non valide	Dirección no válida	Un
 Indirizzo, luogo o fermata	Address, place or stop	Adresse, lieu ou arrêt	Dirección, lugar o parada	Adresse, Ort oder Haltestelle	Endereço, lugar ou parada
 Informazioni	About	Informations	Información	Info	Informações
 iPhone non raggiungibile · {0}	iPhone unreachable · {0}	iPhone injoignable · {0}	iPhone no disponible · {0}	iPhone nicht erreichbar · {0}	iPhone inacessível · {0}
+L'abbonamento scade domani	Your pass expires tomorrow	L'abonnement expire demain	El abono caduca mañana	Dein Abo läuft morgen ab	O passe vence amanhã
 L'abbonamento scade oggi	Your pass expires today	L'abonnement expire aujourd'hui	El abono caduca hoy	Dein Abo läuft heute ab	O passe vence hoje
 L'abbonamento scade tra {0} giorni	Your pass expires in {0} days	L'abonnement expire dans {0} jours	El abono caduca en {0} días	Dein Abo läuft in {0} Tagen ab	O passe vence em {0} dias
 L'altra persona parte da	The other person starts from	L'autre personne part de	La otra persona sale de	Die andere Person startet ab	A outra pessoa parte de
@@ -508,8 +515,6 @@ La prima volta l'iPhone ti chiede il permesso per le notifiche.	The first time, 
 La prima volta scarica circa 9 MB, poi l'orario resta nel browser.	The first time it downloads about 9 MB, then the timetable stays in the browser.	La première fois, environ 9 Mo sont téléchargés, puis les horaires restent dans le navigateur.	La primera vez descarga unos 9 MB y luego el horario se queda en el navegador.	Beim ersten Mal werden etwa 9 MB geladen, danach bleibt der Fahrplan im Browser.	Na primeira vez baixa cerca de 9 MB, depois os horários ficam no navegador.
 La prossima linea alla fermata preferita più vicina.	The next line at the nearest favourite stop.	La prochaine ligne à l'arrêt favori le plus proche.	La próxima línea en la parada favorita más cercana.	Die nächste Linie an der nächsten Lieblingshaltestelle.	A próxima linha na parada favorita mais próxima.
 La ricerca degli indirizzi non è disponibile: controlla la connessione.	Address search isn't available: check your connection.	La recherche d'adresses n'est pas disponible : vérifiez la connexion.	La búsqueda de direcciones no está disponible: comprueba la conexión.	Die Adresssuche ist nicht verfügbar: Prüfe die Verbindung.	A busca de endereços não está disponível: verifique a conexão.
-La sera prima, con le fasce garantite.	The evening before, with the guaranteed service hours.	La veille au soir, avec les plages de service garanti.	La tarde anterior, con las franjas garantizadas.	Am Abend vorher, mit den garantierten Betriebszeiten.	Na noite anterior, com os horários garantidos.
-La sera prima: cortei, lavori e deviazioni già annunciati per il giorno dopo sulle linee scelte qui sopra.	The evening before: marches, works and diversions already announced for the next day on the lines chosen above.	La veille au soir : manifestations, travaux et déviations déjà annoncés pour le lendemain sur les lignes choisies ci-dessus.	La tarde anterior: manifestaciones, obras y desvíos ya anunciados para el día siguiente en las líneas elegidas arriba.	Am Abend vorher: Demonstrationen, Bauarbeiten und Umleitungen, die für den nächsten Tag auf den oben gewählten Linien schon angekündigt sind.	Na noite anterior: manifestações, obras e desvios já anunciados para o dia seguinte nas linhas escolhidas acima.
 La sera una notifica ti dice entro quando uscire, prima che restino solo i bus notturni. Palina parte dall'ultima posizione che conosce e calcola tutto nel telefono.	In the evening a notification tells you when to leave by, before only night buses are left. Palina starts from your last known location and works everything out on the phone.	Le soir, une notification vous dit avant quelle heure sortir, avant qu'il ne reste que les bus de nuit. Palina part de votre dernière position connue et calcule tout sur le téléphone.	Por la noche una notificación te dice antes de qué hora salir, antes de que solo queden los autobuses nocturnos. Palina parte de tu última ubicación conocida y lo calcula todo en el teléfono.	Abends sagt dir eine Benachrichtigung, bis wann du losgehen musst, bevor nur noch Nachtbusse fahren. Palina geht von deinem letzten bekannten Standort aus und berechnet alles auf dem Telefon.	À noite uma notificação diz até que horas sair, antes que restem só os ônibus noturnos. O Palina parte da sua última localização conhecida e calcula tudo no celular.
 La tua corsa non ha una posizione GPS	Your trip has no GPS position	Votre course n'a pas de position GPS	Tu servicio no tiene posición GPS	Deine Fahrt hat keine GPS-Position	Sua viagem não tem posição de GPS
 la tua fermata	your stop	votre arrêt	tu parada	deine Haltestelle	sua parada
@@ -807,6 +812,7 @@ Preparo l'orario…	Preparing the timetable…	Préparation des horaires…	Prep
 Prima	Earliest	Plus tôt	Antes	Früheste	Mais cedo
 Prima di ogni discesa suona e vibra finché non la fermi, anche col telefono in silenzioso. Con le cuffie si sente nelle cuffie.	Before each stop where you get off it rings and vibrates until you turn it off, even in silent mode. With headphones you hear it in the headphones.	Avant chaque descente, elle sonne et vibre jusqu'à ce que vous l'arrêtiez, même en mode silencieux. Avec des écouteurs, elle s'entend dans les écouteurs.	Antes de cada bajada suena y vibra hasta que la pares, incluso con el teléfono en silencio. Con auriculares se oye en los auriculares.	Vor jedem Ausstieg klingelt und vibriert es, bis du es ausschaltest, auch im Lautlos-Modus. Mit Kopfhörern hörst du es in den Kopfhörern.	Antes de cada descida toca e vibra até você desligar, mesmo com o celular no silencioso. Com fones, o som sai nos fones.
 prima di un'importazione	before an import	avant une importation	antes de una importación	vor einem Import	antes de uma importação
+Prima di una domenica ecologica, all'ora che scegli.	Before a car-free Sunday, at the time you choose.	Avant un dimanche écologique, à l'heure que vous choisissez.	Antes de un domingo ecológico, a la hora que elijas.	Vor einem autofreien Sonntag, zur Uhrzeit deiner Wahl.	Antes de um domingo ecológico, na hora que você escolher.
 Prima dimmi dov'è casa	First tell me where home is	Dites-moi d'abord où est la maison	Primero dime dónde está tu casa	Sag mir erst, wo du wohnst	Primeiro diga onde fica sua casa
 prima {0}, ultima {1}	first {0}, last {1}	premier {0}, dernier {1}	primera {0}, última {1}	erste {0}, letzte {1}	primeira {0}, última {1}
 Privacy	Privacy	Confidentialité	Privacidad	Datenschutz	Privacidade
@@ -974,6 +980,7 @@ Smetti	Stop	Arrêter	Dejar	Beenden	Parar
 Smetti di seguire	Stop following	Arrêter de suivre	Dejar de seguir	Nicht mehr folgen	Parar de seguir
 Solo con i mezzi: {0}, arrivi alle {1}.	Public transport only: {0}, you arrive at {1}.	Uniquement en transports : {0}, arrivée à {1}.	Solo en transporte público: {0}, llegas a las {1}.	Nur mit den Öffis: {0}, Ankunft um {1}.	Só de transporte público: {0}, você chega às {1}.
 Solo in certi orari	Only at certain times	Seulement à certaines heures	Solo a ciertas horas	Nur zu bestimmten Zeiten	Só em certos horários
+Solo l'ultimo giorno	Only on the last day	Seulement le dernier jour	Solo el último día	Nur am letzten Tag	Só no último dia
 Solo le linee che hai fissato · tocca per aggiornare	Only your pinned lines · tap to refresh	Seulement vos lignes épinglées · touchez pour actualiser	Solo las líneas que fijaste · toca para actualizar	Nur deine angehefteten Linien · tippen zum Aktualisieren	Só as linhas que você fixou · toque para atualizar
 solo per i clienti	customers only	réservé aux clients	solo para clientes	nur für Kunden	só para clientes
 Sono a casa adesso	I'm at home now	Je suis chez moi maintenant	Ahora estoy en casa	Ich bin gerade zu Hause	Estou em casa agora
@@ -1016,6 +1023,7 @@ Tempo reale	Real time	Temps réel	Tiempo real	Echtzeit	Tempo real
 tempo reale	real time	temps réel	tiempo real	Echtzeit	tempo real
 Ti avviso io. Lo trovi anche in Home.	I'll let you know. It's on the Home screen too.	Je vous préviendrai. Il est aussi sur l'accueil.	Yo te aviso. También lo tienes en Inicio.	Ich sage dir Bescheid. Du findest ihn auch auf der Startseite.	Eu aviso você. Ele também está no início.
 Ti avviso quando il mezzo lascia la fermata prima: «Scendi alla prossima».	I'll alert you when the vehicle leaves the stop before: “Get off at the next stop”.	Je vous préviens quand le véhicule quitte l'arrêt d'avant : « Descendez au prochain arrêt ».	Te aviso cuando el vehículo salga de la parada anterior: «Bájate en la próxima».	Ich sage dir Bescheid, wenn das Fahrzeug die Haltestelle davor verlässt: „Nächste Haltestelle aussteigen“.	Aviso você quando o veículo sair da parada anterior: “Desça na próxima”.
+Ti avviso quando il {0} è a 10 minuti dalla fermata, verso le {1}.	I'll alert you when the {0} is 10 minutes from the stop, around {1}.	Je vous préviens quand le {0} sera à 10 minutes de l'arrêt, vers {1}.	Te aviso cuando el {0} esté a 10 minutos de la parada, hacia las {1}.	Ich sage dir Bescheid, wenn Linie {0} 10 Minuten von der Haltestelle entfernt ist, gegen {1}.	Aviso você quando o {0} estiver a 10 minutos da parada, por volta das {1}.
 Ti avviso quando il {0} è a 2 minuti, verso le {1}: dovrai essere già alla fermata.	I'll alert you when the {0} is 2 minutes away, around {1}: you'll need to be at the stop already.	Je vous préviens quand le {0} sera à 2 minutes, vers {1} : vous devrez déjà être à l'arrêt.	Te aviso cuando el {0} esté a 2 minutos, hacia las {1}: tendrás que estar ya en la parada.	Ich sage dir Bescheid, wenn Linie {0} 2 Minuten entfernt ist, gegen {1}: Du musst dann schon an der Haltestelle sein.	Aviso você quando o {0} estiver a 2 minutos, por volta das {1}: você já precisa estar na parada.
 Ti avviso quando il {0} è a 5 minuti dalla fermata, verso le {1}.	I'll alert you when the {0} is 5 minutes from the stop, around {1}.	Je vous préviens quand le {0} sera à 5 minutes de l'arrêt, vers {1}.	Te aviso cuando el {0} esté a 5 minutos de la parada, hacia las {1}.	Ich sage dir Bescheid, wenn Linie {0} 5 Minuten von der Haltestelle entfernt ist, gegen {1}.	Aviso você quando o {0} estiver a 5 minutos da parada, por volta das {1}.
 Ti avviso se ci sono chiusure, deviazioni o lavori: {0}.	I'll tell you about closures, diversions or works: {0}.	Je vous préviens en cas de fermeture, de déviation ou de travaux : {0}.	Te aviso si hay cierres, desvíos u obras: {0}.	Ich melde mich bei Sperrungen, Umleitungen oder Bauarbeiten: {0}.	Aviso você se houver fechamentos, desvios ou obras: {0}.
@@ -1159,7 +1167,9 @@ ZTL e blocchi del traffico	ZTL and traffic bans	ZTL et interdictions de circuler
 {0} fermate	{0} stops	{0} arrêts	{0} paradas	{0} Halte	{0} paradas
 {0} fermate, {1} linee. 	{0} stops, {1} lines. 	{0} arrêts, {1} lignes. 	{0} paradas, {1} líneas. 	{0} Haltestellen, {1} Linien. 	{0} paradas, {1} linhas. 
 {0} giorni	{0} days	{0} jours	{0} días	{0} Tage	{0} dias
+{0} giorni prima	{0} days before	{0} jours avant	{0} días antes	{0} Tage vorher	{0} dias antes
 {0} giorno	{0} day	{0} jour	{0} día	{0} Tag	{0} dia
+{0} giorno prima	{0} day before	{0} jour avant	{0} día antes	{0} Tag vorher	{0} dia antes
 {0} in arrivo	{0} arriving	{0} à l'approche	{0} llegando	{0} kommt gleich	{0} chegando
 {0} in arrivo.	{0} arriving now.	{0} à l'approche.	{0} llegando.	{0} kommt gleich.	{0} chegando.
 {0} in tutto	{0} in total	{0} au total	{0} en total	{0} insgesamt	{0} no total
@@ -1179,6 +1189,7 @@ ZTL e blocchi del traffico	ZTL and traffic bans	ZTL et interdictions de circuler
 {0} min prima	{0} min before	{0} min avant	{0} min antes	{0} min vorher	{0} min antes
 {0} minuti	{0} minutes	{0} minutes	{0} minutos	{0} Minuten	{0} minutos
 {0} minuti fa	{0} minutes ago	il y a {0} minutes	hace {0} minutos	vor {0} Minuten	há {0} minutos
+{0} minuti prima	{0} minutes before	{0} minutes avant	{0} minutos antes	{0} Minuten vorher	{0} minutos antes
 {0} minuto	{0} minute	{0} minute	{0} minuto	{0} Minute	{0} minuto
 {0} minuto fa	{0} minute ago	il y a {0} minute	hace {0} minuto	vor {0} Minute	há {0} minuto
 {0} monopattini	{0} e-scooters	{0} trottinettes	{0} patinetes	{0} E-Scooter	{0} patinetes

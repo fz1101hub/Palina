@@ -177,20 +177,22 @@ fun FoglioPromemoria(iniziale: Promemoria, titolo: String, esistente: Boolean, c
             }
             if (iniziale.perLinea) {
                 Intestazione(tx("Avvisami").uppercase(), rientro = 0.dp)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    sceltePromemoria().forEach { (codice, etichetta) ->
-                        val scelta = codice == quando
-                        Box(
-                            Modifier
-                                .weight(1f)
-                                .height(48.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(if (scelta) AccentoFondo else Color.Transparent)
-                                .border(1.5.dp, if (scelta) Accento else Bordo, RoundedCornerShape(14.dp))
-                                .selectable(selected = scelta, role = Role.RadioButton) { quando = codice },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(etichetta, color = if (scelta) Accento else Testo, fontWeight = FontWeight.Medium, fontSize = 14.sp, maxLines = 1)
+                sceltePromemoria().chunked(2).forEach { riga ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        riga.forEach { (codice, etichetta) ->
+                            val scelta = codice == quando
+                            Box(
+                                Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(if (scelta) AccentoFondo else Color.Transparent)
+                                    .border(1.5.dp, if (scelta) Accento else Bordo, RoundedCornerShape(14.dp))
+                                    .selectable(selected = scelta, role = Role.RadioButton) { quando = codice },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(etichetta, color = if (scelta) Accento else Testo, fontWeight = FontWeight.Medium, fontSize = 14.sp, maxLines = 1)
+                            }
                         }
                     }
                 }

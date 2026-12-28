@@ -69,6 +69,7 @@ struct VoloVista: View {
                 Picker(testi.MARGINE, selection: Binding(get: { v.margine }, set: { scelta.cambia(margine: $0) })) {
                     ForEach(VoloKt.marginiVolo().map { Int32(truncating: $0) }, id: \.self) { m in Text(VoloKt.testoMargine(minuti: m)).tag(m) }
                 }
+                RigaAnticipoNotifica(voce: OrariNotifiche.companion.VOLO, titolo: testi.SALVA)
             } header: {
                 Text(testi.SPIEGAZIONE).textCase(nil).font(.subheadline)
             } footer: {

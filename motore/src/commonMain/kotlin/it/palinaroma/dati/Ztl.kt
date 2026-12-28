@@ -438,8 +438,8 @@ data class SchermataZtl(
 object TestiZtl {
     val TITOLO: String get() = tx("ZTL e blocchi del traffico")
     val NOTA: String get() = tx("Fa fede il pannello luminoso al varco: «varco attivo» vuol dire che non puoi entrare senza permesso.")
-    val SERA_PRIMA: String get() = tx("Avvisami la sera prima di un blocco")
-    val SERA_PRIMA_NOTA: String get() = tx("Alle 19 della sera prima di una domenica ecologica.")
+    val SERA_PRIMA: String get() = tx("Avvisami il giorno prima di un blocco")
+    val SERA_PRIMA_NOTA: String get() = tx("Prima di una domenica ecologica, all'ora che scegli.")
     val PAGINA: String get() = tx("Regole e permessi su Roma Mobilità")
     val DETTAGLI: String get() = tx("Chi può circolare lo stesso")
 }
@@ -570,18 +570,19 @@ fun bloccoPerIlViaggio(blocchi: List<BloccoTraffico>, ms: Long): String? {
     return tx("Domenica ecologica.") + " " + testoBlocco(b)
 }
 
-/** L'avviso della sera prima, da programmare: quando (millisecondi), titolo e testo. */
-data class AvvisoBlocco(val alleMs: Long, val titolo: String, val testo: String, val giorno: String)
+/** L'avviso del giorno prima, da programmare: quando (millisecondi), titolo e testo; [fino]: la mezzanotte, poi non e' piu' "domani". */
+data class AvvisoBlocco(val alleMs: Long, val titolo: String, val testo: String, val giorno: String, val fino: Long)
 
-fun avvisiBlocco(blocchi: List<BloccoTraffico>, adessoMs: Long): List<AvvisoBlocco> = blocchi.map { b ->
-    val sera = b.giorno.plus(DatePeriod(days = -1))
-    AvvisoBlocco(istante(sera, 19 * 60), tx("Domani domenica ecologica"), testoBlocco(b), b.giorno.toString())
-}.filter { it.alleMs > adessoMs }
+/** Quelli ancora da dare, all'ora scelta ([minuti] dalla mezzanotte); il primo puo' essere di oggi, a un'ora gia' passata. */
+fun avvisiBlocco(blocchi: List<BloccoTraffico>, adessoMs: Long, minuti: Int = OrariNotifiche().blocco): List<AvvisoBlocco> = blocchi.map { b ->
+    val prima = b.giorno.plus(DatePeriod(days = -1))
+    AvvisoBlocco(istante(prima, minuti), tx("Domani domenica ecologica"), testoBlocco(b), b.giorno.toString(), istante(b.giorno, 0))
+}.filter { it.fino > adessoMs }
 
 /** Per le app: tutto insieme, senza eccezioni. */
 class MotoreZtl {
     suspend fun schermata(lat: Double, lon: Double, adessoMs: Long): SchermataZtl =
         schermataZtl(Ztl.situazione(adessoMs), if (lat.isNaN() || lon.isNaN()) null else Punto(lat, lon), adessoMs)
 
-    suspend fun avvisi(adessoMs: Long): List<AvvisoBlocco> = avvisiBlocco(Ztl.situazione(adessoMs).blocchi, adessoMs)
+    suspend fun avvisi(adessoMs: Long, minuti: Int): List<AvvisoBlocco> = avvisiBlocco(Ztl.situazione(adessoMs).blocchi, adessoMs, minuti)
 }

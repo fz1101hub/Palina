@@ -46,7 +46,11 @@ class PalinaApp : Application() {
             Promemorie.cambiati(context)
             AvvisiLinee.programma(context)
         }
-        Archivio.quandoCambianoAvvisi = { context -> AvvisiLinee.cambiati(context) }
+        Archivio.quandoCambianoAvvisi = { context ->
+            AvvisiLinee.cambiati(context)
+            // l'ora scelta per gli scioperi e gli avvisi per domani
+            Sveglie.aggiorna(context)
+        }
         // ultimo mezzo per casa, biglietto, appuntamenti
         Archivio.quandoCambianoSveglie = { context -> Sveglie.aggiorna(context) }
         Archivio.quandoCambiaSveglia = { context -> Avvisatore.svegliaCambiata(context) }

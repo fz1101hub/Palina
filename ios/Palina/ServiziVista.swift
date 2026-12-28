@@ -228,6 +228,13 @@ struct SceltaAbbonamento: View {
             if let c = AbbonamentoKt.cartaAbbonamento(a: a, adessoMs: adessoMs()) {
                 Text(c.sotto).font(.footnote).foregroundStyle(c.valido ? Color.secondary : Tavolozza.accento)
             }
+            RigaAnticipoNotifica(voce: OrariNotifiche.companion.ABBONAMENTO_GIORNI)
+            RigaOraNotifica(voce: OrariNotifiche.companion.ABBONAMENTO)
+        }
+        // con l'abbonamento valido non c'e' niente da timbrare
+        if a?.valido(ms: adessoMs()) != true {
+            RigaAnticipoNotifica(voce: OrariNotifiche.companion.BIGLIETTO, titolo: TestiOrari.shared.BIGLIETTO)
+            Text(TestiOrari.shared.BIGLIETTO_NOTA).font(.footnote).foregroundStyle(.secondary)
         }
     }
 }
@@ -431,10 +438,9 @@ struct SceltaUltimoMezzoVista: View {
             }
             .accessibilityIdentifier("scegli-casa")
             Picker(testi.ANTICIPO, selection: Binding(get: { scelta.anticipo }, set: { servizi.impostaUltimoMezzo(scelta.conAnticipo(minuti: $0)) })) {
-                ForEach(UltimoMezzoKt.anticipiUltimoMezzo().map { Int32(truncating: $0) }, id: \.self) { m in
-                    Text(testi.anticipo(minuti: m)).tag(m)
-                }
+                ForEach(TestiOrari.shared.ultimoMezzo(adesso: scelta.anticipo), id: \.valore) { o in Text(o.testo).tag(o.valore) }
             }
+            .tint(Tavolozza.accento)
             if let stasera { Text(stasera).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("ultimo-mezzo-stasera") }
             ServePosizione()
         }
@@ -465,6 +471,7 @@ struct SceltaCalendarioVista: View {
         InterruttoreServizio(titolo: testi.TITOLO, testo: testi.SPIEGAZIONE, acceso: servizi.conCalendario && !servizi.calendarioNegato, codice: "calendario") { si in
             Task { await servizi.impostaCalendario(si) }
         }
+        if servizi.conCalendario, !servizi.calendarioNegato { RigaAnticipoNotifica(voce: OrariNotifiche.companion.APPUNTAMENTI) }
         if servizi.calendarioNegato {
             Text(testi.NEGATO).font(.footnote).foregroundStyle(Tavolozza.accento)
             Button(tx("Apri le impostazioni")) {

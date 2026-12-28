@@ -105,7 +105,8 @@ object Sincronia {
     private val drive by lazy { CanaleDrive({ GoogleAndroid.token(app) }, { GoogleAndroid.scaduto(app, it) }) }
     private val unGiroAllaVolta = Mutex()
     private var invio: Job? = null
-    private const val LAVORO = 4714
+    // non 4714: e' del calendario (Sveglie), e due lavori con lo stesso numero si scacciano
+    private const val LAVORO = 4718
 
     /** L'ultimo problema con Google Drive (null se l'ultimo giro e' andato bene). */
     private val _erroreGoogle = MutableStateFlow<String?>(null)

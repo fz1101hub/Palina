@@ -58,15 +58,13 @@ fun SceltaBuongiornoVista() {
         Archivio.impostaBuongiorno(s.copy(attivo = si))
     }
     if (!s.attivo) return
-    var ora by remember { mutableStateOf("") }
-    if (ora.isNotEmpty()) {
-        val minuti = if (ora == "alle") s.minuti else if (s.entro >= 0) s.entro else 9 * 60
-        DialogoOra(if (ora == "alle") TestiBuongiorno.ORA else TestiBuongiorno.ENTRO, conOra(System.currentTimeMillis(), minuti / 60, minuti % 60), { ora = "" }) { h, m ->
-            Archivio.impostaBuongiorno(if (ora == "alle") s.copy(minuti = h * 60 + m) else s.copy(entro = h * 60 + m))
-        }
+    var entro by remember { mutableStateOf(false) }
+    if (entro) {
+        val minuti = if (s.entro >= 0) s.entro else 9 * 60
+        DialogoOra(TestiBuongiorno.ENTRO, conOra(System.currentTimeMillis(), minuti / 60, minuti % 60), { entro = false }) { h, m -> Archivio.impostaBuongiorno(s.copy(entro = h * 60 + m)) }
     }
     Column(Modifier.padding(horizontal = 16.dp).testTag("scelte-buongiorno")) {
-        RigaScelta(TestiBuongiorno.ORA, testoMinutiDelGiorno(s.minuti), "buongiorno-ora") { ora = "alle" }
+        RigaCheOra(s.minuti, "buongiorno-ora", titolo = TestiBuongiorno.ORA) { Archivio.impostaBuongiorno(s.copy(minuti = it)) }
         RigaGiorni(s.giorni) { giorno, si -> Archivio.impostaBuongiorno(s.copy(giorni = if (si) s.giorni + giorno else s.giorni - giorno)) }
         if (salvati.isEmpty()) {
             Text(TestiBuongiorno.SENZA_TRAGITTI, style = MaterialTheme.typography.bodySmall, color = Secondario, modifier = Modifier.padding(vertical = 6.dp))
@@ -85,11 +83,11 @@ fun SceltaBuongiornoVista() {
             }
             var menuEntro by remember { mutableStateOf(false) }
             Box {
-                RigaScelta(TestiBuongiorno.ENTRO, if (s.entro >= 0) testoMinutiDelGiorno(s.entro) else TestiBuongiorno.QUANDO_CAPITA, "buongiorno-entro") { if (s.entro >= 0) menuEntro = true else ora = "entro" }
+                RigaScelta(TestiBuongiorno.ENTRO, if (s.entro >= 0) testoMinutiDelGiorno(s.entro) else TestiBuongiorno.QUANDO_CAPITA, "buongiorno-entro") { if (s.entro >= 0) menuEntro = true else entro = true }
                 DropdownMenu(expanded = menuEntro, onDismissRequest = { menuEntro = false }) {
                     DropdownMenuItem(text = { Text(testoMinutiDelGiorno(s.entro.coerceAtLeast(0))) }, onClick = {
                         menuEntro = false
-                        ora = "entro"
+                        entro = true
                     })
                     DropdownMenuItem(text = { Text(TestiBuongiorno.QUANDO_CAPITA) }, onClick = {
                         menuEntro = false
@@ -116,14 +114,6 @@ fun SceltaBuongiornoVista() {
             modifier = Modifier.testTag("prova-buongiorno"),
         ) { Text(if (preparo) "…" else TestiBuongiorno.PROVA, color = Accento) }
         esito?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp).testTag("buongiorno-di-prova")) }
-    }
-}
-
-@Composable
-private fun RigaScelta(nome: String, valore: String, tag: String, apri: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(nome, Modifier.weight(1f))
-        TextButton(onClick = apri, modifier = Modifier.testTag(tag)) { Text(valore, color = Accento, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 220.dp)) }
     }
 }
 

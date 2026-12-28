@@ -462,8 +462,8 @@ fun avvisiViaggio(v: Viaggio): List<AvvisoFuturo> {
 // --- la sveglia
 
 /** Quanto prima suona "Svegliami alla fermata". */
-enum class SvegliaDiscesa(val codice: String) {
-    PRIMA("prima"), DUE("due"), CINQUE("cinque");
+enum class SvegliaDiscesa(val codice: String, /** Quanti minuti prima di arrivare; 0: conta le fermate. */ internal val minuti: Int = 0) {
+    PRIMA("prima"), DUE("due"), CINQUE("cinque", 5), DIECI("dieci", 10), QUINDICI("quindici", 15);
 
     companion object {
         fun da(codice: String?): SvegliaDiscesa? = entries.firstOrNull { it.codice == codice }
@@ -483,11 +483,11 @@ object TestiSveglia {
     /** Le scelte (codice, etichetta), nell'ordine in cui si mostrano. */
     fun scelte(): List<Pair<String, String>> = SvegliaDiscesa.entries.map { it.codice to etichetta(it.codice) }
 
-    fun etichetta(codice: String): String = when (SvegliaDiscesa.da(codice)) {
+    fun etichetta(codice: String): String = when (val s = SvegliaDiscesa.da(codice)) {
         SvegliaDiscesa.PRIMA -> tx("Alla fermata prima")
         SvegliaDiscesa.DUE -> tx("Due fermate prima")
-        SvegliaDiscesa.CINQUE -> tx("5 minuti prima")
         null -> tx("Spenta")
+        else -> tx("{0} minuti prima", s.minuti)
     }
 
     /** "Sveglia alle 14:55". */
@@ -503,7 +503,7 @@ private fun TrattoViaggio.quandoSvegliare(quando: SvegliaDiscesa): Long {
         SvegliaDiscesa.PRIMA -> avviso
         // quando il mezzo lascia la penultima fermata prima della discesa
         SvegliaDiscesa.DUE -> fermate.getOrNull(fermate.size - 2)?.ora?.takeIf { it > 0 && it < avviso } ?: (avviso - 2 * 60_000)
-        SvegliaDiscesa.CINQUE -> minOf(avviso, arrivo - 5 * 60_000)
+        else -> minOf(avviso, arrivo - quando.minuti * 60_000L)
     }
     // su un mezzo appena preso non si dorme ancora
     return maxOf(ms, partenza + 60_000).coerceAtMost(maxOf(avviso, partenza + 60_000))
@@ -524,7 +524,7 @@ fun svegliaSeguito(s: Seguimento, quando: SvegliaDiscesa): AvvisoFuturo? {
     val alle = when (quando) {
         SvegliaDiscesa.PRIMA -> d.avvisoAlle
         SvegliaDiscesa.DUE -> d.avvisoAlle - (d.arrivo - d.avvisoAlle).coerceIn(60, 180)
-        SvegliaDiscesa.CINQUE -> minOf(d.avvisoAlle, d.arrivo - 300)
+        else -> minOf(d.avvisoAlle, d.arrivo - quando.minuti * 60L)
     }
     return AvvisoFuturo("sveglia-" + d.fermataId, maxOf(alle, minOf(s.obiettivo + 60, d.avvisoAlle)) * 1000, tx("Svegliati: scendi a {0}", d.nome), tx("arrivi {0}", oraARoma(d.arrivo * 1000)))
 }

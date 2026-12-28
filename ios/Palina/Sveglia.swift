@@ -15,7 +15,7 @@ import Motore
 final class Sveglia: ObservableObject {
     static let condivisa = Sveglia()
 
-    /** Quanto prima ("prima", "due", "cinque"), vuoto se e' spenta. */
+    /** Quanto prima (il codice di SvegliaDiscesa), vuoto se e' spenta. */
     @Published private(set) var scelta: String
     /** Cosa sta suonando. */
     @Published private(set) var suona: AvvisoOra?
@@ -323,7 +323,7 @@ struct SceltaSvegliamiVista: View {
         }
         if !sveglia.scelta.isEmpty {
             Picker(testi.TITOLO, selection: Binding(get: { sveglia.scelta }, set: { sveglia.imposta($0) })) {
-                ForEach([SvegliaDiscesa.prima, .due, .cinque], id: \.codice) { s in Text(testi.etichetta(codice: s.codice)).tag(s.codice) }
+                ForEach([SvegliaDiscesa.prima, .due, .cinque, .dieci, .quindici], id: \.codice) { s in Text(testi.etichetta(codice: s.codice)).tag(s.codice) }
             }
             .pickerStyle(.menu)
             .labelsHidden()

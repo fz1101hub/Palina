@@ -261,6 +261,7 @@ class LavoroSfondo : JobService() {
                 when (params.extras.getString("cosa")) {
                     "promemoria" -> Promemorie.esegui(applicationContext)
                     "avvisi" -> AvvisiLinee.esegui(applicationContext)
+                    "avvisi-ora" -> AvvisiLinee.esegui(applicationContext, params.extras.getLong("alle"))
                     "calendario" -> {
                         Sveglie.leggiVolo(applicationContext)
                         Sveglie.leggiCalendario(applicationContext)
@@ -293,6 +294,7 @@ class LavoroSfondo : JobService() {
 object AvvisiLinee {
     const val CANALE = "avvisi_linee"
     private const val LAVORO = 4713
+    private const val LAVORO_ORA = 4717
     private const val MINUTI_FITTO = 15
     private val unoAllaVolta = Mutex()
 
@@ -348,7 +350,19 @@ object AvvisiLinee {
     private var ultimaScelta: SceltaAvvisi? = null
     private var ultimoControllo = 0L
 
-    suspend fun esegui(context: Context) = unoAllaVolta.withLock {
+    /** All'ora scelta per gli scioperi o per gli avvisi di domani ([alle]): si guarda tutto subito, appena c'e' rete. */
+    fun allOra(context: Context, alle: Long) {
+        val pianificatore = context.getSystemService(JobScheduler::class.java) ?: return
+        fun lavoro() = JobInfo.Builder(LAVORO_ORA, ComponentName(context, LavoroSfondo::class.java))
+            .setExtras(PersistableBundle().apply { putString("cosa", "avvisi-ora"); putLong("alle", alle) })
+            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+        val urgente = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            runCatching { pianificatore.schedule(lavoro().setExpedited(true).build()) }.getOrDefault(JobScheduler.RESULT_FAILURE) == JobScheduler.RESULT_SUCCESS
+        if (!urgente) runCatching { pianificatore.schedule(lavoro().build()) }
+    }
+
+    /** [alle]: l'ora scelta per cui si controlla (0: un controllo come gli altri). La sveglia puo' suonare un po' prima. */
+    suspend fun esegui(context: Context, alle: Long = 0L) = unoAllaVolta.withLock {
         val scelta = Archivio.sceltaAvvisi.value
         if (!scelta.attiva) return@withLock
         // senza il permesso per le notifiche non si legge niente (e niente diventa "gia' visto"):
@@ -358,11 +372,11 @@ object AvvisiLinee {
         ultimoControllo = System.currentTimeMillis()
         val esito = withContext(Dispatchers.IO) {
             val orario = Archivio.orario.value
-            val adesso = System.currentTimeMillis()
+            val adesso = maxOf(System.currentTimeMillis(), alle)
             val tue = Archivio.leMieLinee()
             val frequenti = lineeFrequenti(Archivio.lineeUsate.value, adesso)
             memoria(context).edit().putInt("avvisi_minuti", minutiTraControlli(scelta, lineeConAvvisi(scelta, tue, frequenti))).apply()
-            controllaAvvisi(orario, scelta, tue, frequenti, Archivio.nomi.value, Archivio.avvisiVisti(), Archivio.avvisiFeedMs, adesso)
+            controllaAvvisi(orario, scelta, tue, frequenti, Archivio.nomi.value, Archivio.avvisiVisti(), if (alle > 0) 0L else Archivio.avvisiFeedMs, adesso)
         }
         if (esito != null) {
             Archivio.salvaAvvisiVisti(esito.visti)

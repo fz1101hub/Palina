@@ -47,6 +47,7 @@ import it.palinaroma.dati.TestiVolo
 import it.palinaroma.dati.TipoLuogo
 import it.palinaroma.dati.Volo
 import it.palinaroma.dati.aeroporti
+import it.palinaroma.dati.OrariNotifiche
 import it.palinaroma.dati.marginiVolo
 import it.palinaroma.dati.modiVolo
 import it.palinaroma.dati.posizioneAttuale
@@ -135,6 +136,7 @@ fun VoloSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriTragitt
                             }
                         }
                         Text(TestiVolo.MARGINE_NOTA, style = MaterialTheme.typography.bodySmall, color = Secondario)
+                        RigaAnticipoNotifica(OrariNotifiche.VOLO, titolo = TestiVolo.SALVA)
                     }
                 }
             }

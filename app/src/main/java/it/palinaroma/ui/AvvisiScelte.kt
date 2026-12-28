@@ -40,6 +40,7 @@ import it.palinaroma.dati.nomeFasciaAvvisi
 import it.palinaroma.dati.nomeGiornoSettimana
 import it.palinaroma.dati.testoMinutiDelGiorno
 import it.palinaroma.dati.tx
+import it.palinaroma.dati.conOra
 import it.palinaroma.dati.voceOrariAvvisi
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -135,6 +136,9 @@ fun InterruttoriAvvisi() {
                 Text(voce.testo, style = MaterialTheme.typography.bodySmall, color = Secondario)
             }
             Switch(checked = voce.accesa, onCheckedChange = null)
+        }
+        if (voce.accesa && voce.ora >= 0) {
+            RigaCheOra(voce.ora, "ora-avvisi-" + voce.chiave, Modifier.padding(start = 16.dp, end = 8.dp)) { Archivio.impostaSceltaAvvisi(Archivio.sceltaAvvisi.value.conOra(voce.chiave, it)) }
         }
     }
     if (scelta.soloOrari) SceltaOrari(scelta)

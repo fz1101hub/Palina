@@ -57,8 +57,8 @@ struct AvvisamiVista: View {
                             .font(.system(size: 12, weight: .bold))
                             .tracking(1.6)
                             .foregroundStyle(Tavolozza.accento)
-                        // le tre scelte in griglia, come nel disegno
-                        HStack(spacing: 8) {
+                        // le scelte in griglia, due per riga
+                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
                             ForEach(p.opzioni, id: \.codice) { o in
                                 let scelta = o.codice == p.scelta
                                 Button { quando = o.codice } label: {

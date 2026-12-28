@@ -51,6 +51,7 @@ struct ZtlVista: View {
                     if !s.bloccoVicino, s.bloccoTitolo != nil { blocco(s, false) }
                     Section {
                         InterruttoreServizio(titolo: testi.SERA_PRIMA, testo: testi.SERA_PRIMA_NOTA, acceso: mattina.avvisoBlocco, codice: "avviso-blocco") { mattina.impostaAvvisoBlocco($0) }
+                        if mattina.avvisoBlocco { RigaOraNotifica(voce: OrariNotifiche.companion.BLOCCO) }
                     }
                     .id("avviso-blocco")
                     Section {

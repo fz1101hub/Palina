@@ -89,17 +89,26 @@ fun cartaBiglietto(b: BigliettoTimbrato?, adessoMs: Long): CartaBiglietto? {
 private fun anticipoScadenza(b: BigliettoTimbrato): Long = if (b.tipo == "BIT") 15 * 60_000L else 60 * 60_000L
 
 /** La notifica prima della scadenza: quando, titolo e testo. */
-data class AvvisoBiglietto(val quando: Long, val titolo: String, val testo: String)
+data class AvvisoBiglietto(
+    val quando: Long,
+    val titolo: String,
+    val testo: String,
+    /** Fin quando ha senso dirlo. */
+    val fino: Long,
+    /** Per l'abbonamento: quanti giorni prima dell'ultimo (cambiando la scelta non si confondono). */
+    val giorniPrima: Int = 0,
+)
 
 const val ID_BIGLIETTO = "biglietto"
 
-fun avvisoBiglietto(b: BigliettoTimbrato?, adessoMs: Long): AvvisoBiglietto? {
+/** [minuti]: quanto prima, scelto nelle Impostazioni (0: come sempre, [anticipoScadenza]). */
+fun avvisoBiglietto(b: BigliettoTimbrato?, adessoMs: Long, minuti: Int = 0): AvvisoBiglietto? {
     if (b == null) return null
-    val quando = b.scade - anticipoScadenza(b)
+    val quando = b.scade - if (minuti > 0) minuti * 60_000L else anticipoScadenza(b)
     if (quando <= adessoMs) return null
     val testo = if (b.tipo == "BIT") tx("Scade alle {0}. Se devi ancora cambiare, sali prima e timbra di nuovo: vale fino alla fine di quella corsa.", oraARoma(b.scade))
     else tx("Scade alle {0}.", oraARoma(b.scade))
-    return AvvisoBiglietto(quando, tx("Il biglietto sta per scadere"), testo)
+    return AvvisoBiglietto(quando, tx("Il biglietto sta per scadere"), testo, b.scade)
 }
 
 // --- che biglietto serve per un tragitto

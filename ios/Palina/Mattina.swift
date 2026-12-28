@@ -3,7 +3,7 @@ import UserNotifications
 import Motore
 
 /**
- * Il buongiorno e l'avviso della sera prima di un blocco del traffico: le scelte e le notifiche.
+ * Il buongiorno e l'avviso del giorno prima di un blocco del traffico: le scelte e le notifiche.
  * L'iPhone non puo' svegliare Palina a un'ora precisa: la notifica si prepara prima (la sera, a
  * ogni apertura, quando iOS la sveglia in sottofondo) e si rifa' ogni volta che si puo'. Se e'
  * vecchia lo dice. Cosa scrivere lo decide il motore (Buongiorno.kt, Ztl.kt).
@@ -124,28 +124,37 @@ final class Mattina: ObservableObject {
         return c
     }
 
-    /** Le domeniche ecologiche che si sanno: un avviso alle 19 della sera prima. */
-    private func programmaBlocchi() async {
+    /**
+     * Le domeniche ecologiche che si sanno: un avviso il giorno prima, all'ora scelta. Se quell'ora
+     * e' gia' passata (acceso o spostato tardi) arriva subito, una volta sola, come su Android.
+     */
+    func programmaBlocchi() async {
         let centro = UNUserNotificationCenter.current()
         let prima = await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefissoBlocco) }
+        // giorno -> quando arriva, o e' arrivato, il suo avviso
+        var dati = (memoria.dictionary(forKey: "blocco_avvisi") as? [String: Double] ?? [:]).filter { Int64($0.value) > adesso - 4 * 86_400_000 }
         guard avvisoBlocco else {
             centro.removePendingNotificationRequests(withIdentifiers: prima)
+            memoria.set(dati.filter { Int64($0.value) <= adesso }, forKey: "blocco_avvisi")
             return
         }
-        guard let avvisi = try? await MotoreZtl().avvisi(adessoMs: adesso) else { return }
+        guard let avvisi = try? await MotoreZtl().avvisi(adessoMs: adesso, minuti: Servizi.condivisi.orari.blocco) else { return }
         let nuovi = Set(avvisi.map { Self.prefissoBlocco + $0.giorno })
         centro.removePendingNotificationRequests(withIdentifiers: prima.filter { !nuovi.contains($0) })
         for a in avvisi {
             let tra = Double(a.alleMs - adesso) / 1000
-            guard tra > 1 else { continue }
+            if tra <= 1, let quando = dati[a.giorno], Int64(quando) <= adesso { continue }
             let c = UNMutableNotificationContent()
             c.title = a.titolo
             c.body = a.testo
             c.sound = .default
             c.userInfo = ["apri": "ztl"]
             // con lo stesso nome prende il posto di quella di prima, con gli orari nuovi
-            try? await centro.add(UNNotificationRequest(identifier: Self.prefissoBlocco + a.giorno, content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)))
+            let trigger = tra > 1 ? UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false) : nil
+            try? await centro.add(UNNotificationRequest(identifier: Self.prefissoBlocco + a.giorno, content: c, trigger: trigger))
+            dati[a.giorno] = Double(max(a.alleMs, adesso))
         }
+        memoria.set(dati, forKey: "blocco_avvisi")
     }
 
     /** iOS ha svegliato Palina: solo se il buongiorno e' vicino o non e' ancora pronto. */
@@ -171,11 +180,7 @@ struct SceltaBuongiornoVista: View {
         let s = mattina.scelta
         InterruttoreServizio(titolo: testi.TITOLO, testo: testi.SPIEGAZIONE, acceso: s.attivo, codice: "buongiorno") { mattina.imposta(attivo: $0, orario: archivio.orario) }
         if s.attivo {
-            HStack {
-                Text(testi.ORA)
-                Spacer()
-                ora(Int(s.minuti)) { mattina.imposta(minuti: $0, orario: archivio.orario) }
-            }
+            RigaCheOra(minuti: Int(s.minuti), codice: "buongiorno-ora") { mattina.imposta(minuti: $0, orario: archivio.orario) }
             giorni(Set(s.giorni.map { Int(truncating: $0) }))
             if salvati.elenco.isEmpty {
                 Text(testi.SENZA_TRAGITTI).font(.footnote).foregroundStyle(.secondary)
@@ -189,7 +194,7 @@ struct SceltaBuongiornoVista: View {
                 .tint(Tavolozza.accento)
                 HStack {
                     Toggle(testi.ENTRO, isOn: Binding(get: { s.entro >= 0 }, set: { mattina.imposta(entro: $0 ? 9 * 60 : -1, orario: archivio.orario) })).tint(Tavolozza.oro)
-                    if s.entro >= 0 { ora(Int(s.entro)) { mattina.imposta(entro: $0, orario: archivio.orario) } }
+                    if s.entro >= 0 { SceltaOra(titolo: testi.ENTRO, minuti: Int(s.entro)) { mattina.imposta(entro: $0, orario: archivio.orario) } }
                 }
             }
             Button {
@@ -229,22 +234,5 @@ struct SceltaBuongiornoVista: View {
                 .accessibilityAddTraits(si ? .isSelected : [])
             }
         }
-    }
-
-    private func ora(_ minuti: Int, cambia: @escaping (Int) -> Void) -> some View {
-        DatePicker("", selection: Binding(
-            get: {
-                var parti = Calendar.diRoma.dateComponents([.year, .month, .day], from: Date())
-                parti.hour = minuti / 60
-                parti.minute = minuti % 60
-                return Calendar.diRoma.date(from: parti) ?? Date()
-            },
-            set: { data in
-                let parti = Calendar.diRoma.dateComponents([.hour, .minute], from: data)
-                cambia((parti.hour ?? 0) * 60 + (parti.minute ?? 0))
-            }
-        ), displayedComponents: .hourAndMinute)
-        .labelsHidden()
-        .environment(\.timeZone, Calendar.diRoma.timeZone)
     }
 }

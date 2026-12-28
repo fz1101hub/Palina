@@ -45,6 +45,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.OrariNotifiche
 import it.palinaroma.dati.MotoreZtl
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.SchedaZtl
@@ -136,6 +137,7 @@ fun ZtlSchermo(indietro: () -> Unit) {
                         if (si) chiediNotifiche()
                         Archivio.impostaAvvisoBlocco(si)
                     }
+                    if (avviso) RigaOraNotifica(OrariNotifiche.BLOCCO, Modifier.padding(start = 16.dp, end = 8.dp))
                 }
             }
             item(key = "fonte") {

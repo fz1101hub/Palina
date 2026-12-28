@@ -109,13 +109,24 @@ private fun giorniTra(a: LocalDate, b: LocalDate): Int =
 
 const val ID_ABBONAMENTO = "abbonamento"
 
-/** Le notifiche: tre giorni prima e l'ultimo giorno, alle nove di mattina. */
-fun avvisiAbbonamento(a: Abbonamento?): List<AvvisoBiglietto> {
+/**
+ * Le notifiche: qualche giorno prima (tre, se non si e' scelto altro) e l'ultimo giorno, all'ora
+ * scelta (le nove). Valgono fino alla mezzanotte: a quell'ora il telefono puo' essere spento.
+ */
+fun avvisiAbbonamento(a: Abbonamento?, orari: OrariNotifiche = OrariNotifiche()): List<AvvisoBiglietto> {
     val ultimo = a?.ultimoGiorno ?: return emptyList()
     val nome = tipiAbbonamento().firstOrNull { it.codice == a.tipo }?.nome ?: return emptyList()
-    fun alle(g: LocalDate) = secondiARoma(g, 9, 0) * 1000
-    return listOf(
-        AvvisoBiglietto(alle(ultimo.minus(DatePeriod(days = GIORNI_PRIMA))), tx("L'abbonamento scade tra {0} giorni", GIORNI_PRIMA), tx("{0}: vale fino al {1}.", nome, giornoLungo(ultimo))),
-        AvvisoBiglietto(alle(ultimo), tx("L'abbonamento scade oggi"), tx("{0}: da domani serve quello nuovo, o un biglietto.", nome)),
+    fun avviso(giorniPrima: Int, titolo: String, testo: String): AvvisoBiglietto {
+        val g = ultimo.minus(DatePeriod(days = giorniPrima))
+        return AvvisoBiglietto(secondiARoma(g, orari.abbonamento / 60, orari.abbonamento % 60) * 1000, titolo, testo, secondiARoma(g, 0, 0, giorniDopo = 1) * 1000, giorniPrima)
+    }
+    val giorni = orari.abbonamentoGiorni
+    return listOfNotNull(
+        if (giorni <= 0) null
+        else avviso(
+            giorni, if (giorni == 1) tx("L'abbonamento scade domani") else tx("L'abbonamento scade tra {0} giorni", giorni),
+            tx("{0}: vale fino al {1}.", nome, giornoLungo(ultimo)),
+        ),
+        avviso(0, tx("L'abbonamento scade oggi"), tx("{0}: da domani serve quello nuovo, o un biglietto.", nome)),
     )
 }

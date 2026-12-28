@@ -58,7 +58,11 @@ data class PartenzaAppuntamento(
     val luogo: String = "",
     /** Il posto trovato per quell'indirizzo ("Via Nazionale 10, Roma"): se non e' quello giusto si vede. */
     val dove: String = "",
-)
+) {
+    /** Quando mandare la notifica, con l'anticipo scelto (0: ormai e' tardi). */
+    fun quandoAvvisare(orari: OrariNotifiche): Long =
+        if (avvisoAlle <= 0) 0L else partenza - (if (id == ID_VOLO) orari.volo else orari.appuntamenti) * 60_000L
+}
 
 object TestiCalendario {
     val TITOLO: String get() = tx("Quando uscire per gli appuntamenti")
@@ -97,7 +101,7 @@ object CodificaAppuntamenti {
 fun appuntamentiInVista(elenco: List<PartenzaAppuntamento>, adessoMs: Long): List<PartenzaAppuntamento> =
     elenco.filter { it.partenza > adessoMs - 5 * 60_000 }
 
-/** Si arriva cinque minuti prima, e la notifica arriva dieci minuti prima di uscire. */
+/** Si arriva cinque minuti prima, e la notifica arriva dieci minuti prima di uscire (se non si e' scelto altro). */
 private const val MARGINE_ARRIVO_MS = 5 * 60_000L
 private const val ANTICIPO_USCITA_MS = 10 * 60_000L
 

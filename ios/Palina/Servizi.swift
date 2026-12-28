@@ -39,6 +39,8 @@ final class Servizi: ObservableObject {
     /** Il volo salvato, e quando uscire per prenderlo. */
     @Published private(set) var volo: Volo?
     @Published private(set) var partenzaVolo: PartenzaAppuntamento?
+    /** A che ora, e quanto prima, arrivano le notifiche. */
+    @Published private(set) var orari: OrariNotifiche
 
     private let memoria = UserDefaults.standard
     private var orario: Orario?
@@ -59,6 +61,7 @@ final class Servizi: ObservableObject {
         semplice = memoria.bool(forKey: "semplice")
         volo = CodificaVolo.shared.leggi(testo: memoria.string(forKey: "volo"))
         partenzaVolo = CodificaAppuntamenti.shared.leggi(testo: memoria.string(forKey: "partenza_volo")).first
+        orari = CodificaOrariNotifiche.shared.leggi(testo: memoria.string(forKey: "orari_notifiche"))
         if Prova.servizi { prova() }
         if Prova.abbonamento { abbonamento = AbbonamentoKt.conScadenza(a: Abbonamento(tipo: "anno", scade: ""), ms: adesso + 86_400_000) }
         if Prova.semplice {
@@ -170,6 +173,17 @@ final class Servizi: ObservableObject {
         return try? await UltimoMezzoKt.avvisoUltimoMezzo(
             orario: orario, scelta: ultimoMezzo, posizione: Punto(lat: qui.lat, lon: qui.lon), posizioneMs: qui.ms, adessoMs: adesso, presto: true
         )
+    }
+
+    // MARK: - A che ora arrivano le notifiche
+
+    /** [voce] di OrariNotifiche: minuti dalla mezzanotte, minuti prima o giorni prima. */
+    func impostaOrari(_ voce: String, _ valore: Int32) {
+        orari = orari.con(voce: voce, valore: valore)
+        memoria.set(CodificaOrariNotifiche.shared.scrivi(o: orari), forKey: "orari_notifiche")
+        Task {
+            if voce == OrariNotifiche.companion.BLOCCO { await Mattina.condivisa.programmaBlocchi() } else { await programma() }
+        }
     }
 
     // MARK: - Abbonamento, mappa dal vivo, modalita' semplice
@@ -389,21 +403,21 @@ final class Servizi: ObservableObject {
         let mia = generazione
         let ora = adesso
         var voci: [Voce] = []
-        if let b = biglietto, b.valido(adessoMs: ora), let a = BigliettoKt.avvisoBiglietto(b: b, adessoMs: b.dal) {
+        if let b = biglietto, b.valido(adessoMs: ora), let a = BigliettoKt.avvisoBiglietto(b: b, adessoMs: b.dal, minuti: orari.biglietto) {
             voci.append(Voce(cosa: BigliettoKt.ID_BIGLIETTO, chiave: String(b.dal), alle: a.quando, titolo: a.titolo, testo: a.testo, apri: "home", scade: b.scade))
         }
-        // l'abbonamento: tre giorni prima e l'ultimo giorno, di mattina (vale tutto il giorno)
-        for (i, a) in AbbonamentoKt.avvisiAbbonamento(a: abbonamento).enumerated() where a.quando > ora - 14 * 3_600_000 {
+        // l'abbonamento: qualche giorno prima e l'ultimo giorno, all'ora scelta (vale fino a mezzanotte)
+        for a in AbbonamentoKt.avvisiAbbonamento(a: abbonamento, orari: orari) where a.fino > ora {
             voci.append(Voce(
-                cosa: "\(AbbonamentoKt.ID_ABBONAMENTO)-\(i)", chiave: abbonamento?.scade ?? "", alle: a.quando,
-                titolo: a.titolo, testo: a.testo, apri: "home", scade: a.quando + 14 * 3_600_000
+                cosa: "\(AbbonamentoKt.ID_ABBONAMENTO)-g\(a.giorniPrima)", chiave: abbonamento?.scade ?? "", alle: a.quando,
+                titolo: a.titolo, testo: a.testo, apri: "home", scade: a.fino
             ))
         }
         let daSeguire = (conCalendario ? appuntamenti : []) + (partenzaVolo.map { [$0] } ?? [])
         if !daSeguire.isEmpty {
             for a in CalendarioKt.appuntamentiInVista(elenco: daSeguire, adessoMs: ora) where a.avvisoAlle > 0 {
                 voci.append(Voce(
-                    cosa: TestiCalendario.shared.codice(id: a.id), chiave: String(a.inizio), alle: a.avvisoAlle,
+                    cosa: TestiCalendario.shared.codice(id: a.id), chiave: String(a.inizio), alle: a.quandoAvvisare(orari: orari),
                     titolo: a.avvisoTitolo, testo: a.avvisoTesto, apri: a.apri, scade: a.inizio
                 ))
             }

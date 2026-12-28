@@ -7,6 +7,11 @@ import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import it.palinaroma.avviso.Avvisatore
 import it.palinaroma.avviso.Suoneria
+import it.palinaroma.dati.conOra
+import it.palinaroma.dati.OrariNotifiche
+import it.palinaroma.dati.testoMinutiDelGiorno
+import it.palinaroma.dati.ultimaOraAvvisi
+import it.palinaroma.dati.minutiDelGiornoARoma
 import it.palinaroma.dati.Pagella
 import it.palinaroma.dati.SceltaBuongiorno
 import it.palinaroma.dati.Ztl
@@ -1212,6 +1217,48 @@ class ProvaSchermate {
         tornaA(By.res("cerca"), "la Home")
     }
 
+    /** L'ora degli scioperi e degli avvisi per domani, e quanto prima avvisa l'abbonamento: si scelgono e all'ora scelta si controlla. */
+    @Test
+    fun d6_orariAScelta() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        val memoria = strumenti.targetContext.getSharedPreferences("sfondo", android.content.Context.MODE_PRIVATE)
+        try {
+            tocca(By.desc("Impostazioni"))
+            scorriFinoA(By.res("ora-avvisi-domani"))
+            attendi(500)
+            schermata("90-orari-avvisi")
+            tocca(By.res("ora-avvisi-domani"))
+            aspetta(By.text("Conferma"), 10_000, "l'orologio")
+            attendi(500)
+            schermata("91-orologio")
+            premi(By.text("Conferma"), 10_000, "«Conferma»")
+            // un minuto fa: il controllo parte subito, e la riga mostra l'ora nuova
+            val ora = Archivio.sceltaAvvisi.value.let { s ->
+                val adesso = System.currentTimeMillis()
+                val minuti = (minutiDelGiornoARoma(adesso) + 1439) % 1440
+                strumenti.runOnMainSync { Archivio.impostaSceltaAvvisi(s.conOra("domani", minuti)) }
+                ultimaOraAvvisi(Archivio.sceltaAvvisi.value, adesso)
+            }
+            aspetta(By.text(testoMinutiDelGiorno(Archivio.sceltaAvvisi.value.oraDomani)), 10_000, "l'ora nuova")
+            for (i in 1..10) if (memoria.getLong("avvisi_ora", 0L) == ora) break else attendi(500)
+            assertEquals("all'ora scelta si controlla", ora, memoria.getLong("avvisi_ora", 0L))
+            strumenti.runOnMainSync { Archivio.impostaAbbonamento(Abbonamento("anno", "2027-12-31")) }
+            scorriFinoA(By.res("ora-abbonamento"))
+            tocca(By.res("anticipo-abbonamentoGiorni"))
+            premi(By.text("7 giorni prima"), 10_000, "«7 giorni prima»")
+            attendi(800)
+            assertEquals(7, Archivio.orariNotifiche.value.abbonamentoGiorni)
+            schermata("92-orari-abbonamento")
+        } finally {
+            strumenti.runOnMainSync {
+                Archivio.impostaAbbonamento(null)
+                Archivio.impostaSceltaAvvisi(SceltaAvvisi())
+                Archivio.impostaOrariNotifiche(OrariNotifiche())
+            }
+        }
+        tornaA(By.res("cerca"), "la Home")
+    }
+
     @Test
     fun b7_esportaCancellaReimporta() {
         // la schermata del backup, dalle impostazioni
@@ -1375,7 +1422,7 @@ class ProvaSchermate {
     private fun scorriFinoA(selettore: BySelector) {
         val lista = elenco() ?: return
         for (direzione in listOf(Direction.DOWN, Direction.UP)) {
-            repeat(12) {
+            repeat(22) {
                 if (telefono.hasObject(selettore)) return
                 runCatching { lista.scroll(direzione, 0.3f) }
                 attendi(300)
