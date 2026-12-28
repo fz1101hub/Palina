@@ -1224,7 +1224,8 @@ class ProvaSchermate {
         val memoria = strumenti.targetContext.getSharedPreferences("sfondo", android.content.Context.MODE_PRIVATE)
         try {
             tocca(By.desc("Impostazioni"))
-            scorriFinoA(By.res("ora-avvisi-domani"))
+            // l'interruttore che viene dopo: cosi' la riga dell'ora e' tutta sullo schermo
+            scorriFinoA(By.res("avvisi-orari"))
             attendi(500)
             schermata("90-orari-avvisi")
             tocca(By.res("ora-avvisi-domani"))

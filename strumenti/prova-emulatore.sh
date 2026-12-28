@@ -86,6 +86,8 @@ for a in window_animation_scale transition_animation_scale animator_duration_sca
     "$ADB" shell settings put global "$a" 0
 done
 "$ADB" shell settings put system screen_off_timeout 1800000
+# "Pixel Launcher non risponde" sugli emulatori lenti: la finestra copriva Palina e fermava le prove
+"$ADB" shell settings put global hide_error_dialogs 1
 "$ADB" shell svc power stayon true
 "$ADB" shell input keyevent 82
 "$ADB" shell wm dismiss-keyguard > /dev/null 2>&1 || true
