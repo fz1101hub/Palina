@@ -16,6 +16,7 @@ import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.attribuzioneTransitous
 import it.palinaroma.dati.lineeEvitateAttive
 import it.palinaroma.dati.TestiInterruzioni
+import it.palinaroma.dati.TestiPunti
 import it.palinaroma.dati.TestiRaggio
 import it.palinaroma.dati.TestiSosta
 import it.palinaroma.dati.minutiSosta
@@ -325,6 +326,7 @@ private fun risultatiTragitti(s: StatoTragitti, inCorso: Boolean, aspettoPosizio
                 parti += el("div", "nota") {
                     dentro("p", testo = m)
                     if (s.riprova) dentro("button", "pulsante", tx("Riprova")) { setAttribute("type", "button") }.alClic(ricerca)
+                    if (s.conTaxi) dentro("a", testo = TestiPunti.TAXI_VICINO) { setAttribute("href", "#/acqua/taxi") }
                 }
             }
             if (s.prima) parti += pulsanteAltri(tx("Partenze precedenti"), dopo = false, s.caricandoAltri)

@@ -427,6 +427,9 @@ struct TragittiVista: View {
                     if stato.riprova {
                         Button(tx("Riprova")) { Task { await tragitti.cerca(posizione: posizione) } }
                     }
+                    if stato.conTaxi {
+                        NavigationLink(TestiPunti.shared.TAXI_VICINO, value: Destinazione.taxi).foregroundStyle(Tavolozza.accento).accessibilityIdentifier("taxi-vicino")
+                    }
                 }
             }
             if stato.prima {

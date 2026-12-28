@@ -622,6 +622,7 @@ private fun Navigazione() {
                     SceltaAuto.apri()
                     vai("auto")
                 },
+                apriTaxi = { vai("acqua?inizio=taxi") },
             )
         }
         composable(

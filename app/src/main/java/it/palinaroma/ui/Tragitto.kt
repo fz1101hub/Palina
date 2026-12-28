@@ -127,6 +127,7 @@ import it.palinaroma.dati.TestiAuto
 import it.palinaroma.dati.TestiIncontro
 import it.palinaroma.dati.TestiSosta
 import it.palinaroma.dati.TestiPrimoAvvio
+import it.palinaroma.dati.TestiPunti
 import it.palinaroma.dati.TestiUltimoMezzo
 import it.palinaroma.dati.ultimeCorseTragitti
 import it.palinaroma.dati.suggerimentiCondivisione
@@ -342,7 +343,7 @@ fun Fermata.comeLuogo() = luogoDaFermata(this)
 // ---------------------------------------------------------------------------
 
 @Composable
-fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDettaglio: (Int) -> Unit, apriAuto: () -> Unit = {}) {
+fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDettaglio: (Int) -> Unit, apriAuto: () -> Unit = {}, apriTaxi: () -> Unit = {}) {
     val context = LocalContext.current
     val ambito = rememberCoroutineScope()
     val stato = StatoTragitto
@@ -595,6 +596,7 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                                 color = Secondario,
                                 modifier = Modifier.padding(8.dp),
                             )
+                            TextButton(onClick = apriTaxi, modifier = Modifier.testTag("taxi-vicino")) { Text(TestiPunti.TAXI_VICINO, color = Accento) }
                         }
                     }
                     if (esito.tragitti.size > 1) {

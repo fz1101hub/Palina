@@ -35,13 +35,14 @@ internal fun testata(titolo: String) = el("header", "testata") {
 
 private const val SENZA_NUMERO = -1000.0
 
-fun mostraAcqua() {
+/** [inizio]: cosa si vede per primo ("acqua", "bagni" o "taxi"). */
+fun mostraAcqua(inizio: String? = null) {
     document.title = TestiPunti.TITOLO + " · Palina Roma"
     val scelte = el("div", "scelte")
     val riquadro = riquadroMappa()
     val elenco = el("section", "punti")
     App.radice.sostituisci(testata(TestiPunti.TITOLO), scelte, riquadro, elenco)
-    var cosa = "acqua"
+    var cosa = inizio?.takeIf { it == PuntiUtili.BAGNI || it == PuntiUtili.TAXI } ?: PuntiUtili.ACQUA
     var mappa: Mappa? = null
     var scelto: VocePunto? = null
 

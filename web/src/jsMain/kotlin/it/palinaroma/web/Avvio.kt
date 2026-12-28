@@ -119,7 +119,7 @@ private suspend fun avvia() {
 
 /**
  * Apre la schermata dell'indirizzo: #/, #/fermata/70078, #/linea/64/1[/70078],
- * #/partenze/64/0, #/tragitti, #/luogo/a, #/tragitto/0, #/stato, #/mappa, #/acqua, #/raggio, #/ztl, #/impostazioni.
+ * #/partenze/64/0, #/tragitti, #/luogo/a, #/tragitto/0, #/stato, #/mappa, #/acqua[/taxi], #/raggio, #/ztl, #/impostazioni.
  */
 fun mostra() {
     App.lavoro?.cancel()
@@ -143,7 +143,7 @@ fun mostra() {
         schermata == "impostazioni" -> mostraImpostazioni()
         schermata == "stato" -> mostraStatoMetro()
         schermata == "mappa" -> mostraMappaDalVivo()
-        schermata == "acqua" -> mostraAcqua()
+        schermata == "acqua" -> mostraAcqua(parti.getOrNull(1))
         schermata == "raggio" -> mostraRaggio()
         schermata == "ztl" -> mostraZtl()
         else -> mostraHome()

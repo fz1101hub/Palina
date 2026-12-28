@@ -49,7 +49,10 @@ data class StatoTragitti(
     /** La sosta scelta ("Passa per Farmacia · 15 min di sosta"), o null. */
     val sosta: SostaRichiesta? = null,
     val etichettaSosta: String? = null,
-)
+) {
+    /** Con i mezzi non ci si arriva: sotto al messaggio si propone il taxi piu' vicino. */
+    val conTaxi: Boolean get() = messaggio != null && !riprova && !inCorso && da != null && a != null
+}
 
 /** Un pezzo della mappa del tragitto: a piedi (tratteggiato) o con un mezzo. */
 data class PezzoMappa(val aPiedi: Boolean, val colore: Long, val punti: List<Punto>)
