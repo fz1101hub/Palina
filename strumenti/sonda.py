@@ -1,39 +1,54 @@
 #!/usr/bin/env python3
 """
 Sonda dei dati (lanciata dal workflow "Sonda dei dati"): cosa offrono le fonti.
-- l'elenco dei servizi geografici di Roma Mobilita' (ArcGIS), per i confini delle ZTL.
+- i posteggi dei taxi: OpenStreetMap, e se Roma Capitale li pubblica.
 """
+import collections
 import json
 import urllib.parse
 import urllib.request
 
 AGENTE = {"User-Agent": "PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"}
-BASE = "https://services2.arcgis.com/NZMqCJwY3kMjFOqf/arcgis/rest/services"
+RIQUADRO = "41.60,12.15,42.15,12.95"
 
 
-def leggi(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=AGENTE), timeout=90) as f:
-        return json.loads(f.read())
+def leggi(url, dati=None):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=AGENTE, data=dati), timeout=110) as f:
+        return f.read()
 
 
-tutti = leggi(BASE + "?f=json").get("services", [])
-print("servizi", len(tutti))
-for s in tutti:
-    print("  ", s["name"], s["type"])
-for s in tutti:
-    n = s["name"].lower()
-    if not any(p in n for p in ("ztl", "fascia", "verde", "appia", "tridente", "anello")):
-        continue
+q = f'[out:json][timeout:90];nwr["amenity"="taxi"]({RIQUADRO});out center tags meta;'
+for server in ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
     try:
-        d = leggi(f"{BASE}/{urllib.parse.quote(s['name'])}/FeatureServer?f=json")
-        for l in d.get("layers", []):
-            u = f"{BASE}/{urllib.parse.quote(s['name'])}/FeatureServer/{l['id']}"
-            m = leggi(u + "?f=json")
-            r = leggi(u + "/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=json&resultRecordCount=6")
-            print("==", s["name"], l["id"], l["name"], m.get("geometryType"), "modificato", m.get("editingInfo"))
-            for x in r.get("features", []):
-                g = x.get("geometry") or {}
-                n = [len(a) for a in g.get("rings", g.get("paths", []))]
-                print("     ", n, {k: v for k, v in x["attributes"].items() if v not in (None, "", " ", 0)})
+        r = json.loads(leggi(server, urllib.parse.urlencode({"data": q}).encode()))
+        if r.get("elements"):
+            break
     except Exception as e:  # noqa: BLE001
-        print("  errore", s["name"], e)
+        print(server, e)
+e = r["elements"]
+print("OSM posteggi:", len(e))
+chiavi = collections.Counter(k for x in e for k in x["tags"])
+print(chiavi.most_common(30))
+print("anni:", sorted(collections.Counter(x["timestamp"][:4] for x in e).items()))
+for x in e[:400]:
+    p = (x.get("lat") or x["center"]["lat"], x.get("lon") or x["center"]["lon"])
+    t = {k: v for k, v in x["tags"].items() if k != "amenity"}
+    print("  ", round(p[0], 5), round(p[1], 5), x["timestamp"][:10], t)
+for u in (
+    "https://dati.comune.roma.it/catalog/api/3/action/package_search?q=taxi&rows=20",
+    "https://www.dati.gov.it/opendata/api/3/action/package_search?q=taxi+roma&rows=20",
+    "https://romamobilita.it/wp-json/wp/v2/search?search=taxi+posteggi&per_page=20",
+    "https://romamobilita.it/wp-json/wp/v2/search?search=060609&per_page=20",
+    "https://services2.arcgis.com/NZMqCJwY3kMjFOqf/arcgis/rest/services?f=json",
+):
+    try:
+        testo = leggi(u).decode("utf-8", "replace")
+        d = json.loads(testo)
+        if "services" in d:
+            print(u, [s["name"] for s in d["services"] if "taxi" in s["name"].lower() or "poste" in s["name"].lower()])
+        elif isinstance(d, list):
+            print(u, [(x.get("title"), x.get("url")) for x in d])
+        else:
+            print(u, d["result"]["count"], [(x["title"], [s["url"] for s in x.get("resources", [])][:4]) for x in d["result"]["results"]])
+    except Exception as ex:  # noqa: BLE001
+        print("errore", u, ex)
