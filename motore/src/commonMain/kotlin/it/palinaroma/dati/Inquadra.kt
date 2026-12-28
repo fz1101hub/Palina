@@ -57,7 +57,9 @@ class Inquadratura(private val orario: Orario) {
     fun guarda(testi: List<String>, lat: Double, lon: Double): PalinaLetta? {
         val numeri = testi.flatMap { numeriDiPalina(it) }.distinct()
         val valide = numeri.mapNotNull { n ->
-            fermate.getOrPut(n) { runCatching { orario.fermataConNumero(n) }.getOrNull() }?.let { n to it }
+            // anche "non esiste" si ricorda: un altro numero nell'inquadratura non si ricerca a ogni fotogramma
+            if (n !in fermate) fermate[n] = runCatching { orario.fermataConNumero(n) }.getOrNull()
+            fermate[n]?.let { n to it }
         }
         for ((n, _) in valide) volte[n] = (volte[n] ?: 0) + 1
         val conPosizione = !lat.isNaN() && !lon.isNaN()
