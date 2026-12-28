@@ -20,7 +20,7 @@ class AvvioEImpostazioniTest {
         assertEquals(AllAvvio.NIENTE, allAvvio(39, 39, nuova = false, conDati = true))
         // una versione senza novita' da raccontare
         assertEquals(AllAvvio.NIENTE, allAvvio(39, 40, nuova = false, conDati = true))
-        assertTrue(novitaDopo(38).all { it.versione == 39 } && novitaDopo(38).size == 8)
+        assertTrue(novitaDopo(38).all { it.versione == 39 } && novitaDopo(38).size == 7)
         val tutte = novitaDopo(0)
         assertEquals(tutte, novitaRecenti(tutte) + novitaPrecedenti(tutte))
         assertEquals(tutte.map { it.versione }.sortedDescending(), tutte.map { it.versione })
