@@ -19,6 +19,7 @@ import androidx.core.app.ServiceCompat
 import it.palinaroma.MainActivity
 import it.palinaroma.R
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.haPermessoPosizione
 import it.palinaroma.dati.tx
 import it.palinaroma.ponte.AvvisoOra
 import it.palinaroma.ponte.DURATA_MASSIMA_VIAGGIO_MS
@@ -211,6 +212,7 @@ class ServizioAvviso : Service() {
     private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var lavoro: Job? = null
     private var ultimaNotifica: String? = null
+    private var invio: Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -221,6 +223,7 @@ class ServizioAvviso : Service() {
             FERMA -> {
                 Avvisatore.smettiQui(app)
                 Suoneria.ferma(app)
+                VoceGuida.zitta(app)
                 InviaPolso.aggiorna(app, null, emptyList())
                 chiudi()
                 return START_NOT_STICKY
@@ -235,12 +238,20 @@ class ServizioAvviso : Service() {
         }
         ultimaNotifica = null
         InviaPolso.prepara(app)
-        ServiceCompat.startForeground(
-            this, NotificheAvviso.ID, NotificheAvviso.inCorso(this, s),
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
-        )
+        ArrivoVivo.riprendi(app)
+        inPrimoPiano(s)
         if (lavoro?.isActive != true) lavoro = ambito.launch { segui() }
         return START_NOT_STICKY
+    }
+
+    /** Con "Arrivo dal vivo" anche la posizione: si puo' chiedere solo con Palina davanti, se no resta senza. */
+    private fun inPrimoPiano(s: StatoSegui) {
+        val notifica = NotificheAvviso.inCorso(this, s)
+        if (ArrivoVivo.attivo.value != null && haPermessoPosizione(this)) {
+            val tipi = ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+            if (runCatching { ServiceCompat.startForeground(this, NotificheAvviso.ID, notifica, tipi) }.isSuccess) return
+        }
+        ServiceCompat.startForeground(this, NotificheAvviso.ID, notifica, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
     }
 
     private suspend fun segui() {
@@ -282,8 +293,12 @@ class ServizioAvviso : Service() {
             val sveglia = motore.svegliaAdesso()
             for (a in avvisi) NotificheAvviso.mostra(app, a, scendi = a.id == "scendi", viaggio = s.viaggio != null)
             sveglia?.let { Suoneria.suona(app, it) }
+            // la voce, come un navigatore: le frasi si chiedono sempre, si dicono solo se si vuole
+            motore.fraseGuida()?.let { VoceGuida.diSeServe(app, it) }
             val dopo = motore.stato() ?: break
             Avvisatore.pubblica(app, dopo)
+            // chi ha il link vede dove si e' (in un suo lavoro: con poca rete non deve fermare gli avvisi)
+            if (ArrivoVivo.attivo.value != null && invio?.isActive != true) invio = ambito.launch { runCatching { ArrivoVivo.giro(app, dopo) } }
             // la sveglia per ultima: e' quella che al polso vibra finche' non la si ferma
             InviaPolso.aggiorna(app, dopo, avvisi + listOfNotNull(sveglia))
             // si ripubblica solo quando cambia quello che si vede (il conto alla rovescia va da solo)

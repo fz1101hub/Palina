@@ -12,10 +12,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -42,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.NUMERO_TAXI
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.PuntiUtili
 import it.palinaroma.dati.TestiPunti
@@ -51,14 +55,31 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.Marker
 
 /*
- * "Acqua e bagni": nasoni, fontanelle e bagni pubblici piu' vicini, a te o alla fermata da cui
- * si arriva. Elenco e mappa; i dati sono dentro l'app (motore, PuntiUtili.kt).
+ * "Acqua, bagni e taxi": nasoni, fontanelle, bagni pubblici e posteggi dei taxi piu' vicini, a te
+ * o alla fermata da cui si arriva. Elenco e mappa; i dati sono dentro l'app (motore, PuntiUtili.kt).
  */
 
 private val AZZURRO = 0xFF1976D2.toInt()
 private val VIOLA = 0xFF6A1B9A.toInt()
 
-private fun segno(tipo: String) = if (tipo == "bagno") "WC" else "💧"
+private val GIALLO = 0xFFB26A00.toInt()
+
+private fun segno(tipo: String) = when (tipo) {
+    "bagno" -> "WC"
+    "taxi" -> "🚕"
+    else -> "💧"
+}
+
+private fun colore(tipo: String) = when (tipo) {
+    "bagno" -> VIOLA
+    "taxi" -> GIALLO
+    else -> AZZURRO
+}
+
+/** Il telefono col numero gia' scritto: la chiamata parte solo toccando il tasto verde. */
+fun chiamaTaxi(context: Context) {
+    runCatching { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$NUMERO_TAXI"))) }
+}
 
 /** A piedi col navigatore del telefono: Google Maps se c'e', se no quello che si ha. */
 fun navigaAPiedi(context: Context, lat: Double, lon: Double, nome: String) {
@@ -68,12 +89,12 @@ fun navigaAPiedi(context: Context, lat: Double, lon: Double, nome: String) {
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:$punto?q=$punto(" + Uri.encode(nome) + ")"))) }
 }
 
-/** [da]: la fermata da cui si e' aperta (null: dove sei), col suo [nome]. */
+/** [da]: la fermata da cui si e' aperta (null: dove sei), col suo [nome]; [inizio]: cosa si vede per primo ("acqua", "bagni", "taxi"). */
 @Composable
-fun AcquaEBagniSchermo(da: Punto?, nome: String?, indietro: () -> Unit) {
+fun AcquaEBagniSchermo(da: Punto?, nome: String?, inizio: String, indietro: () -> Unit) {
     val context = LocalContext.current
     val densita = LocalDensity.current.density
-    var cosa by rememberSaveable { mutableStateOf("acqua") }
+    var cosa by rememberSaveable { mutableStateOf(inizio) }
     val seiQui = rememberSeiQui()
     val qui = da ?: seiQui.posizione?.let { Punto(it.latitude, it.longitude) }
     // la posizione cambia di pochi metri di continuo: l'elenco si rifa' ogni 20 metri circa
@@ -90,7 +111,7 @@ fun AcquaEBagniSchermo(da: Punto?, nome: String?, indietro: () -> Unit) {
     ) { margini ->
         Column(Modifier.padding(margini).fillMaxSize()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("acqua" to TestiPunti.ACQUA, "bagni" to TestiPunti.BAGNI).forEach { (c, t) ->
+                listOf(PuntiUtili.ACQUA to TestiPunti.ACQUA, PuntiUtili.BAGNI to TestiPunti.BAGNI, PuntiUtili.TAXI to TestiPunti.TAXI).forEach { (c, t) ->
                     FilterChip(
                         selected = cosa == c, onClick = { cosa = c }, label = { Text(t) },
                         colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Oro, selectedLabelColor = Inchiostro, containerColor = Superficie),
@@ -100,14 +121,14 @@ fun AcquaEBagniSchermo(da: Punto?, nome: String?, indietro: () -> Unit) {
             }
             Box(Modifier.fillMaxWidth().weight(0.9f).testTag("mappa-punti")) {
                 MappaServizi(
-                    centro, 16.5, seiQui, chiave = listOf(inVista, scelto), modifier = Modifier.fillMaxSize(), sposta = { zona = it },
+                    centro, if (inizio == PuntiUtili.TAXI) 15.0 else 16.5, seiQui, chiave = listOf(inVista, scelto), modifier = Modifier.fillMaxSize(), sposta = { zona = it },
                 ) { mappa ->
                     val s = scelto
                     inVista.asReversed().sortedBy { s != null && it.lat == s.lat && it.lon == s.lon }.map { p ->
                         Marker(mappa).apply {
                             position = GeoPoint(p.lat, p.lon)
                             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                            icon = iconaPunto(context.resources, segno(p.tipo), if (p.tipo == "bagno") VIOLA else AZZURRO, s != null && p.lat == s.lat && p.lon == s.lon, densita)
+                            icon = iconaPunto(context.resources, segno(p.tipo), colore(p.tipo), s != null && p.lat == s.lat && p.lon == s.lon, densita)
                             setOnMarkerClickListener { _, _ ->
                                 val dove = qui ?: Punto(p.lat, p.lon)
                                 scelto = PuntiUtili.voce(p, dove.lat, dove.lon)
@@ -123,14 +144,24 @@ fun AcquaEBagniSchermo(da: Punto?, nome: String?, indietro: () -> Unit) {
                 contentPadding = PaddingValues(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                if (cosa == PuntiUtili.TAXI) item(key = "chiama") {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Button(
+                            onClick = { chiamaTaxi(context) },
+                            colors = ButtonDefaults.buttonColors(containerColor = Oro, contentColor = Inchiostro),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("chiama-taxi"),
+                        ) { Text(TestiPunti.CHIAMA, fontWeight = FontWeight.Bold) }
+                        Text(TestiPunti.CHIAMA_NOTA, style = MaterialTheme.typography.bodySmall, color = Secondario)
+                    }
+                }
                 scelto?.let { s -> item(key = "scelto") { RigaPunto(s, true, {}) { navigaAPiedi(context, s.lat, s.lon, s.titolo) } } }
                 if (vicini == null) item { Text(TestiPunti.SENZA_POSIZIONE, color = Secondario) }
-                if (vicini?.isEmpty() == true) item { Text(TestiPunti.NESSUNO, color = Secondario) }
+                if (vicini?.isEmpty() == true) item { Text(TestiPunti.nessuno(cosa), color = Secondario) }
                 val altri = vicini.orEmpty().filter { v -> scelto?.let { it.lat == v.lat && it.lon == v.lon } != true }
                 itemsIndexed(altri, key = { i, v -> "$i-${v.lat}-${v.lon}" }) { _, v ->
                     RigaPunto(v, false, { scelto = v }) { navigaAPiedi(context, v.lat, v.lon, v.titolo) }
                 }
-                item { Text(TestiPunti.FONTE, style = MaterialTheme.typography.bodySmall, color = Secondario) }
+                item { Text(TestiPunti.fonte(cosa), style = MaterialTheme.typography.bodySmall, color = Secondario) }
             }
         }
     }
@@ -145,7 +176,7 @@ private fun RigaPunto(v: VocePunto, evidenza: Boolean, tocca: () -> Unit, vai: (
         modifier = Modifier.fillMaxWidth().testTag("punto"),
     ) {
         Row(Modifier.clickable(onClick = tocca).padding(start = 12.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(if (v.tipo == "bagno") "🚻" else "💧", fontSize = 22.sp, modifier = Modifier.clearAndSetSemantics { })
+            Text(when (v.tipo) { "bagno" -> "🚻"; "taxi" -> "🚕"; else -> "💧" }, fontSize = 22.sp, modifier = Modifier.clearAndSetSemantics { })
             Column(Modifier.weight(1f).semantics(mergeDescendants = true) { contentDescription = v.perVoce }) {
                 Text(v.titolo, fontWeight = FontWeight.Bold)
                 Text(v.distanza, style = MaterialTheme.typography.bodyMedium)

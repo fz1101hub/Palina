@@ -126,6 +126,7 @@ import it.palinaroma.dati.SostaRichiesta
 import it.palinaroma.dati.TestiAuto
 import it.palinaroma.dati.TestiIncontro
 import it.palinaroma.dati.TestiSosta
+import it.palinaroma.dati.TestiPrimoAvvio
 import it.palinaroma.dati.TestiUltimoMezzo
 import it.palinaroma.dati.ultimeCorseTragitti
 import it.palinaroma.dati.suggerimentiCondivisione
@@ -1038,15 +1039,16 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
     LaunchedEffect(Unit) { fuoco.requestFocus() }
 
     // la casa e una sosta sono posti fermi: "la mia posizione" non vale
-    val fermo = campo == "casa" || campo == "sosta" || campo == "incontro-suo" || campo == "semplice"
+    val perCasa = campo == "casa" || campo == "inizio-casa"
+    val fermo = perCasa || campo == "inizio-lavoro" || campo == "sosta" || campo == "incontro-suo" || campo == "semplice"
     val salvati by Archivio.salvati.collectAsStateWithLifecycle()
     // per la casa: i posti dei tragitti salvati, i recenti e le preferite
     val proposte = remember(fermatePreferite, salvati) {
-        if (campo == "casa") luoghiPerCasa(salvati, recenti, fermatePreferite) else emptyList()
+        if (perCasa) luoghiPerCasa(salvati, recenti, fermatePreferite) else emptyList()
     }
 
     fun scegli(luogo: Luogo) {
-        if (campo != "casa") Archivio.ricordaLuogo(luogo)
+        if (!perCasa) Archivio.ricordaLuogo(luogo)
         when (campo) {
             "da" -> StatoTragitto.da = luogo
             "casa" -> Archivio.impostaUltimoMezzo(Archivio.ultimoMezzo.value.conCasa(luogo))
@@ -1055,6 +1057,9 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
             "incontro-mio" -> SceltaIncontro.scegliMio(luogo)
             "incontro-suo" -> SceltaIncontro.scegliSuo(luogo)
             "semplice" -> SceltaSemplice.scelta = luogo
+            "raggio" -> SceltaRaggio.parti(luogo)
+            "inizio-casa" -> SceltaPrimoAvvio.casa = luogo
+            "inizio-lavoro" -> SceltaPrimoAvvio.lavoro = luogo
             else -> StatoTragitto.a = luogo
         }
         indietro()
@@ -1117,7 +1122,7 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
             }
             LazyColumn(Modifier.fillMaxSize()) {
                 if (testo.trim().length < 3) {
-                    if (campo == "casa") {
+                    if (perCasa) {
                         item {
                             RigaLuogo(
                                 icona = { Icon(Icons.Filled.LocationOn, contentDescription = null, tint = Accento) },
@@ -1183,8 +1188,10 @@ fun SceltaLuogoSchermo(campo: String, indietro: () -> Unit, testoIniziale: Strin
 private fun titoloCampo(campo: String): String = when (campo) {
     "da" -> tx("Da dove parti?")
     "casa" -> TestiUltimoMezzo.DOVE
+    "inizio-casa" -> TestiPrimoAvvio.CASA
+    "inizio-lavoro" -> TestiPrimoAvvio.LAVORO
     "sosta" -> TestiSosta.AGGIUNGI
-    "volo", "incontro-mio" -> tx("Da dove parti?")
+    "volo", "incontro-mio", "raggio" -> tx("Da dove parti?")
     "incontro-suo" -> TestiIncontro.ALTRO
     else -> tx("Dove vai?")
 }

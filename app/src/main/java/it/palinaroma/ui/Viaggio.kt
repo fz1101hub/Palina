@@ -28,6 +28,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -173,9 +174,12 @@ fun ViaggioSchermo(indietro: () -> Unit, apriScendi: () -> Unit) {
                     }
                 }
                 itemsIndexed(scheda.passi) { i, p -> RigaPasso(p, aperto = i == scheda.adesso) }
+                item(key = "arrivo") { PannelloArrivoVivo(s) }
                 item(key = "sveglia") {
                     Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                         SceltaSvegliami(breve = true)
+                        HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+                        SceltaVoceGuida(breve = true)
                     }
                 }
                 item(key = "fonte") { Attribuzione() }

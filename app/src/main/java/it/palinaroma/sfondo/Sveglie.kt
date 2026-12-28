@@ -488,5 +488,6 @@ object Sveglie {
             b.addAction(NotificationCompat.Action.Builder(null, TestiBuongiorno.SPEGNI, spegni).build())
         }
         runCatching { NotificationManagerCompat.from(context).notify("sveglie", cosa.hashCode(), b.build()) }
+        if (puoDire(context)) Archivio.ricordaAvviso("sveglie:$cosa", titolo, testo, apri)
     }
 }

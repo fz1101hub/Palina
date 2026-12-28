@@ -3,15 +3,12 @@ package it.palinaroma.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -19,7 +16,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.activity.compose.LocalActivity
@@ -35,7 +31,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import it.palinaroma.BuildConfig
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Aspetto
 import it.palinaroma.dati.ORIGINE_INCLUSA
@@ -49,50 +44,9 @@ import it.palinaroma.dati.titoloPromemoria
 import it.palinaroma.dati.Promemoria
 import it.palinaroma.dati.tx
 
-@Composable
-fun OrarioSchermo(indietro: () -> Unit, apriBackup: () -> Unit = {}, scegliCasa: () -> Unit = {}) {
-    Scaffold(containerColor = Sfondo, topBar = { BarraSuperiore(TestiImpostazioni.TITOLO, indietro = indietro) }) { margini ->
-        Column(
-            Modifier
-                .padding(margini)
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            PannelloAspetto()
-            PannelloBackup(apriBackup)
-            PannelloNotifiche(scegliCasa)
-            Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(vertical = 8.dp)) {
-                    SceltaModalitaSemplice()
-                    HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-                    SceltaMappaDalVivo()
-                    HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-                    SceltaPioggia()
-                    HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-                    SceltaMese()
-                }
-            }
-            Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(vertical = 8.dp)) { SceltaAbbonamento() }
-            }
-            PannelloLingua()
-            PannelloOrario(Modifier.fillMaxWidth(), primaVolta = false)
-            // i testi sono nel motore, uguali sull'iPhone
-            TestiImpostazioni.schede.forEach { Scheda(it.titolo, it.testo) }
-            Text(
-                TestiImpostazioni.versione(BuildConfig.VERSION_NAME),
-                style = MaterialTheme.typography.bodySmall,
-                color = Secondario,
-            )
-        }
-    }
-}
-
 /** "Backup e sincronizzazione": lo stato in una riga, il resto nella sua schermata. */
 @Composable
-private fun PannelloBackup(apri: () -> Unit) {
+internal fun PannelloBackup(apri: () -> Unit) {
     val versione by Sincronia.versione.collectAsStateWithLifecycle()
     val stato = remember(versione) { Sincronia.stato() }
     Card(
@@ -111,7 +65,7 @@ private fun PannelloBackup(apri: () -> Unit) {
 
 /** Chiaro, scuro o come il telefono; e le cifre a punti delle paline. */
 @Composable
-private fun PannelloAspetto() {
+internal fun PannelloAspetto() {
     val aspetto by Archivio.aspetto.collectAsStateWithLifecycle()
     val cifreLed by Archivio.cifreLed.collectAsStateWithLifecycle()
     Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
@@ -169,9 +123,9 @@ private fun PannelloAspetto() {
     }
 }
 
-/** Le notifiche anche ad app chiusa: gli avvisi di servizio e i promemoria ricorrenti. */
+/** I promemoria ricorrenti: si aprono per cambiarli, o si spengono da qui. */
 @Composable
-private fun PannelloNotifiche(scegliCasa: () -> Unit) {
+internal fun PannelloPromemoria() {
     val promemoria by Archivio.promemoria.collectAsStateWithLifecycle()
     val salvati by Archivio.salvati.collectAsStateWithLifecycle()
     val nomi by Archivio.nomi.collectAsStateWithLifecycle()
@@ -185,52 +139,33 @@ private fun PannelloNotifiche(scegliCasa: () -> Unit) {
             chiudi = { aperto = null },
         )
     }
-    Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth().testTag("notifiche")) {
-        Column(Modifier.padding(vertical = 12.dp)) {
-            Text(
-                tx("Notifiche"),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-            )
-            InterruttoriAvvisi()
-            HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-            SceltaBuongiornoVista()
-            HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-            SceltaSvegliami()
-            HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-            SceltaUltimoMezzoCasa(scegliCasa)
-            HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-            SceltaCalendario()
-            HorizontalDivider(color = Divisore, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-            Text(
-                tx("Promemoria ricorrenti"),
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-            )
-            val voci = vociPromemoria(promemoria, orario, nomi, salvati)
-            if (voci.isEmpty()) {
-                Text(
-                    tx("Nessuno: li aggiungi da «Avvisami» su una linea («Ripeti ogni settimana…») o dal menu di un tragitto salvato."),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Secondario,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-            }
-            voci.forEach { v ->
-                RigaPromemoria(
-                    v,
-                    apri = { aperto = promemoria.firstOrNull { it.id == v.id } },
-                    accendi = { acceso -> promemoria.firstOrNull { it.id == v.id }?.let { Archivio.salvaPromemoria(it.copy(attivo = acceso)) } },
-                )
-            }
-        }
+    Text(
+        tx("Promemoria ricorrenti"),
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+    )
+    val voci = vociPromemoria(promemoria, orario, nomi, salvati)
+    if (voci.isEmpty()) {
+        Text(
+            tx("Nessuno: li aggiungi da «Avvisami» su una linea («Ripeti ogni settimana…») o dal menu di un tragitto salvato."),
+            style = MaterialTheme.typography.bodySmall,
+            color = Secondario,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+        )
+    }
+    voci.forEach { v ->
+        RigaPromemoria(
+            v,
+            apri = { aperto = promemoria.firstOrNull { it.id == v.id } },
+            accendi = { acceso -> promemoria.firstOrNull { it.id == v.id }?.let { Archivio.salvaPromemoria(it.copy(attivo = acceso)) } },
+        )
     }
 }
 
 /** La lingua dei testi: come il telefono o una delle sei; i nomi sono ognuno nella sua lingua. */
 @Composable
-private fun PannelloLingua() {
+internal fun PannelloLingua() {
     val lingua by Archivio.lingua.collectAsStateWithLifecycle()
     val attivita = LocalActivity.current
     Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth().testTag("lingue")) {
@@ -274,7 +209,7 @@ private fun PannelloLingua() {
 }
 
 @Composable
-private fun Scheda(titolo: String, testo: String) {
+internal fun Scheda(titolo: String, testo: String) {
     Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(titolo, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

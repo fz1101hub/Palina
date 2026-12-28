@@ -69,6 +69,7 @@ object SezioniImpostazioni {
             v(TestiImpostazioni.ASPETTO, ASPETTO, "aspetto", tx("tema scuro chiaro notte colori")),
             v(TestiImpostazioni.CIFRE, ASPETTO, "aspetto", tx("caratteri numeri led")),
             v(TestiSemplice.TITOLO, ASPETTO, "semplice", tx("pulsanti grandi anziani facile")),
+            v(TestiPulsanti.TITOLO, ASPETTO, "pulsanti", tx("tendina centro di controllo widget scorciatoia casa")),
             v(TestiImpostazioni.LINGUA, ASPETTO, "lingua", "language langue idioma sprache italiano english français español deutsch português"),
             v(TestiBackup.TITOLO, DATI, "backup", tx("copia esporta importa google drive telefono nuovo"), "backup"),
             v(TestiImpostazioni.ORARIO, DATI, "orario", tx("aggiorna scarica megabyte")),

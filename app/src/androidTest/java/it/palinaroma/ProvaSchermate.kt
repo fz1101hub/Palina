@@ -27,6 +27,8 @@ import it.palinaroma.dati.Transitous
 import it.palinaroma.dati.statoFerroAdesso
 import it.palinaroma.sfondo.Sveglie
 import it.palinaroma.ui.SceltaIncontro
+import it.palinaroma.ui.SceltaPrimoAvvio
+import it.palinaroma.ui.SceltaRaggio
 import it.palinaroma.ui.SceltaVolo
 import it.palinaroma.ui.StatoTragitto
 import it.palinaroma.dati.SceltaAvvisi
@@ -98,7 +100,11 @@ class ProvaSchermate {
     @Before
     fun avvia() {
         // l'emulatore e' in inglese: le prove guardano i testi italiani (a9 prova le altre lingue)
-        strumenti.runOnMainSync { Archivio.impostaLinguaScelta("it") }
+        // e senza il primo avvio e le novita', che coprirebbero la Home (li prova e2)
+        strumenti.runOnMainSync {
+            Archivio.impostaLinguaScelta("it")
+            Archivio.novitaViste = BuildConfig.VERSION_CODE
+        }
         // l'app ha animazioni continue (indicatori, mappa): non aspettare ogni volta 10 secondi che si fermino
         Configurator.getInstance().waitForIdleTimeout = 1_000
         telefono.executeShellCommand("mkdir -p $CARTELLA")
@@ -236,8 +242,11 @@ class ProvaSchermate {
     @Test
     fun a6_impostazioniETemaScuro() {
         tocca(By.desc("Impostazioni"))
-        aspetta(By.textStartsWith("Automatico"), 15_000, "la scelta dell'aspetto")
+        aspetta(By.res("sezione-notifiche"), 15_000, "le sezioni delle impostazioni")
+        attendi(500)
         schermata("10-impostazioni")
+        tocca(By.res("sezione-aspetto"))
+        aspetta(By.textStartsWith("Automatico"), 15_000, "la scelta dell'aspetto")
 
         // tema scuro: Home e fermata
         tocca(By.textStartsWith("Scuro"))
@@ -258,9 +267,11 @@ class ProvaSchermate {
         tornaA(By.desc("Impostazioni"), "la Home")
 
         // si torna a come segue il telefono
-        tocca(By.desc("Impostazioni"))
+        apriImpostazioni("aspetto")
         tocca(By.textStartsWith("Automatico"))
-        // l'orario e' sotto la scelta della lingua: si scorre a piccoli passi fino a vederlo
+        telefono.pressBack()
+        tocca(By.res("sezione-dati"))
+        // l'orario e' sotto il backup: si scorre a piccoli passi fino a vederlo
         scorriFinoA(By.textContains("incluso nell'app"))
         aspetta(By.textContains("incluso nell'app"), 15_000, "l'orario incluso nell'app")
         telefono.pressBack()
@@ -667,7 +678,7 @@ class ProvaSchermate {
             val termini = Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)
             val cipro = Luogo("Cipro", "", 41.9076, 12.4475, TipoLuogo.LUOGO)
             strumenti.runOnMainSync { Archivio.salvaTragitto(termini, cipro, "Termini → Cipro") }
-            tocca(By.desc("Impostazioni"))
+            apriImpostazioni("notifiche")
             scorriFinoA(By.res("avvisi-scioperi"))
             tocca(By.res("avvisi-metro"))
             attendi(1_500)
@@ -843,7 +854,7 @@ class ProvaSchermate {
         telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
         try {
             assertFalse("e' gia' acceso", Archivio.ultimoMezzo.value.attivo)
-            tocca(By.desc("Impostazioni"))
+            apriImpostazioni("notifiche")
             scorriFinoA(By.res("ultimo-mezzo"))
             tocca(By.res("ultimo-mezzo"))
             // la casa: una fermata cercata per nome
@@ -929,6 +940,20 @@ class ProvaSchermate {
             attendi(3_000)
             schermata("63-viaggio")
             assertTrue("mancano i passi", telefono.hasObject(By.text("Verso Cipro")))
+            // «Arrivo dal vivo» non c'e' finche' non lo si accende; senza il ponte dice che non e' ancora attivo
+            assertFalse("l'arrivo dal vivo e' gia' acceso", telefono.hasObject(By.res("arrivo-vivo")))
+            strumenti.runOnMainSync { Archivio.impostaArrivoVivo(true) }
+            scorriFinoA(By.res("manda-arrivo"))
+            tocca(By.res("manda-arrivo"))
+            aspettaUnoDi(30_000, "il link, o perche' non c'e'", By.res("errore-arrivo"), By.text("Arrivo dal vivo").pkg("android"), By.textContains("Qui vedi dove sono"))
+            attendi(500)
+            schermata("63b-arrivo-dal-vivo")
+            if (!telefono.hasObject(By.res("viaggio"))) telefono.pressBack()
+            scorriFinoA(By.res("voce-sempre"))
+            tocca(By.res("voce-sempre"))
+            attendi(500)
+            schermata("63c-viaggio-voce")
+            assertEquals("sempre", Archivio.voceGuida.value)
             val titoli = centro.activeNotifications.map { it.notification.extras.getCharSequence("android.title").toString() }
             assertTrue("manca la notifica del viaggio: $titoli", titoli.isNotEmpty())
             // la notifica sullo schermo
@@ -949,6 +974,8 @@ class ProvaSchermate {
         } finally {
             Transitous.prova(spento = false)
             strumenti.runOnMainSync {
+                Archivio.impostaArrivoVivo(false)
+                Archivio.impostaVoceGuida("")
                 Avvisatore.smetti(strumenti.targetContext)
                 StatoTragitto.a = null
                 StatoTragitto.da = Luogo.posizione()
@@ -973,7 +1000,9 @@ class ProvaSchermate {
                 schermata("67-mappa-una-linea")
             }
             tornaA(By.res("cerca"), "la Home")
-            tocca(By.desc("Impostazioni"))
+            apriImpostazioni("viaggio")
+            attendi(500)
+            schermata("68a-in-viaggio")
             scorriFinoA(By.res("mappa-dal-vivo"))
             attendi(500)
             schermata("68-interruttori")
@@ -992,7 +1021,7 @@ class ProvaSchermate {
     fun c8_abbonamento() {
         telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
         try {
-            tocca(By.desc("Impostazioni"))
+            apriImpostazioni("biglietti")
             scorriFinoA(By.res("tipo-abbonamento"))
             tocca(By.res("tipo-abbonamento"))
             premi(By.text("Metrebus Roma mensile"), 10_000, "il mensile")
@@ -1178,7 +1207,7 @@ class ProvaSchermate {
             Archivio.salvaTragitto(Luogo("Casa", "", 41.9075, 12.4470, TipoLuogo.LUOGO), Luogo("Lavoro", "", 41.8902, 12.4922, TipoLuogo.LUOGO), "Lavoro")
         }
         try {
-            tocca(By.desc("Impostazioni"))
+            apriImpostazioni("notifiche")
             scorriFinoA(By.res("prova-buongiorno"))
             attendi(500)
             schermata("86-buongiorno")
@@ -1193,6 +1222,8 @@ class ProvaSchermate {
             attendi(800)
             assertTrue("il buongiorno si spegne", !Archivio.buongiorno.value.attivo && telefono.findObject(By.res("scelte-buongiorno")) == null)
             // la sveglia: si accende, si prova, si ferma
+            telefono.pressBack()
+            tocca(By.res("sezione-viaggio"))
             scorriFinoA(By.res("svegliami"))
             tocca(By.res("svegliami"))
             scorriFinoA(By.res("prova-sveglia"))
@@ -1223,7 +1254,7 @@ class ProvaSchermate {
         telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
         val memoria = strumenti.targetContext.getSharedPreferences("sfondo", android.content.Context.MODE_PRIVATE)
         try {
-            tocca(By.desc("Impostazioni"))
+            apriImpostazioni("notifiche")
             // l'interruttore che viene dopo: cosi' la riga dell'ora e' tutta sullo schermo
             scorriFinoA(By.res("avvisi-orari"))
             attendi(500)
@@ -1244,6 +1275,8 @@ class ProvaSchermate {
             for (i in 1..10) if (memoria.getLong("avvisi_ora", 0L) == ora) break else attendi(500)
             assertEquals("all'ora scelta si controlla", ora, memoria.getLong("avvisi_ora", 0L))
             strumenti.runOnMainSync { Archivio.impostaAbbonamento(Abbonamento("anno", "2027-12-31")) }
+            telefono.pressBack()
+            tocca(By.res("sezione-biglietti"))
             scorriFinoA(By.res("ora-abbonamento"))
             tocca(By.res("anticipo-abbonamentoGiorni"))
             premi(By.text("7 giorni prima"), 10_000, "«7 giorni prima»")
@@ -1260,10 +1293,157 @@ class ProvaSchermate {
         tornaA(By.res("cerca"), "la Home")
     }
 
+    /** Le Impostazioni a sezioni: si cerca una parola e ci si arriva; gli avvisi ricevuti. */
+    @Test
+    fun d7_cercaNelleImpostazioniEStorico() {
+        try {
+            strumenti.runOnMainSync {
+                Archivio.svuotaStorico()
+                Archivio.ricordaAvviso("prova1", "Metro A: servizio interrotto", "Tra Termini e Battistini, per un guasto. Bus sostitutivi in arrivo.", "stato")
+                Archivio.ricordaAvviso("prova2", "Domani sciopero", "Fasce garantite: fino alle 8:30 e dalle 17 alle 20.", "home")
+            }
+            tocca(By.desc("Impostazioni"))
+            tocca(By.res("cerca-impostazioni"))
+            scrivi("sciop")
+            aspetta(By.res("trovata"), 10_000, "le voci trovate")
+            attendi(500)
+            schermata("93-cerca-impostazioni")
+            premi(By.res("trovata"), 5_000, "la prima voce")
+            aspetta(By.res("sezione"), 10_000, "la sezione delle notifiche")
+            attendi(1_200)
+            schermata("94-voce-trovata")
+            scorriFinoA(By.res("apri-storico"))
+            tocca(By.res("apri-storico"))
+            aspetta(By.res("avviso-ricevuto"), 10_000, "gli avvisi ricevuti")
+            attendi(500)
+            schermata("95-avvisi-ricevuti")
+            assertEquals(2, telefono.findObjects(By.res("avviso-ricevuto")).size)
+            // toccandone uno si va dove portava la notifica
+            premi(By.text("Metro A: servizio interrotto"), 5_000, "l'avviso della metro")
+            aspetta(By.textContains("Metro B"), 15_000, "lo stato della metro")
+        } finally {
+            strumenti.runOnMainSync { Archivio.svuotaStorico() }
+        }
+        tornaA(By.res("cerca"), "la Home")
+    }
+
+    /** «Fin dove arrivo»: si calcola nel telefono; toccando una stazione si apre il tragitto. */
+    @Test
+    fun d8_finDoveArrivo() {
+        strumenti.runOnMainSync { SceltaRaggio.parti(Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)) }
+        pulsanteHome("raggio")
+        aspetta(By.res("schermo-raggio"), 15_000, "la schermata")
+        aspetta(By.res("mappa-raggio"), 60_000, "le zone sulla mappa")
+        attendi(7_000)
+        schermata("96-fin-dove-arrivo")
+        scorriFinoA(By.res("fascia-45"))
+        attendi(500)
+        schermata("97-stazioni-raggiunte")
+        val esito = SceltaRaggio.esito!!
+        assertEquals(3, esito.fasce.size)
+        assertTrue("le zone crescono", esito.fasce.zipWithNext().all { (a, b) -> a.zone.isNotEmpty() && a.area != b.area })
+        premi(By.res("meta-raggio"), 10_000, "una stazione")
+        aspetta(By.res("campo-a"), 15_000, "il tragitto")
+        tornaA(By.res("cerca"), "la Home")
+        strumenti.runOnMainSync {
+            SceltaRaggio.parti(Luogo.posizione())
+            StatoTragitto.a = null
+            StatoTragitto.da = Luogo.posizione()
+        }
+    }
+
+    /** «Inquadra la palina»: prima il permesso; sull'emulatore la fotocamera mostra una stanza finta, e non c'e' niente da leggere. */
+    @Test
+    fun d9_inquadraLaPalina() {
+        pulsanteHome("inquadra")
+        aspetta(By.res("schermo-inquadra"), 15_000, "la schermata")
+        attendi(800)
+        schermata("98-inquadra-permesso")
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.CAMERA")
+        tornaA(By.res("cerca"), "la Home")
+        pulsanteHome("inquadra")
+        aspetta(By.res("schermo-inquadra"), 15_000, "la fotocamera")
+        attendi(6_000)
+        schermata("99-inquadra")
+        assertTrue("la schermata c'e' ancora", telefono.hasObject(By.res("schermo-inquadra")))
+        tocca(By.res("scrivi-numero"))
+        attendi(1_500)
+        tornaA(By.res("cerca"), "la Home")
+    }
+
+    /** I posteggi dei taxi, con il numero unico; e il pulsante rapido «Portami a casa» senza una casa. */
+    @Test
+    fun e1_taxiEPortamiACasa() {
+        strumenti.runOnMainSync { Richieste.vai("acqua:taxi") }
+        aspetta(By.res("chiama-taxi"), 15_000, "«Chiama un taxi»")
+        aspetta(By.res("punto"), 20_000, "il posteggio piu' vicino")
+        attendi(5_000)
+        schermata("100-taxi")
+        tornaA(By.res("cerca"), "la Home")
+        try {
+            strumenti.runOnMainSync {
+                Archivio.impostaUltimoMezzo(SceltaUltimoMezzo(casa = Luogo("Cipro", "", 41.9075, 12.4470, TipoLuogo.LUOGO)))
+                Richieste.vai("casa")
+            }
+            aspetta(By.res("percorso-semplice"), 20_000, "il percorso verso casa")
+            aspettaUnoDi(90_000, "il percorso", By.res("comincia"), By.res("riprova"), By.textContains("tre ore"))
+            attendi(800)
+            schermata("101-portami-a-casa")
+        } finally {
+            strumenti.runOnMainSync { Archivio.impostaUltimoMezzo(SceltaUltimoMezzo()) }
+        }
+        tornaA(By.res("cerca"), "la Home")
+    }
+
+    /** Il primo avvio in tre passi, e «Cosa c'è di nuovo» con «Provala». */
+    @Test
+    fun e2_primoAvvioENovita() {
+        val prima = Archivio.salvati.value
+        try {
+            strumenti.runOnMainSync { Richieste.vai("novita") }
+            aspetta(By.res("una-novita"), 15_000, "le novita'")
+            attendi(800)
+            schermata("102-novita")
+            premi(By.desc("Provala: Taxi"), 10_000, "«Provala» dei taxi")
+            aspetta(By.res("chiama-taxi"), 15_000, "i taxi")
+            tornaA(By.res("cerca"), "la Home")
+
+            apriImpostazioni("dati")
+            scorriFinoA(By.res("apri-primo-avvio"))
+            tocca(By.res("apri-primo-avvio"))
+            aspetta(By.res("primo-avvio"), 10_000, "il primo passo")
+            strumenti.runOnMainSync {
+                SceltaPrimoAvvio.casa = Luogo("Via Candia 10", "Roma", 41.9075, 12.4470, TipoLuogo.INDIRIZZO)
+                SceltaPrimoAvvio.lavoro = Luogo("Piazza del Colosseo", "Roma", 41.8902, 12.4922, TipoLuogo.LUOGO)
+            }
+            attendi(800)
+            schermata("103-primo-avvio-casa")
+            tocca(By.res("avanti"))
+            aspetta(By.res("inizio-ultimo-mezzo"), 10_000, "le notifiche")
+            attendi(500)
+            schermata("104-primo-avvio-notifiche")
+            tocca(By.res("avanti"))
+            aspetta(By.text("La tua posizione"), 10_000, "la posizione")
+            attendi(500)
+            schermata("105-primo-avvio-posizione")
+            tocca(By.res("avanti"))
+            aspetta(By.res("cerca"), 15_000, "la Home")
+            assertEquals("Casa → Lavoro", Archivio.salvati.value.first().nome)
+            assertEquals("Via Candia 10", Archivio.ultimoMezzo.value.casa?.nome)
+        } finally {
+            strumenti.runOnMainSync {
+                Archivio.impostaUltimoMezzo(SceltaUltimoMezzo())
+                Archivio.salvati.value.filter { t -> prima.none { it.id == t.id } }.forEach { Archivio.rimuoviTragitto(it.id) }
+                SceltaPrimoAvvio.ricomincia()
+            }
+        }
+        tornaA(By.res("cerca"), "la Home")
+    }
+
     @Test
     fun b7_esportaCancellaReimporta() {
         // la schermata del backup, dalle impostazioni
-        tocca(By.desc("Impostazioni"))
+        apriImpostazioni("dati")
         tocca(By.res("apri-backup"))
         aspetta(By.res("stato-backup"), 15_000, "lo stato del backup")
         attendi(1_000)
@@ -1326,6 +1506,14 @@ class ProvaSchermate {
                 telefono.executeShellCommand("cp ${file.path} $CARTELLA/$prefisso-36-widget-$nome.png")
             }.onFailure { Log.e("ProvaSchermate", "widget $nome", it) }
         }
+    }
+
+    /** Le Impostazioni, in una sezione ("notifiche", "viaggio", "biglietti", "aspetto", "dati"). */
+    private fun apriImpostazioni(sezione: String) {
+        tocca(By.desc("Impostazioni"))
+        tocca(By.res("sezione-$sezione"))
+        aspetta(By.res("sezione"), 15_000, "la sezione $sezione")
+        attendi(400)
     }
 
     /** Apre una fermata vicina: la seconda, perche' la prima in piazza Venezia ha solo una linea poco frequente. */

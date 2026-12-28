@@ -26,12 +26,7 @@ fun novita(): List<Novita> {
         Novita(39, "🚕", tx("Taxi"), tx("Il posteggio più vicino, su una mappa, e il numero unico da chiamare."), "acqua:taxi"),
         Novita(39, "📍", tx("Arrivo dal vivo"), tx("Un link per far vedere a chi ti aspetta dove sei, finché non arrivi. Parte solo se lo accendi tu."), "impostazioni:viaggio:arrivo"),
         Novita(39, "🔔", tx("Avvisi ricevuti"), tx("Hai chiuso una notifica senza leggerla? Le ultime due settimane sono qui."), "storico"),
-        Novita(
-            39, "⚡️", tx("Pulsanti rapidi"),
-            if (iphone) tx("«Portami a casa» e «Fermata più vicina» nel Centro di Controllo: aprilo, tieni premuto e aggiungi i controlli di Palina (da iOS 18).")
-            else tx("«Portami a casa» e «Fermata più vicina» tra le impostazioni rapide: abbassa la tendina delle notifiche, tocca la matita e trascina i pulsanti di Palina."),
-            "",
-        ),
+        Novita(39, "⚡️", TestiPulsanti.TITOLO, TestiPulsanti.breve(iphone), "impostazioni:aspetto:pulsanti"),
         Novita(39, "🔎", tx("Impostazioni in ordine"), tx("Divise per argomento, con la ricerca: scrivi «sciopero» o «casa» e ci arrivi."), "impostazioni"),
         Novita(38, "☀️", tx("Il buongiorno"), tx("Al mattino una notifica dice se il tuo tragitto è regolare, quando uscire, se piove e se c'è sciopero. L'ora la scegli tu."), "impostazioni:notifiche:buongiorno"),
         Novita(38, "⏰", tx("Svegliami alla fermata"), tx("Una vera sveglia prima di scendere, se ti addormenti."), "impostazioni:viaggio:svegliami"),
@@ -44,6 +39,19 @@ fun novita(): List<Novita> {
         Novita(36, "🌙", tx("L'ultimo mezzo per casa"), tx("La sera ti avvisa quando uscire, prima che restino solo i notturni."), "impostazioni:notifiche:ultimo-mezzo"),
         Novita(35, "🚧", tx("Gli avvisi sulle tue linee"), tx("Metro ferma, deviazioni e scioperi, solo per le linee che usi."), "impostazioni:notifiche:avvisi"),
     )
+}
+
+/** "Portami a casa" e "Fermata piu' vicina" fuori dall'app: impostazioni rapide di Android, Centro di Controllo di iOS. */
+object TestiPulsanti {
+    val TITOLO: String get() = tx("Pulsanti rapidi")
+    val A_CASA: String get() = TestiSemplice.A_CASA
+    val VICINA: String get() = tx("Fermata più vicina")
+    fun breve(iphone: Boolean): String =
+        if (iphone) tx("«Portami a casa» e «Fermata più vicina» nel Centro di Controllo.") else tx("«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide.")
+    fun spiegazione(iphone: Boolean): String =
+        if (iphone) tx("«Portami a casa» e «Fermata più vicina» nel Centro di Controllo: aprilo, tocca + in alto, poi «Aggiungi un controllo» e cerca Palina. Da iOS 18.")
+        else tx("«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide: abbassala, tocca la matita e trascina i pulsanti di Palina.")
+    fun aggiungi(nome: String): String = tx("Aggiungi «{0}»", nome)
 }
 
 /** Cosa mostrare aprendo Palina. */

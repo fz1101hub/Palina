@@ -58,6 +58,12 @@ object TestiArrivo {
     val SERVE_POSIZIONE: String get() = tx("Per far vedere dove sei permetti la posizione.")
 }
 
+/** Il viaggio di [s] e' arrivato in fondo ("Sei arrivato"). */
+fun viaggioArrivato(s: StatoSegui?): Boolean = s?.viaggio?.passi?.lastOrNull()?.stato == "adesso"
+
+/** Dove va il viaggio di [s], per l'ultimo messaggio. */
+fun arrivoDelViaggio(s: StatoSegui?): String = s?.viaggio?.passi?.lastOrNull()?.titolo.orEmpty()
+
 /** Il messaggio da mandare con il link. */
 fun messaggioArrivo(s: StatoSegui, c: ArrivoCondiviso): String =
     (s.condividi.ifEmpty { s.titolo }) + " " + tx("Qui vedi dove sono, finché non arrivo: {0}", c.link)

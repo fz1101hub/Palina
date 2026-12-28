@@ -168,6 +168,18 @@ object Archivio {
     private val _semplice = MutableStateFlow(false)
     val semplice: StateFlow<Boolean> = _semplice.asStateFlow()
 
+    /** La guida a voce: "spenta", "cuffie" (se non si sceglie niente) o "sempre". */
+    private val _voceGuida = MutableStateFlow("")
+    val voceGuida: StateFlow<String> = _voceGuida.asStateFlow()
+
+    /** "Arrivo dal vivo" si puo' usare: spento finche' non lo si accende. */
+    private val _arrivoVivo = MutableStateFlow(false)
+    val arrivoVivo: StateFlow<Boolean> = _arrivoVivo.asStateFlow()
+
+    /** Le notifiche arrivate negli ultimi giorni. Solo su questo telefono. */
+    private val _storico = MutableStateFlow<List<AvvisoRicevuto>>(emptyList())
+    val storico: StateFlow<List<AvvisoRicevuto>> = _storico.asStateFlow()
+
     /** Il volo salvato, e quando uscire per prenderlo. */
     private val _volo = MutableStateFlow<Volo?>(null)
     val volo: StateFlow<Volo?> = _volo.asStateFlow()
@@ -257,6 +269,9 @@ object Archivio {
         _buongiorno.value = CodificaBuongiorno.leggi(memoriaQui.getString("buongiorno", null))
         _avvisoBlocco.value = memoriaQui.getBoolean("avviso_blocco", false)
         _orariNotifiche.value = CodificaOrariNotifiche.leggi(impostazioni.getString("orari_notifiche", null))
+        _voceGuida.value = impostazioni.getString("voce_guida", null).orEmpty()
+        _arrivoVivo.value = impostazioni.getBoolean("arrivo_dal_vivo", false)
+        _storico.value = StoricoAvvisi.leggi(memoriaQui.getString("storico_avvisi", null))
         _volo.value = CodificaVolo.leggi(memoriaQui.getString("volo", null))
         _partenzaVolo.value = CodificaAppuntamenti.leggi(memoriaQui.getString("partenza_volo", null)).firstOrNull()
         _conPioggia.value = impostazioni.getBoolean("tragitti_pioggia", true)
@@ -647,6 +662,44 @@ object Archivio {
     fun impostaSemplice(si: Boolean) {
         _semplice.value = si
         impostazioni.edit().putBoolean("semplice", si).apply()
+    }
+
+    fun impostaVoceGuida(codice: String) {
+        _voceGuida.value = codice
+        impostazioni.edit().putString("voce_guida", codice).apply()
+    }
+
+    fun impostaArrivoVivo(si: Boolean) {
+        _arrivoVivo.value = si
+        impostazioni.edit().putBoolean("arrivo_dal_vivo", si).apply()
+    }
+
+    /** E' arrivata una notifica: si ritrova in "Avvisi ricevuti". [aggiorna]: completa quella di prima con lo stesso [id]. */
+    fun ricordaAvviso(id: String, titolo: String, testo: String, apri: String, aggiorna: Boolean = false) {
+        val adesso = System.currentTimeMillis()
+        val a = AvvisoRicevuto(id, adesso, titolo, testo, apri)
+        scriviStorico(if (aggiorna) StoricoAvvisi.aggiornata(_storico.value, a, adesso) else StoricoAvvisi.con(_storico.value, a, adesso))
+    }
+
+    fun svuotaStorico() = scriviStorico(emptyList())
+
+    private fun scriviStorico(nuovo: List<AvvisoRicevuto>) {
+        _storico.value = nuovo
+        memoriaQui.edit().putString("storico_avvisi", StoricoAvvisi.scrivi(nuovo)).apply()
+    }
+
+    // --- il primo avvio e le novita'
+
+    /** La build delle ultime novita' viste (0: mai). */
+    var novitaViste: Int
+        get() = impostazioni.getInt("novita_viste", 0)
+        set(v) = impostazioni.edit().putInt("novita_viste", v).apply()
+
+    /** Cosa mostrare aprendo Palina: i tre passi, le novita' o niente. */
+    fun allAvvio(): AllAvvio {
+        val nuova = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).let { it.firstInstallTime == it.lastUpdateTime } }.getOrDefault(true)
+        val conDati = preferiti.value.isNotEmpty() || salvati.value.isNotEmpty() || ultimoMezzo.value.casa != null || luoghiRecenti().isNotEmpty()
+        return allAvvio(novitaViste, BuildConfig.VERSION_CODE, nuova, conDati)
     }
 
     /** Il volo da non perdere (null: si toglie), con la partenza gia' calcolata se c'e'. */

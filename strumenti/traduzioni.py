@@ -47,6 +47,9 @@ RISORSE_APP = {
     "widget_tragitto_descrizione": "Quando uscire per un tragitto salvato: mezzi, cambi e tempo di viaggio",
     "widget_metro_nome": "Palina: stato della metro",
     "widget_metro_descrizione": "Metro A, B, B1 e C, Metromare e Roma Nord: regolari, interrotte o con stazioni chiuse",
+    # i pulsanti nelle impostazioni rapide
+    "pulsante_casa": "Portami a casa",
+    "pulsante_vicina": "Fermata più vicina",
 }
 # I testi dei widget dell'iPhone scritti nell'estensione (il resto viene dal motore, tramite l'app)
 WIDGET_IPHONE = [
@@ -70,6 +73,10 @@ WIDGET_IPHONE = [
     "Fine viaggio",
     "Stato della metro",
     "Metro A, B, B1 e C, Metromare e Roma Nord: regolari, interrotte o con stazioni chiuse",
+    # i pulsanti del Centro di Controllo
+    "Portami a casa",
+    "Il percorso più facile da qui a casa",
+    "La fermata più vicina, con i tempi",
 ]
 # Le voci di Info.plist delle app per iPhone e Apple Watch
 # i testi di Siri nell'app per iPhone (App Intent: titolo, descrizione, parametro)
@@ -83,6 +90,7 @@ INFO_PLIST = {
     "Palina": {
         "NSLocationWhenInUseUsageDescription": "Palina usa la tua posizione per mostrarti le fermate vicine, per calcolare i tragitti e per seguire il tuo viaggio, anche a schermo spento finché dura.",
         "NSCalendarsFullAccessUsageDescription": "Palina legge gli appuntamenti con un indirizzo per dirti a che ora uscire. Per cercare il tragitto va a Transitous solo l'indirizzo: il titolo e le note restano sull'iPhone.",
+        "NSCameraUsageDescription": "Per leggere il numero scritto sulla fermata, con «Inquadra la palina». Le immagini restano sull'iPhone.",
         "NSAlarmKitUsageDescription": "Palina mette una sveglia prima della tua fermata, se accendi «Svegliami alla fermata».",
     },
 }

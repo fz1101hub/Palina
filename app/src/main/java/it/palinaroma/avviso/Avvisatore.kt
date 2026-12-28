@@ -53,6 +53,8 @@ object Avvisatore {
 
     /** Lo stato nuovo: lo si salva e lo vedono schermate e notifica. */
     fun pubblica(context: Context, s: StatoSegui?) {
+        // finito il viaggio, o si segue altro: chi aveva il link non vede piu' dove si e'
+        if (s?.viaggio == null) ArrivoVivo.viaggioFinito(context, _stato.value)
         _stato.value = s
         // finito (o smesso) un viaggio seguito: se il mezzo e' passato conta per "Il tuo mese"
         if (s == null) memoria(context).getString("avviso", null)?.let { Archivio.registraViaggio(it) }
@@ -175,4 +177,7 @@ object Avvisatore {
     private fun aggiornaServizio(context: Context) {
         if (_stato.value != null) avviaServizio(context)
     }
+
+    /** Il servizio rifa' la sua notifica: con "Arrivo dal vivo" serve anche il permesso di usare la posizione. */
+    fun riavviaServizio(context: Context) = aggiornaServizio(context)
 }

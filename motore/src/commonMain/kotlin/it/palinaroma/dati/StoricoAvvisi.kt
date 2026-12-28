@@ -41,6 +41,12 @@ object StoricoAvvisi {
         return tieni(altri + a, adessoMs)
     }
 
+    /** [a] completa l'ultima con lo stesso id (il piano B arrivato poco dopo): resta una sola, all'ora della prima. */
+    fun aggiornata(elenco: List<AvvisoRicevuto>, a: AvvisoRicevuto, adessoMs: Long): List<AvvisoRicevuto> {
+        val prima = elenco.filter { it.id == a.id && it.quando <= adessoMs }.maxByOrNull { it.quando } ?: return con(elenco, a, adessoMs)
+        return tieni(elenco - prima + a.copy(quando = prima.quando), adessoMs)
+    }
+
     /** Senza quelle programmate con gli id in [ids]: non arriveranno. Quelle gia' arrivate restano. */
     fun senzaProgrammate(elenco: List<AvvisoRicevuto>, ids: Collection<String>, adessoMs: Long): List<AvvisoRicevuto> {
         val quali = ids.toSet()
@@ -53,7 +59,7 @@ object StoricoAvvisi {
 
 object TestiStorico {
     val TITOLO: String get() = tx("Avvisi ricevuti")
-    val SPIEGAZIONE: String get() = txn("Le notifiche di Palina dell'ultimo giorno, su questo dispositivo.", "Le notifiche di Palina degli ultimi {0} giorni, su questo dispositivo.", StoricoAvvisi.GIORNI)
+    val SPIEGAZIONE: String get() = tx("Le notifiche di Palina degli ultimi {0} giorni, su questo dispositivo.", StoricoAvvisi.GIORNI)
     val NESSUNO: String get() = tx("Ancora nessun avviso. Qui ritrovi le notifiche che Palina ti manda, anche dopo averle chiuse.")
     val SVUOTA: String get() = tx("Cancella tutto")
     val SVUOTA_DOMANDA: String get() = tx("Vuoi cancellare gli avvisi ricevuti?")

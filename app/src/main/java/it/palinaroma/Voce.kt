@@ -2,9 +2,7 @@ package it.palinaroma
 
 import android.content.Context
 import android.speech.tts.TextToSpeech
-import it.palinaroma.dati.Lingua
-import it.palinaroma.dati.Lingue
-import java.util.Locale
+import it.palinaroma.avviso.localeDellaVoce
 
 /**
  * La risposta a voce ("Lavoro. 64 per Stazione S. Pietro, tra 3 minuti..."):
@@ -43,15 +41,7 @@ object LettoreVoce {
     }
 
     private fun parla(v: TextToSpeech, testo: String) {
-        val lingua = when (Lingue.attuale) {
-            Lingua.IT -> Locale.ITALIAN
-            Lingua.EN -> Locale.UK
-            Lingua.FR -> Locale.FRENCH
-            Lingua.ES -> Locale.forLanguageTag("es-ES")
-            Lingua.DE -> Locale.GERMAN
-            Lingua.PT -> Locale.forLanguageTag("pt-BR")
-        }
-        runCatching { v.language = lingua }
+        runCatching { v.language = localeDellaVoce() }
         v.speak(testo, TextToSpeech.QUEUE_FLUSH, null, "palina")
     }
 

@@ -12,8 +12,8 @@ android {
         applicationId = "it.palinaroma"
         minSdk = 26
         targetSdk = 37
-        versionCode = 38
-        versionName = "0.37"
+        versionCode = 39
+        versionName = "0.38"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Google Drive solo con la firma registrata nel progetto Google Cloud
         buildConfigField("boolean", "GOOGLE_DRIVE", "false")
@@ -94,6 +94,11 @@ dependencies {
     // l'orologio Wear OS: il telefono gli calcola e gli manda i tabelloni
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
+    // "Inquadra la palina": la fotocamera, e il lettore dei testi di Google Play Services (non sta nell'APK)
+    implementation("androidx.camera:camera-camera2:1.6.2")
+    implementation("androidx.camera:camera-lifecycle:1.6.2")
+    implementation("androidx.camera:camera-view:1.6.2")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
 
     // i giorni di kotlinx-datetime che il motore passa alle prove (stessa versione di motore/build.gradle.kts)
     testImplementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")

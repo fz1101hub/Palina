@@ -43,7 +43,16 @@ import it.palinaroma.dati.fermataDaNome
 import it.palinaroma.dati.leggiRichiestaAvvisami
 import it.palinaroma.dati.Aspetto
 import it.palinaroma.ui.MeseSchermo
-import it.palinaroma.ui.OrarioSchermo
+import it.palinaroma.ui.ImpostazioniSchermo
+import it.palinaroma.ui.SezioneImpostazioniSchermo
+import it.palinaroma.ui.FinDoveSchermo
+import it.palinaroma.ui.InquadraSchermo
+import it.palinaroma.ui.NovitaSchermo
+import it.palinaroma.ui.PrimoAvvioSchermo
+import it.palinaroma.ui.SceltaPrimoAvvio
+import it.palinaroma.ui.SceltaSemplice
+import it.palinaroma.ui.StoricoSchermo
+import it.palinaroma.dati.AllAvvio
 import it.palinaroma.ui.StatoMetroSchermo
 import it.palinaroma.ui.BackupSchermo
 import it.palinaroma.ui.SceltaLuogoSchermo
@@ -161,6 +170,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Le schermate che una richiesta apre cosi' come sono. */
+private val SCHERMATE = setOf("ztl", "acqua", "mappa", "incontro", "mese", "storico", "inquadra", "raggio", "novita", "backup")
+
 /** Millisecondi della dissolvenza tra una schermata e l'altra. */
 private const val DURATA_PASSAGGIO = 220
 
@@ -196,6 +208,19 @@ private fun Navigazione() {
     LaunchedEffect(Unit) {
         withTimeoutOrNull(30_000) { Archivio.orario.first { it != null } }
         runCatching { Avvisatore.riprendiSeServe(context) }
+    }
+    // la prima volta tre passi per cominciare, dopo un aggiornamento le novita': una volta sola
+    LaunchedEffect(Unit) {
+        // da una notifica o da un widget si va dove si e' chiesto; la prossima apertura le mostra
+        if (richiesta != null || nav.currentDestination?.route != "home") return@LaunchedEffect
+        when (Archivio.allAvvio()) {
+            AllAvvio.PRIMO_AVVIO -> {
+                SceltaPrimoAvvio.ricomincia()
+                vai("primo-avvio")
+            }
+            AllAvvio.NOVITA -> vai("novita?vista=" + Archivio.novitaViste)
+            AllAvvio.NIENTE -> Archivio.novitaViste = maxOf(Archivio.novitaViste, BuildConfig.VERSION_CODE)
+        }
     }
     // il lavoro di una richiesta va avanti anche dopo Richieste.fatta() (che cambia la chiave
     // dell'effetto e lo fermerebbe alla prima attesa: rete, posizione, orario)
@@ -233,10 +258,38 @@ private fun Navigazione() {
                 leggiVai(cosa)?.let { v -> StatoTragitto.vai(v) }
                 apriTragitto()
             }
-            // dalla notifica del blocco del traffico, o da una scorciatoia
-            cosa == "ztl" || cosa == "acqua" -> {
+            // dalla notifica del blocco del traffico, da una novita', da un pulsante rapido
+            cosa in SCHERMATE -> {
                 tornaAllaHome()
                 vai(cosa)
+            }
+            cosa == "acqua:taxi" -> {
+                tornaAllaHome()
+                vai("acqua?inizio=taxi")
+            }
+            cosa == "volo" -> {
+                tornaAllaHome()
+                SceltaVolo.apri()
+                vai("volo")
+            }
+            // "impostazioni", "impostazioni:viaggio", "impostazioni:viaggio:voce"
+            cosa == "impostazioni" || cosa.startsWith("impostazioni:") -> {
+                tornaAllaHome()
+                val parti = cosa.split(':')
+                vai("orario")
+                parti.getOrNull(1)?.let { vai("impostazioni/$it?ancora=" + parti.getOrElse(2) { "" }) }
+            }
+            // "Portami a casa": il percorso piu' facile da qui, poi "Comincia"
+            cosa == "casa" -> {
+                tornaAllaHome()
+                val casa = Archivio.ultimoMezzo.value.casa
+                if (casa == null) {
+                    vai("impostazioni/notifiche?ancora=ultimo-mezzo")
+                    vai("luogo/casa")
+                } else {
+                    SceltaSemplice.meta = casa
+                    vai("semplice")
+                }
             }
             cosa == "stato" -> {
                 tornaAllaHome()
@@ -351,6 +404,8 @@ private fun Navigazione() {
                 },
                 apriAcqua = { vai("acqua") },
                 apriZtl = { vai("ztl") },
+                apriInquadra = { vai("inquadra") },
+                apriRaggio = { vai("raggio") },
             )
         }
         composable(
@@ -431,8 +486,64 @@ private fun Navigazione() {
                 apriFermata = apriFermata,
             )
         }
+        // le Impostazioni; "primo-avvio" si rifa' con le scelte di adesso
+        val apriDalleImpostazioni: (String) -> Unit = { cosa ->
+            if (cosa == "primo-avvio") SceltaPrimoAvvio.ricomincia()
+            vai(cosa)
+        }
         composable("orario") {
-            OrarioSchermo(indietro = indietro, apriBackup = { vai("backup") }, scegliCasa = { vai("luogo/casa") })
+            ImpostazioniSchermo(indietro = indietro, apriSezione = { sezione, ancora -> vai("impostazioni/$sezione?ancora=$ancora") }, apri = apriDalleImpostazioni)
+        }
+        composable(
+            "impostazioni/{sezione}?ancora={ancora}",
+            arguments = listOf(
+                navArgument("sezione") { type = NavType.StringType },
+                navArgument("ancora") { type = NavType.StringType; defaultValue = "" },
+            ),
+        ) { voce ->
+            SezioneImpostazioniSchermo(
+                sezione = voce.arguments?.getString("sezione").orEmpty(), ancora = voce.arguments?.getString("ancora").orEmpty(),
+                indietro = indietro, scegliCasa = { vai("luogo/casa") }, apri = apriDalleImpostazioni,
+            )
+        }
+        composable("storico") {
+            StoricoSchermo(indietro = indietro, apri = { Richieste.vai(it) })
+        }
+        composable("inquadra") {
+            InquadraSchermo(
+                indietro = indietro,
+                apriFermata = { id ->
+                    // indietro dalla fermata si torna alla Home, non alla fotocamera
+                    tornaAllaHome()
+                    apriFermata(id)
+                },
+                scriviNumero = { Richieste.vai("palina") },
+            )
+        }
+        composable("raggio") {
+            FinDoveSchermo(indietro = indietro, scegliLuogo = { campo -> vai("luogo/$campo") }, apriTragitto = apriTragitto)
+        }
+        composable("primo-avvio") {
+            PrimoAvvioSchermo(
+                finito = {
+                    Archivio.novitaViste = BuildConfig.VERSION_CODE
+                    tornaAllaHome()
+                },
+                scegliLuogo = { campo -> vai("luogo/$campo") },
+            )
+        }
+        composable("novita?vista={vista}", arguments = listOf(navArgument("vista") { type = NavType.IntType; defaultValue = 0 })) { voce ->
+            NovitaSchermo(
+                vista = voce.arguments?.getInt("vista") ?: 0,
+                finito = {
+                    Archivio.novitaViste = BuildConfig.VERSION_CODE
+                    indietro()
+                },
+                prova = {
+                    Archivio.novitaViste = BuildConfig.VERSION_CODE
+                    Richieste.vai(it)
+                },
+            )
         }
         composable("viaggio") {
             ViaggioSchermo(indietro = indietro, apriScendi = { vai("scendi") })
@@ -458,14 +569,15 @@ private fun Navigazione() {
             VoloSchermo(indietro = indietro, scegliLuogo = { campo -> vai("luogo/$campo") }, apriTragitto = apriTragitto)
         }
         composable(
-            "acqua?da={da}&nome={nome}",
+            "acqua?da={da}&nome={nome}&inizio={inizio}",
             arguments = listOf(
+                navArgument("inizio") { type = NavType.StringType; defaultValue = "acqua" },
                 navArgument("da") { type = NavType.StringType; nullable = true; defaultValue = null },
                 navArgument("nome") { type = NavType.StringType; nullable = true; defaultValue = null },
             ),
         ) { voce ->
             val da = voce.arguments?.getString("da")?.split(',')?.mapNotNull { it.toDoubleOrNull() }?.takeIf { it.size == 2 }?.let { Punto(it[0], it[1]) }
-            AcquaEBagniSchermo(da, voce.arguments?.getString("nome"), indietro = indietro)
+            AcquaEBagniSchermo(da, voce.arguments?.getString("nome"), voce.arguments?.getString("inizio") ?: "acqua", indietro = indietro)
         }
         composable("ztl") {
             ZtlSchermo(indietro = indietro)

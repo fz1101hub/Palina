@@ -184,6 +184,7 @@ object Promemorie {
             b.addAction(NotificationCompat.Action.Builder(null, tx("Avvisami"), avvisa).build())
         }
         runCatching { NotificationManagerCompat.from(context).notify("promemoria", n.id.hashCode(), b.build()) }
+        if (NotificationManagerCompat.from(context).areNotificationsEnabled()) Archivio.ricordaAvviso("promemoria:" + n.id, n.titolo, n.testo, n.apri)
     }
 
     /** Il lavoro: le notifiche dei promemoria di adesso, poi la prossima sveglia. */
@@ -411,5 +412,6 @@ object AvvisiLinee {
             .setOnlyAlertOnce(aggiornata)
             .setContentIntent(apri)
         runCatching { NotificationManagerCompat.from(context).notify("avvisi", n.id.hashCode(), b.build()) }
+        if (NotificationManagerCompat.from(context).areNotificationsEnabled()) Archivio.ricordaAvviso("avvisi:" + n.id, n.titolo, n.testo, n.apri, aggiorna = aggiornata)
     }
 }

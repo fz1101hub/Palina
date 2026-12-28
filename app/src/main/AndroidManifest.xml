@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- "Arrivo dal vivo": la posizione anche a schermo spento, solo durante il viaggio e se si condivide il link -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <!-- "Avvisami": il processore resta sveglio mentre si segue un bus, perche' gli avvisi arrivino in tempo -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- "Svegliami alla fermata": suona, vibra e si apre sopra al blocco schermo -->
@@ -20,6 +22,11 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- "Quando uscire per gli appuntamenti": si chiede solo se lo accendi nelle Impostazioni -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- "Inquadra la palina": si chiede solo aprendola; senza fotocamera l'app si installa lo stesso -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <!-- da Android 11 senza questo la sintesi vocale ("Quanto manca" letto a voce) non si trova -->
     <queries>
@@ -59,7 +66,7 @@
         <service
             android:name=".avviso.ServizioAvviso"
             android:exported="false"
-            android:foregroundServiceType="dataSync" />
+            android:foregroundServiceType="dataSync|location" />
 
         <!-- la sveglia prima di scendere, a schermo intero -->
         <activity
@@ -152,6 +159,32 @@
             android:name=".sfondo.LavoroSfondo"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- i pulsanti nella tendina delle impostazioni rapide -->
+        <service
+            android:name=".PulsanteCasa"
+            android:exported="true"
+            android:icon="@drawable/ic_pulsante_casa"
+            android:label="@string/pulsante_casa"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".PulsanteVicina"
+            android:exported="true"
+            android:icon="@drawable/ic_pulsante_vicina"
+            android:label="@string/pulsante_vicina"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <!-- il lettore dei testi per "Inquadra la palina" lo tiene Google Play Services -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="ocr" />
 
         <!-- l'orologio Wear OS chiede i tabelloni: li calcola il telefono -->
         <service
