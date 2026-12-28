@@ -3,7 +3,7 @@
 I dati che cambiano di rado e stanno dentro l'app (servono anche senza rete):
 - i confini delle ZTL e della Fascia Verde: Roma Servizi per la Mobilita', CC BY 3.0 IT
   (https://romamobilita.it/sistemi-e-tecnologie/dataset-geografici/);
-- nasoni, fontanelle, case dell'acqua e bagni pubblici: OpenStreetMap, ODbL.
+- nasoni, fontanelle, case dell'acqua, bagni pubblici e posteggi dei taxi: OpenStreetMap, ODbL.
 
 Scrive due file Kotlin del motore. Il workflow "Dati fissi" lo lancia (da qui le fonti si
 raggiungono, da un computer qualunque anche) e mette i file sul ramo "dati-fissi".
@@ -15,6 +15,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -132,8 +133,8 @@ def confini():
     return fuori
 
 
-def overpass(filtro):
-    q = f"[out:json][timeout:100];({filtro});out center tags;"
+def overpass(filtro, cosa="tags"):
+    q = f"[out:json][timeout:100];({filtro});out center {cosa};"
     for giro in range(3):
         for server in OVERPASS:
             try:
@@ -195,6 +196,43 @@ def bagni():
     return fuori
 
 
+def taxi():
+    """
+    I posteggi dei taxi. In OpenStreetMap ce ne sono di segnati nel 2010 e mai piu' guardati: quelli
+    vecchi valgono solo se c'e' anche una colonnina di Roma Servizi per la Mobilita' li' vicino
+    (l'elenco e' del 2020 e non dice dove sono tutti: serve solo da conferma).
+    """
+    colonnine = []
+    for x in leggi(f"{ARCGIS}/Colonnine_TAXI/FeatureServer/0/query?where=1%3D1&outFields=column4&returnGeometry=true&outSR=4326&f=json")["features"]:
+        g = x.get("geometry") or {}
+        nota = (x["attributes"].get("column4") or "").lower()
+        if g.get("y") and "eliminata" not in nota:
+            colonnine.append((g["y"], g["x"]))
+    r = overpass(f'nwr["amenity"="taxi"]({RIQUADRO});', "meta")
+    fuori, scartati = [], 0
+    for x in r["elements"]:
+        t = x["tags"]
+        # le sedi delle cooperative e i mototaxi non sono posteggi
+        if t.get("access") in ("private", "no") or t.get("disused") == "yes" or t.get("taxi_vehicle", "motorcar") != "motorcar" or "3570" in t.get("name", "") or t.get("office"):
+            continue
+        dove = posto(x)
+        recente = max(t.get("check_date", ""), x.get("timestamp", ""))[:4] >= "2018"
+        if not recente and not any(metri(dove, c) < 250 for c in colonnine):
+            scartati += 1
+            continue
+        nome = t.get("name") or t.get("description") or ""
+        nome = re.sub(r"\b0?60609\b", "", nome)
+        nome = re.sub(r"^(stazione |parcheggio |posteggio )?taxi\b", "", nome.strip(), flags=re.I).strip(" -·|")
+        fuori.append((dove, nome if len(nome) <= 40 else ""))
+    # segnato due volte (l'area e il punto): vale quello col nome
+    scelti = []
+    for p in sorted(fuori, key=lambda p: p[1] == ""):
+        if not any(metri(p[0], q[0]) < 60 for q in scelti):
+            scelti.append(p)
+    print("  taxi:", len(scelti), "su", len(r["elements"]), "- vecchi e non confermati:", scartati, "-", sum(1 for p in scelti if p[1]), "col nome")
+    return sorted(scelti, key=lambda p: morton(*p[0]))
+
+
 def senza_doppi(punti, vicino):
     """In ordine di vicinanza (codificati sono piu' corti), senza quelli segnati due volte."""
     punti = sorted(punti, key=lambda p: morton(*p[0]))
@@ -229,8 +267,9 @@ def main():
     fontane, del_giorno = acqua()
     fontane = senza_doppi(fontane, 3)
     wc = senza_doppi(bagni(), 8)
-    if len(fontane) < 1500 or len(wc) < 150:
-        raise SystemExit(f"troppo pochi: {len(fontane)} fontane, {len(wc)} bagni")
+    posteggi = taxi()
+    if len(fontane) < 1500 or len(wc) < 150 or len(posteggi) < 70:
+        raise SystemExit(f"troppo pochi: {len(fontane)} fontane, {len(wc)} bagni, {len(posteggi)} posteggi dei taxi")
     with open(os.path.join(cartella, "PuntiUtiliDati.kt"), "w") as f:
         f.write("package it.palinaroma.dati\n\n")
         f.write("// Scritto da strumenti/dati_fissi.py: non si cambia a mano.\n")
@@ -241,7 +280,10 @@ def main():
         f.write("internal const val ACQUA_TIPI: String =\n    " + a_pezzi("".join(p[1] for p in fontane)) + "\n\n")
         f.write("/** I bagni: 'A' + (0 non si sa, 1 gratis, 2 a pagamento) + 3 × (0 non si sa, 1 accessibile, 2 in parte, 3 no) + 12 se solo per clienti. */\n")
         f.write("internal const val BAGNI_DOVE: String =\n    " + a_pezzi(codifica([p[0] for p in wc])) + "\n\n")
-        f.write("internal const val BAGNI_TIPI: String =\n    " + a_pezzi("".join(p[1] for p in wc)) + "\n")
+        f.write("internal const val BAGNI_TIPI: String =\n    " + a_pezzi("".join(p[1] for p in wc)) + "\n\n")
+        f.write("/** I posteggi dei taxi e i loro nomi, nello stesso ordine (vuoto se non si sa). */\n")
+        f.write("internal const val TAXI_DOVE: String =\n    " + a_pezzi(codifica([p[0] for p in posteggi])) + "\n\n")
+        f.write("internal const val TAXI_NOMI: String =\n    " + a_pezzi("|".join(p[1].replace("|", " ") for p in posteggi)) + "\n")
     print("scritti", {n: os.path.getsize(os.path.join(cartella, n)) for n in os.listdir(cartella)})
 
 
