@@ -3,7 +3,8 @@
 //
 // Il server non sa leggere quello che tiene: l'app cifra (AES-GCM) con una chiave che sta nel
 // link dopo il "#", e i browser quella parte non la mandano. Si tiene solo l'ultimo stato; si
-// cancella venti minuti dopo la fine del viaggio, e comunque dopo sei ore.
+// cancella venti minuti dopo la fine del viaggio, dopo un'ora senza notizie (il telefono senza
+// rete non ha potuto dire che era finito) e comunque dopo sei ore.
 //
 //   POST /arrivo             l'app comincia: {id, scrivi}
 //   POST /arrivo/<id>        l'app aggiorna (con X-Palina-Scrivi)
@@ -13,6 +14,7 @@
 
 const DURA_MS = 6 * 3600 * 1000;
 const DOPO_LA_FINE_MS = 20 * 60 * 1000;
+const SENZA_NOTIZIE_MS = 3600 * 1000;
 const PIU_LUNGO = 6000;
 const ID = /^[A-Za-z0-9_-]{22}$/;
 
@@ -28,8 +30,8 @@ export class Arrivo {
     if (cosa === "crea") {
       if (c) return json({ errore: "esiste" }, 409);
       const { scrivi } = await richiesta.json();
-      await this.memoria.put("c", { scrivi, dati: null, ora: Date.now(), fine: false });
-      await this.memoria.setAlarm(Date.now() + DURA_MS);
+      await this.memoria.put("c", { scrivi, dati: null, inizio: Date.now(), ora: Date.now(), fine: false });
+      await this.memoria.setAlarm(Date.now() + SENZA_NOTIZIE_MS);
       return json({ ok: true });
     }
     if (!c) return json({ errore: "non c'e'" }, 404);
@@ -44,13 +46,17 @@ export class Arrivo {
     try { dati = JSON.parse(testo).dati; } catch (e) { return json({ errore: "JSON non valido" }, 400); }
     if (typeof dati !== "string" || !/^[A-Za-z0-9_-]+$/.test(dati)) return json({ errore: "dati non validi" }, 400);
     const fine = cosa === "fine";
-    await this.memoria.put("c", { scrivi: c.scrivi, dati, ora: Date.now(), fine });
+    await this.memoria.put("c", { scrivi: c.scrivi, dati, inizio: c.inizio, ora: Date.now(), fine });
     if (fine) await this.memoria.setAlarm(Date.now() + DOPO_LA_FINE_MS);
     return json({ ok: true });
   }
 
+  /** Suona ogni tanto invece che a ogni posizione: se c'e' ancora da aspettare si rimette. */
   async alarm() {
-    await this.memoria.deleteAll();
+    const c = await this.memoria.get("c");
+    const scade = !c || c.fine ? 0 : Math.min(c.ora + SENZA_NOTIZIE_MS, c.inizio + DURA_MS);
+    if (scade > Date.now()) await this.memoria.setAlarm(scade);
+    else await this.memoria.deleteAll();
   }
 }
 

@@ -118,6 +118,26 @@ assert.equal(pagina.headers.get("Referrer-Policy"), "origin");
 new Function(await (await chiama("/arrivo/pagina.js")).text());
 assert.equal((await chiama("/arrivo/AAAAAAAAAAAAAAAAAAAAAA/dati")).status, 404);
 assert.equal((await chiama("/arrivo/../x")).status, 403);
+// senza notizie per un'ora (il telefono senza rete non ha detto che era finita) si cancella; altrimenti si aspetta
+{
+  const vero = Date.now;
+  const via = await (await chiama("/arrivo", { method: "POST", body: "{}" })).json();
+  const scriviVia = () => chiama("/arrivo/" + via.id, { method: "POST", headers: { "X-Palina-Scrivi": via.scrivi }, body: JSON.stringify({ dati: "AAAA" }) });
+  const inizio = vero();
+  try {
+    Date.now = () => inizio + 50 * 60_000;
+    assert.equal((await scriviVia()).status, 200);
+    Date.now = () => inizio + 61 * 60_000;
+    await oggetti.get(via.id).alarm();
+    assert.equal((await chiama("/arrivo/" + via.id + "/dati")).status, 200);
+    assert.equal(sveglie.get(via.id), inizio + 110 * 60_000);
+    Date.now = () => inizio + 111 * 60_000;
+    await oggetti.get(via.id).alarm();
+    assert.equal((await scriviVia()).status, 404);
+  } finally {
+    Date.now = vero;
+  }
+}
 // la fine: resta venti minuti, poi si cancella; non si riapre
 assert.equal((await metti("/fine", { fine: true, arrivato: true })).status, 200);
 assert.equal((await metti("", { nome: "Casa" })).status, 410);

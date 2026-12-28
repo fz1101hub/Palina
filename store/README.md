@@ -55,7 +55,7 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
 - **«Arrivo dal vivo»** (spento finché non lo si accende): durante un viaggio
   guidato la posizione precisa va al ponte su Cloudflare, cifrata sul telefono con
   una chiave che sta solo nel link. Il ponte non può leggerla e la cancella 20
-  minuti dopo la fine (al massimo dopo 6 ore). Per Play: posizione precisa,
+  minuti dopo la fine, o dopo un'ora senza notizie (al massimo dopo 6 ore). Per Play: posizione precisa,
   condivisa per azione dell'utente, cifrata in transito, facoltativa. Il servizio in primo
   piano di tipo `location` (`FOREGROUND_SERVICE_LOCATION`) serve solo a questo e
   va dichiarato nella console, con un breve video: parte da un tocco della
