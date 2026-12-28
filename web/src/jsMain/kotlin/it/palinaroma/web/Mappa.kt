@@ -80,6 +80,15 @@ class Mappa(contenitore: HTMLElement) {
         l.polygon(punti.map { arrayOf(it.lat, it.lon) }.toTypedArray(), opzioni).addTo(strati)
     }
 
+    /** Una zona coi suoi [buchi] ("Fin dove arrivo"). */
+    fun zona(fuori: List<Punto>, buchi: List<List<Punto>>, colore: String) {
+        val opzioni: dynamic = js("({ weight: 1.5, fillOpacity: 0.38, interactive: false })")
+        opzioni.color = colore
+        opzioni.fillColor = colore
+        val anelli = (listOf(fuori) + buchi).map { a -> a.map { arrayOf(it.lat, it.lon) }.toTypedArray() }.toTypedArray()
+        l.polygon(anelli, opzioni).addTo(strati)
+    }
+
     fun segni(elenco: List<SegnoMappa>) = elenco.forEach { aggiungi(it, strati) }
 
     /** Le vetture (al posto di quelle di prima). */

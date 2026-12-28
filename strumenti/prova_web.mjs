@@ -160,6 +160,20 @@ async function prova(tema) {
   await pagina.waitForTimeout(4000);
   await pagina.screenshot({ path: `${cartella}/acqua-${tema}.png` });
   registro.push(`[${tema}] acqua: ${await pagina.locator(".punti .voce").count()} punti, il primo ${await pagina.textContent(".punti .voce .sotto")}`);
+  // i taxi: il numero da chiamare e i posteggi
+  await pagina.click(".scelte button:nth-of-type(3)");
+  await pagina.waitForSelector('a[href="tel:060609"]', { timeout: 10000 });
+  await pagina.waitForTimeout(1500);
+  await pagina.screenshot({ path: `${cartella}/taxi-${tema}.png` });
+  registro.push(`[${tema}] taxi: ${await pagina.locator(".punti .voce").count()} posteggi`);
+  // fin dove arrivo: tre fasce, calcolate nel browser
+  await pagina.goto(indirizzo + "#/raggio");
+  await pagina.waitForSelector(".fascia", { timeout: 60000 });
+  await pagina.waitForTimeout(4000);
+  await pagina.screenshot({ path: `${cartella}/raggio-${tema}.png`, fullPage: true });
+  const fasce = await pagina.locator(".fascia").allTextContents();
+  registro.push(`[${tema}] fin dove arrivo: ${fasce.join("; ")}`);
+  if (fasce.length !== 3) fallita = true;
   // le ZTL: sei, con lo stato di adesso
   await pagina.goto(indirizzo + "#/ztl");
   await pagina.waitForSelector(".voce.ztl", { timeout: 30000 });

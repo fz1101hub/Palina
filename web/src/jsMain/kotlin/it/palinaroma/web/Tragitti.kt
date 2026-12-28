@@ -16,6 +16,7 @@ import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.attribuzioneTransitous
 import it.palinaroma.dati.lineeEvitateAttive
 import it.palinaroma.dati.TestiInterruzioni
+import it.palinaroma.dati.TestiRaggio
 import it.palinaroma.dati.TestiSosta
 import it.palinaroma.dati.minutiSosta
 import it.palinaroma.dati.dataEOraARoma
@@ -274,7 +275,7 @@ private fun HTMLElement.alClicSenzaBloccare(azione: () -> Unit) {
     addEventListener("click", { azione() })
 }
 
-private fun campoLuogo(etichetta: String, luogo: Luogo?, vuoto: String, campo: String): HTMLElement =
+internal fun campoLuogo(etichetta: String, luogo: Luogo?, vuoto: String, campo: String): HTMLElement =
     el("a", "campo-luogo") {
         setAttribute("href", "#/luogo/$campo")
         dentro("span", "pallino-tappa " + campo)
@@ -417,10 +418,11 @@ private fun attribuzione(): HTMLElement = el("p", "piede") {
 fun mostraSceltaLuogo(campo: String, iniziale: String) {
     val motore = StatoWeb.tragitti
     val sosta = campo == "sosta"
-    document.title = (if (sosta) TestiSosta.AGGIUNGI else if (campo == "da") tx("Scegli la partenza") else tx("Dove vuoi andare?")) + " · Palina Roma"
+    val raggio = campo == "raggio"
+    document.title = (if (sosta) TestiSosta.AGGIUNGI else if (campo == "da" || raggio) tx("Scegli la partenza") else tx("Dove vuoi andare?")) + " · Palina Roma"
     val testata = el("header", "testata") {
         appendChild(bottoneIcona(Icone.INDIETRO, tx("Indietro"), "indietro") { indietro() })
-        dentro("h1", testo = if (sosta) TestiSosta.AGGIUNGI else if (campo == "da") tx("Da§partenza") else tx("A§arrivo"))
+        dentro("h1", testo = if (sosta) TestiSosta.AGGIUNGI else if (raggio) TestiRaggio.DA else if (campo == "da") tx("Da§partenza") else tx("A§arrivo"))
         dentro("span")
     }
     val input = el("input") as HTMLInputElement
@@ -440,6 +442,10 @@ fun mostraSceltaLuogo(campo: String, iniziale: String) {
         StatoWeb.recenti = motore.ricorda(StatoWeb.recenti, luogo)
         when (campo) {
             "da" -> motore.scegliDa(luogo)
+            "raggio" -> {
+                SceltaRaggio.da = luogo
+                SceltaRaggio.esito = null
+            }
             "sosta" -> motore.impostaSosta(luogo, motore.stato().sosta?.minuti ?: 15)
             else -> motore.scegliA(luogo)
         }
@@ -447,7 +453,7 @@ fun mostraSceltaLuogo(campo: String, iniziale: String) {
         if (iniziale.isEmpty() && window.history.state.asDynamic()?.dentro == true) {
             window.history.back()
         } else {
-            window.history.replaceState(js("({ dentro: true })"), "", "#/tragitti")
+            window.history.replaceState(js("({ dentro: true })"), "", if (raggio) "#/raggio" else "#/tragitti")
             mostra()
         }
     }
