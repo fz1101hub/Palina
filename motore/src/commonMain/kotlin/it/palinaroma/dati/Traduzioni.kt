@@ -2,7 +2,7 @@
 package it.palinaroma.dati
 
 internal val INGLESE: Map<String, String> by lazy {
-    HashMap<String, String>(2864).also {
+    HashMap<String, String>(2862).also {
         inglese1(it)
         inglese2(it)
         inglese3(it)
@@ -518,7 +518,7 @@ private fun inglese4(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "The first time it downloads about 9 MB, then the timetable stays in the browser."
     m["La prossima linea alla fermata preferita più vicina."] = "The next line at the nearest favourite stop."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "Address search isn't available: check your connection."
-    m["La ritrovi nelle Impostazioni, in fondo."] = "You'll find this again at the bottom of Settings."
+    m["La ritrovi nelle Impostazioni, in «{0}»."] = "You'll find this again in Settings, under “{0}”."
     m["La sera ti avvisa quando uscire, prima che restino solo i notturni."] = "In the evening it tells you when to leave, before only night buses are left."
     m["La sera una notifica ti dice entro quando uscire, prima che restino solo i bus notturni. Palina parte dall'ultima posizione che conosce e calcola tutto nel telefono."] = "In the evening a notification tells you when to leave by, before only night buses are left. Palina starts from your last known location and works everything out on the phone."
     m["La tua corsa non ha una posizione GPS"] = "Your trip has no GPS position"
@@ -693,7 +693,7 @@ private fun inglese5(m: HashMap<String, String>) {
     m["Orario aggiornato."] = "Timetable updated."
     m["Orario del {0}, incluso nell'app · "] = "Timetable of {0}, built into the app · "
     m["Orario di Roma Mobilità"] = "Roma Mobilità timetable"
-    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni e bagni © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Timetable and real time: open data from Roma Servizi per la Mobilità (CC BY 3.0 IT licence). Journeys and scheduled times at stops: Transitous. Maps, fountains and toilets © OpenStreetMap contributors (ODbL). Cotral buses and trains: Cotral open data. Cotral train delays: ASTRAL. Cotral bus GPS: BusOne (https://busone.app) and Cotral, personal non-commercial use. Trenitalia stations and trains: BusOne (https://busone.app) and Trenitalia, personal non-commercial use. Dot-matrix digits: Doto typeface, © The Doto Project Authors (SIL Open Font License 1.1). Personal app, not affiliated with ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne or Transitous."
+    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni, bagni e taxi © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Timetable and real time: open data from Roma Servizi per la Mobilità (CC BY 3.0 IT licence). Journeys and scheduled times at stops: Transitous. Maps, fountains, toilets and taxi ranks © OpenStreetMap contributors (ODbL). Cotral buses and trains: Cotral open data. Cotral train delays: ASTRAL. Cotral bus GPS: BusOne (https://busone.app) and Cotral, personal non-commercial use. Trenitalia stations and trains: BusOne (https://busone.app) and Trenitalia, personal non-commercial use. Dot-matrix digits: Doto typeface, © The Doto Project Authors (SIL Open Font License 1.1). Personal app, not affiliated with ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne or Transitous."
     m["Orario programmato: ora non c'è il tempo reale."] = "Scheduled time: no real time right now."
     m["Orario programmato: per questo treno ora non c'è il tempo reale. Le fermate sono solo quelle dove ferma."] = "Scheduled time: no real time for this train right now. Only the stations where it stops are shown."
     m["Ordine"] = "Order"
@@ -1084,11 +1084,10 @@ private fun inglese7(m: HashMap<String, String>) {
     m["Ultimo mezzo per {0}"] = "Last ride to {0}"
     m["Un BIT può scadere prima dell'ultimo cambio: dura 100 minuti."] = "A BIT may expire before the last change: it lasts 100 minutes."
     m["Un dispositivo ancora in uso ricompare alla sua prossima sincronizzazione."] = "A device still in use reappears at its next sync."
-    m["Un link per far vedere a chi ti aspetta dove sei, finché non arrivi. Parte solo se lo accendi tu."] = "A link that shows whoever is waiting where you are, until you arrive. It only works if you turn it on."
+    m["Un'ora e mezza prima"] = "An hour and a half before"
 }
 
 private fun inglese8(m: HashMap<String, String>) {
-    m["Un'ora e mezza prima"] = "An hour and a half before"
     m["Una al giorno per 7 giorni e una prima di ogni importazione, su questo dispositivo."] = "One a day for 7 days and one before every import, on this device."
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato"] = "A stop of your choice, or the favourite you're near, with your pinned lines"
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato."] = "A stop of your choice, or the favourite you're near, with your pinned lines."
@@ -1238,10 +1237,10 @@ private fun inglese8(m: HashMap<String, String>) {
     m["marzo"] = "March"
     m["mattina sveglia pioggia meteo ora"] = "morning alarm rain weather time"
     m["meno di 10 m"] = "less than 10 m"
+    m["mer"] = "Wed"
 }
 
 private fun inglese9(m: HashMap<String, String>) {
-    m["mer"] = "Wed"
     m["mercoledì"] = "Wednesday"
     m["meteo ombrello a piedi"] = "weather umbrella walking"
     m["metrebus tessera scadenza mensile annuale"] = "metrebus card expiry monthly yearly"
@@ -1391,10 +1390,10 @@ private fun inglese9(m: HashMap<String, String>) {
     m["{0} minuto"] = "{0} minute"
     m["{0} minuto fa"] = "{0} minute ago"
     m["{0} monopattini"] = "{0} e-scooters"
+    m["{0} monopattino"] = "{0} e-scooter"
 }
 
 private fun inglese10(m: HashMap<String, String>) {
-    m["{0} monopattino"] = "{0} e-scooter"
     m["{0} nell'altra (in grigio)"] = "{0} in the other (in grey)"
     m["{0} nell'altra (in grigio)§molti"] = "{0} in the other (in grey)"
     m["{0} ora di sosta"] = "{0} hour stop"
@@ -1479,7 +1478,7 @@ private fun inglese10(m: HashMap<String, String>) {
 }
 
 internal val FRANCESE: Map<String, String> by lazy {
-    HashMap<String, String>(2864).also {
+    HashMap<String, String>(2862).also {
         francese1(it)
         francese2(it)
         francese3(it)
@@ -1995,7 +1994,7 @@ private fun francese4(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "La première fois, environ 9 Mo sont téléchargés, puis les horaires restent dans le navigateur."
     m["La prossima linea alla fermata preferita più vicina."] = "La prochaine ligne à l'arrêt favori le plus proche."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "La recherche d'adresses n'est pas disponible : vérifiez la connexion."
-    m["La ritrovi nelle Impostazioni, in fondo."] = "Vous la retrouvez dans les Réglages, tout en bas."
+    m["La ritrovi nelle Impostazioni, in «{0}»."] = "Vous la retrouvez dans les Réglages, dans « {0} »."
     m["La sera ti avvisa quando uscire, prima che restino solo i notturni."] = "Le soir, elle vous dit quand partir, avant qu'il ne reste que les bus de nuit."
     m["La sera una notifica ti dice entro quando uscire, prima che restino solo i bus notturni. Palina parte dall'ultima posizione che conosce e calcola tutto nel telefono."] = "Le soir, une notification vous dit avant quelle heure sortir, avant qu'il ne reste que les bus de nuit. Palina part de votre dernière position connue et calcule tout sur le téléphone."
     m["La tua corsa non ha una posizione GPS"] = "Votre course n'a pas de position GPS"
@@ -2170,7 +2169,7 @@ private fun francese5(m: HashMap<String, String>) {
     m["Orario aggiornato."] = "Horaires mis à jour."
     m["Orario del {0}, incluso nell'app · "] = "Horaires du {0}, inclus dans l'app · "
     m["Orario di Roma Mobilità"] = "Horaires de Roma Mobilità"
-    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni e bagni © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Horaires et temps réel : données ouvertes de Roma Servizi per la Mobilità (licence CC BY 3.0 IT). Trajets et horaires prévus aux arrêts : Transitous. Cartes, fontaines et toilettes © les contributeurs d'OpenStreetMap (ODbL). Bus et trains Cotral : données ouvertes de Cotral. Retards des trains Cotral : ASTRAL. GPS des bus Cotral : BusOne (https://busone.app) et Cotral, usage personnel non commercial. Gares et trains Trenitalia : BusOne (https://busone.app) et Trenitalia, usage personnel non commercial. Chiffres à points : police Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personnelle, non affiliée à ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne ni Transitous."
+    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni, bagni e taxi © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Horaires et temps réel : données ouvertes de Roma Servizi per la Mobilità (licence CC BY 3.0 IT). Trajets et horaires prévus aux arrêts : Transitous. Cartes, fontaines, toilettes et taxis © les contributeurs d'OpenStreetMap (ODbL). Bus et trains Cotral : données ouvertes de Cotral. Retards des trains Cotral : ASTRAL. GPS des bus Cotral : BusOne (https://busone.app) et Cotral, usage personnel non commercial. Gares et trains Trenitalia : BusOne (https://busone.app) et Trenitalia, usage personnel non commercial. Chiffres à points : police Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personnelle, non affiliée à ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne ni Transitous."
     m["Orario programmato: ora non c'è il tempo reale."] = "Horaire prévu : pas de temps réel pour le moment."
     m["Orario programmato: per questo treno ora non c'è il tempo reale. Le fermate sono solo quelle dove ferma."] = "Horaire prévu : pas de temps réel pour ce train pour le moment. Seules les gares où il s'arrête sont indiquées."
     m["Ordine"] = "Ordre"
@@ -2561,11 +2560,10 @@ private fun francese7(m: HashMap<String, String>) {
     m["Ultimo mezzo per {0}"] = "Dernier transport pour {0}"
     m["Un BIT può scadere prima dell'ultimo cambio: dura 100 minuti."] = "Un BIT peut expirer avant la dernière correspondance : il dure 100 minutes."
     m["Un dispositivo ancora in uso ricompare alla sua prossima sincronizzazione."] = "Un appareil encore utilisé réapparaît à sa prochaine synchronisation."
-    m["Un link per far vedere a chi ti aspetta dove sei, finché non arrivi. Parte solo se lo accendi tu."] = "Un lien pour montrer où vous êtes à qui vous attend, jusqu'à votre arrivée. Il ne démarre que si vous l'activez."
+    m["Un'ora e mezza prima"] = "1 h 30 avant"
 }
 
 private fun francese8(m: HashMap<String, String>) {
-    m["Un'ora e mezza prima"] = "1 h 30 avant"
     m["Una al giorno per 7 giorni e una prima di ogni importazione, su questo dispositivo."] = "Une par jour pendant 7 jours et une avant chaque importation, sur cet appareil."
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato"] = "Un arrêt de votre choix, ou le favori près duquel vous êtes, avec vos lignes épinglées"
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato."] = "Un arrêt de votre choix, ou le favori près duquel vous êtes, avec vos lignes épinglées."
@@ -2715,10 +2713,10 @@ private fun francese8(m: HashMap<String, String>) {
     m["marzo"] = "mars"
     m["mattina sveglia pioggia meteo ora"] = "matin réveil pluie météo heure"
     m["meno di 10 m"] = "moins de 10 m"
+    m["mer"] = "mer."
 }
 
 private fun francese9(m: HashMap<String, String>) {
-    m["mer"] = "mer."
     m["mercoledì"] = "mercredi"
     m["meteo ombrello a piedi"] = "météo parapluie à pied"
     m["metrebus tessera scadenza mensile annuale"] = "metrebus carte échéance mensuel annuel"
@@ -2868,10 +2866,10 @@ private fun francese9(m: HashMap<String, String>) {
     m["{0} minuto"] = "{0} minute"
     m["{0} minuto fa"] = "il y a {0} minute"
     m["{0} monopattini"] = "{0} trottinettes"
+    m["{0} monopattino"] = "{0} trottinette"
 }
 
 private fun francese10(m: HashMap<String, String>) {
-    m["{0} monopattino"] = "{0} trottinette"
     m["{0} nell'altra (in grigio)"] = "{0} dans l'autre (en gris)"
     m["{0} nell'altra (in grigio)§molti"] = "{0} dans l'autre (en gris)"
     m["{0} ora di sosta"] = "{0} heure d'arrêt"
@@ -2956,7 +2954,7 @@ private fun francese10(m: HashMap<String, String>) {
 }
 
 internal val SPAGNOLO: Map<String, String> by lazy {
-    HashMap<String, String>(2864).also {
+    HashMap<String, String>(2862).also {
         spagnolo1(it)
         spagnolo2(it)
         spagnolo3(it)
@@ -3472,7 +3470,7 @@ private fun spagnolo4(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "La primera vez descarga unos 9 MB y luego el horario se queda en el navegador."
     m["La prossima linea alla fermata preferita più vicina."] = "La próxima línea en la parada favorita más cercana."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "La búsqueda de direcciones no está disponible: comprueba la conexión."
-    m["La ritrovi nelle Impostazioni, in fondo."] = "La encuentras en los Ajustes, al final."
+    m["La ritrovi nelle Impostazioni, in «{0}»."] = "La encuentras en los Ajustes, en «{0}»."
     m["La sera ti avvisa quando uscire, prima che restino solo i notturni."] = "Por la noche te avisa de cuándo salir, antes de que solo queden los nocturnos."
     m["La sera una notifica ti dice entro quando uscire, prima che restino solo i bus notturni. Palina parte dall'ultima posizione che conosce e calcola tutto nel telefono."] = "Por la noche una notificación te dice antes de qué hora salir, antes de que solo queden los autobuses nocturnos. Palina parte de tu última ubicación conocida y lo calcula todo en el teléfono."
     m["La tua corsa non ha una posizione GPS"] = "Tu servicio no tiene posición GPS"
@@ -3647,7 +3645,7 @@ private fun spagnolo5(m: HashMap<String, String>) {
     m["Orario aggiornato."] = "Horario actualizado."
     m["Orario del {0}, incluso nell'app · "] = "Horario del {0}, incluido en la app · "
     m["Orario di Roma Mobilità"] = "Horario de Roma Mobilità"
-    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni e bagni © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Horario y tiempo real: datos abiertos de Roma Servizi per la Mobilità (licencia CC BY 3.0 IT). Trayectos y horarios programados en las paradas: Transitous. Mapas, fuentes y baños © colaboradores de OpenStreetMap (ODbL). Autobuses y trenes Cotral: datos abiertos de Cotral. Retrasos de los trenes Cotral: ASTRAL. GPS de los autobuses Cotral: BusOne (https://busone.app) y Cotral, uso personal no comercial. Estaciones y trenes Trenitalia: BusOne (https://busone.app) y Trenitalia, uso personal no comercial. Cifras de puntos: tipografía Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personal, no afiliada a ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne ni Transitous."
+    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni, bagni e taxi © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Horario y tiempo real: datos abiertos de Roma Servizi per la Mobilità (licencia CC BY 3.0 IT). Trayectos y horarios programados en las paradas: Transitous. Mapas, fuentes, baños y taxis © colaboradores de OpenStreetMap (ODbL). Autobuses y trenes Cotral: datos abiertos de Cotral. Retrasos de los trenes Cotral: ASTRAL. GPS de los autobuses Cotral: BusOne (https://busone.app) y Cotral, uso personal no comercial. Estaciones y trenes Trenitalia: BusOne (https://busone.app) y Trenitalia, uso personal no comercial. Cifras de puntos: tipografía Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personal, no afiliada a ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne ni Transitous."
     m["Orario programmato: ora non c'è il tempo reale."] = "Horario programado: ahora no hay tiempo real."
     m["Orario programmato: per questo treno ora non c'è il tempo reale. Le fermate sono solo quelle dove ferma."] = "Horario programado: ahora no hay tiempo real para este tren. Solo se muestran las estaciones donde para."
     m["Ordine"] = "Orden"
@@ -4038,11 +4036,10 @@ private fun spagnolo7(m: HashMap<String, String>) {
     m["Ultimo mezzo per {0}"] = "Último transporte a {0}"
     m["Un BIT può scadere prima dell'ultimo cambio: dura 100 minuti."] = "Un BIT puede caducar antes del último transbordo: dura 100 minutos."
     m["Un dispositivo ancora in uso ricompare alla sua prossima sincronizzazione."] = "Un dispositivo todavía en uso reaparece en su próxima sincronización."
-    m["Un link per far vedere a chi ti aspetta dove sei, finché non arrivi. Parte solo se lo accendi tu."] = "Un enlace para que quien te espera vea dónde estás, hasta que llegues. Solo funciona si lo activas tú."
+    m["Un'ora e mezza prima"] = "Hora y media antes"
 }
 
 private fun spagnolo8(m: HashMap<String, String>) {
-    m["Un'ora e mezza prima"] = "Hora y media antes"
     m["Una al giorno per 7 giorni e una prima di ogni importazione, su questo dispositivo."] = "Una al día durante 7 días y una antes de cada importación, en este dispositivo."
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato"] = "Una parada a elegir, o el favorito cerca del que estás, con tus líneas fijadas"
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato."] = "Una parada a elegir, o el favorito cerca del que estás, con tus líneas fijadas."
@@ -4192,10 +4189,10 @@ private fun spagnolo8(m: HashMap<String, String>) {
     m["marzo"] = "marzo"
     m["mattina sveglia pioggia meteo ora"] = "mañana despertador lluvia tiempo hora"
     m["meno di 10 m"] = "menos de 10 m"
+    m["mer"] = "mié"
 }
 
 private fun spagnolo9(m: HashMap<String, String>) {
-    m["mer"] = "mié"
     m["mercoledì"] = "miércoles"
     m["meteo ombrello a piedi"] = "tiempo paraguas a pie"
     m["metrebus tessera scadenza mensile annuale"] = "metrebus tarjeta caducidad mensual anual"
@@ -4345,10 +4342,10 @@ private fun spagnolo9(m: HashMap<String, String>) {
     m["{0} minuto"] = "{0} minuto"
     m["{0} minuto fa"] = "hace {0} minuto"
     m["{0} monopattini"] = "{0} patinetes"
+    m["{0} monopattino"] = "{0} patinete"
 }
 
 private fun spagnolo10(m: HashMap<String, String>) {
-    m["{0} monopattino"] = "{0} patinete"
     m["{0} nell'altra (in grigio)"] = "{0} en el otro (en gris)"
     m["{0} nell'altra (in grigio)§molti"] = "{0} en el otro (en gris)"
     m["{0} ora di sosta"] = "{0} hora de parada"
@@ -4433,7 +4430,7 @@ private fun spagnolo10(m: HashMap<String, String>) {
 }
 
 internal val TEDESCO: Map<String, String> by lazy {
-    HashMap<String, String>(2864).also {
+    HashMap<String, String>(2862).also {
         tedesco1(it)
         tedesco2(it)
         tedesco3(it)
@@ -4949,7 +4946,7 @@ private fun tedesco4(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "Beim ersten Mal werden etwa 9 MB geladen, danach bleibt der Fahrplan im Browser."
     m["La prossima linea alla fermata preferita più vicina."] = "Die nächste Linie an der nächsten Lieblingshaltestelle."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "Die Adresssuche ist nicht verfügbar: Prüfe die Verbindung."
-    m["La ritrovi nelle Impostazioni, in fondo."] = "Du findest das unten in den Einstellungen wieder."
+    m["La ritrovi nelle Impostazioni, in «{0}»."] = "Du findest das in den Einstellungen unter „{0}“ wieder."
     m["La sera ti avvisa quando uscire, prima che restino solo i notturni."] = "Abends sagt sie dir, wann du losmusst, bevor nur noch Nachtbusse fahren."
     m["La sera una notifica ti dice entro quando uscire, prima che restino solo i bus notturni. Palina parte dall'ultima posizione che conosce e calcola tutto nel telefono."] = "Abends sagt dir eine Benachrichtigung, bis wann du losgehen musst, bevor nur noch Nachtbusse fahren. Palina geht von deinem letzten bekannten Standort aus und berechnet alles auf dem Telefon."
     m["La tua corsa non ha una posizione GPS"] = "Deine Fahrt hat keine GPS-Position"
@@ -5124,7 +5121,7 @@ private fun tedesco5(m: HashMap<String, String>) {
     m["Orario aggiornato."] = "Fahrplan aktualisiert."
     m["Orario del {0}, incluso nell'app · "] = "Fahrplan vom {0}, in der App enthalten · "
     m["Orario di Roma Mobilità"] = "Fahrplan von Roma Mobilità"
-    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni e bagni © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Fahrplan und Echtzeit: offene Daten von Roma Servizi per la Mobilità (Lizenz CC BY 3.0 IT). Verbindungen und Fahrplanzeiten an den Haltestellen: Transitous. Karten, Brunnen und WCs © OpenStreetMap-Mitwirkende (ODbL). Cotral-Busse und -Züge: offene Daten von Cotral. Verspätungen der Cotral-Züge: ASTRAL. GPS der Cotral-Busse: BusOne (https://busone.app) und Cotral, private nicht kommerzielle Nutzung. Trenitalia-Bahnhöfe und -Züge: BusOne (https://busone.app) und Trenitalia, private nicht kommerzielle Nutzung. Punktmatrix-Ziffern: Schrift Doto, © The Doto Project Authors (SIL Open Font License 1.1). Private App, nicht verbunden mit ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne oder Transitous."
+    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni, bagni e taxi © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Fahrplan und Echtzeit: offene Daten von Roma Servizi per la Mobilità (Lizenz CC BY 3.0 IT). Verbindungen und Fahrplanzeiten an den Haltestellen: Transitous. Karten, Brunnen, WCs und Taxistände © OpenStreetMap-Mitwirkende (ODbL). Cotral-Busse und -Züge: offene Daten von Cotral. Verspätungen der Cotral-Züge: ASTRAL. GPS der Cotral-Busse: BusOne (https://busone.app) und Cotral, private nicht kommerzielle Nutzung. Trenitalia-Bahnhöfe und -Züge: BusOne (https://busone.app) und Trenitalia, private nicht kommerzielle Nutzung. Punktmatrix-Ziffern: Schrift Doto, © The Doto Project Authors (SIL Open Font License 1.1). Private App, nicht verbunden mit ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne oder Transitous."
     m["Orario programmato: ora non c'è il tempo reale."] = "Fahrplanzeit: gerade keine Echtzeit."
     m["Orario programmato: per questo treno ora non c'è il tempo reale. Le fermate sono solo quelle dove ferma."] = "Fahrplanzeit: für diesen Zug gerade keine Echtzeit. Es werden nur die Bahnhöfe gezeigt, an denen er hält."
     m["Ordine"] = "Reihenfolge"
@@ -5515,11 +5512,10 @@ private fun tedesco7(m: HashMap<String, String>) {
     m["Ultimo mezzo per {0}"] = "Letzte Fahrt nach {0}"
     m["Un BIT può scadere prima dell'ultimo cambio: dura 100 minuti."] = "Ein BIT kann vor dem letzten Umstieg ablaufen: Es gilt 100 Minuten."
     m["Un dispositivo ancora in uso ricompare alla sua prossima sincronizzazione."] = "Ein noch benutztes Gerät erscheint beim nächsten Abgleich wieder."
-    m["Un link per far vedere a chi ti aspetta dove sei, finché non arrivi. Parte solo se lo accendi tu."] = "Ein Link, der den Wartenden zeigt, wo du bist, bis du ankommst. Er läuft nur, wenn du ihn einschaltest."
+    m["Un'ora e mezza prima"] = "1½ Stunden vorher"
 }
 
 private fun tedesco8(m: HashMap<String, String>) {
-    m["Un'ora e mezza prima"] = "1½ Stunden vorher"
     m["Una al giorno per 7 giorni e una prima di ogni importazione, su questo dispositivo."] = "Eine pro Tag für 7 Tage und eine vor jedem Import, auf diesem Gerät."
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato"] = "Eine Haltestelle deiner Wahl oder der Favorit in deiner Nähe, mit deinen angehefteten Linien"
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato."] = "Eine Haltestelle deiner Wahl oder der Favorit in deiner Nähe, mit deinen angehefteten Linien."
@@ -5669,10 +5665,10 @@ private fun tedesco8(m: HashMap<String, String>) {
     m["marzo"] = "März"
     m["mattina sveglia pioggia meteo ora"] = "morgen wecker regen wetter uhrzeit"
     m["meno di 10 m"] = "weniger als 10 m"
+    m["mer"] = "Mi"
 }
 
 private fun tedesco9(m: HashMap<String, String>) {
-    m["mer"] = "Mi"
     m["mercoledì"] = "Mittwoch"
     m["meteo ombrello a piedi"] = "wetter regenschirm zu fuß"
     m["metrebus tessera scadenza mensile annuale"] = "metrebus karte ablauf monatlich jährlich"
@@ -5822,10 +5818,10 @@ private fun tedesco9(m: HashMap<String, String>) {
     m["{0} minuto"] = "{0} Minute"
     m["{0} minuto fa"] = "vor {0} Minute"
     m["{0} monopattini"] = "{0} E-Scooter"
+    m["{0} monopattino"] = "{0} E-Scooter"
 }
 
 private fun tedesco10(m: HashMap<String, String>) {
-    m["{0} monopattino"] = "{0} E-Scooter"
     m["{0} nell'altra (in grigio)"] = "{0} in der anderen (grau)"
     m["{0} nell'altra (in grigio)§molti"] = "{0} in der anderen (grau)"
     m["{0} ora di sosta"] = "{0} Stunde Aufenthalt"
@@ -5910,7 +5906,7 @@ private fun tedesco10(m: HashMap<String, String>) {
 }
 
 internal val PORTOGHESE: Map<String, String> by lazy {
-    HashMap<String, String>(2864).also {
+    HashMap<String, String>(2862).also {
         portoghese1(it)
         portoghese2(it)
         portoghese3(it)
@@ -6426,7 +6422,7 @@ private fun portoghese4(m: HashMap<String, String>) {
     m["La prima volta scarica circa 9 MB, poi l'orario resta nel browser."] = "Na primeira vez baixa cerca de 9 MB, depois os horários ficam no navegador."
     m["La prossima linea alla fermata preferita più vicina."] = "A próxima linha na parada favorita mais próxima."
     m["La ricerca degli indirizzi non è disponibile: controlla la connessione."] = "A busca de endereços não está disponível: verifique a conexão."
-    m["La ritrovi nelle Impostazioni, in fondo."] = "Você encontra isto de novo no fim dos Ajustes."
+    m["La ritrovi nelle Impostazioni, in «{0}»."] = "Você encontra isto de novo nos Ajustes, em “{0}”."
     m["La sera ti avvisa quando uscire, prima che restino solo i notturni."] = "À noite avisa quando sair, antes que só restem os noturnos."
     m["La sera una notifica ti dice entro quando uscire, prima che restino solo i bus notturni. Palina parte dall'ultima posizione che conosce e calcola tutto nel telefono."] = "À noite uma notificação diz até que horas sair, antes que restem só os ônibus noturnos. O Palina parte da sua última localização conhecida e calcula tudo no celular."
     m["La tua corsa non ha una posizione GPS"] = "Sua viagem não tem posição de GPS"
@@ -6601,7 +6597,7 @@ private fun portoghese5(m: HashMap<String, String>) {
     m["Orario aggiornato."] = "Horários atualizados."
     m["Orario del {0}, incluso nell'app · "] = "Horários de {0}, incluídos no app · "
     m["Orario di Roma Mobilità"] = "Horários da Roma Mobilità"
-    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni e bagni © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Horários e tempo real: dados abertos da Roma Servizi per la Mobilità (licença CC BY 3.0 IT). Trajetos e horários programados nas paradas: Transitous. Mapas, fontes e banheiros © colaboradores do OpenStreetMap (ODbL). Ônibus e trens Cotral: dados abertos da Cotral. Atrasos dos trens Cotral: ASTRAL. GPS dos ônibus Cotral: BusOne (https://busone.app) e Cotral, uso pessoal não comercial. Estações e trens Trenitalia: BusOne (https://busone.app) e Trenitalia, uso pessoal não comercial. Dígitos de pontos: fonte Doto, © The Doto Project Authors (SIL Open Font License 1.1). App pessoal, sem vínculo com ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne ou Transitous."
+    m["Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni, bagni e taxi © OpenStreetMap contributors (ODbL). Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. Cifre a punti: carattere Doto, © The Doto Project Authors (SIL Open Font License 1.1). App personale, non affiliata ad ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne né Transitous."] = "Horários e tempo real: dados abertos da Roma Servizi per la Mobilità (licença CC BY 3.0 IT). Trajetos e horários programados nas paradas: Transitous. Mapas, fontes, banheiros e táxis © colaboradores do OpenStreetMap (ODbL). Ônibus e trens Cotral: dados abertos da Cotral. Atrasos dos trens Cotral: ASTRAL. GPS dos ônibus Cotral: BusOne (https://busone.app) e Cotral, uso pessoal não comercial. Estações e trens Trenitalia: BusOne (https://busone.app) e Trenitalia, uso pessoal não comercial. Dígitos de pontos: fonte Doto, © The Doto Project Authors (SIL Open Font License 1.1). App pessoal, sem vínculo com ATAC, Roma Servizi per la Mobilità, Cotral, ASTRAL, Trenitalia, BusOne ou Transitous."
     m["Orario programmato: ora non c'è il tempo reale."] = "Horário programado: agora não há tempo real."
     m["Orario programmato: per questo treno ora non c'è il tempo reale. Le fermate sono solo quelle dove ferma."] = "Horário programado: agora não há tempo real para este trem. Só aparecem as estações onde ele para."
     m["Ordine"] = "Ordem"
@@ -6992,11 +6988,10 @@ private fun portoghese7(m: HashMap<String, String>) {
     m["Ultimo mezzo per {0}"] = "Último transporte para {0}"
     m["Un BIT può scadere prima dell'ultimo cambio: dura 100 minuti."] = "Um BIT pode vencer antes da última baldeação: dura 100 minutos."
     m["Un dispositivo ancora in uso ricompare alla sua prossima sincronizzazione."] = "Um dispositivo ainda em uso reaparece na próxima sincronização."
-    m["Un link per far vedere a chi ti aspetta dove sei, finché non arrivi. Parte solo se lo accendi tu."] = "Um link para quem te espera ver onde você está, até você chegar. Só começa se você ligar."
+    m["Un'ora e mezza prima"] = "Uma hora e meia antes"
 }
 
 private fun portoghese8(m: HashMap<String, String>) {
-    m["Un'ora e mezza prima"] = "Uma hora e meia antes"
     m["Una al giorno per 7 giorni e una prima di ogni importazione, su questo dispositivo."] = "Uma por dia durante 7 dias e uma antes de cada importação, neste dispositivo."
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato"] = "Uma parada à escolha, ou o favorito perto de você, com as linhas que você fixou"
     m["Una fermata a scelta, o la preferita a cui sei vicino, con le linee che hai fissato."] = "Uma parada à escolha, ou o favorito perto de você, com as linhas que você fixou."
@@ -7146,10 +7141,10 @@ private fun portoghese8(m: HashMap<String, String>) {
     m["marzo"] = "março"
     m["mattina sveglia pioggia meteo ora"] = "manhã despertador chuva tempo hora"
     m["meno di 10 m"] = "menos de 10 m"
+    m["mer"] = "qua"
 }
 
 private fun portoghese9(m: HashMap<String, String>) {
-    m["mer"] = "qua"
     m["mercoledì"] = "quarta-feira"
     m["meteo ombrello a piedi"] = "tempo guarda-chuva a pé"
     m["metrebus tessera scadenza mensile annuale"] = "metrebus cartão validade mensal anual"
@@ -7299,10 +7294,10 @@ private fun portoghese9(m: HashMap<String, String>) {
     m["{0} minuto"] = "{0} minuto"
     m["{0} minuto fa"] = "há {0} minuto"
     m["{0} monopattini"] = "{0} patinetes"
+    m["{0} monopattino"] = "{0} patinete"
 }
 
 private fun portoghese10(m: HashMap<String, String>) {
-    m["{0} monopattino"] = "{0} patinete"
     m["{0} nell'altra (in grigio)"] = "{0} no outro (em cinza)"
     m["{0} nell'altra (in grigio)§molti"] = "{0} no outro (em cinza)"
     m["{0} ora di sosta"] = "{0} hora de pausa"

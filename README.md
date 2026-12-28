@@ -29,6 +29,14 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **pagella della linea**: ora per ora, nei feriali, di sabato e nei festivi, quante corse sono in orario e quante hanno posti a sedere, con un voto e il momento migliore. I conti li fa ogni ora `strumenti/affidabilita.py` dal tempo reale di Roma Mobilità (ultime 5 settimane);
 - **a che ora, lo scegli tu**: ogni notifica che ha un momento preciso si regola nelle Impostazioni. L'ora di buongiorno, scioperi, avvisi per domani, domenica ecologica, abbonamento e promemoria; quanto prima per appuntamenti, volo, biglietto, ultimo mezzo per casa e «Svegliami alla fermata» (anche 10 o 15 minuti); «Avvisami» anche a 10 minuti. Android fa il controllo all'ora scelta; l'iPhone, che non sveglia le app a un'ora precisa, prepara la notifica prima e la rifà quando può;
 - **ZTL e blocchi del traffico**: quali ZTL sono attive adesso e quando ripartono, sulla mappa coi confini ufficiali, se ci sei dentro, le domeniche ecologiche (con un avviso il giorno prima, all'ora che scegli, se lo accendi) e, in «Auto più metro», se l'arrivo è in una ZTL. Gli orari si leggono ogni volta dalla pagina di Roma Mobilità, perché nelle feste cambiano; se non si legge valgono quelli abituali, e l'app lo dice. Fa fede il pannello al varco;
+- **guida a voce** (di partenza solo con le cuffie; si spegne nelle Impostazioni e nel viaggio): durante «Guidami» e «Avvisami» Palina dice quando uscire, cosa prendere, «Scendi alla prossima» e il cambio, abbassando la musica mentre parla;
+- **«Inquadra la palina»**: la fotocamera legge il numero di cinque cifre (o il QR) e apre i tempi; se il numero è di una fermata lontana chiede prima. Le immagini restano sul telefono (ML Kit su Android, VisionKit sull'iPhone);
+- **«Fin dove arrivo»**: la mappa delle zone che si raggiungono in 15, 30 e 45 minuti da te o da un punto qualsiasi, e le stazioni in ogni fascia, calcolate sul telefono con l'orario programmato;
+- **taxi**: i posteggi più vicini (OpenStreetMap, confrontati con l'elenco di Roma Capitale) e il numero unico 060609;
+- **arrivo dal vivo** (spento finché non lo accendi): durante un viaggio guidato, un link con cui chi ti aspetta vede dove sei finché non arrivi. Passa dal ponte su Cloudflare, cifrato sul telefono: la chiave sta solo nel link. Serve il ponte acceso (vedi sotto); finché non c'è l'app lo dice;
+- **pulsanti rapidi**: «Portami a casa» e «Fermata più vicina» tra le impostazioni rapide di Android e nel Centro di Controllo (da iOS 18);
+- **avvisi ricevuti**: le notifiche delle ultime due settimane, per rileggerle; solo sul dispositivo;
+- **primo avvio** in tre passi (casa e lavoro, notifiche, posizione), **«Cosa c'è di nuovo»** dopo ogni aggiornamento, con «Provala», e **Impostazioni** divise per argomento, con la ricerca;
 - **acqua e bagni**: nasoni, fontanelle, case dell'acqua e bagni pubblici più vicini a te o a una fermata, con distanza, accessibilità e se si paga; stanno dentro l'app, funziona senza rete (© OpenStreetMap contributors, ODbL);
 - **mappa dal vivo** (dalla Home; si spegne nelle Impostazioni): tutti i bus e i tram col GPS che si muovono intorno a te, con il filtro per linea; i dati si leggono ogni 15 secondi e solo mentre la si guarda;
 - **abbonamento Metrebus** (Impostazioni): tipo e ultimo giorno. Finché vale, niente biglietti nei tragitti; una notifica tre giorni prima e una l'ultimo giorno;
@@ -192,7 +200,7 @@ nomi e linee fissate restano nel browser. Il browser legge da solo le fonti che 
 (Transitous, che comprende il tempo reale di Roma, BusOne e Bird); per le altre (tempo reale e
 avvisi di Roma Mobilità, Cooltra, ASTRAL) e per i promemoria c'è il **ponte** (`ponte/worker.js`,
 un Cloudflare Worker): legge solo quelle fonti, solo per il sito, e manda le notifiche dei
-promemoria. Si pubblica da solo (`.github/workflows/ponte.yml`) quando nel repository ci sono i
+promemoria; tiene anche, cifrato, il link di «Arrivo dal vivo» delle app (`ponte/arrivo.js`). Si pubblica da solo (`.github/workflows/ponte.yml`) quando nel repository ci sono i
 segreti `CLOUDFLARE_API_TOKEN` (modello «Edit Cloudflare Workers») e `CLOUDFLARE_ACCOUNT_ID`;
 senza, il sito funziona come prima. Il sito si compila e si prova in Chromium a ogni modifica e si
 pubblica da `main` (`.github/workflows/web.yml`); ogni martedì e venerdì si ripubblica con l'orario nuovo.

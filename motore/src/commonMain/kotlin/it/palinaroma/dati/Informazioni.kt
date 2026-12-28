@@ -78,7 +78,7 @@ object TestiImpostazioni {
                 tx("Fonti"),
                 tx(
                     "Orario e tempo reale: open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT). " +
-                        "Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni e bagni © OpenStreetMap contributors (ODbL). " +
+                        "Tragitti e orari programmati alle fermate: Transitous. Mappe, nasoni, bagni e taxi © OpenStreetMap contributors (ODbL). " +
                         "Bus e treni Cotral: open data di Cotral. Ritardi dei treni Cotral: ASTRAL. " +
                         "GPS dei bus Cotral: BusOne (https://busone.app) e Cotral, uso personale non commerciale. " +
                         "Stazioni e treni Trenitalia: BusOne (https://busone.app) e Trenitalia, uso personale non commerciale. " +

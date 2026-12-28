@@ -20,9 +20,9 @@
 
 <section id="it" lang="it">
 <h1>Privacy</h1>
-<p class="lingue">Palina Roma · app per Android, Wear OS, iPhone, Apple Watch e sito web · aggiornata il 26 dicembre 2026</p>
+<p class="lingue">Palina Roma · app per Android, Wear OS, iPhone, Apple Watch e sito web · aggiornata il 28 dicembre 2026</p>
 
-<p>Palina Roma non ha account, pubblicità né strumenti di statistica, e non vende né cede dati. Lo sviluppatore non riceve nessun dato personale: quello che usi resta sul tuo dispositivo, salvo quanto serve per chiedere i tempi alle fonti qui sotto.</p>
+<p>Palina Roma non ha account, pubblicità né strumenti di statistica, e non vende né cede dati. Lo sviluppatore non riceve nessun dato personale: quello che usi resta sul tuo dispositivo, salvo quanto serve per chiedere i tempi alle fonti qui sotto e quello che scegli tu di condividere.</p>
 
 <h2>Cosa resta sul dispositivo</h2>
 <ul>
@@ -38,12 +38,16 @@
   <li><b>Il volo</b>, se lo salvi: l'aeroporto, l'ora e da dove parti. Per dirti quando uscire il tragitto si chiede a Transitous circa ogni ora, anche ad app chiusa, con i due punti: la partenza (o l'ultima posizione, se parti da «La mia posizione») e l'aeroporto. Dopo il decollo si cancella; su Android è fuori dal backup.</li>
   <li><b>«Dove ci vediamo»</b>: i due punti di partenza. Il calcolo è tutto sul dispositivo.</li>
   <li><b>Il buongiorno</b> (si spegne nelle Impostazioni o dalla notifica): l'ora, i giorni e quale tragitto salvato. Per prepararlo quel tragitto si chiede a Transitous, anche ad app chiusa, come per i tragitti salvati; gli avvisi, la pioggia e le domeniche ecologiche si scaricano uguali per tutti.</li>
-  <li><b>ZTL, nasoni e bagni</b>: i confini e i punti sono dentro l'app. Se sei in una ZTL, o qual è il nasone più vicino, si calcola sul dispositivo: la posizione non parte. «Portami lì» apre l'app di mappe che hai, con il punto scelto.</li>
+  <li><b>La guida a voce</b>: le frasi le legge la voce del tuo telefono. Palina guarda solo se ci sono le cuffie, non ascolta e non registra niente.</li>
+  <li><b>«Inquadra la palina»</b>: la fotocamera si accende solo in quella schermata e il numero lo legge il telefono (su Android con il riconoscimento dei testi di Google Play Services, che lavora sul dispositivo). Le immagini non si salvano e non si mandano. A Google possono arrivare dati tecnici su come funziona il riconoscimento (modello del telefono, un codice dell'installazione, tempi, errori), mai le immagini o il testo letto.</li>
+  <li><b>«Fin dove arrivo»</b>: il calcolo è tutto sul dispositivo, con l'orario programmato.</li>
+  <li><b>Gli avvisi ricevuti</b>: le notifiche di Palina delle ultime due settimane, per rileggerle. Restano sul dispositivo e non si sincronizzano; su Android sono fuori dal backup, su iPhone entrano nel backup del telefono. Si cancellano con un tocco.</li>
+  <li><b>ZTL, nasoni, bagni e taxi</b>: i confini e i punti sono dentro l'app. Se sei in una ZTL, o qual è il nasone o il posteggio più vicino, si calcola sul dispositivo: la posizione non parte. «Portami lì» apre l'app di mappe che hai, con il punto scelto; «Chiama un taxi» apre il telefono con il numero, e chiami tu.</li>
   <li>Tra telefono e orologio (Wear OS, Apple Watch) passano le preferite e i dati per mostrarle, e i passi del viaggio in corso, con la sincronizzazione del sistema (Google per Wear OS, Apple per Apple Watch).</li>
 </ul>
 
 <h2>Backup e sincronizzazione</h2>
-<p>Le app tengono sul dispositivo una copia dei tuoi dati (preferite, nomi delle fermate, linee fissate, tragitti salvati, luoghi recenti, promemoria) e una copia di sicurezza al giorno per 7 giorni. Non c'è nessun server di Palina: i dati si spostano solo dove scegli tu.</p>
+<p>Le app tengono sul dispositivo una copia dei tuoi dati (preferite, nomi delle fermate, linee fissate, tragitti salvati, luoghi recenti, promemoria) e una copia di sicurezza al giorno per 7 giorni. Per questo non c'è nessun server di Palina: i dati si spostano solo dove scegli tu.</p>
 <ul>
   <li><b>Backup del telefono</b> (Android, iCloud): i dati entrano nel backup del sistema come gli altri dati dell'app.</li>
   <li><b>Esporta in un file</b>: un file che condividi tu (Quick Share, AirDrop, un messaggio) e reimporti su un altro dispositivo.</li>
@@ -57,6 +61,9 @@
 
 <h2>Posizione</h2>
 <p>Se la permetti, la posizione serve a mostrarti le fermate vicine e la distanza dalle preferite: questo calcolo avviene sul dispositivo. Quando cerchi un tragitto partendo da «La mia posizione» le coordinate vengono mandate a Transitous per calcolare il percorso; lo stesso per «Auto più metro», che chiede anche i tempi in auto fino ai parcheggi di scambio; per i tragitti salvati succede da solo, con i loro luoghi o con l'ultima posizione: per tenere aggiornate le partenze e, se la loro metro si ferma e hai acceso gli avvisi, per cercare il «piano B» anche ad app chiusa. Quando cerchi un indirizzo gli arrivano il testo cercato e la zona in cui ti trovi, arrotondata a circa un chilometro. Per i monopattini e le bici vicini si scarica l'elenco di quelli di tutta la città: agli operatori la tua posizione non arriva. Solo l'ultima posizione resta sul dispositivo, per i widget e l'orologio (vedi sopra).</p>
+
+<h2>Arrivo dal vivo</h2>
+<p>È spento finché non lo accendi nelle Impostazioni, e parte solo quando tocchi «Manda dove sono» durante un viaggio guidato. Da quel momento, e finché non arrivi o tocchi «Smetti di condividere», la tua posizione, il mezzo e l'ora di arrivo vanno al «ponte» di Palina (un servizio su Cloudflare), <b>cifrati sul telefono</b>: la chiave sta solo nel link che mandi, nella parte che i browser non trasmettono, quindi né il ponte né lo sviluppatore possono leggerli. Li vede chi ha il link: mandalo solo a chi vuoi. Resta solo l'ultima posizione, non il percorso; venti minuti dopo la fine, o comunque dopo sei ore, si cancella tutto. La pagina del link carica la mappa da OpenStreetMap e il programma per disegnarla da jsDelivr, che ricevono l'indirizzo IP di chi la apre.</p>
 
 <h2>Calendario</h2>
 <p>Palina legge il calendario solo se accendi «Quando uscire per gli appuntamenti» e dai il permesso. Guarda gli appuntamenti delle prossime 18 ore che hanno un indirizzo. Il titolo e le note restano sul dispositivo: a Transitous vanno solo l'indirizzo, per trovarlo sulla mappa, e i due punti del tragitto: il luogo dell'appuntamento e l'ultima posizione che Palina conosce. Succede anche ad app chiusa, circa ogni ora, per dirti in tempo quando uscire. Puoi spegnerlo quando vuoi.</p>
@@ -89,9 +96,9 @@
 
 <section id="en" lang="en">
 <h1>Privacy</h1>
-<p class="lingue">Palina Roma · apps for Android, Wear OS, iPhone, Apple Watch and the website · updated 26 December 2026</p>
+<p class="lingue">Palina Roma · apps for Android, Wear OS, iPhone, Apple Watch and the website · updated 28 December 2026</p>
 
-<p>Palina Roma has no accounts, ads or analytics, and does not sell or share data. The developer receives no personal data: what you use stays on your device, except what is needed to ask the sources below for arrival times.</p>
+<p>Palina Roma has no accounts, ads or analytics, and does not sell or share data. The developer receives no personal data: what you use stays on your device, except what is needed to ask the sources below for arrival times and what you choose to share.</p>
 
 <h2>What stays on your device</h2>
 <ul>
@@ -107,12 +114,16 @@
   <li><b>Your flight</b>, if you save it: the airport, the time and where you start from. To tell you when to leave, the journey is requested from Transitous about once an hour, even with the app closed, with its two points: the start (or your last location, if you start from “My location”) and the airport. It is deleted after take-off; on Android it is left out of the backup.</li>
   <li><b>“Where to meet”</b>: the two starting points. Everything is worked out on the device.</li>
   <li><b>The good-morning note</b> (you can turn it off in Settings or from the notification): the time, the days and which saved journey. To prepare it, that journey is requested from Transitous, even with the app closed, as for saved journeys; alerts, rain and car-free Sundays are downloaded the same for everyone.</li>
-  <li><b>ZTL, fountains and toilets</b>: the boundaries and the points are inside the app. Whether you are in a ZTL, or which fountain is nearest, is worked out on the device: your location is not sent. “Take me there” opens your maps app with the chosen point.</li>
+  <li><b>Voice guidance</b>: the sentences are read by your phone's own voice. Palina only checks whether headphones are connected; it does not listen or record anything.</li>
+  <li><b>“Scan the stop”</b>: the camera is on only on that screen and the number is read by the phone (on Android with the text recognition of Google Play services, which works on the device). Pictures are neither saved nor sent. Google may receive technical data on how the recognition works (phone model, an installation code, timings, errors), never the pictures or the text it reads.</li>
+  <li><b>“How far I can get”</b>: everything is worked out on the device, with the scheduled timetable.</li>
+  <li><b>Alerts received</b>: Palina's notifications of the last two weeks, to read again. They stay on the device and are not synced; on Android they are left out of the backup, on iPhone they are part of the phone backup. You can delete them with one tap.</li>
+  <li><b>ZTL, fountains, toilets and taxi ranks</b>: the boundaries and the points are inside the app. Whether you are in a ZTL, or which fountain or rank is nearest, is worked out on the device: your location is not sent. “Take me there” opens your maps app with the chosen point; “Call a taxi” opens the phone with the number, and you place the call.</li>
   <li>Between phone and watch (Wear OS, Apple Watch) your favourites, the data to show them and the steps of the trip in progress are exchanged through the system's own sync (Google for Wear OS, Apple for Apple Watch).</li>
 </ul>
 
 <h2>Backup and sync</h2>
-<p>The apps keep a copy of your data on the device (favourites, stop names, pinned lines, saved journeys, recent places, reminders) and one safety copy per day for 7 days. There is no Palina server: your data only goes where you choose.</p>
+<p>The apps keep a copy of your data on the device (favourites, stop names, pinned lines, saved journeys, recent places, reminders) and one safety copy per day for 7 days. No Palina server is involved: your data only goes where you choose.</p>
 <ul>
   <li><b>Phone backup</b> (Android, iCloud): your data is part of the system backup like any other app data.</li>
   <li><b>Export to a file</b>: a file you share yourself (Quick Share, AirDrop, a message) and import on another device.</li>
@@ -126,6 +137,9 @@
 
 <h2>Location</h2>
 <p>If you allow it, your location is used to show nearby stops and the distance to your favourites, computed on the device. When you plan a journey from “My location” the coordinates are sent to Transitous to calculate the route; the same goes for “Car plus metro”, which also asks for driving times to the park and ride sites; for saved journeys this happens by itself, with their places or your last location: to keep departures up to date and, if their metro stops and alerts are on, to look for “plan B” even with the app closed. When you search for an address it receives the search text and the area you are in, rounded to about one kilometre. For scooters and bikes nearby the list of those in the whole city is downloaded: the operators do not receive your location. Only your last location stays on the device, for widgets and the watch (see above).</p>
+
+<h2>Live arrival</h2>
+<p>It is off until you turn it on in Settings, and it starts only when you tap “Send where I am” during a guided trip. From then on, until you arrive or tap “Stop sharing”, your location, the vehicle and the arrival time go to the Palina “bridge” (a service on Cloudflare), <b>encrypted on your phone</b>: the key is only in the link you send, in the part browsers do not transmit, so neither the bridge nor the developer can read them. Whoever has the link can see them: send it only to people you trust. Only the last position is kept, not the route; twenty minutes after the end, or after six hours in any case, everything is deleted. The page behind the link loads its map from OpenStreetMap and the code that draws it from jsDelivr, which receive the IP address of whoever opens it.</p>
 
 <h2>Calendar</h2>
 <p>Palina reads your calendar only if you turn on “When to leave for appointments” and give permission. It looks at appointments in the next 18 hours that have an address. The title and notes stay on the device: only the address, to find it on the map, and the two points of the journey go to Transitous: the place of the appointment and the last location Palina knows. This also happens with the app closed, about once an hour, so it can tell you in time when to leave. You can turn it off at any time.</p>

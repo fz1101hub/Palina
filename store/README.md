@@ -45,6 +45,23 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   alto. App Store: `UIBackgroundModes: audio` serve solo a far suonare questa
   sveglia durante un viaggio avviato dalla persona (prima di iOS 26; da iOS 26 è
   una sveglia di AlarmKit, con il suo permesso).
+- **«Inquadra la palina»** (`CAMERA`, `NSCameraUsageDescription`): la fotocamera
+  si chiede aprendo quella schermata, legge il numero sul dispositivo e non salva
+  immagini. Su Android usa ML Kit (Google Play Services), che manda a Google dati
+  tecnici: nella «Sicurezza dei dati» di Play vanno dichiarati *Informazioni e
+  prestazioni dell'app → Diagnostica* e *ID dispositivo o altri ID* (raccolti,
+  non condivisi, per il funzionamento), come indica la
+  [pagina di ML Kit](https://developers.google.com/ml-kit/android-data-disclosure).
+- **«Arrivo dal vivo»** (spento finché non lo si accende): durante un viaggio
+  guidato la posizione precisa va al ponte su Cloudflare, cifrata sul telefono con
+  una chiave che sta solo nel link. Il ponte non può leggerla e la cancella 20
+  minuti dopo la fine (al massimo dopo 6 ore). Per Play: posizione precisa,
+  condivisa per azione dell'utente, cifrata in transito, facoltativa. Il servizio in primo
+  piano di tipo `location` (`FOREGROUND_SERVICE_LOCATION`) serve solo a questo e
+  va dichiarato nella console, con un breve video: parte da un tocco della
+  persona, con la notifica visibile, e finisce all'arrivo.
+- **Guida a voce**: la sintesi vocale del sistema; niente microfono. **«Fin dove
+  arrivo»**, **avvisi ricevuti** e **posteggi dei taxi**: tutto sul dispositivo.
 - **Buongiorno, ZTL, nasoni e bagni, pagella**: niente di raccolto; il tragitto
   del buongiorno si chiede a Transitous come gli altri tragitti salvati.
 - **Attività nell'app** («Di solito a quest'ora»): solo sul dispositivo, non

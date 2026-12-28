@@ -12,7 +12,7 @@ object TestiNovita {
     val TITOLO: String get() = tx("Cosa c'è di nuovo")
     val PROVA: String get() = tx("Provala")
     val AVANTI: String get() = tx("Ho capito")
-    val DOVE: String get() = tx("La ritrovi nelle Impostazioni, in fondo.")
+    val DOVE: String get() = tx("La ritrovi nelle Impostazioni, in «{0}».", SezioniImpostazioni.titolo(SezioniImpostazioni.DATI))
     val PRIMA: String get() = tx("E dalle versioni di prima")
 }
 
@@ -24,7 +24,7 @@ fun novita(): List<Novita> {
         Novita(39, "🗺", tx("Fin dove arrivo"), tx("La mappa di dove arrivi in 15, 30 e 45 minuti con i mezzi, da te o da un punto qualsiasi."), "raggio"),
         Novita(39, "📷", tx("Inquadra la palina"), tx("Punta la fotocamera sul numero della fermata: i tempi si aprono da soli."), "inquadra"),
         Novita(39, "🚕", tx("Taxi"), tx("Il posteggio più vicino, su una mappa, e il numero unico da chiamare."), "acqua:taxi"),
-        Novita(39, "📍", tx("Arrivo dal vivo"), tx("Un link per far vedere a chi ti aspetta dove sei, finché non arrivi. Parte solo se lo accendi tu."), "impostazioni:viaggio:arrivo"),
+        // "Arrivo dal vivo" si annuncia quando il server che gli serve e' acceso (ponte.json nella release)
         Novita(39, "🔔", tx("Avvisi ricevuti"), tx("Hai chiuso una notifica senza leggerla? Le ultime due settimane sono qui."), "storico"),
         Novita(39, "⚡️", TestiPulsanti.TITOLO, TestiPulsanti.breve(iphone), "impostazioni:aspetto:pulsanti"),
         Novita(39, "🔎", tx("Impostazioni in ordine"), tx("Divise per argomento, con la ricerca: scrivi «sciopero» o «casa» e ci arrivi."), "impostazioni"),
