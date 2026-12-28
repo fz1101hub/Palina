@@ -159,7 +159,12 @@ struct ViaggioWatch: View {
                 if let v = archivio.viaggio {
                     let adesso = Int64(ora.date.timeIntervalSince1970 * 1000)
                     if v.daSvegliare {
-                        Button(TestiSveglia.shared.FERMA) { archivio.azioneViaggio("sveglio") }.tint(ColoriWatch.oro).accessibilityIdentifier("sono-sveglio")
+                        Button { archivio.azioneViaggio("sveglio") } label: {
+                            Text(TestiSveglia.shared.FERMA).font(.headline).foregroundStyle(Color.black).frame(maxWidth: .infinity)
+                        }
+                        // in un elenco il colore del pulsante e' lo sfondo della riga
+                        .listRowBackground(RoundedRectangle(cornerRadius: 16).fill(ColoriWatch.oro))
+                        .accessibilityIdentifier("sono-sveglio")
                     }
                     VStack(spacing: 3) {
                         Text(v.passo).font(.headline).foregroundStyle(ColoriWatch.oro).multilineTextAlignment(.center)

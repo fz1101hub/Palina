@@ -438,6 +438,7 @@ struct Principale: View {
             // "Portami a casa": il percorso piu' facile da qui, poi "Comincia"
             if let casa = servizi.ultimoMezzo.casa {
                 SceltaSemplice.condivisa.meta = casa
+                SceltaSemplice.condivisa.volta += 1
                 navigazione.percorso = [.percorsoSemplice]
             } else {
                 navigazione.percorso = [.sezione("notifiche", "ultimo-mezzo"), .luogo(campo: "casa", testo: "")]

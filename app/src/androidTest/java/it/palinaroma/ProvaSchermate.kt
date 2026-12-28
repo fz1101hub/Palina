@@ -1320,7 +1320,7 @@ class ProvaSchermate {
             assertEquals(2, telefono.findObjects(By.res("avviso-ricevuto")).size)
             // toccandone uno si va dove portava la notifica
             premi(By.text("Metro A: servizio interrotto"), 5_000, "l'avviso della metro")
-            aspetta(By.textContains("Metro B"), 15_000, "lo stato della metro")
+            aspetta(By.res("stato-MEB"), 15_000, "lo stato della metro")
         } finally {
             strumenti.runOnMainSync { Archivio.svuotaStorico() }
         }
@@ -1437,7 +1437,8 @@ class ProvaSchermate {
                 SceltaPrimoAvvio.ricomincia()
             }
         }
-        tornaA(By.res("cerca"), "la Home")
+        // si e' gia' in Home: Indietro chiuderebbe l'app
+        aspetta(By.res("cerca"), 10_000, "la Home")
     }
 
     @Test

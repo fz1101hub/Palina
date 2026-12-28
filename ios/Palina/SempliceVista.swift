@@ -11,6 +11,8 @@ final class SceltaSemplice: ObservableObject {
     /** Dalla scelta del luogo, da aprire appena si torna in Home. */
     @Published var scelta: Luogo?
     @Published var meta: Luogo?
+    /** Cresce a ogni "Portami a casa" chiesto da fuori: il percorso si ricalcola da dove si e' adesso, anche se era gia' aperto. */
+    @Published var volta = 0
 }
 
 private struct Grande: View {
@@ -189,7 +191,7 @@ struct PercorsoSempliceVista: View {
         .navigationTitle(meta?.nome ?? testi.TITOLO)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("percorso-semplice")
-        .task(id: "\(archivio.versione)#\(giro)#\(posizione.negata)") { await calcola() }
+        .task(id: "\(archivio.versione)#\(giro)#\(posizione.negata)#\(scelta.volta)#\(meta?.nome ?? "")") { await calcola() }
     }
 
     private func calcola() async {
