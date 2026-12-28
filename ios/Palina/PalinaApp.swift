@@ -536,6 +536,7 @@ enum Prova {
         case "novita": return [.novita(Int32(parti[1]) ?? 0)]
         case "inizio": return [.primoAvvio]
         case "taxi": return [.taxi]
+        case "viaggio": return [.viaggio]
         case "backup": return [.impostazioni, .backup]
         case "palina": return [.cercaPalina]
         case "stato": return [.stato]

@@ -421,6 +421,8 @@ jobs:
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-51b-viaggio-isola.png
           xcrun simctl terminate "$dispositivo" com.apple.Preferences || true
           xcrun simctl terminate "$dispositivo" it.palinaroma
+          # il viaggio riprende: in fondo ci sono l'arrivo dal vivo, la sveglia e la voce
+          prova_schermata ios-51c-viaggio-fondo 18 -apri viaggio:1 -provaGuida YES -provaInfondo YES
           prova_schermata ios-52-viaggio-home 20
           prova_schermata ios-53-mappa-dal-vivo 30 -apri mappa:1
           prova_schermata ios-54-incontro 25 -apri incontro:1 -provaIncontro YES
@@ -448,7 +450,6 @@ jobs:
           prova_schermata ios-76-taxi 25 -apri taxi:1
           prova_schermata ios-77-novita 10 -apri novita:1
           for passo in 1 2 3; do prova_schermata "ios-78-primo-avvio-$passo" 9 -apri inizio:1 -provaPasso $passo; done
-          prova_schermata ios-79-viaggio-fondo 45 -apri "tragitto:$cipro" -apriPrimoTragitto YES -provaGuida YES -provaInfondo YES
           # 24. Il viaggio a schermo spento: con la posizione permessa Palina resta sveglia dietro un'altra
           # app; con l'interruttore spento iOS la ferma. giri.txt dice quando ha girato il suo ciclo
           xcrun simctl privacy "$dispositivo" grant location it.palinaroma || true
@@ -472,7 +473,7 @@ jobs:
             xcrun simctl boot "$tavoletta" && xcrun simctl bootstatus "$tavoletta" -b
             xcrun simctl install "$tavoletta" ios/build/dd/Build/Products/Debug-iphonesimulator/Palina.app
             xcrun simctl privacy "$tavoletta" grant location it.palinaroma || true
-            # appena installata, senza argomenti: i tre passi del primo avvio; la volta dopo le novita'
+            # appena installata, senza argomenti: i tre passi del primo avvio; chiusa a meta', la volta dopo ancora quelli
             xcrun simctl launch "$tavoletta" it.palinaroma
             sleep 20
             xcrun simctl io "$tavoletta" screenshot /tmp/esito/schermate/ipad-00-primo-avvio.png

@@ -14,17 +14,27 @@ enum AllApertura {
     /** La build delle ultime novita' viste (0: mai). */
     static var viste: Int32 { Int32(UserDefaults.standard.integer(forKey: chiave)) }
 
-    static func segnaViste() { UserDefaults.standard.set(Int(codice), forKey: chiave) }
+    static func segnaViste() {
+        UserDefaults.standard.set(Int(codice), forKey: chiave)
+        UserDefaults.standard.removeObject(forKey: inCorso)
+    }
+
+    /** I tre passi cominciati e non finiti: chiudendo Palina a meta' tornano la volta dopo, invece delle novita'. */
+    private static let inCorso = "primo_avvio_in_corso"
 
     /**
      * Palina e' gia' stata aperta con una versione di prima: ha lasciato qualcosa di suo. Si guarda
      * prima che l'app cominci a scrivere (iOS non dice se e' stata installata o aggiornata).
      */
-    static let conDati: Bool = ["posizione_widget", "preferiti", "tragitti_salvati", "dati_widget", "orario_controllato", "orario_scaricato", "luoghi_recenti", "avvisi_scelte"]
+    static let conDati: Bool = !UserDefaults.standard.bool(forKey: inCorso) && ["posizione_widget", "preferiti", "tragitti_salvati", "dati_widget", "orario_controllato", "orario_scaricato", "luoghi_recenti", "avvisi_scelte"]
         .contains { UserDefaults.standard.object(forKey: $0) != nil }
 
     /** Il primo avvio non e' ancora finito: la posizione si chiede solo al suo passo. */
-    static var primaVolta = !inProva && cosa() == .primoAvvio
+    static var primaVolta: Bool = {
+        let si = !inProva && cosa() == .primoAvvio
+        if si { UserDefaults.standard.set(true, forKey: inCorso) }
+        return si
+    }()
 
     /** Nelle prove sul simulatore si apre subito la schermata da guardare. */
     static var inProva: Bool { Prova.attive || Prova.posizione != nil }
