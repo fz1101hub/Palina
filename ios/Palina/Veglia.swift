@@ -32,6 +32,11 @@ final class Veglia: NSObject, ObservableObject, CLLocationManagerDelegate {
         gestore.showsBackgroundLocationIndicator = true
     }
 
+    /** Mentre si condivide "Arrivo dal vivo" serve sapere bene dove si e'; altrimenti basta poco. */
+    func precisa(_ si: Bool) {
+        gestore.desiredAccuracy = si ? kCLLocationAccuracyNearestTenMeters : kCLLocationAccuracyHundredMeters
+    }
+
     private var permessa: Bool { gestore.authorizationStatus == .authorizedWhenInUse || gestore.authorizationStatus == .authorizedAlways }
 
     func imposta(accesa si: Bool) {

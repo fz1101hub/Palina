@@ -95,6 +95,8 @@ object Avvisatore {
     fun avviaViaggio(context: Context, json: String): StatoSegui? {
         val m = motore(context) ?: return null
         val s = m.avviaViaggio(json) ?: return null
+        // il link mandato per il viaggio di prima non deve mostrare questo
+        if (_stato.value?.viaggio != null) ArrivoVivo.viaggioFinito(context, _stato.value)
         pubblica(context, s)
         avviaServizio(context)
         return s

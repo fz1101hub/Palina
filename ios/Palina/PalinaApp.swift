@@ -21,6 +21,10 @@ struct PalinaApp: App {
     @AppStorage("lingua") private var lingua = ""
 
     init() {
+        // si guarda prima che qualcuno scriva: e' la prima volta che si apre Palina?
+        _ = AllApertura.primaVolta
+        // i pulsanti del Centro di Controllo
+        Task { @MainActor in Comandi.apri = { Richieste.condivise.apri = $0 } }
         // la lingua dei testi del motore: quella del telefono o quella scelta in Palina
         LinguaApp.imposta()
         // la rete del motore; il contatto e' l'indirizzo del progetto, mai una email
@@ -257,6 +261,15 @@ enum Destinazione: Hashable {
     /** Un tragitto dell'elenco (-1 = tutto a piedi). */
     case dettaglioTragitto(Int)
     case impostazioni
+    /** Una sezione delle impostazioni, e la voce da mostrare ("": dall'inizio). */
+    case sezione(String, String)
+    /** Gli avvisi ricevuti, la fotocamera sulla palina, fin dove si arriva. */
+    case storico
+    case inquadra
+    case raggio
+    /** Le novita' dopo la build indicata (0: tutte), e i tre passi del primo avvio. */
+    case novita(Int32)
+    case primoAvvio
     /** Backup e sincronizzazione (dalle impostazioni). */
     case backup
     /** Dove scendi (da "Avvisami"). */
@@ -276,6 +289,7 @@ enum Destinazione: Hashable {
     case auto
     /** Nasoni e bagni (da te, o da una fermata), le ZTL. */
     case acqua(PostoAcqua?)
+    case taxi
     case ztl
 }
 
@@ -290,7 +304,7 @@ struct RichiestaLinea: Hashable {
 /** Le schermate aperte sopra la Home (per aprirne una da codice, come nelle prove). */
 @MainActor
 final class Navigazione: ObservableObject {
-    @Published var percorso: [Destinazione] = Prova.daAprire
+    @Published var percorso: [Destinazione] = AllApertura.primaVolta ? [.primoAvvio] : Prova.daAprire
 }
 
 /** La navigazione: la Home e, sopra, fermate, linee e treni aperti. */
@@ -318,6 +332,12 @@ struct Principale: View {
                     case .luogo(let campo, let testo): SceltaLuogoVista(campo: campo, testo: testo)
                     case .dettaglioTragitto(let indice): DettaglioTragittoVista(indice: indice)
                     case .impostazioni: ImpostazioniVista()
+                    case .sezione(let quale, let voce): SezioneImpostazioniVista(sezione: quale, ancora: voce)
+                    case .storico: StoricoVista()
+                    case .inquadra: InquadraVista()
+                    case .raggio: FinDoveVista()
+                    case .novita(let vista): NovitaVista(vista: vista)
+                    case .primoAvvio: PrimoAvvioVista()
                     case .backup: BackupVista()
                     case .scendi: ScendiVista()
                     case .cercaPalina: CercaPalinaVista()
@@ -330,6 +350,7 @@ struct Principale: View {
                     case .volo: VoloVista()
                     case .auto: AutoMetroVista()
                     case .acqua(let da): AcquaVista(da: da)
+                    case .taxi: AcquaVista(da: nil, inizio: "taxi")
                     case .ztl: ZtlVista()
                     }
                 }
@@ -355,6 +376,26 @@ struct Principale: View {
         // .task(id: richieste.apri) togliendola si cancellava da solo alla prima attesa)
         .onAppear { prendiRichiesta() }
         .onChange(of: richieste.apri) { prendiRichiesta() }
+        // usciti dal primo avvio, in qualunque modo: da qui la posizione si chiede come sempre
+        .onChange(of: navigazione.percorso) { _, percorso in
+            guard AllApertura.primaVolta, !percorso.contains(.primoAvvio) else { return }
+            AllApertura.primaVolta = false
+            posizione.avvia()
+        }
+        .task { await novita() }
+    }
+
+    /** Dopo un aggiornamento, una volta sola: cosa c'e' di nuovo. */
+    private func novita() async {
+        guard !AllApertura.inProva, !AllApertura.primaVolta else { return }
+        guard AllApertura.cosa() == .novita else {
+            if AllApertura.cosa() == .niente { AllApertura.segnaViste() }
+            return
+        }
+        // da una notifica o da un widget si va dove si e' chiesto; la prossima apertura le mostra
+        try? await Task.sleep(nanoseconds: 700_000_000)
+        guard !Task.isCancelled, navigazione.percorso.isEmpty, richieste.apri == nil else { return }
+        navigazione.percorso = [.novita(AllApertura.viste)]
     }
 
     private func prendiRichiesta() {
@@ -362,6 +403,11 @@ struct Principale: View {
         richieste.apri = nil
         Task { await esegui(cosa) }
     }
+
+    private static let schermate: [String: Destinazione] = [
+        "ztl": .ztl, "acqua": .acqua(nil), "acqua:taxi": .taxi, "mappa": .mappa, "incontro": .incontro, "mese": .mese,
+        "storico": .storico, "inquadra": .inquadra, "raggio": .raggio, "novita": .novita(0), "backup": .backup,
+    ]
 
     /** Aspetta (al massimo 15 secondi) che [pronto] sia vero: ad app appena aperta orario e motori arrivano dopo. */
     private func aspetta(_ pronto: () -> Bool) async {
@@ -378,9 +424,24 @@ struct Principale: View {
             navigazione.percorso = [.tragitti]
         } else if cosa == "stato" {
             navigazione.percorso = [.stato]
-        } else if cosa == "ztl" {
-            // dalla notifica del blocco del traffico
-            navigazione.percorso = [.ztl]
+        } else if let schermata = Self.schermate[cosa] {
+            // dalla notifica del blocco del traffico, da una novita', da un pulsante rapido
+            navigazione.percorso = [schermata]
+        } else if cosa == "volo" {
+            SceltaVolo.condivisa.apri()
+            navigazione.percorso = [.volo]
+        } else if cosa == "impostazioni" || cosa.hasPrefix("impostazioni:") {
+            // "impostazioni", "impostazioni:viaggio", "impostazioni:viaggio:voce"
+            let parti = cosa.split(separator: ":").map(String.init)
+            navigazione.percorso = parti.count < 2 ? [.impostazioni] : [.impostazioni, .sezione(parti[1], parti.count > 2 ? parti[2] : "")]
+        } else if cosa == "casa" {
+            // "Portami a casa": il percorso piu' facile da qui, poi "Comincia"
+            if let casa = servizi.ultimoMezzo.casa {
+                SceltaSemplice.condivisa.meta = casa
+                navigazione.percorso = [.percorsoSemplice]
+            } else {
+                navigazione.percorso = [.sezione("notifiche", "ultimo-mezzo"), .luogo(campo: "casa", testo: "")]
+            }
         } else if cosa == "viaggio" {
             // dalla notifica o dalla Live Activity del viaggio guidato
             navigazione.percorso = [.viaggio]
@@ -464,7 +525,16 @@ enum Prova {
         case "fermata": return [.fermata(parti[1])]
         case "tragitto": return [.tragitti]
         case "luogo": return [.tragitti, .luogo(campo: "a", testo: parti[1])]
-        case "impostazioni": return [.impostazioni]
+        case "impostazioni":
+            // "impostazioni:1", "impostazioni:viaggio", "impostazioni:viaggio:voce"
+            let resto = parti[1].split(separator: ":").map(String.init)
+            return resto.first == "1" || resto.isEmpty ? [.impostazioni] : [.impostazioni, .sezione(resto[0], resto.count > 1 ? resto[1] : "")]
+        case "storico": return [.storico]
+        case "inquadra": return [.inquadra]
+        case "raggio": return [.raggio]
+        case "novita": return [.novita(Int32(parti[1]) ?? 0)]
+        case "inizio": return [.primoAvvio]
+        case "taxi": return [.taxi]
         case "backup": return [.impostazioni, .backup]
         case "palina": return [.cercaPalina]
         case "stato": return [.stato]
@@ -533,6 +603,15 @@ enum Prova {
 
     /** `-provaBuongiorno YES`: nelle impostazioni, il buongiorno. */
     static var buongiorno: Bool { UserDefaults.standard.bool(forKey: "provaBuongiorno") }
+
+    /** `-provaStorico YES`: due avvisi ricevuti di esempio. */
+    static var storico: Bool { UserDefaults.standard.bool(forKey: "provaStorico") }
+
+    /** `-provaPasso 2`: il passo del primo avvio (con `-apri inizio:1`), con la casa gia' scelta. */
+    static var passo: Int32? { UserDefaults.standard.object(forKey: "provaPasso") == nil ? nil : Int32(UserDefaults.standard.integer(forKey: "provaPasso")) }
+
+    /** `-provaCerca sciop`: la ricerca nelle impostazioni, gia' scritta. */
+    static var cerca: String? { UserDefaults.standard.string(forKey: "provaCerca") }
 
     /** `-provaPagella YES`: una pagella finta, gia' aperta. */
     static var pagella: Bool { UserDefaults.standard.bool(forKey: "provaPagella") }

@@ -56,35 +56,17 @@ struct ViaggioVista: View {
     @EnvironmentObject private var navigazione: Navigazione
     @ObservedObject private var servizi = Servizi.condivisi
     @ObservedObject private var veglia = Veglia.condivisa
+    @ObservedObject private var arrivo = ArrivoVivo.condiviso
     @State private var visto = false
 
     var body: some View {
         let scheda = seguito.stato?.viaggio
-        List {
-            if let s = seguito.stato, let scheda {
-                Section { SchedaSeguito(stato: s, conPassi: false) }
-                if let nota = scheda.nota {
-                    Section { Text(nota).font(.subheadline.weight(.medium)).accessibilityIdentifier("nota-viaggio") }
-                        .listRowBackground(Tavolozza.oro.opacity(0.18))
-                }
-                Section {
-                    ForEach(Array(scheda.passi.enumerated()), id: \.offset) { i, p in
-                        RigaPasso(passo: p, aperto: i == Int(scheda.adesso))
-                            .listRowBackground(p.stato == "adesso" ? Tavolozza.oro.opacity(0.16) : nil)
-                    }
-                } footer: {
-                    VStack(alignment: .leading, spacing: 8) {
-                        // senza la posizione, a schermo spento i tempi restano quelli di adesso
-                        if posizione.negata, veglia.accesa { Text(TestiVeglia.shared.SERVE).foregroundStyle(Tavolozza.accento) }
-                        Attribuzione()
-                    }
-                }
-                Section { SceltaSvegliamiVista(breve: true) }
-            } else {
-                Text(TestiViaggio.shared.NESSUNO).foregroundStyle(.secondary)
-            }
-        }
-        .listStyle(.insetGrouped)
+        ScrollViewReader { vista in elenco(scheda).task(id: scheda == nil) {
+            // prove sul simulatore: la voce e l'arrivo dal vivo, in fondo
+            guard Prova.infondo, scheda != nil else { return }
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            vista.scrollTo("voce-guida", anchor: .bottom)
+        } }
         .navigationTitle(scheda?.titolo ?? TestiViaggio.shared.TITOLO)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.visible, for: .navigationBar)
@@ -114,6 +96,36 @@ struct ViaggioVista: View {
             try? await Task.sleep(nanoseconds: visto ? 300_000_000 : 12_000_000_000)
             if !Task.isCancelled, navigazione.percorso.last == .viaggio { navigazione.percorso.removeLast() }
         }
+    }
+
+    private func elenco(_ scheda: SchedaViaggio?) -> some View {
+        List {
+            if let s = seguito.stato, let scheda {
+                Section { SchedaSeguito(stato: s, conPassi: false) }
+                if let nota = scheda.nota {
+                    Section { Text(nota).font(.subheadline.weight(.medium)).accessibilityIdentifier("nota-viaggio") }
+                        .listRowBackground(Tavolozza.oro.opacity(0.18))
+                }
+                Section {
+                    ForEach(Array(scheda.passi.enumerated()), id: \.offset) { i, p in
+                        RigaPasso(passo: p, aperto: i == Int(scheda.adesso))
+                            .listRowBackground(p.stato == "adesso" ? Tavolozza.oro.opacity(0.16) : nil)
+                    }
+                } footer: {
+                    VStack(alignment: .leading, spacing: 8) {
+                        // senza la posizione, a schermo spento i tempi restano quelli di adesso
+                        if posizione.negata, veglia.accesa { Text(TestiVeglia.shared.SERVE).foregroundStyle(Tavolozza.accento) }
+                        Attribuzione()
+                    }
+                }
+                if arrivo.acceso { Section { PannelloArrivoVivo(stato: s) } }
+                Section { SceltaSvegliamiVista(breve: true) }
+                Section { SceltaVoceGuida(breve: true) }.id("voce-guida")
+            } else {
+                Text(TestiViaggio.shared.NESSUNO).foregroundStyle(.secondary)
+            }
+        }
+        .listStyle(.insetGrouped)
     }
 }
 

@@ -50,6 +50,7 @@ final class Seguito: NSObject, ObservableObject {
         DelegatoNotifiche.prepara()
         Veglia.condivisa.nuova = { [weak self] p in
             guard p.horizontalAccuracy >= 0, abs(p.timestamp.timeIntervalSinceNow) < 60 else { return }
+            ArrivoVivo.condiviso.posizione(p)
             self?.doveSono(lat: p.coordinate.latitude, lon: p.coordinate.longitude, precisione: p.horizontalAccuracy)
         }
         // "Svegliami alla fermata" acceso, spento o spostato: vale subito, anche a viaggio cominciato
@@ -82,6 +83,8 @@ final class Seguito: NSObject, ObservableObject {
             stato = ripreso
             Task { await mostra(ripreso) }
         } else if stato == nil {
+            // il viaggio e' finito mentre Palina era chiusa: si chiude anche la condivisione
+            ArrivoVivo.condiviso.giro(nil, ultimo: nil)
             Task { await chiudi() }
         }
         pronto = true
@@ -142,6 +145,8 @@ final class Seguito: NSObject, ObservableObject {
             messaggio = tx("Questo tragitto non è più disponibile: torna indietro e cercalo di nuovo.")
             return false
         }
+        // il link mandato per il viaggio di prima non deve mostrare questo
+        ArrivoVivo.condiviso.giro(nil, ultimo: stato)
         await chiudi()
         stato = nuovo
         await mostra(nuovo)
@@ -159,6 +164,8 @@ final class Seguito: NSObject, ObservableObject {
 
     func smetti() {
         motore?.smetti()
+        VoceGuida.condivisa.zitta()
+        ArrivoVivo.condiviso.giro(nil, ultimo: stato)
         stato = nil
         Task { await chiudi() }
     }
@@ -264,13 +271,18 @@ final class Seguito: NSObject, ObservableObject {
                     avvisi = motore.avvisiDaMostrare()
                     for avviso in avvisi { avvisaOra(avviso) }
                     if let sveglia = motore.svegliaAdesso(), Sveglia.condivisa.suona(sveglia) { avvisi.append(sveglia) }
+                    // la voce, come un navigatore: le frasi si chiedono sempre, si dicono solo se si vuole
+                    if let frase = motore.fraseGuida() { VoceGuida.condivisa.diSeServe(frase) }
                 }
                 if let aggiornato = nuovo != nil ? (motore.stato() ?? nuovo) : nil {
                     stato = aggiornato
+                    // chi ha il link vede dove si e'; se si segue altro smette
+                    ArrivoVivo.condiviso.giro(aggiornato, ultimo: aggiornato)
                     await mostra(aggiornato)
                     PonteWatch.condiviso.viaggio(aggiornato, avvisi: avvisi)
                 } else {
                     // passato da un minuto, arrivati, o si segue da due ore: finito
+                    ArrivoVivo.condiviso.giro(nil, ultimo: stato)
                     stato = nil
                     await chiudi()
                 }

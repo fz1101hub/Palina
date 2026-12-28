@@ -20,7 +20,7 @@ data class ZonaRaggio(val fuori: List<Punto>, val buchi: List<List<Punto>>)
 /** Dove si arriva entro [minuti]. */
 data class FasciaRaggio(
     val minuti: Int,
-    val zone: List<ZonaRaggio>,
+    val parti: List<ZonaRaggio>,
     /** "42 km²". */
     val area: String,
     /** "Entro 30 minuti: 42 km², 512 fermate". */

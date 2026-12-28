@@ -69,6 +69,7 @@ struct PulsantiHome: View {
                     .accessibilityAddTraits(.isButton)
                     .accessibilityLabel([TestiStatoMetro.shared.TITOLO, servizi.statoMetro?.riassunto].compactMap { $0 }.joined(separator: ". "))
                     .accessibilityIdentifier("stato-metro")
+                pulsante(TestiInquadra.shared.TITOLO, "inquadra") { navigazione.percorso.append(.inquadra) }
                 if servizi.mappaDalVivo { pulsante(TestiMezziVicini.shared.BREVE, "mappa") { navigazione.percorso.append(.mappa) } }
                 if servizi.biglietto?.valido(adessoMs: adessoMs()) != true, servizi.abbonamento?.valido(ms: adessoMs()) != true {
                     Menu {
@@ -83,6 +84,7 @@ struct PulsantiHome: View {
                     }
                     .accessibilityIdentifier("timbra")
                 }
+                pulsante(TestiRaggio.shared.TITOLO, "raggio") { navigazione.percorso.append(.raggio) }
                 pulsante(TestiIncontro.shared.TITOLO, "incontro") { navigazione.percorso.append(.incontro) }
                 pulsante(TestiPunti.shared.TITOLO, "acqua") { navigazione.percorso.append(.acqua(nil)) }
                 pulsante("ZTL", "ztl") { navigazione.percorso.append(.ztl) }

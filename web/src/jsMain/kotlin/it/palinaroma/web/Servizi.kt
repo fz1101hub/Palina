@@ -1,6 +1,7 @@
 package it.palinaroma.web
 
 import it.palinaroma.dati.MotoreZtl
+import it.palinaroma.dati.NUMERO_TAXI
 import it.palinaroma.dati.OraPagella
 import it.palinaroma.dati.Pagella
 import it.palinaroma.dati.PagellaLinea
@@ -44,7 +45,7 @@ fun mostraAcqua() {
     var mappa: Mappa? = null
     var scelto: VocePunto? = null
 
-    fun colore() = if (cosa == "bagni") "#6A1B9A" else "#1976D2"
+    fun colore() = when (cosa) { PuntiUtili.BAGNI -> "#6A1B9A"; PuntiUtili.TAXI -> "#2B2323"; else -> "#1976D2" }
 
     fun riga(v: VocePunto) = el("a", "voce") {
         setAttribute("href", "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&to=${v.lat}%2C${v.lon}")
@@ -55,9 +56,14 @@ fun mostraAcqua() {
         dentro("span", "sotto", listOf(v.distanza, v.note).filter { it.isNotEmpty() }.joinToString(" · "))
     }
 
+    fun chiamaTaxi() = listOf(
+        el("p", "rientro") { dentro("a", "pulsante", TestiPunti.CHIAMA) { setAttribute("href", "tel:$NUMERO_TAXI") } },
+        el("p", "messaggio rientro", TestiPunti.CHIAMA_NOTA),
+    )
+
     fun disegna() {
         scelte.sostituisci(
-            *listOf("acqua" to TestiPunti.ACQUA, "bagni" to TestiPunti.BAGNI).map { (c, t) ->
+            *listOf(PuntiUtili.ACQUA to TestiPunti.ACQUA, PuntiUtili.BAGNI to TestiPunti.BAGNI, PuntiUtili.TAXI to TestiPunti.TAXI).map { (c, t) ->
                 el("button", "scelta" + if (c == cosa) " attiva" else "", t) {
                     setAttribute("type", "button")
                     setAttribute("aria-pressed", (c == cosa).toString())
@@ -86,15 +92,16 @@ fun mostraAcqua() {
                 },
             )
         }
-        val vicini = if (lat != null && lon != null) PuntiUtili.vicini(cosa, lat, lon) else null
+        val vicini = if (lat != null && lon != null) PuntiUtili.vicini(cosa, lat, lon, raggio = PuntiUtili.raggio(cosa)) else null
         elenco.sostituisci(
             *(
-                listOfNotNull(scelto?.let { riga(it).apply { classList.add("scelto") } }) +
+                (if (cosa == PuntiUtili.TAXI) chiamaTaxi() else emptyList()) +
+                    listOfNotNull(scelto?.let { riga(it).apply { classList.add("scelto") } }) +
                     when {
                         vicini == null -> listOf(el("p", "messaggio rientro", TestiPunti.SENZA_POSIZIONE))
-                        vicini.isEmpty() -> listOf(el("p", "messaggio rientro", TestiPunti.NESSUNO))
+                        vicini.isEmpty() -> listOf(el("p", "messaggio rientro", TestiPunti.nessuno(cosa)))
                         else -> vicini.filter { it.lat != scelto?.lat || it.lon != scelto?.lon }.map { riga(it) }
-                    } + el("p", "messaggio rientro", TestiPunti.FONTE)
+                    } + el("p", "messaggio rientro", TestiPunti.fonte(cosa))
                 ).toTypedArray(),
         )
     }

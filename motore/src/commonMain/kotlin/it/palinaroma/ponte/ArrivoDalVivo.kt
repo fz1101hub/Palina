@@ -56,6 +56,8 @@ object TestiArrivo {
     val NON_PRONTO: String get() = tx("Non è ancora attivo: il server di Palina che serve per il link non è stato acceso.")
     val SENZA_RETE: String get() = tx("Non riesco a preparare il link: controlla la connessione e riprova.")
     val SERVE_POSIZIONE: String get() = tx("Per far vedere dove sei permetti la posizione.")
+    /** Sull'iPhone a schermo spento si aggiorna solo se Palina resta sveglia. */
+    val SCHERMO_SPENTO: String get() = tx("Per aggiornarsi anche a schermo spento serve «{0}».", TestiVeglia.TITOLO)
 }
 
 /** Il viaggio di [s] e' arrivato in fondo ("Sei arrivato"). */

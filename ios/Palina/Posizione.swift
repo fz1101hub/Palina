@@ -8,6 +8,8 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published private(set) var lat: Double?
     @Published private(set) var lon: Double?
     @Published private(set) var negata = false
+    /** Il permesso c'e'. */
+    @Published private(set) var permessa = false
     /** Quando il telefono l'ha rilevata. */
     private(set) var rilevata: Date?
     /** In metri. */
@@ -28,17 +30,20 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
             self.lon = lon
             rilevata = Date()
             precisione = 10
+            permessa = true
             return
         }
+        permessa = gestore.authorizationStatus == .authorizedWhenInUse || gestore.authorizationStatus == .authorizedAlways
         gestore.delegate = self
         gestore.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
         gestore.distanceFilter = 25
     }
 
-    func avvia() {
+    /** [chiesta]: l'ha toccata chi usa l'app. Nel primo avvio la domanda di iOS arriva solo cosi', al suo passo. */
+    func avvia(chiesta: Bool = false) {
         guard Prova.posizione == nil else { return }
         switch gestore.authorizationStatus {
-        case .notDetermined: gestore.requestWhenInUseAuthorization()
+        case .notDetermined: if chiesta || !AllApertura.primaVolta { gestore.requestWhenInUseAuthorization() }
         case .denied, .restricted: negata = true
         default: gestore.startUpdatingLocation()
         }
@@ -76,6 +81,7 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
         let stato = manager.authorizationStatus
         Task { @MainActor in
             self.negata = stato == .denied || stato == .restricted
+            self.permessa = stato == .authorizedWhenInUse || stato == .authorizedAlways
             if stato == .authorizedWhenInUse || stato == .authorizedAlways { self.gestore.startUpdatingLocation() }
         }
     }
@@ -88,6 +94,7 @@ final class Posizione: NSObject, ObservableObject, CLLocationManagerDelegate {
             self.lat = ultima.coordinate.latitude
             self.lon = ultima.coordinate.longitude
             Servizi.condivisi.posizioneNuova(ultima)
+            ArrivoVivo.condiviso.posizione(ultima)
         }
     }
 

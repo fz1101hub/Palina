@@ -90,8 +90,10 @@ final class Promemorie: ObservableObject {
         // nel frattempo e' cambiato l'elenco (o e' partita un'altra programmazione): vale quella
         guard mia == generazione else { return }
         let vecchie = await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefisso) }
+        let consentite = await centro.consentite()
         guard mia == generazione else { return }
-        centro.removePendingNotificationRequests(withIdentifiers: vecchie)
+        centro.togliInAttesa(vecchie)
+        var messe: [UNNotificationRequest] = []
         for n in notifiche {
             let contenuto = UNMutableNotificationContent()
             contenuto.title = n.titolo
@@ -108,7 +110,9 @@ final class Promemorie: ObservableObject {
                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)
             )
             centro.add(richiesta, withCompletionHandler: nil)
+            messe.append(richiesta)
         }
+        if consentite { Storico.condiviso.segna(messe) }
     }
 
     /** Il pulsante "Avvisami" sulla notifica del promemoria (apre Palina). */
@@ -298,10 +302,7 @@ enum AvvisiLinee {
                 identifier: p.notifica.id, content: contenuto(p.notifica, suona: true),
                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)
             )
-            do {
-                try await UNUserNotificationCenter.current().add(richiesta)
-                messi.append(p)
-            } catch {}
+            if await UNUserNotificationCenter.current().metti(richiesta) { messi.append(p) }
         }
         memoria.set(CodificaProgrammati.shared.scrivi(elenco: messi), forKey: "avvisi_programmati")
         memoria.set(Double(adesso), forKey: "avvisi_programmati_ms")
@@ -316,7 +317,7 @@ enum AvvisiLinee {
         guard !elenco.isEmpty else { return [] }
         let ora = Int64(Date().timeIntervalSince1970 * 1000)
         let arrivati = elenco.filter { $0.alleMs <= ora }
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: elenco.filter { $0.alleMs > ora }.map { $0.notifica.id })
+        UNUserNotificationCenter.current().togliInAttesa(elenco.filter { $0.alleMs > ora }.map { $0.notifica.id })
         memoria.set(CodificaProgrammati.shared.scrivi(elenco: arrivati), forKey: "avvisi_programmati")
         memoria.removeObject(forKey: "avvisi_programmati_per")
         return arrivati
@@ -347,6 +348,7 @@ enum AvvisiLinee {
     private static func mostra(_ n: NotificaAvviso, suona: Bool) async {
         // con lo stesso codice "servizio ripreso" prende il posto di "servizio interrotto"
         let richiesta = UNNotificationRequest(identifier: n.id, content: contenuto(n, suona: suona), trigger: nil)
-        try? await UNUserNotificationCenter.current().add(richiesta)
+        // il piano B arriva poco dopo, nella stessa notifica: nello storico e' una sola
+        await UNUserNotificationCenter.current().metti(richiesta, aggiorna: !suona)
     }
 }

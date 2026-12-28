@@ -1341,7 +1341,7 @@ class ProvaSchermate {
         schermata("97-stazioni-raggiunte")
         val esito = SceltaRaggio.esito!!
         assertEquals(3, esito.fasce.size)
-        assertTrue("le zone crescono", esito.fasce.zipWithNext().all { (a, b) -> a.zone.isNotEmpty() && a.area != b.area })
+        assertTrue("le zone crescono", esito.fasce.zipWithNext().all { (a, b) -> a.parti.isNotEmpty() && a.area != b.area })
         premi(By.res("meta-raggio"), 10_000, "una stazione")
         aspetta(By.res("campo-a"), 15_000, "il tragitto")
         tornaA(By.res("cerca"), "la Home")

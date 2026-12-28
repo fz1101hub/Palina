@@ -16,6 +16,10 @@ struct PalinaWidgets: WidgetBundle {
         WidgetPiuVicina()
         WidgetEsciTra()
         WidgetStatoMetro()
+        if #available(iOS 18.0, *) {
+            ControlloCasa()
+            ControlloVicina()
+        }
     }
 }
 

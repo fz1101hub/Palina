@@ -763,7 +763,8 @@ struct SceltaLuogoVista: View {
             }
             if testo.trimmingCharacters(in: .whitespaces).count < 3 {
                 // la casa e una sosta sono posti fermi: "la mia posizione" non vale
-                let fermo = ["casa", "sosta", "incontro-suo", "semplice"].contains(campo)
+                let fermo = ["casa", "sosta", "incontro-suo", "semplice", "inizio-casa", "inizio-lavoro"].contains(campo)
+                let perCasa = campo == "casa" || campo == "inizio-casa"
                 if !fermo {
                     Section {
                         riga(Luogo.companion.posizione(), icona: "location.fill", dettaglio: tx("Dal telefono: va a Transitous solo per calcolare il tragitto"))
@@ -771,7 +772,7 @@ struct SceltaLuogoVista: View {
                 }
                 let recenti = tragitti.recenti.filter { !fermo || $0.haCoordinate }
                 let preferite = tragitti.motore?.preferite(ids: preferiti.fermate) ?? []
-                if campo == "casa" {
+                if perCasa {
                     Section {
                         Button {
                             Task {
@@ -779,6 +780,7 @@ struct SceltaLuogoVista: View {
                                 guard !cercoCasa else { return }
                                 cercoCasa = true
                                 senzaPosizione = false
+                                posizione.avvia(chiesta: true)
                                 let qui = await posizione.adesso()
                                 cercoCasa = false
                                 if let qui { scegli(UltimoMezzoKt.casaQui(lat: qui.lat, lon: qui.lon)) } else { senzaPosizione = true }
@@ -803,10 +805,10 @@ struct SceltaLuogoVista: View {
                         Section { ForEach(Array(proposte.enumerated()), id: \.offset) { _, l in riga(l) } }
                     }
                 }
-                if campo != "casa", !recenti.isEmpty {
+                if !perCasa, !recenti.isEmpty {
                     Section(tx("Recenti")) { ForEach(Array(recenti.enumerated()), id: \.offset) { _, l in riga(l) } }
                 }
-                if campo != "casa", !preferite.isEmpty {
+                if !perCasa, !preferite.isEmpty {
                     Section(tx("Fermate preferite")) {
                         ForEach(Array(preferite.enumerated()), id: \.offset) { _, l in riga(l, icona: "heart.fill") }
                     }
@@ -833,7 +835,9 @@ struct SceltaLuogoVista: View {
     private var titolo: String {
         switch campo {
         case "da": return tx("Da dove parti?")
-        case "casa": return TestiUltimoMezzo.shared.DOVE
+        case "casa", "inizio-casa": return TestiUltimoMezzo.shared.DOVE
+        case "inizio-lavoro": return TestiPrimoAvvio.shared.LAVORO
+        case "raggio": return TestiRaggio.shared.DA
         case "sosta": return TestiSosta.shared.AGGIUNGI
         case "volo", "incontro-mio": return tx("Da dove parti?")
         case "incontro-suo": return TestiIncontro.shared.ALTRO
@@ -844,6 +848,9 @@ struct SceltaLuogoVista: View {
     private func scegli(_ luogo: Luogo) {
         switch campo {
         case "casa": Servizi.condivisi.impostaUltimoMezzo(Servizi.condivisi.ultimoMezzo.conCasa(luogo: luogo))
+        case "inizio-casa": SceltaPrimoAvvio.condivisa.casa = luogo
+        case "inizio-lavoro": tragitti.ricorda(luogo); SceltaPrimoAvvio.condivisa.lavoro = luogo
+        case "raggio": tragitti.ricorda(luogo); SceltaRaggio.condivisa.parti(luogo)
         case "sosta": tragitti.impostaSosta(luogo, minuti: nil)
         case "volo": tragitti.ricorda(luogo); SceltaVolo.condivisa.parti(luogo)
         case "incontro-mio": tragitti.ricorda(luogo); SceltaIncontro.condivisa.scegliMio(luogo)

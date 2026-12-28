@@ -27,7 +27,7 @@ class FinDoveEInquadraTest {
         return si
     }
 
-    private fun dentro(p: Punto, f: FasciaRaggio) = f.zone.any { z -> dentro(p, z.fuori) && z.buchi.none { dentro(p, it) } }
+    private fun dentro(p: Punto, f: FasciaRaggio) = f.parti.any { z -> dentro(p, z.fuori) && z.buchi.none { dentro(p, it) } }
 
     @Test
     fun leZoneSonoQuelleDoveSiArrivaInTempo() {

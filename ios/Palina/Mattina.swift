@@ -89,7 +89,7 @@ final class Mattina: ObservableObject {
         let mattine = motore.prossimi(s: scelta, adessoMs: adesso, quante: 2).map { Int64(truncating: $0) }
         let vive = Set(mattine.map { Self.prefisso + String($0) })
         let vecchie = await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefisso) && !vive.contains($0) }
-        centro.removePendingNotificationRequests(withIdentifiers: vecchie)
+        centro.togliInAttesa(vecchie)
         preparate = preparate.filter { vive.contains(Self.prefisso + $0.key) }
         for alle in mattine {
             let mancano = alle - adesso
@@ -100,14 +100,14 @@ final class Mattina: ObservableObject {
             guard let n = pronta else {
                 // tolto l'ultimo tragitto: quella di prima parlerebbe ancora di lui
                 if DatiWidgetIphone.condiviso.salvatiPerOrologio().elenco.isEmpty {
-                    centro.removePendingNotificationRequests(withIdentifiers: [Self.prefisso + String(alle)])
+                    centro.togliInAttesa([Self.prefisso + String(alle)])
                 }
                 continue
             }
             let tra = Double(alle - adesso) / 1000
             guard tra > 1 else { continue }
             let c = Self.contenuto(n)
-            try? await centro.add(UNNotificationRequest(identifier: Self.prefisso + String(alle), content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)))
+            await centro.metti(UNNotificationRequest(identifier: Self.prefisso + String(alle), content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)))
             preparate[String(alle)] = Double(adesso)
         }
         memoria.set(preparate, forKey: "buongiorno_preparate")
@@ -134,13 +134,13 @@ final class Mattina: ObservableObject {
         // giorno -> quando arriva, o e' arrivato, il suo avviso
         var dati = (memoria.dictionary(forKey: "blocco_avvisi") as? [String: Double] ?? [:]).filter { Int64($0.value) > adesso - 4 * 86_400_000 }
         guard avvisoBlocco else {
-            centro.removePendingNotificationRequests(withIdentifiers: prima)
+            centro.togliInAttesa(prima)
             memoria.set(dati.filter { Int64($0.value) <= adesso }, forKey: "blocco_avvisi")
             return
         }
         guard let avvisi = try? await MotoreZtl().avvisi(adessoMs: adesso, minuti: Servizi.condivisi.orari.blocco) else { return }
         let nuovi = Set(avvisi.map { Self.prefissoBlocco + $0.giorno })
-        centro.removePendingNotificationRequests(withIdentifiers: prima.filter { !nuovi.contains($0) })
+        centro.togliInAttesa(prima.filter { !nuovi.contains($0) })
         for a in avvisi {
             let tra = Double(a.alleMs - adesso) / 1000
             if tra <= 1, let quando = dati[a.giorno], Int64(quando) <= adesso { continue }
@@ -151,7 +151,7 @@ final class Mattina: ObservableObject {
             c.userInfo = ["apri": "ztl"]
             // con lo stesso nome prende il posto di quella di prima, con gli orari nuovi
             let trigger = tra > 1 ? UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false) : nil
-            try? await centro.add(UNNotificationRequest(identifier: Self.prefissoBlocco + a.giorno, content: c, trigger: trigger))
+            await centro.metti(UNNotificationRequest(identifier: Self.prefissoBlocco + a.giorno, content: c, trigger: trigger))
             dati[a.giorno] = Double(max(a.alleMs, adesso))
         }
         memoria.set(dati, forKey: "blocco_avvisi")

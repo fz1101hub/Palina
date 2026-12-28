@@ -149,7 +149,7 @@ fun FinDoveSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriTrag
                         // la piu' larga sotto
                         esito.fasce.asReversed().flatMap { f ->
                             val colore = COLORI_FASCE.getValue(f.minuti)
-                            f.zone.map { z ->
+                            f.parti.map { z ->
                                 Polygon(mappa).apply {
                                     points = z.fuori.map { GeoPoint(it.lat, it.lon) }
                                     holes = z.buchi.map { b -> b.map { GeoPoint(it.lat, it.lon) } }

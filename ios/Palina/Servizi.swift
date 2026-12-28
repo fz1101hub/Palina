@@ -444,7 +444,7 @@ final class Servizi: ObservableObject {
         let inAttesa = await centro.pendingNotificationRequests().map(\.identifier).compactMap(Self.cosa).filter(mie)
         let arrivate = await centro.deliveredNotifications().map(\.request)
         guard mia == generazione else { return }
-        centro.removePendingNotificationRequests(withIdentifiers: inAttesa.map { Self.prefisso + $0 })
+        centro.togliInAttesa(inAttesa.map { Self.prefisso + $0 })
         var dette = memoria.dictionary(forKey: "servizi_dette") as? [String: String] ?? [:]
         // quelle in attesa non sono ancora scattate: togliendole non sono "gia' dette"
         for cosa in inAttesa { dette[cosa] = nil }
@@ -474,6 +474,7 @@ final class Servizi: ObservableObject {
                 trigger: tra > 1 ? UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false) : nil
             )
             centro.add(richiesta, withCompletionHandler: nil)
+            Storico.condiviso.segna([richiesta])
             dette[v.cosa] = "\(v.chiave)|\(max(v.alle, ora))"
         }
     }

@@ -285,7 +285,7 @@ jobs:
           # gli avvisi: gli interruttori (con il testo piccolo ci stanno tutti), la Metro A ferma in Home
           # (notizie finte) e la campanella nella schermata della linea
           xcrun simctl ui "$dispositivo" content_size extra-small || true
-          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "impostazioni:1" -provaAvvisi YES -lingua it
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "impostazioni:notifiche:avvisi" -provaAvvisi YES -lingua it
           sleep 8
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-19-avvisi-impostazioni.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
@@ -299,12 +299,12 @@ jobs:
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-21-avvisi-linea.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
           # 10b. "Aggiorna ora": l'orario pubblicato nella release (o "gia' il piu' recente")
-          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "impostazioni:1" -provaAggiorna YES
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "impostazioni:dati:orario" -provaAggiorna YES
           sleep 40
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-11b-aggiornamento.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
           # dopo l'aggiornamento l'app riparte con l'orario scaricato
-          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "impostazioni:1"
+          xcrun simctl launch "$dispositivo" it.palinaroma -posizione 41.8958,12.4826 -apri "impostazioni:dati:orario"
           sleep 10
           xcrun simctl io "$dispositivo" screenshot /tmp/esito/schermate/ios-11c-dopo-aggiornamento.png
           xcrun simctl terminate "$dispositivo" it.palinaroma
@@ -403,7 +403,7 @@ jobs:
           prova_schermata ios-41-stato-metro-ferma 12 -apri stato:1 -provaAvvisi YES
           prova_schermata ios-42-servizi-home 25 -provaServizi YES
           prova_schermata ios-43-mese 10 -apri mese:1 -provaServizi YES
-          prova_schermata ios-44-servizi-impostazioni 14 -apri impostazioni:1 -provaServizi YES
+          prova_schermata ios-44-servizi-impostazioni 14 -apri impostazioni:notifiche:ultimo-mezzo -provaServizi YES
           # 22. Transitous che non risponde: i tragitti calcolati nell'iPhone, e il primo; poi pioggia e sosta
           prova_schermata ios-45-senza-rete 14 -apri "tragitto:$cipro" -provaSenzaRete YES
           prova_schermata ios-46-senza-rete-dettaglio 18 -apri "tragitto:$cipro" -provaSenzaRete YES -apriPrimoTragitto YES
@@ -428,7 +428,7 @@ jobs:
           prova_schermata ios-56-auto 50 -apri "tragitto:$cipro" -posizione 41.8330,12.4680 -provaAuto YES
           prova_schermata ios-57-semplice 20 -provaSemplice YES
           prova_schermata ios-58-semplice-percorso 35 -provaSemplice YES -apri semplice:1
-          prova_schermata ios-59-impostazioni 14 -apri impostazioni:1 -provaAbbonamento YES
+          prova_schermata ios-59-impostazioni 14 -apri impostazioni:biglietti -provaAbbonamento YES
           prova_schermata ios-60-abbonamento-home 20 -provaAbbonamento YES
           prova_schermata ios-61-acqua 25 -apri acqua:1
           prova_schermata ios-62-bagni 25 -apri acqua:1 -provaBagni YES
@@ -436,7 +436,19 @@ jobs:
           prova_schermata ios-64-ztl-fondo 20 -apri ztl:1 -provaZtl 9 -provaInfondo YES
           prova_schermata ios-65-pagella 25 -apri linea:64 -provaPagella YES
           prova_schermata ios-66-sveglia 15 -provaSveglia YES
-          prova_schermata ios-67-buongiorno 14 -apri impostazioni:1 -provaBuongiorno YES
+          prova_schermata ios-67-buongiorno 14 -apri impostazioni:notifiche:buongiorno -provaBuongiorno YES
+          # 25. Le funzioni della 0.38: impostazioni a sezioni con la ricerca, avvisi ricevuti, fotocamera
+          # (che sul simulatore non c'e'), fin dove arrivo, taxi, novita', primo avvio
+          prova_schermata ios-70-impostazioni-viaggio 12 -apri impostazioni:viaggio
+          prova_schermata ios-71-impostazioni-cerca 10 -apri impostazioni:1 -provaCerca sciop
+          prova_schermata ios-72-impostazioni-aspetto 12 -apri impostazioni:aspetto:pulsanti
+          prova_schermata ios-73-storico 10 -apri storico:1 -provaStorico YES
+          prova_schermata ios-74-inquadra 12 -apri inquadra:1
+          prova_schermata ios-75-raggio 30 -apri raggio:1
+          prova_schermata ios-76-taxi 25 -apri taxi:1
+          prova_schermata ios-77-novita 10 -apri novita:1
+          for passo in 1 2 3; do prova_schermata "ios-78-primo-avvio-$passo" 9 -apri inizio:1 -provaPasso $passo; done
+          prova_schermata ios-79-viaggio-fondo 45 -apri "tragitto:$cipro" -apriPrimoTragitto YES -provaGuida YES -provaInfondo YES
           # 24. Il viaggio a schermo spento: con la posizione permessa Palina resta sveglia dietro un'altra
           # app; con l'interruttore spento iOS la ferma. giri.txt dice quando ha girato il suo ciclo
           xcrun simctl privacy "$dispositivo" grant location it.palinaroma || true
@@ -460,6 +472,15 @@ jobs:
             xcrun simctl boot "$tavoletta" && xcrun simctl bootstatus "$tavoletta" -b
             xcrun simctl install "$tavoletta" ios/build/dd/Build/Products/Debug-iphonesimulator/Palina.app
             xcrun simctl privacy "$tavoletta" grant location it.palinaroma || true
+            # appena installata, senza argomenti: i tre passi del primo avvio; la volta dopo le novita'
+            xcrun simctl launch "$tavoletta" it.palinaroma
+            sleep 20
+            xcrun simctl io "$tavoletta" screenshot /tmp/esito/schermate/ipad-00-primo-avvio.png
+            xcrun simctl terminate "$tavoletta" it.palinaroma
+            xcrun simctl launch "$tavoletta" it.palinaroma
+            sleep 12
+            xcrun simctl io "$tavoletta" screenshot /tmp/esito/schermate/ipad-00b-seconda-volta.png
+            xcrun simctl terminate "$tavoletta" it.palinaroma
             xcrun simctl launch "$tavoletta" it.palinaroma -posizione 41.8958,12.4826 -provaPreferiti "70078" -provaNomi "70078=Lavoro"
             sleep 16
             xcrun simctl io "$tavoletta" screenshot /tmp/esito/schermate/ipad-01-home.png
