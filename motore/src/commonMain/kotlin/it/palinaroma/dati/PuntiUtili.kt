@@ -4,13 +4,13 @@ import it.palinaroma.ponte.minutiAPiedi
 import kotlin.math.roundToInt
 
 /*
- * Nasoni, fontanelle, case dell'acqua e bagni pubblici: i piu' vicini a te o a una fermata.
+ * Nasoni, fontanelle, case dell'acqua, bagni pubblici e posteggi dei taxi: i piu' vicini a te o a una fermata.
  * I dati (OpenStreetMap, licenza ODbL) stanno dentro l'app: funziona anche senza rete.
  */
 
 /** [paga] e [sedia] (la sedia a rotelle): 0 non si sa; [paga] 1 gratis, 2 a pagamento; [sedia] 1 si', 2 in parte, 3 no. */
 data class PuntoUtile(
-    /** "nasone", "fontanella", "casa", "bagno". */
+    /** "nasone", "fontanella", "casa", "bagno", "taxi". */
     val tipo: String,
     val lat: Double,
     val lon: Double,
@@ -18,6 +18,8 @@ data class PuntoUtile(
     val sedia: Int = 0,
     /** Solo per i clienti (di un bar, di un museo). */
     val clienti: Boolean = false,
+    /** Il nome di un posteggio dei taxi ("Tritone"), se si sa. */
+    val nome: String = "",
 )
 
 /** Una riga dell'elenco. */
@@ -35,14 +37,22 @@ data class VocePunto(
 )
 
 object TestiPunti {
-    val TITOLO: String get() = tx("Acqua e bagni")
-    val SPIEGAZIONE: String get() = tx("Nasoni, fontanelle e bagni pubblici più vicini. Funziona anche senza rete.")
+    val TITOLO: String get() = tx("Acqua, bagni e taxi")
+    val SPIEGAZIONE: String get() = tx("Nasoni, fontanelle, bagni pubblici e posteggi dei taxi più vicini. Funziona anche senza rete.")
     val ACQUA: String get() = tx("Acqua")
     val BAGNI: String get() = tx("Bagni")
+    val TAXI: String get() = tx("Taxi")
+    /** Il pulsante che apre il telefono col numero unico di Roma Capitale. */
+    val CHIAMA: String get() = tx("Chiama un taxi: {0}", NUMERO_TAXI)
+    val CHIAMA_NOTA: String get() = tx("È il numero unico di Roma Capitale: di' chiaramente via e numero civico. Vale dentro Roma.")
+    val TAXI_VICINO: String get() = tx("Il taxi più vicino")
     val NAVIGA: String get() = tx("Portami lì")
     val NESSUNO: String get() = tx("Niente entro un chilometro e mezzo.")
-    val SENZA_POSIZIONE: String get() = tx("Per vedere i più vicini permetti la posizione, o apri «Acqua e bagni» da una fermata.")
-    val FONTE: String get() = tx("Posizioni di OpenStreetMap ({0}): un nasone può essere chiuso o spostato.", giornoScritto())
+    val SENZA_POSIZIONE: String get() = tx("Per vedere i più vicini permetti la posizione, o apri questa schermata da una fermata.")
+    fun fonte(cosa: String): String =
+        if (cosa == PuntiUtili.TAXI) tx("Posteggi segnati su OpenStreetMap ({0}): qualcuno manca, o può essere spostato. Non dicono se c'è un taxi.", giornoScritto())
+        else tx("Posizioni di OpenStreetMap ({0}): un nasone può essere chiuso o spostato.", giornoScritto())
+    fun nessuno(cosa: String): String = if (cosa == PuntiUtili.TAXI) tx("Nessun posteggio entro tre chilometri: chiama lo {0}.", NUMERO_TAXI) else NESSUNO
 
     private fun giornoScritto(): String {
         val (a, m, _) = PUNTI_DEL.split('-').map { it.toInt() }
@@ -50,7 +60,18 @@ object TestiPunti {
     }
 }
 
+/** Il numero unico dei taxi di Roma Capitale (turismoroma.it). */
+const val NUMERO_TAXI = "060609"
+
 object PuntiUtili {
+    const val ACQUA = "acqua"
+    const val BAGNI = "bagni"
+    const val TAXI = "taxi"
+
+    val taxi: List<PuntoUtile> by lazy {
+        val nomi = TAXI_NOMI.split('|')
+        decodificaPolilinea(TAXI_DOVE, 5).mapIndexed { i, p -> PuntoUtile("taxi", p.lat, p.lon, nome = nomi.getOrElse(i) { "" }) }
+    }
     val acqua: List<PuntoUtile> by lazy {
         decodificaPolilinea(ACQUA_DOVE, 5).mapIndexed { i, p ->
             PuntoUtile(when (ACQUA_TIPI[i]) { 'n' -> "nasone"; 'c' -> "casa"; else -> "fontanella" }, p.lat, p.lon, paga = 0)
@@ -63,10 +84,17 @@ object PuntiUtili {
         }
     }
 
-    private fun di(cosa: String): List<PuntoUtile> = if (cosa == "bagni") bagni else acqua
+    private fun di(cosa: String): List<PuntoUtile> = when (cosa) {
+        BAGNI -> bagni
+        TAXI -> taxi
+        else -> acqua
+    }
 
-    /** I piu' vicini a [lat], [lon] ([cosa]: "acqua" o "bagni"), al massimo [quanti] entro [raggio] metri. */
-    fun vicini(cosa: String, lat: Double, lon: Double, quanti: Int = 20, raggio: Double = 1500.0): List<VocePunto> {
+    /** Fin dove cercare: i posteggi dei taxi sono pochi. */
+    fun raggio(cosa: String): Double = if (cosa == TAXI) 3000.0 else 1500.0
+
+    /** I piu' vicini a [lat], [lon] ([cosa]: "acqua", "bagni" o "taxi"), al massimo [quanti] entro [raggio] metri. */
+    fun vicini(cosa: String, lat: Double, lon: Double, quanti: Int = 20, raggio: Double = raggio(cosa)): List<VocePunto> {
         if (lat.isNaN() || lon.isNaN()) return emptyList()
         return di(cosa).map { it to metriVicini(lat, lon, it.lat, it.lon) }.filter { it.second <= raggio }
             // un bagno solo per clienti vale meno di uno aperto a tutti poco piu' in la'
@@ -84,11 +112,12 @@ object PuntiUtili {
             .sortedBy { metriVicini(clat, clon, it.lat, it.lon) }.take(quanti)
     }
 
-    /** Per la schermata di una fermata: "Nasone a 40 m · bagno a 210 m", o null se non c'e' niente a meno di 300 metri. */
+    /** Per la schermata di una fermata: "Nasone a 40 m · Bagno pubblico a 210 m · Posteggio taxi a 90 m", o null se non c'e' niente a meno di 300 metri. */
     fun vicinoAllaFermata(lat: Double, lon: Double): String? {
         val a = vicini("acqua", lat, lon, 1, 300.0).firstOrNull()
         val b = vicini("bagni", lat, lon, 1, 300.0).firstOrNull()
-        return listOfNotNull(a, b).joinToString(" · ") { tx("{0} a {1}", it.titolo, testoMetri(it.metri.toDouble())) }.ifEmpty { null }
+        val t = vicini("taxi", lat, lon, 1, 300.0).firstOrNull()?.copy(titolo = titoloPunto("taxi"))
+        return listOfNotNull(a, b, t).joinToString(" · ") { tx("{0} a {1}", it.titolo, testoMetri(it.metri.toDouble())) }.ifEmpty { null }
     }
 }
 
@@ -96,11 +125,12 @@ fun titoloPunto(tipo: String): String = when (tipo) {
     "nasone" -> tx("Nasone")
     "casa" -> tx("Casa dell'acqua")
     "bagno" -> tx("Bagno pubblico")
+    "taxi" -> tx("Posteggio taxi")
     else -> tx("Fontanella")
 }
 
 private fun voceDelPunto(p: PuntoUtile, metri: Double): VocePunto {
-    val titolo = titoloPunto(p.tipo)
+    val titolo = titoloPunto(p.tipo) + if (p.nome.isEmpty()) "" else " · " + p.nome
     val distanza = tx("{0} · {1} min a piedi", testoMetri(metri), minutiAPiedi(metri))
     val note = listOfNotNull(
         tx("solo per i clienti").takeIf { p.clienti },

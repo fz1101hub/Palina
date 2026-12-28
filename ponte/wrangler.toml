@@ -10,6 +10,15 @@ workers_dev = true
 binding = "PROMEMORIA"
 id = "ID_DEL_KV"
 
+# l'arrivo dal vivo (arrivo.js): un oggetto per ogni condivisione, che si cancella da solo
+[[durable_objects.bindings]]
+name = "ARRIVI"
+class_name = "Arrivo"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Arrivo"]
+
 [triggers]
 crons = ["* * * * *"]
 

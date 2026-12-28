@@ -1,7 +1,8 @@
 // Prova il ponte (ponte/worker.js) senza Cloudflare: cifratura Web Push
 // decifrata con http_ece, firma VAPID, salvataggio e invio dei promemoria con
-// un KV finto. node prova_ponte.mjs (con worker.mjs nella stessa cartella)
-import mod, { _prove } from "./worker.mjs";
+// un KV finto, e l'arrivo dal vivo con un Durable Object finto.
+// node prova_ponte.mjs (con worker.js e arrivo.js nella stessa cartella, "type": "module")
+import mod, { _prove, Arrivo } from "./worker.js";
 import * as ece from "http_ece";
 import crypto from "node:crypto";
 import assert from "node:assert/strict";
@@ -65,6 +66,67 @@ for (const u of [
 // troppe richieste dallo stesso indirizzo
 const pieno = { ...env, LIMITE: { limit: async () => ({ success: false }) } };
 assert.equal((await mod.fetch(new Request("https://ponte.example/salute"), pieno, {})).status, 429);
+
+// --- l'arrivo dal vivo
+
+const oggetti = new Map();
+const sveglie = new Map();
+env.ARRIVI = {
+  idFromName: (n) => n,
+  get(n) {
+    if (!oggetti.has(n)) {
+      const m = new Map();
+      oggetti.set(n, new Arrivo({ storage: {
+        async get(k) { return structuredClone(m.get(k)); }, async put(k, v) { m.set(k, structuredClone(v)); },
+        async setAlarm(t) { sveglie.set(n, t); }, async deleteAll() { m.clear(); },
+      } }));
+    }
+    return { fetch: (u, i) => oggetti.get(n).fetch(new Request(u, i)) };
+  },
+};
+const P = "https://ponte.example";
+const chiama = (dove, init) => mod.fetch(new Request(P + dove, init), env, {});
+const nuovo = await chiama("/arrivo", { method: "POST", body: "{}" });
+assert.equal(nuovo.status, 200);
+const { id: idA, scrivi } = await nuovo.json();
+assert.match(idA, /^[A-Za-z0-9_-]{22}$/);
+assert.notEqual(idA, scrivi);
+// un sito qualunque non puo' cominciarne una
+assert.equal((await chiama("/arrivo", { method: "POST", body: "{}", headers: { Origin: "https://altro.example" } })).status, 403);
+// cifrato come fa l'app: 12 byte a caso, il cifrato, il sigillo
+const chiaveA = crypto.randomBytes(16);
+const cifraA = (o) => {
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-128-gcm", chiaveA, iv);
+  return b64(Buffer.concat([iv, c.update(JSON.stringify(o)), c.final(), c.getAuthTag()]));
+};
+const metti = (cosa, o, s = scrivi) => chiama("/arrivo/" + idA + cosa, { method: "POST", headers: { "X-Palina-Scrivi": s }, body: JSON.stringify({ dati: cifraA(o) }) });
+assert.equal((await metti("", { nome: "Casa" }, "sbagliato")).status, 403);
+assert.equal((await metti("", { nome: "Casa", arrivo: "15:02", lat: 41.9, lon: 12.5 })).status, 200);
+const letto = await (await chiama("/arrivo/" + idA + "/dati")).json();
+assert.equal(letto.fine, false);
+assert.ok(!JSON.stringify(letto).includes("Casa"), "il server non deve poter leggere");
+const bA = Buffer.from(letto.dati, "base64url");
+const kA = await crypto.webcrypto.subtle.importKey("raw", chiaveA, "AES-GCM", false, ["decrypt"]);
+assert.equal(JSON.parse(Buffer.from(await crypto.webcrypto.subtle.decrypt({ name: "AES-GCM", iv: bA.subarray(0, 12) }, kA, bA.subarray(12)))).arrivo, "15:02");
+assert.equal((await chiama("/arrivo/" + idA, { method: "POST", headers: { "X-Palina-Scrivi": scrivi }, body: JSON.stringify({ dati: "<script>" }) })).status, 400);
+assert.equal((await chiama("/arrivo/" + idA, { method: "POST", headers: { "X-Palina-Scrivi": scrivi }, body: "x".repeat(7000) })).status, 413);
+const pagina = await chiama("/arrivo/" + idA);
+assert.equal(pagina.status, 200);
+assert.match(pagina.headers.get("Content-Security-Policy"), /default-src 'none'/);
+assert.equal(pagina.headers.get("Referrer-Policy"), "origin");
+new Function(await (await chiama("/arrivo/pagina.js")).text());
+assert.equal((await chiama("/arrivo/AAAAAAAAAAAAAAAAAAAAAA/dati")).status, 404);
+assert.equal((await chiama("/arrivo/../x")).status, 403);
+// la fine: resta venti minuti, poi si cancella; non si riapre
+assert.equal((await metti("/fine", { fine: true, arrivato: true })).status, 200);
+assert.equal((await metti("", { nome: "Casa" })).status, 410);
+assert.ok(sveglie.get(idA) - Date.now() <= 20 * 60_000);
+assert.equal((await (await chiama("/arrivo/" + idA + "/dati")).json()).fine, true);
+await oggetti.get(idA).alarm();
+assert.equal((await chiama("/arrivo/" + idA + "/dati")).status, 404);
+// un ponte senza Durable Object: l'app dice che non e' ancora attivo
+assert.equal((await mod.fetch(new Request(P + "/arrivo", { method: "POST", body: "{}" }), { ...env, ARRIVI: undefined }, {})).status, 404);
 
 const raw = Buffer.from(chiave, "base64url");
 const pubblica = crypto.createPublicKey({ key: { kty: "EC", crv: "P-256", x: b64(raw.subarray(1, 33)), y: b64(raw.subarray(33)) }, format: "jwk" });

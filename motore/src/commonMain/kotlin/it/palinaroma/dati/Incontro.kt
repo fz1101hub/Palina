@@ -52,7 +52,7 @@ private const val VICINI_DAVVERO = 900.0
 private const val COSTO_FERMATA_S = 6 * 60
 
 /** Le fermate dove ha senso vedersi, e quanto costano in piu': stazioni di metro e ferrovie, e i nodi dei bus. */
-private fun nodi(rete: ReteOraria): List<Pair<Int, Int>> = rete.fermate.indices.mapNotNull { f ->
+internal fun nodi(rete: ReteOraria): List<Pair<Int, Int>> = rete.fermate.indices.mapNotNull { f ->
     val linee = rete.passanoDa[f].map { rete.schemi[it / ReteOraria.PASSO].linea }.distinctBy { it.id }
     when {
         linee.any { it.tipo in 1..2 } -> f to 0

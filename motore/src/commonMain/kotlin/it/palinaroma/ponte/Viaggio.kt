@@ -89,7 +89,7 @@ data class Viaggio(
 )
 
 /** Dopo quanto dalla partenza il mezzo si considera preso. */
-private const val SALITO_MS = 45_000L
+internal const val SALITO_MS = 45_000L
 
 /** Un minuto di margine per uscire, come "Avvisami". */
 private const val MARGINE_USCITA_MS = 60_000L
@@ -151,10 +151,10 @@ fun viaggioPossibile(t: Tragitto, adessoMs: Long): Boolean =
  */
 data class MomentoViaggio(val fase: String, val tratto: Int, val mezzo: Int)
 
-private fun Viaggio.mezzi(): List<Int> = tratti.indices.filter { !tratti[it].aPiedi }
+internal fun Viaggio.mezzi(): List<Int> = tratti.indices.filter { !tratti[it].aPiedi }
 
 /** I secondi a piedi subito prima del mezzo [k]. */
-private fun Viaggio.camminata(k: Int): Int = tratti.take(k).takeLastWhile { it.aPiedi }.sumOf { it.durata }
+internal fun Viaggio.camminata(k: Int): Int = tratti.take(k).takeLastWhile { it.aPiedi }.sumOf { it.durata }
 
 /** L'ora di uscire: in tempo per il primo mezzo, col suo ritardo. */
 fun Viaggio.esci(): Long {
@@ -170,10 +170,10 @@ fun Viaggio.arrivoPrevisto(): Long {
 }
 
 /** Quando avvisare che si scende alla prossima: quando il mezzo lascia la fermata prima, o un minuto e mezzo prima. */
-private fun TrattoViaggio.avvisoDiscesa(): Long =
+internal fun TrattoViaggio.avvisoDiscesa(): Long =
     fermate.lastOrNull()?.ora?.takeIf { arrivo - it in 20_000..600_000 } ?: (arrivo - 90_000)
 
-private fun TrattoViaggio.fermateMancanti(adessoMs: Long): Int = fermate.count { it.ora > adessoMs } + 1
+internal fun TrattoViaggio.fermateMancanti(adessoMs: Long): Int = fermate.count { it.ora > adessoMs } + 1
 
 /** Null quando il viaggio e' finito. */
 fun Viaggio.momento(adessoMs: Long): MomentoViaggio? {

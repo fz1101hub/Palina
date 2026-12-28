@@ -1,8 +1,9 @@
 name: Ponte del sito (Cloudflare)
 
-# Il ponte di Palina sul web (ponte/worker.js) su Cloudflare Workers: legge per
-# il sito le fonti che il browser non puo' leggere e manda i promemoria (Web
-# Push). Parte solo se ci sono i segreti CLOUDFLARE_API_TOKEN (modello "Edit
+# Il ponte di Palina (ponte/worker.js) su Cloudflare Workers: legge per il sito
+# le fonti che il browser non puo' leggere, manda i promemoria (Web Push) e
+# tiene l'arrivo dal vivo delle app (ponte/arrivo.js). Le app trovano il suo
+# indirizzo nella release "ultima" (ponte.json). Parte solo se ci sono i segreti CLOUDFLARE_API_TOKEN (modello "Edit
 # Cloudflare Workers") e CLOUDFLARE_ACCOUNT_ID; senza, non fa niente e il sito
 # funziona come prima (tempi da Transitous, niente promemoria).
 on:
@@ -14,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ponte
@@ -32,8 +33,8 @@ jobs:
 
       - name: Prova le funzioni del ponte (cifratura Web Push, orari di Roma)
         run: |
-          mkdir -p /tmp/prova && cp ponte/worker.js /tmp/prova/worker.mjs && cp strumenti/prova_ponte.mjs /tmp/prova/
-          cd /tmp/prova && npm init -y > /dev/null && npm i -q http_ece@1.2.3 > /dev/null
+          mkdir -p /tmp/prova && cp ponte/*.js strumenti/prova_ponte.mjs /tmp/prova/
+          cd /tmp/prova && npm init -y > /dev/null && npm pkg set type=module && npm i -q http_ece@1.2.3 > /dev/null
           node prova_ponte.mjs
 
       - name: Segreti di Cloudflare
@@ -81,3 +82,12 @@ jobs:
           done
           echo "::error::Il ponte non risponde: $PONTE"
           exit 1
+
+      # le app lo leggono da qui: senza questo file "Arrivo dal vivo" dice che non e' ancora attivo
+      - name: Di' alle app dov'e'
+        if: steps.segreti.outputs.ci_sono == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '{"ponte":"%s"}\n' "$PONTE" > /tmp/ponte.json
+          gh release upload ultima /tmp/ponte.json --clobber -R "$GITHUB_REPOSITORY"

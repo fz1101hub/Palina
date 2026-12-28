@@ -122,6 +122,10 @@ class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
     fun fermata(id: String): Fermata? =
         fermateDa("SELECT id, codice, nome, lat, lon FROM fermate WHERE id = ?", listOf(id), baseDi(id)).firstOrNull()
 
+    /** La fermata di Roma col [numero] scritto sulla palina ("70101"), o null. */
+    fun fermataConNumero(numero: String): Fermata? =
+        fermateDa("SELECT id, codice, nome, lat, lon FROM fermate WHERE codice = ?", listOf(numero)).firstOrNull()
+
     fun fermate(ids: Collection<String>): Map<String, Fermata> {
         val risultato = HashMap<String, Fermata>()
         ids.distinct().groupBy { baseDi(it) }.forEach { (base, elenco) ->

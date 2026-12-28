@@ -383,6 +383,16 @@ class MotoreSegui(private val orario: Orario) {
     private var ultimoGiro = 0L
     private var dubbio: String? = null
     private var quandoSveglia: SvegliaDiscesa? = null
+    private val guida = Guida()
+
+    /**
+     * La frase della guida a voce da dire adesso, una volta sola; null se non c'e' niente da dire. Va
+     * chiesta anche quando non si parla (cuffie staccate): quello passato non si dice dopo.
+     */
+    fun fraseGuida(): String? {
+        val adesso = adessoMs()
+        return guida.daDire(viaggio?.let { fraseViaggio(it, adesso) } ?: seguito?.let { fraseSeguito(it, adesso) }, adesso)
+    }
 
     /** "Svegliami alla fermata": [codice] di [SvegliaDiscesa], o vuoto se e' spenta. Vale da subito, anche a viaggio cominciato. */
     fun impostaSveglia(codice: String) {
@@ -430,6 +440,7 @@ class MotoreSegui(private val orario: Orario) {
     fun avviaViaggio(json: String): StatoSegui? {
         val nuovo = viaggioDaJson(json)?.takeIf { it.momento(adessoMs()) != null } ?: return null
         viaggio = nuovo
+        guida.ricomincia()
         seguito = null
         mancanti = null
         ultimiTempi = 0L
@@ -518,6 +529,7 @@ class MotoreSegui(private val orario: Orario) {
         if (nuovo == null) return@withContext null
         seguito = nuovo
         viaggio = null
+        guida.ricomincia()
         mancanti = null
         mancanti = fermateMancanti(nuovo)
         stato()

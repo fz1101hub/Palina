@@ -8,8 +8,14 @@
 // 2. Promemoria: il sito registra i suoi promemoria (giorni, ora, testo) con la
 //    sottoscrizione Web Push del browser; ogni minuto il Worker manda quelli
 //    dell'ora di Roma. Niente altro si salva: nessun nome, nessuna posizione.
+// 3. Arrivo dal vivo (arrivo.js): il link di chi viaggia; il server tiene solo
+//    l'ultimo stato, cifrato dall'app, e lo cancella alla fine.
 //
 // Le chiavi VAPID le crea il Worker la prima volta e restano nel KV.
+
+import { Arrivo, arrivo } from "./arrivo.js";
+
+export { Arrivo };
 
 const ORIGINI = ["https://fz1101hub.github.io", "http://localhost:8000"];
 
@@ -47,6 +53,8 @@ export default {
     if (richiesta.method === "OPTIONS") return new Response(null, { status: 204, headers: testate });
     if (await troppe(env.LIMITE, richiesta)) return risposta("troppe richieste", 429, testate);
     if (url.pathname === "/salute") return risposta("ok", 200, testate);
+    // l'arrivo dal vivo: lo comincia l'app, lo apre chi ha il link
+    if (url.pathname === "/arrivo" || url.pathname.startsWith("/arrivo/")) return arrivo(richiesta, env, () => troppe(env.LIMITE_PROMEMORIA, richiesta));
     if (url.pathname === "/vapid") {
       const chiavi = await chiaviVapid(env);
       return risposta(JSON.stringify({ chiave: chiavi.pubblica }), 200, { ...testate, "Content-Type": "application/json" });
