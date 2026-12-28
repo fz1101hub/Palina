@@ -30,9 +30,24 @@ data class FasciaRaggio(
 /** Una stazione dove si arriva. */
 data class MetaRaggio(val luogo: Luogo, val nome: String, val minuti: Int, /** "in 24 min". */ val testo: String, val fascia: Int)
 
-/** [messaggio]: perche' non c'e' niente (allora [fasce] e' vuoto). [istante]: quando si parte. */
-data class EsitoRaggio(val fasce: List<FasciaRaggio>, val mete: List<MetaRaggio>, val istante: Long, val nota: String, val messaggio: String?) {
+/** Con "Adesso" le zone di qualche minuto fa sono ancora quelle; dopo si ricalcola. */
+private const val RAGGIO_VALE_MS = 5 * 60_000L
+
+/** [messaggio]: perche' non c'e' niente (allora [fasce] e' vuoto). [istante]: quando si parte, [da]: da dove. */
+data class EsitoRaggio(
+    val fasce: List<FasciaRaggio>,
+    val mete: List<MetaRaggio>,
+    val istante: Long,
+    val nota: String,
+    val messaggio: String?,
+    val da: Luogo = Luogo.posizione(),
+) {
     fun meteDi(fascia: Int): List<MetaRaggio> = mete.filter { it.fascia == fascia }
+
+    /** Riaprendo la schermata vale ancora: si parte dallo stesso posto e alla stessa ora ([scelto]; null: adesso). */
+    fun ancoraBuono(da: Luogo, scelto: Long?, adessoMs: Long): Boolean =
+        fasce.isNotEmpty() && da.haCoordinate && this.da.haCoordinate && metriVicini(this.da.lat, this.da.lon, da.lat, da.lon) < 200 &&
+            (if (scelto != null && scelto > adessoMs) istante == scelto else adessoMs - istante in 0 until RAGGIO_VALE_MS)
 }
 
 object TestiRaggio {
@@ -314,7 +329,7 @@ suspend fun finDoveArrivo(orario: Orario, da: Luogo, istante: Long?): EsitoRaggi
         if (!da.haCoordinate) return@withContext niente(tx("Non riesco a leggere la tua posizione: attiva la localizzazione e riprova."))
         val rete = orario.caricaReteOraria(giornoDiServizio(quando)) ?: return@withContext niente(TestiUltimoMezzo.ORARIO_VECCHIO)
         if (rete.vicinoA(da.lat, da.lon, 3_000.0).isEmpty()) return@withContext niente(tx("Da qui non ci sono fermate vicine: scegli un punto di Roma."))
-        finDove(rete, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs()), Punto(da.lat, da.lon), quando)
+        finDove(rete, lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs()), Punto(da.lat, da.lon), quando).copy(da = da)
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {

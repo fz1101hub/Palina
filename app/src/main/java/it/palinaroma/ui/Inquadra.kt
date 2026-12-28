@@ -88,6 +88,8 @@ fun InquadraSchermo(indietro: () -> Unit, apriFermata: (String) -> Unit, scriviN
         negato = !si
     }
     var letta by remember { mutableStateOf<PalinaLetta?>(null) }
+    // aperta la fermata, i fotogrammi ancora in arrivo non la aprono di nuovo
+    var aperta by remember { mutableStateOf(false) }
     var guasta by remember { mutableStateOf(!haFotocamera(context)) }
     val inquadratura = remember(orario) { orario?.let { Inquadratura(it) } }
     Scaffold(containerColor = Sfondo, topBar = { BarraSuperiore(TestiInquadra.TITOLO, indietro = indietro) }) { margini ->
@@ -107,10 +109,15 @@ fun InquadraSchermo(indietro: () -> Unit, apriFermata: (String) -> Unit, scriviN
                 i != null -> Box(Modifier.fillMaxWidth().weight(1f)) {
                     Fotocamera(
                         guarda = { testi ->
-                            if (letta == null) {
+                            if (letta == null && !aperta) {
                                 val p = ultimaPosizioneNota()
                                 val l = i.guarda(testi, p?.latitude ?: Double.NaN, p?.longitude ?: Double.NaN)
-                                if (l != null && l.sicura) apriFermata(l.fermataId) else letta = l
+                                if (l != null && l.sicura) {
+                                    aperta = true
+                                    apriFermata(l.fermataId)
+                                } else {
+                                    letta = l
+                                }
                             }
                         },
                         guasta = { guasta = true },

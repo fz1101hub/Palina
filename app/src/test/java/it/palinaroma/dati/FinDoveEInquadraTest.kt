@@ -80,6 +80,19 @@ class FinDoveEInquadraTest {
     }
 
     @Test
+    fun riaprendoValeAncoraPerPocoEDalloStessoPosto() {
+        val qui = Luogo("Qui", "", ovest.lat, ovest.lon, TipoLuogo.POSIZIONE)
+        val r = finDove(rete, emptyList(), ovest, il(10, 0)).copy(da = qui)
+        assertTrue(r.ancoraBuono(qui, null, il(10, 3)))
+        assertFalse(r.ancoraBuono(qui, null, il(10, 6)))
+        assertFalse("ci si e' spostati", r.ancoraBuono(qui.copy(lat = qui.lat + 0.01), null, il(10, 3)))
+        // con un'ora scelta vale finche' non arriva
+        assertTrue(r.ancoraBuono(qui, il(10, 0), il(8, 0)))
+        assertFalse(r.ancoraBuono(qui, il(11, 0), il(8, 0)))
+        assertFalse("scelta e passata: vale adesso", r.ancoraBuono(qui, il(10, 0), il(10, 30)))
+    }
+
+    @Test
     fun doveNonCiSonoFermate() = runBlocking {
         val lontano = finDoveArrivo(Orario(TragittiLocaliTest.CittaFinta()), Luogo("Mare", "", 41.60, 12.20, TipoLuogo.LUOGO), il(10, 0))
         assertTrue(lontano.fasce.isEmpty() && lontano.messaggio != null)

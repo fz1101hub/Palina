@@ -10,8 +10,6 @@ final class SceltaRaggio: ObservableObject {
     /** Quando si parte; nil: adesso. */
     @Published private(set) var istante: Int64?
     @Published fileprivate(set) var esito: EsitoRaggio?
-    /** Da dove si e' calcolato davvero. */
-    @Published fileprivate(set) var partenza: Luogo?
 
     func parti(_ l: Luogo) { da = l; esito = nil }
     func scegliQuando(_ ms: Int64?) { istante = ms; esito = nil }
@@ -19,13 +17,15 @@ final class SceltaRaggio: ObservableObject {
     var chiave: String { "\(da.nome)\(da.lat)\(da.lon)#\(istante ?? 0)" }
 
     func calcola(orario: Orario, posizione: Posizione) async {
-        guard esito?.fasce.isEmpty != false else { return }
-        esito = nil
         let risolto = await posizione.risolvi(da) ?? da
-        let ora = Int64(Date().timeIntervalSince1970 * 1000)
-        let trovato = try? await FinDoveKt.finDoveArrivo(orario: orario, da: risolto, istante: istante.flatMap { $0 > ora ? KotlinLong(longLong: $0) : nil })
         guard !Task.isCancelled else { return }
-        partenza = risolto
+        let ora = Int64(Date().timeIntervalSince1970 * 1000)
+        let scelto = istante.flatMap { $0 > ora ? KotlinLong(longLong: $0) : nil }
+        // riaprendo la schermata: se si e' ancora li' e sono passati pochi minuti e' gia' pronto
+        if let e = esito, e.ancoraBuono(da: risolto, scelto: scelto, adessoMs: ora) { return }
+        esito = nil
+        let trovato = try? await FinDoveKt.finDoveArrivo(orario: orario, da: risolto, istante: scelto)
+        guard !Task.isCancelled else { return }
         esito = trovato
     }
 }
@@ -150,7 +150,8 @@ struct FinDoveVista: View {
                 return ZonaSullaMappa(id: n, minuti: f.minuti, poligono: Self.poligono(z.fuori, buchi))
             }
         }
-        if let p = scelta.partenza, p.haCoordinate {
+        if esito.da.haCoordinate {
+            let p = esito.da
             camera = .region(MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: p.lat, longitude: p.lon), span: MKCoordinateSpan(latitudeDelta: 0.17, longitudeDelta: 0.2)))
         }
     }
@@ -167,7 +168,8 @@ struct FinDoveVista: View {
                     .foregroundStyle(coloreFascia(z.minuti).opacity(0.38))
                     .stroke(coloreFascia(z.minuti), lineWidth: 1.5)
             }
-            if let p = scelta.partenza, p.haCoordinate {
+            if esito.da.haCoordinate {
+                let p = esito.da
                 Marker(p.nome, systemImage: "figure.walk", coordinate: CLLocationCoordinate2D(latitude: p.lat, longitude: p.lon)).tint(Tavolozza.accento)
             }
         }

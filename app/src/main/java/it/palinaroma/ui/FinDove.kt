@@ -92,14 +92,12 @@ fun FinDoveSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriTrag
     val permesso by rememberPermessoPosizione()
     val s = SceltaRaggio
     var scegliOra by remember { mutableStateOf(false) }
-    // da dove si parte davvero (la posizione di quando si e' calcolato)
-    var partenza by remember { mutableStateOf<Luogo?>(null) }
     LaunchedEffect(s.da, s.istante, orario, permesso) {
         val da = s.da ?: return@LaunchedEffect
         val o = orario ?: return@LaunchedEffect
         val risolto = if (da.tipo == TipoLuogo.POSIZIONE && !permesso) da else StatoTragitto.risolvi(context, da) ?: da
-        partenza = risolto
-        if (s.esito?.fasce?.isNotEmpty() == true) return@LaunchedEffect
+        // riaprendo la schermata: se si e' ancora li' e sono passati pochi minuti e' gia' pronto
+        if (s.esito?.ancoraBuono(risolto, s.istante, System.currentTimeMillis()) == true) return@LaunchedEffect
         s.esito = null
         s.esito = finDoveArrivo(o, risolto, s.istante?.takeIf { it > System.currentTimeMillis() })
     }
@@ -143,7 +141,7 @@ fun FinDoveSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriTrag
             esito.messaggio?.let { m -> item(key = "messaggio") { Avviso(m) } }
             if (esito.fasce.isEmpty()) return@LazyColumn
             item(key = "mappa") {
-                val centro = partenza?.takeIf { it.haCoordinate }?.let { Punto(it.lat, it.lon) } ?: Punto(41.8992, 12.4767)
+                val centro = esito.da.takeIf { it.haCoordinate }?.let { Punto(it.lat, it.lon) } ?: Punto(41.8992, 12.4767)
                 Box(Modifier.fillMaxWidth().height(380.dp).testTag("mappa-raggio").semantics { contentDescription = esito.fasce.joinToString(". ") { it.testo } }) {
                     MappaServizi(centro, 11.6, null, chiave = esito to centro, modifier = Modifier.fillMaxSize()) { mappa ->
                         // la piu' larga sotto
