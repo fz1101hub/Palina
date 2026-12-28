@@ -127,7 +127,9 @@ class Mappa(contenitore: HTMLElement) {
     }
 
     fun vai(centro: Punto, zoom: Int) {
-        mappa.setView(arrayOf(centro.lat, centro.lon), zoom)
+        // senza animazione: durante quella di un "vai" appena chiesto Leaflet ignora il successivo
+        val opzioni: dynamic = js("({ animate: false })")
+        mappa.setView(arrayOf(centro.lat, centro.lon), zoom, opzioni)
     }
 
     /** Il pezzo di mappa che si vede. */

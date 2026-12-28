@@ -160,6 +160,12 @@ async function prova(tema) {
   await pagina.waitForTimeout(4000);
   await pagina.screenshot({ path: `${cartella}/acqua-${tema}.png` });
   registro.push(`[${tema}] acqua: ${await pagina.locator(".punti .voce").count()} punti, il primo ${await pagina.textContent(".punti .voce .sotto")}`);
+  // la mappa e' centrata dove si e' (Termini): qualche nasone dell'elenco si vede
+  const vicini = await pagina.evaluate(() => [...document.querySelectorAll(".leaflet-tile")].map((i) => i.src).filter((u) => /\/17\/7008[5-9]\//.test(u)).length);
+  if (vicini === 0) {
+    fallita = true;
+    registro.push(`[${tema}] acqua: la mappa non e' centrata sulla posizione`);
+  }
   // i taxi: il numero da chiamare e i posteggi
   await pagina.click(".scelte button:nth-of-type(3)");
   await pagina.waitForSelector('a[href="tel:060609"]', { timeout: 10000 });
