@@ -27,7 +27,7 @@ import org.w3c.dom.HTMLElement
  * di Roma Mobilita' solo col ponte; senza valgono quelli abituali, e la schermata lo dice.
  */
 
-private fun testata(titolo: String) = el("header", "testata") {
+internal fun testata(titolo: String) = el("header", "testata") {
     appendChild(bottoneIcona(Icone.INDIETRO, tx("Indietro"), "indietro") { indietro() })
     dentro("h1", testo = titolo)
     dentro("span")
