@@ -47,7 +47,7 @@ object TestiUltimoMezzo {
     val SONO_QUI: String get() = tx("Sono a casa adesso")
     val SONO_QUI_NOTA: String get() = tx("Casa è dove sei ora: il calcolo si fa nel telefono")
     val ANTICIPO: String get() = TestiOrari.QUANTO_PRIMA
-    val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: tocca «Aggiorna ora» qui sotto.")
+    val ORARIO_VECCHIO: String get() = tx("Serve l'orario nuovo: tocca «Aggiorna ora» in Impostazioni → {0}.", SezioniImpostazioni.titolo(SezioniImpostazioni.DATI))
     /** Ultimo mezzo e appuntamenti partono da dove sei. */
     val SERVE_POSIZIONE: String get() = tx("Serve anche la posizione: Palina deve sapere da dove parti.")
     /** Il canale delle notifiche su Android (ultimo mezzo, biglietto, appuntamenti). */

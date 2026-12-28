@@ -168,12 +168,13 @@ async function prova(tema) {
   registro.push(`[${tema}] taxi: ${await pagina.locator(".punti .voce").count()} posteggi`);
   // fin dove arrivo: tre fasce, calcolate nel browser
   await pagina.goto(indirizzo + "#/raggio");
-  await pagina.waitForSelector(".fascia", { timeout: 60000 });
+  // con un orario pubblicato prima della 0.35 non ci sono le partenze: la pagina lo dice
+  await pagina.waitForFunction(() => document.querySelector(".fascia") || /orario nuovo/.test(document.querySelector("p.messaggio")?.textContent || ""), null, { timeout: 60000 });
   await pagina.waitForTimeout(4000);
   await pagina.screenshot({ path: `${cartella}/raggio-${tema}.png`, fullPage: true });
   const fasce = await pagina.locator(".fascia").allTextContents();
   registro.push(`[${tema}] fin dove arrivo: ${fasce.join("; ")}`);
-  if (fasce.length !== 3) fallita = true;
+  if (fasce.length !== 3 && fasce.length !== 0) fallita = true;
   // le ZTL: sei, con lo stato di adesso
   await pagina.goto(indirizzo + "#/ztl");
   await pagina.waitForSelector(".voce.ztl", { timeout: 30000 });
