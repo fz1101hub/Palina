@@ -799,7 +799,8 @@ class ProvaSchermate {
             assertTrue("manca l'avviso del biglietto: $titoli", "Il biglietto sta per scadere" in titoli)
             tocca(By.res("biglietto"))
             tocca(By.text("Togli il biglietto"))
-            aspetta(By.res("timbra"), 10_000, "di nuovo «Ho timbrato»")
+            // «Ho timbrato» torna nella riga dei pulsanti, che puo' essere scorsa piu' in la'
+            assertTrue("il biglietto e' rimasto", telefono.wait(Until.gone(By.res("biglietto")), 10_000))
             attendi(2_000)
             assertFalse("l'avviso e' rimasto senza biglietto", centro.activeNotifications.any { it.notification.extras.getCharSequence("android.title").toString() == "Il biglietto sta per scadere" })
 
