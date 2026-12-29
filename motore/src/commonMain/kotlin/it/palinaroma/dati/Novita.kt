@@ -20,7 +20,7 @@ object TestiNovita {
 fun novita(): List<Novita> {
     val iphone = Collegamento.sistema == Sistema.IOS
     return listOf(
-        Novita(40, "🚇", TestiMappaRete.TITOLO, tx("Metro, treni e tram in un solo disegno: tocca una stazione per i tempi. Tratteggiato dove adesso non si passa."), "rete"),
+        Novita(40, "🚇", TestiMappaRete.TITOLO, tx("Metro, treni e tram in un solo disegno: tocca una stazione per i tempi. Tratteggiato quello che oggi è fermo."), "rete"),
         Novita(40, "🚆", TestiMioTreno.TITOLO, tx("Il treno che prendi ogni giorno: Palina ti avvisa prima di uscire se è in ritardo, soppresso o cambia binario."), "impostazioni:notifiche:treno"),
         Novita(40, "🏛", TestiDaVedere.TITOLO, TestiDaVedere.SPIEGAZIONE, "vedere"),
         Novita(40, "🎟", TestiConto.TITOLO, tx("Biglietti, mensile o annuale: quanto spendi con i viaggi che fai."), "conviene"),

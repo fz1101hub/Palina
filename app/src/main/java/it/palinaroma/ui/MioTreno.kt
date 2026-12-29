@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -85,8 +86,14 @@ fun SeguiOgniGiorno(richiesta: RichiestaCorsa, d: DettaglioCorsa, nomeLinea: Str
     Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
         when {
             mio != null -> {
-                TextButton(onClick = { aperto = !aperto }, modifier = Modifier.testTag("mio-treno-scelte")) { Text("★ " + TestiMioTreno.SEGUITO + " · " + sottoMioTreno(mio), color = Accento) }
-                if (aperto) ScelteMioTreno(mio)
+                TextButton(onClick = { aperto = true }, modifier = Modifier.testTag("mio-treno-scelte")) { Text("★ " + TestiMioTreno.SEGUITO + " · " + sottoMioTreno(mio), color = Accento) }
+                if (aperto) AlertDialog(
+                    onDismissRequest = { aperto = false },
+                    title = { Text(titoloMioTreno(mio)) },
+                    text = { Column(Modifier.verticalScroll(rememberScrollState())) { ScelteMioTreno(mio) } },
+                    confirmButton = { TextButton(onClick = { aperto = false }) { Text(tx("Chiudi"), color = Accento) } },
+                    containerColor = Superficie,
+                )
             }
             treni.size >= MioTreno.MASSIMO -> Text(TestiMioTreno.TROPPI, style = MaterialTheme.typography.bodySmall, color = Secondario)
             else -> OutlinedButton(

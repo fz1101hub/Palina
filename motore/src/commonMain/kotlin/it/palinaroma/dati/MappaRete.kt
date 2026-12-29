@@ -97,7 +97,7 @@ object TestiMappaRete {
     val UFFICIALE: String get() = tx("Mappa ufficiale di ATAC")
     val METRO: String get() = tx("Metro e ferrovie")
     val TRENI: String get() = tx("Treni di Trenitalia")
-    val NOTA: String get() = tx("Schema disegnato da Palina, non in scala. Tratteggiato: lì adesso non passa nessuno.")
+    val NOTA: String get() = tx("Schema disegnato da Palina, non in scala. Tratteggiato: fermo per un guasto, o senza corse oggi.")
     val SENZA_CORSE: String get() = tx("Linee ferme, anche solo in parte")
     fun nonPassa(bus: String?): String = if (bus == null) tx("Oggi non ha corse in orario.") else tx("Oggi non passa: c'è il bus {0}.", bus)
     const val PAGINA_ATAC = "https://www.atac.roma.it/utility/mappe"

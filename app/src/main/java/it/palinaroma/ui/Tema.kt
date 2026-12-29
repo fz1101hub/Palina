@@ -287,7 +287,8 @@ fun BadgeLinea(nome: String, modifier: Modifier = Modifier, grande: Boolean = fa
             color = Color.White,
             fontWeight = if (grande) FontWeight.Black else FontWeight.Bold,
             fontFamily = if (grande) CarattereCifre else FontFamily.Default,
-            fontSize = if (grande) 21.sp else 13.sp,
+            // "Metromare" con le cifre grandi lascerebbe poco posto al capolinea
+            fontSize = if (!grande) 13.sp else if (nome.length > 6) 14.sp else 21.sp,
             maxLines = 1,
         )
     }

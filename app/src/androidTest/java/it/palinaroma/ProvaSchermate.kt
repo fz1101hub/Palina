@@ -352,12 +352,28 @@ class ProvaSchermate {
                     riga.click()
                     attendi(10_000)
                     schermata(poiRiga)
+                    // da un treno si puo' seguirlo ogni giorno: le scelte si aprono subito
+                    if (testo == "Lido Centro") seguiOgniGiorno()
                 }
             }
             tornaA(By.desc("Chiudi la ricerca"), "la ricerca")
         }
         premi(By.desc("Chiudi la ricerca"), 10_000, "la ricerca")
         aspetta(By.res("cerca"), 10_000, "la Home")
+    }
+
+    /** «Seguilo ogni giorno» nel dettaglio di un treno, le sue scelte e «Non seguirlo piu'». */
+    private fun seguiOgniGiorno() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        val segui = telefono.wait(Until.findObject(By.res("segui-treno")), 5_000) ?: return
+        segui.click()
+        aspetta(By.res("scelte-treno"), 10_000, "le scelte del treno")
+        attendi(800)
+        schermata("17c-segui-ogni-giorno")
+        assertEquals(1, Archivio.mieiTreni.value.size)
+        premi(By.text("Chiudi"), 10_000, "«Chiudi»")
+        aspetta(By.res("mio-treno-scelte"), 10_000, "«E' il tuo treno»")
+        strumenti.runOnMainSync { Archivio.mieiTreni.value.forEach { Archivio.togliMioTreno(it.id) } }
     }
 
     /**
@@ -1472,9 +1488,9 @@ class ProvaSchermate {
         attendi(500)
         schermata("108-mappa-rete-elenco")
         premi(By.res("stazione-rete"), 10_000, "una stazione")
-        if (aspettaUnoDi(15_000, "la stazione", By.res("nome-fermata"), By.res("scelta-stazione")) == 1) {
+        if (aspettaUnoDi(20_000, "la stazione", By.text("LINEE DI QUESTA FERMATA"), By.res("scelta-stazione")) == 1) {
             premi(By.res("scelta-stazione"), 10_000, "la metro o i treni")
-            aspetta(By.res("nome-fermata"), 15_000, "la stazione")
+            aspetta(By.text("LINEE DI QUESTA FERMATA"), 20_000, "la stazione")
         }
         tornaA(By.res("mappa-rete"), "la mappa")
         tornaA(By.res("cerca"), "la Home")
@@ -1759,7 +1775,7 @@ class ProvaSchermate {
         aspetta(By.res("cerca"), 20_000, "la Home")
         attendi(500)
         // la riga puo' essere rimasta scorsa da prima: verso la fine, poi indietro
-        repeat(10) { giro ->
+        repeat(18) { giro ->
             val b = telefono.findObject(By.res(nome))
             if (b != null && runCatching { b.visibleBounds.let { r -> r.width() > 60 && r.centerX() in 40 until telefono.displayWidth - 40 } }.getOrDefault(false)) {
                 premi(By.res(nome), 5_000, nome)
@@ -1767,7 +1783,7 @@ class ProvaSchermate {
                 return
             }
             val y = runCatching { telefono.findObjects(By.scrollable(true)).minByOrNull { it.visibleBounds.height() }?.visibleBounds?.centerY() }.getOrNull() ?: return@repeat
-            val (da, a) = if (giro < 5) telefono.displayWidth * 4 / 5 to telefono.displayWidth / 3 else telefono.displayWidth / 3 to telefono.displayWidth * 4 / 5
+            val (da, a) = if (giro < 9) telefono.displayWidth * 4 / 5 to telefono.displayWidth / 3 else telefono.displayWidth / 3 to telefono.displayWidth * 4 / 5
             telefono.swipe(da, y, a, y, 20)
             attendi(600)
         }
