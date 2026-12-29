@@ -24,24 +24,21 @@ Daemon will be stopped at the end of the build
 > Task :orologio:packageDebugAndroidTestResources
 > Task :orologio:processDebugAndroidTestNavigationResources
 > Task :orologio:parseDebugAndroidTestLocalResources
-> Task :orologio:generateDebugAndroidTestRFile
-> Task :orologio:javaPreCompileDebugAndroidTest
-> Task :orologio:generateDebugAssets UP-TO-DATE
 > Task :motore:processAndroidMainManifest
+> Task :orologio:generateDebugAndroidTestRFile
 > Task :orologio:mergeDebugResources
-> Task :orologio:mergeDebugAssets
 > Task :orologio:processDebugMainManifest
 > Task :orologio:processDebugManifest
-> Task :orologio:compressDebugAssets
-> Task :orologio:generateDebugGlobalSynthetics
+> Task :orologio:javaPreCompileDebugAndroidTest
 > Task :orologio:processDebugManifestForPackage
+> Task :orologio:generateDebugAssets UP-TO-DATE
+> Task :orologio:mergeDebugAssets
+> Task :orologio:compressDebugAssets
 > Task :orologio:processDebugResources
+> Task :orologio:generateDebugGlobalSynthetics
 > Task :orologio:desugarDebugFileDependencies
-> Task :motore:mergeAndroidMainJniLibFolders
-> Task :motore:mergeAndroidMainNativeLibs NO-SOURCE
 > Task :orologio:checkDebugDuplicateClasses
-> Task :motore:copyAndroidMainJniLibsProjectOnly
-> Task :orologio:mergeDebugJniLibFolders
+> Task :motore:mergeAndroidMainJniLibFolders
 > Task :motore:compileAndroidMain
 > Task :orologio:mergeExtDexDebug
 
@@ -57,8 +54,11 @@ w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palina
 w: file:///home/runner/work/Palina/Palina/motore/src/commonMain/kotlin/it/palinaroma/dati/VistaUtente.kt:255:32 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
 
 > Task :motore:compressAndroidMainJavaRes
+> Task :motore:mergeAndroidMainNativeLibs NO-SOURCE
 > Task :motore:bundleAndroidMainClassesToCompileJar
+> Task :motore:copyAndroidMainJniLibsProjectOnly
 > Task :motore:bundleLibRuntimeToDirAndroidMain
+> Task :orologio:mergeDebugJniLibFolders
 > Task :orologio:mergeDebugNativeLibs
 
 > Task :orologio:stripDebugDebugSymbols
@@ -73,38 +73,38 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :orologio:generateDebugAndroidTestGlobalSynthetics
 > Task :orologio:checkDebugAndroidTestDuplicateClasses
 > Task :orologio:desugarDebugAndroidTestFileDependencies
-> Task :orologio:checkDebugAndroidTestAarMetadata
-> Task :orologio:mapDebugAndroidTestSourceSetPaths
-> Task :orologio:compileDebugAndroidTestNavigationResources
-> Task :orologio:mergeDebugAndroidTestResources
-> Task :orologio:mergeDebugAndroidTestManifest
-> Task :orologio:processDebugAndroidTestManifest
-> Task :orologio:mergeExtDexDebugAndroidTest
-> Task :orologio:mergeDebugAndroidTestJniLibFolders
-> Task :orologio:mergeDebugAndroidTestNativeLibs NO-SOURCE
-> Task :orologio:stripDebugAndroidTestDebugSymbols NO-SOURCE
-> Task :orologio:validateSigningDebugAndroidTest
-> Task :orologio:processDebugAndroidTestResources
-> Task :orologio:writeDebugAndroidTestSigningConfigVersions
-> Task :orologio:mergeLibDexDebugAndroidTest
-> Task :orologio:mergeLibDexDebug
 > Task :orologio:compileDebugKotlin
 > Task :orologio:compileDebugJavaWithJavac NO-SOURCE
 > Task :orologio:compressDebugJavaRes
 > Task :orologio:bundleDebugClassesToCompileJar
+> Task :orologio:mergeExtDexDebugAndroidTest
 > Task :orologio:mergeDebugJavaResource
 > Task :orologio:dexBuilderDebug
+> Task :orologio:checkDebugAndroidTestAarMetadata
+> Task :orologio:mapDebugAndroidTestSourceSetPaths
+> Task :orologio:compileDebugAndroidTestNavigationResources
 > Task :orologio:mergeProjectDexDebug
-> Task :orologio:packageDebug
-> Task :orologio:createDebugApkListingFileRedirect
+> Task :orologio:mergeDebugAndroidTestResources
+> Task :orologio:mergeDebugAndroidTestManifest
+> Task :orologio:processDebugAndroidTestManifest
+> Task :orologio:mergeDebugAndroidTestJniLibFolders
+> Task :orologio:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :orologio:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :orologio:validateSigningDebugAndroidTest
+> Task :orologio:writeDebugAndroidTestSigningConfigVersions
+> Task :orologio:processDebugAndroidTestResources
 > Task :orologio:compileDebugAndroidTestKotlin
 > Task :orologio:compileDebugAndroidTestJavaWithJavac NO-SOURCE
 > Task :orologio:compressDebugAndroidTestJavaRes
 > Task :orologio:mergeDebugAndroidTestJavaResource
+> Task :orologio:mergeLibDexDebugAndroidTest
 > Task :orologio:dexBuilderDebugAndroidTest
 > Task :orologio:mergeProjectDexDebugAndroidTest
 > Task :orologio:packageDebugAndroidTest
 > Task :orologio:createDebugAndroidTestApkListingFileRedirect
+> Task :orologio:mergeLibDexDebug
+> Task :orologio:packageDebug
+> Task :orologio:createDebugApkListingFileRedirect
 
 > Task :orologio:connectedDebugAndroidTest
 Running tests on devices: prova(AVD) - 14
@@ -115,7 +115,7 @@ WARNING: Please consider reporting this to the maintainers of class com.google.p
 WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
 
 > Task :orologio:connectedDebugAndroidTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798561047997.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798562956542.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Palina/Palina/build/reports/problems/problems-report.html
 
@@ -137,5 +137,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 5m 58s
+BUILD FAILED in 4m 19s
 78 actionable tasks: 78 executed

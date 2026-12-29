@@ -1,86 +1,109 @@
-12-29 16:21:15.173  4104  4120 I TestRunner: started: a0_complicazione(it.palinaroma.orologio.ProvaOrologio)
-12-29 16:21:15.186  4104  4120 I UiDevice: Creating a new instance, old instance exists: false
-12-29 16:21:15.187  4104  4120 I UiAutomation: Initialized for user 0 on display 0
-12-29 16:21:15.205   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:15.207  4104  4123 V UiAutomation: Init UiAutomation@fcd9d08[id=1, displayId=0, flags=0]
-12-29 16:21:15.212  4104  4120 D UiDevice: Setting accessibility service flags: 65618
-12-29 16:21:15.216   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:15.218   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:15.219   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:15.219   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:15.227   742   742 D SysUI   : [NotificationFullViewModule]A11yStateEvent: a11yEnabled=true, touchExplorationEnabled=false
-12-29 16:21:15.237   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:15.243   953  4124 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
-12-29 16:21:15.249   953  4125 D CCodec  : allocate(c2.android.raw.decoder)
-12-29 16:21:15.254   953  4125 I Codec2Client: Available Codec2 services: "default" "software"
-12-29 16:21:15.258   953  4125 I CCodec  : setting up 'default' as default (vendor) store
-12-29 16:21:15.267   953  4125 I CCodec  : Created component [c2.android.raw.decoder]
-12-29 16:21:15.267   953  4125 D CCodecConfig: read media type: audio/raw
-12-29 16:21:15.270   953  4125 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-29 16:21:15.270   953  4125 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-29 16:21:15.270   953  4125 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-29 16:21:15.270   953  4125 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-29 16:21:15.270   953  4125 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-29 16:21:15.270   953  4125 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-29 16:21:15.270   953  4125 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-29 16:21:15.271   953  4125 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-29 16:21:15.271   953  4125 D CCodecConfig: c2 config diff is Dict {
-12-29 16:21:15.271   953  4125 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-29 16:21:15.271   953  4125 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-29 16:21:15.271   953  4125 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-29 16:21:15.271   953  4125 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-29 16:21:15.271   953  4125 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-29 16:21:15.271   953  4125 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-29 16:21:15.271   953  4125 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-29 16:21:15.271   953  4125 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-29 16:21:15.271   953  4125 D CCodecConfig: }
-12-29 16:21:15.273   953  4125 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-29 16:21:15.273   953  4125 D CCodecConfig: no c2 equivalents for durationUs
-12-29 16:21:15.273   953  4125 D CCodecConfig: no c2 equivalents for track-id
-12-29 16:21:15.273   953  4125 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-29 16:21:15.274   953  4125 D CCodecConfig: no c2 equivalents for flags
-12-29 16:21:15.276   953  4125 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
-12-29 16:21:15.277   953  4125 W Codec2Client: query -- param skipped: index = 1107298332.
-12-29 16:21:15.277   953  4125 D CCodec  : encoding statistics level = 0
-12-29 16:21:15.278   953  4125 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t android._codec-pcm-encoding = 2
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t bitrate = 64000
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t channel-count = 2
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t max-input-size = 65536
-12-29 16:21:15.278   953  4125 D CCodec  :   string mime = "audio/raw"
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t pcm-encoding = 2
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t sample-rate = 48000
-12-29 16:21:15.278   953  4125 D CCodec  : }
-12-29 16:21:15.278   953  4125 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t android._codec-pcm-encoding = 2
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t channel-count = 2
-12-29 16:21:15.278   953  4125 D CCodec  :   string mime = "audio/raw"
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t pcm-encoding = 2
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t sample-rate = 48000
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t channel-mask = 0
-12-29 16:21:15.278   953  4125 D CCodec  :   int32_t android._config-pcm-encoding = 2
-12-29 16:21:15.278   953  4125 D CCodec  : }
-12-29 16:21:15.278   953  4125 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-29 16:21:15.280   953  4125 W Codec2Client: query -- param skipped: index = 1342179345.
-12-29 16:21:15.280   953  4125 W Codec2Client: query -- param skipped: index = 2415921170.
-12-29 16:21:15.281   953  4125 D C2Store : Using DMABUF Heaps
-12-29 16:21:15.283   953  4125 D CCodecBufferChannel: [c2.android.raw.decoder#647] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
-12-29 16:21:15.285   479   794 D BufferPoolAccessor2.0: bufferpool2 0x7d190fe17628 : 0(0 size) total buffers - 0(0 size) used buffers - 150/156 (recycle/alloc) - 6/155 (fetch/transfer)
-12-29 16:21:15.286   953  4125 I CCodecBufferChannel: [c2.android.raw.decoder#647] Created output block pool with allocatorID 16 => poolID 26 - OK
-12-29 16:21:15.286   742  2051 D BufferPoolAccessor2.0: bufferpool2 0x7d39fa200d98 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/186 (fetch/transfer)
-12-29 16:21:15.286   742  2051 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d39fa200d98 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 186, 97% unfetched
-12-29 16:21:15.286   742  2051 D BufferPoolAccessor2.0: bufferpool2 0x7d39fa1ea728 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/168 (fetch/transfer)
-12-29 16:21:15.286   742  2051 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d39fa1ea728 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 168, 96% unfetched
-12-29 16:21:15.286   953  4125 D CCodecBufferChannel: [c2.android.raw.decoder#647] Configured output block pool ids 26 => OK
-12-29 16:21:15.288   953  4125 I DMABUFHEAPS: Using DMA-BUF heap named: system
-12-29 16:21:15.290   479  4130 D SimpleC2Component: Using output block pool with poolID 26 => got 26 - 0
-12-29 16:21:15.291   466   483 D MediaBufferGroup: creating MemoryDealer
-12-29 16:21:15.302  4104  4111 I it.palinaroma: Background concurrent mark compact GC freed 2276KB AllocSpace bytes, 2(104KB) LOS objects, 49% free, 2918KB/5836KB, paused 2.646ms,12.052ms total 113.640ms
-12-29 16:21:15.310   953  4125 D CCodecBufferChannel: [c2.android.raw.decoder#647] MediaCodec discarded an unknown buffer
-12-29 16:21:15.311   953  4125 D CCodecBufferChannel: [c2.android.raw.decoder#647] MediaCodec discarded an unknown buffer
-12-29 16:21:15.311   953  4125 D CCodecBufferChannel: [c2.android.raw.decoder#647] MediaCodec discarded an unknown buffer
-12-29 16:21:15.314   953  4131 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-29 16:21:15.315   479   791 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-29 16:21:15.319   479   791 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d190fe13c58 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-29 16:21:15.358   842   842 D WearServices: [GcoreWearableListenerService]onDestroy()
-12-29 16:21:15.406  4104  4120 I TestRunner: finished: a0_complicazione(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:51:35.920  3614  3630 I TestRunner: started: a0_complicazione(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:51:35.927  3614  3630 I UiDevice: Creating a new instance, old instance exists: false
+12-29 16:51:35.929  3614  3630 I UiAutomation: Initialized for user 0 on display 0
+12-29 16:51:35.935   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:35.935   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:35.935   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:35.940   757   757 D SysUI   : [NotificationFullViewModule]A11yStateEvent: a11yEnabled=true, touchExplorationEnabled=false
+12-29 16:51:35.942  3614  3633 V UiAutomation: Init UiAutomation@c47f12b[id=1, displayId=0, flags=0]
+12-29 16:51:35.944  3614  3630 D UiDevice: Setting accessibility service flags: 65618
+12-29 16:51:35.948   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:35.953   759   759 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
+12-29 16:51:35.953   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:35.962   934  3634 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-29 16:51:35.965   934  3635 D CCodec  : allocate(c2.android.raw.decoder)
+12-29 16:51:35.966   934  3635 I Codec2Client: Available Codec2 services: "default" "software"
+12-29 16:51:35.967   934  3635 I CCodec  : setting up 'default' as default (vendor) store
+12-29 16:51:35.969   934  3635 I CCodec  : Created component [c2.android.raw.decoder]
+12-29 16:51:35.969   934  3635 D CCodecConfig: read media type: audio/raw
+12-29 16:51:35.970   934  3635 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-29 16:51:35.970   934  3635 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-29 16:51:35.970   934  3635 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-29 16:51:35.971   934  3635 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-29 16:51:35.971   934  3635 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-29 16:51:35.971   934  3635 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-29 16:51:35.971   934  3635 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-29 16:51:35.973   934  3635 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-29 16:51:35.973   934  3635 D CCodecConfig: c2 config diff is Dict {
+12-29 16:51:35.973   934  3635 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-29 16:51:35.973   934  3635 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-29 16:51:35.973   934  3635 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-29 16:51:35.973   934  3635 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-29 16:51:35.973   934  3635 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-29 16:51:35.973   934  3635 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-29 16:51:35.973   934  3635 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-29 16:51:35.973   934  3635 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-29 16:51:35.973   934  3635 D CCodecConfig: }
+12-29 16:51:35.976   934  3635 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-29 16:51:35.977   934  3635 D CCodecConfig: no c2 equivalents for durationUs
+12-29 16:51:35.977   934  3635 D CCodecConfig: no c2 equivalents for track-id
+12-29 16:51:35.977   934  3635 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-29 16:51:35.977   934  3635 D CCodecConfig: no c2 equivalents for flags
+12-29 16:51:35.977   934  3635 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-29 16:51:35.978   934  3635 W Codec2Client: query -- param skipped: index = 1107298332.
+12-29 16:51:35.978   934  3635 D CCodec  : encoding statistics level = 0
+12-29 16:51:35.978   934  3635 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t android._codec-pcm-encoding = 2
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t bitrate = 64000
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t channel-count = 2
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t max-input-size = 65536
+12-29 16:51:35.978   934  3635 D CCodec  :   string mime = "audio/raw"
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t pcm-encoding = 2
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t sample-rate = 48000
+12-29 16:51:35.978   934  3635 D CCodec  : }
+12-29 16:51:35.978   934  3635 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t android._codec-pcm-encoding = 2
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t channel-count = 2
+12-29 16:51:35.978   934  3635 D CCodec  :   string mime = "audio/raw"
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t pcm-encoding = 2
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t sample-rate = 48000
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t channel-mask = 0
+12-29 16:51:35.978   934  3635 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-29 16:51:35.978   934  3635 D CCodec  : }
+12-29 16:51:35.978   934  3635 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-29 16:51:35.978   934  3635 W Codec2Client: query -- param skipped: index = 1342179345.
+12-29 16:51:35.978   934  3635 W Codec2Client: query -- param skipped: index = 2415921170.
+12-29 16:51:35.978   934  3635 D C2Store : Using DMABUF Heaps
+12-29 16:51:35.979   934  3635 D CCodecBufferChannel: [c2.android.raw.decoder#102] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-29 16:51:35.983   486   789 D BufferPoolAccessor2.0: bufferpool2 0x741d60450158 : 0(0 size) total buffers - 0(0 size) used buffers - 150/156 (recycle/alloc) - 6/155 (fetch/transfer)
+12-29 16:51:35.984   757  1884 D BufferPoolAccessor2.0: bufferpool2 0x72bc87c4b628 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/186 (fetch/transfer)
+12-29 16:51:35.984   757  1884 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72bc87c4b628 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 186, 97% unfetched
+12-29 16:51:35.984   757  1884 D BufferPoolAccessor2.0: bufferpool2 0x72bc87c504c8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/168 (fetch/transfer)
+12-29 16:51:35.984   757  1884 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72bc87c504c8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 168, 96% unfetched
+12-29 16:51:35.984   934  3635 I CCodecBufferChannel: [c2.android.raw.decoder#102] Created output block pool with allocatorID 16 => poolID 26 - OK
+12-29 16:51:35.984   934  3635 D CCodecBufferChannel: [c2.android.raw.decoder#102] Configured output block pool ids 26 => OK
+12-29 16:51:35.985   934  3635 I DMABUFHEAPS: Using DMA-BUF heap named: system
+12-29 16:51:35.986   486  3640 D SimpleC2Component: Using output block pool with poolID 26 => got 26 - 0
+12-29 16:51:35.987   467  1705 D MediaBufferGroup: creating MemoryDealer
+12-29 16:51:35.995   519   519 D SignalDetector: Signal strength: 4 178484 178486 b=100
+12-29 16:51:35.996   934  3635 D CCodecBufferChannel: [c2.android.raw.decoder#102] MediaCodec discarded an unknown buffer
+12-29 16:51:35.996   934  3635 D CCodecBufferChannel: [c2.android.raw.decoder#102] MediaCodec discarded an unknown buffer
+12-29 16:51:35.996   934  3635 D CCodecBufferChannel: [c2.android.raw.decoder#102] MediaCodec discarded an unknown buffer
+12-29 16:51:35.997   934  3635 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-29 16:51:35.998   486   503 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x741d60457be8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-29 16:51:35.998   486   789 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-29 16:51:36.006   757   757 D SysUI   : [WatchFaceOverlayModule]hasVoiceInService=true, hasDataInService=true, hasCellHw=true, simStateReady=true, mobileDataEnabled=true
+12-29 16:51:36.006   757   757 D SysUI   : [WFOverlayController]Setting hasVoiceOrDataInService: true, hasCellHw: true, simStateReady: true, mobileDataSettingEnabled: true
+12-29 16:51:36.006   757   757 D SysUI   : [WFOverlayController]Updating icons.
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType CHARGING_MODE_TYPE, isEnabled true
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType MICROPHONE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LOCATION_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType AIRPLANE_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LTE_DISCONNECTED_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BLUETOOTH_OFF_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType PHONE_DISCONNECTED_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [WFOverlayController]Setting untethered safety: false as state is: 
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType UNTETHERED_SAFETY_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_LOW_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType SCREEN_LOCK_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THEATER_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType DO_NOT_DISTURB_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_SAVER_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType WET_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THERMAL_MODE_TYPE, isEnabled false
+12-29 16:51:36.006   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BEDTIME_MODE_TYPE, isEnabled false
+12-29 16:51:36.007   757   757 D SysUI   : [WatchFaceOverlayUi]Update status indicator icon, current icon Charging, new icon Charging.
+12-29 16:51:36.010   757   757 D SysUI   : [StatusIconTrayListener]voiceInService=true, dataInService=true, hasCellHw=true, simStateReady=true, isNetworkConnected=true, mobileDataEnabled=true, connectedToWifi=false, companionDisconnected=true, signalStrength:4
+12-29 16:51:36.010   757   757 D SysUI   : [StatusIconTrayListener]Updating Cellular Single Bar icon with strengthLevel=4
+12-29 16:51:36.011   757   757 D SysUI   : [StatusIconTrayListener]Updated carrier name to: T-Mobile
+12-29 16:51:36.031  3614  3630 I TestRunner: finished: a0_complicazione(it.palinaroma.orologio.ProvaOrologio)

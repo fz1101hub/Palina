@@ -1,793 +1,685 @@
-12-29 16:21:15.411  4104  4120 I TestRunner: started: a1_tabelloneDalTelefono(it.palinaroma.orologio.ProvaOrologio)
-12-29 16:21:15.418  4104  4120 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
-12-29 16:21:15.441  4104  4120 D UiDevice: Turning on screen.
-12-29 16:21:15.515  4104  4120 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10115; state: ENABLED
-12-29 16:21:15.518   742  2219 D SysUI   : [ProtoTilesUpdateRequesterService]Tile update requested for ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
-12-29 16:21:15.519   742  2219 W ProtoTilesManagerImpl: No tile renderer found during update for ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
-12-29 16:21:15.523   842   907 D WearServices: [UpdateRequestReceiver]UpdateRequestReceiver received an update intent: Intent { act=android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL flg=0x10 pkg=com.google.wear.services (has extras) }
-12-29 16:21:15.536   953  1034 D SplashScreenView: Build android.window.SplashScreenView{3800509 V.E...... ......ID 0,0-0,0}
-12-29 16:21:15.536   953  1034 D SplashScreenView: Icon: view: null drawable: null size: 0
-12-29 16:21:15.536   953  1034 D SplashScreenView: Branding: view: android.view.View{d01130e G.ED..... ......I. 0,0-0,0 #1020506 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
-12-29 16:21:15.538  4104  4120 D UiDevice: Waiting 20000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QBasilica San Paolo\E.*$']].
-12-29 16:21:15.542  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:15.553   742   742 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
-12-29 16:21:15.553   742   742 D SysUI   : [HunService]Do not close HUN, enableHideHunOnNewActivity flag disabled
-12-29 16:21:15.556   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
-12-29 16:21:15.608   399   410 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=1000 => granted (7538 us)
-12-29 16:21:15.715  4104  4104 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@abff650 in: PRE_ON_CREATE
-12-29 16:21:15.751  4104  4104 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@abff650 in: CREATED
-12-29 16:21:15.753  4104  4104 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@abff650 in: STARTED
-12-29 16:21:15.756  4104  4104 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@abff650 in: RESUMED
-12-29 16:21:15.759   513   536 W system_server: Long monitor contention with owner android.anim (537) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=1 in java.util.HashMap com.android.server.wm.AccessibilityWindowsPopulator.getWindowsTransformMatrix(java.util.List) for 167ms
-12-29 16:21:15.765   742   742 D SysUI   : [TaskStackChangeHelperV19]onTaskStackChanged
-12-29 16:21:15.768  4104  4104 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10115; state: DISABLED
-12-29 16:21:15.772  4104  4104 W HWUI    : Unknown dataspace 0
-12-29 16:21:15.772   842  1887 D WearServices: [OngoingActivityKeeper]Add Ongoing Activities Listener
-12-29 16:21:15.790   953  1307 D WearableKeyguard: [KeyguardService] setOccluded:false
-12-29 16:21:15.791   742   742 D VRI[ChargingActivity]: visibilityChanged oldVisibility=true newVisibility=false
-12-29 16:21:15.791   953   953 D WearableKeyguard: [KeyguardService] updateKeyguardWindow: WINDOW_UNLOCKED
-12-29 16:21:15.791   953   953 D WearableKeyguard: [KeyguardWindowManager] updateWindow : WINDOW_UNLOCKED nextOccludedState: false
-12-29 16:21:15.791   953   953 D WearableKeyguard: [KeyguardWindowManager] shouldKeyguardLayerBeVisible isLockedNotOccluded : false isRequestingDismiss : false
-12-29 16:21:15.909   742  1438 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=6 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} numActivities=1 lastActiveTime=284145 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@374b26f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7e7fb7c it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=384 topActivityLetterboxHeight=384 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatControlState=hidden}} == ActivityLauncherApp(label=Palina, info=android.content.pm.LauncherActivityInfo@a4e0c05, iconSupplier=dig@bc2d45a)
-12-29 16:21:15.910   742  1438 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 18 ms
-12-29 16:21:15.916   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity} attempting to fetch from ResolveInfo
-12-29 16:21:15.916   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity}, not able to add to default recents
-12-29 16:21:15.922   842  1887 D WearServices: [OngoingActivityKeeper]Remove Ongoing Activities Listener
-12-29 16:21:15.925   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity} attempting to fetch from ResolveInfo
-12-29 16:21:15.926   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity}, not able to add to default recents
-12-29 16:21:15.928  4104  4120 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Charging Screen, displayId=0, id=1, taskId=5, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,384,384)), bounds=Rect(0, 0 - 384, 384), focused=true, active=true, pictureInPicture=false, transitionTime=283820, hasParent=false, isAnchored=false, hasChildren=false]
-12-29 16:21:15.930   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity} attempting to fetch from ResolveInfo
-12-29 16:21:15.932   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity}, not able to add to default recents
-12-29 16:21:15.934   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity} attempting to fetch from ResolveInfo
-12-29 16:21:15.934   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity}, not able to add to default recents
-12-29 16:21:15.935  4104  4120 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cbf; boundsInParent: Rect(0, 0 - 384, 384); boundsInScreen: Rect(0, 0 - 384, 384); boundsInWindow: Rect(0, 0 - 384, 384); packageName: com.google.android.wearable.sysui; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-29 16:21:15.935  4104  4120 W ByMatcher: Skipping null child (0 of 1)
-12-29 16:21:15.937   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity} attempting to fetch from ResolveInfo
-12-29 16:21:15.937   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity}, not able to add to default recents
-12-29 16:21:15.937   742  1438 D SysUI   : [LauncherDefaultRecentsCombiner]Have to merge with 3 default apps
-12-29 16:21:16.045   372   379 I RanchuHwc: logCompositionFallbackIfChanged: layer 11 CompositionType fallback from 2 to 1
-12-29 16:21:16.053   742  4035 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 115 ms
-12-29 16:21:16.089  4104  4120 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cbf; boundsInParent: Rect(0, 0 - 384, 384); boundsInScreen: Rect(0, 0 - 384, 384); boundsInWindow: Rect(0, 0 - 384, 384); packageName: com.google.android.wearable.sysui; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-29 16:21:16.089  4104  4120 W ByMatcher: Skipping null child (0 of 1)
-12-29 16:21:16.105  4104  4111 I it.palinaroma: Background concurrent mark compact GC freed 3832KB AllocSpace bytes, 2(104KB) LOS objects, 49% free, 3981KB/7963KB, paused 763us,2.645ms total 212.290ms
-12-29 16:21:16.126   742   742 D SysUI   : [LauncherViewCache]RECENTS_LAUNCHER notifyDataSetChanged
-12-29 16:21:16.126   742  1438 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for RecentLauncherAppsLiveData#refreshRecentsDataSources
-12-29 16:21:16.162  4104  4104 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10115; state: ENABLED
-12-29 16:21:16.195   513  4142 I EGL_emulation: Opening libGLESv1_CM_emulation.so
-12-29 16:21:16.197   513  4142 I EGL_emulation: Opening libGLESv2_emulation.so
-12-29 16:21:16.209  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:16.219   513  4142 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
-12-29 16:21:16.222  4104  4120 W UiDevice: Active window root not found.
-12-29 16:21:16.233  4104  4120 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Charging Screen, displayId=0, id=1, taskId=5, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,384,384)), bounds=Rect(0, 0 - 384, 384), focused=true, active=true, pictureInPicture=false, transitionTime=283820, hasParent=false, isAnchored=false, hasChildren=false]
-12-29 16:21:16.289   513   882 E DatabaseUtils: Writing exception to parcel
-12-29 16:21:16.289   513   882 E DatabaseUtils: java.lang.SecurityException: Settings key: <reduce_motion> is only readable to apps with targetSdkVersion lower than or equal to: 34
-12-29 16:21:16.289   513   882 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.checkReadableAnnotation(SettingsProvider.java:2293)
-12-29 16:21:16.289   513   882 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.enforceSettingReadable(SettingsProvider.java:2217)
-12-29 16:21:16.289   513   882 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.getGlobalSetting(SettingsProvider.java:1426)
-12-29 16:21:16.289   513   882 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:438)
-12-29 16:21:16.289   513   882 E DatabaseUtils: 	at android.content.ContentProvider.call(ContentProvider.java:2704)
-12-29 16:21:16.289   513   882 E DatabaseUtils: 	at android.content.ContentProvider$Transport.call(ContentProvider.java:633)
-12-29 16:21:16.289   513   882 E DatabaseUtils: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
-12-29 16:21:16.289   513   882 E DatabaseUtils: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
-12-29 16:21:16.289   513   882 E DatabaseUtils: 	at android.os.Binder.execTransact(Binder.java:1444)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: Failed to fetch reduce motion setting, using value: false
-12-29 16:21:16.291  4104  4104 W CompositionLocals: java.lang.SecurityException: Settings key: <reduce_motion> is only readable to apps with targetSdkVersion lower than or equal to: 34
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3183)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.os.Parcel.createException(Parcel.java:3167)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.os.Parcel.readException(Parcel.java:3150)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:202)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:154)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.content.ContentProviderProxy.call(ContentProviderNative.java:764)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.provider.Settings$NameValueCache.getStringForUser(Settings.java:3562)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.provider.Settings$Global.getStringForUser(Settings.java:17804)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.provider.Settings$Global.getString(Settings.java:17787)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at android.provider.Settings$Global.getInt(Settings.java:18004)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.foundation.CompositionLocalsKt.getReducedMotionSettingValue(CompositionLocals.kt:90)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.foundation.CompositionLocalsKt.LocalReduceMotion$lambda$0(CompositionLocals.kt:52)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.foundation.CompositionLocalsKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.ComputedValueHolder.readValue(ValueHolders.kt:56)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalMapKt.read(CompositionLocalMap.kt:88)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.GapComposer.consume(GapComposer.kt:1235)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.navigation.BasicSwipeToDismissBoxNavHostKt.BasicSwipeToDismissBoxNavHost(BasicSwipeToDismissBoxNavHost.kt:290)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.navigation.SwipeDismissableNavHostKt.SwipeDismissableNavHost(SwipeDismissableNavHost.kt:146)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.navigation.SwipeDismissableNavHostKt.SwipeDismissableNavHost(SwipeDismissableNavHost.kt:82)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at it.palinaroma.orologio.PrincipaleKt.AppPalina(Principale.kt:188)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at it.palinaroma.orologio.Principale.onCreate$lambda$0$0(Principale.kt:117)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at it.palinaroma.orologio.Principale.$r8$lambda$x-kfOtAFWewpCXYnIy9cdQ4mBqE(Unknown Source:0)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at it.palinaroma.orologio.Principale$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:428)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.material3.TextKt.ProvideTextStyle(Text.kt:251)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.material3.MaterialThemeKt.MaterialTheme$lambda$0(MaterialTheme.kt:74)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.material3.MaterialThemeKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.wear.compose.material3.MaterialThemeKt.MaterialTheme(MaterialTheme.kt:64)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at it.palinaroma.orologio.Principale.onCreate$lambda$0(Principale.kt:116)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at it.palinaroma.orologio.Principale$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.ComposeView.Content(ComposeView.android.kt:615)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.AbstractComposeView.ensureCompositionCreated$lambda$0$0(ComposeView.android.kt:335)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.AbstractComposeView.$r8$lambda$haJlVCuyZDQPMe6uz0Clg0Uri0w(Unknown Source:0)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.AbstractComposeView$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
-12-29 16:21:16.291  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.CompositionLocalsKt.ProvideCommonCompositionLocals(CompositionLocals.kt:255)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.ComposeViewContext.ProvideCompositionLocals$lambda$4(ComposeViewContext.android.kt:518)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.ComposeViewContext$$ExternalSyntheticLambda4.invoke(D8$$SyntheticClass:0)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.ComposeViewContext.ProvideCompositionLocals$ui(ComposeViewContext.android.kt:490)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.setContent$lambda$0$1(Wrapper.android.kt:126)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.$r8$lambda$6M750dKfgrqZayQXx8RTdC0WEQA(Unknown Source:0)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.internal.Expect_jvmKt.invokeComposable(Expect.jvmAndAndroid.kt:26)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.GapComposer.doCompose-aFTiNEg(GapComposer.kt:2643)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.GapComposer.composeContent--ZbOJvo$runtime(GapComposer.kt:2545)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.CompositionImpl.composeContent(Composition.kt:905)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.Recomposer.composeInitial$runtime(Recomposer.kt:1178)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.CompositionImpl.composeInitial(Composition.kt:735)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.runtime.CompositionImpl.setContent(Composition.kt:702)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.setContent$lambda$0(Wrapper.android.kt:123)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.AndroidComposeView.setOnReadyForComposition(AndroidComposeView.android.kt:2324)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.setContent(Wrapper.android.kt:105)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.onStateChanged(Wrapper.android.kt:155)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.lifecycle.LifecycleRegistry$ObserverWithState.dispatchEvent(LifecycleRegistry.kt:394)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.lifecycle.LifecycleRegistry.addObserver(LifecycleRegistry.kt:249)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.setContent$lambda$0(Wrapper.android.kt:120)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at androidx.compose.ui.platform.AndroidComposeView.onAttachedToWindow(AndroidComposeView.android.kt:2395)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.View.dispatchAttachedToWindow(View.java:22662)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3495)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3502)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3502)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3502)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3502)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3251)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2718)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9937)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1406)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1415)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.Choreographer.doCallbacks(Choreographer.java:1015)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.Choreographer.doFrame(Choreographer.java:945)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1389)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.os.Handler.handleCallback(Handler.java:959)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.os.Handler.dispatchMessage(Handler.java:100)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.os.Looper.loopOnce(Looper.java:232)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.os.Looper.loop(Looper.java:317)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.app.ActivityThread.main(ActivityThread.java:8592)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:878)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: Caused by: android.os.RemoteException: Remote stack trace:
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at com.android.providers.settings.SettingsProvider.checkReadableAnnotation(SettingsProvider.java:2293)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at com.android.providers.settings.SettingsProvider.enforceSettingReadable(SettingsProvider.java:2217)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at com.android.providers.settings.SettingsProvider.getGlobalSetting(SettingsProvider.java:1426)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:438)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 	at android.content.ContentProvider.call(ContentProvider.java:2704)
-12-29 16:21:16.292  4104  4104 W CompositionLocals: 
-12-29 16:21:16.334  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:16.337  4104  4120 W UiDevice: Active window root not found.
-12-29 16:21:16.338  4104  4120 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Charging Screen, displayId=0, id=1, taskId=5, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,384,384)), bounds=Rect(0, 0 - 384, 384), focused=true, active=true, pictureInPicture=false, transitionTime=283820, hasParent=false, isAnchored=false, hasChildren=false]
-12-29 16:21:16.362  4104  4104 D CompatibilityChangeReporter: Compat change id reported: 170233598; UID 10115; state: ENABLED
-12-29 16:21:16.397  4104  4110 I it.palinaroma: JIT allocated 53KB for compiled code of void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int)
-12-29 16:21:16.440  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:16.443  4104  4120 W UiDevice: Active window root not found.
-12-29 16:21:16.444  4104  4120 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Charging Screen, displayId=0, id=1, taskId=5, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,384,384)), bounds=Rect(0, 0 - 384, 384), focused=true, active=true, pictureInPicture=false, transitionTime=283820, hasParent=false, isAnchored=false, hasChildren=false]
-12-29 16:21:16.545  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:16.550  4104  4120 W UiDevice: Active window root not found.
-12-29 16:21:16.551  4104  4120 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Charging Screen, displayId=0, id=1, taskId=5, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,384,384)), bounds=Rect(0, 0 - 384, 384), focused=true, active=true, pictureInPicture=false, transitionTime=283820, hasParent=false, isAnchored=false, hasChildren=false]
-12-29 16:21:16.599   399   410 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10115 pid=4104
-12-29 16:21:16.599   399   410 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10115 => denied (247 us)
-12-29 16:21:16.601   399   410 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10115 pid=4104
-12-29 16:21:16.601   399   410 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10115 => denied (1507 us)
-12-29 16:21:16.605   399   410 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10115 pid=4104
-12-29 16:21:16.605   399   410 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10115 => denied (4231 us)
-12-29 16:21:16.605   399   630 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10115 pid=0
-12-29 16:21:16.605   399   630 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10115 => denied (6441 us)
-12-29 16:21:16.607  4104  4138 I EGL_emulation: Opening libGLESv1_CM_emulation.so
-12-29 16:21:16.608  4104  4138 I EGL_emulation: Opening libGLESv2_emulation.so
-12-29 16:21:16.620  4104  4138 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
-12-29 16:21:16.636   147   147 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-29 16:21:16.636  4104  4138 I Gralloc4: mapper 4.x is not supported
-12-29 16:21:16.670  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:16.977   775  2096 D TrafficStats: tagSocket(105) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 45236): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:17.023   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:17.024   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:17.024   775  2096 D TrafficStats: tagSocket(105) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 57422): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:17.026   775  2096 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
-12-29 16:21:17.651  4104  4104 W it.palinaroma: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, reflection, allowed)
-12-29 16:21:17.657   513   882 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10115 pid=0
-12-29 16:21:17.658   513   882 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10115 => denied (6548 us)
-12-29 16:21:17.658   513   882 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10115 pid=0
-12-29 16:21:17.658   513   882 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10115 => denied (185 us)
-12-29 16:21:17.658   513   882 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10115 pid=0
-12-29 16:21:17.658   513   882 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10115 => denied (26 us)
-12-29 16:21:17.661  4104  4117 I HWUI    : Davey! duration=1716ms; Flags=1, FrameTimelineVsyncId=10897, IntendedVsync=284538392552, Vsync=284538392552, InputEventId=0, HandleInputStart=284539771227, AnimationStart=284539773309, PerformTraversalsStart=284539773985, DrawStart=285249901085, FrameDeadline=284555059218, FrameInterval=284539765299, FrameStartTime=16666666, SyncQueued=285267996482, SyncStart=285268666096, IssueDrawCommandsStart=285271674008, SwapBuffers=286014110246, FrameCompleted=286255389975, DequeueBufferDuration=4064, QueueBufferDuration=259463, GpuCompleted=286255389975, SwapBuffersCompleted=286248894306, DisplayPresentTime=288234774265332736, CommandSubmissionCompleted=286014110246, 
-12-29 16:21:17.666   513   533 W ziparchive: Unable to open '/data/app/~~aO0edUNcifATMGCHJW0nKQ==/it.palinaroma-Ev6C3_EblBcb0cSuGS9fBQ==/base.dm': No such file or directory
-12-29 16:21:17.667   513   533 I ActivityTaskManager: Displayed it.palinaroma/.orologio.Principale for user 0: +2s142ms
-12-29 16:21:17.687  4104  4104 I Choreographer: Skipped 97 frames!  The application may be doing too much work on its main thread.
-12-29 16:21:17.690   372   379 I RanchuHwc: logCompositionFallbackIfChanged: layer 12 CompositionType fallback from 2 to 1
-12-29 16:21:17.701   513   882 W InputManager-JNI: Input channel object '3f26bc8 Splash Screen it.palinaroma (client)' was disposed without first being removed with the input manager!
-12-29 16:21:18.095   742   742 D SysUI   : [ChargingActivity]onStop
-12-29 16:21:18.175  4104  4115 I HWUI    : Davey! duration=2050ms; Flags=0, FrameTimelineVsyncId=10912, IntendedVsync=284655059214, Vsync=286271725816, InputEventId=0, HandleInputStart=286286535421, AnimationStart=286286536556, PerformTraversalsStart=286299286414, DrawStart=286299399493, FrameDeadline=286288392482, FrameInterval=286286118273, FrameStartTime=16666666, SyncQueued=286303225445, SyncStart=286303340328, IssueDrawCommandsStart=286303420453, SwapBuffers=286522563487, FrameCompleted=286705415143, DequeueBufferDuration=3876, QueueBufferDuration=338930, GpuCompleted=286705415143, SwapBuffersCompleted=286687793075, DisplayPresentTime=288234774265332736, CommandSubmissionCompleted=286522563487, 
-12-29 16:21:18.254   513  1878 I ImeTracker: it.palinaroma:156486da: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
-12-29 16:21:18.254   513  1878 I ImeTracker: it.palinaroma:156486da: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-29 16:21:18.263  1542  1542 I WearInputMethodService: WearInputMethodService.onBindInput():1017 
-12-29 16:21:18.321   775  2129 I FontLog : (REDACTED) Received query %s, URI %s
-12-29 16:21:18.321   775  2129 I FontLog : (REDACTED) Query [%s] resolved to %s
-12-29 16:21:18.370   742   742 D SysUI   : [ChargingActivity]onSaveInstanceState
-12-29 16:21:18.376  1542  1542 I WearInputMethodService: WearInputMethodService.onFinishInput():2248 
-12-29 16:21:18.376  1542  1542 I WearInputMethodService: WearInputMethodService.onStartInput():1732 
-12-29 16:21:18.376  1542  1542 I WearInputMethodService: WearInputMethodService.onStartInput():1744 onStartInput(), Dummy InputConnection bound
-12-29 16:21:18.409   513  2755 W system_server: Long monitor contention with owner binder:513_16 (1878) at void com.android.server.inputmethod.InputMethodManagerService.onSessionCreated(com.android.server.inputmethod.IInputMethodInvoker, com.android.internal.inputmethod.IInputMethodSession, android.view.InputChannel)(InputMethodManagerService.java:2779) waiters=1 in void com.android.server.inputmethod.InputMethodManagerService.reportFullscreenMode(android.os.IBinder, boolean) for 121ms
-12-29 16:21:18.503   331  4152 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10087 0}
-12-29 16:21:18.504   331  4153 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
-12-29 16:21:18.504   331  4154 I resolv  : res_nmkquery: (QUERY, IN, A)
-12-29 16:21:18.512   331  4153 I resolv  : res_nsend: used send_dg 80 terrno: 0
-12-29 16:21:18.513   331  4153 I resolv  : doQuery: rcode=0, ancount=1, return value=80
-12-29 16:21:18.525   331  4154 I resolv  : res_nsend: used send_dg 68 terrno: 0
-12-29 16:21:18.525   331  4154 I resolv  : doQuery: rcode=0, ancount=1, return value=68
-12-29 16:21:18.527   775  3895 D TrafficStats: tagSocket(105) with statsTag=0x30006001, statsUid=10087
-12-29 16:21:18.528  4104  4111 I it.palinaroma: Background concurrent mark compact GC freed 2678KB AllocSpace bytes, 1(16KB) LOS objects, 49% free, 5649KB/11MB, paused 493us,2.570ms total 423.425ms
-12-29 16:21:18.541   775  3895 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-29 16:21:18.542   775  3895 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@241217086@24.12.17 (240804-623887440):219)
-12-29 16:21:18.543   775  3895 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@241217086@24.12.17 (240804-623887440):4)
-12-29 16:21:18.571   775  3895 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-29 16:21:18.572   775  3895 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@241217086@24.12.17 (240804-623887440):219)
-12-29 16:21:18.572   775  3895 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@241217086@24.12.17 (240804-623887440):4)
-12-29 16:21:18.618  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:18.620   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:18.620   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:18.622   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:18.792   775  3895 E GmsTaskScheduler: sendWakeUpEvent called on SchedulerClientBroadcastStrategy
-12-29 16:21:18.842   775  3704 I FontLog : (REDACTED) Updating from directory version %d to %d from disk
-12-29 16:21:18.858   775  3895 I FontLog : (REDACTED) Using directory in FlatBuffer format
-12-29 16:21:18.884  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:18.991  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:19.097  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:19.103   775  4158 E GmsTaskScheduler: sendWakeUpEvent called on SchedulerClientBroadcastStrategy
-12-29 16:21:19.204  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:19.223   979   979 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=287822 mSleepTimeMs=0 mIdleTimeMs=279634 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
-12-29 16:21:19.310  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:19.376   775  2129 I FontLog : (REDACTED) Fetch %s end status %s
-12-29 16:21:19.382   775  2129 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
-12-29 16:21:19.393   775  2129 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
-12-29 16:21:19.423  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:19.528  4104  4138 D EGL_emulation: app_time_stats: avg=469.70ms min=112.21ms max=957.96ms count=4
-12-29 16:21:19.531  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:19.639  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:19.746  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:19.819   513   513 D SignalDetector: Signal strength: 4 288417 288418 b=100
-12-29 16:21:19.824   742   742 D SysUI   : [WatchFaceOverlayModule]hasVoiceInService=true, hasDataInService=true, hasCellHw=true, simStateReady=true, mobileDataEnabled=true
-12-29 16:21:19.824   742   742 D SysUI   : [WFOverlayController]Setting hasVoiceOrDataInService: true, hasCellHw: true, simStateReady: true, mobileDataSettingEnabled: true
-12-29 16:21:19.824   742   742 D SysUI   : [WFOverlayController]Updating icons.
-12-29 16:21:19.824   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType CHARGING_MODE_TYPE, isEnabled true
-12-29 16:21:19.824   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType MICROPHONE_TYPE, isEnabled false
-12-29 16:21:19.824   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LOCATION_TYPE, isEnabled false
-12-29 16:21:19.824   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType AIRPLANE_MODE_TYPE, isEnabled false
-12-29 16:21:19.824   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LTE_DISCONNECTED_MODE_TYPE, isEnabled false
-12-29 16:21:19.824   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BLUETOOTH_OFF_TYPE, isEnabled false
-12-29 16:21:19.824   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType PHONE_DISCONNECTED_MODE_TYPE, isEnabled false
-12-29 16:21:19.824   742   742 D SysUI   : [WFOverlayController]Setting untethered safety: false as state is: 
-12-29 16:21:19.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType UNTETHERED_SAFETY_TYPE, isEnabled false
-12-29 16:21:19.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_LOW_MODE_TYPE, isEnabled false
-12-29 16:21:19.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType SCREEN_LOCK_MODE_TYPE, isEnabled false
-12-29 16:21:19.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THEATER_MODE_TYPE, isEnabled false
-12-29 16:21:19.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType DO_NOT_DISTURB_MODE_TYPE, isEnabled false
-12-29 16:21:19.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_SAVER_MODE_TYPE, isEnabled false
-12-29 16:21:19.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType WET_MODE_TYPE, isEnabled false
-12-29 16:21:19.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THERMAL_MODE_TYPE, isEnabled false
-12-29 16:21:19.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BEDTIME_MODE_TYPE, isEnabled false
-12-29 16:21:19.825   742   742 D SysUI   : [WatchFaceOverlayUi]Update status indicator icon, current icon Charging, new icon Charging.
-12-29 16:21:19.830   742   742 D SysUI   : [StatusIconTrayListener]voiceInService=true, dataInService=true, hasCellHw=true, simStateReady=true, isNetworkConnected=true, mobileDataEnabled=true, connectedToWifi=false, companionDisconnected=true, signalStrength:4
-12-29 16:21:19.830   742   742 D SysUI   : [StatusIconTrayListener]Updating Cellular Single Bar icon with strengthLevel=4
-12-29 16:21:19.831   742   742 D SysUI   : [StatusIconTrayListener]Updated carrier name to: T-Mobile
-12-29 16:21:19.853  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:19.958  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:20.066  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:20.177  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:20.220   513   649 W BestClock: java.time.DateTimeException: Missing network time fix
-12-29 16:21:20.242   331   331 I netd    : tetherGetStats() -> {[]} <0.67ms>
-12-29 16:21:20.245   513   649 W BestClock: java.time.DateTimeException: Missing network time fix
-12-29 16:21:20.247   331   331 I netd    : bandwidthSetGlobalAlert(2097152) <0.30ms>
-12-29 16:21:20.280  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:20.316   742  2050 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
-12-29 16:21:20.322   953  4128 D BufferPoolAccessor2.0: bufferpool2 0x7d39fa1d8f58 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 2/4 (fetch/transfer)
-12-29 16:21:20.322   953  4128 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
-12-29 16:21:20.386  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:20.390   479   740 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-29 16:21:20.441  4104  4159 D ProfileInstaller: Installing profile for it.palinaroma
-12-29 16:21:20.490  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:20.597  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:20.703  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:20.710   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:20.711   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:20.712   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:20.814  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:20.917  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.023  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.027   775  2096 D TrafficStats: tagSocket(171) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 45246): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:21.029   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:21.029   775  2096 D TrafficStats: tagSocket(171) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 57424): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:21.034   775  2096 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
-12-29 16:21:21.127  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.231  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.337  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.442  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.549  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.655  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.760  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.850   331  4161 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10087 0}
-12-29 16:21:21.851   331  4162 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
-12-29 16:21:21.851   331  4162 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a77412df9d0
-12-29 16:21:21.851   331  4162 I resolv  : doQuery: rcode=0, ancount=8, return value=273
-12-29 16:21:21.852   331  4163 I resolv  : res_nmkquery: (QUERY, IN, A)
-12-29 16:21:21.852   331  4163 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a76112e9c30
-12-29 16:21:21.852   331  4163 I resolv  : doQuery: rcode=0, ancount=8, return value=425
-12-29 16:21:21.863  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:21.967  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:22.071  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:22.175  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:22.279  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:22.382  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:22.485  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:22.589  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:22.692  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:22.798  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:22.799   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:22.800   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:22.802   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:22.913  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.019  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.123  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.230  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.333  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.439  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.542  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.649  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.758  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.865  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:23.968  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.077  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.180  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.235   979   979 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=292834 mSleepTimeMs=0 mIdleTimeMs=284644 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
-12-29 16:21:24.283  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.387  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.493  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.600  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.704  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.814  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.816   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:24.820   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:24.821   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:24.923  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:24.939  4104  4111 W it.palinaroma: Cleared Reference was only reachable from finalizer (only reported once)
-12-29 16:21:25.026  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:25.034   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 38548): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:25.037   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:25.037   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 54828): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:25.041   775  2096 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
-12-29 16:21:25.132  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:25.239  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:25.343  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:25.448  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:25.553  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:25.663  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:25.765  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:25.868  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:25.971  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.077  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.179  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.282  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.386  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.492  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.597  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.700  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.804  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.907  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:26.909   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:26.912   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:26.913   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:27.018  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:27.123  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:27.226  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:27.330  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:27.435  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:27.538  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:27.643  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:27.747  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:27.851  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:27.955  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:28.059  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:28.162  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:28.269  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:28.374  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:28.477  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:28.584  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:28.688  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:28.793  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:28.896  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.004  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.007   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:29.007   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:29.012   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:29.042   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 38562): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:29.044   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:29.045   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:29.045   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 54836): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:29.047   775  2096 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
-12-29 16:21:29.119  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.225  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.329  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.434  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.538  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.643  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.746  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.819   513   513 D SignalDetector: Signal strength: 4 298417 298418 b=100
-12-29 16:21:29.825   742   742 D SysUI   : [WatchFaceOverlayModule]hasVoiceInService=true, hasDataInService=true, hasCellHw=true, simStateReady=true, mobileDataEnabled=true
-12-29 16:21:29.825   742   742 D SysUI   : [WFOverlayController]Setting hasVoiceOrDataInService: true, hasCellHw: true, simStateReady: true, mobileDataSettingEnabled: true
-12-29 16:21:29.825   742   742 D SysUI   : [WFOverlayController]Updating icons.
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType CHARGING_MODE_TYPE, isEnabled true
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType MICROPHONE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LOCATION_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType AIRPLANE_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LTE_DISCONNECTED_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BLUETOOTH_OFF_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType PHONE_DISCONNECTED_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [WFOverlayController]Setting untethered safety: false as state is: 
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType UNTETHERED_SAFETY_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_LOW_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType SCREEN_LOCK_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THEATER_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType DO_NOT_DISTURB_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_SAVER_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType WET_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THERMAL_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BEDTIME_MODE_TYPE, isEnabled false
-12-29 16:21:29.825   742   742 D SysUI   : [WatchFaceOverlayUi]Update status indicator icon, current icon Charging, new icon Charging.
-12-29 16:21:29.826   742   742 D SysUI   : [StatusIconTrayListener]voiceInService=true, dataInService=true, hasCellHw=true, simStateReady=true, isNetworkConnected=true, mobileDataEnabled=true, connectedToWifi=false, companionDisconnected=true, signalStrength:4
-12-29 16:21:29.826   742   742 D SysUI   : [StatusIconTrayListener]Updating Cellular Single Bar icon with strengthLevel=4
-12-29 16:21:29.827   742   742 D SysUI   : [StatusIconTrayListener]Updated carrier name to: T-Mobile
-12-29 16:21:29.849  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:29.952  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:30.057  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:30.162  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:30.266  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:30.371  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:30.476  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:30.579  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:30.684  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:30.787  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:30.893  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.000  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.106  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.109   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:31.109   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:31.111   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:31.213  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.319  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.425  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.532  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.636  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.742  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.846  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:31.951  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:32.058  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:32.165  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:32.268  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:32.374  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:32.478  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:32.582  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:32.688  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:32.795  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:32.900  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.004  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.047   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 41696): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:33.050   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:33.050   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: Error writing to device
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 47836): connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: 	... 11 more
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: Socket closed
-12-29 16:21:33.056   775  2096 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
-12-29 16:21:33.109  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.111   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:33.112   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:33.113   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:33.224  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.331  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.438  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.546  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.552  4104  4138 D EGL_emulation: app_time_stats: avg=7007.07ms min=9.06ms max=14005.08ms count=2
-12-29 16:21:33.664  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.768  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.874  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:33.979  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:34.084  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:34.186  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:34.290  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:34.394  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:34.498  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:34.604  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:34.707  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:34.811  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:34.916  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:35.021  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:35.124  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:35.126   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:35.127   513   513 W IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:21:35.128   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
-12-29 16:21:35.232  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:35.337  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:35.440  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:35.543  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:21:35.545  4104  4120 E TestRunner: failed: a1_tabelloneDalTelefono(it.palinaroma.orologio.ProvaOrologio)
-12-29 16:21:35.546  4104  4120 E TestRunner: ----- begin exception -----
-12-29 16:21:35.546  4104  4120 E TestRunner: java.lang.AssertionError: compare la fermata
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.Assert.fail(Assert.java:89)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.Assert.assertTrue(Assert.java:42)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at it.palinaroma.orologio.ProvaOrologio.a1_tabelloneDalTelefono(ProvaOrologio.kt:77)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:21:35.546  4104  4120 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
-12-29 16:21:35.546  4104  4120 E TestRunner: ----- end exception -----
-12-29 16:21:35.547  4104  4120 I TestRunner: finished: a1_tabelloneDalTelefono(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:51:36.033  3614  3630 I TestRunner: started: a1_tabelloneDalTelefono(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:51:36.035  3614  3630 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-29 16:51:36.050  3614  3630 D UiDevice: Turning on screen.
+12-29 16:51:36.086  3614  3630 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10115; state: ENABLED
+12-29 16:51:36.090   854   898 D WearServices: [UpdateRequestReceiver]UpdateRequestReceiver received an update intent: Intent { act=android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL flg=0x10 pkg=com.google.wear.services (has extras) }
+12-29 16:51:36.093   757   895 D SysUI   : [ProtoTilesUpdateRequesterService]Tile update requested for ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
+12-29 16:51:36.093   757   895 W ProtoTilesManagerImpl: No tile renderer found during update for ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
+12-29 16:51:36.100   934  1003 D SplashScreenView: Build android.window.SplashScreenView{ab09c3e V.E...... ......ID 0,0-0,0}
+12-29 16:51:36.100   934  1003 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-29 16:51:36.100   934  1003 D SplashScreenView: Branding: view: android.view.View{2c19a9f G.ED..... ......I. 0,0-0,0 #1020506 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-29 16:51:36.101  3614  3630 D UiDevice: Waiting 20000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QBasilica San Paolo\E.*$']].
+12-29 16:51:36.102  3614  3630 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
+12-29 16:51:36.106   757   757 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
+12-29 16:51:36.106   757   757 D SysUI   : [HunService]Do not close HUN, enableHideHunOnNewActivity flag disabled
+12-29 16:51:36.122   405   405 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-29 16:51:36.206  3614  3614 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@a643293 in: PRE_ON_CREATE
+12-29 16:51:36.211   757   757 D SysUI   : [TaskStackChangeHelperV19]onTaskStackChanged
+12-29 16:51:36.237   854  2192 D WearServices: [OngoingActivityKeeper]Add Ongoing Activities Listener
+12-29 16:51:36.239   757   757 D VRI[ChargingActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-29 16:51:36.239   934  1654 D WearableKeyguard: [KeyguardService] setOccluded:false
+12-29 16:51:36.239   934   934 D WearableKeyguard: [KeyguardService] updateKeyguardWindow: WINDOW_UNLOCKED
+12-29 16:51:36.239   934   934 D WearableKeyguard: [KeyguardWindowManager] updateWindow : WINDOW_UNLOCKED nextOccludedState: false
+12-29 16:51:36.239   934   934 D WearableKeyguard: [KeyguardWindowManager] shouldKeyguardLayerBeVisible isLockedNotOccluded : false isRequestingDismiss : false
+12-29 16:51:36.357   379  3035 I RanchuHwc: logCompositionFallbackIfChanged: layer 14 CompositionType fallback from 2 to 1
+12-29 16:51:36.362   854  2192 D WearServices: [OngoingActivityKeeper]Remove Ongoing Activities Listener
+12-29 16:51:36.381  3614  3614 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@a643293 in: CREATED
+12-29 16:51:36.381  3614  3614 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@a643293 in: STARTED
+12-29 16:51:36.383  3614  3614 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@a643293 in: RESUMED
+12-29 16:51:36.385  3614  3614 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10115; state: DISABLED
+12-29 16:51:36.386   757   802 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=6 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} numActivities=1 lastActiveTime=178594 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@dbd5801} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{c34f6a6 it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=384 topActivityLetterboxHeight=384 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatControlState=hidden}} == ActivityLauncherApp(label=Palina, info=android.content.pm.LauncherActivityInfo@17c8e7, iconSupplier=dig@3011c94)
+12-29 16:51:36.386   757   802 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 154 ms
+12-29 16:51:36.387  3614  3614 W HWUI    : Unknown dataspace 0
+12-29 16:51:36.388   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity} attempting to fetch from ResolveInfo
+12-29 16:51:36.388   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity}, not able to add to default recents
+12-29 16:51:36.388   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:51:36.388   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity}, not able to add to default recents
+12-29 16:51:36.393   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity} attempting to fetch from ResolveInfo
+12-29 16:51:36.393   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity}, not able to add to default recents
+12-29 16:51:36.394   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:51:36.394   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity}, not able to add to default recents
+12-29 16:51:36.394   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:51:36.394   757   802 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity}, not able to add to default recents
+12-29 16:51:36.395   757   802 D SysUI   : [LauncherDefaultRecentsCombiner]Have to merge with 3 default apps
+12-29 16:51:36.395   757  3538 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
+12-29 16:51:36.396   757   757 D SysUI   : [LauncherViewCache]RECENTS_LAUNCHER notifyDataSetChanged
+12-29 16:51:36.397   757   802 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for RecentLauncherAppsLiveData#refreshRecentsDataSources
+12-29 16:51:36.412  3614  3620 I it.palinaroma: JIT allocated 53KB for compiled code of void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-29 16:51:36.442   519  3654 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-29 16:51:36.442   519  3654 I EGL_emulation: Opening libGLESv2_emulation.so
+12-29 16:51:36.448   519  3654 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 16:51:36.509  3614  3614 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10115; state: ENABLED
+12-29 16:51:36.597   519   535 E DatabaseUtils: Writing exception to parcel
+12-29 16:51:36.597   519   535 E DatabaseUtils: java.lang.SecurityException: Settings key: <reduce_motion> is only readable to apps with targetSdkVersion lower than or equal to: 34
+12-29 16:51:36.597   519   535 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.checkReadableAnnotation(SettingsProvider.java:2293)
+12-29 16:51:36.597   519   535 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.enforceSettingReadable(SettingsProvider.java:2217)
+12-29 16:51:36.597   519   535 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.getGlobalSetting(SettingsProvider.java:1426)
+12-29 16:51:36.597   519   535 E DatabaseUtils: 	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:438)
+12-29 16:51:36.597   519   535 E DatabaseUtils: 	at android.content.ContentProvider.call(ContentProvider.java:2704)
+12-29 16:51:36.597   519   535 E DatabaseUtils: 	at android.content.ContentProvider$Transport.call(ContentProvider.java:633)
+12-29 16:51:36.597   519   535 E DatabaseUtils: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+12-29 16:51:36.597   519   535 E DatabaseUtils: 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-29 16:51:36.597   519   535 E DatabaseUtils: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: Failed to fetch reduce motion setting, using value: false
+12-29 16:51:36.597  3614  3614 W CompositionLocals: java.lang.SecurityException: Settings key: <reduce_motion> is only readable to apps with targetSdkVersion lower than or equal to: 34
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3183)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.os.Parcel.createException(Parcel.java:3167)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.os.Parcel.readException(Parcel.java:3150)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:202)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:154)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.content.ContentProviderProxy.call(ContentProviderNative.java:764)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.provider.Settings$NameValueCache.getStringForUser(Settings.java:3562)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.provider.Settings$Global.getStringForUser(Settings.java:17804)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.provider.Settings$Global.getString(Settings.java:17787)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.provider.Settings$Global.getInt(Settings.java:18004)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.foundation.CompositionLocalsKt.getReducedMotionSettingValue(CompositionLocals.kt:90)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.foundation.CompositionLocalsKt.LocalReduceMotion$lambda$0(CompositionLocals.kt:52)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.foundation.CompositionLocalsKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.ComputedValueHolder.readValue(ValueHolders.kt:56)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalMapKt.read(CompositionLocalMap.kt:88)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.GapComposer.consume(GapComposer.kt:1235)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.navigation.BasicSwipeToDismissBoxNavHostKt.BasicSwipeToDismissBoxNavHost(BasicSwipeToDismissBoxNavHost.kt:290)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.navigation.SwipeDismissableNavHostKt.SwipeDismissableNavHost(SwipeDismissableNavHost.kt:146)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.navigation.SwipeDismissableNavHostKt.SwipeDismissableNavHost(SwipeDismissableNavHost.kt:82)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at it.palinaroma.orologio.PrincipaleKt.AppPalina(Principale.kt:189)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at it.palinaroma.orologio.Principale.onCreate$lambda$0$0(Principale.kt:118)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at it.palinaroma.orologio.Principale.$r8$lambda$x-kfOtAFWewpCXYnIy9cdQ4mBqE(Unknown Source:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at it.palinaroma.orologio.Principale$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:428)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.material3.TextKt.ProvideTextStyle(Text.kt:251)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.material3.MaterialThemeKt.MaterialTheme$lambda$0(MaterialTheme.kt:74)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.material3.MaterialThemeKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.wear.compose.material3.MaterialThemeKt.MaterialTheme(MaterialTheme.kt:64)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at it.palinaroma.orologio.Principale.onCreate$lambda$0(Principale.kt:117)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at it.palinaroma.orologio.Principale$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.ComposeView.Content(ComposeView.android.kt:615)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.AbstractComposeView.ensureCompositionCreated$lambda$0$0(ComposeView.android.kt:335)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.AbstractComposeView.$r8$lambda$haJlVCuyZDQPMe6uz0Clg0Uri0w(Unknown Source:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.AbstractComposeView$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.CompositionLocalsKt.ProvideCommonCompositionLocals(CompositionLocals.kt:255)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.ComposeViewContext.ProvideCompositionLocals$lambda$4(ComposeViewContext.android.kt:518)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.ComposeViewContext$$ExternalSyntheticLambda4.invoke(D8$$SyntheticClass:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.ComposeViewContext.ProvideCompositionLocals$ui(ComposeViewContext.android.kt:490)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.setContent$lambda$0$1(Wrapper.android.kt:126)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.$r8$lambda$6M750dKfgrqZayQXx8RTdC0WEQA(Unknown Source:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.internal.Expect_jvmKt.invokeComposable(Expect.jvmAndAndroid.kt:26)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.GapComposer.doCompose-aFTiNEg(GapComposer.kt:2643)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.GapComposer.composeContent--ZbOJvo$runtime(GapComposer.kt:2545)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.CompositionImpl.composeContent(Composition.kt:905)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.Recomposer.composeInitial$runtime(Recomposer.kt:1178)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.CompositionImpl.composeInitial(Composition.kt:735)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.runtime.CompositionImpl.setContent(Composition.kt:702)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.setContent$lambda$0(Wrapper.android.kt:123)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.AndroidComposeView.setOnReadyForComposition(AndroidComposeView.android.kt:2324)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.setContent(Wrapper.android.kt:105)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.onStateChanged(Wrapper.android.kt:155)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.lifecycle.LifecycleRegistry$ObserverWithState.dispatchEvent(LifecycleRegistry.kt:394)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.lifecycle.LifecycleRegistry.addObserver(LifecycleRegistry.kt:249)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition.setContent$lambda$0(Wrapper.android.kt:120)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.WrappedComposition$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at androidx.compose.ui.platform.AndroidComposeView.onAttachedToWindow(AndroidComposeView.android.kt:2395)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.View.dispatchAttachedToWindow(View.java:22662)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3495)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3502)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3502)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3502)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3502)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3251)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2718)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9937)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1406)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1415)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.Choreographer.doCallbacks(Choreographer.java:1015)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.Choreographer.doFrame(Choreographer.java:945)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1389)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.os.Looper.loop(Looper.java:317)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at android.app.ActivityThread.main(ActivityThread.java:8592)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-29 16:51:36.597  3614  3614 W CompositionLocals: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:878)
+12-29 16:51:36.617  3614  3630 W UiDevice: Active window root not found.
+12-29 16:51:36.626  3614  3630 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Charging Screen, displayId=0, id=1, taskId=5, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,384,384)), bounds=Rect(0, 0 - 384, 384), focused=true, active=true, pictureInPicture=false, transitionTime=178436, hasParent=false, isAnchored=false, hasChildren=false]
+12-29 16:51:36.643  3614  3614 D CompatibilityChangeReporter: Compat change id reported: 170233598; UID 10115; state: ENABLED
+12-29 16:51:36.733  3614  3630 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
+12-29 16:51:36.736  3614  3630 W UiDevice: Active window root not found.
+12-29 16:51:36.737  3614  3630 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Charging Screen, displayId=0, id=1, taskId=5, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,384,384)), bounds=Rect(0, 0 - 384, 384), focused=true, active=true, pictureInPicture=false, transitionTime=178436, hasParent=false, isAnchored=false, hasChildren=false]
+12-29 16:51:36.758   405  1405 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10115 pid=0
+12-29 16:51:36.758   405   575 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10115 pid=3614
+12-29 16:51:36.758   405  1405 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10115 => denied (301 us)
+12-29 16:51:36.758   405   575 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10115 => denied (128 us)
+12-29 16:51:36.758   405  1405 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10115 pid=0
+12-29 16:51:36.758   405  1405 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10115 => denied (316 us)
+12-29 16:51:36.758   405  1405 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10115 pid=0
+12-29 16:51:36.758   405  1405 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10115 => denied (78 us)
+12-29 16:51:36.759   405   575 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10115 pid=3614
+12-29 16:51:36.759   405   575 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10115 => denied (1187 us)
+12-29 16:51:36.760  3614  3650 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-29 16:51:36.760  3614  3650 I EGL_emulation: Opening libGLESv2_emulation.so
+12-29 16:51:36.765  3614  3650 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 16:51:36.778   147   147 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 16:51:36.778  3614  3650 I Gralloc4: mapper 4.x is not supported
+12-29 16:51:36.923   854   854 D WearServices: [GcoreWearableListenerService]onDestroy()
+12-29 16:51:36.951  3614  3630 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
+12-29 16:51:37.318  3614  3614 W it.palinaroma: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, reflection, allowed)
+12-29 16:51:37.319   519  3110 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10115 pid=0
+12-29 16:51:37.319   519  3110 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10115 => denied (149 us)
+12-29 16:51:37.319   519  3110 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10115 pid=0
+12-29 16:51:37.319   519  3110 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10115 => denied (20 us)
+12-29 16:51:37.319   519  3110 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10115 pid=0
+12-29 16:51:37.319   519  3110 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10115 => denied (12 us)
+12-29 16:51:37.323  3614  3625 I HWUI    : Davey! duration=916ms; Flags=1, FrameTimelineVsyncId=8909, IntendedVsync=178895484741, Vsync=178895484741, InputEventId=0, HandleInputStart=178895734624, AnimationStart=178895735556, PerformTraversalsStart=178895735886, DrawStart=179280343365, FrameDeadline=178912151407, FrameInterval=178895730789, FrameStartTime=16666666, SyncQueued=179289300852, SyncStart=179289602963, IssueDrawCommandsStart=179290215506, SwapBuffers=179713585145, FrameCompleted=179812396068, DequeueBufferDuration=3204, QueueBufferDuration=202042, GpuCompleted=179812396068, SwapBuffersCompleted=179806776277, DisplayPresentTime=288234774265332736, CommandSubmissionCompleted=179713585145, 
+12-29 16:51:37.324   519   539 W ziparchive: Unable to open '/data/app/~~N78xRpmND2MzjJmNJljC_g==/it.palinaroma-3JYu_xV97wHD14thBY9JXw==/base.dm': No such file or directory
+12-29 16:51:37.324   519   539 I ActivityTaskManager: Displayed it.palinaroma/.orologio.Principale for user 0: +1s233ms
+12-29 16:51:37.340  3614  3614 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+12-29 16:51:37.356   379  3035 I RanchuHwc: logCompositionFallbackIfChanged: layer 15 CompositionType fallback from 2 to 1
+12-29 16:51:37.419   801  2269 I FontLog : (REDACTED) Received query %s, URI %s
+12-29 16:51:37.419   801  2269 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-29 16:51:37.554   519   729 I ImeTracker: it.palinaroma:f030960c: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-29 16:51:37.554   519   729 I ImeTracker: it.palinaroma:f030960c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 16:51:37.598   336  3662 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10087 0}
+12-29 16:51:37.600   336  3664 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 16:51:37.686   336  3663 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 16:51:37.687  3614  3625 I HWUI    : Davey! duration=1116ms; Flags=0, FrameTimelineVsyncId=8931, IntendedVsync=178928818073, Vsync=179828818037, InputEventId=0, HandleInputStart=179830549987, AnimationStart=179830551159, PerformTraversalsStart=179837623184, DrawStart=179837671576, FrameDeadline=179845484703, FrameInterval=179830370550, FrameStartTime=16666666, SyncQueued=179840116442, SyncStart=179840157264, IssueDrawCommandsStart=179840202782, SwapBuffers=179955990118, FrameCompleted=180045725277, DequeueBufferDuration=6910, QueueBufferDuration=243954, GpuCompleted=180045725277, SwapBuffersCompleted=180031706974, DisplayPresentTime=288234774265332736, CommandSubmissionCompleted=179955990118, 
+12-29 16:51:37.734   336  3663 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-29 16:51:37.735   519   725 W InputManager-JNI: Input channel object '5a5a914 Splash Screen it.palinaroma (client)' was disposed without first being removed with the input manager!
+12-29 16:51:37.736   336  3663 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-29 16:51:37.777   757   757 D SysUI   : [ChargingActivity]onStop
+12-29 16:51:37.798   336  3664 I resolv  : res_nsend: used send_dg 51 terrno: 0
+12-29 16:51:37.798   336  3664 I resolv  : doQuery: rcode=0, ancount=1, return value=51
+12-29 16:51:37.864  1449  1449 I WearInputMethodService: WearInputMethodService.onBindInput():1017 
+12-29 16:51:37.874   757   757 D SysUI   : [ChargingActivity]onSaveInstanceState
+12-29 16:51:37.875  1449  1449 I WearInputMethodService: WearInputMethodService.onFinishInput():2248 
+12-29 16:51:37.875  1449  1449 I WearInputMethodService: WearInputMethodService.onStartInput():1732 
+12-29 16:51:37.875  1449  1449 I WearInputMethodService: WearInputMethodService.onStartInput():1744 onStartInput(), Dummy InputConnection bound
+12-29 16:51:37.898   801  3445 D TrafficStats: tagSocket(88) with statsTag=0x30006001, statsUid=10087
+12-29 16:51:37.928   801  3445 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 16:51:37.929   801  3445 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@241217086@24.12.17 (240804-623887440):219)
+12-29 16:51:37.929   801  3445 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@241217086@24.12.17 (240804-623887440):4)
+12-29 16:51:37.929   909   909 I BndSvcConfigHelper: No bound-service is registered for action: com.google.android.gms.auth.cryptauth.cryptauthservice.START
+12-29 16:51:37.929   909   909 I BoundBrokerSvc: Bound service not available for: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START pkg=com.google.android.gms }
+12-29 16:51:37.929   909   909 I ChimeraSrvcProxy: com.google.android.gms.chimera.GmsBoundBrokerService returning NullBinder for action com.google.android.gms.auth.cryptauth.cryptauthservice.START
+12-29 16:51:37.931   909  3557 I ChimeraSrvcProxy: NullBinder for com.google.android.gms.auth.cryptauth.cryptauthservice.START triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-29 16:51:37.931   909  3557 W gle.android.gms: Large reply transaction of 1056768 bytes, interface descriptor , code 46
+12-29 16:51:37.937   801  1076 E IPCThreadState: Binder transaction failure: 280898/29201/-28
+12-29 16:51:37.937   801  1076 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 536)
+12-29 16:51:37.937   801  1076 W GmsClient: IGmsServiceBroker.getService failed
+12-29 16:51:37.937   801  1076 W GmsClient: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-29 16:51:37.937   801  1076 W GmsClient: 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at oie.gQ(:com.google.android.gms@241217086@24.12.17 (240804-623887440):33)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at ogl.s(:com.google.android.gms@241217086@24.12.17 (240804-623887440):133)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at nqm.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):54)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at aefh.jK(:com.google.android.gms@241217086@24.12.17 (240804-623887440):1)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at aefh.dispatchMessage(:com.google.android.gms@241217086@24.12.17 (240804-623887440):138)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at android.os.Looper.loop(Looper.java:317)
+12-29 16:51:37.937   801  1076 W GmsClient: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-29 16:51:37.958   801  3445 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 16:51:37.958   801  3445 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@241217086@24.12.17 (240804-623887440):219)
+12-29 16:51:37.958   801  3445 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@241217086@24.12.17 (240804-623887440):4)
+12-29 16:51:37.988   801  3445 E GmsTaskScheduler: sendWakeUpEvent called on SchedulerClientBroadcastStrategy
+12-29 16:51:38.088   801  1939 I FontLog : (REDACTED) Updating from directory version %d to %d from disk
+12-29 16:51:38.094   801  3445 I FontLog : (REDACTED) Using directory in FlatBuffer format
+12-29 16:51:38.118   801  3668 E GmsTaskScheduler: sendWakeUpEvent called on SchedulerClientBroadcastStrategy
+12-29 16:51:38.254   801  2269 I FontLog : (REDACTED) Fetch %s end status %s
+12-29 16:51:38.256   801  2269 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-29 16:51:38.260   801  2269 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-29 16:51:38.557   961   961 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=181047 mSleepTimeMs=0 mIdleTimeMs=181037 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-29 16:51:38.588   801  2115 D TrafficStats: tagSocket(141) with statsTag=0x30000707, statsUid=-1
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: Error writing to device
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 41692): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: 	... 11 more
+12-29 16:51:38.590   801  2115 D Wear_NetworkService: Socket closed
+12-29 16:51:38.590   801  2115 D TrafficStats: tagSocket(141) with statsTag=0x30000707, statsUid=-1
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: Error writing to device
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 55298): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: 	... 11 more
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: Socket closed
+12-29 16:51:38.593   801  2115 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
+12-29 16:51:39.227   519   650 W BestClock: java.time.DateTimeException: Missing network time fix
+12-29 16:51:39.246   336   362 I netd    : tetherGetStats() -> {[]} <0.41ms>
+12-29 16:51:39.249   519   650 W BestClock: java.time.DateTimeException: Missing network time fix
+12-29 16:51:39.250   336   362 I netd    : bandwidthSetGlobalAlert(2097152) <0.19ms>
+12-29 16:51:39.386  3614  3630 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear34-01-tabellone.png
+12-29 16:51:39.388   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:39.388   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:39.389   759   759 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
+12-29 16:51:39.455  3669  3669 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:51:39.456  3669  3669 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:51:39.509   147   147 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 16:51:39.509  3669  3672 I Gralloc4: mapper 4.x is not supported
+12-29 16:51:39.553   519  3110 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:51:39.557   519   725 W JobInfo : Job 'com.google.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-29 16:51:39.561   519   539 I ActivityManager: Broadcast completed: result=0
+12-29 16:51:39.567  1232  1714 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:51:39.577  1232  1714 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear34-01-tabellone.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear34-01-tabellone.png
+12-29 16:51:39.585  3614  3630 D UiDevice: Swiping from (192, 288) to (192, 96) in 20 steps.
+12-29 16:51:39.563  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:41): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:39.591  1232  1714 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 14ms, 0 inserts 0 updates 0 deletes
+12-29 16:51:39.592  1232  1714 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:51:39.571  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:42): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:39.571  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:43): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:39.571  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:44): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:39.571  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:45): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:39.629  3614  3650 D EGL_emulation: app_time_stats: avg=380.66ms min=3.81ms max=1255.12ms count=6
+12-29 16:51:39.693  3614  3614 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10115; state: ENABLED
+12-29 16:51:39.693  3614  3614 W it.palinaroma: Accessing hidden method Landroid/view/ViewTreeObserver;->dispatchOnScrollChanged()V (unsupported, reflection, allowed)
+12-29 16:51:40.524  3614  3630 D UiDevice: Swiping from (192, 288) to (192, 96) in 20 steps.
+12-29 16:51:40.677  3614  3650 D EGL_emulation: app_time_stats: avg=44.37ms min=3.68ms max=82.71ms count=23
+12-29 16:51:40.863  3614  3678 D ProfileInstaller: Installing profile for it.palinaroma
+12-29 16:51:40.984   486   754 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-29 16:51:40.986   757  1883 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-29 16:51:41.059   934  3638 D BufferPoolAccessor2.0: bufferpool2 0x72bc87c3c7f8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 2/4 (fetch/transfer)
+12-29 16:51:41.059   934  3638 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-29 16:51:41.406   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:41.407   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:41.407   759   759 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
+12-29 16:51:42.474  3614  3630 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear34-02-altre-fermate.png
+12-29 16:51:42.537  3679  3679 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:51:42.537  3679  3679 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:51:42.543   147   147 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 16:51:42.543  3679  3683 I Gralloc4: mapper 4.x is not supported
+12-29 16:51:42.586   519  2692 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:51:42.589   519   725 W JobInfo : Job 'com.google.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-29 16:51:42.591   519   539 I ActivityManager: Broadcast completed: result=0
+12-29 16:51:42.592  1232  1714 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:51:42.587  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:52): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:42.587  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:53): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:42.606   801  2115 D TrafficStats: tagSocket(141) with statsTag=0x30000707, statsUid=-1
+12-29 16:51:42.587  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:54): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:42.587  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:55): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:42.587  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:56): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:42.624  3614  3630 D UiDevice: Swiping from (192, 288) to (192, 96) in 20 steps.
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: Error writing to device
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 41698): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:51:42.625   801  2115 D Wear_NetworkService: 	... 11 more
+12-29 16:51:42.627   801  2115 D Wear_NetworkService: Socket closed
+12-29 16:51:42.627   801  2115 D TrafficStats: tagSocket(141) with statsTag=0x30000707, statsUid=-1
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: Error writing to device
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 55308): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: 	... 11 more
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: Socket closed
+12-29 16:51:42.630   801  2115 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
+12-29 16:51:42.633  1232  1714 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear34-02-altre-fermate.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear34-02-altre-fermate.png
+12-29 16:51:42.633  1232  1714 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 3ms, 0 inserts 0 updates 0 deletes
+12-29 16:51:42.634  1232  1714 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:51:42.661  3614  3650 D EGL_emulation: app_time_stats: avg=116.65ms min=27.15ms max=1234.63ms count=17
+12-29 16:51:43.033  3614  3621 W it.palinaroma: Cleared Reference was only reachable from finalizer (only reported once)
+12-29 16:51:43.444   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:43.445   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:43.446   759   759 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
+12-29 16:51:43.507  3614  3630 D UiDevice: Swiping from (192, 288) to (192, 96) in 20 steps.
+12-29 16:51:43.694  3614  3650 D EGL_emulation: app_time_stats: avg=43.01ms min=13.06ms max=133.25ms count=24
+12-29 16:51:44.391  3614  3630 D UiDevice: Swiping from (192, 288) to (192, 96) in 20 steps.
+12-29 16:51:44.726  3614  3650 D EGL_emulation: app_time_stats: avg=42.96ms min=15.73ms max=82.93ms count=24
+12-29 16:51:45.993   519   519 D SignalDetector: Signal strength: 4 188483 188483 b=100
+12-29 16:51:45.996   757   757 D SysUI   : [WatchFaceOverlayModule]hasVoiceInService=true, hasDataInService=true, hasCellHw=true, simStateReady=true, mobileDataEnabled=true
+12-29 16:51:45.996   757   757 D SysUI   : [WFOverlayController]Setting hasVoiceOrDataInService: true, hasCellHw: true, simStateReady: true, mobileDataSettingEnabled: true
+12-29 16:51:45.996   757   757 D SysUI   : [WFOverlayController]Updating icons.
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType CHARGING_MODE_TYPE, isEnabled true
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType MICROPHONE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LOCATION_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType AIRPLANE_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LTE_DISCONNECTED_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BLUETOOTH_OFF_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType PHONE_DISCONNECTED_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [WFOverlayController]Setting untethered safety: false as state is: 
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType UNTETHERED_SAFETY_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_LOW_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType SCREEN_LOCK_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THEATER_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType DO_NOT_DISTURB_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_SAVER_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType WET_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THERMAL_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BEDTIME_MODE_TYPE, isEnabled false
+12-29 16:51:45.996   757   757 D SysUI   : [WatchFaceOverlayUi]Update status indicator icon, current icon Charging, new icon Charging.
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIconTrayListener]voiceInService=true, dataInService=true, hasCellHw=true, simStateReady=true, isNetworkConnected=true, mobileDataEnabled=true, connectedToWifi=false, companionDisconnected=true, signalStrength:4
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIconTrayListener]Updating Cellular Single Bar icon with strengthLevel=4
+12-29 16:51:45.996   757   757 D SysUI   : [StatusIconTrayListener]Updated carrier name to: T-Mobile
+12-29 16:51:46.077  1275  3688 D TimeService: Handling intent in TimeService: com.google.android.clockwork.settings.TimeSyncManager.action.POLL
+12-29 16:51:46.077  1275  3688 D TimeService: Starting a PhoneTimeSyncer update
+12-29 16:51:46.078  1275  1275 D TimeSyncManager: startPhoneTimeUpdate: value of tetherConfiguration: 2
+12-29 16:51:46.078  1275  1275 D TimeSyncManager: startPhoneTimeUpdate: syncing via phone companion
+12-29 16:51:46.078  1275  1275 D PhoneTimeSyncer: starting phone time update
+12-29 16:51:46.078  1275  1275 D PhoneTimeSyncer: sendGetCompanionTime: sending request to companion app to retrieve time
+12-29 16:51:46.078  1275  3688 D TimeService: Finished handling intent: com.google.android.clockwork.settings.TimeSyncManager.action.POLL
+12-29 16:51:46.081  1920  3689 D WCS     : [CompanionRelayIntentSvc]onHandleIntent: Intent { act=com.google.android.clockwork.settings.RELAY_RPC_TO_COMPANION cmp=com.google.android.wearable.app/com.google.android.clockwork.home.CompanionRelayService (has extras) }
+12-29 16:51:46.082  1275  1286 D PhoneTimeSyncer: onResult: -1
+12-29 16:51:46.082  1275  1286 D PhoneTimeSyncer: companion callback failure
+12-29 16:51:46.082  1275  1286 D TimeSyncManager: mTimeSyncerCallback: writing a time sync failure to event log
+12-29 16:51:46.082  1275  1286 E TimeSyncManager: mTimeSyncerCallback: Too many failure retries: 3 - stop retrying.
+12-29 16:51:46.082  1275  1286 D PhoneTimeSyncer: resetTimeLatencyTracking: Resetting Time Syncer improvement latency/counters
+12-29 16:51:46.084  1275  1286 D TimeSyncManager: Resetting alarm for 86400000 ms from now
+12-29 16:51:46.084  1275  1286 D TimeSyncManager: cancelPollAlarm
+12-29 16:51:46.085  1275  1286 D TimeSyncManager: isNetworkAvailable: network info is [type: MOBILE[LTE], state: CONNECTED/CONNECTED, reason: (unspecified), extra: epc.tmobile.com, failover: false, available: true, roaming: false]
+12-29 16:51:46.085  1275  1286 D TimeSyncManager: startFallbacks: has network connection
+12-29 16:51:46.085  1275  1286 I TimeSyncManager: performNetworkTimeSync: 
+12-29 16:51:46.085  1275  1286 D NetworkTimeSyncer: scheduleRefreshTimeJob: 
+12-29 16:51:46.086  1275  1286 D NetworkTimeSyncer: scheduleRefreshTimeJob: scheduling job in jobscheduler
+12-29 16:51:46.087  1275  1286 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 1000; state: DISABLED
+12-29 16:51:46.087  1275  1286 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 1000; state: DISABLED
+12-29 16:51:46.087  1275  1286 D CompatibilityChangeReporter: Compat change id reported: 311402873; UID 1000; state: DISABLED
+12-29 16:51:46.087  1275  1286 D CompatibilityChangeReporter: Compat change id reported: 323349338; UID 1000; state: DISABLED
+12-29 16:51:46.089  1275  1286 D NitzTimeSyncer: startNitzService: Starting NitzTimeSyncer
+12-29 16:51:46.089  1275  1286 D NitzTimeSyncer: startNitzService: device is cellular capable
+12-29 16:51:46.090  1275  1275 D NetworkTimeSyncer: RefreshTimeJobService onStartJob: job started
+12-29 16:51:46.090  1275  1275 D NetworkTimeSyncer: RefreshTimeJobService createTimeSyncThread: got trusted time
+12-29 16:51:46.090  1275  1275 D NetworkTimeSyncer: RefreshTimeJobService createTimeSyncThread: got network: 100
+12-29 16:51:46.090   961   961 D NitzTimeUpdateService: Started NITZ time update service
+12-29 16:51:46.090   961   961 D NitzTimeUpdateService: EXTRA_SYNC_TIME was set to 1 in intent.
+12-29 16:51:46.090   961   961 D NitzTimeUpdateService: Config says time needs updates. Running sync.
+12-29 16:51:46.091  1275  1275 D NetworkTimeSyncer: RefreshTimeJobService createTimeSyncThread: thread created
+12-29 16:51:46.092  1275  3690 D NetworkTimeSyncer: RefreshTimeJobService createTimeSyncThread: running thread...
+12-29 16:51:46.092  1275  3690 D NetworkTimeSyncer: RefreshTimeCallable: in call method
+12-29 16:51:46.092   961  2221 D NitzTimeUpdateService: Received NITZ time from RIL: 26/12/29:16:49:05+0:0:Etc!UTC
+12-29 16:51:46.092   961  2221 D NitzTimeUpdateService: NITZ: 26/12/29:16:49:05+0:0:Etc!UTC,27453 start=188583 delay=161130
+12-29 16:51:46.093   961  2221 D NitzTimeUpdateService: NITZ: Setting time zone offset
+12-29 16:51:46.093  1275  1286 D TelephonyTimeZoneService: timezone not null, setting timezone from telephony
+12-29 16:51:46.094   961  2221 D NitzTimeUpdateService: NITZ: Setting time of day to Tue Dec 29 16:51:46 UTC 2026 NITZ receive delay(ms): 161131 gained(ms): 37 from 26/12/29:16:49:05+0:0:Etc!UTC
+12-29 16:51:46.095  1275  3691 D TimeService: Handling intent in TimeService: com.google.android.clockwork.settings.SET_TIMEZONE
+12-29 16:51:46.095  1275  3691 D TimeService: handleTimeZoneUpdate: setting timezone
+12-29 16:51:46.095  1275  3691 D TimeService: handleTimeZoneUpdate: setting NITZ time zone for device.
+12-29 16:51:46.095  1275  3691 D TimeZoneMediator: Adding NITZ update
+12-29 16:51:46.095  1275  3691 D TimeZoneMediator: checking if NITZ update is available and needed
+12-29 16:51:46.096  1275  1275 D NitzTimeSetterService: Setting NITZ time to: 1798563106131
+12-29 16:51:46.096   336  3692 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1000 1}
+12-29 16:51:46.097   519  3110 D SystemClockTime: Setting time of day to sec=1798563106
+12-29 16:51:46.131   336  3693 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 16:51:46.131   336  3694 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 16:51:46.133  1275  3691 D TimeZoneMediator: NITZ update needed: false
+12-29 16:51:46.133  1275  3691 D TimeZoneMediator: Update not needed. Skipping
+12-29 16:51:46.133  1275  3691 D TimeService: handleTimeZoneUpdate: setting system time zone offset to 0 for new time zone: libcore.util.ZoneInfo[mDstSavings=0,mUseDst=false,mDelegate=[id="Etc/UTC",mRawOffset=0,mEarliestRawOffset=0,transitions=0]]
+12-29 16:51:46.136  1275  3691 D TimeService: Finished handling intent: com.google.android.clockwork.settings.SET_TIMEZONE
+12-29 16:51:46.137   801  3642 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-29 16:51:46.139   909  1049 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures: 
+12-29 16:51:46.142   801  3643 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-29 16:51:46.143   909  2112 I TelephonySpamChimeraSer: Running Telephony Spam Chimera Service [CONTEXT service_id=150 ]
+12-29 16:51:46.145   801  3642 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-29 16:51:46.155   909  1049 I GmsDebugLogger: [77] [MapsCoreDynamite.integ:264320701240800]
+12-29 16:51:46.161   336  3693 I resolv  : res_nsend: used send_dg 146 terrno: 0
+12-29 16:51:46.161   336  3694 I resolv  : res_nsend: used send_dg 98 terrno: 0
+12-29 16:51:46.161   336  3693 I resolv  : doQuery: rcode=0, ancount=4, return value=146
+12-29 16:51:46.161   336  3694 I resolv  : doQuery: rcode=0, ancount=4, return value=98
+12-29 16:51:46.161   909  1049 I ChimeraConfigService: (REDACTED) Scheduling checkin for one-off execution between [%s,%s] seconds from now (%s)
+12-29 16:51:46.162  1275  3690 D TrafficStats: tagSocket(75) with statsTag=0xffffff41, statsUid=-1
+12-29 16:51:46.167   909  1049 I ChimeraConfigService: (REDACTED) Scheduling checkin every %s seconds, with flex of %s seconds
+12-29 16:51:46.176   801  3643 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-29 16:51:46.178   801  3643 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-29 16:51:46.188  1275  3690 D SntpClient: round trip: 20ms, clock offset: 215ms
+12-29 16:51:46.188  1275  3690 D NetworkTimeSyncer: RefreshTimeCallable: refreshed time so within freshness threshold
+12-29 16:51:46.188  1275  3690 D NetworkTimeSyncer: RefreshTimeCallable: Ntp time is close enough = 1798563106402
+12-29 16:51:46.188  1275  3690 D NetworkTimeSyncer: RefreshTimeJobService: refresh successful
+12-29 16:51:46.191  1275  3703 D TimeService: Handling intent in TimeService: com.google.android.clockwork.settings.time.RefreshTimeJobService.action.REFRESH
+12-29 16:51:46.191  1275  3703 D TimeService: handling network time refresh from NetworkTimeSyncer
+12-29 16:51:46.191  1275  3703 D TimeSyncManager: mTimeSyncerCallback: recorded onSuccess. default back to syncing from phone
+12-29 16:51:46.191  1275  3703 D PhoneTimeSyncer: resetTimeLatencyTracking: Resetting Time Syncer improvement latency/counters
+12-29 16:51:46.192  1275  3703 D TimeSyncManager: Resetting alarm for 86400000 ms from now
+12-29 16:51:46.192  1275  3703 D TimeSyncManager: cancelPollAlarm
+12-29 16:51:46.192  1275  3703 D TimeSyncManager: stopFallbacks: 
+12-29 16:51:46.192  1275  3703 D TimeSyncManager: stopFallbacks: no network listener registered
+12-29 16:51:46.192  1275  3703 D NitzTimeSyncer: stopNitzService: Stopping NitzTimeSyncer
+12-29 16:51:46.192  1275  3703 D NitzTimeSyncer: stopNitzService: device is cellular capable
+12-29 16:51:46.193  1275  3703 D TimeSyncManager: stopFallbacks: stopping GNSS time sync service
+12-29 16:51:46.193  1275  3703 D TimeService: Finished handling intent: com.google.android.clockwork.settings.time.RefreshTimeJobService.action.REFRESH
+12-29 16:51:46.194   961   961 D NitzTimeUpdateService: Started NITZ time update service
+12-29 16:51:46.194   961   961 D NitzTimeUpdateService: EXTRA_SYNC_TIME was set to 0 in intent.
+12-29 16:51:46.194   961   961 D NitzTimeUpdateService: Config says time needs updates. Running sync.
+12-29 16:51:46.195   961  2221 D NitzTimeUpdateService: Received NITZ time from RIL: 26/12/29:16:49:05+0:0:Etc!UTC
+12-29 16:51:46.195   961  2221 D NitzTimeUpdateService: NITZ: 26/12/29:16:49:05+0:0:Etc!UTC,27453 start=188651 delay=161198
+12-29 16:51:46.195   961  2221 D NitzTimeUpdateService: NITZ: Setting time zone offset
+12-29 16:51:46.195  1275  1287 D TelephonyTimeZoneService: timezone not null, setting timezone from telephony
+12-29 16:51:46.196   961  2221 D NitzTimeUpdateService: NITZ: Setting time of day to Tue Dec 29 16:51:46 UTC 2026 NITZ receive delay(ms): 161199 gained(ms): 3 from 26/12/29:16:49:05+0:0:Etc!UTC
+12-29 16:51:46.198  1275  1275 D NitzTimeSetterService: Setting NITZ time to: 1798563106199
+12-29 16:51:46.198   519  2691 D SystemClockTime: Setting time of day to sec=1798563106
+12-29 16:51:46.201  1275  3704 D TimeService: Handling intent in TimeService: com.google.android.clockwork.settings.SET_TIMEZONE
+12-29 16:51:46.201  1275  3704 D TimeService: handleTimeZoneUpdate: setting timezone
+12-29 16:51:46.201  1275  3704 D TimeService: handleTimeZoneUpdate: setting NITZ time zone for device.
+12-29 16:51:46.201  1275  3704 D TimeZoneMediator: Adding NITZ update
+12-29 16:51:46.201  1275  3704 D TimeZoneMediator: checking if NITZ update is available and needed
+12-29 16:51:46.203  1275  3704 D TimeZoneMediator: NITZ update needed: false
+12-29 16:51:46.203  1275  3704 D TimeZoneMediator: Update not needed. Skipping
+12-29 16:51:46.203  1275  3704 D TimeService: handleTimeZoneUpdate: setting system time zone offset to 0 for new time zone: libcore.util.ZoneInfo[mDstSavings=0,mUseDst=false,mDelegate=[id="Etc/UTC",mRawOffset=0,mEarliestRawOffset=0,transitions=0]]
+12-29 16:51:46.206  1275  3704 D TimeService: Finished handling intent: com.google.android.clockwork.settings.SET_TIMEZONE
+12-29 16:51:46.210   801  3643 I CCTQosScheduler: intervals changed, updating periodic schedulers
+12-29 16:51:46.232   801  3642 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-29 16:51:46.243  3614  3630 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear34-03-in-fondo.png
+12-29 16:51:46.245   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:46.245   519   519 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W .gms.persistent: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~N78xRpmND2MzjJmNJljC_g==/it.palinaroma-3JYu_xV97wHD14thBY9JXw==/base.apk' with 1 weak references
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W .gms.persistent: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~2k_X1nqvK3SmNNY08Wdh_g==/it.palinaroma.test-lnzLbx74w_NU3IJwMoyKTw==/base.apk' with 1 weak references
+12-29 16:51:46.250   801   817 W System  : A resource failed to call AbstractCursor.close. 
+12-29 16:51:46.250   801   817 W System  : A resource failed to call close. 
+12-29 16:51:46.285   801  1986 D CompatibilityChangeReporter: Compat change id reported: 263076149; UID 10087; state: ENABLED
+12-29 16:51:46.286   801  3445 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-29 16:51:46.287   759   759 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
+12-29 16:51:46.288   336  3715 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10087 0}
+12-29 16:51:46.289   336  3716 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 16:51:46.289   336  3717 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 16:51:46.294   336  3717 I resolv  : res_nsend: used send_dg 165 terrno: 0
+12-29 16:51:46.294   336  3717 I resolv  : doQuery: rcode=0, ancount=8, return value=165
+12-29 16:51:46.295   336  3718 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10087 0}
+12-29 16:51:46.296   336  3719 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 16:51:46.296   336  3719 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73fbdbe1e410
+12-29 16:51:46.296   336  3719 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-29 16:51:46.296   336  3720 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 16:51:46.296   336  3720 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73fcabe1dd70
+12-29 16:51:46.296   336  3720 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-29 16:51:46.298   801  2177 D TrafficStats: tagSocket(133) with statsTag=0x401, statsUid=10087
+12-29 16:51:46.318   336  3716 I resolv  : res_nsend: used send_dg 261 terrno: 0
+12-29 16:51:46.318   336  3716 I resolv  : doQuery: rcode=0, ancount=8, return value=261
+12-29 16:51:46.320   801  2177 D TrafficStats: tagSocket(91) with statsTag=0x1065fff, statsUid=-1
+12-29 16:51:46.321  3710  3710 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:51:46.322  3710  3710 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:51:46.328   147   147 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 16:51:46.328  3710  3721 I Gralloc4: mapper 4.x is not supported
+12-29 16:51:46.339   801  3445 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-29 16:51:46.339   801  3445 W GLSUser : java.util.concurrent.ExecutionException: aeaz: Parse Proto Exception with response code 400
+12-29 16:51:46.339   801  3445 W GLSUser : 	at bsru.s(:com.google.android.gms@241217086@24.12.17 (240804-623887440):21)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at bsru.get(:com.google.android.gms@241217086@24.12.17 (240804-623887440):10)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at irc.b(:com.google.android.gms@241217086@24.12.17 (240804-623887440):465)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at ira.b(:com.google.android.gms@241217086@24.12.17 (240804-623887440):31)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at iqv.a(:com.google.android.gms@241217086@24.12.17 (240804-623887440):1)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at iqy.a(:com.google.android.gms@241217086@24.12.17 (240804-623887440):55)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at ias.call(:com.google.android.gms@241217086@24.12.17 (240804-623887440):56)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at owy.c(:com.google.android.gms@241217086@24.12.17 (240804-623887440):50)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at owy.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):76)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at pcf.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):8)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-29 16:51:46.339   801  3445 W GLSUser : Caused by: aeaz: Parse Proto Exception with response code 400
+12-29 16:51:46.339   801  3445 W GLSUser : 	at aebz.i(:com.google.android.gms@241217086@24.12.17 (240804-623887440):80)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at aedy.e(:com.google.android.gms@241217086@24.12.17 (240804-623887440):17)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at aeem.onSucceeded(:com.google.android.gms@241217086@24.12.17 (240804-623887440):7)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at m.nk.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@241217086@24.12.17 (240804-0):3)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at m.mg.run(:com.google.android.gms.dynamite_cronetdynamite@241217086@24.12.17 (240804-0):25)
+12-29 16:51:46.339   801  3445 W GLSUser : 	... 6 more
+12-29 16:51:46.339   801  3445 W GLSUser : Caused by: ccuq: Protocol message contained an invalid tag (zero).
+12-29 16:51:46.339   801  3445 W GLSUser : 	at ccry.k(:com.google.android.gms@241217086@24.12.17 (240804-623887440):39)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at ccvr.c(:com.google.android.gms@241217086@24.12.17 (240804-623887440):309)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at ccvr.h(:com.google.android.gms@241217086@24.12.17 (240804-623887440):8)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at cctv.eY(:com.google.android.gms@241217086@24.12.17 (240804-623887440):22)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at cctq.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):3)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at ccru.d(:com.google.android.gms@241217086@24.12.17 (240804-623887440):1)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at ccru.c(:com.google.android.gms@241217086@24.12.17 (240804-623887440):3)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at ccru.n(:com.google.android.gms@241217086@24.12.17 (240804-623887440):1)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at aebz.h(:com.google.android.gms@241217086@24.12.17 (240804-623887440):68)
+12-29 16:51:46.339   801  3445 W GLSUser : 	at aebz.i(:com.google.android.gms@241217086@24.12.17 (240804-623887440):11)
+12-29 16:51:46.339   801  3445 W GLSUser : 	... 10 more
+12-29 16:51:46.352   801  3702 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-29 16:51:46.371   519   729 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:51:46.372   519  2692 W JobInfo : Job 'com.google.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-29 16:51:46.374   519   539 I ActivityManager: Broadcast completed: result=0
+12-29 16:51:46.375  1232  1714 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:51:46.378  1232  1714 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear34-03-in-fondo.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear34-03-in-fondo.png
+12-29 16:51:46.382  1232  1714 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 5ms, 0 inserts 0 updates 0 deletes
+12-29 16:51:46.383  1232  1714 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:51:46.375  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:63): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:46.375  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:64): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:46.375  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:65): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:46.394  3614  3630 D UiDevice: Searching for node with selector: BySelector [TEXT='\QAggiorna\E'].
+12-29 16:51:46.375  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:66): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:46.375  1232  1232 W com.google.android.providers.media.module: type=1400 audit(0.0:67): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c100,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:51:46.407  3614  3630 E TestRunner: failed: a1_tabelloneDalTelefono(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:51:46.408  3614  3630 E TestRunner: ----- begin exception -----
+12-29 16:51:46.408  3614  3630 E TestRunner: java.lang.AssertionError: c'e' il pulsante per aggiornare
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.Assert.fail(Assert.java:89)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.Assert.assertTrue(Assert.java:42)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at it.palinaroma.orologio.ProvaOrologio.a1_tabelloneDalTelefono(ProvaOrologio.kt:90)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 16:51:46.408  3614  3630 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-29 16:51:46.408  3614  3630 E TestRunner: ----- end exception -----
+12-29 16:51:46.409  3614  3630 I TestRunner: finished: a1_tabelloneDalTelefono(it.palinaroma.orologio.ProvaOrologio)
