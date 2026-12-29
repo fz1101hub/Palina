@@ -1,0 +1,1246 @@
+12-29 16:18:23.461 D/AndroidRuntime( 4919): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:18:23.492 D/AndroidRuntime( 4919): Calling main entry com.android.commands.content.Content
+12-29 16:18:23.497 D/AndroidRuntime( 4919): Shutting down VM
+12-29 16:18:24.999 I/PackageManager.DexOptimizer( 1621): Running dexopt (dexoptNeeded=1) on: /data/app/vmdl752161258.tmp/base.apk pkg=it.palinaroma isa=x86_64 dexoptFlags=boot_complete,debuggable,public target-filter=quicken oatDir=/data/app/vmdl752161258.tmp/oat sharedLibraries=null
+12-29 16:18:32.763 V/BackupManagerService( 1621): restoreAtInstall pkg=it.palinaroma token=1 restoreSet=0
+12-29 16:18:32.775 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-29 16:18:32.775 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-29 16:18:32.775 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 16:18:32.775 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-29 16:18:32.793 D/ImsResolver( 1943): maybeAddedImsService, packageName: it.palinaroma
+12-29 16:18:32.842 W/GCM     ( 1766): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 16:18:32.847 I/ChromeSync( 2150): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-29 16:18:32.851 W/GCM     ( 1766): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 16:18:32.931 I/PackageManager.DexOptimizer( 1621): Running dexopt (dexoptNeeded=1) on: /data/app/vmdl1688669799.tmp/base.apk pkg=it.palinaroma.test isa=x86_64 dexoptFlags=boot_complete,debuggable,public target-filter=quicken oatDir=/data/app/vmdl1688669799.tmp/oat sharedLibraries=null
+12-29 16:18:32.976 I/ChromeSync( 2150): [Persistence,AffiliationManager] One of affiliation or grouping data for android://Sbw9kemajBDzt_v8T6g4a0Loeryt3V-HCpRee8YBXjPkyK9gADbAcAxRsS09oekoCX_LycwoTxPVnqRlCw-0Pg==@it.palinaroma/ was not found. Marking affiliation data as stale...
+12-29 16:18:33.418 V/BackupManagerService( 1621): restoreAtInstall pkg=it.palinaroma.test token=2 restoreSet=0
+12-29 16:18:33.426 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-29 16:18:33.426 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-29 16:18:33.426 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 16:18:33.426 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-29 16:18:33.440 W/GCM     ( 1766): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 16:18:33.440 W/GCM     ( 1766): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 16:18:33.450 I/ChromeSync( 2150): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:it.palinaroma.test flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-29 16:18:33.453 I/FontLog ( 2150): Package it.palinaroma.test has no metadata [CONTEXT service_id=132 ]
+12-29 16:18:33.478 D/ImsResolver( 1943): maybeAddedImsService, packageName: it.palinaroma.test
+12-29 16:18:33.534 I/ChromeSync( 2150): [Persistence,AffiliationManager] One of affiliation or grouping data for android://Sbw9kemajBDzt_v8T6g4a0Loeryt3V-HCpRee8YBXjPkyK9gADbAcAxRsS09oekoCX_LycwoTxPVnqRlCw-0Pg==@it.palinaroma.test/ was not found. Marking affiliation data as stale...
+12-29 16:18:33.569 D/AndroidRuntime( 5026): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:18:33.598 D/AndroidRuntime( 5026): Calling main entry com.android.commands.pm.Pm
+12-29 16:18:33.602 I/AndroidRuntime( 5026): VM exiting with result code 0.
+12-29 16:18:33.682 D/AndroidRuntime( 5038): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:18:33.713 D/AndroidRuntime( 5038): Calling main entry com.android.commands.am.Am
+12-29 16:18:33.718 I/ActivityManager( 1621): Force stopping it.palinaroma appid=10077 user=0: start instr
+12-29 16:18:33.723 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 58 lines
+12-29 16:18:33.729 I/ActivityManager( 1621): Start proc 5048:it.palinaroma/u0a77 for added application it.palinaroma
+12-29 16:18:34.419 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 153 lines
+12-29 16:18:34.588 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 25 lines
+12-29 16:18:34.939 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:18:35.075 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:18:35.258 D/AndroidRuntime( 5091): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:18:35.294 D/AndroidRuntime( 5091): Calling main entry com.android.commands.pm.Pm
+12-29 16:18:35.301 I/AndroidRuntime( 5091): VM exiting with result code 0.
+12-29 16:18:35.395 D/AndroidRuntime( 5102): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:18:35.425 D/AndroidRuntime( 5102): Calling main entry com.android.commands.pm.Pm
+12-29 16:18:35.428 I/AndroidRuntime( 5102): VM exiting with result code 0.
+12-29 16:18:35.719 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:18:35.847 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 8 lines
+12-29 16:18:37.180 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 7 lines
+12-29 16:18:37.924 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +2s201ms
+12-29 16:18:39.267 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 2 lines
+12-29 16:18:40.527 D/AndroidRuntime( 5161): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:18:40.590 D/AndroidRuntime( 5161): Calling main entry com.android.commands.pm.Pm
+12-29 16:18:40.595 I/AndroidRuntime( 5161): VM exiting with result code 0.
+12-29 16:18:40.714 D/AndroidRuntime( 5176): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:18:40.731 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:18:40.755 D/AndroidRuntime( 5176): Calling main entry com.android.commands.pm.Pm
+12-29 16:18:40.759 I/AndroidRuntime( 5176): VM exiting with result code 0.
+12-29 16:18:40.763 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 39 lines
+12-29 16:18:40.807 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:18:40.842 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 12 lines
+12-29 16:18:41.114 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 9 lines
+12-29 16:18:41.251 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 8 lines
+12-29 16:18:41.277 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +463ms
+12-29 16:18:41.301 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 14 lines
+12-29 16:18:49.242 D/AndroidRuntime( 5211): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:18:49.308 D/AndroidRuntime( 5211): Calling main entry com.android.commands.pm.Pm
+12-29 16:18:49.310 I/AndroidRuntime( 5211): VM exiting with result code 0.
+12-29 16:18:49.386 D/AndroidRuntime( 5222): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:18:49.418 D/AndroidRuntime( 5222): Calling main entry com.android.commands.pm.Pm
+12-29 16:18:49.419 I/AndroidRuntime( 5222): VM exiting with result code 0.
+12-29 16:18:49.557 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:18:49.870 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +307ms
+12-29 16:18:50.845 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:18:51.361 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 38 lines
+12-29 16:18:52.465 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 11 lines
+12-29 16:18:58.316 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:18:59.994 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:19:02.887 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 14 lines
+12-29 16:19:03.132 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:19:03.141 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:19:13.262 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 60 lines
+12-29 16:19:13.927 D/AndroidRuntime( 5329): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:19:13.967 D/AndroidRuntime( 5329): Calling main entry com.android.commands.pm.Pm
+12-29 16:19:13.972 I/AndroidRuntime( 5329): VM exiting with result code 0.
+12-29 16:19:14.051 D/AndroidRuntime( 5344): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:19:14.082 D/AndroidRuntime( 5344): Calling main entry com.android.commands.pm.Pm
+12-29 16:19:14.087 I/AndroidRuntime( 5344): VM exiting with result code 0.
+12-29 16:19:14.221 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:19:14.319 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 16 lines
+12-29 16:19:14.497 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +267ms
+12-29 16:19:17.722 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 6 lines
+12-29 16:19:18.096 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:19:23.809 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 13 lines
+12-29 16:19:34.290 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 56 lines
+12-29 16:19:34.426 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 4 lines
+12-29 16:19:34.486 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:19:34.793 D/AndroidRuntime( 5483): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:19:34.865 D/AndroidRuntime( 5483): Calling main entry com.android.commands.pm.Pm
+12-29 16:19:34.869 I/AndroidRuntime( 5483): VM exiting with result code 0.
+12-29 16:19:34.957 D/AndroidRuntime( 5503): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:19:34.995 D/AndroidRuntime( 5503): Calling main entry com.android.commands.pm.Pm
+12-29 16:19:34.998 I/AndroidRuntime( 5503): VM exiting with result code 0.
+12-29 16:19:35.107 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:19:35.227 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 12 lines
+12-29 16:19:35.350 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +237ms
+12-29 16:19:44.934 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 54 lines
+12-29 16:19:45.560 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 2 lines
+12-29 16:19:50.384 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 8 lines
+12-29 16:19:50.884 D/AndroidRuntime( 5591): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:19:50.934 D/AndroidRuntime( 5591): Calling main entry com.android.commands.pm.Pm
+12-29 16:19:50.936 I/AndroidRuntime( 5591): VM exiting with result code 0.
+12-29 16:19:51.015 D/AndroidRuntime( 5609): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:19:51.046 D/AndroidRuntime( 5609): Calling main entry com.android.commands.pm.Pm
+12-29 16:19:51.048 I/AndroidRuntime( 5609): VM exiting with result code 0.
+12-29 16:19:51.183 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:19:51.455 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +267ms
+12-29 16:19:54.172 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 4 lines
+12-29 16:19:57.258 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 118 lines
+12-29 16:20:12.025 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 33 lines
+12-29 16:20:15.267 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:20:15.521 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:20:23.104 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 36 lines
+12-29 16:20:25.979 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 15 lines
+12-29 16:20:26.138 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 6 lines
+12-29 16:20:26.446 D/AndroidRuntime( 5685): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:20:26.490 D/AndroidRuntime( 5685): Calling main entry com.android.commands.pm.Pm
+12-29 16:20:26.491 I/AndroidRuntime( 5685): VM exiting with result code 0.
+12-29 16:20:26.571 D/AndroidRuntime( 5703): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:20:26.607 D/AndroidRuntime( 5703): Calling main entry com.android.commands.pm.Pm
+12-29 16:20:26.608 I/AndroidRuntime( 5703): VM exiting with result code 0.
+12-29 16:20:26.816 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:20:27.046 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +224ms
+12-29 16:20:28.651 I/WindowManager( 1621): Screen frozen for +348ms due to Window{fdf847d u0 it.palinaroma/it.palinaroma.MainActivity}
+12-29 16:20:34.835 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 58 lines
+12-29 16:20:42.370 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 17 lines
+12-29 16:20:42.387 I/WindowManager( 1621): Failed to capture screenshot of Token{d497a47 ActivityRecord{d031186 u0 it.palinaroma/.MainActivity t12 f}} appWin=Window{fdf847d u0 it.palinaroma/it.palinaroma.MainActivity} drawState=1
+12-29 16:20:43.614 D/AndroidRuntime( 5827): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:20:43.671 D/AndroidRuntime( 5827): Calling main entry com.android.commands.pm.Pm
+12-29 16:20:43.673 I/AndroidRuntime( 5827): VM exiting with result code 0.
+12-29 16:20:43.752 D/AndroidRuntime( 5838): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:20:43.785 D/AndroidRuntime( 5838): Calling main entry com.android.commands.pm.Pm
+12-29 16:20:43.787 I/AndroidRuntime( 5838): VM exiting with result code 0.
+12-29 16:20:44.107 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:20:44.328 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +214ms
+12-29 16:20:46.416 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 52 lines
+12-29 16:20:58.955 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 37 lines
+12-29 16:21:06.073 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 6 lines
+12-29 16:21:06.086 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 7 lines
+12-29 16:21:06.556 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 4 lines
+12-29 16:21:15.809 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 144 lines
+12-29 16:21:16.187 D/AndroidRuntime( 5958): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:21:16.221 D/AndroidRuntime( 5958): Calling main entry com.android.commands.pm.Pm
+12-29 16:21:16.224 I/AndroidRuntime( 5958): VM exiting with result code 1.
+12-29 16:21:16.410 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 5 lines
+12-29 16:21:26.485 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 48 lines
+12-29 16:21:46.482 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 137 lines
+12-29 16:21:53.964 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:21:56.985 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 19 lines
+12-29 16:22:03.371 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:22:03.697 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:22:13.843 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 148 lines
+12-29 16:22:21.435 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 15 lines
+12-29 16:22:21.581 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 6 lines
+12-29 16:22:21.687 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 6 lines
+12-29 16:22:22.018 D/AndroidRuntime( 6130): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:22:22.071 D/AndroidRuntime( 6130): Calling main entry com.android.commands.pm.Pm
+12-29 16:22:22.074 I/AndroidRuntime( 6130): VM exiting with result code 0.
+12-29 16:22:22.197 D/AndroidRuntime( 6151): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:22:22.231 D/AndroidRuntime( 6151): Calling main entry com.android.commands.pm.Pm
+12-29 16:22:22.233 I/AndroidRuntime( 6151): VM exiting with result code 0.
+12-29 16:22:22.315 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:22:22.593 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +271ms
+12-29 16:22:23.844 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:22:23.940 D/SurfaceFlinger( 1400): duplicate layer name: changing it.palinaroma/it.palinaroma.MainActivity to it.palinaroma/it.palinaroma.MainActivity#1
+12-29 16:22:24.040 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:22:24.096 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +245ms
+12-29 16:22:24.144 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:22:34.998 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 52 lines
+12-29 16:22:35.210 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:22:43.969 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 11 lines
+12-29 16:22:54.299 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 20 lines
+12-29 16:22:55.235 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:22:55.435 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +188ms
+12-29 16:23:06.342 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 42 lines
+12-29 16:23:15.203 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 12 lines
+12-29 16:23:25.532 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 50 lines
+12-29 16:23:26.863 D/AndroidRuntime( 6312): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:23:26.925 D/AndroidRuntime( 6312): Calling main entry com.android.commands.pm.Pm
+12-29 16:23:26.934 I/AndroidRuntime( 6312): VM exiting with result code 0.
+12-29 16:23:27.007 D/AndroidRuntime( 6331): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:23:27.058 D/AndroidRuntime( 6331): Calling main entry com.android.commands.pm.Pm
+12-29 16:23:27.064 I/AndroidRuntime( 6331): VM exiting with result code 0.
+12-29 16:23:27.571 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:23:27.827 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +233ms
+12-29 16:23:29.146 D/AndroidRuntime( 6345): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:23:29.184 D/AndroidRuntime( 6345): Calling main entry com.android.commands.pm.Pm
+12-29 16:23:29.189 I/AndroidRuntime( 6345): VM exiting with result code 1.
+12-29 16:23:36.076 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 27 lines
+12-29 16:23:36.151 D/SurfaceFlinger( 1400): duplicate layer name: changing it.palinaroma/it.palinaroma.MainActivity to it.palinaroma/it.palinaroma.MainActivity#1
+12-29 16:23:36.194 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:23:36.654 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 8 lines
+12-29 16:23:42.883 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:23:43.062 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|22|null|10077,booleanState
+12-29 16:23:43.076 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:23:47.588 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 40 lines
+12-29 16:23:55.260 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 15 lines
+12-29 16:23:55.728 D/AndroidRuntime( 6406): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:23:55.773 D/AndroidRuntime( 6406): Calling main entry com.android.commands.pm.Pm
+12-29 16:23:55.780 I/AndroidRuntime( 6406): VM exiting with result code 0.
+12-29 16:23:55.916 D/AndroidRuntime( 6425): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:23:55.948 D/AndroidRuntime( 6425): Calling main entry com.android.commands.pm.Pm
+12-29 16:23:55.950 I/AndroidRuntime( 6425): VM exiting with result code 0.
+12-29 16:23:56.391 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:23:56.645 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +247ms
+12-29 16:23:56.717 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:23:56.758 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 6 lines
+12-29 16:23:59.585 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 34 lines
+12-29 16:24:04.473 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 9 lines
+12-29 16:24:04.498 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:24:04.519 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:24:29.436 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 58 lines
+12-29 16:24:32.885 I/ActivityManager( 1621): START u0 {flg=0x10000000 cmp=it.palinaroma/.widget.ConfiguraWidget (has extras)} from uid 10077
+12-29 16:24:33.040 I/ActivityManager( 1621): Displayed it.palinaroma/.widget.ConfiguraWidget: +138ms
+12-29 16:24:33.140 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 15 lines
+12-29 16:24:36.557 D/AndroidRuntime( 6514): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:24:36.632 D/AndroidRuntime( 6514): Calling main entry com.android.commands.pm.Pm
+12-29 16:24:36.636 I/AndroidRuntime( 6514): VM exiting with result code 0.
+12-29 16:24:36.773 D/AndroidRuntime( 6533): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:24:36.804 D/AndroidRuntime( 6533): Calling main entry com.android.commands.pm.Pm
+12-29 16:24:36.806 I/AndroidRuntime( 6533): VM exiting with result code 0.
+12-29 16:24:37.149 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:24:37.368 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +214ms
+12-29 16:24:48.163 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 14 lines
+12-29 16:24:48.303 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 12 lines
+12-29 16:24:48.815 D/AndroidRuntime( 6566): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:24:48.874 D/AndroidRuntime( 6566): Calling main entry com.android.commands.pm.Pm
+12-29 16:24:48.879 I/AndroidRuntime( 6566): VM exiting with result code 0.
+12-29 16:24:48.978 D/AndroidRuntime( 6583): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:24:49.010 D/AndroidRuntime( 6583): Calling main entry com.android.commands.pm.Pm
+12-29 16:24:49.011 I/AndroidRuntime( 6583): VM exiting with result code 0.
+12-29 16:24:49.460 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 43 lines
+12-29 16:24:49.492 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:24:49.716 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 12 lines
+12-29 16:24:49.743 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +239ms
+12-29 16:24:49.773 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:24:56.283 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 12 lines
+12-29 16:24:59.542 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 2 lines
+12-29 16:25:03.175 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 44 lines
+12-29 16:25:03.471 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:25:03.955 D/AndroidRuntime( 6653): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:25:04.000 D/AndroidRuntime( 6653): Calling main entry com.android.commands.pm.Pm
+12-29 16:25:04.004 I/AndroidRuntime( 6653): VM exiting with result code 0.
+12-29 16:25:04.088 D/AndroidRuntime( 6668): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:25:04.124 D/AndroidRuntime( 6668): Calling main entry com.android.commands.pm.Pm
+12-29 16:25:04.126 I/AndroidRuntime( 6668): VM exiting with result code 0.
+12-29 16:25:04.611 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:25:04.844 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +229ms
+12-29 16:25:05.602 D/AndroidRuntime( 6681): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:25:05.641 D/AndroidRuntime( 6681): Calling main entry com.android.commands.pm.Pm
+12-29 16:25:05.647 I/AndroidRuntime( 6681): VM exiting with result code 1.
+12-29 16:25:09.468 D/SurfaceFlinger( 1400): duplicate layer name: changing it.palinaroma/it.palinaroma.MainActivity to it.palinaroma/it.palinaroma.MainActivity#1
+12-29 16:25:14.011 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:25:17.176 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 46 lines
+12-29 16:25:14.263 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:25:23.504 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 16 lines
+12-29 16:25:23.967 D/AndroidRuntime( 6865): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:25:24.003 D/AndroidRuntime( 6865): Calling main entry com.android.commands.pm.Pm
+12-29 16:25:24.009 I/AndroidRuntime( 6865): VM exiting with result code 0.
+12-29 16:25:24.123 D/AndroidRuntime( 6884): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:25:24.174 D/AndroidRuntime( 6884): Calling main entry com.android.commands.pm.Pm
+12-29 16:25:24.177 I/AndroidRuntime( 6884): VM exiting with result code 0.
+12-29 16:25:24.683 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:25:24.944 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +247ms
+12-29 16:25:24.984 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:25:27.559 D/SurfaceFlinger( 1400): duplicate layer name: changing it.palinaroma/it.palinaroma.MainActivity to it.palinaroma/it.palinaroma.MainActivity#1
+12-29 16:25:27.601 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 7 lines
+12-29 16:25:28.305 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 41 lines
+12-29 16:25:32.744 D/AndroidRuntime( 6916): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:25:32.802 D/AndroidRuntime( 6916): Calling main entry com.android.commands.pm.Pm
+12-29 16:25:32.811 I/AndroidRuntime( 6916): VM exiting with result code 0.
+12-29 16:25:32.904 D/AndroidRuntime( 6933): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:25:32.937 D/AndroidRuntime( 6933): Calling main entry com.android.commands.pm.Pm
+12-29 16:25:32.938 I/AndroidRuntime( 6933): VM exiting with result code 0.
+12-29 16:25:33.507 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:25:33.677 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +163ms
+12-29 16:25:35.856 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:25:39.361 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 14 lines
+12-29 16:25:39.540 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 6 lines
+12-29 16:25:44.700 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:25:44.709 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:25:44.767 W/Icing   ( 2150): AppIndexing batch request validation of task failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:25:44.801 W/Icing   ( 2150): AppIndexing batch request validation of task failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:25:46.457 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 239 lines
+12-29 16:25:59.538 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 2 lines
+12-29 16:26:00.041 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 9 lines
+12-29 16:26:05.775 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:26:05.915 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 85 lines
+12-29 16:26:06.048 D/AndroidRuntime( 6994): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:26:06.114 D/AndroidRuntime( 6994): Calling main entry com.android.commands.pm.Pm
+12-29 16:26:06.115 I/AndroidRuntime( 6994): VM exiting with result code 0.
+12-29 16:26:06.198 D/AndroidRuntime( 7019): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:26:06.234 D/AndroidRuntime( 7019): Calling main entry com.android.commands.pm.Pm
+12-29 16:26:06.237 I/AndroidRuntime( 7019): VM exiting with result code 0.
+12-29 16:26:06.781 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:26:06.797 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 13 lines
+12-29 16:26:07.017 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +232ms
+12-29 16:26:12.773 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:26:15.772 W/Icing   ( 2150): AppIndexing batch request validation of task failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:15.778 W/Icing   ( 2150): AppIndexing batch request validation of task failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:16.224 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:26:17.427 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 46 lines
+12-29 16:26:21.192 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:21.212 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:23.431 D/AndroidRuntime( 7067): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:26:23.510 D/AndroidRuntime( 7067): Calling main entry com.android.commands.pm.Pm
+12-29 16:26:23.514 I/AndroidRuntime( 7067): VM exiting with result code 0.
+12-29 16:26:23.613 D/AndroidRuntime( 7090): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:26:23.647 D/AndroidRuntime( 7090): Calling main entry com.android.commands.pm.Pm
+12-29 16:26:23.649 I/AndroidRuntime( 7090): VM exiting with result code 0.
+12-29 16:26:24.125 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:26:24.367 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +227ms
+12-29 16:26:26.576 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 5 lines
+12-29 16:26:29.843 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 77 lines
+12-29 16:26:32.999 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:26:33.051 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:33.082 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:38.406 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:38.411 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:40.249 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 103 lines
+12-29 16:26:40.606 D/AndroidRuntime( 7130): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:26:40.648 D/AndroidRuntime( 7130): Calling main entry com.android.commands.pm.Pm
+12-29 16:26:40.656 I/AndroidRuntime( 7130): VM exiting with result code 0.
+12-29 16:26:40.735 D/AndroidRuntime( 7153): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:26:40.764 D/AndroidRuntime( 7153): Calling main entry com.android.commands.pm.Pm
+12-29 16:26:40.766 I/AndroidRuntime( 7153): VM exiting with result code 0.
+12-29 16:26:41.345 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:26:41.366 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 16 lines
+12-29 16:26:41.510 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:26:41.528 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +178ms
+12-29 16:26:43.673 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 9 lines
+12-29 16:26:45.102 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:26:48.752 D/AndroidRuntime( 7200): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:26:48.831 D/AndroidRuntime( 7200): Calling main entry com.android.commands.pm.Pm
+12-29 16:26:48.836 I/AndroidRuntime( 7200): VM exiting with result code 0.
+12-29 16:26:48.937 D/AndroidRuntime( 7214): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:26:48.967 D/AndroidRuntime( 7214): Calling main entry com.android.commands.pm.Pm
+12-29 16:26:48.968 I/AndroidRuntime( 7214): VM exiting with result code 0.
+12-29 16:26:49.436 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:26:49.644 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +193ms
+12-29 16:26:50.961 D/AndroidRuntime( 7227): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:26:50.992 D/AndroidRuntime( 7227): Calling main entry com.android.commands.pm.Pm
+12-29 16:26:50.994 I/AndroidRuntime( 7227): VM exiting with result code 1.
+12-29 16:26:51.008 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 23 lines
+12-29 16:26:51.023 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:51.053 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:26:53.241 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|955830800|avvisi|10077,booleanState
+12-29 16:26:53.265 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|955830801|avvisi|10077,booleanState
+12-29 16:26:55.978 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|955830800|avvisi|10077,booleanState
+12-29 16:27:02.679 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 172 lines
+12-29 16:27:12.257 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:27:15.914 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 83 lines
+12-29 16:27:15.994 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 4 lines
+12-29 16:27:18.156 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:27:38.351 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 55 lines
+12-29 16:27:49.532 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 47 lines
+12-29 16:28:00.991 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 161 lines
+12-29 16:28:40.063 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 72 lines
+12-29 16:28:52.305 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:28:57.030 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 21 lines
+12-29 16:28:57.445 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:28:57.484 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 11 lines
+12-29 16:28:59.207 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 69 lines
+12-29 16:29:00.648 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|955830800|avvisi|10077,booleanState
+12-29 16:29:00.652 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|955830801|avvisi|10077,booleanState
+12-29 16:29:02.193 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 11 lines
+12-29 16:29:02.201 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:29:02.220 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:29:02.542 D/AndroidRuntime( 7419): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:29:02.597 D/AndroidRuntime( 7419): Calling main entry com.android.commands.pm.Pm
+12-29 16:29:02.598 I/AndroidRuntime( 7419): VM exiting with result code 0.
+12-29 16:29:02.681 D/AndroidRuntime( 7436): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:29:02.711 D/AndroidRuntime( 7436): Calling main entry com.android.commands.pm.Pm
+12-29 16:29:02.713 I/AndroidRuntime( 7436): VM exiting with result code 0.
+12-29 16:29:03.348 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:29:03.585 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +227ms
+12-29 16:29:03.635 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:29:03.698 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 5 lines
+12-29 16:29:04.916 D/AndroidRuntime( 7467): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:29:04.952 D/AndroidRuntime( 7467): Calling main entry com.android.commands.pm.Pm
+12-29 16:29:04.955 I/AndroidRuntime( 7467): VM exiting with result code 1.
+12-29 16:29:12.259 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 24 lines
+12-29 16:29:15.895 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|1685221223|sveglie|10077,booleanState
+12-29 16:29:20.011 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:29:24.166 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 37 lines
+12-29 16:29:35.528 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 7 lines
+12-29 16:29:36.263 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 68 lines
+12-29 16:29:37.887 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:29:38.404 D/AndroidRuntime( 7534): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:29:38.448 D/AndroidRuntime( 7534): Calling main entry com.android.commands.pm.Pm
+12-29 16:29:38.450 I/AndroidRuntime( 7534): VM exiting with result code 0.
+12-29 16:29:38.551 D/AndroidRuntime( 7553): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:29:38.581 D/AndroidRuntime( 7553): Calling main entry com.android.commands.pm.Pm
+12-29 16:29:38.582 I/AndroidRuntime( 7553): VM exiting with result code 0.
+12-29 16:29:39.011 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:29:39.255 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +234ms
+12-29 16:29:47.228 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 41 lines
+12-29 16:29:47.290 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:29:47.349 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 5 lines
+12-29 16:29:47.621 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 8 lines
+12-29 16:29:57.396 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 56 lines
+12-29 16:29:59.744 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 7 lines
+12-29 16:30:03.057 D/AndroidRuntime( 7624): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:03.121 D/AndroidRuntime( 7624): Calling main entry com.android.commands.pm.Pm
+12-29 16:30:03.126 I/AndroidRuntime( 7624): VM exiting with result code 0.
+12-29 16:30:03.228 D/AndroidRuntime( 7648): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:03.259 D/AndroidRuntime( 7648): Calling main entry com.android.commands.pm.Pm
+12-29 16:30:03.260 I/AndroidRuntime( 7648): VM exiting with result code 0.
+12-29 16:30:03.733 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:30:03.980 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +242ms
+12-29 16:30:05.284 D/AndroidRuntime( 7659): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:05.313 D/AndroidRuntime( 7659): Calling main entry com.android.commands.pm.Pm
+12-29 16:30:05.317 I/AndroidRuntime( 7659): VM exiting with result code 1.
+12-29 16:30:09.226 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 42 lines
+12-29 16:30:12.931 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:30:16.289 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:30:16.318 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:30:19.586 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 83 lines
+12-29 16:30:38.271 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 42 lines
+12-29 16:30:38.280 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:30:38.304 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:30:38.493 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:30:38.504 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 5 lines
+12-29 16:30:38.795 D/AndroidRuntime( 7697): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:38.827 D/AndroidRuntime( 7697): Calling main entry com.android.commands.pm.Pm
+12-29 16:30:38.828 I/AndroidRuntime( 7697): VM exiting with result code 0.
+12-29 16:30:38.903 D/AndroidRuntime( 7718): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:38.949 D/AndroidRuntime( 7718): Calling main entry com.android.commands.pm.Pm
+12-29 16:30:38.951 I/AndroidRuntime( 7718): VM exiting with result code 0.
+12-29 16:30:39.477 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:30:39.652 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:30:39.698 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +212ms
+12-29 16:30:39.808 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 4 lines
+12-29 16:30:40.415 D/AndroidRuntime( 7731): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:40.448 D/AndroidRuntime( 7731): Calling main entry com.android.commands.pm.Pm
+12-29 16:30:40.453 I/AndroidRuntime( 7731): VM exiting with result code 0.
+12-29 16:30:40.560 D/AndroidRuntime( 7741): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:40.601 D/AndroidRuntime( 7741): Calling main entry com.android.commands.content.Content
+12-29 16:30:40.612 D/AndroidRuntime( 7741): Shutting down VM
+12-29 16:30:41.692 D/AndroidRuntime( 7751): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:41.721 D/AndroidRuntime( 7751): Calling main entry com.android.commands.content.Content
+12-29 16:30:41.733 D/AndroidRuntime( 7751): Shutting down VM
+12-29 16:30:48.364 D/AndroidRuntime( 7819): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:48.406 D/AndroidRuntime( 7819): Calling main entry com.android.commands.pm.Pm
+12-29 16:30:48.412 I/AndroidRuntime( 7819): VM exiting with result code 0.
+12-29 16:30:48.416 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 53 lines
+12-29 16:30:48.505 D/AndroidRuntime( 7836): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:48.547 D/AndroidRuntime( 7836): Calling main entry com.android.commands.pm.Pm
+12-29 16:30:48.555 I/AndroidRuntime( 7836): VM exiting with result code 0.
+12-29 16:30:49.063 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:30:49.074 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 7 lines
+12-29 16:30:49.269 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +200ms
+12-29 16:30:49.330 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:30:50.583 D/AndroidRuntime( 7847): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:30:50.612 D/AndroidRuntime( 7847): Calling main entry com.android.commands.pm.Pm
+12-29 16:30:50.614 I/AndroidRuntime( 7847): VM exiting with result code 1.
+12-29 16:30:54.690 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:30:59.107 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 26 lines
+12-29 16:30:54.697 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:31:09.641 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 42 lines
+12-29 16:31:09.697 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:31:24.697 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 38 lines
+12-29 16:31:39.265 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 45 lines
+12-29 16:31:55.922 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 385 lines
+12-29 16:32:09.834 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:32:36.522 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 207 lines
+12-29 16:32:43.529 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 13 lines
+12-29 16:32:44.402 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 2 lines
+12-29 16:32:44.427 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:32:44.643 D/AndroidRuntime( 7953): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:32:44.696 D/AndroidRuntime( 7953): Calling main entry com.android.commands.pm.Pm
+12-29 16:32:44.698 I/AndroidRuntime( 7953): VM exiting with result code 0.
+12-29 16:32:44.795 D/AndroidRuntime( 7972): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:32:44.834 D/AndroidRuntime( 7972): Calling main entry com.android.commands.pm.Pm
+12-29 16:32:44.837 I/AndroidRuntime( 7972): VM exiting with result code 0.
+12-29 16:32:45.370 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:32:45.636 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +243ms
+12-29 16:32:45.691 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:32:46.971 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 4 lines
+12-29 16:32:47.624 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 34 lines
+12-29 16:32:59.803 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 143 lines
+12-29 16:33:13.989 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 51 lines
+12-29 16:33:14.023 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 8 lines
+12-29 16:33:14.129 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 2 lines
+12-29 16:33:14.193 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:33:14.500 D/AndroidRuntime( 8102): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:33:14.564 D/AndroidRuntime( 8102): Calling main entry com.android.commands.pm.Pm
+12-29 16:33:14.569 I/AndroidRuntime( 8102): VM exiting with result code 0.
+12-29 16:33:14.699 D/AndroidRuntime( 8120): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:33:14.730 D/AndroidRuntime( 8120): Calling main entry com.android.commands.pm.Pm
+12-29 16:33:14.731 I/AndroidRuntime( 8120): VM exiting with result code 0.
+12-29 16:33:15.235 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:33:15.470 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +221ms
+12-29 16:33:16.789 D/AndroidRuntime( 8136): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:33:16.819 D/AndroidRuntime( 8136): Calling main entry com.android.commands.pm.Pm
+12-29 16:33:16.821 I/AndroidRuntime( 8136): VM exiting with result code 1.
+12-29 16:33:18.955 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 2 lines
+12-29 16:33:24.382 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 136 lines
+12-29 16:33:26.463 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 1 line
+12-29 16:33:35.878 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 63 lines
+12-29 16:33:36.164 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:33:36.323 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 12 lines
+12-29 16:33:36.620 D/AndroidRuntime( 8185): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:33:36.652 D/AndroidRuntime( 8185): Calling main entry com.android.commands.pm.Pm
+12-29 16:33:36.658 I/AndroidRuntime( 8185): VM exiting with result code 0.
+12-29 16:33:36.773 D/AndroidRuntime( 8205): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:33:36.814 D/AndroidRuntime( 8205): Calling main entry com.android.commands.pm.Pm
+12-29 16:33:36.818 I/AndroidRuntime( 8205): VM exiting with result code 0.
+12-29 16:33:37.337 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:33:37.580 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +223ms
+12-29 16:33:37.666 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 8 lines
+12-29 16:33:38.877 D/AndroidRuntime( 8219): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:33:38.909 D/AndroidRuntime( 8219): Calling main entry com.android.commands.pm.Pm
+12-29 16:33:38.911 I/AndroidRuntime( 8219): VM exiting with result code 1.
+12-29 16:33:47.402 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 45 lines
+12-29 16:33:48.066 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:33:58.736 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 43 lines
+12-29 16:34:00.597 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:34:00.801 D/AndroidRuntime( 8293): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:34:00.837 D/AndroidRuntime( 8293): Calling main entry com.android.commands.pm.Pm
+12-29 16:34:00.838 I/AndroidRuntime( 8293): VM exiting with result code 0.
+12-29 16:34:00.924 D/AndroidRuntime( 8312): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:34:00.956 D/AndroidRuntime( 8312): Calling main entry com.android.commands.pm.Pm
+12-29 16:34:00.958 I/AndroidRuntime( 8312): VM exiting with result code 0.
+12-29 16:34:01.549 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:34:01.751 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +197ms
+12-29 16:34:03.092 D/AndroidRuntime( 8326): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:34:03.122 D/AndroidRuntime( 8326): Calling main entry com.android.commands.pm.Pm
+12-29 16:34:03.124 I/AndroidRuntime( 8326): VM exiting with result code 1.
+12-29 16:34:03.139 W/Icing   ( 2150): AppIndexing batch request validation of task failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:34:03.145 W/Icing   ( 2150): AppIndexing batch request validation of task failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:34:07.429 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:34:10.370 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 51 lines
+12-29 16:34:07.455 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|21|null|10077,booleanState
+12-29 16:34:13.590 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:34:13.760 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:34:14.117 D/AndroidRuntime( 8375): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:34:14.184 D/AndroidRuntime( 8375): Calling main entry com.android.commands.pm.Pm
+12-29 16:34:14.201 I/AndroidRuntime( 8375): VM exiting with result code 0.
+12-29 16:34:14.386 D/AndroidRuntime( 8389): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:34:14.421 D/AndroidRuntime( 8389): Calling main entry com.android.commands.pm.Pm
+12-29 16:34:14.422 I/AndroidRuntime( 8389): VM exiting with result code 0.
+12-29 16:34:14.770 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:34:14.780 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 6 lines
+12-29 16:34:14.980 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +196ms
+12-29 16:34:15.078 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:34:18.102 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 4 lines
+12-29 16:34:19.529 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 9 lines
+12-29 16:34:19.537 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:34:20.247 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 17 lines
+12-29 16:34:30.914 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 48 lines
+12-29 16:34:31.795 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 10 lines
+12-29 16:34:32.278 D/AndroidRuntime( 8451): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:34:32.321 D/AndroidRuntime( 8451): Calling main entry com.android.commands.pm.Pm
+12-29 16:34:32.323 I/AndroidRuntime( 8451): VM exiting with result code 0.
+12-29 16:34:32.417 D/AndroidRuntime( 8470): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:34:32.460 D/AndroidRuntime( 8470): Calling main entry com.android.commands.pm.Pm
+12-29 16:34:32.468 I/AndroidRuntime( 8470): VM exiting with result code 0.
+12-29 16:34:32.975 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:34:33.215 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +209ms
+12-29 16:34:45.563 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 44 lines
+12-29 16:34:51.254 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 13 lines
+12-29 16:34:57.815 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 72 lines
+12-29 16:34:58.075 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 2 lines
+12-29 16:34:58.952 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 3 lines
+12-29 16:34:59.241 D/AndroidRuntime( 8534): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:34:59.280 D/AndroidRuntime( 8534): Calling main entry com.android.commands.pm.Pm
+12-29 16:34:59.282 I/AndroidRuntime( 8534): VM exiting with result code 0.
+12-29 16:34:59.352 D/AndroidRuntime( 8555): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:34:59.381 D/AndroidRuntime( 8555): Calling main entry com.android.commands.pm.Pm
+12-29 16:34:59.383 I/AndroidRuntime( 8555): VM exiting with result code 0.
+12-29 16:34:59.953 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:35:00.152 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +190ms
+12-29 16:35:00.249 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:35:11.543 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 25 lines
+12-29 16:35:13.786 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma expire 4 lines
+12-29 16:35:14.254 D/AndroidRuntime( 8604): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:35:14.290 D/AndroidRuntime( 8604): Calling main entry com.android.commands.pm.Pm
+12-29 16:35:14.293 I/AndroidRuntime( 8604): VM exiting with result code 0.
+12-29 16:35:14.372 D/AndroidRuntime( 8622): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:35:14.413 D/AndroidRuntime( 8622): Calling main entry com.android.commands.pm.Pm
+12-29 16:35:14.415 I/AndroidRuntime( 8622): VM exiting with result code 0.
+12-29 16:35:14.927 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:35:14.937 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:35:14.937 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:35:14.961 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: PRE_ON_CREATE
+12-29 16:35:14.967 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: CREATED
+12-29 16:35:14.967 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: STARTED
+12-29 16:35:14.972 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: RESUMED
+12-29 16:35:15.112 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:35:15.186 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +233ms
+12-29 16:35:16.422 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
+12-29 16:35:16.492 D/AndroidRuntime( 8634): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:35:16.523 D/AndroidRuntime( 8634): Calling main entry com.android.commands.pm.Pm
+12-29 16:35:16.526 I/AndroidRuntime( 8634): VM exiting with result code 1.
+12-29 16:35:16.552 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:35:16.573 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:35:16.601 W/UiObject2( 5048): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@14bf79; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 16:35:17.538 I/zygote64( 5048): Compiler allocated 5MB to compile void it.palinaroma.ui.BuongiornoKt.SceltaBuongiornoVista(androidx.compose.runtime.Composer, int)
+12-29 16:35:20.229 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:35:20.229 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.d5_buongiornoESveglia(ProvaSchermate.kt:1241)
+12-29 16:35:22.058 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:35:22.058 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.d5_buongiornoESveglia(ProvaSchermate.kt:1241)
+12-29 16:35:23.734 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|-1028460872|sveglie|10077,booleanState
+12-29 16:35:32.213 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|23|null|10077,booleanState
+12-29 16:35:32.248 I/ActivityManager( 1621): START u0 {cmp=it.palinaroma/.avviso.SvegliaActivity} from uid 10077
+12-29 16:35:32.262 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: PAUSED
+12-29 16:35:32.292 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.avviso.SvegliaActivity@48cbc35 in: PRE_ON_CREATE
+12-29 16:35:32.295 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.avviso.SvegliaActivity@48cbc35 in: CREATED
+12-29 16:35:32.295 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.avviso.SvegliaActivity@48cbc35 in: STARTED
+12-29 16:35:32.300 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.avviso.SvegliaActivity@48cbc35 in: RESUMED
+12-29 16:35:32.486 I/ActivityManager( 1621): Displayed it.palinaroma/.avviso.SvegliaActivity: +205ms
+12-29 16:35:32.570 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: STOPPED
+12-29 16:35:32.580 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:35:34.924 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.avviso.SvegliaActivity@48cbc35 in: PAUSED
+12-29 16:35:34.927 W/ActivityManager( 1621): Duplicate finish request for ActivityRecord{c23b98c u0 it.palinaroma/.avviso.SvegliaActivity t39 f}
+12-29 16:35:34.938 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: RESTARTED
+12-29 16:35:34.938 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: STARTED
+12-29 16:35:34.939 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: RESUMED
+12-29 16:35:35.108 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.avviso.SvegliaActivity@48cbc35 in: STOPPED
+12-29 16:35:35.109 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.avviso.SvegliaActivity@48cbc35 in: DESTROYED
+12-29 16:35:35.756 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:35:35.760 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:35:43.839 I/TestRunner( 5048): finished: d5_buongiornoESveglia(it.palinaroma.ProvaSchermate)
+12-29 16:35:43.840 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@405aea2
+12-29 16:35:43.845 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: PAUSED
+12-29 16:35:44.054 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: STOPPED
+12-29 16:35:44.069 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@405aea2 in: DESTROYED
+12-29 16:35:44.093 I/TestRunner( 5048): started: d6_orariAScelta(it.palinaroma.ProvaSchermate)
+12-29 16:35:44.166 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:35:44.343 D/AndroidRuntime( 8717): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:35:44.428 D/AndroidRuntime( 8717): Calling main entry com.android.commands.pm.Pm
+12-29 16:35:44.429 I/AndroidRuntime( 8717): VM exiting with result code 0.
+12-29 16:35:44.432 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:35:44.538 D/AndroidRuntime( 8739): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:35:44.590 D/AndroidRuntime( 8739): Calling main entry com.android.commands.pm.Pm
+12-29 16:35:44.592 I/AndroidRuntime( 8739): VM exiting with result code 0.
+12-29 16:35:45.008 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:35:45.012 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:35:45.012 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:35:45.027 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@94f0d8a in: PRE_ON_CREATE
+12-29 16:35:45.029 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@94f0d8a in: CREATED
+12-29 16:35:45.029 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@94f0d8a in: STARTED
+12-29 16:35:45.032 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@94f0d8a in: RESUMED
+12-29 16:35:45.144 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:35:45.223 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +201ms
+12-29 16:35:45.265 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:35:46.454 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
+12-29 16:35:46.519 D/AndroidRuntime( 8750): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:35:46.548 D/AndroidRuntime( 8750): Calling main entry com.android.commands.pm.Pm
+12-29 16:35:46.551 I/AndroidRuntime( 8750): VM exiting with result code 1.
+12-29 16:35:46.569 W/UiObject2( 5048): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1572b5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 16:35:51.808 W/UiObject2( 5048): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@15c872; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(715, 1731 - 875, 1784); packageName: it.palinaroma; className: android.widget.TextView; text: Conferma; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 16:35:55.746 W/UiObject2( 5048): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@15ead7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(116, 1562 - 339, 1615); packageName: it.palinaroma; className: android.widget.TextView; text: 7 giorni prima; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 16:36:05.342 I/TestRunner( 5048): finished: d6_orariAScelta(it.palinaroma.ProvaSchermate)
+12-29 16:36:05.343 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@94f0d8a
+12-29 16:36:05.346 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@94f0d8a in: PAUSED
+12-29 16:36:05.542 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@94f0d8a in: STOPPED
+12-29 16:36:05.550 I/TestRunner( 5048): started: d7_cercaNelleImpostazioniEStorico(it.palinaroma.ProvaSchermate)
+12-29 16:36:05.600 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@94f0d8a in: DESTROYED
+12-29 16:36:05.654 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:36:05.870 D/AndroidRuntime( 8802): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:36:05.916 D/AndroidRuntime( 8802): Calling main entry com.android.commands.pm.Pm
+12-29 16:36:05.919 I/AndroidRuntime( 8802): VM exiting with result code 0.
+12-29 16:36:05.922 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:36:06.015 D/AndroidRuntime( 8823): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:36:06.045 D/AndroidRuntime( 8823): Calling main entry com.android.commands.pm.Pm
+12-29 16:36:06.048 I/AndroidRuntime( 8823): VM exiting with result code 0.
+12-29 16:36:06.470 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:36:06.475 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:36:06.475 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:36:06.479 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@bb5e3c6 in: PRE_ON_CREATE
+12-29 16:36:06.481 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@bb5e3c6 in: CREATED
+12-29 16:36:06.481 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@bb5e3c6 in: STARTED
+12-29 16:36:06.483 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@bb5e3c6 in: RESUMED
+12-29 16:36:06.606 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:36:06.679 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +204ms
+12-29 16:36:07.961 W/UiObject2( 5048): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1621f2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 16:36:11.928 I/zygote64( 5048): Compiler allocated 4MB to compile void it.palinaroma.ui.MioTrenoKt.PannelloMieiTreni(androidx.compose.runtime.Composer, int)
+12-29 16:36:16.436 W/UiObject2( 5048): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@16627d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(210, 685 - 745, 748); packageName: it.palinaroma; className: android.widget.TextView; text: Metro A: servizio interrotto; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 16:36:17.610 I/TestRunner( 5048): finished: d7_cercaNelleImpostazioniEStorico(it.palinaroma.ProvaSchermate)
+12-29 16:36:17.611 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@bb5e3c6
+12-29 16:36:17.619 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@bb5e3c6 in: PAUSED
+12-29 16:36:17.820 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@bb5e3c6 in: STOPPED
+12-29 16:36:17.825 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@bb5e3c6 in: DESTROYED
+12-29 16:36:17.863 I/TestRunner( 5048): started: d8_finDoveArrivo(it.palinaroma.ProvaSchermate)
+12-29 16:36:17.912 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:36:18.032 D/AndroidRuntime( 8879): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:36:18.072 D/AndroidRuntime( 8879): Calling main entry com.android.commands.pm.Pm
+12-29 16:36:18.074 I/AndroidRuntime( 8879): VM exiting with result code 0.
+12-29 16:36:18.078 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:36:18.169 D/AndroidRuntime( 8893): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:36:18.201 D/AndroidRuntime( 8893): Calling main entry com.android.commands.pm.Pm
+12-29 16:36:18.203 I/AndroidRuntime( 8893): VM exiting with result code 0.
+12-29 16:36:18.779 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:36:18.784 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:36:18.784 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:36:18.796 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@56ca286 in: PRE_ON_CREATE
+12-29 16:36:18.799 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@56ca286 in: CREATED
+12-29 16:36:18.799 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@56ca286 in: STARTED
+12-29 16:36:18.800 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@56ca286 in: RESUMED
+12-29 16:36:18.911 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:36:18.977 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +192ms
+12-29 16:36:19.090 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:36:24.021 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:36:24.125 I/zygote64( 5048): Compiler allocated 4MB to compile it.palinaroma.dati.EsitoRaggio it.palinaroma.dati.FinDoveKt.finDove(it.palinaroma.dati.ReteOraria, java.util.List, it.palinaroma.dati.Punto, long, java.util.List)
+12-29 16:36:24.155 I/zygote64( 5048): Compiler allocated 4MB to compile it.palinaroma.dati.EsitoRaggio it.palinaroma.dati.FinDoveKt.finDove(it.palinaroma.dati.ReteOraria, java.util.List, it.palinaroma.dati.Punto, long, java.util.List)
+12-29 16:36:24.347 I/OsmDroid( 5048): Tile cache increased from 0 to 9
+12-29 16:36:35.080 I/OsmDroid( 5048): Tile cache increased from 0 to 9
+12-29 16:36:41.724 I/TestRunner( 5048): finished: d8_finDoveArrivo(it.palinaroma.ProvaSchermate)
+12-29 16:36:41.725 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@56ca286
+12-29 16:36:41.729 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@56ca286 in: PAUSED
+12-29 16:36:41.911 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@56ca286 in: STOPPED
+12-29 16:36:41.914 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@56ca286 in: DESTROYED
+12-29 16:36:41.929 I/TestRunner( 5048): started: d9_inquadraLaPalina(it.palinaroma.ProvaSchermate)
+12-29 16:36:41.999 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:36:42.217 D/AndroidRuntime( 8958): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:36:42.275 D/AndroidRuntime( 8958): Calling main entry com.android.commands.pm.Pm
+12-29 16:36:42.280 I/AndroidRuntime( 8958): VM exiting with result code 0.
+12-29 16:36:42.285 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:36:42.379 D/AndroidRuntime( 8983): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:36:42.409 D/AndroidRuntime( 8983): Calling main entry com.android.commands.pm.Pm
+12-29 16:36:42.412 I/AndroidRuntime( 8983): VM exiting with result code 0.
+12-29 16:36:42.878 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:36:42.881 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:36:42.881 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:36:42.888 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@2ddcfdb in: PRE_ON_CREATE
+12-29 16:36:42.889 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@2ddcfdb in: CREATED
+12-29 16:36:42.889 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@2ddcfdb in: STARTED
+12-29 16:36:42.890 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@2ddcfdb in: RESUMED
+12-29 16:36:43.016 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:36:43.101 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +217ms
+12-29 16:36:48.099 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:36:50.302 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.CAMERA
+12-29 16:36:50.370 D/AndroidRuntime( 9004): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:36:50.400 D/AndroidRuntime( 9004): Calling main entry com.android.commands.pm.Pm
+12-29 16:36:50.405 I/AndroidRuntime( 9004): VM exiting with result code 0.
+12-29 16:36:53.511 W/GooglePlayServicesUtil( 5048): Google Play services out of date for it.palinaroma.  Requires 203400000 but found 202414023
+12-29 16:36:53.646 I/CXCP    ( 5048): The provided context (it.palinaroma.PalinaApp@783a61b) is application scoped and will be used to infer the default display for computing the default preview size, orientation, and default aspect ratio for UseCase outputs.
+12-29 16:36:54.038 I/CameraService( 1506): CameraService::connect call (PID -1 "it.palinaroma", camera ID 0) for HAL version default and Camera API version 1
+12-29 16:36:54.412 W/GooglePlayServicesUtil( 5048): Google Play services out of date for it.palinaroma.  Requires 203400000 but found 202414023
+12-29 16:36:54.949 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:36:56.067 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:36:57.025 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:36:59.142 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:36:59.273 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:36:59.492 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:37:00.149 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:37:00.456 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 2 lines
+12-29 16:37:01.556 I/CameraService( 1506): CameraService::connect call (PID -1 "it.palinaroma", camera ID 0) for HAL version default and Camera API version 1
+12-29 16:37:11.328 I/TestRunner( 5048): finished: d9_inquadraLaPalina(it.palinaroma.ProvaSchermate)
+12-29 16:37:11.330 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@2ddcfdb
+12-29 16:37:11.334 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@2ddcfdb in: PAUSED
+12-29 16:37:11.583 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@2ddcfdb in: STOPPED
+12-29 16:37:11.592 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@2ddcfdb in: DESTROYED
+12-29 16:37:11.633 I/TestRunner( 5048): started: e1_taxiEPortamiACasa(it.palinaroma.ProvaSchermate)
+12-29 16:37:11.719 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:37:11.871 D/AndroidRuntime( 9102): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:37:11.901 D/AndroidRuntime( 9102): Calling main entry com.android.commands.pm.Pm
+12-29 16:37:11.904 I/AndroidRuntime( 9102): VM exiting with result code 0.
+12-29 16:37:11.907 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:37:12.004 D/AndroidRuntime( 9120): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:37:12.034 D/AndroidRuntime( 9120): Calling main entry com.android.commands.pm.Pm
+12-29 16:37:12.037 I/AndroidRuntime( 9120): VM exiting with result code 0.
+12-29 16:37:12.492 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:37:12.495 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:37:12.496 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:37:12.502 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@edd46e8 in: PRE_ON_CREATE
+12-29 16:37:12.505 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@edd46e8 in: CREATED
+12-29 16:37:12.505 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@edd46e8 in: STARTED
+12-29 16:37:12.506 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@edd46e8 in: RESUMED
+12-29 16:37:12.675 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:37:12.689 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +189ms
+12-29 16:37:13.999 I/OsmDroid( 5048): Tile cache increased from 0 to 9
+12-29 16:37:21.104 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:37:21.118 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:37:23.697 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:37:23.706 W/Icing   ( 2150): APP_INDEXING_MUTATE from it.palinaroma failed: acdf: Intent 'Intent { act=android.intent.action.VIEW dat=intent: pkg=it.palinaroma }' cannot be resolved.
+12-29 16:37:26.179 I/zygote64( 5048): Compiler allocated 4MB to compile void it.palinaroma.ui.HomeKt.SchedaCerca(it.palinaroma.dati.Orario, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, boolean, java.lang.String, androidx.compose.runtime.Composer, int, int)
+12-29 16:37:43.979 I/TestRunner( 5048): finished: e1_taxiEPortamiACasa(it.palinaroma.ProvaSchermate)
+12-29 16:37:43.980 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@edd46e8
+12-29 16:37:43.982 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@edd46e8 in: PAUSED
+12-29 16:37:44.178 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@edd46e8 in: STOPPED
+12-29 16:37:44.182 I/TestRunner( 5048): started: e2_primoAvvioENovita(it.palinaroma.ProvaSchermate)
+12-29 16:37:44.226 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@edd46e8 in: DESTROYED
+12-29 16:37:44.287 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:37:44.491 D/AndroidRuntime( 9204): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:37:44.549 D/AndroidRuntime( 9204): Calling main entry com.android.commands.pm.Pm
+12-29 16:37:44.550 I/AndroidRuntime( 9204): VM exiting with result code 0.
+12-29 16:37:44.555 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:37:44.675 D/AndroidRuntime( 9221): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:37:44.706 D/AndroidRuntime( 9221): Calling main entry com.android.commands.pm.Pm
+12-29 16:37:44.707 I/AndroidRuntime( 9221): VM exiting with result code 0.
+12-29 16:37:45.109 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:37:45.114 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:37:45.114 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:37:45.118 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@cbe69fb in: PRE_ON_CREATE
+12-29 16:37:45.123 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@cbe69fb in: CREATED
+12-29 16:37:45.123 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@cbe69fb in: STARTED
+12-29 16:37:45.124 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@cbe69fb in: RESUMED
+12-29 16:37:45.333 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +218ms
+12-29 16:37:45.344 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:37:59.256 I/ProvaSchermate( 5048): <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+12-29 16:37:59.256 I/ProvaSchermate( 5048): <hierarchy rotation="0">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):   <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):     <node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):       <node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="2" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):         <node index="0" text="" resource-id="" class="androidx.compose.ui.platform.ComposeView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):           <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="fals
+12-29 16:37:59.256 I/ProvaSchermate( 5048): e" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                   <node index="0" text="" resource-id="novita" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="true" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,231][1080,2059]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     <node index="0" text="" resource-id="una-novita" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,273][1038,648]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,310][166,392]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="1" text="La Home come vuoi tu" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,310][641,373]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="2" text="Scegli quali pulsanti stanno in cima e in che ordine. Gli altri li trovi in «Altro»." resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,381][1001,487]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="3" text="" resource-id="provala" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,490][349,616]" drawing-order="3" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Provala: La Home come vuoi tu" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,495][349,611]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="1" text="" resou
+12-29 16:37:59.256 I/ProvaSchermate( 5048): rce-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,522][349,585]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="2" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,495][349,611]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     <node index="1" text="" resource-id="una-novita" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,674][1038,1102]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,711][166,793]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="1" text="Fai prima a piedi" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,711][527,774]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="2" text="Alla fermata Palina ti dice se a due passi c'è una linea che arriva prima, o se il prossimo mezzo è più vuoto." resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,782][1001,941]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="3" text="" resource-id="provala" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,944][349,1070]" drawing-order="3" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Provala: Fai 
+12-29 16:37:59.256 I/ProvaSchermate( 5048): prima a piedi" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,949][349,1065]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="1" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,976][349,1039]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="2" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,949][349,1065]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     <node index="2" text="" resource-id="una-novita" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,1128][1038,1503]" drawing-order="2" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1165][130,1246]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="1" text="I cambi stretti" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[162,1165][439,1228]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="2" text="Nei tragitti, un segno sui cambi che un ritardo può farti perdere, e quando passa la corsa dopo." resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[162,1236][1001,1342]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="3" text="" resource-id="provala" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable
+12-29 16:37:59.256 I/ProvaSchermate( 5048): ="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[162,1345][313,1471]" drawing-order="3" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Provala: I cambi stretti" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[162,1350][313,1466]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="1" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[162,1377][313,1440]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="2" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[162,1350][313,1466]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     <node index="3" text="" resource-id="una-novita" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,1529][1038,1957]" drawing-order="3" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1566][166,1648]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="1" text="La tua settimana" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,1566][532,1629]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="2" text="Scioperi, chiusure e lavori sulle tue linee nei prossimi sette giorni. Se vuoi arriva da sola, la domenica sera." resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clicka
+12-29 16:37:59.256 I/ProvaSchermate( 5048): ble="false" password="false" selected="false" visible-to-user="true" bounds="[198,1637][1001,1796]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="3" text="" resource-id="provala" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,1799][349,1925]" drawing-order="3" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Provala: La tua settimana" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,1804][349,1920]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="1" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,1831][349,1894]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="2" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,1804][349,1920]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     <node index="4" text="" resource-id="una-novita" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,1983][1038,2059]" drawing-order="4" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,2020][166,2059]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="1" text="Il tuo treno a colpo d'occhio" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[198,2020][747,2059]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     </n
+12-29 16:37:59.256 I/ProvaSchermate( 5048): ode>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                   </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                   <node index="1" text="" resource-id="ho-capito" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,2101][1038,2232]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     <node index="0" text="Ho capito" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[463,2140][617,2193]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     <node index="1" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,2101][1038,2232]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                   </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                   <node index="2" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,231]" drawing-order="2" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,63][1080,231]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[12,85][138,211]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Indietro" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[43,116][106,179]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="1" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" s
+12-29 16:37:59.256 I/ProvaSchermate( 5048): crollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[22,95][127,200]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="1" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[148,84][591,210]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="0" text="Cosa c'è di nuovo" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[148,89][591,163]" drawing-order="0" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                         <node index="1" text="Palina 0.40" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[148,163][314,205]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                   </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):           </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):         </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):       </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):     </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):   </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):   <node index="0" text="" resource-id="com.android.systemui:id/navigation_bar_frame" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):     <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):       <node index="0" text="" resource-id="com.android.systemui:id/navigation_inflater" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):         <node index="0" text="" resource-id="com.android.systemui:id/rot0" class="android.widget.FrameLayout" package="com.android.systemui" content-desc=""
+12-29 16:37:59.256 I/ProvaSchermate( 5048):  checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):           <node index="0" text="" resource-id="com.android.systemui:id/deadzone" class="android.view.View" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):           <node index="1" text="" resource-id="com.android.systemui:id/nav_buttons" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             <node index="0" text="" resource-id="com.android.systemui:id/center_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="2" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               <node index="0" text="" resource-id="com.android.systemui:id/home" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[435,2274][645,2400]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="0" text="" resource-id="com.android.systemui:id/home_button" class="android.widget.ImageView" package="com.android.systemui" content-desc="Home" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="true" password="false" selected="false" visible-to-user="true" bounds="[435,2274][645,2400]" drawing-order="4" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="1" text="" resource-id="" class="android.widget.RelativeLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[435,2274][645,2400]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="2" text="" resource-id="com.android.systemui:id/white" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true
+12-29 16:37:59.256 I/ProvaSchermate( 5048): " focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[511,2308][569,2366]" drawing-order="3" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="3" text="" resource-id="com.android.systemui:id/white_cutout" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[511,2308][569,2366]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             <node index="1" text="" resource-id="com.android.systemui:id/ends_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               <node index="0" text="" resource-id="com.android.systemui:id/back" class="android.widget.ImageView" package="com.android.systemui" content-desc="Back" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="true" password="false" selected="false" visible-to-user="true" bounds="[131,2274][341,2400]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               <node index="1" text="" resource-id="com.android.systemui:id/recent_apps" class="android.widget.ImageView" package="com.android.systemui" content-desc="Overview" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="true" password="false" selected="false" visible-to-user="true" bounds="[739,2274][949,2400]" drawing-order="4" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               <node index="2" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[949,2274][1080,2400]" drawing-order="5" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):           </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):         </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):       </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):     </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):   </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):   <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="0" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):     <node index="1" text="" resource-id="com.android.systemui:id/status_bar_container" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="fal
+12-29 16:37:59.256 I/ProvaSchermate( 5048): se" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="4" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):       <node index="0" text="" resource-id="com.android.systemui:id/status_bar" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):         <node index="0" text="" resource-id="com.android.systemui:id/status_bar_contents" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="2" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):           <node index="0" text="" resource-id="com.android.systemui:id/notification_icon_area" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[16,0][774,63]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             <node index="0" text="" resource-id="com.android.systemui:id/notification_icon_area_inner" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[16,0][774,63]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               <node index="0" text="" resource-id="com.android.systemui:id/notificationIcons" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[16,0][774,63]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Android System notification: USB debugging connected" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,0][142,63]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="1" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Palina Roma notification: Buongiorno: tutto regolare" c
+12-29 16:37:59.256 I/ProvaSchermate( 5048): heckable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[16,0][79,63]" drawing-order="1" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):           </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):           <node index="1" text="" resource-id="com.android.systemui:id/system_icon_area" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[774,0][1059,63]" drawing-order="2" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             <node index="0" text="" resource-id="com.android.systemui:id/system_icons" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[774,0][968,63]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               <node index="0" text="" resource-id="com.android.systemui:id/statusIcons" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[774,0][825,63]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Location requests active" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[774,0][825,63]" drawing-order="5" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               <node index="1" text="" resource-id="com.android.systemui:id/signal_cluster" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[832,9][943,54]" drawing-order="2" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="0" text="" resource-id="com.android.systemui:id/wifi_combo" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="Wifi signal full." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[832,9][880,54]" drawing-order="4" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                   <node index="1" text="" resource-id="com.android.systemui:id/wifi_signal_dark" class="and
+12-29 16:37:59.256 I/ProvaSchermate( 5048): roid.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[832,9][880,54]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="2" text="" resource-id="com.android.systemui:id/mobile_signal_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[880,9][925,54]" drawing-order="7" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                   <node index="0" text="" resource-id="com.android.systemui:id/mobile_combo" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="LTE Phone two bars." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[880,9][925,54]" drawing-order="1" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[880,9][925,54]" drawing-order="2" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                       <node index="0" text="" resource-id="com.android.systemui:id/mobile_signal_dark" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[880,9][925,54]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                     </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                   </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               <node index="2" text="" resource-id="com.android.systemui:id/battery" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="Battery charging, 100 percent." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[943,0][968,63]" drawing-order="3" hint="">
+12-29 16:37:59.256 I/ProvaSchermate( 5048):                 <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[943,12][968,50]" drawing-order="1" hin
+12-29 16:37:59.256 I/ProvaSchermate( 5048): t="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):               </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):             <node index="1" text="4:37" resource-id="com.android.systemui:id/clock" class="android.widget.TextView" package="com.android.systemui" content-desc="4:37 PM" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[968,0][1059,63]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):           </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):         </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):       </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):     </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048):     <node index="2" text="" resource-id="com.android.systemui:id/scrim_behind" class="android.view.View" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="2" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):     <node index="3" text="" resource-id="com.android.systemui:id/scrim_in_front" class="android.view.View" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="8" hint="" />
+12-29 16:37:59.256 I/ProvaSchermate( 5048):   </node>
+12-29 16:37:59.256 I/ProvaSchermate( 5048): </hierarchy>
+12-29 16:37:59.256 E/TestRunner( 5048): failed: e2_primoAvvioENovita(it.palinaroma.ProvaSchermate)
+12-29 16:37:59.257 E/TestRunner( 5048): ----- begin exception -----
+12-29 16:37:59.257 E/TestRunner( 5048): java.lang.AssertionError: Non compare «Provala» della mappa della metro dopo 10 secondi
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.Assert.fail(Assert.java:89)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1817)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at it.palinaroma.ProvaSchermate.premi(ProvaSchermate.kt:1842)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at it.palinaroma.ProvaSchermate.e2_primoAvvioENovita(ProvaSchermate.kt:1452)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 16:37:59.257 E/TestRunner( 5048): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+12-29 16:37:59.257 E/TestRunner( 5048): ----- end exception -----
+12-29 16:37:59.257 I/TestRunner( 5048): finished: e2_primoAvvioENovita(it.palinaroma.ProvaSchermate)
+12-29 16:37:59.259 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@cbe69fb
+12-29 16:37:59.261 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@cbe69fb in: PAUSED
+12-29 16:37:59.453 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@cbe69fb in: STOPPED
+12-29 16:37:59.458 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@cbe69fb in: DESTROYED
+12-29 16:37:59.464 I/TestRunner( 5048): started: e3_mappaDellaMetro(it.palinaroma.ProvaSchermate)
+12-29 16:37:59.538 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:37:59.698 D/AndroidRuntime( 9259): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:37:59.741 D/AndroidRuntime( 9259): Calling main entry com.android.commands.pm.Pm
+12-29 16:37:59.742 I/AndroidRuntime( 9259): VM exiting with result code 0.
+12-29 16:37:59.747 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:37:59.822 D/AndroidRuntime( 9276): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:37:59.851 D/AndroidRuntime( 9276): Calling main entry com.android.commands.pm.Pm
+12-29 16:37:59.852 I/AndroidRuntime( 9276): VM exiting with result code 0.
+12-29 16:38:00.677 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:38:00.680 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:38:00.680 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:38:00.688 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@6810434 in: PRE_ON_CREATE
+12-29 16:38:00.693 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@6810434 in: CREATED
+12-29 16:38:00.693 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@6810434 in: STARTED
+12-29 16:38:00.694 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@6810434 in: RESUMED
+12-29 16:38:00.835 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:38:00.843 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +160ms
+12-29 16:38:02.688 I/zygote64( 5048): Compiler allocated 6MB to compile it.palinaroma.dati.DisegnoMappa it.palinaroma.dati.MappaRete.disegno(it.palinaroma.dati.MappaRete$CorseTram, it.palinaroma.dati.MappaRete$Guasti, it.palinaroma.dati.StatoFerro)
+12-29 16:38:14.356 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:38:14.356 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e3_mappaDellaMetro(ProvaSchermate.kt:1499)
+12-29 16:38:16.039 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:38:16.039 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e3_mappaDellaMetro(ProvaSchermate.kt:1499)
+12-29 16:38:17.708 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:38:17.708 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e3_mappaDellaMetro(ProvaSchermate.kt:1499)
+12-29 16:38:19.396 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:38:19.396 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e3_mappaDellaMetro(ProvaSchermate.kt:1499)
+12-29 16:38:21.082 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:38:21.082 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e3_mappaDellaMetro(ProvaSchermate.kt:1499)
+12-29 16:38:22.617 I/zygote64( 5048): Compiler allocated 8MB to compile void it.palinaroma.ui.FermataSchermoKt.FermataSchermo(java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int)
+12-29 16:38:23.645 I/zygote64( 5048): JIT allocated 52KB for stack maps of void it.palinaroma.ui.FermataSchermoKt.RigaArrivo(it.palinaroma.dati.Arrivo, long, it.palinaroma.dati.DatiAffidabilita, boolean, boolean, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-29 16:38:23.646 I/zygote64( 5048): Compiler allocated 11MB to compile void it.palinaroma.ui.FermataSchermoKt.RigaArrivo(it.palinaroma.dati.Arrivo, long, it.palinaroma.dati.DatiAffidabilita, boolean, boolean, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-29 16:38:25.807 I/TestRunner( 5048): finished: e3_mappaDellaMetro(it.palinaroma.ProvaSchermate)
+12-29 16:38:25.810 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@6810434
+12-29 16:38:25.813 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@6810434 in: PAUSED
+12-29 16:38:25.984 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@6810434 in: STOPPED
+12-29 16:38:26.015 I/TestRunner( 5048): started: e4_romaDaVedere(it.palinaroma.ProvaSchermate)
+12-29 16:38:26.024 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@6810434 in: DESTROYED
+12-29 16:38:26.087 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:38:26.254 D/AndroidRuntime( 9330): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:38:26.293 D/AndroidRuntime( 9330): Calling main entry com.android.commands.pm.Pm
+12-29 16:38:26.295 I/AndroidRuntime( 9330): VM exiting with result code 0.
+12-29 16:38:26.297 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:38:26.371 D/AndroidRuntime( 9349): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:38:26.408 D/AndroidRuntime( 9349): Calling main entry com.android.commands.pm.Pm
+12-29 16:38:26.411 I/AndroidRuntime( 9349): VM exiting with result code 0.
+12-29 16:38:26.933 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:38:26.937 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:38:26.937 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:38:26.942 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@de57ea3 in: PRE_ON_CREATE
+12-29 16:38:26.946 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@de57ea3 in: CREATED
+12-29 16:38:26.946 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@de57ea3 in: STARTED
+12-29 16:38:26.947 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@de57ea3 in: RESUMED
+12-29 16:38:27.071 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:38:27.135 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +196ms
+12-29 16:38:32.163 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:38:42.820 I/TestRunner( 5048): finished: e4_romaDaVedere(it.palinaroma.ProvaSchermate)
+12-29 16:38:42.822 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@de57ea3
+12-29 16:38:42.829 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@de57ea3 in: PAUSED
+12-29 16:38:43.041 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@de57ea3 in: STOPPED
+12-29 16:38:43.046 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@de57ea3 in: DESTROYED
+12-29 16:38:43.074 I/TestRunner( 5048): started: e5_ilTuoTreno(it.palinaroma.ProvaSchermate)
+12-29 16:38:43.090 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:38:43.265 D/AndroidRuntime( 9393): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:38:43.316 D/AndroidRuntime( 9393): Calling main entry com.android.commands.pm.Pm
+12-29 16:38:43.318 I/AndroidRuntime( 9393): VM exiting with result code 0.
+12-29 16:38:43.324 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:38:43.425 D/AndroidRuntime( 9411): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:38:43.468 D/AndroidRuntime( 9411): Calling main entry com.android.commands.pm.Pm
+12-29 16:38:43.471 I/AndroidRuntime( 9411): VM exiting with result code 0.
+12-29 16:38:43.975 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:38:43.978 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:38:43.978 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:38:43.983 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@67ee58c in: PRE_ON_CREATE
+12-29 16:38:43.985 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@67ee58c in: CREATED
+12-29 16:38:43.986 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@67ee58c in: STARTED
+12-29 16:38:43.986 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@67ee58c in: RESUMED
+12-29 16:38:44.129 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:38:44.192 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +211ms
+12-29 16:38:44.222 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:38:45.429 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
+12-29 16:38:45.501 D/AndroidRuntime( 9426): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:38:45.531 D/AndroidRuntime( 9426): Calling main entry com.android.commands.pm.Pm
+12-29 16:38:45.533 I/AndroidRuntime( 9426): VM exiting with result code 1.
+12-29 16:38:46.246 D/ZenLog  ( 1621): disable_effects: 0|it.palinaroma|-1525415501|sveglie|10077,booleanState
+12-29 16:39:04.527 W/UiObject2( 5048): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1a3cde; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 16:39:05.492 I/zygote64( 5048): Compiler allocated 5MB to compile void it.palinaroma.ui.BuongiornoKt.SceltaBuongiornoVista(androidx.compose.runtime.Composer, int)
+12-29 16:39:08.097 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:39:08.097 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e5_ilTuoTreno(ProvaSchermate.kt:1552)
+12-29 16:39:09.896 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:39:09.896 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e5_ilTuoTreno(ProvaSchermate.kt:1552)
+12-29 16:39:11.683 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:39:11.683 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e5_ilTuoTreno(ProvaSchermate.kt:1552)
+12-29 16:39:13.476 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:39:13.476 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e5_ilTuoTreno(ProvaSchermate.kt:1552)
+12-29 16:39:15.240 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:39:15.240 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e5_ilTuoTreno(ProvaSchermate.kt:1552)
+12-29 16:39:16.705 I/zygote64( 5048): Compiler allocated 4MB to compile void it.palinaroma.ui.MioTrenoKt.PannelloMieiTreni(androidx.compose.runtime.Composer, int)
+12-29 16:39:23.945 I/TestRunner( 5048): finished: e5_ilTuoTreno(it.palinaroma.ProvaSchermate)
+12-29 16:39:23.947 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@67ee58c
+12-29 16:39:23.953 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@67ee58c in: PAUSED
+12-29 16:39:24.188 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@67ee58c in: STOPPED
+12-29 16:39:24.199 I/TestRunner( 5048): started: e6_convieneEBiglietti(it.palinaroma.ProvaSchermate)
+12-29 16:39:24.227 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@67ee58c in: DESTROYED
+12-29 16:39:24.262 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:39:24.394 D/AndroidRuntime( 9493): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:39:24.437 D/AndroidRuntime( 9493): Calling main entry com.android.commands.pm.Pm
+12-29 16:39:24.446 I/AndroidRuntime( 9493): VM exiting with result code 0.
+12-29 16:39:24.451 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:39:24.567 D/AndroidRuntime( 9510): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:39:24.611 D/AndroidRuntime( 9510): Calling main entry com.android.commands.pm.Pm
+12-29 16:39:24.614 I/AndroidRuntime( 9510): VM exiting with result code 0.
+12-29 16:39:25.102 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:39:25.107 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:39:25.107 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:39:25.112 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@4c79f57 in: PRE_ON_CREATE
+12-29 16:39:25.117 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@4c79f57 in: CREATED
+12-29 16:39:25.117 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@4c79f57 in: STARTED
+12-29 16:39:25.119 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@4c79f57 in: RESUMED
+12-29 16:39:25.256 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:39:25.323 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +212ms
+12-29 16:39:26.636 I/zygote64( 5048): Compiler allocated 4MB to compile kotlin.Unit it.palinaroma.ui.MioTrenoKt.ConvieneSchermo$lambda$7$0$2(it.palinaroma.dati.ContoAbbonamento, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-29 16:39:35.895 I/OsmDroid( 5048): Tile cache increased from 0 to 9
+12-29 16:39:42.954 I/TestRunner( 5048): finished: e6_convieneEBiglietti(it.palinaroma.ProvaSchermate)
+12-29 16:39:42.957 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@4c79f57
+12-29 16:39:42.960 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@4c79f57 in: PAUSED
+12-29 16:39:43.169 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@4c79f57 in: STOPPED
+12-29 16:39:43.173 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@4c79f57 in: DESTROYED
+12-29 16:39:43.215 I/TestRunner( 5048): started: e7_primaODopo(it.palinaroma.ProvaSchermate)
+12-29 16:39:43.231 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:39:43.407 D/AndroidRuntime( 9570): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:39:43.453 D/AndroidRuntime( 9570): Calling main entry com.android.commands.pm.Pm
+12-29 16:39:43.454 I/AndroidRuntime( 9570): VM exiting with result code 0.
+12-29 16:39:43.457 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:39:43.528 D/AndroidRuntime( 9590): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:39:43.565 D/AndroidRuntime( 9590): Calling main entry com.android.commands.pm.Pm
+12-29 16:39:43.567 I/AndroidRuntime( 9590): VM exiting with result code 0.
+12-29 16:39:44.110 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:39:44.115 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:39:44.115 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:39:44.127 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@237d785 in: PRE_ON_CREATE
+12-29 16:39:44.131 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@237d785 in: CREATED
+12-29 16:39:44.131 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@237d785 in: STARTED
+12-29 16:39:44.132 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@237d785 in: RESUMED
+12-29 16:39:44.310 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +193ms
+12-29 16:39:44.322 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:39:52.052 I/TestRunner( 5048): finished: e7_primaODopo(it.palinaroma.ProvaSchermate)
+12-29 16:39:52.054 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@237d785
+12-29 16:39:52.057 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@237d785 in: PAUSED
+12-29 16:39:52.225 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@237d785 in: STOPPED
+12-29 16:39:52.235 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@237d785 in: DESTROYED
+12-29 16:39:52.262 I/TestRunner( 5048): started: e8_pulsantiESettimana(it.palinaroma.ProvaSchermate)
+12-29 16:39:52.321 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:39:52.522 D/AndroidRuntime( 9617): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:39:52.572 D/AndroidRuntime( 9617): Calling main entry com.android.commands.pm.Pm
+12-29 16:39:52.573 I/AndroidRuntime( 9617): VM exiting with result code 0.
+12-29 16:39:52.577 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:39:52.712 D/AndroidRuntime( 9631): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:39:52.746 D/AndroidRuntime( 9631): Calling main entry com.android.commands.pm.Pm
+12-29 16:39:52.748 I/AndroidRuntime( 9631): VM exiting with result code 0.
+12-29 16:39:53.204 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:39:53.206 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:39:53.206 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:39:53.212 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@8186dae in: PRE_ON_CREATE
+12-29 16:39:53.213 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@8186dae in: CREATED
+12-29 16:39:53.214 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@8186dae in: STARTED
+12-29 16:39:53.214 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@8186dae in: RESUMED
+12-29 16:39:53.327 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:39:53.399 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +185ms
+12-29 16:39:53.471 E/SurfaceFlinger( 1400): Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 16:39:59.041 I/zygote64( 5048): Compiler allocated 7MB to compile kotlin.Unit it.palinaroma.ui.OrarioSchermoKt.PannelloAspetto$lambda$2(androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-29 16:39:59.083 I/zygote64( 5048): Compiler allocated 5MB to compile kotlin.Unit it.palinaroma.ui.ImpostazioniKt.SezioneImpostazioniSchermo$lambda$7(androidx.compose.foundation.ScrollState, java.lang.String, kotlin.jvm.functions.Function1, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.snapshots.SnapshotStateMap, kotlin.jvm.functions.Function0, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
+12-29 16:40:17.168 I/chatty  ( 5048): uid=10077(u0_a77) it.palinaroma identical 1 line
+12-29 16:40:18.279 I/zygote64( 5048): Compiler allocated 6MB to compile it.palinaroma.dati.RiepilogoSettimana it.palinaroma.dati.SettimanaKt.componiSettimana(java.util.List, java.util.List, java.util.List, java.util.List, java.util.Set, it.palinaroma.dati.Orario, kotlinx.datetime.LocalDate, long)
+12-29 16:40:21.468 W/UiObject2( 5048): Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1c2c0b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 16:40:25.065 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:40:25.065 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e8_pulsantiESettimana(ProvaSchermate.kt:1642)
+12-29 16:40:26.860 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:40:26.860 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e8_pulsantiESettimana(ProvaSchermate.kt:1642)
+12-29 16:40:28.630 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
+12-29 16:40:28.630 W/UiDevice( 5048): 	at it.palinaroma.ProvaSchermate.e8_pulsantiESettimana(ProvaSchermate.kt:1642)
+12-29 16:40:38.991 I/TestRunner( 5048): finished: e8_pulsantiESettimana(it.palinaroma.ProvaSchermate)
+12-29 16:40:38.997 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@8186dae
+12-29 16:40:39.010 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@8186dae in: PAUSED
+12-29 16:40:39.197 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@8186dae in: STOPPED
+12-29 16:40:39.208 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@8186dae in: DESTROYED
+12-29 16:40:39.244 I/TestRunner( 5048): started: e9_suggerimentiAllaFermata(it.palinaroma.ProvaSchermate)
+12-29 16:40:39.347 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 16:40:39.453 D/AndroidRuntime( 9708): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:40:39.483 D/AndroidRuntime( 9708): Calling main entry com.android.commands.pm.Pm
+12-29 16:40:39.484 I/AndroidRuntime( 9708): VM exiting with result code 0.
+12-29 16:40:39.487 D/UiDevice( 5048): Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 16:40:39.551 D/AndroidRuntime( 9723): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 16:40:39.579 D/AndroidRuntime( 9723): Calling main entry com.android.commands.pm.Pm
+12-29 16:40:39.580 I/AndroidRuntime( 9723): VM exiting with result code 0.
+12-29 16:40:40.141 I/ActivityManager( 1621): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=it.palinaroma cmp=it.palinaroma/.MainActivity} from uid 10077
+12-29 16:40:40.145 D/UiDevice( 5048): Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 16:40:40.145 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:40:40.153 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@db7aae3 in: PRE_ON_CREATE
+12-29 16:40:40.156 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@db7aae3 in: CREATED
+12-29 16:40:40.156 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@db7aae3 in: STARTED
+12-29 16:40:40.157 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@db7aae3 in: RESUMED
+12-29 16:40:40.287 D/UiDevice( 5048): Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 16:40:40.378 I/ActivityManager( 1621): Displayed it.palinaroma/.MainActivity: +223ms
+12-29 16:40:46.672 I/TestRunner( 5048): finished: e9_suggerimentiAllaFermata(it.palinaroma.ProvaSchermate)
+12-29 16:40:46.674 I/MonitoringInstr( 5048): Finishing activity: it.palinaroma.MainActivity@db7aae3
+12-29 16:40:46.677 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@db7aae3 in: PAUSED
+12-29 16:40:46.862 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@db7aae3 in: STOPPED
+12-29 16:40:46.880 I/TestRunner( 5048): run finished: 46 tests, 2 failed, 0 ignored
+12-29 16:40:46.885 D/LifecycleMonitor( 5048): Lifecycle status change: it.palinaroma.MainActivity@db7aae3 in: DESTROYED
+12-29 16:40:46.892 I/ActivityManager( 1621): Force stopping it.palinaroma appid=10077 user=0: finished inst
+12-29 16:40:46.892 I/ActivityManager( 1621): Killing 5048:it.palinaroma/u0a77 (adj 0): stop it.palinaroma
+12-29 16:40:46.903 D/AndroidRuntime( 5038): Shutting down VM
+12-29 16:40:47.362 I/ActivityManager( 1621): Force stopping it.palinaroma appid=10077 user=-1: deletePackageX
+12-29 16:40:47.365 I/PackageManager( 1621): Removing old permission: it.palinaroma.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package it.palinaroma
+12-29 16:40:47.413 I/ActivityManager( 1621): Force stopping it.palinaroma appid=10077 user=0: pkg removed
+12-29 16:40:47.433 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-29 16:40:47.433 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 16:40:47.433 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-29 16:40:47.463 E/RankingHelper( 1621): createDefaultChannelIfNeeded - Exception: android.content.pm.PackageManager$NameNotFoundException: it.palinaroma
+12-29 16:40:47.483 I/ActivityManager( 1621): Force stopping it.palinaroma.test appid=10078 user=-1: deletePackageX
+12-29 16:40:47.484 I/GeofencerStateMachine( 1766): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=it.palinaroma]
+12-29 16:40:47.664 I/Icing   ( 2150): doRemovePackageData it.palinaroma
+12-29 16:40:47.727 I/ActivityManager( 1621): Force stopping it.palinaroma.test appid=10078 user=0: pkg removed
+12-29 16:40:47.742 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-29 16:40:47.742 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 16:40:47.743 W/BroadcastQueue( 1621): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:it.palinaroma.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-29 16:40:47.764 I/GeofencerStateMachine( 1766): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=it.palinaroma.test]
+12-29 16:40:48.130 I/Icing   ( 2150): doRemovePackageData it.palinaroma.test
