@@ -22,7 +22,7 @@ data class PartenzaPossibile(
     /** Quanto e' lunga la barra, da 0 a 1. */
     val quanto: Double,
     val migliore: Boolean,
-    /** La prima da quando si e' chiesto. */
+    /** Quella che si prenderebbe partendo quando si e' chiesto. */
     val scelta: Boolean,
     val perVoce: String,
 )
@@ -58,20 +58,24 @@ private const val MINUTI_CHE_CONTANO = 4
  */
 fun quandoPartire(cerca: CercaLocale, da: Luogo, a: Luogo, istante: Long, adessoMs: Long, ritardi: DatiAffidabilita?): EsitoQuandoPartire {
     val centro = istante / PASSO_MS * PASSO_MS
-    val trovati = (-PASSI_PRIMA..PASSI_DOPO).mapNotNull { k ->
+    // quello che si prenderebbe partendo quando si e' chiesto: il primo che arriva
+    val scelta = cerca.tragitti(da, a, maxOf(istante, adessoMs), false, 3).minByOrNull { it.arrivo } ?: return EsitoQuandoPartire("", emptyList(), TestiQuandoPartire.NIENTE)
+    val altri = (-PASSI_PRIMA..PASSI_DOPO).mapNotNull { k ->
         val t = maxOf(centro + k * PASSO_MS, adessoMs)
         val fine = centro + (k + 1) * PASSO_MS
         if (fine <= adessoMs) return@mapNotNull null
         cerca.tragitti(da, a, t, false, 3).filter { it.partenza in t until fine }.minWithOrNull(compareBy({ it.durata }, { it.partenza }))
     }.distinctBy { it.partenza }
-    if (trovati.isEmpty()) return EsitoQuandoPartire("", emptyList(), TestiQuandoPartire.NIENTE)
+    // nel suo quarto d'ora vale quello scelto, a meno che un altro non sia davvero diverso
+    val trovati = (altri.filter { it.partenza / PASSO_MS != scelta.partenza / PASSO_MS } + scelta).sortedBy { it.partenza }
     fun minuti(t: Tragitto) = (t.durata + 59) / 60
     val corta = trovati.minOf { minuti(it) }
     val lunga = trovati.maxOf { minuti(it) }
-    val scelta = trovati.firstOrNull { it.partenza >= istante } ?: trovati.last()
     // a parita' di durata, la piu' vicina a quando si voleva partire
     val migliore = trovati.filter { minuti(it) == corta }.minBy { kotlin.math.abs(it.partenza - scelta.partenza) }
-    val uguale = minuti(scelta) - corta < MINUTI_CHE_CONTANO
+    // su un viaggio lungo pochi minuti contano meno
+    val conta = maxOf(MINUTI_CHE_CONTANO, lunga / 12)
+    val uguale = minuti(scelta) - corta < conta
     val righe = trovati.map { t ->
         val mezzi = t.mezzi.joinToString(", ") { nomeCorto(it) }
         val nota = listOfNotNull(tx("arrivi alle {0}", oraARoma(t.arrivo)), mezzi.ifEmpty { null }, t.mezzi.firstOrNull()?.let { ritardoTipicoTratto(ritardi, it) }).joinToString(" · ")
@@ -82,7 +86,7 @@ fun quandoPartire(cerca: CercaLocale, da: Luogo, a: Luogo, istante: Long, adesso
         )
     }
     val risposta = when {
-        lunga - corta < MINUTI_CHE_CONTANO -> tx("Partire prima o dopo cambia poco.")
+        lunga - corta < conta -> tx("Partire prima o dopo cambia poco.")
         uguale -> tx("Alle {0} è già un buon momento: {1}.", oraARoma(scelta.partenza), testoDurata(scelta.durata))
         else -> tx("Conviene partire alle {0}: {1} invece di {2}.", oraARoma(migliore.partenza), testoDurata(migliore.durata), testoDurata(scelta.durata))
     }

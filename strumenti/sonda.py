@@ -9,20 +9,16 @@ import urllib.parse
 import urllib.request
 
 AGENTE = {"User-Agent": "PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"}
-LUOGHI = """Basilica Papale di San Pietro
-Piazza San Pietro
-Musei Vaticani, Viale Vaticano
-Piazza Garibaldi, Gianicolo
-Piramide di Caio Cestio
-Parco della Musica
-Via Portuense, Porta Portese
-Basilica di San Clemente al Laterano
-Mausoleo di Cecilia Metella
-Castello di Giulio II, Ostia Antica
-Via di San Callisto
-Palazzo della Civiltà Italiana, Quadrato della Concordia""".split("\n")
+LUOGHI = """Viale dei Romagnoli 717
+Via Lemonia
+Piazzale Giuseppe Garibaldi
+Città del Vaticano, Piazza San Pietro
+Musei Vaticani, Città del Vaticano
+Scavi di Ostia Antica
+Ostia Antica, stazione
+Porta Portese""".split("\n")
 for n in LUOGHI:
-    q = urllib.parse.urlencode({"q": n + ", Roma", "format": "jsonv2", "limit": 3, "viewbox": "12.2,42.05,12.75,41.7", "bounded": 1, "accept-language": "it"})
+    q = urllib.parse.urlencode({"q": n, "format": "jsonv2", "limit": 3, "viewbox": "12.2,42.05,12.75,41.7", "bounded": 1, "accept-language": "it"})
     try:
         with urllib.request.urlopen(urllib.request.Request("https://nominatim.openstreetmap.org/search?" + q, headers=AGENTE), timeout=40) as f:
             r = json.loads(f.read())
