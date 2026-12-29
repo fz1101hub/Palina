@@ -84,10 +84,10 @@ class ProvaOrologio {
         repeat(2) { orologio.swipe(larghezza / 2, altezza * 3 / 4, larghezza / 2, altezza / 4, 20) }
         Thread.sleep(1_000)
         schermata("02-altre-fermate")
-        repeat(3) { orologio.swipe(larghezza / 2, altezza * 3 / 4, larghezza / 2, altezza / 4, 20) }
+        val inFondo = scorriFino(By.text("Aggiorna"), 12)
         Thread.sleep(1_000)
         schermata("03-in-fondo")
-        assertTrue("c'e' il pulsante per aggiornare", orologio.hasObject(By.text("Aggiorna")))
+        assertTrue("c'e' il pulsante per aggiornare", inFondo)
     }
 
     @Test
@@ -188,7 +188,8 @@ class ProvaOrologio {
         Thread.sleep(800)
         schermata("05d-casa-altri")
         orologio.pressBack()
-        assertTrue("di nuovo l'elenco", orologio.wait(Until.hasObject(By.text("Palina")), 10_000) == true)
+        // l'elenco resta dov'era: si rivede la prima fermata, non il titolo
+        assertTrue("di nuovo l'elenco", orologio.wait(Until.hasObject(By.textContains("Basilica San Paolo")), 10_000) == true)
     }
 
     @Test
