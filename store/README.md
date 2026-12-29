@@ -75,6 +75,8 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   tragitto (come per gli altri); l'ora del volo resta sul dispositivo.
 - **L'abbonamento**, il viaggio guidato in corso e «Dove ci vediamo»: solo sul
   dispositivo, non raccolti.
+- **Microfono nella ricerca (Android)**: apre il riconoscimento vocale del telefono
+  (`RECOGNIZE_SPEECH`); Palina non chiede `RECORD_AUDIO` e non riceve l'audio.
 - **«Il tuo treno»**: il treno scelto resta sul dispositivo; il controllo prima
   della partenza chiede i tempi di quella stazione come aprendola. Le **mappe**,
   **Roma da vedere**, i **punti vendita** e **«Ti conviene l'abbonamento?»**

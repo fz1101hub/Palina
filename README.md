@@ -41,7 +41,7 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **quale uscita**: scendendo dalla metro, su quale strada uscire per andare dove vai (uscite di OpenStreetMap), quando fa differenza;
 - **biglietti**: dove comprarli vicino a te (macchinette, biglietterie, tabaccai, edicole) e **«Ti conviene l'abbonamento?»**, il confronto tra biglietti, mensile e annuale con i viaggi che fai;
 - **Roma da vedere**: 33 luoghi con due righe e la fermata più comoda;
-- **«Portami a casa» a voce**: con Siri («Portami a casa con Palina») e con l'assistente di Android, e tenendo premuta l'icona;
+- **«Portami a casa» a voce**: con Siri («Portami a casa con Palina») e, su Android, col microfono nella ricerca, che capisce anche «Quanto manca a Lavoro» e «Come arrivo al Colosseo» (Google Assistant non c'è più sui telefoni, e Gemini non apre le funzioni delle app); e tenendo premuta l'icona;
 - **avvisi ricevuti**: le notifiche delle ultime due settimane, per rileggerle; solo sul dispositivo;
 - **primo avvio** in tre passi (casa e lavoro, notifiche, posizione), **«Cosa c'è di nuovo»** dopo ogni aggiornamento, con «Provala», e **Impostazioni** divise per argomento, con la ricerca;
 - **acqua e bagni**: nasoni, fontanelle, case dell'acqua e bagni pubblici più vicini a te o a una fermata, con distanza, accessibilità e se si paga; stanno dentro l'app, funziona senza rete (© OpenStreetMap contributors, ODbL);

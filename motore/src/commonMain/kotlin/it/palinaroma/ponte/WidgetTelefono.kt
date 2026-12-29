@@ -391,6 +391,3 @@ fun scorciatoie(salvati: List<TragittoSalvato>, conCasa: Boolean): List<Scorciat
     // quattro al massimo: oltre, i telefoni non le mostrano
     return listOfNotNull(casa, vicina, tragitti.getOrNull(0), palina, tragitti.getOrNull(1)).take(4)
 }
-
-/** Detto all'assistente: "Portami a casa" (non una fermata che si chiama "Casa"). */
-fun chiedeCasa(testo: String): Boolean = normalizza(testo).let { it == normalizza(TestiSemplice.A_CASA) || it == "portami a casa" }

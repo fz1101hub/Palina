@@ -12,7 +12,6 @@ import it.palinaroma.ponte.finito
 import it.palinaroma.ponte.minutiAPiedi
 import it.palinaroma.ponte.propostaAvviso
 import it.palinaroma.ponte.ricalcola
-import it.palinaroma.ponte.chiedeCasa
 import it.palinaroma.ponte.scorciatoie
 import it.palinaroma.ponte.seguimentoDaJson
 import it.palinaroma.ponte.statoSegui
@@ -427,6 +426,5 @@ class AvvisamiETragittiTest {
         // le scorciatoie dell'icona
         assertEquals(listOf("vicina", "tragitto:t1", "palina", "tragitto:t2"), scorciatoie(listOf(salvato, altro), false).map { it.id })
         assertEquals(listOf("casa", "vicina", "tragitto:t1", "palina"), scorciatoie(listOf(salvato, altro), true).map { it.id })
-        assertTrue(chiedeCasa("portami a casa") && !chiedeCasa("Casa") && !chiedeCasa("Lavoro"))
     }
 }

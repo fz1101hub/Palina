@@ -2,7 +2,7 @@
 package it.palinaroma.dati
 
 internal val INGLESE: Map<String, String> by lazy {
-    HashMap<String, String>(3228).also {
+    HashMap<String, String>(3232).also {
         inglese1(it)
         inglese2(it)
         inglese3(it)
@@ -328,8 +328,8 @@ private fun inglese3(m: HashMap<String, String>) {
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "Usually at this time: {0} services out of 10 on time, {1}"
     m["Di solito riprende in {0}."] = "Service usually resumes in {0}."
     m["Di' a Siri «Portami a casa con Palina». C'è anche tenendo premuta l'icona."] = "Say to Siri \"Take me home with Palina\". It's also there when you hold down the icon."
-    m["Di' all'assistente «Apri Portami a casa su Palina». C'è anche tenendo premuta l'icona."] = "Say to the assistant \"Open Take me home in Palina\". It's also there when you hold down the icon."
     m["Dicembre"] = "December"
+    m["Dillo a voce"] = "Say it"
     m["Dimmelo anche se è in orario"] = "Tell me even if it's on time"
     m["Dimmi quando parte l'aereo: ti dico a che ora uscire per l'aeroporto, confrontando treni e bus."] = "Tell me when your plane leaves: I'll tell you when to set off for the airport, comparing trains and buses."
     m["Direzione"] = "Direction"
@@ -1184,6 +1184,7 @@ private fun inglese8(m: HashMap<String, String>) {
     m["Tieni la sinistra"] = "Keep left"
     m["Tieni la sinistra in {0}"] = "Keep left onto {0}"
     m["Tocca il cuore in una fermata: la ritrovi qui in cima, con i suoi tempi."] = "Tap the heart on a stop: you'll find it here at the top, with its times."
+    m["Tocca il microfono nella ricerca e di' «Portami a casa», «Quanto manca a Lavoro» o dove vuoi andare."] = "Tap the microphone in the search bar and say \"Take me home\", \"Times for Work\" or where you want to go."
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Tap the pin next to a line: it stays at the top here and on Home."
     m["Tocca per aggiornare"] = "Tap to update"
     m["Tocca per cercare le prossime partenze."] = "Tap to find the next departures."
@@ -1238,10 +1239,10 @@ private fun inglese8(m: HashMap<String, String>) {
     m["ULTIMA CORSA: ESCI ORA"] = "LAST SERVICE: LEAVE NOW"
     m["ULTIMA CORSA: ESCI TRA"] = "LAST SERVICE: LEAVE IN"
     m["Ultime corse"] = "Last departures"
-    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "Last 30 days: no disruption in Roma Mobilità's news."
 }
 
 private fun inglese9(m: HashMap<String, String>) {
+    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "Last 30 days: no disruption in Roma Mobilità's news."
     m["Ultimi 30 giorni: {0}."] = "Last 30 days: {0}."
     m["Ultimo giorno"] = "Last day"
     m["Ultimo mezzo per {0}"] = "Last ride to {0}"
@@ -1391,10 +1392,10 @@ private fun inglese9(m: HashMap<String, String>) {
     m["in orario"] = "on time"
     m["in piedi"] = "standing room only"
     m["in tempo reale"] = "real time"
-    m["in {0} min"] = "in {0} min"
 }
 
 private fun inglese10(m: HashMap<String, String>) {
+    m["in {0} min"] = "in {0} min"
     m["inizio casa lavoro"] = "start home work"
     m["la più vicina: {0}, {1}"] = "nearest: {0}, {1}"
     m["la tua fermata"] = "your stop"
@@ -1544,10 +1545,10 @@ private fun inglese10(m: HashMap<String, String>) {
     m["{0} giorni"] = "{0} days"
     m["{0} giorni prima"] = "{0} days before"
     m["{0} giorno"] = "{0} day"
-    m["{0} giorno prima"] = "{0} day before"
 }
 
 private fun inglese11(m: HashMap<String, String>) {
+    m["{0} giorno prima"] = "{0} day before"
     m["{0} in arrivo"] = "{0} arriving"
     m["{0} in arrivo."] = "{0} arriving now."
     m["{0} in arrivo{1}. Scendi a {2}."] = "{0} arriving{1}. Get off at {2}."
@@ -1652,6 +1653,7 @@ private fun inglese11(m: HashMap<String, String>) {
     m["«Portami a casa» e «Fermata più vicina» nel Centro di Controllo: aprilo, tocca + in alto, poi «Aggiungi un controllo» e cerca Palina. Da iOS 18."] = "“Take me home” and “Nearest stop” in Control Center: open it, tap + at the top, then “Add a Control” and look for Palina. From iOS 18."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide."] = "“Take me home” and “Nearest stop” in the quick settings panel."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide: abbassala, tocca la matita e trascina i pulsanti di Palina."] = "“Take me home” and “Nearest stop” in the quick settings panel: pull it down, tap the pencil and drag in Palina's buttons."
+    m["«Portami a casa», «Quanto manca a Lavoro», o dove vuoi andare"] = "\"Take me home\", \"Times for Work\", or where you want to go"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "It's {0} from the line's route: it may be on a diversion, at the depot or heading to the terminus."
     m["È il numero unico di Roma Capitale: di' chiaramente via e numero civico. Vale dentro Roma."] = "It's the City of Rome's single taxi number: say the street and house number clearly. Works within Rome."
     m["È il tuo treno"] = "This is your train"
@@ -1665,7 +1667,7 @@ private fun inglese11(m: HashMap<String, String>) {
 }
 
 internal val FRANCESE: Map<String, String> by lazy {
-    HashMap<String, String>(3228).also {
+    HashMap<String, String>(3232).also {
         francese1(it)
         francese2(it)
         francese3(it)
@@ -1991,8 +1993,8 @@ private fun francese3(m: HashMap<String, String>) {
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "D'habitude à cette heure : {0} passages sur 10 à l'heure, {1}"
     m["Di solito riprende in {0}."] = "Le service reprend en général en {0}."
     m["Di' a Siri «Portami a casa con Palina». C'è anche tenendo premuta l'icona."] = "Dites à Siri « Ramène-moi à la maison avec Palina ». C'est aussi là en appuyant longuement sur l'icône."
-    m["Di' all'assistente «Apri Portami a casa su Palina». C'è anche tenendo premuta l'icona."] = "Dites à l'assistant « Ouvre Ramenez-moi à la maison dans Palina ». C'est aussi là en appuyant longuement sur l'icône."
     m["Dicembre"] = "Décembre"
+    m["Dillo a voce"] = "Dites-le à voix haute"
     m["Dimmelo anche se è in orario"] = "Me le dire aussi s'il est à l'heure"
     m["Dimmi quando parte l'aereo: ti dico a che ora uscire per l'aeroporto, confrontando treni e bus."] = "Dites-moi quand part l'avion : je vous dis à quelle heure partir pour l'aéroport, en comparant trains et bus."
     m["Direzione"] = "Sens"
@@ -2847,6 +2849,7 @@ private fun francese8(m: HashMap<String, String>) {
     m["Tieni la sinistra"] = "Restez à gauche"
     m["Tieni la sinistra in {0}"] = "Restez à gauche sur {0}"
     m["Tocca il cuore in una fermata: la ritrovi qui in cima, con i suoi tempi."] = "Touchez le cœur d'un arrêt : vous le retrouverez ici en haut, avec ses horaires."
+    m["Tocca il microfono nella ricerca e di' «Portami a casa», «Quanto manca a Lavoro» o dove vuoi andare."] = "Touchez le micro dans la recherche et dites « Ramène-moi à la maison », « Quand passe le bus à Travail » ou où vous voulez aller."
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Touchez l'épingle à côté d'une ligne : elle reste en haut ici et sur l'accueil."
     m["Tocca per aggiornare"] = "Touchez pour actualiser"
     m["Tocca per cercare le prossime partenze."] = "Touchez pour chercher les prochains départs."
@@ -2901,10 +2904,10 @@ private fun francese8(m: HashMap<String, String>) {
     m["ULTIMA CORSA: ESCI ORA"] = "DERNIER PASSAGE : PARTEZ"
     m["ULTIMA CORSA: ESCI TRA"] = "DERNIER PASSAGE : PARTEZ DANS"
     m["Ultime corse"] = "Derniers départs"
-    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "30 derniers jours : aucune interruption dans les informations de Roma Mobilità."
 }
 
 private fun francese9(m: HashMap<String, String>) {
+    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "30 derniers jours : aucune interruption dans les informations de Roma Mobilità."
     m["Ultimi 30 giorni: {0}."] = "30 derniers jours : {0}."
     m["Ultimo giorno"] = "Dernier jour"
     m["Ultimo mezzo per {0}"] = "Dernier transport pour {0}"
@@ -3054,10 +3057,10 @@ private fun francese9(m: HashMap<String, String>) {
     m["in orario"] = "à l'heure"
     m["in piedi"] = "places debout"
     m["in tempo reale"] = "en temps réel"
-    m["in {0} min"] = "en {0} min"
 }
 
 private fun francese10(m: HashMap<String, String>) {
+    m["in {0} min"] = "en {0} min"
     m["inizio casa lavoro"] = "début maison travail"
     m["la più vicina: {0}, {1}"] = "la plus proche : {0}, {1}"
     m["la tua fermata"] = "votre arrêt"
@@ -3207,10 +3210,10 @@ private fun francese10(m: HashMap<String, String>) {
     m["{0} giorni"] = "{0} jours"
     m["{0} giorni prima"] = "{0} jours avant"
     m["{0} giorno"] = "{0} jour"
-    m["{0} giorno prima"] = "{0} jour avant"
 }
 
 private fun francese11(m: HashMap<String, String>) {
+    m["{0} giorno prima"] = "{0} jour avant"
     m["{0} in arrivo"] = "{0} à l'approche"
     m["{0} in arrivo."] = "{0} à l'approche."
     m["{0} in arrivo{1}. Scendi a {2}."] = "{0} arrive{1}. Descendez à {2}."
@@ -3315,6 +3318,7 @@ private fun francese11(m: HashMap<String, String>) {
     m["«Portami a casa» e «Fermata più vicina» nel Centro di Controllo: aprilo, tocca + in alto, poi «Aggiungi un controllo» e cerca Palina. Da iOS 18."] = "« Ramenez-moi à la maison » et « Arrêt le plus proche » dans le centre de contrôle : ouvrez-le, touchez + en haut, puis « Ajouter une commande » et cherchez Palina. À partir d'iOS 18."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide."] = "« Ramenez-moi à la maison » et « Arrêt le plus proche » dans le volet des réglages rapides."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide: abbassala, tocca la matita e trascina i pulsanti di Palina."] = "« Ramenez-moi à la maison » et « Arrêt le plus proche » dans le volet des réglages rapides : abaissez-le, touchez le crayon et faites glisser les boutons de Palina."
+    m["«Portami a casa», «Quanto manca a Lavoro», o dove vuoi andare"] = "« Ramène-moi à la maison », « Quand passe le bus à Travail », ou où vous voulez aller"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "Il est à {0} du parcours de la ligne : il est peut-être dévié, au dépôt ou en route vers le terminus."
     m["È il numero unico di Roma Capitale: di' chiaramente via e numero civico. Vale dentro Roma."] = "C'est le numéro unique de la ville de Rome : dites clairement la rue et le numéro. Valable dans Rome."
     m["È il tuo treno"] = "C'est votre train"
@@ -3328,7 +3332,7 @@ private fun francese11(m: HashMap<String, String>) {
 }
 
 internal val SPAGNOLO: Map<String, String> by lazy {
-    HashMap<String, String>(3228).also {
+    HashMap<String, String>(3232).also {
         spagnolo1(it)
         spagnolo2(it)
         spagnolo3(it)
@@ -3654,8 +3658,8 @@ private fun spagnolo3(m: HashMap<String, String>) {
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "Normalmente a esta hora: {0} de cada 10 servicios puntuales, {1}"
     m["Di solito riprende in {0}."] = "Suele reanudarse en {0}."
     m["Di' a Siri «Portami a casa con Palina». C'è anche tenendo premuta l'icona."] = "Dile a Siri «Llévame a casa con Palina». También está al mantener pulsado el icono."
-    m["Di' all'assistente «Apri Portami a casa su Palina». C'è anche tenendo premuta l'icona."] = "Dile al asistente «Abre Llévame a casa en Palina». También está al mantener pulsado el icono."
     m["Dicembre"] = "Diciembre"
+    m["Dillo a voce"] = "Dilo en voz alta"
     m["Dimmelo anche se è in orario"] = "Avísame también si va puntual"
     m["Dimmi quando parte l'aereo: ti dico a che ora uscire per l'aeroporto, confrontando treni e bus."] = "Dime cuándo sale el avión: te digo a qué hora salir hacia el aeropuerto, comparando trenes y autobuses."
     m["Direzione"] = "Sentido"
@@ -4510,6 +4514,7 @@ private fun spagnolo8(m: HashMap<String, String>) {
     m["Tieni la sinistra"] = "Mantente a la izquierda"
     m["Tieni la sinistra in {0}"] = "Mantente a la izquierda por {0}"
     m["Tocca il cuore in una fermata: la ritrovi qui in cima, con i suoi tempi."] = "Toca el corazón en una parada: la encontrarás aquí arriba, con sus tiempos."
+    m["Tocca il microfono nella ricerca e di' «Portami a casa», «Quanto manca a Lavoro» o dove vuoi andare."] = "Toca el micrófono en la búsqueda y di «Llévame a casa», «Cuánto falta en Trabajo» o adónde quieres ir."
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Toca la chincheta junto a una línea: se queda arriba aquí y en el inicio."
     m["Tocca per aggiornare"] = "Toca para actualizar"
     m["Tocca per cercare le prossime partenze."] = "Toca para buscar las próximas salidas."
@@ -4564,10 +4569,10 @@ private fun spagnolo8(m: HashMap<String, String>) {
     m["ULTIMA CORSA: ESCI ORA"] = "ÚLTIMO SERVICIO: SAL YA"
     m["ULTIMA CORSA: ESCI TRA"] = "ÚLTIMO SERVICIO: SAL EN"
     m["Ultime corse"] = "Últimos viajes"
-    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "Últimos 30 días: ninguna interrupción en las noticias de Roma Mobilità."
 }
 
 private fun spagnolo9(m: HashMap<String, String>) {
+    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "Últimos 30 días: ninguna interrupción en las noticias de Roma Mobilità."
     m["Ultimi 30 giorni: {0}."] = "Últimos 30 días: {0}."
     m["Ultimo giorno"] = "Último día"
     m["Ultimo mezzo per {0}"] = "Último transporte a {0}"
@@ -4717,10 +4722,10 @@ private fun spagnolo9(m: HashMap<String, String>) {
     m["in orario"] = "puntual"
     m["in piedi"] = "solo de pie"
     m["in tempo reale"] = "en tiempo real"
-    m["in {0} min"] = "en {0} min"
 }
 
 private fun spagnolo10(m: HashMap<String, String>) {
+    m["in {0} min"] = "en {0} min"
     m["inizio casa lavoro"] = "inicio casa trabajo"
     m["la più vicina: {0}, {1}"] = "la más cercana: {0}, {1}"
     m["la tua fermata"] = "tu parada"
@@ -4870,10 +4875,10 @@ private fun spagnolo10(m: HashMap<String, String>) {
     m["{0} giorni"] = "{0} días"
     m["{0} giorni prima"] = "{0} días antes"
     m["{0} giorno"] = "{0} día"
-    m["{0} giorno prima"] = "{0} día antes"
 }
 
 private fun spagnolo11(m: HashMap<String, String>) {
+    m["{0} giorno prima"] = "{0} día antes"
     m["{0} in arrivo"] = "{0} llegando"
     m["{0} in arrivo."] = "{0} llegando."
     m["{0} in arrivo{1}. Scendi a {2}."] = "{0} llegando{1}. Baja en {2}."
@@ -4978,6 +4983,7 @@ private fun spagnolo11(m: HashMap<String, String>) {
     m["«Portami a casa» e «Fermata più vicina» nel Centro di Controllo: aprilo, tocca + in alto, poi «Aggiungi un controllo» e cerca Palina. Da iOS 18."] = "«Llévame a casa» y «Parada más cercana» en el Centro de control: ábrelo, toca + arriba, luego «Añadir un control» y busca Palina. Desde iOS 18."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide."] = "«Llévame a casa» y «Parada más cercana» en el panel de ajustes rápidos."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide: abbassala, tocca la matita e trascina i pulsanti di Palina."] = "«Llévame a casa» y «Parada más cercana» en el panel de ajustes rápidos: bájalo, toca el lápiz y arrastra los botones de Palina."
+    m["«Portami a casa», «Quanto manca a Lavoro», o dove vuoi andare"] = "«Llévame a casa», «Cuánto falta en Trabajo» o adónde quieres ir"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "Está a {0} del recorrido de la línea: quizá está desviado, en cocheras o yendo a la cabecera."
     m["È il numero unico di Roma Capitale: di' chiaramente via e numero civico. Vale dentro Roma."] = "Es el número único del Ayuntamiento de Roma: di claramente la calle y el número. Vale dentro de Roma."
     m["È il tuo treno"] = "Es tu tren"
@@ -4991,7 +4997,7 @@ private fun spagnolo11(m: HashMap<String, String>) {
 }
 
 internal val TEDESCO: Map<String, String> by lazy {
-    HashMap<String, String>(3228).also {
+    HashMap<String, String>(3232).also {
         tedesco1(it)
         tedesco2(it)
         tedesco3(it)
@@ -5317,8 +5323,8 @@ private fun tedesco3(m: HashMap<String, String>) {
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "Normalerweise um diese Zeit: {0} von 10 Fahrten pünktlich, {1}"
     m["Di solito riprende in {0}."] = "Meist geht es nach {0} weiter."
     m["Di' a Siri «Portami a casa con Palina». C'è anche tenendo premuta l'icona."] = "Sag zu Siri „Bring mich nach Hause mit Palina“. Auch beim langen Druck auf das Symbol."
-    m["Di' all'assistente «Apri Portami a casa su Palina». C'è anche tenendo premuta l'icona."] = "Sag zum Assistenten „Öffne Bring mich nach Hause in Palina“. Auch beim langen Druck auf das Symbol."
     m["Dicembre"] = "Dezember"
+    m["Dillo a voce"] = "Sprich es aus"
     m["Dimmelo anche se è in orario"] = "Auch melden, wenn er pünktlich ist"
     m["Dimmi quando parte l'aereo: ti dico a che ora uscire per l'aeroporto, confrontando treni e bus."] = "Sag mir, wann dein Flug geht: Ich sage dir, wann du zum Flughafen losmusst, und vergleiche Züge und Busse."
     m["Direzione"] = "Richtung"
@@ -6173,6 +6179,7 @@ private fun tedesco8(m: HashMap<String, String>) {
     m["Tieni la sinistra"] = "Links halten"
     m["Tieni la sinistra in {0}"] = "Links halten auf {0}"
     m["Tocca il cuore in una fermata: la ritrovi qui in cima, con i suoi tempi."] = "Tippe bei einer Haltestelle auf das Herz: Du findest sie dann hier oben mit ihren Zeiten."
+    m["Tocca il microfono nella ricerca e di' «Portami a casa», «Quanto manca a Lavoro» o dove vuoi andare."] = "Tippe in der Suche auf das Mikrofon und sag „Bring mich nach Hause“, „Zeiten für Arbeit“ oder wohin du willst."
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Tippe auf die Nadel neben einer Linie: Sie bleibt hier und auf der Startseite oben."
     m["Tocca per aggiornare"] = "Zum Aktualisieren tippen"
     m["Tocca per cercare le prossime partenze."] = "Tippe, um die nächsten Abfahrten zu suchen."
@@ -6227,10 +6234,10 @@ private fun tedesco8(m: HashMap<String, String>) {
     m["ULTIMA CORSA: ESCI ORA"] = "LETZTE FAHRT: JETZT LOS"
     m["ULTIMA CORSA: ESCI TRA"] = "LETZTE FAHRT: LOS IN"
     m["Ultime corse"] = "Letzte Fahrten"
-    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "Letzte 30 Tage: keine Unterbrechung in den Meldungen von Roma Mobilità."
 }
 
 private fun tedesco9(m: HashMap<String, String>) {
+    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "Letzte 30 Tage: keine Unterbrechung in den Meldungen von Roma Mobilità."
     m["Ultimi 30 giorni: {0}."] = "Letzte 30 Tage: {0}."
     m["Ultimo giorno"] = "Letzter Tag"
     m["Ultimo mezzo per {0}"] = "Letzte Fahrt nach {0}"
@@ -6380,10 +6387,10 @@ private fun tedesco9(m: HashMap<String, String>) {
     m["in orario"] = "pünktlich"
     m["in piedi"] = "nur Stehplätze"
     m["in tempo reale"] = "in Echtzeit"
-    m["in {0} min"] = "in {0} Min."
 }
 
 private fun tedesco10(m: HashMap<String, String>) {
+    m["in {0} min"] = "in {0} Min."
     m["inizio casa lavoro"] = "start zuhause arbeit"
     m["la più vicina: {0}, {1}"] = "die nächste: {0}, {1}"
     m["la tua fermata"] = "deine Haltestelle"
@@ -6533,10 +6540,10 @@ private fun tedesco10(m: HashMap<String, String>) {
     m["{0} giorni"] = "{0} Tage"
     m["{0} giorni prima"] = "{0} Tage vorher"
     m["{0} giorno"] = "{0} Tag"
-    m["{0} giorno prima"] = "{0} Tag vorher"
 }
 
 private fun tedesco11(m: HashMap<String, String>) {
+    m["{0} giorno prima"] = "{0} Tag vorher"
     m["{0} in arrivo"] = "{0} kommt gleich"
     m["{0} in arrivo."] = "{0} kommt gleich."
     m["{0} in arrivo{1}. Scendi a {2}."] = "{0} kommt{1}. Steig bei {2} aus."
@@ -6641,6 +6648,7 @@ private fun tedesco11(m: HashMap<String, String>) {
     m["«Portami a casa» e «Fermata più vicina» nel Centro di Controllo: aprilo, tocca + in alto, poi «Aggiungi un controllo» e cerca Palina. Da iOS 18."] = "„Bring mich nach Hause“ und „Nächste Haltestelle“ im Kontrollzentrum: Öffne es, tippe oben auf +, dann „Steuerelement hinzufügen“ und such Palina. Ab iOS 18."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide."] = "„Bring mich nach Hause“ und „Nächste Haltestelle“ in den Schnelleinstellungen."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide: abbassala, tocca la matita e trascina i pulsanti di Palina."] = "„Bring mich nach Hause“ und „Nächste Haltestelle“ in den Schnelleinstellungen: Zieh sie herunter, tippe auf den Stift und zieh die Palina-Tasten hinein."
+    m["«Portami a casa», «Quanto manca a Lavoro», o dove vuoi andare"] = "„Bring mich nach Hause“, „Zeiten für Arbeit“ oder wohin du willst"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "Es ist {0} vom Linienverlauf entfernt: vielleicht auf einer Umleitung, im Depot oder auf dem Weg zur Endhaltestelle."
     m["È il numero unico di Roma Capitale: di' chiaramente via e numero civico. Vale dentro Roma."] = "Die zentrale Taxinummer der Stadt Rom: Nenne deutlich Straße und Hausnummer. Gilt innerhalb Roms."
     m["È il tuo treno"] = "Das ist dein Zug"
@@ -6654,7 +6662,7 @@ private fun tedesco11(m: HashMap<String, String>) {
 }
 
 internal val PORTOGHESE: Map<String, String> by lazy {
-    HashMap<String, String>(3228).also {
+    HashMap<String, String>(3232).also {
         portoghese1(it)
         portoghese2(it)
         portoghese3(it)
@@ -6980,8 +6988,8 @@ private fun portoghese3(m: HashMap<String, String>) {
     m["Di solito a quest'ora: in orario {0} corse su 10, {1}"] = "Normalmente neste horário: {0} de cada 10 viagens no horário, {1}"
     m["Di solito riprende in {0}."] = "Costuma voltar em {0}."
     m["Di' a Siri «Portami a casa con Palina». C'è anche tenendo premuta l'icona."] = "Diga à Siri «Me leve para casa com Palina». Também aparece ao manter o ícone pressionado."
-    m["Di' all'assistente «Apri Portami a casa su Palina». C'è anche tenendo premuta l'icona."] = "Diga ao assistente «Abra Me leve para casa no Palina». Também aparece ao manter o ícone pressionado."
     m["Dicembre"] = "Dezembro"
+    m["Dillo a voce"] = "Fale"
     m["Dimmelo anche se è in orario"] = "Avise também se estiver no horário"
     m["Dimmi quando parte l'aereo: ti dico a che ora uscire per l'aeroporto, confrontando treni e bus."] = "Diga quando parte o avião: eu digo a que horas sair para o aeroporto, comparando trens e ônibus."
     m["Direzione"] = "Sentido"
@@ -7836,6 +7844,7 @@ private fun portoghese8(m: HashMap<String, String>) {
     m["Tieni la sinistra"] = "Mantenha-se à esquerda"
     m["Tieni la sinistra in {0}"] = "Mantenha-se à esquerda na {0}"
     m["Tocca il cuore in una fermata: la ritrovi qui in cima, con i suoi tempi."] = "Toque no coração de uma parada: ela aparece aqui no topo, com os horários."
+    m["Tocca il microfono nella ricerca e di' «Portami a casa», «Quanto manca a Lavoro» o dove vuoi andare."] = "Toque no microfone da busca e diga «Me leve para casa», «Quanto falta em Trabalho» ou aonde você quer ir."
     m["Tocca la puntina accanto a una linea: resta in cima qui e in Home."] = "Toque no alfinete ao lado de uma linha: ela fica no topo aqui e na tela inicial."
     m["Tocca per aggiornare"] = "Toque para atualizar"
     m["Tocca per cercare le prossime partenze."] = "Toque para buscar as próximas partidas."
@@ -7890,10 +7899,10 @@ private fun portoghese8(m: HashMap<String, String>) {
     m["ULTIMA CORSA: ESCI ORA"] = "ÚLTIMA VIAGEM: SAIA AGORA"
     m["ULTIMA CORSA: ESCI TRA"] = "ÚLTIMA VIAGEM: SAIA EM"
     m["Ultime corse"] = "Últimas partidas"
-    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "Últimos 30 dias: nenhuma interrupção nas notícias da Roma Mobilità."
 }
 
 private fun portoghese9(m: HashMap<String, String>) {
+    m["Ultimi 30 giorni: nessuna interruzione tra le notizie di Roma Mobilità."] = "Últimos 30 dias: nenhuma interrupção nas notícias da Roma Mobilità."
     m["Ultimi 30 giorni: {0}."] = "Últimos 30 dias: {0}."
     m["Ultimo giorno"] = "Último dia"
     m["Ultimo mezzo per {0}"] = "Último transporte para {0}"
@@ -8043,10 +8052,10 @@ private fun portoghese9(m: HashMap<String, String>) {
     m["in orario"] = "no horário"
     m["in piedi"] = "só em pé"
     m["in tempo reale"] = "em tempo real"
-    m["in {0} min"] = "em {0} min"
 }
 
 private fun portoghese10(m: HashMap<String, String>) {
+    m["in {0} min"] = "em {0} min"
     m["inizio casa lavoro"] = "início casa trabalho"
     m["la più vicina: {0}, {1}"] = "a mais próxima: {0}, {1}"
     m["la tua fermata"] = "sua parada"
@@ -8196,10 +8205,10 @@ private fun portoghese10(m: HashMap<String, String>) {
     m["{0} giorni"] = "{0} dias"
     m["{0} giorni prima"] = "{0} dias antes"
     m["{0} giorno"] = "{0} dia"
-    m["{0} giorno prima"] = "{0} dia antes"
 }
 
 private fun portoghese11(m: HashMap<String, String>) {
+    m["{0} giorno prima"] = "{0} dia antes"
     m["{0} in arrivo"] = "{0} chegando"
     m["{0} in arrivo."] = "{0} chegando."
     m["{0} in arrivo{1}. Scendi a {2}."] = "{0} chegando{1}. Desça em {2}."
@@ -8304,6 +8313,7 @@ private fun portoghese11(m: HashMap<String, String>) {
     m["«Portami a casa» e «Fermata più vicina» nel Centro di Controllo: aprilo, tocca + in alto, poi «Aggiungi un controllo» e cerca Palina. Da iOS 18."] = "“Me leve para casa” e “Parada mais próxima” na Central de Controle: abra, toque em + no alto, depois “Adicionar um controle” e procure Palina. A partir do iOS 18."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide."] = "“Me leve para casa” e “Parada mais próxima” no painel de configurações rápidas."
     m["«Portami a casa» e «Fermata più vicina» nella tendina delle impostazioni rapide: abbassala, tocca la matita e trascina i pulsanti di Palina."] = "“Me leve para casa” e “Parada mais próxima” no painel de configurações rápidas: abaixe-o, toque no lápis e arraste os botões da Palina."
+    m["«Portami a casa», «Quanto manca a Lavoro», o dove vuoi andare"] = "«Me leve para casa», «Quanto falta em Trabalho» ou aonde você quer ir"
     m["È a {0} dal percorso della linea: forse è in deviazione, in rimessa o sta andando al capolinea."] = "Está a {0} do percurso da linha: talvez esteja em desvio, na garagem ou indo para o ponto final."
     m["È il numero unico di Roma Capitale: di' chiaramente via e numero civico. Vale dentro Roma."] = "É o número único da prefeitura de Roma: diga claramente a rua e o número. Vale dentro de Roma."
     m["È il tuo treno"] = "É o seu trem"

@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import it.palinaroma.avviso.Avvisatore
 import it.palinaroma.avviso.Suoneria
+import it.palinaroma.dati.comandoAVoce
 import it.palinaroma.dati.conOra
 import it.palinaroma.dati.OrariNotifiche
 import it.palinaroma.dati.testoMinutiDelGiorno
@@ -1394,6 +1395,21 @@ class ProvaSchermate {
             strumenti.runOnMainSync { Archivio.impostaUltimoMezzo(SceltaUltimoMezzo()) }
         }
         tornaA(By.res("cerca"), "la Home")
+        // dal microfono: quello che non e' un comando si cerca, "Come arrivo a..." apre i tragitti
+        attendi(800)
+        schermata("101b-home-microfono")
+        strumenti.runOnMainSync { Richieste.vai(comandoAVoce("Termini")) }
+        aspetta(By.res("riga-fermata"), 20_000, "le fermate trovate a voce")
+        attendi(800)
+        schermata("101c-cercato-a-voce")
+        tornaA(By.res("cerca"), "la Home")
+        strumenti.runOnMainSync { Richieste.vai(comandoAVoce("Come arrivo al Colosseo")) }
+        aspettaUnoDi(30_000, "i luoghi trovati", By.text("FERMATE"), By.text("INDIRIZZI E LUOGHI"))
+        tornaA(By.res("cerca"), "la Home")
+        strumenti.runOnMainSync {
+            StatoTragitto.a = null
+            StatoTragitto.da = Luogo.posizione()
+        }
     }
 
     /** Il primo avvio in tre passi, e «Cosa c'è di nuovo» con «Provala». */

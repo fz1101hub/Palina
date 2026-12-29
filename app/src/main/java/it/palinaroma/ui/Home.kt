@@ -2,6 +2,7 @@
 
 package it.palinaroma.ui
 
+import android.speech.RecognizerIntent
 import it.palinaroma.dati.indirizzoSegnalazione
 import it.palinaroma.dati.TestiSegnalazione
 import it.palinaroma.dati.Segnalazioni
@@ -131,6 +132,10 @@ import it.palinaroma.dati.testoAggiornato
 import it.palinaroma.dati.testoMetri
 import it.palinaroma.dati.dettagliArrivo
 import it.palinaroma.dati.testoAffollamento
+import it.palinaroma.dati.Lingua
+import it.palinaroma.dati.Lingue
+import it.palinaroma.dati.TestiVoce
+import it.palinaroma.dati.comandoAVoce
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -171,9 +176,13 @@ fun HomeSchermo(
     // dalla scorciatoia "Numero della palina": la ricerca con la tastiera dei numeri
     val cercaPalina by Richieste.cercaPalina.collectAsStateWithLifecycle()
     LaunchedEffect(cercaPalina) { if (cercaPalina) cercando = true }
+    // dal microfono: la ricerca con quello che si e' detto
+    val daCercare by Richieste.daCercare.collectAsStateWithLifecycle()
+    LaunchedEffect(daCercare) { if (daCercare != null) cercando = true }
     val chiudiRicerca = {
         cercando = false
         Richieste.cercaPalina(false)
+        Richieste.cerca(null)
     }
     BackHandler(enabled = cercando) { chiudiRicerca() }
 
@@ -223,7 +232,7 @@ fun HomeSchermo(
                 return@Column
             }
             if (cercando) {
-                SchedaCerca(o, apriFermata, apriLinea, apriTragittoVerso, chiudi = chiudiRicerca, numeri = cercaPalina)
+                SchedaCerca(o, apriFermata, apriLinea, apriTragittoVerso, chiudi = chiudiRicerca, numeri = cercaPalina, detto = daCercare)
             } else {
                 Tabellone(
                     o, apriFermata, apriCerca = { cercando = true }, apriOrario = apriOrario, apriTragitto = apriTragitto, apriScendi = apriScendi,
@@ -736,7 +745,29 @@ private fun CampoCerca(apri: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(Icons.Filled.Search, contentDescription = null, tint = Secondario)
-        Text(tx("Fermata, palina, linea o luogo"), color = Secondario)
+        Text(tx("Fermata, palina, linea o luogo"), color = Secondario, modifier = Modifier.weight(1f))
+        PulsanteVoce()
+    }
+}
+
+/**
+ * "Portami a casa", "Quanto manca a Lavoro", "Come arrivo al Colosseo": ascolta il riconoscimento
+ * vocale del telefono (Palina non usa il microfono, riceve le parole). Dove non c'e', niente pulsante.
+ */
+@Composable
+private fun PulsanteVoce() {
+    val context = LocalContext.current
+    val intento = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (Lingue.attuale == Lingua.PT) "pt-BR" else Lingue.attuale.codice)
+        .putExtra(RecognizerIntent.EXTRA_PROMPT, TestiVoce.INVITO)
+    val ascolta = remember { context.packageManager.resolveActivity(intento, 0) != null }
+    if (!ascolta) return
+    val lancia = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { esito ->
+        esito.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { comandoAVoce(it) }?.takeIf { it.isNotEmpty() }?.let { Richieste.vai(it) }
+    }
+    IconButton(onClick = { runCatching { lancia.launch(intento) } }, modifier = Modifier.testTag("parla")) {
+        Icon(Microfono, contentDescription = TestiVoce.PARLA, tint = Accento)
     }
 }
 
@@ -871,13 +902,15 @@ private fun SchedaCerca(
     apriTragittoVerso: (String) -> Unit,
     chiudi: () -> Unit,
     numeri: Boolean = false,
+    /** Quello che si e' detto al microfono. */
+    detto: String? = null,
 ) {
-    var testo by rememberSaveable { mutableStateOf("") }
+    var testo by rememberSaveable(detto) { mutableStateOf(detto.orEmpty()) }
     var linee by remember { mutableStateOf<List<Linea>>(emptyList()) }
     var fermate by remember { mutableStateOf<List<FermataConLinee>>(emptyList()) }
     val fuoco = remember { FocusRequester() }
     // la tastiera si apre solo la prima volta: tornando da una fermata non ricompare
-    var giaAperta by rememberSaveable { mutableStateOf(false) }
+    var giaAperta by rememberSaveable { mutableStateOf(detto != null) }
     LaunchedEffect(Unit) {
         if (!giaAperta) runCatching { fuoco.requestFocus() }
         giaAperta = true

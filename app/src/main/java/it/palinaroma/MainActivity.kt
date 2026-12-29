@@ -38,10 +38,10 @@ import it.palinaroma.ui.HomeSchermo
 import it.palinaroma.ui.LineaSchermo
 import it.palinaroma.ui.PartenzeSchermo
 import it.palinaroma.dati.Archivio
-import it.palinaroma.ponte.chiedeCasa
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.NuovaVersione
 import it.palinaroma.dati.rispostaQuantoManca
+import it.palinaroma.dati.fermataConNome
 import it.palinaroma.dati.fermataDaNome
 import it.palinaroma.dati.leggiRichiestaAvvisami
 import it.palinaroma.dati.Aspetto
@@ -311,7 +311,6 @@ private fun Navigazione() {
                 cosa.removePrefix("fermata:").takeIf { it.isNotBlank() }?.let(apriFermata)
             }
             // "Quanto manca": la fermata e i tempi letti ad alta voce (assistente o scorciatoia)
-            cosa.startsWith("voce:") && chiedeCasa(cosa.removePrefix("voce:")) -> eseguiRichiesta("casa")
             cosa.startsWith("voce:") -> {
                 val orario = withTimeoutOrNull(20_000) { Archivio.orario.first { it != null } }
                 val testo = cosa.removePrefix("voce:")
@@ -325,7 +324,27 @@ private fun Navigazione() {
                         rispostaQuantoManca(orario, id, Archivio.nomi.value[id], Archivio.fissate.value)
                     }
                     LettoreVoce.leggi(context, risposta)
+                } else if (orario != null) {
+                    // non e' tra le preferite: si cerca
+                    eseguiRichiesta("cerca:$testo")
                 }
+            }
+            // dal microfono: "Portami a Lavoro", "Come arrivo al Colosseo"
+            cosa.startsWith("verso:") -> {
+                val testo = cosa.removePrefix("verso:")
+                val orario = withTimeoutOrNull(20_000) { Archivio.orario.first { it != null } }
+                val fermata = fermataConNome(testo, Archivio.nomi.value)?.let { id -> withContext(Dispatchers.IO) { orario?.fermata(id) } }
+                tornaAllaHome()
+                if (fermata != null) {
+                    StatoTragitto.nuovo(Luogo.posizione(), fermata.comeLuogo())
+                    apriTragitto()
+                } else {
+                    apriTragittoVerso(testo)
+                }
+            }
+            cosa.startsWith("cerca:") -> {
+                tornaAllaHome()
+                Richieste.cerca(cosa.removePrefix("cerca:").takeIf { it.isNotBlank() })
             }
             cosa.startsWith("linea:") -> {
                 tornaAllaHome()
@@ -379,7 +398,8 @@ private fun Navigazione() {
             val semplice by Archivio.semplice.collectAsStateWithLifecycle()
             // la scorciatoia "Numero della palina" apre la ricerca, che sta nella Home di sempre
             val cercaPalina by Richieste.cercaPalina.collectAsStateWithLifecycle()
-            if (semplice && !cercaPalina) {
+            val daCercare by Richieste.daCercare.collectAsStateWithLifecycle()
+            if (semplice && !cercaPalina && daCercare == null) {
                 HomeSempliceSchermo(
                     apriMeta = { vai("semplice") },
                     scegliLuogo = { campo -> vai("luogo/$campo") },

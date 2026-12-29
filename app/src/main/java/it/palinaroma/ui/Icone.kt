@@ -48,6 +48,26 @@ private fun puntina(piena: Boolean): ImageVector =
 val PuntinaPiena: ImageVector = puntina(piena = true)
 val PuntinaVuota: ImageVector = puntina(piena = false)
 
+/** Il microfono della ricerca. */
+val Microfono: ImageVector =
+    ImageVector.Builder(name = "Microfono", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f).apply {
+        // la capsula
+        path(fill = SolidColor(Color.Black)) {
+            moveTo(9f, 5.5f)
+            arcTo(3f, 3f, 0f, false, true, 15f, 5.5f)
+            lineTo(15f, 11.5f)
+            arcTo(3f, 3f, 0f, false, true, 9f, 11.5f)
+            close()
+        }
+        // la forcella e il piede
+        path(stroke = SolidColor(Color.Black), strokeLineWidth = 1.8f, strokeLineCap = StrokeCap.Round) {
+            moveTo(5.8f, 11.5f)
+            arcTo(6.2f, 6.2f, 0f, false, false, 18.2f, 11.5f)
+            moveTo(12f, 17.7f)
+            lineTo(12f, 21f)
+        }
+    }.build()
+
 /** La sedia a rotelle per "Senza gradini" (a tratti, il colore lo decide chi la usa). */
 val SediaARotelle: ImageVector =
     ImageVector.Builder(

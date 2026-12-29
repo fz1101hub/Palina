@@ -29,10 +29,7 @@ object Scorciatoie {
 
     fun aggiorna(context: Context) {
         val elenco = scorciatoie(Archivio.salvati.value, Archivio.ultimoMezzo.value.casa != null).mapIndexed { i, s ->
-            val b = ShortcutInfoCompat.Builder(context, s.id)
-            // "Hey Google, apri Portami a casa su Palina"
-            if (s.id == "casa") b.addCapabilityBinding("actions.intent.OPEN_APP_FEATURE", "feature", listOf(s.titolo))
-            b
+            ShortcutInfoCompat.Builder(context, s.id)
                 .setShortLabel(s.breve)
                 .setLongLabel(s.titolo)
                 .setRank(i)
@@ -130,5 +127,13 @@ object Richieste {
 
     fun cercaPalina(si: Boolean) {
         _cercaPalina.value = si
+    }
+
+    /** Detto a voce e non capito come un comando: la Home apre la ricerca con questo testo. */
+    private val _daCercare = MutableStateFlow<String?>(null)
+    val daCercare: StateFlow<String?> = _daCercare.asStateFlow()
+
+    fun cerca(testo: String?) {
+        _daCercare.value = testo
     }
 }

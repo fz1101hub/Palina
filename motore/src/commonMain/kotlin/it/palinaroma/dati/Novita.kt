@@ -28,7 +28,7 @@ fun novita(): List<Novita> {
         Novita(40, "🕐", tx("Il momento giusto, l'uscita giusta"), tx("Nei tragitti: quanto dura lo stesso viaggio partendo prima o dopo, e su quale strada uscire dalla metro."), "tragitto"),
         Novita(
             40, "🗣", tx("«Portami a casa» a voce"),
-            if (iphone) tx("Di' a Siri «Portami a casa con Palina». C'è anche tenendo premuta l'icona.") else tx("Di' all'assistente «Apri Portami a casa su Palina». C'è anche tenendo premuta l'icona."), "",
+            if (iphone) tx("Di' a Siri «Portami a casa con Palina». C'è anche tenendo premuta l'icona.") else tx("Tocca il microfono nella ricerca e di' «Portami a casa», «Quanto manca a Lavoro» o dove vuoi andare."), "",
         ),
         Novita(39, "🎧", tx("La guida a voce"), tx("Durante «Guidami», con le cuffie, Palina ti dice quando uscire, cosa prendere e dove scendere. Si spegne quando vuoi."), "impostazioni:viaggio:voce"),
         Novita(39, "🗺", tx("Fin dove arrivo"), tx("La mappa di dove arrivi in 15, 30 e 45 minuti con i mezzi, da te o da un punto qualsiasi."), "raggio"),
