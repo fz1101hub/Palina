@@ -48,7 +48,11 @@ class SchemaLinea(
         return tipica
     }
 
-    private fun durata(partenza: Int): Int = perOra[(if (partenza < 0) partenza + GIORNO else partenza).floorDiv(3600).coerceIn(0, ORE - 1)]
+    /** Dopo le 24 vale la durata scritta per quell'ora; se non c'e' e' una corsa di domattina (o di ieri): l'ora dell'orologio. */
+    private fun durata(partenza: Int): Int {
+        val h = partenza.floorDiv(3600)
+        return if (h in 24 until ORE && durate.getOrElse(h) { 0 } > 0) durate[h] else perOra[h.mod(24)]
+    }
 
     /** Quando passa alla fermata [i] la corsa partita a [partenza]. */
     fun passaggio(partenza: Int, i: Int): Int = partenza + (secondi[i].toLong() * durata(partenza) / tipica).toInt()
@@ -103,6 +107,8 @@ class ReteOraria(
     val inizio: Long,
     val fermate: List<Fermata>,
     val schemi: List<SchemaLinea>,
+    /** Le linee di cui per questo giorno di festa non c'e' ancora l'orario: le partenze sono di un giorno simile, ma l'ora di apertura puo' essere un'altra. */
+    val presunte: Set<String> = emptySet(),
 ) {
     /** Per ogni fermata, gli schemi che ci passano e in che posizione: schema * [PASSO] + posizione. */
     val passanoDa: Array<IntArray>
@@ -209,7 +215,7 @@ private fun numeri(testo: String): IntArray {
 }
 
 /** I giorni che non somigliano agli altri: non si prendono a modello. */
-private val GIORNI_SPECIALI = setOf(12 to 24, 12 to 25, 12 to 31, 1 to 1, 5 to 1, 8 to 15)
+internal val GIORNI_SPECIALI = setOf(12 to 24, 12 to 25, 12 to 31, 1 to 1, 5 to 1, 8 to 15)
 
 /** Per quanti giorni dopo la fine dei dati si va avanti con un giorno simile: poi l'orario e' troppo vecchio. */
 private const val OLTRE_LA_FINE = 84
@@ -276,6 +282,10 @@ private class GiorniDelleLinee(private val base: BaseDati, private val lineaDi: 
         return listOf(stesso, simili, normali.filter { it.dayOfWeek == giorno.dayOfWeek }, normali, possibili).firstOrNull { it.isNotEmpty() }?.minByOrNull { lontano(it) }
     }
 
+    /** Nei giorni di festa con un orario tutto loro, le linee prese da un altro giorno. */
+    fun presunte(giorno: LocalDate): Set<String> =
+        if ((giorno.month.number to giorno.day) !in GIORNI_SPECIALI) emptySet() else giorniDi.keys.filter { linea -> modello(linea, giorno).let { it != null && it != giorno } }.toSet()
+
     /** Le partenze di un giorno: schema -> minuti dalla mezzanotte, un elenco per servizio. */
     fun partenze(giorno: LocalDate): Map<Int, List<IntArray>> {
         val daLeggere = HashMap<LocalDate, HashSet<String>>()
@@ -314,6 +324,7 @@ fun leggiReteOraria(basi: List<BaseDati>, linee: (String) -> Linea?, giorno: Loc
     val fermate = ArrayList<Fermata>()
     val indice = HashMap<String, Int>()
     val schemi = ArrayList<SchemaLinea>()
+    val presunte = HashSet<String>()
     for ((quale, base) in basi.withIndex()) {
         // un database scaricato da una versione vecchia non ha queste tabelle
         val letti = runCatching {
@@ -321,6 +332,7 @@ fun leggiReteOraria(basi: List<BaseDati>, linee: (String) -> Linea?, giorno: Loc
                 GrezzoSchema(it.intero(0), it.testo(1), it.intero(2), it.testo(3), it.testo(4), it.testo(5), it.testo(6))
             }
             val giorni = GiorniDelleLinee(base, grezzi.associate { it.id to it.linea }, linee)
+            presunte += giorni.presunte(giorno)
             grezzi to listOf(ieri, giorno, domani).map { giorni.partenze(it) }
         }.getOrNull()
         if (letti == null || letti.second[1].isEmpty()) {
@@ -353,7 +365,7 @@ fun leggiReteOraria(basi: List<BaseDati>, linee: (String) -> Linea?, giorno: Loc
             )
         }
     }
-    return if (schemi.isEmpty()) null else ReteOraria(giorno, inizio, fermate, schemi)
+    return if (schemi.isEmpty()) null else ReteOraria(giorno, inizio, fermate, schemi, presunte)
 }
 
 /**

@@ -183,7 +183,7 @@ private fun disegnaTempi(
             t.altre.forEach { appendChild(rigaTabellone(it, fissa, indirizzoLinea(it.lineaId, it.direzione, it.fermataLinea.ifEmpty { fermataId }))) }
         }
         caricando -> parti += el("p", "messaggio", tx("Leggo i tempi…"))
-        t?.fissate.isNullOrEmpty() -> parti += el("p", "messaggio", tx("Nessun passaggio nei prossimi 90 minuti."))
+        t?.fissate.isNullOrEmpty() -> parti += el("p", "messaggio", t?.vuoto ?: tx("Nessun passaggio nei prossimi 90 minuti."))
     }
     tempi.aggiorna(*parti.toTypedArray())
     piede.aggiorna(*listOfNotNull(t?.suggerimento, t?.aggiornato).map { el("div", testo = it) }.toTypedArray())

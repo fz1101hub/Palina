@@ -133,7 +133,9 @@ fun prossimeVociTreno(elenco: List<MioTreno>, prima: List<VoceTreno>, adessoMs: 
         volte.add(parte)
         da = parte + 20 * 60_000L
     }
-    volte.map { parte -> prima.firstOrNull { it.id == t.id && it.parte == parte && it.guardato > 0 } ?: voceDaGuardare(t, parte) }
+    // un treno in forte ritardo resta finche' non e' partito davvero, anche oltre i venti minuti
+    val inRitardo = prima.filter { it.id == t.id && it.guardato > 0 && it.parte !in volte && it.parte <= adessoMs && it.finoA > adessoMs }
+    inRitardo + volte.map { parte -> prima.firstOrNull { it.id == t.id && it.parte == parte && it.guardato > 0 } ?: voceDaGuardare(t, parte) }
 }.filter { it.finoA > adessoMs }.sortedBy { it.parte }.take(VOCI)
 
 /** Quali vanno guardate adesso: quelle che partono tra poco, se non si e' appena fatto. */

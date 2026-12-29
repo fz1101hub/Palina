@@ -23,7 +23,7 @@ import it.palinaroma.dati.nomeLineaCorsa
 import it.palinaroma.dati.testoAvviso
 import it.palinaroma.dati.testoFonte
 import it.palinaroma.dati.tx
-import it.palinaroma.dati.avvisoNotte
+import it.palinaroma.dati.avvisoNotteDaOrario
 import it.palinaroma.dati.chiusureInBreve
 import it.palinaroma.dati.fermataAbituale
 import it.palinaroma.dati.testoAffollamento
@@ -143,10 +143,12 @@ suspend fun calcolaTabelloneOrologio(
         }
     }
     // la notte (la metro chiude, poi i notturni) come sul telefono
-    val nota = if (conRoma && TempoReale.fermo(corse)) tx("Roma Mobilità ora non pubblica il tempo reale: tempi da orario.") else avvisoNotte(adessoMs)
+    val nota = if (conRoma && TempoReale.fermo(corse)) tx("Roma Mobilità ora non pubblica il tempo reale: tempi da orario.") else avvisoNotteDaOrario(orario, adessoMs)
+    // una fermata vuota perche' Transitous e ASTRAL non rispondono non e' una fermata dove non passa niente
+    val senzaOrari = fermate.any { f -> f.righe.isEmpty() && membriPer.getValue(f.id).all { fonti[it]?.vuote != false } }
     // la metro ferma prima di tutto; se il sito e' lento il tabellone non aspetta
     val chiusure = if (conAvvisi.isEmpty()) null else withTimeoutOrNull(3_000) { chiusureInBreve(conAvvisi, adessoMs) }
-    return TabelloneOrologio(adessoMs, fermate, listOfNotNull(chiusure, nota).joinToString("\n").ifEmpty { null })
+    return TabelloneOrologio(adessoMs, fermate, listOfNotNull(chiusure, tx("Non riesco a leggere gli orari: qualche fermata può sembrare vuota.").takeIf { senzaOrari }, nota).joinToString("\n").ifEmpty { null })
 }
 
 /**

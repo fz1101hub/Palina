@@ -103,7 +103,7 @@ suspend fun rispostaQuantoManca(
             .filter { linea == null || it.nomeLinea.equals(linea, ignoreCase = true) }
             .sortedWith(compareBy({ it.lineaId !in fisse }, { it.passaggi.first().orario }))
         when {
-            arrivi.errore && tutte.isEmpty() -> tx("Non riesco a leggere i tempi di {0}. Controlla la connessione.", daLeggere(chi))
+            (arrivi.errore || fermataId in arrivi.senzaOrario) && tutte.isEmpty() -> tx("Non riesco a leggere i tempi di {0}. Controlla la connessione.", daLeggere(chi))
             tutte.isEmpty() && linea != null -> tx("A {0} il {1} non passa nei prossimi 90 minuti.", daLeggere(chi), linea)
             tutte.isEmpty() -> tx("A {0} non passa niente nei prossimi 90 minuti.", daLeggere(chi))
             else -> daLeggere(chi) + ". " + tutte.take(quante).joinToString(" ") { fraseArrivo(it, adesso) }

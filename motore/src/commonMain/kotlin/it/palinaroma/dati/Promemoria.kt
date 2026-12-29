@@ -268,7 +268,8 @@ suspend fun notificaPromemoria(
                     .filter { it.lineaId == p.lineaId && (p.capolinea.isEmpty() || it.capolinea == p.capolinea) }
                     .firstOrNull { it.passaggi.isNotEmpty() }
                     ?.let { fraseArrivo(it, adesso) }
-                    ?: tx("Il {0} non passa nei prossimi 90 minuti.", p.nomeLinea)
+                    // se non ha risposto nessuno non si sa: resta l'invito a toccarla
+                    ?: if (arrivi.errore || f.id in arrivi.senzaOrario) null else tx("Il {0} non passa nei prossimi 90 minuti.", p.nomeLinea)
             }
         } else {
             salvati.firstOrNull { it.id == p.tragittoId }?.let { t ->

@@ -86,8 +86,10 @@ fun uscitaDelViaggio(tratti: List<TrattoViaggio>, i: Int, sedia: Boolean): Uscit
     fun metro(t: TrattoViaggio) = !t.aPiedi && codiceDaTransitous(t.lineaId) in LineeFerro.METRO
     val qui = tratti.getOrNull(i)?.takeIf { metro(it) } ?: return null
     val dopo = tratti.drop(i + 1).firstOrNull { !it.aPiedi }
-    if (dopo != null && metro(dopo)) return null
-    val meta = dopo?.da ?: tratti.last().a
+    // due pezzi a piedi di fila: in mezzo c'e' la sosta ("Passa per..."), e si va prima li'
+    val sosta = tratti.getOrNull(i + 1)?.takeIf { it.aPiedi && tratti.getOrNull(i + 2)?.aPiedi == true }
+    if (dopo != null && metro(dopo) && sosta == null) return null
+    val meta = sosta?.a ?: dopo?.da ?: tratti.last().a
     if (metriVicini(qui.a.lat, qui.a.lon, meta.lat, meta.lon) < 80) return null
     return UsciteMetro.per(qui.a.lat, qui.a.lon, Punto(meta.lat, meta.lon), sedia)
 }
@@ -98,9 +100,11 @@ fun uscitaDelViaggio(tratti: List<TrattoViaggio>, i: Int, sedia: Boolean): Uscit
  */
 fun uscitaDelTratto(t: Tragitto, i: Int, sedia: Boolean): UscitaConsigliata? {
     val qui = t.tratti.getOrNull(i)?.takeIf { it.modo == "SUBWAY" || it.modo == "METRO" } ?: return null
-    val dopo = t.tratti.drop(i + 1).firstOrNull { !it.aPiedi }
+    // con una sosta in mezzo si va prima li'
+    val resto = t.tratti.subList(i + 1, t.sosta?.tratto?.takeIf { it > i } ?: t.tratti.size)
+    val dopo = resto.firstOrNull { !it.aPiedi }
     if (dopo != null && (dopo.modo == "SUBWAY" || dopo.modo == "METRO")) return null
-    val meta = dopo?.da ?: t.tratti.last().a
+    val meta = dopo?.da ?: resto.lastOrNull()?.a ?: qui.a
     // la meta accanto alla stazione: qualunque uscita va bene
     if (metriVicini(qui.a.lat, qui.a.lon, meta.lat, meta.lon) < 80) return null
     return UsciteMetro.per(qui.a.lat, qui.a.lon, Punto(meta.lat, meta.lon), sedia)

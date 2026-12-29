@@ -251,7 +251,8 @@ class CercaLocale(private val rete: ReteOraria, evitate: List<LineaEvitata> = em
         var t = dopo
         repeat(quanti + 2) {
             val trovati = cerca(partenze, arrivi, t)
-            if (trovati.isEmpty()) return@repeat
+            // da qui in poi non parte piu' niente: rifare la stessa ricerca non serve
+            if (trovati.isEmpty()) return convenienti(tutti).take(quanti)
             tutti.addAll(trovati)
             t = maxOf(t, trovati.minOf { it.parte }) + 60
             if (convenienti(tutti).size >= quanti) return convenienti(tutti).take(quanti)

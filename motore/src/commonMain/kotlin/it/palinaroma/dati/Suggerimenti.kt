@@ -2,6 +2,7 @@ package it.palinaroma.dati
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /*
  * I suggerimenti alla fermata: "Fai prima a piedi" (a pochi minuti c'e' una linea che va dalla stessa parte
@@ -106,7 +107,16 @@ fun fermateIntorno(rete: ReteOraria, fermata: Fermata, stesse: Collection<String
  * Il miglior consiglio per le [attese] alla [fermata]. [vicine]: i passaggi in tempo reale delle fermate intorno;
  * la metro, che in tempo reale non c'e', si prende dall'orario. [stesse]: gli id della fermata (nelle stazioni unite piu' d'uno).
  */
-fun consiglioPiedi(rete: ReteOraria, fermata: Fermata, stesse: Collection<String>, attese: List<Arrivo>, vicine: Map<String, List<Arrivo>>, adessoMs: Long): ConsiglioPiedi? {
+fun consiglioPiedi(
+    rete: ReteOraria,
+    fermata: Fermata,
+    stesse: Collection<String>,
+    attese: List<Arrivo>,
+    vicine: Map<String, List<Arrivo>>,
+    adessoMs: Long,
+    /** Le linee interrotte adesso e quelle evitate: non si propongono. */
+    ferme: List<LineaEvitata> = emptyList(),
+): ConsiglioPiedi? {
     val adesso = adessoMs / 1000
     val intorno = rete.vicinoA(fermata.lat, fermata.lon, METRI_INTORNO).filter { rete.fermate[it.first].id !in stesse }
     if (intorno.isEmpty()) return null
@@ -133,7 +143,7 @@ fun consiglioPiedi(rete: ReteOraria, fermata: Fermata, stesse: Collection<String
             for (codice in rete.passanoDa[vicina]) {
                 val s = rete.schemi[codice / ReteOraria.PASSO]
                 val pos = codice % ReteOraria.PASSO
-                if (s.linea.id == a.lineaId || pos >= s.fermate.size - 1) continue
+                if (s.linea.id == a.lineaId || pos >= s.fermate.size - 1 || ferme.any { stessaLinea(s.linea, it) }) continue
                 val m = (s.fermate.size - 1 downTo pos + 1).firstOrNull { s.fermate[it] in dopo } ?: continue
                 val j = dopo.getValue(s.fermate[m])
                 // un pezzo in comune di una o due fermate non aiuta chi va piu' in la'
@@ -203,7 +213,10 @@ suspend fun cercaConsiglioPiedi(orario: Orario, fermataId: String, arrivi: List<
             } else {
                 val stesse = orario.stazioneUnita(fermataId)
                 val vicine = CaricatoreArrivi().aggiorna(orario, emptyList(), fermateIntorno(rete, fermata, stesse), ArriviFermate()).perFermata
-                consiglioPiedi(rete, fermata, stesse, attese, vicine, adessoMs)
+                // la metro viene dall'orario, che non sa se adesso e' ferma
+                val ferme = lineeFerme(withTimeoutOrNull(3_000) { Infomobilita.inCorso() }, adessoMs) +
+                    lineeEvitateAttive(OpzioniTragitti.lineeEvitate, adessoMs).filter { !it.eFermata }
+                consiglioPiedi(rete, fermata, stesse, attese, vicine, adessoMs, ferme)
             }
         }
     } catch (e: CancellationException) {

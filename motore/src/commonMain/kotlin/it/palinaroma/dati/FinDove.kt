@@ -41,12 +41,14 @@ data class EsitoRaggio(
     val nota: String,
     val messaggio: String?,
     val da: Luogo = Luogo.posizione(),
+    /** Le linee evitate quando si e' calcolato: con altre le zone cambiano. */
+    val evitate: String = chiaviEvitateAdesso(),
 ) {
     fun meteDi(fascia: Int): List<MetaRaggio> = mete.filter { it.fascia == fascia }
 
     /** Riaprendo la schermata vale ancora: si parte dallo stesso posto e alla stessa ora ([scelto]; null: adesso). */
     fun ancoraBuono(da: Luogo, scelto: Long?, adessoMs: Long): Boolean =
-        fasce.isNotEmpty() && da.haCoordinate && this.da.haCoordinate && metriVicini(this.da.lat, this.da.lon, da.lat, da.lon) < 200 &&
+        fasce.isNotEmpty() && evitate == chiaviEvitateAdesso() && da.haCoordinate && this.da.haCoordinate && metriVicini(this.da.lat, this.da.lon, da.lat, da.lon) < 200 &&
             (if (scelto != null && scelto > adessoMs) istante == scelto else adessoMs - istante in 0 until RAGGIO_VALE_MS)
 }
 

@@ -12,6 +12,9 @@ import kotlinx.coroutines.withContext
  */
 data class FontiFermata(val partenze: List<PartenzaTransitous>?, val treni: List<PassaggioLinea>?) {
     val vuote: Boolean get() = partenze == null && treni == null
+
+    /** Una lettura vecchia: gli orari valgono ancora, i ritardi no. */
+    fun soloOrario() = FontiFermata(partenze?.map { it.copy(orario = it.previsto, tempoReale = false) }, null)
 }
 
 private suspend fun <T> provando(blocco: suspend () -> T): T? =

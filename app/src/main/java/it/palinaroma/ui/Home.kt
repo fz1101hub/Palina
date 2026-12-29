@@ -591,7 +591,7 @@ private fun Tabellone(
         abituale?.let { (f, d) ->
             item(key = "titolo-abituale") { TitoloConAggiornamento(titoloAbituale(nomi[f.id]), arrivi.aggiornatoAlle, adessoMs) }
             item(key = "abituale-" + f.id) {
-                SchedaPreferita(f, null, d, arrivi.perFermata[f.id], lineeFissate(f.id, chiaviFissate), adesso) { apriFermata(f.id) }
+                SchedaPreferita(f, null, d, arrivi.perFermata[f.id], lineeFissate(f.id, chiaviFissate), adesso, f.id in arrivi.senzaOrario) { apriFermata(f.id) }
             }
         }
 
@@ -604,7 +604,7 @@ private fun Tabellone(
                 // come nel disegno: "SEI VICINO A · LAVORO" col nome che hai dato alla fermata
                 item { TitoloConAggiornamento(titoloSeiVicino(evidenza?.let { nomi[it.id] }), arrivi.aggiornatoAlle, adessoMs) }
                 items(primaRiga, key = { "e-" + it.first.id }) { (f, d) ->
-                    SchedaPreferita(f, null, d, arrivi.perFermata[f.id], lineeFissate(f.id, chiaviFissate), adesso) { apriFermata(f.id) }
+                    SchedaPreferita(f, null, d, arrivi.perFermata[f.id], lineeFissate(f.id, chiaviFissate), adesso, f.id in arrivi.senzaOrario) { apriFermata(f.id) }
                 }
             }
             if (resto.isNotEmpty()) {
@@ -613,7 +613,7 @@ private fun Tabellone(
                     else Intestazione(tx("Altri preferiti"))
                 }
                 items(resto, key = { "p-" + it.first.id }) { (f, d) ->
-                    SchedaPreferita(f, nomi[f.id], d, arrivi.perFermata[f.id], lineeFissate(f.id, chiaviFissate), adesso) { apriFermata(f.id) }
+                    SchedaPreferita(f, nomi[f.id], d, arrivi.perFermata[f.id], lineeFissate(f.id, chiaviFissate), adesso, f.id in arrivi.senzaOrario) { apriFermata(f.id) }
                 }
             }
         }
@@ -764,9 +764,10 @@ private fun SchedaPreferita(
     arrivi: List<Arrivo>?,
     fissate: Set<String>,
     adesso: Long,
+    senzaOrario: Boolean,
     apri: () -> Unit,
 ) {
-    val scheda = schedaPreferita(Archivio.orario.value, fermata, distanza, arrivi, fissate, adesso)
+    val scheda = schedaPreferita(Archivio.orario.value, fermata, distanza, arrivi, fissate, adesso, senzaOrario)
     Column(
         Modifier
             .padding(horizontal = 16.dp, vertical = 5.dp)

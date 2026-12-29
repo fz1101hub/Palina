@@ -309,6 +309,8 @@ data class TabelloneFermata(
     val aggiornato: String?,
     /** "Fai prima a piedi", se c'e' (vedi Suggerimenti.kt). */
     val consiglio: ConsiglioPiedi? = null,
+    /** Da dire quando non c'e' nessuna riga. */
+    val vuoto: String = testoNienteAllaFermata(false),
 )
 
 fun tabelloneFermata(
@@ -333,13 +335,17 @@ fun tabelloneFermata(
             fermataLinea = membroDi(a), affidabilita = affidabilita,
         )
     }
+    val senzaOrario = fermataId in arrivi.senzaOrario
     return TabelloneFermata(
         fissate = diviso.fissate.map { riga(it, true) },
-        fissateSenzaPassaggi = diviso.senzaPassaggi.map { nomiLinee[it] ?: it },
+        // senza l'orario non si sa se non passano
+        fissateSenzaPassaggi = if (senzaOrario) emptyList() else diviso.senzaPassaggi.map { nomiLinee[it] ?: it },
         altre = diviso.altre.map { riga(it, false) },
         conFissate = fissate.isNotEmpty(),
         suggerimento = if (fissate.isEmpty() && diviso.altre.isNotEmpty()) tx("Tocca la puntina accanto a una linea: resta in cima qui e in Home.") else null,
-        avviso = avvisoArrivi(arrivi, Rete.di(fermataId) == Rete.ROMA),
+        avviso = avvisoArrivi(arrivi, Rete.di(fermataId) == Rete.ROMA)
+            ?: if (senzaOrario && arrivi.perFermata[fermataId].orEmpty().isNotEmpty()) tx("Gli orari programmati non sono disponibili in questo momento: vedi solo i mezzi seguiti in tempo reale.") else null,
+        vuoto = testoNienteAllaFermata(senzaOrario),
         aggiornato = if (arrivi.aggiornatoAlle > 0) tx("Aggiornato {0}", testoAggiornato(arrivi.aggiornatoAlle, adessoMs)) else null,
     )
 }
@@ -398,7 +404,7 @@ fun statoHome(
     // la fermata abituale non si ripete tra le preferite
     val resto = ordine.ordinate.filter { it.first.id != evidenza?.first?.id && it.first.id != abituale?.first?.id }
     fun scheda(f: Fermata, d: Double?) =
-        schedaPreferita(orario, f, d, arrivi.perFermata[f.id], lineeFissate(f.id, fissate), adesso).vista(adesso)
+        schedaPreferita(orario, f, d, arrivi.perFermata[f.id], lineeFissate(f.id, fissate), adesso, f.id in arrivi.senzaOrario).vista(adesso)
     val conRoma = ordine.ordinate.any { Rete.di(it.first.id) == Rete.ROMA } || vicine.any { Rete.di(it.id) == Rete.ROMA }
     return StatoHome(
         evidenza = evidenza?.let { scheda(it.first, it.second) },

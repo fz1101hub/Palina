@@ -157,7 +157,7 @@ struct FermataVista: View {
             } else if caricando {
                 HStack { ProgressView(); Text(tx("Leggo i tempi…")).foregroundStyle(.secondary) }
             } else if t?.fissate.isEmpty ?? true {
-                Text(tx("Nessun passaggio nei prossimi 90 minuti.")).foregroundStyle(.secondary)
+                Text(t?.vuoto ?? tx("Nessun passaggio nei prossimi 90 minuti.")).foregroundStyle(.secondary)
             }
         } header: {
             Text(t?.conFissate == true ? tx("Altre linee") : tx("Prossimi passaggi"))

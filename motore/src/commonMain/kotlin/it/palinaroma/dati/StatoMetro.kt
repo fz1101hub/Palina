@@ -149,7 +149,9 @@ fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Lon
         val sue = valide.filter { (it.stati[id] ?: StatoServizio.REGOLARE) != StatoServizio.REGOLARE }
         val ferma = sue.firstOrNull { it.stati[id] == StatoServizio.INTERROTTA }
         val stazione = sue.firstOrNull { it.stati[id] == StatoServizio.STAZIONE_CHIUSA }
-        val servizio = rete?.let { servizioProgrammato(it, id, adessoMs) }
+        // a Capodanno l'orario di quel giorno puo' non esserci ancora, e quello di una domenica qualunque direbbe il falso
+        val presunta = rete != null && id in rete.presunte
+        val servizio = rete?.takeIf { !presunta }?.let { servizioProgrammato(it, id, adessoMs) }
         val riapre = servizio?.takeIf { !it.aperta }?.riapre
         val (codice, stato) = when {
             ferma != null -> "ferma" to tx("Servizio interrotto")
@@ -161,7 +163,7 @@ fun statoFerro(notizie: List<NotiziaMobilita>?, rete: ReteOraria?, adessoMs: Lon
             // senza le partenze programmate (un orario vecchio) si sa almeno quando la metro dorme
             servizio == null && id in LineeFerro.METRO && metroChiusaDiNotte(adessoMs) -> "chiusa" to tx("Chiusa adesso")
             stazione != null -> "stazione" to tx("Stazione chiusa")
-            notizie == null -> "ignoto" to tx("Non si sa")
+            notizie == null || (presunta && sue.isEmpty()) -> "ignoto" to tx("Non si sa")
             sue.isNotEmpty() -> "avviso" to tx("Con avvisi")
             servizio?.ultime == true -> "regolare" to tx("Ultime corse")
             else -> "regolare" to tx("Regolare")

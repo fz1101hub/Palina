@@ -13,6 +13,8 @@ data class ArriviFermate(
     val errore: Boolean = false,
     /** Il feed di Roma Mobilita' si legge ma non ha nessuna corsa (o e' fermo). */
     val romaFerma: Boolean = false,
+    /** Le fermate di cui non si riesce a leggere l'orario (Transitous e ASTRAL non rispondono): un elenco vuoto non vuol dire "non passa niente". */
+    val senzaOrario: Set<String> = emptySet(),
 )
 
 private suspend fun <T> seNonFallisce(blocco: suspend () -> T): T? =
@@ -80,13 +82,14 @@ class CaricatoreArrivi {
         fonti.entries.removeAll { (id, letta) -> id !in caricate && adessoMs - letta.first > FONTI_VALIDE_MS }
         tentativi.keys.retainAll { it in caricate }
         val fresche = lette.any { !it.second.vuote }
-        val fallite = (romaLeggibile && corse == null) || (lette.isNotEmpty() && lette.all { it.second.vuote })
-        if (!fresche && fallite && corse == null) {
+        val recenti = daCaricare.filter { f -> fonti[f.id]?.let { adessoMs - it.first in 0..FONTI_VALIDE_MS } == true }.map { it.id }.toSet()
+        // questa volta si e' chiesto qualcosa e non ha risposto nessuno
+        if (corse == null && !fresche && (lette.isNotEmpty() || (romaLeggibile && daCaricare.isEmpty()))) {
             // senza rete restano i tempi gia' letti, che si consumano da soli
             return precedente.copy(errore = true)
         }
-        // nel browser, nei giri senza letture nuove (si rilegge ogni minuto): se l'ultima volta
-        // la rete non rispondeva, l'avviso resta (non compare e scompare ogni 30 secondi)
+        // nei giri senza letture nuove (le fermate si rileggono ogni minuto) vale quello che si e' visto
+        // l'ultima volta: l'avviso non compare e scompare ogni 30 secondi
         if (lette.isEmpty() && corse == null && precedente.errore) return precedente
         val ids = (idComplete + soloTempoReale).distinct()
         val adesso = adessoMs() / 1000
@@ -97,11 +100,20 @@ class CaricatoreArrivi {
                 // il tempo reale di Roma Mobilita' vale solo per le sue fermate (lo filtra arriviStazione)
                 val membri = orario.stazioneUnita(id)
                 val dalleFonti = membri.associateWith { m ->
-                    fontiOra[m]?.takeIf { m in caricate || adessoMs - it.first <= FONTI_VALIDE_MS }?.second
+                    val letta = fontiOra[m] ?: return@associateWith null
+                    when {
+                        adessoMs - letta.first <= FONTI_VALIDE_MS -> letta.second
+                        // da tre minuti non risponde: dell'ultima lettura resta buono l'orario, non il tempo reale
+                        m in caricate -> letta.second.soloOrario()
+                        else -> null
+                    }
                 }
                 arriviStazione(membri, orario, TempoReale.utili(corse), mezzi, dalleFonti, adesso)
             }
         }
-        return ArriviFermate(calcolati, adessoMs(), errore = false, romaFerma = TempoReale.fermo(corse))
+        return ArriviFermate(
+            calcolati, adessoMs(), errore = false, romaFerma = TempoReale.fermo(corse),
+            senzaOrario = idComplete.filter { id -> orario.stazioneUnita(id).none { it in recenti } }.toSet(),
+        )
     }
 }

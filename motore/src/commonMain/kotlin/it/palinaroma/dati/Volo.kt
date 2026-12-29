@@ -132,7 +132,8 @@ suspend fun modiVolo(v: Volo, qui: Punto?, orario: Orario?): EsitoVolo {
         // le partenze prima: servono per il confronto e per "quello prima"
         val tutti = if (r.cursorePrima != null && !r.senzaRete) altriTragitti(r, da, v.dove.luogo, v.entro, true, false, orario).tragitti else r.tragitti
         val modi = modiPerVolo(tutti, v.entro, adesso)
-        EsitoVolo(modi, if (modi.isEmpty()) tx("Non trovo un modo di arrivare in tempo con i mezzi.") else null)
+        // calcolato nel telefono (Transitous non risponde): i treni di Trenitalia non ci sono, e si dice
+        EsitoVolo(modi, if (modi.isEmpty()) tx("Non trovo un modo di arrivare in tempo con i mezzi.") else r.nota)
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {

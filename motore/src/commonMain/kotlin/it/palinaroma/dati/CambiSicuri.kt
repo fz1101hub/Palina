@@ -93,17 +93,21 @@ fun cambiDaGuardare(t: Tragitto, d: DatiAffidabilita?, adessoMs: Long, prossimo:
     val trovati = ArrayList<CambioTragitto>()
     var prima: Tratto? = null
     var aPiedi = 0
+    var fermata = false
     for ((i, tr) in t.tratti.withIndex()) {
+        if (t.sosta?.tratto == i) fermata = true
         if (tr.aPiedi) {
             aPiedi += tr.durata
             continue
         }
         val sceso = prima
         val strada = aPiedi
+        val conSosta = fermata
         prima = tr
         aPiedi = 0
+        fermata = false
         // con una sosta in mezzo il tempo lo ha scelto la persona; un viaggio gia' passato quel punto non serve
-        if (sceso == null || t.sosta?.tratto == i || sceso.cancellato || tr.cancellato || tr.partenza < adessoMs) continue
+        if (sceso == null || conSosta || sceso.cancellato || tr.cancellato || tr.partenza < adessoMs) continue
         // nelle prove delle schermate ogni cambio e' stretto: quelli veri dipendono dall'ora
         val finto = OpzioniFermata.prova
         if (tr.modo == "SUBWAY" && !finto) continue
