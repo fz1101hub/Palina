@@ -45,7 +45,7 @@ object DaVedere {
     /** I luoghi, dal piu' visitato. */
     fun luoghi(): List<LuogoDaVedere> = listOf(
         LuogoDaVedere("colosseo", "antica", tx("Colosseo"), tx("L'anfiteatro più grande del mondo antico, finito nell'80 d.C.: poteva ospitare decine di migliaia di persone. Conviene prenotare."), 41.89026, 12.49238),
-        LuogoDaVedere("sanpietro", "chiesa", tx("Basilica di San Pietro"), tx("La chiesa più grande del mondo, con la cupola di Michelangelo e la Pietà. Si entra dai controlli nella piazza del Bernini."), 41.90222, 12.45674),
+        LuogoDaVedere("sanpietro", "chiesa", tx("Basilica di San Pietro"), tx("La chiesa più grande del mondo, con la cupola di Michelangelo e la Pietà. Si entra dai controlli nella piazza del Bernini."), 41.90224, 12.45736),
         LuogoDaVedere("trevi", "piazza", tx("Fontana di Trevi"), tx("La fontana barocca più grande di Roma, del 1762. Chi lancia una moneta, si dice, tornerà. La mattina presto c'è meno gente."), 41.90098, 12.48328),
         LuogoDaVedere("pantheon", "antica", tx("Pantheon"), tx("Il tempio romano meglio conservato, con una cupola aperta al centro: quando piove, piove anche dentro."), 41.89862, 12.47683),
         LuogoDaVedere("vaticani", "museo", tx("Musei Vaticani"), tx("Chilometri di sale fino alla Cappella Sistina. L'ingresso è sulle mura, non da piazza San Pietro. Conviene prenotare."), 41.90652, 12.45360),
@@ -65,7 +65,7 @@ object DaVedere {
         LuogoDaVedere("maggiore", "chiesa", tx("Santa Maria Maggiore"), tx("Una delle quattro basiliche papali, con i mosaici del quinto secolo. È a pochi passi da Termini."), 41.89763, 12.49847),
         LuogoDaVedere("laterano", "chiesa", tx("San Giovanni in Laterano"), tx("La cattedrale di Roma. Di fronte c'è la Scala Santa."), 41.88585, 12.50559),
         LuogoDaVedere("clemente", "chiesa", tx("San Clemente"), tx("Tre edifici uno sopra l'altro: sotto la basilica una chiesa più antica, e sotto ancora un tempio di Mitra."), 41.88931, 12.49747),
-        LuogoDaVedere("gianicolo", "parco", tx("Gianicolo"), tx("La terrazza con la vista più ampia sul centro. A mezzogiorno spara il cannone."), 41.89150, 12.46120),
+        LuogoDaVedere("gianicolo", "parco", tx("Gianicolo"), tx("La terrazza con la vista più ampia sul centro. A mezzogiorno spara il cannone."), 41.89142, 12.46078),
         LuogoDaVedere("aranci", "parco", tx("Giardino degli Aranci"), tx("Un balcone sul Tevere e su San Pietro, sull'Aventino. Poco più in là c'è il buco della serratura con la cupola."), 41.88493, 12.48045),
         LuogoDaVedere("piramide", "antica", tx("Piramide Cestia"), tx("Una vera piramide, tomba di un magistrato romano, costruita in meno di un anno poco prima di Cristo."), 41.87645, 12.48085),
         LuogoDaVedere("sanpaolo", "chiesa", tx("San Paolo fuori le Mura"), tx("La seconda chiesa di Roma per grandezza, con i ritratti di tutti i papi e un chiostro del Duecento."), 41.85870, 12.47678),
@@ -74,9 +74,9 @@ object DaVedere {
         LuogoDaVedere("montemartini", "museo", tx("Centrale Montemartini"), tx("Statue antiche in mezzo alle macchine di una vecchia centrale elettrica. Di solito c'è poca gente."), 41.86655, 12.47801),
         LuogoDaVedere("coppede", "quartiere", tx("Quartiere Coppedè"), tx("Un angolo di palazzi fiabeschi degli anni Venti, tra torri, archi e una fontana con le rane."), 41.91836, 12.50219),
         LuogoDaVedere("appia", "antica", tx("Appia Antica"), tx("La strada romana più famosa, con le catacombe e la tomba di Cecilia Metella. La domenica si gira bene a piedi e in bici."), 41.85593, 12.51580),
-        LuogoDaVedere("acquedotti", "parco", tx("Parco degli Acquedotti"), tx("Un prato immenso attraversato dagli acquedotti romani, a sud-est della città. La domenica è pieno di romani."), 41.84484, 12.56237),
+        LuogoDaVedere("acquedotti", "parco", tx("Parco degli Acquedotti"), tx("Un prato immenso attraversato dagli acquedotti romani, a sud-est della città. La domenica è pieno di romani."), 41.85062, 12.56074),
         LuogoDaVedere("eur", "quartiere", tx("Palazzo della Civiltà Italiana"), tx("Il «Colosseo quadrato» dell'EUR, con i suoi 216 archi: il simbolo della Roma del Novecento."), 41.83671, 12.46512),
-        LuogoDaVedere("ostia", "antica", tx("Ostia Antica"), tx("Il porto dell'antica Roma: strade, case, un teatro e le terme. Ci si arriva con la Metromare."), 41.75760, 12.29200),
+        LuogoDaVedere("ostia", "antica", tx("Ostia Antica"), tx("Il porto dell'antica Roma: strade, case, un teatro e le terme. Ci si arriva con la Metromare."), 41.75832, 12.29774),
     )
 
     fun luogo(id: String): LuogoDaVedere? = luoghi().firstOrNull { it.id == id }
@@ -97,20 +97,20 @@ object DaVedere {
     /** La fermata piu' comoda: la metro se e' vicina, altrimenti quella con piu' linee. Legge l'orario: fuori dall'interfaccia. */
     fun fermataComoda(orario: Orario, l: LuogoDaVedere): FermataComoda? {
         val fino = if (l.tipo == "parco") METRO_PARCHI else METRO
-        val vicine = orario.fermateVicineUnite(l.lat, l.lon, fino + 250).map { (f, m) -> Triple(f, m, orario.lineeAllaFermata(f.id).map { it.linea }.distinctBy { it.nome }) }
+        val vicine = orario.fermateVicineUnite(l.lat, l.lon, fino + 250).map { (f, m) -> Triple(f, m, orario.stazioneUnita(f.id).flatMap { orario.lineeAllaFermata(it) }.map { it.linea }.distinctBy { it.nome }) }
         fun treno(linee: List<Linea>) = linee.any { it.tipo == 1 || it.tipo == 2 }
         // dove c'e' la metro accanto a un treno si dice la metro
         val stazioni = vicine.filter { treno(it.third) && it.second <= fino }.sortedBy { it.second }
-        val binari = stazioni.firstOrNull { x -> x.third.any { it.tipo == 1 } && x.second <= stazioni.first().second + 300 } ?: stazioni.firstOrNull()
+        val binari = stazioni.firstOrNull { x -> x.third.any { Rete.di(it.id) == Rete.ROMA } && x.second <= stazioni.first().second + 300 } ?: stazioni.firstOrNull()
         // un tram vale quanto tre bus: passa spesso e si riconosce
         val strada = vicine.filter { !treno(it.third) && it.third.isNotEmpty() && it.second <= ALTRE }.maxByOrNull { x -> x.third.sumOf { if (it.tipo == 0) 120.0 else 40.0 } - x.second }
         // un treno a dieci minuti a piedi non vale una fermata davanti con tante linee
-        val scelta = if (binari != null && (strada == null || binari.second < 600 || strada.third.size < 3)) binari else strada ?: vicine.filter { it.third.isNotEmpty() }.minByOrNull { it.second }
+        val scelta = if (binari != null && (strada == null || binari.second < (if (l.tipo == "parco") 1_200 else 600) || strada.third.size < 3)) binari else strada ?: vicine.filter { it.third.isNotEmpty() }.minByOrNull { it.second }
         val (f, metri, linee) = scelta ?: return null
         val suBinari = treno(linee)
         val mostrate = when {
             // "Metro B, Metro B1" e' la stessa banchina
-            suBinari -> linee.filter { it.tipo == 1 || it.tipo == 2 }.let { t -> t.filter { x -> t.none { it !== x && x.nome.startsWith(it.nome) } } }
+            suBinari -> linee.filter { it.tipo == 1 || it.tipo == 2 }.sortedBy { Rete.di(it.id) != Rete.ROMA }.let { t -> t.filter { x -> t.none { it !== x && x.nome.startsWith(it.nome) } } }
             linee.any { it.tipo == 0 } -> linee.filter { it.tipo == 0 }
             else -> linee.sortedBy { eNotturno(modoDaTipo(it.tipo), it.nome) }
         }.take(4)
