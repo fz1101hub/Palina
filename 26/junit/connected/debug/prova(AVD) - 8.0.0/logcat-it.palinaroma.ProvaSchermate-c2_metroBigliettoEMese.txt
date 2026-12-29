@@ -1,436 +1,780 @@
-12-29 16:29:02.393  5048  5065 I TestRunner: started: c2_metroBigliettoEMese(it.palinaroma.ProvaSchermate)
-12-29 16:29:02.398  1621  5157 I OpenGLRenderer: Initialized EGL, version 1.4
-12-29 16:29:02.398  1621  5157 D OpenGLRenderer: Swap behavior 1
-12-29 16:29:02.400  1621  5157 D EGL_emulation: eglCreateContext: 0x767fa0c13720: maj 3 min 0 rcv 3
-12-29 16:29:02.401  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:29:02.402  1621  5157 D EGL_emulation: eglMakeCurrent: 0x767fa0c13720: ver 3 0 (tinfo 0x767f94f1dca0)
-12-29 16:29:02.417  1505  7415 I AudioFlinger: AudioFlinger's thread 0xeb703c00 tid=7415 ready to run
-12-29 16:29:02.418  2641  2779 E AudioRecord-JNI: Error creating AudioRecord instance: initialization check failed with status -12.
-12-29 16:29:02.418  2641  2779 E android.media.AudioRecord: Error code -20 when initializing native AudioRecord object.
-12-29 16:29:02.418  2641  2779 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@e7dfba9
-12-29 16:29:02.419  2641  2641 I MicroDetectionWorker: onReady
-12-29 16:29:02.420  2641  2872 W SpeechLevelGenerator: Really low audio levels detected. The audio input may have issues.
-12-29 16:29:02.428  2641  2779 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@e7dfba9
-12-29 16:29:02.431  5048  5065 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
-12-29 16:29:02.447  5048  5065 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
-12-29 16:29:02.457  2641  2872 I MicroRecognitionRunner: Detection finished
-12-29 16:29:02.457  2641  2872 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
-12-29 16:29:02.457  2641  2956 I MicroRecognitionRunner: Stopping hotword detection.
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: onFatalError, processing error from engine(4)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
-12-29 16:29:02.457  2641  2872 W ErrorProcessor: 	... 9 more
-12-29 16:29:02.457  2641  2872 I AudioController: internalShutdown
-12-29 16:29:02.473  2641  2641 I MicroDetector: Keeping mic open: false
-12-29 16:29:02.473  2641  2876 I DeviceStateChecker: DeviceStateChecker cancelled
-12-29 16:29:02.473  2641  2641 I MicroDetectionWorker: #onError(false)
-12-29 16:29:02.481  1621  1631 I zygote64: NativeAllocBackground concurrent copying GC freed 10603(798KB) AllocSpace objects, 1(20KB) LOS objects, 41% free, 8MB/14MB, paused 803us total 117.099ms
-12-29 16:29:02.535  2641  2776 E PlaceStateUpdater: Received no places
-12-29 16:29:02.542  7419  7419 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-29 16:29:02.542  1766  7421 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.557  2641  5581 E PlaceStateUpdater: Received no places
-12-29 16:29:02.570  1766  1766 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
-12-29 16:29:02.572  1766  1766 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
-12-29 16:29:02.576  1766  7425 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
-12-29 16:29:02.576  1766  7423 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.585  7419  7419 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-29 16:29:02.588  1766  7411 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
-12-29 16:29:02.597  7419  7419 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
-12-29 16:29:02.598  7419  7419 I app_process: System.exit called, status: 0
-12-29 16:29:02.598  7419  7419 I AndroidRuntime: VM exiting with result code 0.
-12-29 16:29:02.601  5048  5065 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
-12-29 16:29:02.604  1766  7367 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.611  1766  7423 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.612  1766  7421 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.615  1766  7367 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.620  1766  7420 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
-12-29 16:29:02.620  1766  7420 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
-12-29 16:29:02.620  1766  7420 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
-12-29 16:29:02.620  1766  7420 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:29:02.620  1766  7420 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
-12-29 16:29:02.620  1766  7420 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
-12-29 16:29:02.620  1766  7420 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
-12-29 16:29:02.620  1766  7420 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.620  1766  7420 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:29:02.623  1766  7423 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.631  1766  7425 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
-12-29 16:29:02.631  1766  7425 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
-12-29 16:29:02.637  1766  1766 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
-12-29 16:29:02.637  1766  1766 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
-12-29 16:29:02.640  1766  7425 I Places  : Converted 0 out of 1 WiFi scans
-12-29 16:29:02.643  1766  7425 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
-12-29 16:29:02.644  1766  7438 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.644  1766  7437 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.645  1766  7439 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.647  1766  7425 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
-12-29 16:29:02.652  1766  1766 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
-12-29 16:29:02.652  1766  1766 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
-12-29 16:29:02.653  1766  7438 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.654  1766  7437 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.654  1766  1766 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
-12-29 16:29:02.654  1766  1766 W Places  : BLE failure while scanning - code 5
-12-29 16:29:02.668  1766  7367 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-29 16:29:02.668  1766  7367 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
-12-29 16:29:02.668  1766  7367 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.681  7436  7436 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-29 16:29:02.685  1766  7367 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-29 16:29:02.685  1766  7367 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
-12-29 16:29:02.685  1766  7367 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.691  2641  2872 E PlaceStateUpdater: Received no places
-12-29 16:29:02.703  7436  7436 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-29 16:29:02.711  7436  7436 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
-12-29 16:29:02.713  7436  7436 I app_process: System.exit called, status: 0
-12-29 16:29:02.713  7436  7436 I AndroidRuntime: VM exiting with result code 0.
-12-29 16:29:02.716  5048  5065 D UiDevice: Turning on screen.
-12-29 16:29:02.717  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:29:02.721  1766  7425 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
-12-29 16:29:02.721  1766  7425 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.721  1766  7425 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:29:02.721  1766  7425 W LogUtils: 
-12-29 16:29:02.721  1766  7425 W LogUtils: [CONTEXT service_id=253 ]
-12-29 16:29:02.721  1766  7425 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
-12-29 16:29:02.721  1766  7367 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.722  1766  7411 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.734  1766  7425 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
-12-29 16:29:02.734  1766  7425 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:29:02.734  1766  7425 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:29:02.734  1766  7425 W LogUtils: 
-12-29 16:29:02.734  1766  7425 W LogUtils: [CONTEXT service_id=253 ]
-12-29 16:29:02.735  1766  7437 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:02.796  5726  5800 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
-12-29 16:29:03.317  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:29:03.317  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:29:03.332  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:29:03.332  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:29:03.347  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:29:03.354  5048  5065 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
-12-29 16:29:03.354  5048  5065 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
-12-29 16:29:03.356  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8862b23 in: PRE_ON_CREATE
-12-29 16:29:03.361  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8862b23 in: CREATED
-12-29 16:29:03.361  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8862b23 in: STARTED
-12-29 16:29:03.361  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8862b23 in: RESUMED
-12-29 16:29:03.375  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:03.418  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:03.426  2641  2813 D EGL_emulation: eglMakeCurrent: 0xdc985fc0: ver 3 0 (tinfo 0xdc9839d0)
-12-29 16:29:03.429  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:03.430  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:03.466  2641  2791 E ContentStoreEUAS: Failed to commit the deferred actions
-12-29 16:29:03.492  5726  5800 D EGL_emulation: eglMakeCurrent: 0x767fa383b540: ver 3 0 (tinfo 0x767fa39002a0)
-12-29 16:29:03.539  1766  1777 I zygote64: Background concurrent copying GC freed 55532(2MB) AllocSpace objects, 1(20KB) LOS objects, 42% free, 8MB/14MB, paused 726us total 112.897ms
-12-29 16:29:03.545  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:03.558  5048  5065 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
-12-29 16:29:03.585  1621  1669 I ActivityManager: Displayed it.palinaroma/.MainActivity: +227ms
-12-29 16:29:03.615  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:29:03.635  1400  2046 E SurfaceFlinger: Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
-12-29 16:29:03.667  1621  1632 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@7e90209)
-12-29 16:29:03.667  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@7e90209)
-12-29 16:29:03.681  1400  1400 W SurfaceFlinger: couldn't log to binary event log: overflow.
-12-29 16:29:03.691  1621  2703 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@8cacc0e)
-12-29 16:29:03.692  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@8cacc0e)
-12-29 16:29:03.698  5048  5059 I zygote64: Background concurrent copying GC freed 129492(5MB) AllocSpace objects, 6(188KB) LOS objects, 24% free, 18MB/24MB, paused 12.024ms total 206.471ms
-12-29 16:29:03.761  2641  2739 I PBSessionCacheImpl: Deleted sessionId[86705094159] from persistence.
-12-29 16:29:03.779  2641  2641 W SearchService: Abort, client detached.
-12-29 16:29:04.241  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:29:04.241  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:29:04.831  5048  5065 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
-12-29 16:29:04.916  7467  7467 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-29 16:29:04.939  7467  7467 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-29 16:29:04.952  7467  7467 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
-12-29 16:29:04.955  7467  7467 I app_process: System.exit called, status: 1
-12-29 16:29:04.955  7467  7467 I AndroidRuntime: VM exiting with result code 1.
-12-29 16:29:04.962  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qstato-metro\E']].
-12-29 16:29:04.963  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qstato-metro\E'].
-12-29 16:29:04.989  5048  5059 I zygote64: Background concurrent copying GC freed 94976(3MB) AllocSpace objects, 7(2MB) LOS objects, 15% free, 32MB/38MB, paused 570us total 168.252ms
-12-29 16:29:05.004  5048  5065 D UiObject2: Clicking on (190, 447).
-12-29 16:29:05.030  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 11550413 , only wrote 11550240
-12-29 16:29:05.203  5048  5059 I zygote64: Background concurrent copying GC freed 1078672(21MB) AllocSpace objects, 5(924KB) LOS objects, 19% free, 25MB/31MB, paused 1.905ms total 160.422ms
-12-29 16:29:05.828  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qstato-MEA\E']].
-12-29 16:29:05.828  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qstato-MEA\E'].
-12-29 16:29:07.336  5048  5065 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-53-stato-metro.png
-12-29 16:29:07.354  1400  2044 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-29 16:29:07.361  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:07.362  7479  7479 D         : HostConnection::get() New Host Connection established 0x7a2f0b22f780, tid 7479
-12-29 16:29:07.466  2468  2468 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-53-stato-metro.png
-12-29 16:29:07.471  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qstato-MEB\E'].
-12-29 16:29:07.481  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qstato-MEB1\E'].
-12-29 16:29:07.489  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qstato-MEC\E'].
-12-29 16:29:07.497  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qstato-MEA\E']].
-12-29 16:29:07.497  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qstato-MEA\E'].
-12-29 16:29:07.505  5048  5065 D UiObject2: Clicking on (540, 467).
-12-29 16:29:07.545  5048  5048 I OsmDroid: Using tile source: Mapnik
-12-29 16:29:07.546  5048  5048 I OsmDroid: Tile cache increased from 0 to 9
-12-29 16:29:07.572  5048  5048 I OsmDroid: Tile cache increased from 9 to 20
-12-29 16:29:08.325  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [TEXT='\QDIREZIONE\E']].
-12-29 16:29:08.325  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QDIREZIONE\E'].
-12-29 16:29:08.329  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:29:08.335  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:29:08.336  5048  5065 D UiDevice: Pressing back button.
-12-29 16:29:08.399  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qstato-MEA\E']].
-12-29 16:29:08.399  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qstato-MEA\E'].
-12-29 16:29:08.783  2641  7500 I EventLogSendingHelper: Sending log events.
-12-29 16:29:08.805  1766  7411 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:08.806  1766  7424 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:08.810  1766  7425 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
-12-29 16:29:08.811  1766  1766 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
-12-29 16:29:08.811  1766  1766 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
-12-29 16:29:08.813  1766  7425 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
-12-29 16:29:08.820  1766  7411 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:08.821  1766  6537 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:29:08.824  1766  1766 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
-12-29 16:29:08.898  5048  5065 D UiDevice: Pressing back button.
-12-29 16:29:09.112  1621  1989 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@cce1b58)
-12-29 16:29:09.113  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@cce1b58)
-12-29 16:29:09.135  1621  1989 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@e26a4b1)
-12-29 16:29:09.136  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@e26a4b1)
-12-29 16:29:09.903  5048  5065 W InteractionController: Timed out waiting 1000ms for command and events.
-12-29 16:29:09.903  5048  5065 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:29:09.903  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:29:09.913  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:29:09.913  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:29:10.422  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
-12-29 16:29:10.439  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
-12-29 16:29:10.439  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:29:10.447  5048  5065 D UiDevice: Swiping from (864, 447) to (360, 447) in 20 steps.
-12-29 16:29:10.701  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 12092694 , only wrote 11822400
-12-29 16:29:12.259  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
-12-29 16:29:12.271  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qtimbra\E']].
-12-29 16:29:12.271  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
-12-29 16:29:12.280  5048  5065 D UiObject2: Clicking on (810, 447).
-12-29 16:29:12.295  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 11822579 , only wrote 11822400
-12-29 16:29:12.326  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2588672
-12-29 16:29:12.328  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
-12-29 16:29:12.329  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2588672
-12-29 16:29:12.366  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:12.398  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:13.098  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [TEXT='^.*\QBIT\E.*$']].
-12-29 16:29:13.098  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='^.*\QBIT\E.*$'].
-12-29 16:29:13.109  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:13.436  1621  1648 E memtrack: Couldn't load memtrack module
-12-29 16:29:13.436  1621  1648 W android.os.Debug: failed to get memory consumption info: -1
-12-29 16:29:13.702  5048  5065 D UiObject2: Clicking on (376, 568).
-12-29 16:29:13.702  5048  5065 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@e1219; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(246, 542 - 506, 595); packageName: it.palinaroma; className: android.widget.TextView; text: BIT · 100 minuti; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
-12-29 16:29:13.721  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qbiglietto\E']].
-12-29 16:29:13.721  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qbiglietto\E'].
-12-29 16:29:13.724  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:13.733  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:13.737  5048  5065 W UiDevice: Active window root not found.
-12-29 16:29:13.742  5048  5065 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=nullid=73, type=TYPE_APPLICATION, layer=21015, bounds=Rect(214, 510 - 949, 1215), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]
-12-29 16:29:13.755  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qbiglietto\E'].
-12-29 16:29:13.815  1766  1766 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
-12-29 16:29:13.856  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qbiglietto\E'].
-12-29 16:29:15.749  5048  5065 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-54-biglietto.png
-12-29 16:29:15.775  1400  1675 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-29 16:29:15.780  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:15.781  7503  7503 D         : HostConnection::get() New Host Connection established 0x725f1c42f780, tid 7503
-12-29 16:29:15.886  2468  2468 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-54-biglietto.png
-12-29 16:29:15.924  1820  1820 D StatusBar: disable<e i a s b h r c s q >
-12-29 16:29:15.929  1820  1820 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
-12-29 16:29:15.929  1820  1820 I chatty  : uid=10028(u0_a28) com.android.systemui identical 2 lines
-12-29 16:29:15.929  1820  1820 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
-12-29 16:29:15.963  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:29:15.969  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:15.979  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:29:15.990  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:16.009  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:16.901  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 12262454 , only wrote 12043440
-12-29 16:29:19.892  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qbiglietto\E']].
-12-29 16:29:19.892  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qbiglietto\E'].
-12-29 16:29:19.898  1820  1820 W View    : couldn't find view with id 2131361949
-12-29 16:29:19.906  5048  5065 D UiObject2: Clicking on (540, 613).
-12-29 16:29:19.920  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 12043502 , only wrote 12043440
-12-29 16:29:19.946  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 741376
-12-29 16:29:19.947  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
-12-29 16:29:19.948  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 741376
-12-29 16:29:20.011  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:20.029  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:20.726  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [TEXT='\QTogli il biglietto\E']].
-12-29 16:29:20.726  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QTogli il biglietto\E'].
-12-29 16:29:20.730  1820  1820 W View    : couldn't find view with id 2131361949
-12-29 16:29:20.740  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:21.328  5048  5065 D UiObject2: Clicking on (196, 915).
-12-29 16:29:21.329  5048  5065 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@e232d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(74, 889 - 318, 942); packageName: it.palinaroma; className: android.widget.TextView; text: Togli il biglietto; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
-12-29 16:29:21.380  1820  1820 D StatusBar: disable<e i a s b h r c s q >
-12-29 16:29:21.381  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:21.409  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:21.483  1621  1631 I zygote64: Background concurrent copying GC freed 12603(765KB) AllocSpace objects, 2(56KB) LOS objects, 41% free, 8MB/14MB, paused 6.560ms total 44.375ms
-12-29 16:29:21.502  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:29:21.506  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
-12-29 16:29:21.523  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:29:21.532  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
-12-29 16:29:21.537  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
-12-29 16:29:22.156  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qtimbra\E']].
-12-29 16:29:22.156  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
-12-29 16:29:23.838  1621  1648 E memtrack: Couldn't load memtrack module
-12-29 16:29:23.838  1621  1648 W android.os.Debug: failed to get memory consumption info: -1
-12-29 16:29:24.166  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:29:24.166  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:29:24.510  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 12482082 , only wrote 12263760
-12-29 16:29:24.970  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:29:24.994  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:29:24.994  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:29:25.006  5048  5065 D UiDevice: Swiping from (864, 447) to (360, 447) in 20 steps.
-12-29 16:29:26.739  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:29:26.808  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qaltro\E']].
-12-29 16:29:26.808  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:29:26.836  5048  5065 D UiObject2: Clicking on (925, 447).
-12-29 16:29:26.850  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 12263822 , only wrote 12263760
-12-29 16:29:26.880  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3170304
-12-29 16:29:26.882  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
-12-29 16:29:26.883  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3170304
-12-29 16:29:26.921  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:26.963  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:27.656  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qmese\E'].
-12-29 16:29:27.671  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:27.700  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qmese\E']].
-12-29 16:29:27.700  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qmese\E'].
-12-29 16:29:28.265  5048  5065 D UiObject2: Clicking on (795, 1602).
-12-29 16:29:28.321  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:28.352  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:29.089  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qschermo-mese\E']].
-12-29 16:29:29.089  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qschermo-mese\E'].
-12-29 16:29:31.098  5048  5065 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-55-mese.png
-12-29 16:29:31.117  1400  1435 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-29 16:29:31.122  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:29:31.123  7513  7513 D         : HostConnection::get() New Host Connection established 0x77109a22f780, tid 7513
-12-29 16:29:31.227  2468  2468 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-55-mese.png
-12-29 16:29:31.230  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:29:31.242  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qconta-mese\E'].
-12-29 16:29:31.250  5048  5065 D UiObject2: Scrolling down (bounds=Rect(108, 435 - 972, 2070), percent=0.300000) at 3937px/s.
-12-29 16:29:31.251  5048  5065 D UiDevice: Performing action [[Pause(point=Point(540, 2070), duration=0ms), Move(start=Point(540, 2070), end=Point(540, 1580), duration=124ms), Pause(point=Point(540, 1580), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
-12-29 16:29:31.486  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 12706965 , only wrote 12486240
-12-29 16:29:32.753  5048  5065 W UiDevice: Timed out waiting 1000ms on the condition.
-12-29 16:29:32.753  5048  5065 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:812)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:29:32.753  5048  5065 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
-12-29 16:29:32.753  5048  5065 I UiObject2: No scroll event received after scroll.
-12-29 16:29:33.053  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qconta-mese\E'].
-12-29 16:29:33.061  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qconta-mese\E']].
-12-29 16:29:33.061  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qconta-mese\E'].
-12-29 16:29:33.068  5048  5065 D UiObject2: Clicking on (540, 2160).
-12-29 16:29:33.082  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 12486406 , only wrote 12486240
-12-29 16:29:33.887  5048  5065 D UiDevice: Pressing back button.
-12-29 16:29:34.044  1621  1795 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@ff45715)
-12-29 16:29:34.047  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@ff45715)
-12-29 16:29:34.064  1621  2021 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@3fa25b8)
-12-29 16:29:34.073  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@3fa25b8)
-12-29 16:29:34.122  5048  5059 I zygote64: Background concurrent copying GC freed 201407(5MB) AllocSpace objects, 3(64KB) LOS objects, 24% free, 18MB/24MB, paused 2.714ms total 135.014ms
-12-29 16:29:34.892  5048  5065 W InteractionController: Timed out waiting 1000ms for command and events.
-12-29 16:29:34.892  5048  5065 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:29:34.892  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:29:34.903  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:29:34.903  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:29:35.414  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:29:35.426  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qaltro\E']].
-12-29 16:29:35.426  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:29:35.440  5048  5065 D UiObject2: Clicking on (1009, 447).
-12-29 16:29:35.479  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2883584
-12-29 16:29:35.480  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
-12-29 16:29:35.481  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2883584
-12-29 16:29:35.528  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:35.556  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:36.263  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qscegli-pulsanti\E']].
-12-29 16:29:36.263  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qscegli-pulsanti\E'].
-12-29 16:29:36.281  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:36.303  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qmese\E'].
-12-29 16:29:36.877  5048  5065 D UiDevice: Pressing back button.
-12-29 16:29:36.907  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:36.913  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:29:37.881  5048  5065 W InteractionController: Timed out waiting 1000ms for command and events.
-12-29 16:29:37.883  5048  5065 I TestRunner: finished: c2_metroBigliettoEMese(it.palinaroma.ProvaSchermate)
+12-29 17:03:07.990  5105  5121 I TestRunner: started: c2_metroBigliettoEMese(it.palinaroma.ProvaSchermate)
+12-29 17:03:07.995  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@7e3a7ca in: DESTROYED
+12-29 17:03:07.996  1645  5204 I OpenGLRenderer: Initialized EGL, version 1.4
+12-29 17:03:07.996  1645  5204 D OpenGLRenderer: Swap behavior 1
+12-29 17:03:07.998  1645  5204 D EGL_emulation: eglCreateContext: 0x7c29ab61ffc0: maj 3 min 0 rcv 3
+12-29 17:03:08.003  2561  2740 I MicroRecognitionRunner: Detection finished
+12-29 17:03:08.003  2561  2740 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-29 17:03:08.003  2561  2994 I MicroRecognitionRunner: Stopping hotword detection.
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-29 17:03:08.005  2561  2740 W ErrorProcessor: 	... 9 more
+12-29 17:03:08.011  2561  2740 I AudioController: internalShutdown
+12-29 17:03:08.018  2561  2561 I MicroDetector: Keeping mic open: false
+12-29 17:03:08.018  2561  2561 I MicroDetectionWorker: #onError(false)
+12-29 17:03:08.018  2561  2786 I DeviceStateChecker: DeviceStateChecker cancelled
+12-29 17:03:08.023  1645  5204 D EGL_emulation: eglMakeCurrent: 0x7c29ab61ffc0: ver 3 0 (tinfo 0x7c29bc662fe0)
+12-29 17:03:08.025  5105  5121 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-29 17:03:08.044  5105  5121 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 17:03:08.127  1645  1655 I zygote64: NativeAllocBackground concurrent copying GC freed 13630(879KB) AllocSpace objects, 1(20KB) LOS objects, 40% free, 8MB/14MB, paused 1.091ms total 135.018ms
+12-29 17:03:08.151  2561  2870 E PlaceStateUpdater: Received no places
+12-29 17:03:08.180  1763  7513 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-29 17:03:08.182  1763  1763 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-29 17:03:08.186  1763  1763 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-29 17:03:08.190  1763  7519 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.193  1763  7517 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.195  1763  7511 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.220  2561  2868 E PlaceStateUpdater: Received no places
+12-29 17:03:08.220  1763  6789 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-29 17:03:08.224  1763  7514 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.224  1763  7515 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.225  1763  7512 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.228  1763  7511 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-29 17:03:08.228  1763  7511 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-29 17:03:08.228  1763  7511 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-29 17:03:08.228  1763  7511 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:03:08.228  1763  7511 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-29 17:03:08.228  1763  7511 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-29 17:03:08.228  1763  7511 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-29 17:03:08.228  1763  7511 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.228  1763  7511 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:03:08.243  1763  7515 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.256  1763  7516 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:03:08.256  1763  7516 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:03:08.256  1763  7516 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.261  1763  7513 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-29 17:03:08.261  1763  7513 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-29 17:03:08.266  7510  7510 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 17:03:08.267  1763  1763 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-29 17:03:08.267  1763  1763 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-29 17:03:08.274  1763  7513 I Places  : Converted 0 out of 1 WiFi scans
+12-29 17:03:08.277  1763  7513 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-29 17:03:08.277  1763  7515 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.278  1763  7517 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.280  1763  7513 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-29 17:03:08.288  1763  1763 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-29 17:03:08.288  1763  1763 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-29 17:03:08.288  1763  1763 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-29 17:03:08.288  1763  1763 W Places  : BLE failure while scanning - code 5
+12-29 17:03:08.293  1763  7517 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.294  1763  7512 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.295  1763  7515 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.297  1763  7516 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:03:08.297  1763  7516 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:03:08.297  1763  7516 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.298  7510  7510 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-29 17:03:08.308  7510  7510 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-29 17:03:08.311  7510  7510 I app_process: System.exit called, status: 0
+12-29 17:03:08.311  7510  7510 I AndroidRuntime: VM exiting with result code 0.
+12-29 17:03:08.314  5105  5121 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 17:03:08.348  2561  2869 E PlaceStateUpdater: Received no places
+12-29 17:03:08.357  1763  7513 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-29 17:03:08.357  1763  7513 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.357  1763  7513 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:03:08.357  1763  7513 W LogUtils: 
+12-29 17:03:08.357  1763  7513 W LogUtils: [CONTEXT service_id=253 ]
+12-29 17:03:08.358  1763  7513 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-29 17:03:08.361  5784  5856 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-29 17:03:08.363  1763  7515 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.366  1763  7513 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
+12-29 17:03:08.366  1763  7513 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:03:08.366  1763  7513 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:03:08.366  1763  7513 W LogUtils: 
+12-29 17:03:08.366  1763  7513 W LogUtils: [CONTEXT service_id=253 ]
+12-29 17:03:08.372  1763  7511 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.378  1763  7512 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:08.417  7536  7536 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 17:03:08.438  7536  7536 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-29 17:03:08.448  7536  7536 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-29 17:03:08.449  7536  7536 I app_process: System.exit called, status: 0
+12-29 17:03:08.449  7536  7536 I AndroidRuntime: VM exiting with result code 0.
+12-29 17:03:08.453  5105  5121 D UiDevice: Turning on screen.
+12-29 17:03:08.454  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:08.905  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:08.905  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:08.927  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:08.927  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:08.947  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:08.954  5105  5121 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 17:03:08.954  5105  5121 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 17:03:08.959  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@142b7c6 in: PRE_ON_CREATE
+12-29 17:03:08.961  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@142b7c6 in: CREATED
+12-29 17:03:08.961  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@142b7c6 in: STARTED
+12-29 17:03:08.963  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@142b7c6 in: RESUMED
+12-29 17:03:08.997  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:03:09.036  2561  2857 D EGL_emulation: eglMakeCurrent: 0xd6b9aac0: ver 3 0 (tinfo 0xd6ccad80)
+12-29 17:03:09.036  5784  5856 D EGL_emulation: eglMakeCurrent: 0x7c29b9bf3920: ver 3 0 (tinfo 0x7c29b034d2e0)
+12-29 17:03:09.072  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:03:09.074  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-29 17:03:09.077  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:03:09.099  5105  5121 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 17:03:09.104  2561  2736 E ContentStoreEUAS: Failed to commit the deferred actions
+12-29 17:03:09.133  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:09.169  1645  1680 I ActivityManager: Displayed it.palinaroma/.MainActivity: +211ms
+12-29 17:03:09.192  1852  2102 D EGL_emulation: eglMakeCurrent: 0x7c29afa50680: ver 3 0 (tinfo 0x7c29afad3c20)
+12-29 17:03:09.226  1400  1424 E SurfaceFlinger: Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-29 17:03:09.233  1852  2102 D EGL_emulation: eglMakeCurrent: 0x7c29afa50680: ver 3 0 (tinfo 0x7c29afad3c20)
+12-29 17:03:09.266  1400  1400 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-29 17:03:09.300  1645  1656 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@efbc67b)
+12-29 17:03:09.312  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@efbc67b)
+12-29 17:03:09.331  1645  1656 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@5cf2c98)
+12-29 17:03:09.331  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@5cf2c98)
+12-29 17:03:09.351  2561  2797 I PBSessionCacheImpl: Deleted sessionId[86705114615] from persistence.
+12-29 17:03:09.357  2561  2561 W SearchService: Abort, client detached.
+12-29 17:03:09.817  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:03:09.817  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:03:10.404  5105  5121 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
+12-29 17:03:10.476  7559  7559 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 17:03:10.501  7559  7559 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-29 17:03:10.511  7559  7559 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-29 17:03:10.514  7559  7559 I app_process: System.exit called, status: 1
+12-29 17:03:10.514  7559  7559 I AndroidRuntime: VM exiting with result code 1.
+12-29 17:03:10.518  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qstato-metro\E']].
+12-29 17:03:10.518  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qstato-metro\E'].
+12-29 17:03:10.528  5105  5121 D UiObject2: Clicking on (190, 447).
+12-29 17:03:10.542  1384  5284 W audio_hw_generic: Not supplying enough data to HAL, expected position 11869264 , only wrote 11869200
+12-29 17:03:11.349  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qstato-MEA\E']].
+12-29 17:03:11.349  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qstato-MEA\E'].
+12-29 17:03:12.860  5105  5121 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-53-stato-metro.png
+12-29 17:03:12.879  1400  2065 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-29 17:03:12.885  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:03:12.886  7572  7572 D         : HostConnection::get() New Host Connection established 0x75b46262f780, tid 7572
+12-29 17:03:12.990  2390  2390 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-53-stato-metro.png
+12-29 17:03:12.995  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qstato-MEB\E'].
+12-29 17:03:13.005  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qstato-MEB1\E'].
+12-29 17:03:13.013  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qstato-MEC\E'].
+12-29 17:03:13.021  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qstato-MEA\E']].
+12-29 17:03:13.021  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qstato-MEA\E'].
+12-29 17:03:13.031  5105  5121 D UiObject2: Clicking on (540, 467).
+12-29 17:03:13.068  5105  5105 I OsmDroid: Using tile source: Mapnik
+12-29 17:03:13.068  5105  5105 I OsmDroid: Tile cache increased from 0 to 9
+12-29 17:03:13.104  5105  5105 I OsmDroid: Tile cache increased from 9 to 20
+12-29 17:03:13.382  5105  5116 I zygote64: Background concurrent copying GC freed 230535(8MB) AllocSpace objects, 2(112KB) LOS objects, 23% free, 19MB/25MB, paused 3.418ms total 227.203ms
+12-29 17:03:13.851  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [TEXT='\QDIREZIONE\E']].
+12-29 17:03:13.851  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QDIREZIONE\E'].
+12-29 17:03:13.857  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:03:13.866  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:03:13.867  5105  5121 D UiDevice: Pressing back button.
+12-29 17:03:13.925  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qstato-MEA\E']].
+12-29 17:03:13.926  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qstato-MEA\E'].
+12-29 17:03:14.360  2561  7595 I EventLogSendingHelper: Sending log events.
+12-29 17:03:14.376  1763  7516 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:14.379  1763  7516 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:14.384  1763  7513 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-29 17:03:14.384  1763  1763 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-29 17:03:14.385  1763  1763 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-29 17:03:14.387  1763  7513 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-29 17:03:14.395  1763  7512 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:14.401  1763  1763 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-29 17:03:14.402  1763  7511 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:03:14.428  5105  5121 D UiDevice: Pressing back button.
+12-29 17:03:14.655  5105  5116 I zygote64: Background concurrent copying GC freed 169320(5MB) AllocSpace objects, 61(1648KB) LOS objects, 23% free, 19MB/25MB, paused 1.541ms total 116.391ms
+12-29 17:03:14.670  1645  1924 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@9a76a12)
+12-29 17:03:14.670  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@9a76a12)
+12-29 17:03:14.678  1645  1656 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@a85d5e3)
+12-29 17:03:14.678  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@a85d5e3)
+12-29 17:03:15.433  5105  5121 W InteractionController: Timed out waiting 1000ms for command and events.
+12-29 17:03:15.433  5105  5121 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:03:15.433  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:03:15.444  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:03:15.444  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:03:15.954  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:15.975  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:15.975  5105  5121 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
+12-29 17:03:15.988  5105  5121 D UiDevice: Swiping from (648, 447) to (180, 447) in 20 steps.
+12-29 17:03:16.244  1384  1570 W audio_hw_generic: Not supplying enough data to HAL, expected position 12414484 , only wrote 12142800
+12-29 17:03:17.800  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:17.810  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qtimbra\E']].
+12-29 17:03:17.810  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:17.817  5105  5121 D UiObject2: Clicking on (748, 447).
+12-29 17:03:17.821  1391  1408 D hwcomposer: hw_composer sent 613 syncs in 60s
+12-29 17:03:17.830  1384  5284 W audio_hw_generic: Not supplying enough data to HAL, expected position 12142863 , only wrote 12142800
+12-29 17:03:17.862  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2588672
+12-29 17:03:17.863  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-29 17:03:17.864  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2588672
+12-29 17:03:17.911  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:17.943  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:18.636  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [TEXT='^.*\QBIT\E.*$']].
+12-29 17:03:18.636  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='^.*\QBIT\E.*$'].
+12-29 17:03:18.644  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:19.239  5105  5121 D UiObject2: Clicking on (410, 568).
+12-29 17:03:19.239  5105  5121 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@e38d9; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(280, 542 - 540, 595); packageName: it.palinaroma; className: android.widget.TextView; text: BIT · 100 minuti; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 17:03:19.259  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qbiglietto\E']].
+12-29 17:03:19.259  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qbiglietto\E'].
+12-29 17:03:19.264  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:19.290  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:19.389  1763  1763 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-29 17:03:19.389  1645  1660 E memtrack: Couldn't load memtrack module
+12-29 17:03:19.389  1645  1660 W android.os.Debug: failed to get memory consumption info: -1
+12-29 17:03:21.512  5105  5121 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-54-biglietto.png
+12-29 17:03:21.534  1400  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-29 17:03:21.540  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:03:21.541  7599  7599 D         : HostConnection::get() New Host Connection established 0x751a6da2f780, tid 7599
+12-29 17:03:21.652  2390  2390 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-54-biglietto.png
+12-29 17:03:21.694  1852  1852 D StatusBar: disable<e i a s b h r c s q >
+12-29 17:03:21.709  1852  1852 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
+12-29 17:03:21.709  1852  1852 I chatty  : uid=10028(u0_a28) com.android.systemui identical 2 lines
+12-29 17:03:21.709  1852  1852 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
+12-29 17:03:21.720  1852  2102 D EGL_emulation: eglMakeCurrent: 0x7c29afa50680: ver 3 0 (tinfo 0x7c29afad3c20)
+12-29 17:03:21.740  1852  2102 D EGL_emulation: eglMakeCurrent: 0x7c29afa50680: ver 3 0 (tinfo 0x7c29afad3c20)
+12-29 17:03:21.753  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:03:21.759  1852  2102 D EGL_emulation: eglMakeCurrent: 0x7c29afa50680: ver 3 0 (tinfo 0x7c29afad3c20)
+12-29 17:03:21.774  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:03:21.795  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:03:22.435  1384  1570 W audio_hw_generic: Not supplying enough data to HAL, expected position 12582890 , only wrote 12363840
+12-29 17:03:25.658  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qbiglietto\E']].
+12-29 17:03:25.658  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qbiglietto\E'].
+12-29 17:03:25.665  1852  1852 W View    : couldn't find view with id 2131361949
+12-29 17:03:25.672  5105  5121 D UiObject2: Clicking on (540, 613).
+12-29 17:03:25.690  1384  5284 W audio_hw_generic: Not supplying enough data to HAL, expected position 12364014 , only wrote 12363840
+12-29 17:03:25.728  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 741376
+12-29 17:03:25.729  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-29 17:03:25.730  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 741376
+12-29 17:03:25.784  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:25.819  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:26.492  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [TEXT='\QTogli il biglietto\E']].
+12-29 17:03:26.492  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QTogli il biglietto\E'].
+12-29 17:03:26.496  1852  1852 W View    : couldn't find view with id 2131361949
+12-29 17:03:26.507  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:26.556  1645  1655 I zygote64: Background concurrent copying GC freed 13510(749KB) AllocSpace objects, 1(20KB) LOS objects, 41% free, 8MB/14MB, paused 8.195ms total 27.166ms
+12-29 17:03:27.096  5105  5121 D UiObject2: Clicking on (196, 915).
+12-29 17:03:27.097  5105  5121 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@e49ed; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(74, 889 - 318, 942); packageName: it.palinaroma; className: android.widget.TextView; text: Togli il biglietto; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 17:03:27.129  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:27.133  1400  1722 E SurfaceFlinger: Failed to find layer (Pop-Up Window#0) in layer parent (no-parent).
+12-29 17:03:27.160  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:03:27.177  1852  1852 D StatusBar: disable<e i a s b h r c s q >
+12-29 17:03:27.263  1852  2102 D EGL_emulation: eglMakeCurrent: 0x7c29afa50680: ver 3 0 (tinfo 0x7c29afad3c20)
+12-29 17:03:27.276  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
+12-29 17:03:27.280  1852  2102 D EGL_emulation: eglMakeCurrent: 0x7c29afa50680: ver 3 0 (tinfo 0x7c29afad3c20)
+12-29 17:03:27.285  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
+12-29 17:03:27.289  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
+12-29 17:03:27.916  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qtimbra\E']].
+12-29 17:03:27.917  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:27.936  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.036  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.045  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.147  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.174  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.274  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.284  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.385  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.395  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.495  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.507  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.607  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.617  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.717  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.726  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.828  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.839  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.940  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:28.949  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:29.050  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:29.062  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:29.163  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:29.175  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:29.275  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:29.285  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:29.386  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:29.397  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:29.415  1645  1660 E memtrack: Couldn't load memtrack module
+12-29 17:03:29.415  1645  1660 W android.os.Debug: failed to get memory consumption info: -1
+12-29 17:03:29.498  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.008  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.008  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:30.017  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:30.017  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:30.025  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:30.025  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:30.035  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:30.035  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qtimbra\E']].
+12-29 17:03:30.035  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.044  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.144  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.156  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.256  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.266  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.326  1384  1570 W audio_hw_generic: Not supplying enough data to HAL, expected position 12806817 , only wrote 12586320
+12-29 17:03:30.366  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.377  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.420  1763  7609 I aorp    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-29 17:03:30.477  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.487  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.588  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.597  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.698  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.708  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.809  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.818  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.918  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:30.928  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.028  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.038  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.138  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.149  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.249  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.261  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.361  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.372  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.472  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.482  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.583  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.593  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.693  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.703  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.803  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.813  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.913  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:31.923  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.023  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.040  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.040  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:32.048  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:32.048  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:32.056  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:32.057  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:32.064  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:32.064  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qtimbra\E']].
+12-29 17:03:32.064  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.072  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.173  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.181  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.281  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.290  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.390  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.400  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.500  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.510  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.610  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.620  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.720  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.731  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.831  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.840  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.941  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:32.951  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.051  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.060  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.160  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.168  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.269  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.278  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.373  1645  1657 D WificondControl: Scan result ready event
+12-29 17:03:33.378  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.387  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.487  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.496  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.597  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.606  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.706  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.715  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.815  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.825  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.926  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:33.935  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.035  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.056  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.157  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.166  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.166  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:34.174  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:34.174  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:34.182  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:34.182  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:34.190  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:34.191  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qtimbra\E']].
+12-29 17:03:34.191  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.198  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.299  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.311  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.411  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.420  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.521  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.531  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.632  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.641  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.742  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.750  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.850  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.859  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.959  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:34.967  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.067  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.077  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.177  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.187  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.287  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.297  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.397  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.406  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.507  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.520  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.621  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.631  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.732  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.741  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.841  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.849  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.950  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:35.958  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.059  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.079  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.179  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.188  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.288  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.302  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.302  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:36.310  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:36.310  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:36.319  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:36.319  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:36.330  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:36.330  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qtimbra\E']].
+12-29 17:03:36.330  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.337  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.438  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.446  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.547  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.555  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.655  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.664  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.765  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.774  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.875  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.883  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.983  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:36.992  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.092  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.102  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.202  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.212  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.312  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.321  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.422  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.431  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.532  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.542  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.643  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.651  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.752  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.761  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.861  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.871  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.971  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:37.980  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:38.080  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:38.097  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:38.197  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:38.211  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:38.311  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:38.321  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:38.421  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:38.430  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qtimbra\E'].
+12-29 17:03:38.430  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:38.439  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:03:38.439  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:38.446  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:03:38.446  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:38.454  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:03:38.956  5105  5121 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-ERRORE-c2_metroBigliettoEMese.png
+12-29 17:03:38.979  1400  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-29 17:03:38.984  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:03:38.985  7611  7611 D         : HostConnection::get() New Host Connection established 0x712fd3c2f780, tid 7611
+12-29 17:03:39.087  2390  2390 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-ERRORE-c2_metroBigliettoEMese.png
+12-29 17:03:39.090  5105  5121 D UiDevice: Dumping window hierarchy to .
+12-29 17:03:39.102  5105  5121 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e155d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(-42, 421 - -10, 474); packageName: it.palinaroma; className: android.widget.TextView; text: ✕; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 17:03:39.111  5105  5121 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e4e0; boundsInParent: Rect(0, 0 - 1080, 656); boundsInScreen: Rect(0, 0 - 1080, 63); packageName: com.android.systemui; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.android.systemui:id/heads_up_scrim; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-29 17:03:39.111  5105  5121 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@f07a4; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(832, 9 - 832, 9); packageName: com.android.systemui; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.android.systemui:id/wifi_inout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-29 17:03:39.111  5105  5121 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e9706; boundsInParent: Rect(0, 0 - 48, 45); boundsInScreen: Rect(832, 9 - 880, 54); packageName: com.android.systemui; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.android.systemui:id/wifi_signal; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-29 17:03:39.111  5105  5121 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@efc61; boundsInParent: Rect(0, 0 - 0, 45); boundsInScreen: Rect(832, 9 - 832, 54); packageName: com.android.systemui; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-29 17:03:39.111  5105  5121 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e9e88; boundsInParent: Rect(0, 0 - 45, 45); boundsInScreen: Rect(880, 9 - 925, 54); packageName: com.android.systemui; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.android.systemui:id/mobile_signal; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-29 17:03:39.112  5105  5121 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@f0f26; boundsInParent: Rect(0, 0 - 0, 45); boundsInScreen: Rect(880, 9 - 880, 54); packageName: com.android.systemui; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: <hierarchy rotation="0">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:   <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:     <node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:       <node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:         <node index="0" text="" resource-id="" class="androidx.compose.ui.platform.ComposeView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:           <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="fals
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: e" selected="false" visible-to-user="true" bounds="[0,0][1080,2400]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                   <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="true" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,231][1080,2274]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="0" text="" resource-id="cerca" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,242][1038,373]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="0" text="Fermata, palina, linea o luogo" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[168,276][849,339]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="1" text="" resource-id="parla" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[876,246][1002,372]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Dillo a voce" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[907,277][970,340]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="1" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[886,256][991,361]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="1" text="" resource-id="" class="android.widget.HorizontalScrollView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="true" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,384][791,510]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="0" text="" resource-id="stato-metro" class="android.
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: view.View" package="it.palinaroma" content-desc="" checkable="true" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,384][32,510]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Stato della metro. Metro A: servizio interrotto" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,405][32,489]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="2" text="" resource-id="" class="android.widget.CheckBox" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,405][32,489]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="1" text="" resource-id="rete" class="android.view.View" package="it.palinaroma" content-desc="" checkable="true" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[53,384][440,510]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="Mappa della metro" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[95,421][398,474]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="1" text="" resource-id="" class="android.widget.CheckBox" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[53,405][440,489]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="2" text="" resource-id="mappa" class="android.view.View" package="it.palinaroma" content-desc="" checkable="true" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[461,384][791,510]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="Mappa dal vivo" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="fals
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: e" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[503,421][749,474]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="1" text="" resource-id="" class="android.widget.CheckBox" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[461,405][791,489]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="2" text="" resource-id="altro" class="android.view.View" package="it.palinaroma" content-desc="" checkable="true" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[812,384][1038,510]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="0" text="Altro" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[854,421][933,474]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="1" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[923,385][1049,511]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="2" text="" resource-id="" class="android.widget.CheckBox" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[812,405][1038,489]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="3" text="I TUOI TRAGITTI" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[53,557][345,599]" drawing-order="3" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="4" text="" resource-id="tragitto-salvato" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,631][1038,899]" drawing-order="4" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:   
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[84,663][746,867]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Qui → Colosseo. Esci tra 5 minuti. 118 alle 18:14 · a Colosseo 18:17. 118 · nessun cambio · 8 min." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[84,663][746,867]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="1" text="Qui → Colosseo" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[84,663][403,726]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="2" text="118 · nessun cambio · 8 min" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[84,731][505,773]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="3" text="118 alle 18:14 · a Colosseo 18:17" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[84,778][573,820]" drawing-order="3" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="4" text="oppure esci alle 18:11" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[84,825][408,867]" drawing-order="4" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="1" text="ESCI TRA" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[767,694][896,736]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="2" text
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: ="5" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[779,736][831,837]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="3" text=" min" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[831,795][896,837]" drawing-order="3" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="4" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[902,703][1028,829]" drawing-order="4" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Altro per Qui → Colosseo" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[933,734][996,797]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="1" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[912,713][1017,818]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="5" text="" resource-id="avvisi-roma" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,921][1038,1316]" drawing-order="5" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="0" text="Avvisi di Roma Mobilità" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[153,958][877,1021]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="1" text="2 avvisi" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[898,969][1001,1011]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="2" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1036][1001,1162]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Avviso. Servizio interrotto. Metro A. Metro A, stop Battistini-Ottaviano. Bus sostitutivi." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1047][1001,1150]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="1" text="Servizio interrotto · Metro A" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1047][495,1089]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="2" text="Metro A, stop Battistini-Ottaviano. Bus sostitutivi" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1097][921,1150]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="3" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1165][1001,1291]" drawing-order="3" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Avviso. Stazione chiusa. Metro A. Metro A, chiusa stazione Re di Roma." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1176][1001,1279]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="1" text="Stazione chiusa · Metro A" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clic
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: kable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1176][462,1218]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="2" text="Metro A, chiusa stazione Re di Roma" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1226][706,1279]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="6" text="PREFERITI" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[53,1374][703,1416]" drawing-order="6" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="7" text="aggiornato 10 s fa" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[756,1374][1027,1416]" drawing-order="7" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="8" text="" resource-id="preferita" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[42,1450][1038,1787]" drawing-order="8" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="0" text="PROVA" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1476][201,1539]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="1" text="Termini" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1539][699,1602]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="2" text="palina AD12 · 1,6 km" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false"
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:  password="false" selected="false" visible-to-user="true" bounds="[699,1560][1001,1602]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="3" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="MEA per Anagnina (MA). Tra 1 minuto, secondo l'orario. Poi tra 5 e 9 minuti." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[79,1621][1001,1758]" drawing-order="3" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="9" text="VICINO A TE" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[53,1847][605,1889]" drawing-order="9" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="10" text="posizione precisa a 12 m" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[658,1847][1027,1889]" drawing-order="10" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="11" text="" resource-id="riga-fermata" class="android.view.View" package="it.palinaroma" content-desc="Pza Venezia, a 102 metri. Palina 30945. 119 tra 14 minuti. 119 tra 28 minuti." checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,1910][1080,2138]" drawing-order="11" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="12" text="" resource-id="riga-fermata" class="android.view.View" package="it.palinaroma" content-desc="Piazza Venezia, a 107 metri. Palina 70078. 60 in arrivo. H tra 4 minuti. 70 tra 11 minuti. 170 tra 15 minuti." checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2141][1080,2274]" drawing-order="12" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                   </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                   <node index="1" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,231]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="tru
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: e" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,63][1080,231]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[43,84][366,210]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="Palina Roma" resource-id="" class="android.widget.TextView" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[43,110][366,184]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="1" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[944,85][1070,211]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Impostazioni" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[975,116][1038,179]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                         <node index="1" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[954,95][1059,200]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                   </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                   <node index="2" text="" resource-id="come-arrivo" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[624,2085][1038,2232]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="Come arrivo" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: 624,2085][1038,2232]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="1" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[729,2096][985,2222]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="0" text="" resource-id="" class="android.view.View" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[729,2132][985,2185]" drawing-order="0" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="2" text="" resource-id="" class="android.widget.Button" package="it.palinaroma" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[624,2085][1038,2232]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                   </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:           </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:         </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:   </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:   <node index="0" text="" resource-id="com.android.systemui:id/navigation_bar_frame" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:     <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:       <node index="0" text="" resource-id="com.android.systemui:id/navigation_inflater" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:         <node index="0" text="" resource-id="com.android.systemui:id/rot0" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: " bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:           <node index="0" text="" resource-id="com.android.systemui:id/deadzone" class="android.view.View" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:           <node index="1" text="" resource-id="com.android.systemui:id/nav_buttons" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             <node index="0" text="" resource-id="com.android.systemui:id/center_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               <node index="0" text="" resource-id="com.android.systemui:id/home" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[435,2274][645,2400]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 <node index="0" text="" resource-id="com.android.systemui:id/home_button" class="android.widget.ImageView" package="com.android.systemui" content-desc="Home" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="true" password="false" selected="false" visible-to-user="true" bounds="[435,2274][645,2400]" drawing-order="4" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 <node index="1" text="" resource-id="" class="android.widget.RelativeLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[435,2274][645,2400]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 <node index="2" text="" resource-id="com.android.systemui:id/white" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[511,2308][569,2366]" drawing-order="3" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:     
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             <node index="3" text="" resource-id="com.android.systemui:id/white_cutout" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[511,2308][569,2366]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             <node index="1" text="" resource-id="com.android.systemui:id/ends_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,2274][1080,2400]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               <node index="0" text="" resource-id="com.android.systemui:id/back" class="android.widget.ImageView" package="com.android.systemui" content-desc="Back" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="true" password="false" selected="false" visible-to-user="true" bounds="[131,2274][341,2400]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               <node index="1" text="" resource-id="com.android.systemui:id/recent_apps" class="android.widget.ImageView" package="com.android.systemui" content-desc="Overview" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="true" password="false" selected="false" visible-to-user="true" bounds="[739,2274][949,2400]" drawing-order="4" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               <node index="2" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[949,2274][1080,2400]" drawing-order="5" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:           </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:         </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:   </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:   <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="0" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:     <node index="1" text="" resource-id="com.android.systemui:id/status_bar_container" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0]
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: [1080,63]" drawing-order="4" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:       <node index="0" text="" resource-id="com.android.systemui:id/status_bar" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:         <node index="0" text="" resource-id="com.android.systemui:id/status_bar_contents" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:           <node index="0" text="" resource-id="com.android.systemui:id/notification_icon_area" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[16,0][774,63]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             <node index="0" text="" resource-id="com.android.systemui:id/notification_icon_area_inner" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[16,0][774,63]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               <node index="0" text="" resource-id="com.android.systemui:id/notificationIcons" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[16,0][774,63]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Android System notification: USB debugging connected" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[16,0][79,63]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:           </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:           <node index="1" text="" resource-id="com.android.systemui:id/system_icon_area" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: false" selected="false" visible-to-user="true" bounds="[774,0][1059,63]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             <node index="0" text="" resource-id="com.android.systemui:id/system_icons" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[774,0][968,63]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               <node index="0" text="" resource-id="com.android.systemui:id/statusIcons" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[774,0][825,63]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="Location requests active" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[774,0][825,63]" drawing-order="5" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               <node index="1" text="" resource-id="com.android.systemui:id/signal_cluster" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[832,9][943,54]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 <node index="0" text="" resource-id="com.android.systemui:id/wifi_combo" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="Wifi signal full." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[832,9][880,54]" drawing-order="4" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                   <node index="1" text="" resource-id="com.android.systemui:id/wifi_signal_dark" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[832,9][880,54]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 <node index="2" text="" resource-id="com.android.systemui:id/mobile_signal_group" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollab
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: le="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[880,9][925,54]" drawing-order="7" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                   <node index="0" text="" resource-id="com.android.systemui:id/mobile_combo" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="LTE Phone two bars." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[880,9][925,54]" drawing-order="1" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[880,9][925,54]" drawing-order="2" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                       <node index="0" text="" resource-id="com.android.systemui:id/mobile_signal_dark" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[880,9][925,54]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                   </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               <node index="2" text="" resource-id="com.android.systemui:id/battery" class="android.widget.LinearLayout" package="com.android.systemui" content-desc="Battery charging, 100 percent." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[943,0][968,63]" drawing-order="3" hint="">
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:                 <node index="0" text="" resource-id="" class="android.widget.ImageView" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[943,12][968,50]" drawing-order="1" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:               </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:             <node index="1" text="5:03" resource-id="com.android.systemui:id/clock" class="android.widget.TextView" package="com.android.systemui" content-desc="5:03 PM" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[968,0][1059,63]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:           </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:         </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:       </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:     </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:     <node index="2" text="" resource-id="com.android.systemui:id/scrim_behind" class="android.vie
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: w.View" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="2" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:     <node index="3" text="" resource-id="com.android.systemui:id/scrim_in_front" class="android.view.View" package="com.android.systemui" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" visible-to-user="true" bounds="[0,0][1080,63]" drawing-order="8" hint="" />
+12-29 17:03:39.112  5105  5121 I ProvaSchermate:   </node>
+12-29 17:03:39.112  5105  5121 I ProvaSchermate: </hierarchy>
+12-29 17:03:39.113  5105  5121 E TestRunner: failed: c2_metroBigliettoEMese(it.palinaroma.ProvaSchermate)
+12-29 17:03:39.113  5105  5121 E TestRunner: ----- begin exception -----
+12-29 17:03:39.113  5105  5121 E TestRunner: java.lang.AssertionError: Non compare di nuovo «Ho timbrato» dopo 10 secondi
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.Assert.fail(Assert.java:89)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 17:03:39.113  5105  5121 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+12-29 17:03:39.113  5105  5121 E TestRunner: ----- end exception -----
+12-29 17:03:39.113  5105  5121 I TestRunner: finished: c2_metroBigliettoEMese(it.palinaroma.ProvaSchermate)

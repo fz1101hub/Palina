@@ -1,7 +1,7 @@
 immagine: system-images;android-26;google_apis;x86_64 (app su pixel_7)
 esito: fallita
 > Task :app:connectedDebugAndroidTest FAILED
-BUILD FAILED in 24m 50s
+BUILD FAILED in 24m 23s
 * What went wrong:
 Execution failed for task ':app:connectedDebugAndroidTest'.
 > There were failing tests. See the report at: file:///home/runner/work/Palina/Palina/app/build/reports/androidTests/connected/debug/index.html
@@ -18,16 +18,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-    <testcase name="c6_viaggioGuidato" classname="it.palinaroma.ProvaSchermate" time="116.068">
-      <failure>java.lang.AssertionError: Non compare BySelector [RES='\Qmanda-arrivo\E'] dopo 20 secondi
+    <testcase name="c2_metroBigliettoEMese" classname="it.palinaroma.ProvaSchermate" time="31.124">
+      <failure>java.lang.AssertionError: Non compare di nuovo «Ho timbrato» dopo 10 secondi
 	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1817)
-	at it.palinaroma.ProvaSchermate.premi(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.tocca(ProvaSchermate.kt:1834)
---
-    <testcase name="e2_primoAvvioENovita" classname="it.palinaroma.ProvaSchermate" time="15.075">
-      <failure>java.lang.AssertionError: Non compare «Provala» della mappa della metro dopo 10 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1817)
-	at it.palinaroma.ProvaSchermate.premi(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.e2_primoAvvioENovita(ProvaSchermate.kt:1452)
+	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
+	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
+</failure>

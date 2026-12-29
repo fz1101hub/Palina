@@ -1,726 +1,722 @@
-12-29 16:39:52.262  5048  5065 I TestRunner: started: e8_pulsantiESettimana(it.palinaroma.ProvaSchermate)
-12-29 16:39:52.271  1621  5157 I OpenGLRenderer: Initialized EGL, version 1.4
-12-29 16:39:52.271  1621  5157 D OpenGLRenderer: Swap behavior 1
-12-29 16:39:52.273  1621  5157 D EGL_emulation: eglCreateContext: 0x767fa0c13720: maj 3 min 0 rcv 3
-12-29 16:39:52.274  1621  5157 D EGL_emulation: eglMakeCurrent: 0x767fa0c13720: ver 3 0 (tinfo 0x767f94f1dca0)
-12-29 16:39:52.295  5048  5065 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
-12-29 16:39:52.321  5048  5065 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
-12-29 16:39:52.323  1766  9575 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.336  1820  1832 I zygote64: NativeAllocBackground concurrent copying GC freed 75(63KB) AllocSpace objects, 0(0B) LOS objects, 46% free, 6MB/12MB, paused 18.420ms total 73.468ms
-12-29 16:39:52.374  1766  1766 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
-12-29 16:39:52.374  1766  1766 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
-12-29 16:39:52.379  1766  9618 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
-12-29 16:39:52.380  1766  9575 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.381  1621  1631 I zygote64: NativeAllocBackground concurrent copying GC freed 8623(709KB) AllocSpace objects, 0(0B) LOS objects, 39% free, 9MB/15MB, paused 584us total 134.971ms
-12-29 16:39:52.382  1766  8723 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.437  1766  9575 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.438  1766  9574 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.440  1766  9574 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.484  1766  9574 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-29 16:39:52.485  1766  9574 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
-12-29 16:39:52.485  1766  9574 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:39:52.486  5048  5059 I zygote64: Background concurrent copying GC freed 891119(14MB) AllocSpace objects, 0(0B) LOS objects, 13% free, 36MB/42MB, paused 3.082ms total 283.673ms
-12-29 16:39:52.509  1766  9574 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-29 16:39:52.509  1766  9574 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
-12-29 16:39:52.509  1766  9574 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:39:52.518  2641  8713 E PlaceStateUpdater: Received no places
-12-29 16:39:52.522  9617  9617 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-29 16:39:52.547  9617  9617 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-29 16:39:52.561  1766  9573 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
-12-29 16:39:52.561  2641  8449 E PlaceStateUpdater: Received no places
-12-29 16:39:52.572  9617  9617 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
-12-29 16:39:52.573  9617  9617 I app_process: System.exit called, status: 0
-12-29 16:39:52.573  9617  9617 I AndroidRuntime: VM exiting with result code 0.
-12-29 16:39:52.574  1766  9574 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.577  5048  5065 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
-12-29 16:39:52.587  1766  9618 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
-12-29 16:39:52.588  1766  9618 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
-12-29 16:39:52.588  1766  9618 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
-12-29 16:39:52.588  1766  9618 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:39:52.588  1766  9618 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:39:52.588  1766  9618 W LogUtils: 
-12-29 16:39:52.588  1766  9618 W LogUtils: [CONTEXT service_id=253 ]
-12-29 16:39:52.588  1766  9618 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
-12-29 16:39:52.591  1766  9573 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.592  1766  9574 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.597  1766  1766 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
-12-29 16:39:52.597  1766  1766 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
-12-29 16:39:52.598  1766  1766 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
-12-29 16:39:52.601  1766  9618 I Places  : Converted 0 out of 1 WiFi scans
-12-29 16:39:52.603  1766  9618 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
-12-29 16:39:52.604  1766  9575 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.604  1766  9455 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.607  1766  9618 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
-12-29 16:39:52.610  1766  1766 W Places  : BLE failure while scanning - code 5
-12-29 16:39:52.611  1766  9574 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.613  1766  9575 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.625  1766  9568 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.643  2641  8441 E PlaceStateUpdater: Received no places
-12-29 16:39:52.650  1766  9618 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
-12-29 16:39:52.650  1766  9618 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:39:52.650  1766  9618 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:39:52.650  1766  9618 W LogUtils: 
-12-29 16:39:52.650  1766  9618 W LogUtils: [CONTEXT service_id=253 ]
-12-29 16:39:52.650  1766  9618 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
-12-29 16:39:52.651  1766  9568 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.653  1766  9571 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.655  5726  5800 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
-12-29 16:39:52.670  1766  9618 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
-12-29 16:39:52.670  1766  9618 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:39:52.670  1766  9618 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:39:52.670  1766  9618 W LogUtils: 
-12-29 16:39:52.670  1766  9618 W LogUtils: [CONTEXT service_id=253 ]
-12-29 16:39:52.673  1766  9574 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:52.712  9631  9631 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-29 16:39:52.736  9631  9631 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-29 16:39:52.746  9631  9631 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
-12-29 16:39:52.748  9631  9631 I app_process: System.exit called, status: 0
-12-29 16:39:52.748  9631  9631 I AndroidRuntime: VM exiting with result code 0.
-12-29 16:39:52.751  5048  5065 D UiDevice: Turning on screen.
-12-29 16:39:52.751  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:39:53.173  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:39:53.174  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:39:53.189  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:39:53.189  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:39:53.203  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:39:53.206  5048  5065 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
-12-29 16:39:53.206  5048  5065 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
-12-29 16:39:53.212  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8186dae in: PRE_ON_CREATE
-12-29 16:39:53.213  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8186dae in: CREATED
-12-29 16:39:53.214  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8186dae in: STARTED
-12-29 16:39:53.214  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8186dae in: RESUMED
-12-29 16:39:53.250  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:39:53.283  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:39:53.298  2641  2813 D EGL_emulation: eglMakeCurrent: 0xdc985fc0: ver 3 0 (tinfo 0xdc9839d0)
-12-29 16:39:53.300  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:39:53.303  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:39:53.309  5726  5800 D EGL_emulation: eglMakeCurrent: 0x767fa383b540: ver 3 0 (tinfo 0x767fa39002a0)
-12-29 16:39:53.327  5048  5065 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
-12-29 16:39:53.365  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:39:53.370  2641  8482 E ContentStoreEUAS: Failed to commit the deferred actions
-12-29 16:39:53.396  1621  4752 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@6124d22)
-12-29 16:39:53.397  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@6124d22)
-12-29 16:39:53.399  1621  1669 I ActivityManager: Displayed it.palinaroma/.MainActivity: +185ms
-12-29 16:39:53.440  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:39:53.447  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:39:53.470  1400  1400 W SurfaceFlinger: couldn't log to binary event log: overflow.
-12-29 16:39:53.471  1400  1435 E SurfaceFlinger: Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
-12-29 16:39:53.472  1621  4010 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b045e7a)
-12-29 16:39:53.473  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b045e7a)
-12-29 16:39:53.529  1766  1777 I zygote64: Background concurrent copying GC freed 62444(2MB) AllocSpace objects, 0(0B) LOS objects, 39% free, 9MB/15MB, paused 4.177ms total 133.220ms
-12-29 16:39:53.551  2641  8482 I PBSessionCacheImpl: Deleted sessionId[86705100568] from persistence.
-12-29 16:39:53.567  2641  2641 W SearchService: Abort, client detached.
-12-29 16:39:53.606  1766  9568 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:53.611  1766  8723 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:53.618  1766  9618 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
-12-29 16:39:53.618  1766  1766 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
-12-29 16:39:53.618  1766  1766 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
-12-29 16:39:53.621  1766  9618 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
-12-29 16:39:53.630  1766  8723 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:53.634  1766  1766 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
-12-29 16:39:53.635  1766  9573 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:39:53.922  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 23322371 , only wrote 22923360
-12-29 16:39:54.070  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:39:54.070  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:39:54.574  1766  1766 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
-12-29 16:39:54.650  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:39:54.650  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:39:55.157  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:39:55.177  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:39:55.177  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:39:55.191  5048  5065 D UiDevice: Swiping from (864, 447) to (360, 447) in 20 steps.
-12-29 16:39:56.927  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:39:56.938  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qaltro\E']].
-12-29 16:39:56.938  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:39:56.948  5048  5065 D UiObject2: Clicking on (1020, 447).
-12-29 16:39:56.961  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 22923422 , only wrote 22923360
-12-29 16:39:56.996  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3170304
-12-29 16:39:56.997  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
-12-29 16:39:56.998  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3170304
-12-29 16:39:57.049  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:39:57.068  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:39:57.767  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qscegli-pulsanti\E']].
-12-29 16:39:57.767  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qscegli-pulsanti\E'].
-12-29 16:39:57.784  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:39:58.344  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:39:58.567  2641  9641 I EventLogSendingHelper: Sending log events.
-12-29 16:39:58.810  5048  5065 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-116-menu-altro.png
-12-29 16:39:58.828  1400  1675 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-29 16:39:58.832  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:39:58.833  9643  9643 D         : HostConnection::get() New Host Connection established 0x799c8222f780, tid 9643
-12-29 16:39:58.948  2468  2468 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-116-menu-altro.png
-12-29 16:39:58.953  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qscegli-pulsanti\E']].
-12-29 16:39:58.953  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qscegli-pulsanti\E'].
-12-29 16:39:58.961  5048  5065 D UiObject2: Clicking on (837, 1731).
-12-29 16:39:58.967  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:39:58.983  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsezione\E']].
-12-29 16:39:58.983  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsezione\E'].
-12-29 16:39:59.008  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:39:59.012  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:39:59.041  5048  5053 I zygote64: Compiler allocated 7MB to compile kotlin.Unit it.palinaroma.ui.OrarioSchermoKt.PannelloAspetto$lambda$2(androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
-12-29 16:39:59.083  5048  5053 I zygote64: Compiler allocated 5MB to compile kotlin.Unit it.palinaroma.ui.ImpostazioniKt.SezioneImpostazioniSchermo$lambda$7(androidx.compose.foundation.ScrollState, java.lang.String, kotlin.jvm.functions.Function1, java.lang.String, androidx.compose.runtime.MutableState, androidx.compose.runtime.snapshots.SnapshotStateMap, kotlin.jvm.functions.Function0, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
-12-29 16:39:59.561  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:39:59.575  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qhome-volo\E'].
-12-29 16:39:59.583  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qhome-volo\E']].
-12-29 16:39:59.583  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qhome-volo\E'].
-12-29 16:39:59.592  5048  5065 D UiObject2: Clicking on (927, 1966).
-12-29 16:40:00.029  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:40:00.592  2150  9650 I Vision  : Requesting optional module download of ocr.
-12-29 16:40:00.593  2150  9650 I Vision  : Checking for download completion for 1505756 -- ocr
-12-29 16:40:01.014  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:40:01.048  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qsu-volo\E'].
-12-29 16:40:01.057  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsu-volo\E']].
-12-29 16:40:01.057  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsu-volo\E'].
-12-29 16:40:01.066  5048  5065 D UiObject2: Clicking on (671, 1060).
-12-29 16:40:02.285  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:40:02.320  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qsu-volo\E'].
-12-29 16:40:02.328  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsu-volo\E']].
-12-29 16:40:02.328  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsu-volo\E'].
-12-29 16:40:02.337  5048  5065 D UiObject2: Clicking on (671, 934).
-12-29 16:40:03.610  1621  1648 E memtrack: Couldn't load memtrack module
-12-29 16:40:03.610  1621  1648 W android.os.Debug: failed to get memory consumption info: -1
-12-29 16:40:04.557  5048  5065 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-117-scegli-pulsanti.png
-12-29 16:40:04.578  1400  1435 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-29 16:40:04.582  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:40:04.583  9652  9652 D         : HostConnection::get() New Host Connection established 0x776af4c2f780, tid 9652
-12-29 16:40:04.703  2468  2468 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-117-scegli-pulsanti.png
-12-29 16:40:04.708  5048  5065 D UiDevice: Pressing back button.
-12-29 16:40:05.556  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 23746454 , only wrote 23335920
-12-29 16:40:05.714  5048  5065 W InteractionController: Timed out waiting 1000ms for command and events.
-12-29 16:40:05.714  5048  5065 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:40:05.714  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:05.725  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:05.825  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:05.834  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:05.935  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:05.943  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.044  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.052  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.152  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.162  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.262  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.271  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.372  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.381  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.482  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.491  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.591  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.606  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.707  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.715  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.816  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.824  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.925  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:06.933  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.033  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.043  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.143  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.152  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.252  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.260  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.361  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.368  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.469  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.478  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.578  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.586  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.687  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.695  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.796  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.804  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.904  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:07.913  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.014  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.026  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.127  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.137  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.238  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.247  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.347  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.355  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.455  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.463  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.563  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.571  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.671  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.683  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.783  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.790  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.891  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.898  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:08.998  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.006  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.107  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.114  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.215  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.224  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.324  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.332  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.433  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.440  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.540  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.548  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.648  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.655  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.756  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.763  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.863  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.871  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.971  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:09.979  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.080  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.088  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.189  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.197  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.298  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.306  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.407  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.416  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.516  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.524  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.599  2150  9660 I Vision  : Requesting optional module download of ocr.
-12-29 16:40:10.600  2150  9660 I Vision  : Checking for download completion for 1515764 -- ocr
-12-29 16:40:10.625  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.634  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.734  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.744  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.845  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.854  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.954  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:10.963  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.063  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.071  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.171  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.181  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.282  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.290  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.390  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.399  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.499  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.507  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.607  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.615  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.715  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.722  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.722  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:40:11.729  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:40:11.729  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:40:11.737  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:40:11.737  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:40:11.744  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:40:11.744  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.750  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:11.750  5048  5065 D UiDevice: Pressing back button.
-12-29 16:40:11.938  1621  4345 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@e1c1564)
-12-29 16:40:11.939  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@e1c1564)
-12-29 16:40:11.940  1766  1777 I zygote64: Background concurrent copying GC freed 43738(1526KB) AllocSpace objects, 0(0B) LOS objects, 40% free, 8MB/14MB, paused 5.382ms total 46.184ms
-12-29 16:40:11.960  1621  4074 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@268b793)
-12-29 16:40:11.960  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@268b793)
-12-29 16:40:12.754  5048  5065 W InteractionController: Timed out waiting 1000ms for command and events.
-12-29 16:40:12.754  5048  5065 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:40:12.754  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:12.763  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qvolo\E']].
-12-29 16:40:12.763  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qvolo\E'].
-12-29 16:40:13.272  5048  5065 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-118-home-con-volo.png
-12-29 16:40:13.290  1400  1435 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-29 16:40:13.295  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:40:13.296  9663  9663 D         : HostConnection::get() New Host Connection established 0x70ebb802f780, tid 9663
-12-29 16:40:13.398  2468  2468 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-118-home-con-volo.png
-12-29 16:40:13.401  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:40:13.401  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:13.614  1621  1648 E memtrack: Couldn't load memtrack module
-12-29 16:40:13.614  1621  1648 W android.os.Debug: failed to get memory consumption info: -1
-12-29 16:40:13.910  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:40:13.922  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:40:13.922  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:40:13.935  5048  5065 D UiDevice: Swiping from (864, 447) to (360, 447) in 20 steps.
-12-29 16:40:15.677  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:40:15.688  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qaltro\E']].
-12-29 16:40:15.688  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
-12-29 16:40:15.698  5048  5065 D UiObject2: Clicking on (925, 447).
-12-29 16:40:15.713  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 23335988 , only wrote 23335920
-12-29 16:40:15.749  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2883584
-12-29 16:40:15.751  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
-12-29 16:40:15.751  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2883584
-12-29 16:40:15.801  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:40:15.821  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:40:16.518  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana\E'].
-12-29 16:40:16.524  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:40:16.528  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsettimana\E']].
-12-29 16:40:16.528  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsettimana\E'].
-12-29 16:40:16.812  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:40:17.129  5048  5065 D UiObject2: Clicking on (795, 1098).
-12-29 16:40:17.150  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:40:17.168  5048  5118 I chatty  : uid=10077(u0_a77) RenderThread identical 1 line
-12-29 16:40:17.177  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:40:17.949  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qschermo-settimana\E']].
-12-29 16:40:17.949  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qschermo-settimana\E'].
-12-29 16:40:17.956  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-messaggio\E'].
-12-29 16:40:17.968  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='settimana-(sciopero|chiusura|avviso|festivo|blocco)'].
-12-29 16:40:17.975  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:40:17.983  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:40:17.983  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:40:17.993  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:40:17.993  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:40:17.999  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:40:18.279  5048  5053 I zygote64: Compiler allocated 6MB to compile it.palinaroma.dati.RiepilogoSettimana it.palinaroma.dati.SettimanaKt.componiSettimana(java.util.List, java.util.List, java.util.List, java.util.List, java.util.Set, it.palinaroma.dati.Orario, kotlinx.datetime.LocalDate, long)
-12-29 16:40:18.999  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-messaggio\E'].
-12-29 16:40:19.007  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='settimana-(sciopero|chiusura|avviso|festivo|blocco)'].
-12-29 16:40:20.313  5048  5065 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-119-settimana.png
-12-29 16:40:20.331  1400  1435 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-29 16:40:20.335  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:40:20.336  9672  9672 D         : HostConnection::get() New Host Connection established 0x79d094c2f780, tid 9672
-12-29 16:40:20.348  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 23778906 , only wrote 23558400
-12-29 16:40:20.434  2468  2468 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-119-settimana.png
-12-29 16:40:20.439  5048  5065 D UiDevice: Pressing back button.
-12-29 16:40:20.580  1621  4345 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@f60af01)
-12-29 16:40:20.580  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@f60af01)
-12-29 16:40:20.589  1621  4345 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@d4301a6)
-12-29 16:40:20.599  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@d4301a6)
-12-29 16:40:20.638  2150  9679 I Vision  : Requesting optional module download of ocr.
-12-29 16:40:20.645  2150  9679 I Vision  : Checking for download completion for 1525802 -- ocr
-12-29 16:40:20.648  2150  9549 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
-12-29 16:40:20.648  2150  9549 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
-12-29 16:40:20.660  2150  9549 I ChmraDebugLogger: [52] null
-12-29 16:40:20.663  2150  9549 W ChimeraConfigService: Retry attempt was throttled.
-12-29 16:40:20.701  1766  1777 I zygote64: Background concurrent copying GC freed 42054(1432KB) AllocSpace objects, 0(0B) LOS objects, 40% free, 8MB/14MB, paused 867us total 137.745ms
-12-29 16:40:21.446  5048  5065 W InteractionController: Timed out waiting 1000ms for command and events.
-12-29 16:40:21.446  5048  5065 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:40:21.446  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:21.455  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [DESC='\QImpostazioni\E']].
-12-29 16:40:21.455  5048  5065 D UiDevice: Retrieving node with selector: BySelector [DESC='\QImpostazioni\E'].
-12-29 16:40:21.468  5048  5065 D UiObject2: Clicking on (1006, 147).
-12-29 16:40:21.468  5048  5065 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1c2c0b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
-12-29 16:40:21.480  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 23558459 , only wrote 23558400
-12-29 16:40:22.288  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsezione-notifiche\E']].
-12-29 16:40:22.288  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsezione-notifiche\E'].
-12-29 16:40:22.298  5048  5065 D UiObject2: Clicking on (540, 562).
-12-29 16:40:23.122  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsezione\E']].
-12-29 16:40:23.122  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsezione\E'].
-12-29 16:40:23.539  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:40:23.552  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-attiva\E'].
-12-29 16:40:23.560  5048  5065 D UiObject2: Scrolling down (bounds=Rect(108, 435 - 972, 2070), percent=0.300000) at 3937px/s.
-12-29 16:40:23.560  5048  5065 D UiDevice: Performing action [[Pause(point=Point(540, 2070), duration=0ms), Move(start=Point(540, 2070), end=Point(540, 1580), duration=124ms), Pause(point=Point(540, 1580), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
-12-29 16:40:23.590  2641  8954 W GmsLocationProvider: Error removing location updates: 16
-12-29 16:40:23.591  2641  8441 W GmsLocationProvider: Error removing location updates: 16
-12-29 16:40:23.591  2641  2776 W GmsLocationProvider: Error removing location updates: 16
-12-29 16:40:25.065  5048  5065 W UiDevice: Timed out waiting 1000ms on the condition.
-12-29 16:40:25.065  5048  5065 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.e8_pulsantiESettimana(ProvaSchermate.kt:1642)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:40:25.065  5048  5065 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
-12-29 16:40:25.065  5048  5065 I UiObject2: No scroll event received after scroll.
-12-29 16:40:25.366  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-attiva\E'].
-12-29 16:40:25.381  5048  5065 D UiObject2: Scrolling down (bounds=Rect(108, 435 - 972, 2070), percent=0.300000) at 3937px/s.
-12-29 16:40:25.381  5048  5065 D UiDevice: Performing action [[Pause(point=Point(540, 2070), duration=0ms), Move(start=Point(540, 2070), end=Point(540, 1580), duration=124ms), Pause(point=Point(540, 1580), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
-12-29 16:40:25.531  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 23945192 , only wrote 23752800
-12-29 16:40:26.860  5048  5065 W UiDevice: Timed out waiting 1000ms on the condition.
-12-29 16:40:26.860  5048  5065 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.e8_pulsantiESettimana(ProvaSchermate.kt:1642)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:40:26.860  5048  5065 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
-12-29 16:40:26.860  5048  5065 I UiObject2: No scroll event received after scroll.
-12-29 16:40:27.160  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-attiva\E'].
-12-29 16:40:27.171  5048  5065 D UiObject2: Scrolling down (bounds=Rect(108, 435 - 972, 2070), percent=0.300000) at 3937px/s.
-12-29 16:40:27.171  5048  5065 D UiDevice: Performing action [[Pause(point=Point(540, 2070), duration=0ms), Move(start=Point(540, 2070), end=Point(540, 1580), duration=124ms), Pause(point=Point(540, 1580), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
-12-29 16:40:28.599  1621  1648 E memtrack: Couldn't load memtrack module
-12-29 16:40:28.599  1621  1648 W android.os.Debug: failed to get memory consumption info: -1
-12-29 16:40:28.630  5048  5065 W UiDevice: Timed out waiting 1000ms on the condition.
-12-29 16:40:28.630  5048  5065 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.e8_pulsantiESettimana(ProvaSchermate.kt:1642)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:40:28.630  5048  5065 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
-12-29 16:40:28.630  5048  5065 I UiObject2: No scroll event received after scroll.
-12-29 16:40:28.931  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-attiva\E'].
-12-29 16:40:28.941  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsettimana-attiva\E']].
-12-29 16:40:28.942  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsettimana-attiva\E'].
-12-29 16:40:28.949  5048  5065 D UiObject2: Clicking on (540, 1899).
-12-29 16:40:28.966  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 23753000 , only wrote 23752800
-12-29 16:40:29.768  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:40:29.785  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qprova-settimana\E'].
-12-29 16:40:30.643  2150  9682 I Vision  : Requesting optional module download of ocr.
-12-29 16:40:30.644  2150  9682 I Vision  : Exceeded maximum feature download tries for ocr
-12-29 16:40:30.644  2150  9682 W Vision  : Request of optional module download of ocr failed.
-12-29 16:40:30.644  2150  9682 I Vision  : Checking for download completion for 1535807 -- ocr
-12-29 16:40:30.794  5048  5065 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-120-settimana-scelte.png
-12-29 16:40:30.812  1400  2044 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-29 16:40:30.816  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:40:30.817  9685  9685 D         : HostConnection::get() New Host Connection established 0x71300a42f780, tid 9685
-12-29 16:40:30.929  2468  2468 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-120-settimana-scelte.png
-12-29 16:40:30.933  5048  5065 D UiDevice: Pressing back button.
-12-29 16:40:31.937  5048  5065 W InteractionController: Timed out waiting 1000ms for command and events.
-12-29 16:40:31.937  5048  5065 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:40:31.937  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:31.949  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.049  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.058  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.158  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.167  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.266  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 24067550 , only wrote 23911200
-12-29 16:40:32.268  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.275  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.375  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.385  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.485  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.494  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.594  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.603  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.703  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.712  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.812  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.821  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.921  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:32.930  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.031  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.039  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.139  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.148  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.248  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.257  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.357  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.366  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.466  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.475  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.575  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.585  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.685  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.693  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.794  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.802  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.902  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:33.910  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.011  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.023  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.124  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.138  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.239  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.247  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.348  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.357  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.457  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.466  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.567  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.575  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.676  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.685  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.785  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.794  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.895  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:34.903  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.004  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.012  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.112  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.121  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.221  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.230  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.330  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.339  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.439  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.448  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.548  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.557  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.657  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.667  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.767  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.775  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.875  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.884  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.984  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:35.992  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.092  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.101  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.201  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.208  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.309  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.315  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.416  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.423  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.523  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.529  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.630  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.637  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.738  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.747  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.847  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.855  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.955  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:36.961  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.061  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.068  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.168  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.176  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.277  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.284  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.385  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.400  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.500  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.508  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.609  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.618  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.718  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.726  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.827  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.836  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.936  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.945  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.945  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:40:37.953  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:40:37.953  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:40:37.960  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:40:37.960  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:40:37.967  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:40:37.967  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.976  5048  5065 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:37.976  5048  5065 D UiDevice: Pressing back button.
-12-29 16:40:38.210  1621  3470 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@7e1358a)
-12-29 16:40:38.210  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@7e1358a)
-12-29 16:40:38.220  1621  1989 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@f25a71)
-12-29 16:40:38.220  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@f25a71)
-12-29 16:40:38.980  5048  5065 W InteractionController: Timed out waiting 1000ms for command and events.
-12-29 16:40:38.980  5048  5065 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:40:38.980  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:40:38.991  5048  5065 I TestRunner: finished: e8_pulsantiESettimana(it.palinaroma.ProvaSchermate)
+12-29 17:12:39.760  5105  5121 I TestRunner: started: e8_pulsantiESettimana(it.palinaroma.ProvaSchermate)
+12-29 17:12:39.765  2561  2723 I MicroRecognitionRunner: Detection finished
+12-29 17:12:39.765  2561  2723 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-29 17:12:39.765  2561  2994 I MicroRecognitionRunner: Stopping hotword detection.
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-29 17:12:39.765  2561  2723 W ErrorProcessor: 	... 9 more
+12-29 17:12:39.765  2561  2723 I AudioController: internalShutdown
+12-29 17:12:39.771  1645  5204 I OpenGLRenderer: Initialized EGL, version 1.4
+12-29 17:12:39.771  1645  5204 D OpenGLRenderer: Swap behavior 1
+12-29 17:12:39.772  1645  5204 D EGL_emulation: eglCreateContext: 0x7c29ab61ffc0: maj 3 min 0 rcv 3
+12-29 17:12:39.774  1645  5204 D EGL_emulation: eglMakeCurrent: 0x7c29ab61ffc0: ver 3 0 (tinfo 0x7c29bc662fe0)
+12-29 17:12:39.779  2561  2561 I MicroDetector: Keeping mic open: false
+12-29 17:12:39.780  2561  2561 I MicroDetectionWorker: #onError(false)
+12-29 17:12:39.780  2561  8812 I DeviceStateChecker: DeviceStateChecker cancelled
+12-29 17:12:39.790  5105  5121 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-29 17:12:39.794  2561  8810 E PlaceStateUpdater: Received no places
+12-29 17:12:39.798  1763  9699 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.824  1763  1763 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-29 17:12:39.826  1763  1763 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-29 17:12:39.834  1763  9716 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.837  1763  9743 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-29 17:12:39.840  1763  9714 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.854  5105  5121 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 17:12:39.910  1763  9715 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.917  1763  9716 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.921  2561  2723 E PlaceStateUpdater: Received no places
+12-29 17:12:39.926  1763  9714 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.933  1763  8818 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-29 17:12:39.941  1763  9713 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:12:39.941  1763  9713 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:12:39.941  1763  9713 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:12:39.951  1763  9714 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.969  1763  9743 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-29 17:12:39.970  1763  9743 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-29 17:12:39.971  9745  9745 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 17:12:39.976  1763  1763 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-29 17:12:39.976  1763  1763 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-29 17:12:39.976  1763  1763 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-29 17:12:39.976  1763  1763 W Places  : BLE failure while scanning - code 5
+12-29 17:12:39.982  1763  9743 I Places  : Converted 1 out of 1 WiFi scans
+12-29 17:12:39.984  1763  9743 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-29 17:12:39.984  1763  9618 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.986  1763  9743 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-29 17:12:39.991  1763  9696 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.993  1763  9715 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.993  1763  9713 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:12:39.994  1763  9713 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:12:39.994  1763  9713 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:12:39.997  1763  9618 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:39.999  9745  9745 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-29 17:12:40.008  1763  9716 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:40.012  9745  9745 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-29 17:12:40.020  2561  2723 E PlaceStateUpdater: Received no places
+12-29 17:12:40.021  9745  9745 I app_process: System.exit called, status: 0
+12-29 17:12:40.021  9745  9745 I AndroidRuntime: VM exiting with result code 0.
+12-29 17:12:40.024  5105  5121 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 17:12:40.045  1763  9743 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
+12-29 17:12:40.045  1763  9743 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:12:40.045  1763  9743 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:12:40.045  1763  9743 W LogUtils: 
+12-29 17:12:40.045  1763  9743 W LogUtils: [CONTEXT service_id=253 ]
+12-29 17:12:40.046  1763  9713 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:40.046  1763  9743 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-29 17:12:40.046  1763  9743 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:12:40.046  1763  9743 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:12:40.046  1763  9743 W LogUtils: 
+12-29 17:12:40.046  1763  9743 W LogUtils: [CONTEXT service_id=253 ]
+12-29 17:12:40.047  1763  9743 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-29 17:12:40.047  1763  9714 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:40.048  1763  9713 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:40.097  9758  9758 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 17:12:40.118  9758  9758 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-29 17:12:40.126  9758  9758 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-29 17:12:40.128  9758  9758 I app_process: System.exit called, status: 0
+12-29 17:12:40.128  9758  9758 I AndroidRuntime: VM exiting with result code 0.
+12-29 17:12:40.133  5105  5121 D UiDevice: Turning on screen.
+12-29 17:12:40.133  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:12:40.134  5784  5856 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-29 17:12:40.655  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:12:40.655  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:12:40.671  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:12:40.671  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:12:40.685  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:12:40.690  5105  5121 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 17:12:40.690  5105  5121 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 17:12:40.697  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@5715282 in: PRE_ON_CREATE
+12-29 17:12:40.701  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@5715282 in: CREATED
+12-29 17:12:40.702  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@5715282 in: STARTED
+12-29 17:12:40.703  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@5715282 in: RESUMED
+12-29 17:12:40.711  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:12:40.761  2561  2857 D EGL_emulation: eglMakeCurrent: 0xd6b9aac0: ver 3 0 (tinfo 0xd6ccad80)
+12-29 17:12:40.763  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:12:40.787  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-29 17:12:40.789  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:12:40.787  5784  5856 D EGL_emulation: eglMakeCurrent: 0x7c29b9bf3920: ver 3 0 (tinfo 0x7c29b034d2e0)
+12-29 17:12:40.787  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s expire 1 line
+12-29 17:12:40.789  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:12:40.813  2561  9500 E ContentStoreEUAS: Failed to commit the deferred actions
+12-29 17:12:40.818  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:12:40.855  1645  1680 I ActivityManager: Displayed it.palinaroma/.MainActivity: +161ms
+12-29 17:12:40.897  1645  3903 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b987a6)
+12-29 17:12:40.897  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b987a6)
+12-29 17:12:40.930  5105  5121 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 17:12:40.941  1852  2102 D EGL_emulation: eglMakeCurrent: 0x7c29afa50680: ver 3 0 (tinfo 0x7c29afad3c20)
+12-29 17:12:40.949  1645  2737 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@6b785e7)
+12-29 17:12:40.949  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@6b785e7)
+12-29 17:12:41.016  1400  1400 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-29 17:12:41.076  2561  9500 I PBSessionCacheImpl: Deleted sessionId[86705120242] from persistence.
+12-29 17:12:41.081  2561  2561 W SearchService: Abort, client detached.
+12-29 17:12:41.097  1763  8818 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:41.105  1763  9743 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-29 17:12:41.105  1763  1763 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-29 17:12:41.106  1763  1763 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-29 17:12:41.108  1763  9743 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-29 17:12:41.115  1763  9699 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:41.124  1763  1763 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-29 17:12:41.125  1763  9699 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:41.126  1763  9698 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:12:41.318  1384  1562 W audio_hw_generic: Not supplying enough data to HAL, expected position 24318092 , only wrote 23920560
+12-29 17:12:41.557  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:12:41.557  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:41.926  1763  1763 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-29 17:12:42.145  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:12:42.145  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:42.653  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
+12-29 17:12:42.665  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qaltro\E']].
+12-29 17:12:42.665  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
+12-29 17:12:42.675  5105  5121 D UiObject2: Clicking on (925, 447).
+12-29 17:12:42.689  1384  5284 W audio_hw_generic: Not supplying enough data to HAL, expected position 23920621 , only wrote 23920560
+12-29 17:12:42.720  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3170304
+12-29 17:12:42.721  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-29 17:12:42.722  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3170304
+12-29 17:12:42.770  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:12:42.808  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:12:43.495  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qscegli-pulsanti\E']].
+12-29 17:12:43.496  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qscegli-pulsanti\E'].
+12-29 17:12:43.506  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:12:44.510  5105  5121 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-116-menu-altro.png
+12-29 17:12:44.531  1400  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-29 17:12:44.537  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:12:44.538  9769  9769 D         : HostConnection::get() New Host Connection established 0x75f15f42f780, tid 9769
+12-29 17:12:44.669  2390  2390 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-116-menu-altro.png
+12-29 17:12:44.674  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qscegli-pulsanti\E']].
+12-29 17:12:44.674  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qscegli-pulsanti\E'].
+12-29 17:12:44.682  5105  5121 D UiObject2: Clicking on (795, 1731).
+12-29 17:12:44.703  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsezione\E']].
+12-29 17:12:44.703  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsezione\E'].
+12-29 17:12:44.742  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:12:44.748  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:12:44.765  5105  5110 I zygote64: Compiler allocated 7MB to compile kotlin.Unit it.palinaroma.ui.OrarioSchermoKt.PannelloAspetto$lambda$2(androidx.compose.runtime.State, androidx.compose.runtime.State, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-29 17:12:45.331  5105  5121 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
+12-29 17:12:45.342  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qhome-volo\E'].
+12-29 17:12:45.349  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qhome-volo\E']].
+12-29 17:12:45.349  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qhome-volo\E'].
+12-29 17:12:45.360  5105  5121 D UiObject2: Clicking on (927, 1966).
+12-29 17:12:46.082  2561  9776 I EventLogSendingHelper: Sending log events.
+12-29 17:12:46.778  5105  5121 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
+12-29 17:12:46.805  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qsu-volo\E'].
+12-29 17:12:46.812  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsu-volo\E']].
+12-29 17:12:46.812  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsu-volo\E'].
+12-29 17:12:46.820  5105  5121 D UiObject2: Clicking on (671, 1060).
+12-29 17:12:48.038  5105  5121 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
+12-29 17:12:48.076  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qsu-volo\E'].
+12-29 17:12:48.084  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsu-volo\E']].
+12-29 17:12:48.084  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsu-volo\E'].
+12-29 17:12:48.093  5105  5121 D UiObject2: Clicking on (671, 934).
+12-29 17:12:48.380  2152  9777 I Vision  : Requesting optional module download of ocr.
+12-29 17:12:48.380  2152  9777 I Vision  : Checking for download completion for 1468417 -- ocr
+12-29 17:12:48.418  2152  9601 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-29 17:12:48.418  2152  9601 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-29 17:12:48.420  2152  9601 I ChmraDebugLogger: [52] null
+12-29 17:12:48.421  2152  9601 W ChimeraConfigService: Retry attempt was throttled.
+12-29 17:12:50.312  5105  5121 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-117-scegli-pulsanti.png
+12-29 17:12:50.330  1400  1424 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-29 17:12:50.335  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:12:50.336  9779  9779 D         : HostConnection::get() New Host Connection established 0x7c8b6822f780, tid 9779
+12-29 17:12:50.522  2390  2390 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-117-scegli-pulsanti.png
+12-29 17:12:50.530  5105  5121 D UiDevice: Pressing back button.
+12-29 17:12:51.314  1384  1562 W audio_hw_generic: Not supplying enough data to HAL, expected position 24746502 , only wrote 24334560
+12-29 17:12:51.534  5105  5121 W InteractionController: Timed out waiting 1000ms for command and events.
+12-29 17:12:51.534  5105  5121 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:12:51.534  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:51.546  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:51.645  1645  1660 E memtrack: Couldn't load memtrack module
+12-29 17:12:51.645  1645  1660 W android.os.Debug: failed to get memory consumption info: -1
+12-29 17:12:51.646  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:51.653  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:51.754  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:51.761  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:51.861  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:51.869  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:51.970  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:51.983  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.083  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.092  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.192  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.201  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.301  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.309  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.410  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.423  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.523  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.533  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.633  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.644  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.744  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.751  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.852  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.860  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.960  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:52.967  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.067  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.075  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.175  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.183  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.284  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.292  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.392  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.400  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.501  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.509  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.610  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.619  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.720  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.728  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.828  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.836  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.937  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:53.945  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.045  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.053  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.153  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.162  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.262  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.271  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.372  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.381  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.481  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.493  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.593  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.602  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.702  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.711  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.811  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.820  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.920  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:54.928  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.029  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.037  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.137  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.145  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.245  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.253  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.354  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.361  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.462  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.469  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.569  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.580  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.681  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.688  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.789  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.800  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.900  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:55.909  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.009  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.017  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.117  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.125  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.225  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.232  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.333  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.341  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.441  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.448  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.549  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.559  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.660  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.667  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.768  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.776  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.876  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.884  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.984  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:56.995  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.096  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.105  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.205  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.212  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.312  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.320  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.420  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.427  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.527  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.535  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.535  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:12:57.543  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:12:57.543  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:12:57.551  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:12:57.551  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:12:57.559  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:12:57.559  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.567  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:57.568  5105  5121 D UiDevice: Pressing back button.
+12-29 17:12:57.760  1645  4355 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@55704a9)
+12-29 17:12:57.760  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@55704a9)
+12-29 17:12:57.776  1645  2739 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b7b8f5c)
+12-29 17:12:57.776  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b7b8f5c)
+12-29 17:12:58.387  2152  9789 I Vision  : Requesting optional module download of ocr.
+12-29 17:12:58.387  2152  9789 I Vision  : Exceeded maximum feature download tries for ocr
+12-29 17:12:58.387  2152  9789 W Vision  : Request of optional module download of ocr failed.
+12-29 17:12:58.387  2152  9789 I Vision  : Checking for download completion for 1478424 -- ocr
+12-29 17:12:58.572  5105  5121 W InteractionController: Timed out waiting 1000ms for command and events.
+12-29 17:12:58.572  5105  5121 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:12:58.572  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:58.606  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qvolo\E']].
+12-29 17:12:58.606  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qvolo\E'].
+12-29 17:12:59.128  5105  5121 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-118-home-con-volo.png
+12-29 17:12:59.148  1400  1424 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-29 17:12:59.154  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:12:59.155  9791  9791 D         : HostConnection::get() New Host Connection established 0x73246f02f780, tid 9791
+12-29 17:12:59.262  2390  2390 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-118-home-con-volo.png
+12-29 17:12:59.265  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:12:59.265  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:12:59.774  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
+12-29 17:12:59.783  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qaltro\E']].
+12-29 17:12:59.783  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
+12-29 17:12:59.791  5105  5121 D UiObject2: Clicking on (925, 447).
+12-29 17:12:59.803  1384  5284 W audio_hw_generic: Not supplying enough data to HAL, expected position 24334622 , only wrote 24334560
+12-29 17:12:59.833  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2883584
+12-29 17:12:59.835  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-29 17:12:59.836  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 2883584
+12-29 17:12:59.876  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:12:59.920  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:13:00.609  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana\E'].
+12-29 17:13:00.623  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:13:00.627  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsettimana\E']].
+12-29 17:13:00.627  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsettimana\E'].
+12-29 17:13:01.140  1645  1660 E memtrack: Couldn't load memtrack module
+12-29 17:13:01.140  1645  1660 W android.os.Debug: failed to get memory consumption info: -1
+12-29 17:13:01.223  5105  5121 D UiObject2: Clicking on (795, 1098).
+12-29 17:13:01.272  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:13:01.299  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:13:02.045  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qschermo-settimana\E']].
+12-29 17:13:02.045  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qschermo-settimana\E'].
+12-29 17:13:02.051  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-messaggio\E'].
+12-29 17:13:02.059  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='settimana-(sciopero|chiusura|avviso|festivo|blocco)'].
+12-29 17:13:02.065  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:13:02.070  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:13:02.070  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:13:02.075  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:13:02.075  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:13:02.083  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:13:02.422  5105  5110 I zygote64: Compiler allocated 6MB to compile it.palinaroma.dati.RiepilogoSettimana it.palinaroma.dati.SettimanaKt.componiSettimana(java.util.List, java.util.List, java.util.List, java.util.List, java.util.Set, it.palinaroma.dati.Orario, kotlinx.datetime.LocalDate, long)
+12-29 17:13:03.083  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-messaggio\E'].
+12-29 17:13:03.094  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='settimana-(sciopero|chiusura|avviso|festivo|blocco)'].
+12-29 17:13:04.399  5105  5121 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-119-settimana.png
+12-29 17:13:04.417  1400  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-29 17:13:04.421  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:13:04.422  9799  9799 D         : HostConnection::get() New Host Connection established 0x76cbbf62f780, tid 9799
+12-29 17:13:04.438  1384  1562 W audio_hw_generic: Not supplying enough data to HAL, expected position 24777525 , only wrote 24557040
+12-29 17:13:04.519  2390  2390 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-119-settimana.png
+12-29 17:13:04.522  5105  5121 D UiDevice: Pressing back button.
+12-29 17:13:04.778  1645  2739 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b91a4bf)
+12-29 17:13:04.778  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b91a4bf)
+12-29 17:13:04.802  1645  2636 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@7ef878c)
+12-29 17:13:04.803  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@7ef878c)
+12-29 17:13:04.843  5105  5116 I zygote64: Background concurrent copying GC freed 156573(6MB) AllocSpace objects, 3(128KB) LOS objects, 21% free, 22MB/28MB, paused 940us total 143.459ms
+12-29 17:13:05.527  5105  5121 W InteractionController: Timed out waiting 1000ms for command and events.
+12-29 17:13:05.527  5105  5121 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:13:05.527  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:05.537  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [DESC='\QImpostazioni\E']].
+12-29 17:13:05.537  5105  5121 D UiDevice: Retrieving node with selector: BySelector [DESC='\QImpostazioni\E'].
+12-29 17:13:05.549  5105  5121 D UiObject2: Clicking on (1006, 147).
+12-29 17:13:05.549  5105  5121 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1cb8de; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: Impostazioni; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-29 17:13:05.566  1384  5284 W audio_hw_generic: Not supplying enough data to HAL, expected position 24557207 , only wrote 24557040
+12-29 17:13:06.368  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsezione-notifiche\E']].
+12-29 17:13:06.368  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsezione-notifiche\E'].
+12-29 17:13:06.378  5105  5121 D UiObject2: Clicking on (540, 562).
+12-29 17:13:07.064  1398  1398 I boot-pipe: done populating /dev/random
+12-29 17:13:07.199  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsezione\E']].
+12-29 17:13:07.199  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsezione\E'].
+12-29 17:13:07.613  5105  5121 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
+12-29 17:13:07.628  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-attiva\E'].
+12-29 17:13:07.637  5105  5121 D UiObject2: Scrolling down (bounds=Rect(108, 435 - 972, 2070), percent=0.300000) at 3937px/s.
+12-29 17:13:07.637  5105  5121 D UiDevice: Performing action [[Pause(point=Point(540, 2070), duration=0ms), Move(start=Point(540, 2070), end=Point(540, 1580), duration=124ms), Pause(point=Point(540, 1580), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
+12-29 17:13:08.393  2152  9808 I Vision  : Requesting optional module download of ocr.
+12-29 17:13:08.395  2152  9808 I Vision  : Checking for download completion for 1488432 -- ocr
+12-29 17:13:08.396  2152  9808 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-29 17:13:09.096  5105  5121 W UiDevice: Timed out waiting 1000ms on the condition.
+12-29 17:13:09.096  5105  5121 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1882)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.e8_pulsantiESettimana(ProvaSchermate.kt:1645)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 17:13:09.096  5105  5121 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+12-29 17:13:09.096  5105  5121 I UiObject2: No scroll event received after scroll.
+12-29 17:13:09.396  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-attiva\E'].
+12-29 17:13:09.406  5105  5121 D UiObject2: Scrolling down (bounds=Rect(108, 435 - 972, 2070), percent=0.300000) at 3937px/s.
+12-29 17:13:09.407  5105  5121 D UiDevice: Performing action [[Pause(point=Point(540, 2070), duration=0ms), Move(start=Point(540, 2070), end=Point(540, 1580), duration=124ms), Pause(point=Point(540, 1580), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
+12-29 17:13:09.588  1384  1562 W audio_hw_generic: Not supplying enough data to HAL, expected position 24941423 , only wrote 24750000
+12-29 17:13:10.903  5105  5121 W UiDevice: Timed out waiting 1000ms on the condition.
+12-29 17:13:10.903  5105  5121 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1882)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.e8_pulsantiESettimana(ProvaSchermate.kt:1645)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 17:13:10.903  5105  5121 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+12-29 17:13:10.903  5105  5121 I UiObject2: No scroll event received after scroll.
+12-29 17:13:11.092  2561  8813 W GmsLocationProvider: Error removing location updates: 16
+12-29 17:13:11.092  2561  2868 W GmsLocationProvider: Error removing location updates: 16
+12-29 17:13:11.092  2561  2723 W GmsLocationProvider: Error removing location updates: 16
+12-29 17:13:11.203  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-attiva\E'].
+12-29 17:13:11.219  5105  5121 D UiObject2: Scrolling down (bounds=Rect(108, 435 - 972, 2070), percent=0.300000) at 3937px/s.
+12-29 17:13:11.220  5105  5121 D UiDevice: Performing action [[Pause(point=Point(540, 2070), duration=0ms), Move(start=Point(540, 2070), end=Point(540, 1580), duration=124ms), Pause(point=Point(540, 1580), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
+12-29 17:13:12.690  5105  5121 W UiDevice: Timed out waiting 1000ms on the condition.
+12-29 17:13:12.690  5105  5121 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1882)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.e8_pulsantiESettimana(ProvaSchermate.kt:1645)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 17:13:12.690  5105  5121 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+12-29 17:13:12.690  5105  5121 I UiObject2: No scroll event received after scroll.
+12-29 17:13:12.990  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qsettimana-attiva\E'].
+12-29 17:13:13.005  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qsettimana-attiva\E']].
+12-29 17:13:13.005  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qsettimana-attiva\E'].
+12-29 17:13:13.016  5105  5121 D UiObject2: Clicking on (540, 1899).
+12-29 17:13:13.031  1384  5284 W audio_hw_generic: Not supplying enough data to HAL, expected position 24750167 , only wrote 24750000
+12-29 17:13:13.834  5105  5121 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
+12-29 17:13:13.853  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qprova-settimana\E'].
+12-29 17:13:14.861  5105  5121 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-120-settimana-scelte.png
+12-29 17:13:14.879  1400  2062 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-29 17:13:14.883  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:13:14.884  9811  9811 D         : HostConnection::get() New Host Connection established 0x707f8e42f780, tid 9811
+12-29 17:13:14.993  2390  2390 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-120-settimana-scelte.png
+12-29 17:13:14.998  5105  5121 D UiDevice: Pressing back button.
+12-29 17:13:16.002  5105  5121 W InteractionController: Timed out waiting 1000ms for command and events.
+12-29 17:13:16.002  5105  5121 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:13:16.002  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.013  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.099  1645  1660 E memtrack: Couldn't load memtrack module
+12-29 17:13:16.099  1645  1660 W android.os.Debug: failed to get memory consumption info: -1
+12-29 17:13:16.113  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.122  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.222  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.230  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.257  1384  1562 W audio_hw_generic: Not supplying enough data to HAL, expected position 25057600 , only wrote 24904800
+12-29 17:13:16.330  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.337  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.438  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.445  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.545  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.552  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.652  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.660  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.760  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.770  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.870  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.879  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.979  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:16.988  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.088  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.097  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.197  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.205  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.306  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.315  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.415  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.424  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.524  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.533  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.633  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.642  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.742  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.751  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.851  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.863  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.963  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:17.971  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.071  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.083  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.183  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.191  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.291  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.299  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.400  2152  9818 I Vision  : Requesting optional module download of ocr.
+12-29 17:13:18.400  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.403  2152  9818 I Vision  : Checking for download completion for 1498437 -- ocr
+12-29 17:13:18.409  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.510  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.517  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.618  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.625  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.726  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.733  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.833  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.840  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.940  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:18.950  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.050  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.057  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.158  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.164  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.264  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.271  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.371  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.378  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.478  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.485  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.585  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.592  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.692  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.699  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.799  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.807  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.907  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:19.915  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.015  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.023  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.123  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.136  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.237  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.243  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.344  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.357  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.457  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.464  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.565  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.571  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.672  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.679  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.779  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.787  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.888  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.896  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:20.996  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.003  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.103  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.111  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.212  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.220  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.321  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.328  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.428  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.435  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.536  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.557  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.658  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.666  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.766  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.774  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.874  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.882  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.982  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:21.989  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:22.089  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:22.097  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:22.097  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:13:22.103  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:13:22.104  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:13:22.110  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:13:22.110  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:13:22.117  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:13:22.117  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:22.124  5105  5121 D UiDevice: Node not found with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:22.124  5105  5121 D UiDevice: Pressing back button.
+12-29 17:13:22.279  1645  4074 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@97e1d53)
+12-29 17:13:22.284  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@97e1d53)
+12-29 17:13:22.286  5105  5116 I zygote64: Background concurrent copying GC freed 243851(5MB) AllocSpace objects, 0(0B) LOS objects, 20% free, 23MB/29MB, paused 859us total 124.607ms
+12-29 17:13:22.327  1645  1657 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@8d3f690)
+12-29 17:13:22.327  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@8d3f690)
+12-29 17:13:23.127  5105  5121 W InteractionController: Timed out waiting 1000ms for command and events.
+12-29 17:13:23.127  5105  5121 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:13:23.128  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:13:23.137  5105  5121 I TestRunner: finished: e8_pulsantiESettimana(it.palinaroma.ProvaSchermate)

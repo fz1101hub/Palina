@@ -25,7 +25,7 @@ INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `prova` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
 WARNING      | FeatureControl is requesting a non existing feature.
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2543
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2550
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -119,7 +119,7 @@ INFO         |   androidboot.serialno=EMULATOR37X3X10X0
 INFO         |   qemu=1
 INFO         |   qemu.avd_name=prova
 INFO         |   qemu.camera_hq_edge_processing=0
-INFO         |   qemu.dalvik.vm.heapsize=576WARNING: cannnot unmap ptr 0x7f234de01000 as it is in the protected range from 0x7f224de00000 to 0x7f234e000000
+INFO         |   qemu.dalvik.vm.heapsize=576WARNING: cannnot unmap ptr 0x7fe8a2001000 as it is in the protected range from 0x7fe7a2000000 to 0x7fe8a2200000
 pc_memory_init: above 4g size: 40000000
 m
 INFO         |   qemu.encrypt=1
@@ -135,19 +135,19 @@ INFO         |   qemu.wifi=1
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2543/jwks/bb77a81b-8da8-4fbb-9173-29ceca734edd/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2543/jwks/bb77a81b-8da8-4fbb-9173-29ceca734edd for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2550/jwks/3e9ead01-2c6d-494a-af79-404b63521d69/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2550/jwks/3e9ead01-2c6d-494a-af79-404b63521d69 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2543.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2550.ini
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 38019 ms
+INFO         | Boot completed in 38005 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-INFO         | Wait for emulator (pid 2543) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+INFO         | Wait for emulator (pid 2550) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
 
 USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
 INFO         | Saving snapshot 'default_boot' took 0 ms

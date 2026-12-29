@@ -1,397 +1,471 @@
-12-29 16:34:59.036  5048  5065 I TestRunner: started: d4_pagellaDellaLinea(it.palinaroma.ProvaSchermate)
-12-29 16:34:59.041  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@be585e in: DESTROYED
-12-29 16:34:59.081  5048  5065 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
-12-29 16:34:59.093  5048  5065 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
-12-29 16:34:59.094  1766  8525 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.109  2641  8449 E PlaceStateUpdater: Received no places
-12-29 16:34:59.120  1766  1766 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
-12-29 16:34:59.121  1766  1766 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
-12-29 16:34:59.132  2641  2776 E PlaceStateUpdater: Received no places
-12-29 16:34:59.135  1766  8535 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
-12-29 16:34:59.139  1766  8537 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.149  1766  8525 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.150  1766  7695 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
-12-29 16:34:59.160  1766  8537 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.178  1766  8535 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
-12-29 16:34:59.178  1766  8535 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
-12-29 16:34:59.187  1766  1766 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
-12-29 16:34:59.187  1766  1766 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
-12-29 16:34:59.200  1766  8535 I Places  : Converted 0 out of 1 WiFi scans
-12-29 16:34:59.207  1766  8535 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
-12-29 16:34:59.212  1766  8538 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.213  1766  8539 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.214  1766  1766 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
-12-29 16:34:59.214  1766  1766 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
-12-29 16:34:59.215  1766  1766 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
-12-29 16:34:59.215  1766  1766 W Places  : BLE failure while scanning - code 5
-12-29 16:34:59.228  1766  8535 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
-12-29 16:34:59.229  1766  8538 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.232  1766  8538 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.233  1766  8525 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.236  1766  8526 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.241  8534  8534 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-29 16:34:59.243  1766  8469 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.246  1766  8539 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.252  1766  8541 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
-12-29 16:34:59.252  1766  8541 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
-12-29 16:34:59.252  1766  8541 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
-12-29 16:34:59.252  1766  8541 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:34:59.252  1766  8541 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:34:59.271  8534  8534 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-29 16:34:59.276  2641  5674 E PlaceStateUpdater: Received no places
-12-29 16:34:59.278  1766  8469 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-29 16:34:59.278  1766  8469 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
-12-29 16:34:59.278  1766  8469 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:34:59.280  8534  8534 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
-12-29 16:34:59.282  8534  8534 I app_process: System.exit called, status: 0
-12-29 16:34:59.282  8534  8534 I AndroidRuntime: VM exiting with result code 0.
-12-29 16:34:59.285  5048  5065 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
-12-29 16:34:59.289  1766  8469 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-29 16:34:59.289  1766  8469 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
-12-29 16:34:59.289  1766  8469 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:34:59.326  1766  8535 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
-12-29 16:34:59.326  1766  8535 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:34:59.326  1766  8535 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:34:59.326  1766  8535 W LogUtils: 
-12-29 16:34:59.326  1766  8535 W LogUtils: [CONTEXT service_id=253 ]
-12-29 16:34:59.327  1766  8541 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.329  1766  8535 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
-12-29 16:34:59.329  1766  8535 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
-12-29 16:34:59.329  1766  8535 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
-12-29 16:34:59.329  1766  8535 W LogUtils: 
-12-29 16:34:59.329  1766  8535 W LogUtils: [CONTEXT service_id=253 ]
-12-29 16:34:59.329  1766  8535 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
-12-29 16:34:59.330  1766  8526 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.330  1766  8540 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:34:59.352  8555  8555 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-29 16:34:59.373  8555  8555 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-29 16:34:59.381  8555  8555 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
-12-29 16:34:59.383  8555  8555 I app_process: System.exit called, status: 0
-12-29 16:34:59.383  8555  8555 I AndroidRuntime: VM exiting with result code 0.
-12-29 16:34:59.385  5048  5065 D UiDevice: Turning on screen.
-12-29 16:34:59.387  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:34:59.405  5726  5800 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
-12-29 16:34:59.923  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
-12-29 16:34:59.923  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:34:59.937  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
-12-29 16:34:59.937  5048  5065 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:34:59.951  5048  5065 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
-12-29 16:34:59.958  5048  5065 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
-12-29 16:34:59.958  5048  5065 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
-12-29 16:34:59.961  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8496ec0 in: PRE_ON_CREATE
-12-29 16:34:59.964  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8496ec0 in: CREATED
-12-29 16:34:59.964  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8496ec0 in: STARTED
-12-29 16:34:59.966  5048  5048 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@8496ec0 in: RESUMED
-12-29 16:34:59.986  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:35:00.004  2641  2813 D EGL_emulation: eglMakeCurrent: 0xdc985fc0: ver 3 0 (tinfo 0xdc9839d0)
-12-29 16:35:00.032  5726  5800 D EGL_emulation: eglMakeCurrent: 0x767fa383b540: ver 3 0 (tinfo 0x767fa39002a0)
-12-29 16:35:00.060  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:35:00.065  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
-12-29 16:35:00.065  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:35:00.090  2641  5187 E ContentStoreEUAS: Failed to commit the deferred actions
-12-29 16:35:00.114  5048  5065 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
-12-29 16:35:00.118  5048  5118 D EGL_emulation: eglMakeCurrent: 0x767fa3846580: ver 3 0 (tinfo 0x767fa380de60)
-12-29 16:35:00.128  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:35:00.151  1621  4702 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@818a8a1)
-12-29 16:35:00.152  1621  1669 I ActivityManager: Displayed it.palinaroma/.MainActivity: +190ms
-12-29 16:35:00.152  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@818a8a1)
-12-29 16:35:00.226  1621  4702 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@d762ddd)
-12-29 16:35:00.227  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@d762ddd)
-12-29 16:35:00.241  1820  2114 D EGL_emulation: eglMakeCurrent: 0x767fa3841820: ver 3 0 (tinfo 0x767fa380d8e0)
-12-29 16:35:00.249  1400  1425 E SurfaceFlinger: Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
-12-29 16:35:00.274  1400  1400 W SurfaceFlinger: couldn't log to binary event log: overflow.
-12-29 16:35:00.349  2641  2740 I PBSessionCacheImpl: Deleted sessionId[86705097726] from persistence.
-12-29 16:35:00.358  2641  2641 W SearchService: Abort, client detached.
-12-29 16:35:00.789  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:35:00.789  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:35:01.364  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qaffidabilita\E'].
-12-29 16:35:01.378  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qpagella\E'].
-12-29 16:35:01.385  5048  5065 D UiDevice: Searching for node with selector: BySelector [SCROLLABLE='true'].
-12-29 16:35:01.419  5048  5048 I OsmDroid: Using tile source: Mapnik
-12-29 16:35:01.420  5048  5048 I OsmDroid: Tile cache increased from 0 to 9
-12-29 16:35:01.428  5048  5053 I zygote64: Compiler allocated 6MB to compile void it.palinaroma.ui.LineaSchermoKt.LineaSchermo(java.lang.String, java.lang.Integer, java.lang.String, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int)
-12-29 16:35:01.436  5048  5048 I OsmDroid: Tile cache increased from 9 to 20
-12-29 16:35:01.746  5048  5053 I zygote64: JIT allocated 69KB for stack maps of kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$42(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, androidx.compose.runtime.State, java.lang.String, it.palinaroma.dati.Linea, androidx.compose.runtime.State, java.util.List, androidx.compose.runtime.State, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
-12-29 16:35:01.747  5048  5053 I zygote64: Compiler allocated 14MB to compile kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$42(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, androidx.compose.runtime.State, java.lang.String, it.palinaroma.dati.Linea, androidx.compose.runtime.State, java.util.List, androidx.compose.runtime.State, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
-12-29 16:35:01.809  5048  5053 I zygote64: Compiler allocated 4MB to compile void it.palinaroma.ui.LineaSchermoKt.MappaLinea(java.lang.String, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, it.palinaroma.dati.Fermata, long, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, android.location.Location, int, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
-12-29 16:35:01.829  5048  5059 I zygote64: Background concurrent copying GC freed 327452(7MB) AllocSpace objects, 43(1164KB) LOS objects, 21% free, 22MB/28MB, paused 18.060ms total 305.617ms
-12-29 16:35:01.835  5048  5053 I zygote64: Compiler allocated 5MB to compile void it.palinaroma.ui.LineaSchermoKt.RigaPercorso(it.palinaroma.dati.Fermata, java.lang.String, boolean, boolean, boolean, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
-12-29 16:35:03.392  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:35:03.396  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:03.401  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:03.406  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qpagella\E'].
-12-29 16:35:03.408  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:03.413  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:03.413  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qpagella\E']].
-12-29 16:35:03.413  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qpagella\E'].
-12-29 16:35:03.415  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:03.420  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:03.421  5048  5065 D UiObject2: Clicking on (540, 1800).
-12-29 16:35:03.434  1384  5234 W audio_hw_generic: Not supplying enough data to HAL, expected position 17950382 , only wrote 17950320
-12-29 16:35:03.487  5048  5053 I zygote64: Compiler allocated 4MB to compile void it.palinaroma.ui.PagellaKt.Colonne(java.lang.String, java.util.List, kotlin.jvm.functions.Function1, it.palinaroma.dati.OraPagella, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
-12-29 16:35:04.240  5048  5065 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qvoti\E']].
-12-29 16:35:04.240  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qvoti\E'].
-12-29 16:35:04.244  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:04.249  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:05.052  5048  5065 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
-12-29 16:35:05.056  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:05.062  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:05.063  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
-12-29 16:35:05.066  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:05.071  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:05.074  5048  5065 D UiObject2: Scrolling down (bounds=Rect(108, 1622 - 972, 2202), percent=0.300000) at 3937px/s.
-12-29 16:35:05.074  5048  5065 D UiDevice: Performing action [[Pause(point=Point(540, 2202), duration=0ms), Move(start=Point(540, 2202), end=Point(540, 2028), duration=44ms), Pause(point=Point(540, 2028), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
-12-29 16:35:05.362  2641  8583 I EventLogSendingHelper: Sending log events.
-12-29 16:35:05.401  1766  8526 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:35:05.408  1766  8525 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:35:05.424  1766  8535 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
-12-29 16:35:05.425  1766  1766 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
-12-29 16:35:05.425  1766  1766 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
-12-29 16:35:05.428  1766  8535 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
-12-29 16:35:05.442  1766  8538 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:35:05.442  1766  8525 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
-12-29 16:35:05.447  1766  1766 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
-12-29 16:35:06.499  5048  5065 W UiDevice: Timed out waiting 1000ms on the condition.
-12-29 16:35:06.499  5048  5065 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.d4_pagellaDellaLinea(ProvaSchermate.kt:1223)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:35:06.499  5048  5065 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
-12-29 16:35:06.499  5048  5065 I UiObject2: No scroll event received after scroll.
-12-29 16:35:06.660  1384  1534 W audio_hw_generic: Not supplying enough data to HAL, expected position 18257936 , only wrote 18105120
-12-29 16:35:06.799  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
-12-29 16:35:06.803  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:06.808  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:06.827  5048  5065 D UiObject2: Scrolling down (bounds=Rect(108, 1622 - 972, 2202), percent=0.300000) at 3937px/s.
-12-29 16:35:06.827  5048  5065 D UiDevice: Performing action [[Pause(point=Point(540, 2202), duration=0ms), Move(start=Point(540, 2202), end=Point(540, 2028), duration=44ms), Pause(point=Point(540, 2028), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
-12-29 16:35:08.202  5048  5065 W UiDevice: Timed out waiting 1000ms on the condition.
-12-29 16:35:08.202  5048  5065 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.d4_pagellaDellaLinea(ProvaSchermate.kt:1223)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:35:08.202  5048  5065 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
-12-29 16:35:08.203  5048  5065 I UiObject2: No scroll event received after scroll.
-12-29 16:35:08.503  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
-12-29 16:35:08.507  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:08.512  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:08.540  5048  5065 D UiObject2: Scrolling down (bounds=Rect(108, 1622 - 972, 2202), percent=0.300000) at 3937px/s.
-12-29 16:35:08.540  5048  5065 D UiDevice: Performing action [[Pause(point=Point(540, 2202), duration=0ms), Move(start=Point(540, 2202), end=Point(540, 2028), duration=44ms), Pause(point=Point(540, 2028), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
-12-29 16:35:09.890  5048  5065 W UiDevice: Timed out waiting 1000ms on the condition.
-12-29 16:35:09.890  5048  5065 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.d4_pagellaDellaLinea(ProvaSchermate.kt:1223)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:35:09.890  5048  5065 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
-12-29 16:35:09.890  5048  5065 I UiObject2: No scroll event received after scroll.
-12-29 16:35:10.190  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
-12-29 16:35:10.194  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:10.199  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:10.202  5048  5065 D UiObject2: Scrolling down (bounds=Rect(108, 1622 - 972, 2202), percent=0.300000) at 3937px/s.
-12-29 16:35:10.202  5048  5065 D UiDevice: Performing action [[Pause(point=Point(540, 2202), duration=0ms), Move(start=Point(540, 2202), end=Point(540, 2028), duration=44ms), Pause(point=Point(540, 2028), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
-12-29 16:35:10.430  1621  1648 E memtrack: Couldn't load memtrack module
-12-29 16:35:10.430  1621  1648 W android.os.Debug: failed to get memory consumption info: -1
-12-29 16:35:10.430  1766  1766 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
-12-29 16:35:11.543  5048  5065 W UiDevice: Timed out waiting 1000ms on the condition.
-12-29 16:35:11.543  5048  5065 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1857)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at it.palinaroma.ProvaSchermate.d4_pagellaDellaLinea(ProvaSchermate.kt:1223)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:35:11.543  5048  5065 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
-12-29 16:35:11.543  5048  5065 I UiObject2: No scroll event received after scroll.
-12-29 16:35:11.844  5048  5065 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
-12-29 16:35:11.847  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:11.853  5048  5065 E AccessibilityInteractionClient: Duplicate node.
-12-29 16:35:12.885  5048  5065 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-85-pagella.png
-12-29 16:35:12.905  1400  2046 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-29 16:35:12.911  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-29 16:35:12.912  8590  8590 D         : HostConnection::get() New Host Connection established 0x79dab3a2f780, tid 8590
-12-29 16:35:13.222  2468  2468 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-85-pagella.png
-12-29 16:35:13.227  5048  5065 D UiDevice: Pressing back button.
-12-29 16:35:13.311  5048  5065 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
-12-29 16:35:13.311  5048  5065 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
-12-29 16:35:13.411  1621  3424 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@e9fc37c)
-12-29 16:35:13.413  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@e9fc37c)
-12-29 16:35:13.418  1621  3972 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@57e3405)
-12-29 16:35:13.420  1621  1648 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@57e3405)
-12-29 16:35:13.784  5048  5065 I TestRunner: finished: d4_pagellaDellaLinea(it.palinaroma.ProvaSchermate)
+12-29 17:07:46.438  5105  5121 I TestRunner: started: d4_pagellaDellaLinea(it.palinaroma.ProvaSchermate)
+12-29 17:07:46.444  2561  8621 I MicroRecognitionRunner: Detection finished
+12-29 17:07:46.444  2561  8621 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-29 17:07:46.444  2561  2994 I MicroRecognitionRunner: Stopping hotword detection.
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-29 17:07:46.444  2561  8621 W ErrorProcessor: 	... 9 more
+12-29 17:07:46.448  2561  8621 I AudioController: internalShutdown
+12-29 17:07:46.466  5105  5121 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-29 17:07:46.482  2561  2561 I MicroDetector: Keeping mic open: false
+12-29 17:07:46.482  2561  2561 I MicroDetectionWorker: #onError(false)
+12-29 17:07:46.483  5105  5121 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-29 17:07:46.483  2561  2740 I DeviceStateChecker: DeviceStateChecker cancelled
+12-29 17:07:46.505  1852  1867 I zygote64: NativeAllocBackground concurrent copying GC freed 9907(444KB) AllocSpace objects, 0(0B) LOS objects, 46% free, 6MB/12MB, paused 3.600ms total 141.874ms
+12-29 17:07:46.519  2561  2572 I zygote  : Background concurrent copying GC freed 6959(590KB) AllocSpace objects, 1(68KB) LOS objects, 50% free, 5MB/10MB, paused 14.497ms total 132.412ms
+12-29 17:07:46.545  1645  1655 I zygote64: NativeAllocBackground concurrent copying GC freed 10282(834KB) AllocSpace objects, 2(40KB) LOS objects, 40% free, 8MB/14MB, paused 809us total 115.130ms
+12-29 17:07:46.577  5105  5116 I zygote64: Background concurrent copying GC freed 744271(13MB) AllocSpace objects, 0(0B) LOS objects, 14% free, 34MB/40MB, paused 7.965ms total 327.275ms
+12-29 17:07:46.585  1763  8628 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.645  1763  1763 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-29 17:07:46.646  1763  1763 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-29 17:07:46.657  1763  8633 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-29 17:07:46.658  1763  8565 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.673  8632  8632 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 17:07:46.683  1763  8634 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.700  8632  8632 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-29 17:07:46.709  8632  8632 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-29 17:07:46.713  1763  8627 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.714  1763  8635 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.717  2561  8622 E PlaceStateUpdater: Received no places
+12-29 17:07:46.720  1763  8635 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.724  8632  8632 I app_process: System.exit called, status: 0
+12-29 17:07:46.724  8632  8632 I AndroidRuntime: VM exiting with result code 0.
+12-29 17:07:46.725  1763  8627 E cklt    : *~*~*~ Channel {0} was not shutdown properly!!! ~*~*~*
+12-29 17:07:46.725  1763  8627 E cklt    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-29 17:07:46.725  1763  8627 E cklt    : java.lang.RuntimeException: ManagedChannel allocation site
+12-29 17:07:46.725  1763  8627 E cklt    : 	at ckls.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at cklt.<init>(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at ckfk.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):21)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):29)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):52)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:46.725  1763  8627 E cklt    : 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:07:46.728  5105  5121 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-29 17:07:46.770  1763  7630 I ctxmgr  : [ProducerStatusImpl] updateStateForNewContextData: inactive, contextName=7 [CONTEXT service_id=47 ]
+12-29 17:07:46.771  2561  2740 E PlaceStateUpdater: Received no places
+12-29 17:07:46.774  5105  5116 I zygote64: Background concurrent copying GC freed 1273829(21MB) AllocSpace objects, 0(0B) LOS objects, 16% free, 30MB/36MB, paused 684us total 119.883ms
+12-29 17:07:46.783  1763  8628 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:07:46.783  1763  8628 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:07:46.783  1763  8628 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:46.795  1763  8635 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.805  1763  8633 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-29 17:07:46.805  1763  8633 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-29 17:07:46.809  1763  1763 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-29 17:07:46.809  1763  1763 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-29 17:07:46.813  1763  8633 I Places  : Converted 0 out of 1 WiFi scans
+12-29 17:07:46.817  1763  8633 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-29 17:07:46.818  1763  8635 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.821  1763  8565 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.821  5784  5856 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-29 17:07:46.823  1763  8649 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.827  1763  8633 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-29 17:07:46.828  1763  1763 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-29 17:07:46.829  1763  1763 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-29 17:07:46.829  1763  1763 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-29 17:07:46.829  1763  1763 W Places  : BLE failure while scanning - code 5
+12-29 17:07:46.846  1763  8649 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.846  1763  8650 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.864  1763  8628 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:07:46.864  1763  8628 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:07:46.864  1763  8628 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:46.875  8648  8648 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 17:07:46.893  1763  1768 I zygote64: Compiler allocated 4MB to compile boolean ckqq.a(ckpb)
+12-29 17:07:46.897  2561  8469 E PlaceStateUpdater: Received no places
+12-29 17:07:46.901  8648  8648 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-29 17:07:46.910  8648  8648 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-29 17:07:46.911  8648  8648 I app_process: System.exit called, status: 0
+12-29 17:07:46.911  8648  8648 I AndroidRuntime: VM exiting with result code 0.
+12-29 17:07:46.915  5105  5121 D UiDevice: Turning on screen.
+12-29 17:07:46.915  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:07:46.919  1763  8633 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-29 17:07:46.919  1763  8633 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:46.919  1763  8633 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:07:46.919  1763  8633 W LogUtils: 
+12-29 17:07:46.919  1763  8633 W LogUtils: [CONTEXT service_id=253 ]
+12-29 17:07:46.919  1763  8633 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-29 17:07:46.920  1763  8627 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.923  1763  8627 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:46.924  1763  8633 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
+12-29 17:07:46.924  1763  8633 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:46.924  1763  8633 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:07:46.924  1763  8633 W LogUtils: 
+12-29 17:07:46.924  1763  8633 W LogUtils: [CONTEXT service_id=253 ]
+12-29 17:07:46.925  1763  8627 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:47.343  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-29 17:07:47.343  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:07:47.357  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-29 17:07:47.357  5105  5121 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:07:47.369  5105  5121 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-29 17:07:47.379  5105  5121 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-29 17:07:47.379  5105  5121 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 17:07:47.387  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@9fb0f1e in: PRE_ON_CREATE
+12-29 17:07:47.393  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@9fb0f1e in: CREATED
+12-29 17:07:47.393  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@9fb0f1e in: STARTED
+12-29 17:07:47.394  5105  5105 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@9fb0f1e in: RESUMED
+12-29 17:07:47.453  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:07:47.456  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-29 17:07:47.476  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:07:47.493  2561  5229 E ContentStoreEUAS: Failed to commit the deferred actions
+12-29 17:07:47.496  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:07:47.505  5105  5121 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-29 17:07:47.505  5784  5856 D EGL_emulation: eglMakeCurrent: 0x7c29b9bf3920: ver 3 0 (tinfo 0x7c29b034d2e0)
+12-29 17:07:47.518  2561  2857 D EGL_emulation: eglMakeCurrent: 0xd6b9aac0: ver 3 0 (tinfo 0xd6ccad80)
+12-29 17:07:47.552  5105  5169 D EGL_emulation: eglMakeCurrent: 0x7c29af822a40: ver 3 0 (tinfo 0x7c29afbff3a0)
+12-29 17:07:47.614  1645  1680 I ActivityManager: Displayed it.palinaroma/.MainActivity: +227ms
+12-29 17:07:47.661  1852  2102 D EGL_emulation: eglMakeCurrent: 0x7c29afa50680: ver 3 0 (tinfo 0x7c29afad3c20)
+12-29 17:07:47.719  1400  1400 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-29 17:07:47.727  1645  2748 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@58658c0)
+12-29 17:07:47.734  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@58658c0)
+12-29 17:07:47.749  1645  2748 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@dbe79f9)
+12-29 17:07:47.749  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@dbe79f9)
+12-29 17:07:47.793  2561  2811 I PBSessionCacheImpl: Deleted sessionId[86705117400] from persistence.
+12-29 17:07:47.799  2561  2561 W SearchService: Abort, client detached.
+12-29 17:07:48.298  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:07:48.298  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:07:48.867  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qaffidabilita\E'].
+12-29 17:07:48.882  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qpagella\E'].
+12-29 17:07:48.891  5105  5121 D UiDevice: Searching for node with selector: BySelector [SCROLLABLE='true'].
+12-29 17:07:48.918  5105  5105 I OsmDroid: Using tile source: Mapnik
+12-29 17:07:48.918  5105  5105 I OsmDroid: Tile cache increased from 0 to 9
+12-29 17:07:48.929  5105  5110 I zygote64: Compiler allocated 6MB to compile void it.palinaroma.ui.LineaSchermoKt.LineaSchermo(java.lang.String, java.lang.Integer, java.lang.String, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int)
+12-29 17:07:48.934  5105  5105 I OsmDroid: Tile cache increased from 9 to 20
+12-29 17:07:49.104  5105  5110 I zygote64: JIT allocated 69KB for stack maps of kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$42(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, androidx.compose.runtime.State, java.lang.String, it.palinaroma.dati.Linea, androidx.compose.runtime.State, java.util.List, androidx.compose.runtime.State, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
+12-29 17:07:49.105  5105  5110 I zygote64: Compiler allocated 14MB to compile kotlin.Unit it.palinaroma.ui.LineaSchermoKt.LineaSchermo$lambda$42(it.palinaroma.dati.Percorso, java.util.List, kotlin.Pair, androidx.compose.runtime.State, androidx.compose.runtime.State, java.lang.String, it.palinaroma.dati.Linea, androidx.compose.runtime.State, java.util.List, androidx.compose.runtime.State, it.palinaroma.dati.Fermata, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, android.location.Location, it.palinaroma.ui.SeiQui, it.palinaroma.dati.MezzoRT, java.util.Map, java.lang.Long, java.lang.String, boolean, androidx.compose.runtime.MutableLongState, androidx.compose.runtime.MutableState, boolean, long, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int)
+12-29 17:07:49.173  5105  5110 I zygote64: Compiler allocated 4MB to compile void it.palinaroma.ui.LineaSchermoKt.MappaLinea(java.lang.String, java.util.List, java.util.List, java.util.Set, java.util.List, java.util.List, java.util.List, it.palinaroma.dati.MezzoRT, it.palinaroma.dati.Fermata, long, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, android.location.Location, int, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
+12-29 17:07:49.217  5105  5116 I zygote64: Background concurrent copying GC freed 114722(3MB) AllocSpace objects, 76(2036KB) LOS objects, 21% free, 21MB/27MB, paused 9.227ms total 162.800ms
+12-29 17:07:49.233  5105  5110 I zygote64: Compiler allocated 5MB to compile void it.palinaroma.ui.LineaSchermoKt.RigaPercorso(it.palinaroma.dati.Fermata, java.lang.String, boolean, boolean, boolean, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+12-29 17:07:50.900  5105  5121 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
+12-29 17:07:50.904  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:50.909  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:50.917  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qpagella\E'].
+12-29 17:07:50.920  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:50.924  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:50.924  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qpagella\E']].
+12-29 17:07:50.924  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qpagella\E'].
+12-29 17:07:50.927  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:50.931  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:50.932  5105  5121 D UiObject2: Clicking on (540, 1800).
+12-29 17:07:50.944  1384  5284 W audio_hw_generic: Not supplying enough data to HAL, expected position 18276541 , only wrote 18276480
+12-29 17:07:50.986  5105  5110 I zygote64: Compiler allocated 4MB to compile void it.palinaroma.ui.PagellaKt.Colonne(java.lang.String, java.util.List, kotlin.jvm.functions.Function1, it.palinaroma.dati.OraPagella, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int)
+12-29 17:07:51.750  5105  5121 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qvoti\E']].
+12-29 17:07:51.750  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qvoti\E'].
+12-29 17:07:51.754  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:51.760  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:52.564  5105  5121 D UiDevice: Retrieving nodes with selector: BySelector [SCROLLABLE='true'].
+12-29 17:07:52.580  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:52.594  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:52.598  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
+12-29 17:07:52.605  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:52.611  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:52.612  5105  5121 D UiObject2: Scrolling down (bounds=Rect(108, 1622 - 972, 2202), percent=0.300000) at 3937px/s.
+12-29 17:07:52.613  5105  5121 D UiDevice: Performing action [[Pause(point=Point(540, 2202), duration=0ms), Move(start=Point(540, 2202), end=Point(540, 2028), duration=44ms), Pause(point=Point(540, 2028), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
+12-29 17:07:52.812  2561  8679 I EventLogSendingHelper: Sending log events.
+12-29 17:07:52.910  1763  8650 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:52.920  1763  8635 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:52.942  1763  8633 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-29 17:07:52.942  1763  1763 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-29 17:07:52.944  1763  1763 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-29 17:07:52.956  1763  8633 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-29 17:07:52.967  1763  8650 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:52.976  1763  8634 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-29 17:07:52.978  1763  1763 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_BY_PENDING_INTENT pendingIntent=PendingIntent[creatorPackage=com.google.android.gms], packageName=com.google.android.gms]
+12-29 17:07:53.139  1763  8627 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:07:53.139  1763  8627 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:07:53.139  1763  8627 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.163  1763  8627 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:07:53.163  1763  8627 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:07:53.163  1763  8627 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.205  1763  2856 W GLSUser : [AppCertManager] Failed to get security token.
+12-29 17:07:53.205  1763  2856 W GLSUser : java.io.IOException: Invalid scope
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.205  1763  2856 W GLSUser : 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:07:53.268  1763  2856 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:07:53.268  1763  2856 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:07:53.268  1763  2856 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.293  1763  2856 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-29 17:07:53.293  1763  2856 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-29 17:07:53.293  1763  2856 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.354  1763  2856 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-29 17:07:53.354  1763  2856 W GLSUser : java.io.IOException: Invalid device key response.
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-29 17:07:53.354  1763  2856 W GLSUser : 	at java.lang.Thread.run(Thread.java:764)
+12-29 17:07:53.355  1763  8628 I zygote64: Deoptimizing void slx.c(android.content.Context, android.content.ServiceConnection) due to JIT inline cache
+12-29 17:07:54.031  5105  5121 W UiDevice: Timed out waiting 1000ms on the condition.
+12-29 17:07:54.031  5105  5121 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1882)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.d4_pagellaDellaLinea(ProvaSchermate.kt:1225)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 17:07:54.031  5105  5121 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+12-29 17:07:54.031  5105  5121 I UiObject2: No scroll event received after scroll.
+12-29 17:07:54.155  1384  1570 W audio_hw_generic: Not supplying enough data to HAL, expected position 18582691 , only wrote 18430560
+12-29 17:07:54.331  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
+12-29 17:07:54.335  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:54.341  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:54.363  5105  5121 D UiObject2: Scrolling down (bounds=Rect(108, 1622 - 972, 2202), percent=0.300000) at 3937px/s.
+12-29 17:07:54.363  5105  5121 D UiDevice: Performing action [[Pause(point=Point(540, 2202), duration=0ms), Move(start=Point(540, 2202), end=Point(540, 2028), duration=44ms), Pause(point=Point(540, 2028), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
+12-29 17:07:55.727  5105  5121 W UiDevice: Timed out waiting 1000ms on the condition.
+12-29 17:07:55.727  5105  5121 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1882)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.d4_pagellaDellaLinea(ProvaSchermate.kt:1225)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 17:07:55.727  5105  5121 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+12-29 17:07:55.727  5105  5121 I UiObject2: No scroll event received after scroll.
+12-29 17:07:56.028  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
+12-29 17:07:56.033  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:56.038  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:56.064  5105  5121 D UiObject2: Scrolling down (bounds=Rect(108, 1622 - 972, 2202), percent=0.300000) at 3937px/s.
+12-29 17:07:56.064  5105  5121 D UiDevice: Performing action [[Pause(point=Point(540, 2202), duration=0ms), Move(start=Point(540, 2202), end=Point(540, 2028), duration=44ms), Pause(point=Point(540, 2028), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
+12-29 17:07:57.449  5105  5121 W UiDevice: Timed out waiting 1000ms on the condition.
+12-29 17:07:57.449  5105  5121 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1882)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.d4_pagellaDellaLinea(ProvaSchermate.kt:1225)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 17:07:57.449  5105  5121 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+12-29 17:07:57.449  5105  5121 I UiObject2: No scroll event received after scroll.
+12-29 17:07:57.526  1645  1660 E memtrack: Couldn't load memtrack module
+12-29 17:07:57.526  1645  1660 W android.os.Debug: failed to get memory consumption info: -1
+12-29 17:07:57.749  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
+12-29 17:07:57.754  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:57.758  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:57.760  5105  5121 D UiObject2: Scrolling down (bounds=Rect(108, 1622 - 972, 2202), percent=0.300000) at 3937px/s.
+12-29 17:07:57.760  5105  5121 D UiDevice: Performing action [[Pause(point=Point(540, 2202), duration=0ms), Move(start=Point(540, 2202), end=Point(540, 2028), duration=44ms), Pause(point=Point(540, 2028), duration=250ms)]] and waiting 1000ms for EventCondition[scrollFinished=DOWN].
+12-29 17:07:57.950  1763  1763 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-29 17:07:59.137  5105  5121 W UiDevice: Timed out waiting 1000ms on the condition.
+12-29 17:07:59.137  5105  5121 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms.
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:608)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiDevice.performActionAndWait(UiDevice.java:289)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at androidx.test.uiautomator.GestureController.performGestureAndWait(GestureController.java:133)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:801)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at androidx.test.uiautomator.UiObject2.scroll(UiObject2.java:764)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.scorriFinoA(ProvaSchermate.kt:1882)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at it.palinaroma.ProvaSchermate.d4_pagellaDellaLinea(ProvaSchermate.kt:1225)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 17:07:59.137  5105  5121 W UiDevice: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+12-29 17:07:59.138  5105  5121 I UiObject2: No scroll event received after scroll.
+12-29 17:07:59.438  5105  5121 D UiDevice: Searching for node with selector: BySelector [RES='\Qora-scelta\E'].
+12-29 17:07:59.443  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:07:59.449  5105  5121 E AccessibilityInteractionClient: Duplicate node.
+12-29 17:08:00.481  5105  5121 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-85-pagella.png
+12-29 17:08:00.499  1400  2065 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-29 17:08:00.505  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-29 17:08:00.507  8692  8692 D         : HostConnection::get() New Host Connection established 0x71d8b542f780, tid 8692
+12-29 17:08:00.860  2390  2390 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-85-pagella.png
+12-29 17:08:00.863  5105  5121 D UiDevice: Pressing back button.
+12-29 17:08:00.960  5105  5121 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-29 17:08:00.960  5105  5121 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-29 17:08:00.985  1645  4595 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@4c15a11)
+12-29 17:08:00.985  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@4c15a11)
+12-29 17:08:01.023  1645  4595 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@9eab776)
+12-29 17:08:01.027  1645  1660 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@9eab776)
+12-29 17:08:01.422  5105  5121 I TestRunner: finished: d4_pagellaDellaLinea(it.palinaroma.ProvaSchermate)
