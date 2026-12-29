@@ -3,9 +3,10 @@
 I dati che cambiano di rado e stanno dentro l'app (servono anche senza rete):
 - i confini delle ZTL e della Fascia Verde: Roma Servizi per la Mobilita', CC BY 3.0 IT
   (https://romamobilita.it/sistemi-e-tecnologie/dataset-geografici/);
-- nasoni, fontanelle, case dell'acqua, bagni pubblici e posteggi dei taxi: OpenStreetMap, ODbL.
+- nasoni, fontanelle, case dell'acqua, bagni pubblici, posteggi dei taxi, dove si comprano i biglietti e
+  le uscite della metro: OpenStreetMap, ODbL.
 
-Scrive due file Kotlin del motore. Il workflow "Dati fissi" lo lancia (da qui le fonti si
+Scrive i file Kotlin del motore. Il workflow "Dati fissi" lo lancia (da qui le fonti si
 raggiungono, da un computer qualunque anche) e mette i file sul ramo "dati-fissi".
 
 uso: dati_fissi.py CARTELLA
@@ -233,6 +234,109 @@ def taxi():
     return sorted(scelti, key=lambda p: morton(*p[0]))
 
 
+AEROPORTO = (41.77, 12.22, 41.83, 12.28)
+
+
+def stazioni_metro():
+    """Le stazioni della metro: hanno tutte le biglietterie automatiche."""
+    r = overpass(f'nwr["railway"="station"]["station"="subway"]({RIQUADRO});')
+    per = {}
+    for x in r["elements"]:
+        t = x["tags"]
+        nome = re.sub(r"\s+Metro [ABC]$", "", t.get("name", "")).strip()
+        if nome and "disused" not in t and t.get("network", "") != "Cotral" and nome not in per:
+            per[nome] = posto(x)
+    return per
+
+
+def biglietti(stazioni):
+    """
+    Dove si comprano i biglietti: m la metro (con le automatiche), a una macchinetta, b una biglietteria
+    di ATAC o Cotral, t un tabaccaio, e un'edicola. Tabaccai ed edicole di solito li vendono, ma OpenStreetMap
+    non lo dice: valgono solo quelli controllati dal 2019 in poi.
+    """
+    r = overpass(
+        f'nwr["vending"~"public_transport_tickets"]({RIQUADRO});nwr["shop"="ticket"]({RIQUADRO});nwr["shop"="tobacco"]({RIQUADRO});nwr["shop"="newsagent"]({RIQUADRO});', "meta")
+    fuori = [(p, "m", n) for n, p in stazioni.items()]
+    for x in r["elements"]:
+        t, p = x["tags"], posto(x)
+        dentro = AEROPORTO[0] < p[0] < AEROPORTO[2] and AEROPORTO[1] < p[1] < AEROPORTO[3]
+        gestore = (t.get("operator", "") + " " + t.get("name", "") + " " + t.get("network", "")).lower()
+        recente = max(t.get("check_date", ""), x.get("timestamp", ""))[:4] >= "2019"
+        if "public_transport_tickets" in t.get("vending", ""):
+            # quelle di Trenitalia e Italo non vendono i biglietti di Roma; all'aeroporto sono dei treni
+            if dentro or (gestore.strip() and "atac" not in gestore):
+                continue
+            tipo, nome = "a", ""
+        elif t.get("shop") == "ticket":
+            if t.get("tickets:public_transport") != "yes" and not re.search(r"\batac\b|a\.t\.a\.c|cotral", gestore):
+                continue
+            tipo, nome = "b", "Cotral" if "cotral" in gestore and "atac" not in gestore and "a.t.a.c" not in gestore else "ATAC"
+        elif t.get("shop") in ("tobacco", "newsagent"):
+            if not recente or dentro or t.get("vending") or t.get("amenity") == "vending_machine" or t.get("access") in ("private", "no"):
+                continue
+            tipo = "t" if t["shop"] == "tobacco" else "e"
+            nome = t.get("name", "")
+            nome = "" if re.fullmatch(r"(?i)(edicola|giornali|tabacchi|tabaccheria|tabaccaio|newsstand|bar tabacchi)?", nome.strip()) or len(nome) > 32 else nome.strip()
+        else:
+            continue
+        fuori.append((p, tipo, nome))
+    # una macchinetta nella stazione e' gia' detta dalla stazione; lo stesso negozio segnato due volte vale una
+    scelti = []
+    for x in sorted(fuori, key=lambda x: "mbate".index(x[1])):
+        if x[1] == "a" and any(y[1] == "m" and metri(x[0], y[0]) < 170 for y in scelti):
+            continue
+        if any(y[1] == x[1] and metri(x[0], y[0]) < (150 if x[1] == "m" else 15) for y in scelti):
+            continue
+        scelti.append(x)
+    print("  biglietti:", len(scelti), collections.Counter(x[1] for x in scelti), "-", sum(1 for x in scelti if x[2]), "col nome")
+    return sorted(scelti, key=lambda x: morton(*x[0]))
+
+
+def uscite(stazioni):
+    """
+    Le uscite della metro, con la strada su cui sbucano (la piu' vicina entro 45 metri) e se hanno
+    l'ascensore o la rampa (0 non si sa, 1 si', 2 in parte, 3 no).
+    """
+    r = overpass(f'node["railway"="subway_entrance"]({RIQUADRO});')
+    q = f'[out:json][timeout:150];node["railway"="subway_entrance"]({RIQUADRO})->.u;way(around.u:45)["highway"]["name"];out geom tags;'
+    strade = None
+    for giro in range(3):
+        for server in OVERPASS:
+            try:
+                strade = leggi(server, urllib.parse.urlencode({"data": q}).encode(), 180).get("elements")
+                if strade:
+                    break
+            except Exception as e:  # noqa: BLE001
+                print("  ", server, e)
+        if strade:
+            break
+        time.sleep(20)
+    if not strade:
+        raise SystemExit("niente strade vicino alle uscite")
+    fuori = []
+    for x in r["elements"]:
+        t, p = x["tags"], posto(x)
+        if t.get("entrance") == "parking" or t.get("access") in ("no", "private") or "parcheggio" in t.get("name", "").lower():
+            continue
+        # quelle della metro, non i sottopassi: vicino a una stazione
+        if min(metri(p, q2) for q2 in stazioni.values()) > 520:
+            continue
+        vicine = []
+        for w in strade:
+            g = w.get("geometry") or []
+            d = min((distanza_da_segmento(p, (a["lat"], a["lon"]), (b["lat"], b["lon"])) for a, b in zip(g, g[1:])), default=999)
+            if d < 45:
+                # una piazza o una via vera valgono piu' di un passaggio interno
+                vicine.append((d + (15 if w["tags"]["highway"] in ("service", "footway", "steps", "path") else 0), w["tags"]["name"]))
+        ref = t.get("ref", "")
+        fuori.append((p, min(vicine)[1] if vicine else "", ref if re.fullmatch(r"[A-Z]?\d{1,2}|[A-Z]", ref) else "", SEDIA.get(t.get("wheelchair"), 0)))
+    print("  uscite:", len(fuori), "con la strada", sum(1 for x in fuori if x[1]), "con la lettera", sum(1 for x in fuori if x[2]))
+    for x in fuori:
+        print("     ", min(stazioni, key=lambda n: metri(stazioni[n], x[0])), "|", x[1], "|", x[2], x[3])
+    return sorted(fuori, key=lambda x: morton(*x[0]))
+
+
 def senza_doppi(punti, vicino):
     """In ordine di vicinanza (codificati sono piu' corti), senza quelli segnati due volte."""
     punti = sorted(punti, key=lambda p: morton(*p[0]))
@@ -268,6 +372,11 @@ def main():
     fontane = senza_doppi(fontane, 3)
     wc = senza_doppi(bagni(), 8)
     posteggi = taxi()
+    metro = stazioni_metro()
+    vendite = biglietti(metro)
+    porte = uscite(metro)
+    if len(metro) < 65 or len(vendite) < 300 or len(porte) < 200:
+        raise SystemExit(f"troppo pochi: {len(metro)} stazioni, {len(vendite)} rivendite, {len(porte)} uscite")
     if len(fontane) < 1500 or len(wc) < 150 or len(posteggi) < 70:
         raise SystemExit(f"troppo pochi: {len(fontane)} fontane, {len(wc)} bagni, {len(posteggi)} posteggi dei taxi")
     with open(os.path.join(cartella, "PuntiUtiliDati.kt"), "w") as f:
@@ -283,7 +392,16 @@ def main():
         f.write("internal const val BAGNI_TIPI: String =\n    " + a_pezzi("".join(p[1] for p in wc)) + "\n\n")
         f.write("/** I posteggi dei taxi e i loro nomi, nello stesso ordine (vuoto se non si sa). */\n")
         f.write("internal const val TAXI_DOVE: String =\n    " + a_pezzi(codifica([p[0] for p in posteggi])) + "\n\n")
-        f.write("internal const val TAXI_NOMI: String =\n    " + a_pezzi("|".join(p[1].replace("|", " ") for p in posteggi)) + "\n")
+        f.write("internal const val TAXI_NOMI: String =\n    " + a_pezzi("|".join(p[1].replace("|", " ") for p in posteggi)) + "\n\n")
+        f.write("/** Dove si comprano i biglietti: m la metro, a una macchinetta, b una biglietteria, t un tabaccaio, e un'edicola. */\n")
+        f.write("internal const val VENDITE_DOVE: String =\n    " + a_pezzi(codifica([p[0] for p in vendite])) + "\n\n")
+        f.write("internal const val VENDITE_TIPI: String =\n    " + a_pezzi("".join(p[1] for p in vendite)) + "\n\n")
+        f.write("internal const val VENDITE_NOMI: String =\n    " + a_pezzi("|".join(p[2].replace("|", " ") for p in vendite)) + "\n\n")
+        f.write("/** Le uscite della metro: la strada, la lettera o il numero, e se sono accessibili (0 non si sa, 1 si', 2 in parte, 3 no). */\n")
+        f.write("internal const val USCITE_DOVE: String =\n    " + a_pezzi(codifica([p[0] for p in porte])) + "\n\n")
+        f.write("internal const val USCITE_STRADE: String =\n    " + a_pezzi("|".join(p[1].replace("|", " ") for p in porte)) + "\n\n")
+        f.write("internal const val USCITE_LETTERE: String =\n    " + a_pezzi("|".join(p[2] for p in porte)) + "\n\n")
+        f.write("internal const val USCITE_SEDIA: String =\n    " + a_pezzi("".join(str(p[3]) for p in porte)) + "\n")
     print("scritti", {n: os.path.getsize(os.path.join(cartella, n)) for n in os.listdir(cartella)})
 
 
