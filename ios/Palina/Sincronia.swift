@@ -191,6 +191,8 @@ final class Sincronia: ObservableObject {
 
     func scollegaGoogle() {
         impostaGoogle(false)
+        // si esce anche da Google: ricollegando si puo' scegliere un altro account
+        GIDSignIn.sharedInstance.signOut()
         erroreGoogle = nil
         versione += 1
     }

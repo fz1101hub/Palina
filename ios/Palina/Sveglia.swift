@@ -51,7 +51,13 @@ final class Sveglia: ObservableObject {
         if codice.isEmpty { annulla() }
         cambiata?()
         guard prima.isEmpty, !codice.isEmpty else { return }
-        Task { await chiediPermessi() }
+        Task {
+            await chiediPermessi()
+            // la sveglia del viaggio in corso era gia' programmata senza quella di iOS: adesso si puo'
+            guard !scelta.isEmpty else { return }
+            programmata = nil
+            cambiata?()
+        }
     }
 
     private func chiediPermessi() async {
@@ -279,6 +285,34 @@ private enum SveglieDiSistema {
     }
 }
 
+/**
+ * La sveglia ha una finestra sua, sopra a quella di Palina: una scheda aperta ("Avvisami", la scelta
+ * dell'ora...) impedirebbe di mostrarla dalla schermata sotto, e suonerebbe senza il pulsante per fermarla.
+ */
+@MainActor
+final class FinestraSveglia {
+    static let condivisa = FinestraSveglia()
+    private var finestra: UIWindow?
+
+    func mostra(_ si: Bool) {
+        guard si else {
+            finestra?.isHidden = true
+            finestra = nil
+            return
+        }
+        guard finestra == nil else { return }
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        guard let scena = scene.first(where: { $0.activationState == .foregroundActive }) ?? scene.first else { return }
+        let f = UIWindow(windowScene: scena)
+        f.windowLevel = .alert + 1
+        let vista = UIHostingController(rootView: SvegliaVista())
+        vista.view.accessibilityViewIsModal = true
+        f.rootViewController = vista
+        f.makeKeyAndVisible()
+        finestra = f
+    }
+}
+
 /** La sveglia a schermo intero: dove si scende e un pulsante solo, grande. */
 struct SvegliaVista: View {
     @ObservedObject private var sveglia = Sveglia.condivisa
@@ -307,7 +341,6 @@ struct SvegliaVista: View {
         }
         .background(Tavolozza.oro.ignoresSafeArea())
         .onAppear { ultimo = sveglia.suona }
-        .interactiveDismissDisabled()
     }
 }
 

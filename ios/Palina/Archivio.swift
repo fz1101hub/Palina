@@ -132,7 +132,14 @@ final class Archivio: ObservableObject {
 
     nonisolated private static var cartella: URL {
         let url = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Orari")
-        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        if !FileManager.default.fileExists(atPath: url.path) {
+            try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        }
+        // si riscarica da solo: non occupa spazio nel backup di iCloud
+        var valori = URLResourceValues()
+        valori.isExcludedFromBackup = true
+        var senzaBackup = url
+        if (try? url.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup) != true { try? senzaBackup.setResourceValues(valori) }
         return url
     }
 

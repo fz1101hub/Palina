@@ -18,6 +18,9 @@ final class Settimana: ObservableObject {
     /** Quando si e' preparata l'ultima volta ogni notifica (l'ora -> millisecondi). */
     private var preparate: [String: Double]
     private var alLavoro = false
+    /** Come nel buongiorno: vale l'ultimo giro, e l'ultimo cambio. */
+    private var giro = 0
+    private var cambi = 0
 
     private var adesso: Int64 { Int64(Date().timeIntervalSince1970 * 1000) }
 
@@ -30,8 +33,12 @@ final class Settimana: ObservableObject {
         let json = motore.scrivi(attivo: attivo ?? scelta.attivo, giorno: Int32(giorno ?? Int(scelta.giorno)), minuti: Int32(minuti ?? Int(scelta.minuti)))
         memoria.set(json, forKey: "settimana")
         scelta = motore.leggi(json: json)
+        cambi += 1
+        let mio = cambi
         Task {
             if attivo == true, !Prova.attive { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) }
+            if attivo == nil { try? await Task.sleep(nanoseconds: 700_000_000) }
+            guard mio == cambi else { return }
             await programma(orario: orario, forza: true)
         }
     }
@@ -65,17 +72,23 @@ final class Settimana: ObservableObject {
     func programma(orario: Orario?, forza: Bool = false) async {
         guard !alLavoro || forza else { return }
         alLavoro = true
-        defer { alLavoro = false }
+        giro += 1
+        let mio = giro
+        defer { if mio == giro { alLavoro = false } }
         let centro = UNUserNotificationCenter.current()
         let volte = motore.prossime(s: scelta, adessoMs: adesso, quante: 1).map { Int64(truncating: $0) }
         let vive = Set(volte.map { Self.prefisso + String($0) })
-        centro.togliInAttesa(await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefisso) && !vive.contains($0) })
+        let vecchie = await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefisso) && !vive.contains($0) }
+        guard mio == giro else { return }
+        centro.togliInAttesa(vecchie)
         preparate = preparate.filter { vive.contains(Self.prefisso + $0.key) }
         for alle in volte {
             let ogni: Int64 = alle - adesso < 6 * 3_600_000 ? 30 * 60_000 : 6 * 3_600_000
             if !forza, let prima = preparate[String(alle)], adesso - Int64(prima) < ogni { continue }
             // senza gli avvisi non si dice niente: resta quella preparata prima
-            guard let n = await notifica(alle, orario), scelta.attivo, !Task.isCancelled else { continue }
+            let pronta = await notifica(alle, orario)
+            guard mio == giro else { return }
+            guard let n = pronta, scelta.attivo, !Task.isCancelled else { continue }
             let tra = Double(alle - adesso) / 1000
             guard tra > 1 else { continue }
             await centro.metti(UNNotificationRequest(identifier: Self.prefisso + String(alle), content: Self.contenuto(n), trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)))

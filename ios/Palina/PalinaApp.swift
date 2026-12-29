@@ -10,7 +10,7 @@ struct PalinaApp: App {
     @StateObject private var posizione = Posizione()
     @StateObject private var preferiti = Preferiti()
     @StateObject private var tragitti = Tragitti()
-    @StateObject private var seguito = Seguito()
+    @StateObject private var seguito = Seguito.condiviso
     @ObservedObject private var sveglia = Sveglia.condivisa
     @StateObject private var salvati = Salvati()
     @StateObject private var promemorie = Promemorie.condivisi
@@ -127,6 +127,8 @@ struct PalinaApp: App {
                        Date().timeIntervalSince(promemorie.programmatoAlle) > 6 * 3600 {
                         Task { await promemorie.programma() }
                     }
+                    // iOS tiene viva l'app per giorni: l'orario nuovo si cerca anche tornando qui (al massimo una volta al giorno)
+                    if nuova == .active, archivio.orario != nil { Task { await archivio.controlla(automatico: true) } }
                     // la metro si e' fermata mentre l'app era chiusa?
                     if nuova == .active, let orario = archivio.orario {
                         Task { await AvvisiLinee.subito(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie) }
@@ -134,7 +136,7 @@ struct PalinaApp: App {
                 }
                 .task { await seguito.ciclo() }
                 // "E' uscita Palina 0.30": al massimo un controllo al giorno
-                .task { await NuovaVersione.condivisa.controlla() }
+                .task(id: fase) { if fase == .active { await NuovaVersione.condivisa.controlla() } }
                 // Google Drive (se collegato): all'apertura, al ritorno in Palina e ogni minuto
                 // (si controlla solo l'elenco dei file: si scarica e si scrive solo cio' che cambia)
                 .task(id: fase) {
@@ -167,27 +169,52 @@ struct PalinaApp: App {
                         await Settimana.condivisa.programma(orario: archivio.orario, forza: true)
                     }
                 }
-                // "Svegliami alla fermata": sopra a tutto finche' non si tocca "Sono sveglio"
-                .fullScreenCover(isPresented: Binding(get: { sveglia.suona != nil }, set: { if !$0 { sveglia.ferma() } })) { SvegliaVista() }
+                // "Svegliami alla fermata": sopra a tutto (anche a una scheda aperta) finche' non si tocca "Sono sveglio"
+                .onChange(of: sveglia.suona != nil, initial: true) { _, suona in FinestraSveglia.condivisa.mostra(suona) }
         }
         // i widget si aggiornano anche con Palina chiusa, quando iOS lo permette
         .backgroundTask(.appRefresh(PalinaApp.idWidget)) {
             // il prossimo subito: se iOS ferma questo prima della fine, il giro dopo c'e' comunque
             PalinaApp.programmaWidget()
-            // iOS puo' fermarlo in ogni momento (circa 30 secondi in tutto): prima le cose piu' importanti
-            await Seguito.chiudiSeFinito()
-            guard !Task.isCancelled else { return }
-            await DatiWidgetIphone.condiviso.calcolaInSfondo()
-            guard !Task.isCancelled else { return }
-            await DatiWidgetIphone.condiviso.avvisiInSfondo()
-            guard !Task.isCancelled else { return }
-            await MieiTreni.condivisi.inSottofondo()
-            guard !Task.isCancelled else { return }
-            await Mattina.condivisa.inSottofondo()
-            guard !Task.isCancelled else { return }
-            await Settimana.condivisa.inSottofondo()
-            guard !Task.isCancelled else { return }
-            await Sincronia.condivisa.sincronizzaGoogle()
+            // iOS da' circa 30 secondi, poi chiude l'app (e la sveglia meno spesso): le richieste del motore non
+            // si fermano a meta', quindi a 25 si finisce comunque. Prima le cose piu' importanti
+            await PalinaApp.entro(secondi: 25) {
+                await Seguito.chiudiSeFinito()
+                guard !Task.isCancelled else { return }
+                await DatiWidgetIphone.condiviso.calcolaInSfondo()
+                guard !Task.isCancelled else { return }
+                await DatiWidgetIphone.condiviso.avvisiInSfondo()
+                guard !Task.isCancelled else { return }
+                await MieiTreni.condivisi.inSottofondo()
+                guard !Task.isCancelled else { return }
+                await Mattina.condivisa.inSottofondo()
+                guard !Task.isCancelled else { return }
+                await Settimana.condivisa.inSottofondo()
+                guard !Task.isCancelled else { return }
+                await Sincronia.condivisa.sincronizzaGoogle()
+            }
+        }
+    }
+
+    /** Torna quando [lavoro] ha finito, o dopo [secondi]: quello che resta si annulla. */
+    nonisolated private static func entro(secondi: Double, _ lavoro: @escaping @Sendable () async -> Void) async {
+        let tutto = Task { await lavoro() }
+        let fine = UnaVolta()
+        await withTaskCancellationHandler {
+            await withCheckedContinuation { (continua: CheckedContinuation<Void, Never>) in
+                Task {
+                    await tutto.value
+                    if await fine.prima() { continua.resume() }
+                }
+                Task {
+                    try? await Task.sleep(nanoseconds: UInt64(secondi * 1_000_000_000))
+                    guard await fine.prima() else { return }
+                    tutto.cancel()
+                    continua.resume()
+                }
+            }
+        } onCancel: {
+            tutto.cancel()
         }
     }
 
@@ -198,6 +225,15 @@ struct PalinaApp: App {
         let richiesta = BGAppRefreshTaskRequest(identifier: idWidget)
         richiesta.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60)
         try? BGTaskScheduler.shared.submit(richiesta)
+    }
+}
+
+/** Vero solo la prima volta che lo si chiede. */
+private actor UnaVolta {
+    private var usata = false
+    func prima() -> Bool {
+        defer { usata = true }
+        return !usata
     }
 }
 
@@ -255,6 +291,11 @@ final class Richieste: ObservableObject {
             apri = "fermata:" + fermata
             return
         }
+        // "pianob:" toglie delle linee dai tragitti: anche quello solo dalle notifiche di Palina
+        if cosa.hasPrefix(PianoBKt.PIANO_B) {
+            apri = "tragitto"
+            return
+        }
         apri = cosa
     }
 }
@@ -308,6 +349,8 @@ enum Destinazione: Hashable {
     case rete
     case vedere
     case conviene
+    /** Prova: la Live Activity della schermata di blocco, misurata (vedi ProvaBlocco.swift). */
+    case provaBlocco
     /** "La tua settimana", e quali pulsanti stanno in Home. */
     case settimana
     case pulsantiHome
@@ -376,6 +419,7 @@ struct Principale: View {
                     case .rete: MappaReteVista()
                     case .vedere: DaVedereVista()
                     case .conviene: ConvieneVista()
+                    case .provaBlocco: ProvaBloccoVista()
                     case .settimana: SettimanaVista()
                     case .pulsantiHome: PulsantiHomeVista()
                     }
@@ -566,6 +610,7 @@ enum Prova {
         case "rete": return [.rete]
         case "vedere": return [.vedere]
         case "conviene": return [.conviene]
+        case "blocco": return [.provaBlocco]
         case "settimana": return [.settimana]
         case "pulsanti": return [.pulsantiHome]
         case "viaggio": return [.viaggio]

@@ -164,13 +164,15 @@ final class DatiWidgetIphone {
     /** Una richiesta forzata arrivata durante un calcolo (preferita aggiunta, nome cambiato): si rifa' dopo. */
     private var daRifare = false
 
-    func calcola(forza: Bool) async {
-        guard let motore, let preferiti else { return }
+    /** Vero se ha ricalcolato, e quindi gia' ridisegnato i widget. */
+    @discardableResult
+    func calcola(forza: Bool) async -> Bool {
+        guard let motore, let preferiti else { return false }
         if inCorso {
             if forza { daRifare = true }
-            return
+            return false
         }
-        if !forza, Date().timeIntervalSince(ultimo) < 60 { return }
+        if !forza, Date().timeIntervalSince(ultimo) < 60 { return false }
         inCorso = true
         defer {
             inCorso = false
@@ -189,9 +191,10 @@ final class DatiWidgetIphone {
             salvati: salvati?.json ?? "", prima: memoria.string(forKey: "dati_widget") ?? "", forza: forza,
             nomi: preferiti.nomi,
             abitudini: memoria.string(forKey: "abitudini")
-        ) else { return }
+        ) else { return false }
         memoria.set(dati, forKey: "dati_widget")
         scriviVoci()
+        return true
     }
 
     /** In sottofondo (aggiornamento dei widget): se l'app non e' aperta, si apre l'orario solo per questo. */
@@ -206,8 +209,8 @@ final class DatiWidgetIphone {
             preferiti = preferiti ?? Preferiti()
             salvati = salvati ?? Salvati()
         }
-        await calcola(forza: false)
-        scriviVoci()
+        // iOS concede pochi aggiornamenti al giorno ai widget: uno solo per giro
+        if await !calcola(forza: false) { scriviVoci() }
     }
 
     /** In sottofondo: gli avvisi sulle tue linee e i promemoria (riprogrammati per i prossimi giorni). */

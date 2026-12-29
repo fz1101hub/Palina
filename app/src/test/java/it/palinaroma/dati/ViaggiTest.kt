@@ -370,6 +370,10 @@ class ViaggiTest {
         assertEquals("", CodificaPolso.leggi(sp.sveglio(s, quando + 40_000))!!.evento)
         assertEquals("", sp.aggiorna(null, emptyList(), quando + 50_000))
         assertNull(sp.aggiorna(null, emptyList(), quando + 60_000))
+        // l'app riaperta non sa se l'orologio mostra ancora il viaggio di prima: lo dice una volta
+        val riaperta = SpedizionePolso()
+        assertEquals("", riaperta.aggiorna(null, emptyList(), quando))
+        assertNull(riaperta.aggiorna(null, emptyList(), quando + 5_000))
         assertNull(CodificaPolso.leggi(""))
         assertTrue(a.vecchio(quando + 11 * minuto) && !a.vecchio(quando + minuto))
     }

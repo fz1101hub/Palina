@@ -1,6 +1,7 @@
 import ActivityKit
 import CoreLocation
 import Foundation
+import UIKit
 import UserNotifications
 import Motore
 
@@ -15,6 +16,9 @@ import Motore
  */
 @MainActor
 final class Seguito: NSObject, ObservableObject {
+    /** Uno solo: lo usano le schermate e, con Palina chiusa, i pulsanti toccati sull'Apple Watch. */
+    static let condiviso = Seguito()
+
     @Published private(set) var stato: StatoSegui?
     /** Da mostrare una volta (nessun passaggio, Live Activity spente...). */
     @Published var messaggio: String?
@@ -44,7 +48,7 @@ final class Seguito: NSObject, ObservableObject {
         didSet { UserDefaults.standard.set(viaggioProgrammato, forKey: "segui_viaggio") }
     }
 
-    override init() {
+    private override init() {
         super.init()
         // di solito gia' fatto all'avvio (DelegatoApp); qui per sicurezza
         DelegatoNotifiche.prepara()
@@ -61,15 +65,26 @@ final class Seguito: NSObject, ObservableObject {
             self.stato = nuovo
             Sveglia.condivisa.programma(nuovo.sveglia)
         }
-        PonteWatch.condiviso.azioneViaggio = { [weak self] cosa in
-            switch cosa {
-            case "uscito": self?.stoUscendo()
-            case "successivo": Task { await self?.prendiSuccessivo() }
-            case "sveglio": Sveglia.condivisa.ferma()
-            case "fine": self?.smetti()
-            default: break
-            }
+    }
+
+    /** Un pulsante del viaggio toccato sull'orologio: finisce quando e' tutto salvato e programmato. */
+    func dalPolso(_ cosa: String) async {
+        switch cosa {
+        case "uscito":
+            guard let nuovo = segnaUscito() else { return }
+            await mostra(nuovo)
+        case "successivo": await prendiSuccessivo()
+        case "sveglio":
+            Sveglia.condivisa.ferma()
+            return
+        case "fine":
+            finisci()
+            await chiudi()
+            return
+        default: return
         }
+        // con Palina chiusa il giro che manda i passi all'orologio non c'e'
+        if stato != nil { PonteWatch.condiviso.viaggio(stato, avvisi: []) }
     }
 
     func prepara(orario: Orario) {
@@ -85,14 +100,10 @@ final class Seguito: NSObject, ObservableObject {
         } else if stato == nil {
             // il viaggio e' finito mentre Palina era chiusa: si chiude anche la condivisione
             ArrivoVivo.condiviso.giro(nil, ultimo: nil)
-            Task { await chiudi() }
+            // se intanto ne comincia un altro (da una notifica, dal polso) non si tocca
+            Task { if stato == nil { await chiudi() } }
         }
         pronto = true
-        // "Portami a casa" dal polso
-        PonteWatch.condiviso.guida = { [weak self] json in
-            guard let self, await self.guida(json) else { return nil }
-            return self.stato
-        }
         if let azione = azioneInAttesa {
             azioneInAttesa = nil
             if case .scendi = azione { return }
@@ -141,11 +152,19 @@ final class Seguito: NSObject, ObservableObject {
         }
     }
 
+    /** Le notifiche sono permesse? Si chiede solo con Palina davanti: in sottofondo nessuno vedrebbe la domanda. */
+    private static func notifiche() async -> Bool {
+        let centro = UNUserNotificationCenter.current()
+        if UIApplication.shared.applicationState == .background {
+            return await centro.notificationSettings().authorizationStatus == .authorized
+        }
+        return (try? await centro.requestAuthorization(options: [.alert, .sound])) ?? false
+    }
+
     /** Il viaggio guidato [json] (dal motore): prende il posto di quello che si seguiva. False se non si puo' piu' fare. */
     func guida(_ json: String) async -> Bool {
         guard let motore else { return false }
-        let consentite = Prova.guida ? true
-            : (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+        let consentite = Prova.guida ? true : await Self.notifiche()
         guard let nuovo = motore.avviaViaggio(json: json) else {
             messaggio = tx("Questo tragitto non è più disponibile: torna indietro e cercalo di nuovo.")
             return false
@@ -168,18 +187,27 @@ final class Seguito: NSObject, ObservableObject {
     }
 
     func smetti() {
+        finisci()
+        Task { await chiudi() }
+    }
+
+    private func finisci() {
         motore?.smetti()
         VoceGuida.condivisa.zitta()
         ArrivoVivo.condiviso.giro(nil, ultimo: stato)
         stato = nil
-        Task { await chiudi() }
     }
 
     func stoUscendo() {
-        guard let nuovo = motore?.stoUscendo() else { return }
+        guard let nuovo = segnaUscito() else { return }
+        Task { await mostra(nuovo) }
+    }
+
+    private func segnaUscito() -> StatoSegui? {
+        guard let nuovo = motore?.stoUscendo() else { return nil }
         stato = nuovo
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.idAvviso])
-        Task { await mostra(nuovo) }
+        return nuovo
     }
 
     /** "L'ho perso": si cerca un percorso nuovo, qualche secondo. */
@@ -391,22 +419,6 @@ final class Seguito: NSObject, ObservableObject {
         if programmati != viaggioProgrammato { viaggioProgrammato = programmati }
     }
 
-    /** I passi di un viaggio cominciato dall'orologio con Palina chiusa: le stesse notifiche, con gli stessi nomi. */
-    static func programmaSenzaFinestra(_ futuri: [AvvisoFuturo]) {
-        let ora = Int64(Date().timeIntervalSince1970 * 1000)
-        var programmati: [String: String] = [:]
-        for a in futuri {
-            let tra = Double(a.alleMs - ora) / 1000
-            guard tra > 1 else { continue }
-            UNUserNotificationCenter.current().add(UNNotificationRequest(
-                identifier: prefissoViaggio + a.id, content: contenutoViaggio(titolo: a.titolo, testo: a.testo),
-                trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)
-            ))
-            programmati[a.id] = "\(a.alleMs)|\(a.testo)"
-        }
-        UserDefaults.standard.set(programmati, forKey: "segui_viaggio")
-    }
-
     private static func contenutoViaggio(titolo: String, testo: String) -> UNMutableNotificationContent {
         let contenuto = UNMutableNotificationContent()
         contenuto.title = titolo
@@ -531,7 +543,7 @@ final class DelegatoNotifiche: NSObject, UNUserNotificationCenterDelegate {
         let avvisami = info["avvisami"] as? String ?? ""
         let apri = info["apri"] as? String ?? ""
         if risposta.actionIdentifier == Mattina.spegni {
-            await MainActor.run { Mattina.condivisa.spegniBuongiorno() }
+            await Mattina.condivisa.spegniBuongiorno()
             return
         }
         let cosa = risposta.actionIdentifier == "avvisami" && !avvisami.isEmpty ? avvisami : apri

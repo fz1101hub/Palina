@@ -107,6 +107,12 @@ class SpedizionePolso {
     private var ultimo = ""
     private var ultimoMs = 0L
 
+    /**
+     * Che non c'e' (piu') nessun viaggio e' gia' stato detto. All'inizio non si sa: l'app puo' essere stata
+     * chiusa a viaggio in corso, e l'orologio mostrerebbe ancora quello.
+     */
+    private var finitoDetto = false
+
     /** Il JSON da mandare, o null se all'orologio non serve niente di nuovo. */
     fun aggiorna(s: StatoSegui?, avvisi: List<AvvisoOra>, adessoMs: Long): String? {
         avvisi.lastOrNull()?.let {
@@ -114,11 +120,13 @@ class SpedizionePolso {
             eventoMs = adessoMs
         }
         if (s == null) {
-            val c = ultimo.isNotEmpty()
+            val daDire = !finitoDetto
+            finitoDetto = true
             evento = null
             ultimo = ""
-            return if (c) "" else null
+            return if (daDire) "" else null
         }
+        finitoDetto = false
         val visibile = listOf(s.titolo, s.titoloScheda, s.testoScheda, s.dettaglio, s.fase, evento?.id, eventoMs).joinToString("|")
         if (visibile == ultimo && adessoMs - ultimoMs < 2 * 60_000) return null
         ultimo = visibile

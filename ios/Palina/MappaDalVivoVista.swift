@@ -13,6 +13,7 @@ struct MappaDalVivoVista: View {
     @EnvironmentObject private var navigazione: Navigazione
     @Environment(\.scenePhase) private var fase
     @State private var motore: MotoreMezzi?
+    @State private var versione = -1
     @State private var stato: StatoMezziVicini?
     @State private var linea = ""
     @State private var scelto = ""
@@ -51,8 +52,10 @@ struct MappaDalVivoVista: View {
         // i mezzi ogni 15 secondi, solo con Palina davanti
         .task(id: "\(archivio.versione)#\(fase == .active)") {
             guard let orario = archivio.orario, fase == .active else { return }
-            let m = motore ?? MotoreMezzi(orario: orario)
+            // un orario nuovo chiude quello di prima: ci vuole anche un motore nuovo
+            let m = versione == archivio.versione ? (motore ?? MotoreMezzi(orario: orario)) : MotoreMezzi(orario: orario)
             motore = m
+            versione = archivio.versione
             while !Task.isCancelled {
                 await Davanti.aspetta()
                 _ = try? await m.aggiorna()

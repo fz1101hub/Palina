@@ -126,7 +126,8 @@ final class ArchivioWatch: NSObject, ObservableObject, WCSessionDelegate {
     /** Un passo dall'iPhone (vuoto: finito); con un avviso nuovo il polso vibra. */
     private func riceviViaggio(_ json: String?) {
         guard let json else { return }
-        let nuovo = CodificaPolso.shared.leggi(json: json)
+        // all'avvio iOS ridà l'ultimo contesto, anche di giorni fa: vale come quello salvato, per un'ora
+        let nuovo = CodificaPolso.shared.leggi(json: json).flatMap { Date().timeIntervalSince1970 * 1000 - Double($0.inviatoMs) < 3_600_000 ? $0 : nil }
         if let nuovo, let prima = viaggio, nuovo.inviatoMs < prima.inviatoMs { return }
         viaggio = nuovo
         memoria.set(json, forKey: "viaggio")
@@ -156,6 +157,8 @@ final class ArchivioWatch: NSObject, ObservableObject, WCSessionDelegate {
         let sessione = WCSession.default
         guard sessione.activationState == .activated, sessione.isReachable else { return }
         sessione.sendMessage(["azioneViaggio": cosa], replyHandler: nil, errorHandler: nil)
+        // finito: si toglie subito anche qui, senza aspettare la risposta
+        if cosa == "fine" { riceviViaggio("") }
     }
 
     private func ricevi(_ json: String?) {

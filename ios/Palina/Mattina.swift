@@ -24,6 +24,10 @@ final class Mattina: ObservableObject {
     /** Quando si e' preparata l'ultima volta quella di ogni mattina (l'ora scelta -> millisecondi). */
     private var preparate: [String: Double]
     private var alLavoro = false
+    /** Ogni giro forzato prende il posto di quello di prima, che si ferma: se no scriverebbe per ultimo quello vecchio. */
+    private var giro = 0
+    /** Girando la rotella dell'ora i cambi sono tanti: si prepara solo per l'ultimo. */
+    private var cambi = 0
 
     private var adesso: Int64 { Int64(Date().timeIntervalSince1970 * 1000) }
 
@@ -34,6 +38,18 @@ final class Mattina: ObservableObject {
     }
 
     func imposta(attivo: Bool? = nil, giorni: Set<Int>? = nil, minuti: Int? = nil, tragitto: String? = nil, entro: Int? = nil, orario: Orario?) {
+        salva(attivo: attivo, giorni: giorni, minuti: minuti, tragitto: tragitto, entro: entro)
+        cambi += 1
+        let mio = cambi
+        Task {
+            if attivo == true { await chiediNotifiche() }
+            if attivo == nil { try? await Task.sleep(nanoseconds: 700_000_000) }
+            guard mio == cambi else { return }
+            await programma(orario: orario, forza: true)
+        }
+    }
+
+    private func salva(attivo: Bool? = nil, giorni: Set<Int>? = nil, minuti: Int? = nil, tragitto: String? = nil, entro: Int? = nil) {
         let giorniOra = giorni ?? Set(scelta.giorni.map { Int(truncating: $0) })
         let json = motore.scrivi(
             attivo: attivo ?? scelta.attivo, giorni: giorniOra.sorted().map { KotlinInt(int: Int32($0)) }, minuti: Int32(minuti ?? Int(scelta.minuti)),
@@ -41,15 +57,18 @@ final class Mattina: ObservableObject {
         )
         memoria.set(json, forKey: "buongiorno")
         scelta = motore.leggi(json: json)
-        Task {
-            if attivo == true { await chiediNotifiche() }
-            await programma(orario: orario, forza: true)
-        }
     }
 
-    /** "Non mandarmelo piu'", dalla notifica (anche ad app chiusa). */
-    func spegniBuongiorno() {
-        imposta(attivo: false, orario: nil)
+    /** "Non mandarmelo piu'", dalla notifica: ad app chiusa iOS la riaddormenta appena questa finisce. */
+    func spegniBuongiorno() async {
+        salva(attivo: false)
+        cambi += 1
+        giro += 1
+        alLavoro = false
+        let centro = UNUserNotificationCenter.current()
+        centro.togliInAttesa(await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefisso) })
+        preparate = [:]
+        memoria.set(preparate, forKey: "buongiorno_preparate")
     }
 
     func impostaAvvisoBlocco(_ si: Bool) {
@@ -84,11 +103,14 @@ final class Mattina: ObservableObject {
         // due giri insieme farebbero due volte le stesse richieste
         guard !alLavoro || forza else { return }
         alLavoro = true
-        defer { alLavoro = false }
+        giro += 1
+        let mio = giro
+        defer { if mio == giro { alLavoro = false } }
         let centro = UNUserNotificationCenter.current()
         let mattine = motore.prossimi(s: scelta, adessoMs: adesso, quante: 2).map { Int64(truncating: $0) }
         let vive = Set(mattine.map { Self.prefisso + String($0) })
         let vecchie = await centro.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.prefisso) && !vive.contains($0) }
+        guard mio == giro else { return }
         centro.togliInAttesa(vecchie)
         preparate = preparate.filter { vive.contains(Self.prefisso + $0.key) }
         for alle in mattine {
@@ -96,6 +118,7 @@ final class Mattina: ObservableObject {
             let ogni: Int64 = mancano < 3 * 3_600_000 ? 10 * 60_000 : 4 * 3_600_000
             if !forza, let prima = preparate[String(alle)], adesso - Int64(prima) < ogni { continue }
             let pronta = await prepara(alle, orario)
+            guard mio == giro else { return }
             guard scelta.attivo, !Task.isCancelled else { continue }
             guard let n = pronta else {
                 // tolto l'ultimo tragitto: quella di prima parlerebbe ancora di lui

@@ -21,10 +21,6 @@ final class PonteWatch: NSObject, WCSessionDelegate {
 
     // --- il viaggio al polso
 
-    /** Un pulsante del viaggio toccato sull'orologio. */
-    var azioneViaggio: (@MainActor (String) -> Void)?
-    /** Fa partire il viaggio guidato (Seguito, quando il motore e' pronto); nil: Palina e' in sottofondo senza finestra. */
-    var guida: (@MainActor (String) async -> StatoSegui?)?
     private let spedizione = SpedizionePolso()
     /** L'ultimo stato mandato: "Sono sveglio" lo rimanda senza la sveglia. */
     private var ultimoViaggio: StatoSegui?
@@ -125,6 +121,23 @@ final class PonteWatch: NSObject, WCSessionDelegate {
         return try? await CasaAlPolso.shared.cerca(orario: orario, casa: Servizi.condivisi.ultimoMezzo.casa, qui: qui, quiMs: quando, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
     }
 
+    /** Chi guida il viaggio, anche quando e' l'orologio ad aver svegliato Palina e non c'e' ancora una finestra. */
+    private func guida() async -> Seguito? {
+        let seguito = Seguito.condiviso
+        if !seguito.pronto {
+            guard let orario = await orarioPerOrologio() else { return nil }
+            if !seguito.pronto { seguito.prepara(orario: orario) }
+        }
+        return seguito
+    }
+
+    /** Un messaggio dall'orologio va finito anche ad app chiusa: senza, iOS puo' fermare Palina a meta'. */
+    private func finoInFondo(_ lavoro: () async -> Void) async {
+        let id = UIApplication.shared.beginBackgroundTask(withName: "orologio")
+        await lavoro()
+        if id != .invalid { UIApplication.shared.endBackgroundTask(id) }
+    }
+
     /**
      * Il viaggio scelto al polso. Con Palina chiusa i passi arrivano lo stesso (le notifiche si programmano
      * tutte subito); per i ritardi serve aprirla, e una notifica sull'iPhone lo dice.
@@ -132,18 +145,7 @@ final class PonteWatch: NSObject, WCSessionDelegate {
     private func guidaACasa(_ azione: String) async -> Bool {
         let adesso = Int64(Date().timeIntervalSince1970 * 1000)
         guard let json = CasaAlPolso.shared.viaggio(azione: azione, adessoMs: adesso) else { return false }
-        var stato = await guida?(json)
-        if stato == nil, let orario = await orarioPerOrologio() {
-            // senza finestra: il viaggio si salva, e Palina lo riprende appena si apre
-            let motore = MotoreSegui(orario: orario)
-            motore.impostaSveglia(codice: Sveglia.condivisa.scelta)
-            stato = motore.avviaViaggio(json: json)
-            if let s = stato {
-                UserDefaults.standard.set(s.json, forKey: "seguito")
-                Seguito.programmaSenzaFinestra(s.futuri)
-            }
-        }
-        guard let stato else { return false }
+        guard let seguito = await guida(), await seguito.guida(json), let stato = seguito.stato else { return false }
         viaggio(stato, avvisi: [])
         if UIApplication.shared.applicationState != .active {
             let c = UNMutableNotificationContent()
@@ -174,7 +176,13 @@ final class PonteWatch: NSObject, WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         guard let azione = message["azioneViaggio"] as? String else { return }
         Task { @MainActor in
-            if CasaAlPolso.shared.eAzione(azione: azione) { _ = await self.guidaACasa(azione) } else { self.azioneViaggio?(azione) }
+            await self.finoInFondo {
+                if CasaAlPolso.shared.eAzione(azione: azione) {
+                    _ = await self.guidaACasa(azione)
+                } else {
+                    await self.guida()?.dalPolso(azione)
+                }
+            }
         }
     }
 

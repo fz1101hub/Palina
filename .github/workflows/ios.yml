@@ -467,6 +467,9 @@ jobs:
           prova_schermata ios-84b-segui-ogni-giorno 25 -apri "fermata:$lido" -apriPrimoTreno YES
           prova_schermata ios-84c-segui-scelte 25 -apri "fermata:$lido" -apriPrimoTreno YES -provaTreno YES
           prova_schermata ios-85-conviene 12 -apri conviene:1
+          # la Live Activity in tutti i passi, con l'altezza misurata (iOS taglia oltre 160 punti)
+          prova_schermata ios-95-blocco 8 -apri blocco:1
+          prova_schermata ios-96-blocco-fondo 8 -apri blocco:1 -inFondo YES
           prova_schermata ios-86-biglietti 25 -apri biglietti:1
           prova_schermata ios-87-prima-o-dopo 35 -apri "tragitto:$cipro" -provaQuando YES
           prova_schermata ios-88-settimana 25 -apri settimana:1 -provaAvvisi YES

@@ -183,20 +183,23 @@ struct SchedaSeguito: View {
     let stato: StatoSegui
     /** Fuori dalla schermata del viaggio: il pulsante per aprirla. */
     var conPassi = true
+    @Environment(\.dynamicTypeSize) private var grandezza
     @EnvironmentObject private var seguito: Seguito
     @EnvironmentObject private var navigazione: Navigazione
     @AppStorage("cifre_led") private var cifreLed = true
 
     var body: some View {
         let conto = Date(timeIntervalSince1970: Double(stato.contoMs) / 1000)
+        // col testo molto grande uno sotto l'altro: affiancati resterebbero poche lettere
+        let riga = grandezza.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 10))
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
+            riga {
                 if !stato.linea.isEmpty { BadgeLinea(nome: stato.linea, colore: stato.colore, grande: true) }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(stato.titoloScheda).font(.headline).foregroundStyle(Tavolozza.accento).lineLimit(2)
                     Text(stato.testoScheda).font(.footnote).foregroundStyle(.secondary).lineLimit(3)
                 }
-                Spacer()
+                if !grandezza.isAccessibilitySize { Spacer() }
                 if stato.contoMs > 0 {
                     Group {
                         // l'ora letta una volta: tra due letture l'intervallo potrebbe rovesciarsi
