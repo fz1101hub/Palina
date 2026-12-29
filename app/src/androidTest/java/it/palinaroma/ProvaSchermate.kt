@@ -22,6 +22,7 @@ import it.palinaroma.dati.Infomobilita
 import it.palinaroma.dati.Luogo
 import it.palinaroma.dati.TipoLuogo
 import it.palinaroma.dati.Meteo
+import it.palinaroma.dati.MioTreno
 import it.palinaroma.dati.SceltaUltimoMezzo
 import it.palinaroma.dati.Transitous
 import it.palinaroma.dati.statoFerroAdesso
@@ -1404,8 +1405,8 @@ class ProvaSchermate {
             aspetta(By.res("una-novita"), 15_000, "le novita'")
             attendi(800)
             schermata("102-novita")
-            premi(By.desc("Provala: Taxi"), 10_000, "«Provala» dei taxi")
-            aspetta(By.res("chiama-taxi"), 15_000, "i taxi")
+            premi(By.desc("Provala: Mappa della metro"), 10_000, "«Provala» della mappa della metro")
+            aspetta(By.res("mappa-rete"), 15_000, "la mappa della metro")
             tornaA(By.res("cerca"), "la Home")
 
             apriImpostazioni("dati")
@@ -1439,6 +1440,123 @@ class ProvaSchermate {
         }
         // si e' gia' in Home: Indietro chiuderebbe l'app
         aspetta(By.res("cerca"), 10_000, "la Home")
+    }
+
+    /** La mappa della metro: si ingrandisce, e una stazione dell'elenco si apre. */
+    @Test
+    fun e3_mappaDellaMetro() {
+        pulsanteHome("rete")
+        val mappa = aspetta(By.res("mappa-rete"), 15_000, "la mappa")
+        attendi(7_000)
+        schermata("106-mappa-rete")
+        runCatching { mappa.pinchOpen(0.5f) }
+        attendi(1_000)
+        schermata("107-mappa-rete-vicina")
+        scorriFinoA(By.res("stazione-rete"))
+        attendi(500)
+        schermata("108-mappa-rete-elenco")
+        premi(By.res("stazione-rete"), 10_000, "una stazione")
+        if (aspettaUnoDi(15_000, "la stazione", By.res("nome-fermata"), By.res("scelta-stazione")) == 1) {
+            premi(By.res("scelta-stazione"), 10_000, "la metro o i treni")
+            aspetta(By.res("nome-fermata"), 15_000, "la stazione")
+        }
+        tornaA(By.res("mappa-rete"), "la mappa")
+        tornaA(By.res("cerca"), "la Home")
+    }
+
+    /** «Roma da vedere»: i luoghi con la fermata comoda, uno per tipo, e «Portami qui». */
+    @Test
+    fun e4_romaDaVedere() {
+        pulsanteHome("vedere")
+        aspetta(By.res("da-vedere"), 15_000, "l'elenco dei luoghi")
+        attendi(4_000)
+        schermata("109-da-vedere")
+        tocca(By.res("tipo-chiesa"))
+        aspetta(By.res("luogo-sanpietro"), 10_000, "San Pietro tra le chiese")
+        attendi(800)
+        schermata("110-da-vedere-chiese")
+        premi(By.res(Pattern.compile("portami-.+")), 10_000, "«Portami qui»")
+        aspetta(By.res("campo-a"), 15_000, "il tragitto")
+        assertTrue("la meta e' il luogo", StatoTragitto.a != null)
+        tornaA(By.res("da-vedere"), "i luoghi")
+        tornaA(By.res("cerca"), "la Home")
+        strumenti.runOnMainSync { StatoTragitto.a = null }
+    }
+
+    /** «Il tuo treno»: la carta in Home prima che parta, le scelte nelle Impostazioni, il controllo in sottofondo. */
+    @Test
+    fun e5_ilTuoTreno() {
+        telefono.executeShellCommand("pm grant $pacchetto android.permission.POST_NOTIFICATIONS")
+        val centro = strumenti.targetContext.getSystemService(android.app.NotificationManager::class.java)
+        val minuti = (minutiDelGiornoARoma(System.currentTimeMillis()) + 25) % 1440
+        try {
+            strumenti.runOnMainSync {
+                Archivio.salvaMioTreno(
+                    MioTreno("prova", "F:RL_ACILIA", "Acilia", "F:ROMALIDO", "Metromare", null, "Porta San Paolo", minuti, (1..7).toSet(), sempre = true),
+                )
+            }
+            aspetta(By.res("carta-treno"), 20_000, "la carta del treno in Home")
+            attendi(8_000)
+            schermata("111-il-tuo-treno-home")
+            kotlinx.coroutines.runBlocking { Sveglie.controllaTreni(strumenti.targetContext) }
+            attendi(1_500)
+            val titoli = centro.activeNotifications.map { it.notification.extras.getCharSequence("android.title").toString() }
+            assertTrue("la notifica del treno: $titoli", titoli.any { "Metromare" in it })
+            apriImpostazioni("notifiche")
+            scorriFinoA(By.res("miei-treni"))
+            attendi(500)
+            schermata("112-miei-treni")
+        } finally {
+            strumenti.runOnMainSync { Archivio.togliMioTreno("prova") }
+        }
+        tornaA(By.res("cerca"), "la Home")
+    }
+
+    /** «Ti conviene l'abbonamento?» e dove comprare il biglietto. */
+    @Test
+    fun e6_convieneEBiglietti() {
+        strumenti.runOnMainSync { Richieste.vai("conviene") }
+        aspetta(By.res("schermo-conviene"), 15_000, "il conto")
+        attendi(800)
+        val prima = aspetta(By.res("risposta-conto"), 10_000, "la risposta").text
+        schermata("113-conviene")
+        repeat(8) { tocca(By.res("meno")) }
+        val dopo = aspetta(By.res("risposta-conto"), 10_000, "la risposta").text
+        assertTrue("con due viaggi la risposta cambia: $prima", prima != dopo)
+        tornaA(By.res("cerca"), "la Home")
+        strumenti.runOnMainSync { Richieste.vai("acqua:biglietti") }
+        aspetta(By.res("nota-biglietti"), 15_000, "i punti vendita")
+        aspetta(By.res("punto"), 20_000, "il punto vendita piu' vicino")
+        attendi(5_000)
+        schermata("114-biglietti")
+        tornaA(By.res("cerca"), "la Home")
+    }
+
+    /** «Prima o dopo?» tra i risultati, e l'uscita della metro nel dettaglio. */
+    @Test
+    fun e7_primaODopo() {
+        try {
+            strumenti.runOnMainSync {
+                StatoTragitto.da = Luogo("Termini", "", 41.9009, 12.5020, TipoLuogo.LUOGO)
+                StatoTragitto.a = Luogo("Via Candia 10", "", 41.9078, 12.4486, TipoLuogo.INDIRIZZO)
+            }
+            tocca(By.res("come-arrivo"))
+            if (aspettaUnoDi(90_000, "i tragitti", By.res("tragitto"), By.textContains("Nessun tragitto"), By.textContains("Transitous")) != 0) return
+            attendi(2_000)
+            scorriFinoA(By.res("prima-o-dopo"))
+            tocca(By.res("prima-o-dopo"))
+            aspetta(By.res("quando-risposta"), 60_000, "quando conviene partire")
+            attendi(800)
+            schermata("115-prima-o-dopo")
+            premi(By.res("partenza-possibile"), 10_000, "un'altra partenza")
+            aspetta(By.res("tragitto"), 90_000, "i tragitti a quell'ora")
+        } finally {
+            tornaA(By.res("cerca"), "la Home")
+            strumenti.runOnMainSync {
+                StatoTragitto.a = null
+                StatoTragitto.da = Luogo.posizione()
+            }
+        }
     }
 
     @Test

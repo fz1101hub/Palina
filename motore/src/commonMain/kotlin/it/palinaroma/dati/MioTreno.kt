@@ -235,12 +235,9 @@ fun nuovoMioTreno(richiesta: RichiestaCorsa, stazione: String, nomeLinea: String
     val g = giornoDi(giornoARoma(ms))
     return MioTreno(
         "t" + adessoMs.toString(36), richiesta.fermataId, stazione, richiesta.lineaId, nomeLinea, richiesta.direzione, capolinea,
-        minutiDelGiorno(ms), if (g <= 5) Promemoria.FERIALI else setOf(g),
+        minutiDelGiornoARoma(ms), if (g <= 5) Promemoria.FERIALI else setOf(g),
     )
 }
-
-/** I minuti dalla mezzanotte di Roma di un istante. */
-fun minutiDelGiorno(ms: Long): Int = ((ms / 1000 - secondiARoma(giornoARoma(ms), 0, 0)) / 60).toInt().coerceIn(0, 1439)
 
 /** Quello gia' seguito che corrisponde alla [richiesta], o null. */
 fun mioTrenoDi(elenco: List<MioTreno>, richiesta: RichiestaCorsa): MioTreno? {

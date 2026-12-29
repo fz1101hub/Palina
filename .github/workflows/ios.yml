@@ -450,6 +450,16 @@ jobs:
           prova_schermata ios-76-taxi 25 -apri taxi:1
           prova_schermata ios-77-novita 10 -apri novita:1
           for passo in 1 2 3; do prova_schermata "ios-78-primo-avvio-$passo" 9 -apri inizio:1 -provaPasso $passo; done
+          # 26. Le funzioni della 0.39: la mappa della metro, Roma da vedere, il tuo treno, il conto
+          # dell'abbonamento, dove comprare il biglietto, prima o dopo
+          prova_schermata ios-80-mappa-metro 22 -apri rete:1
+          prova_schermata ios-81-mappa-metro-guasti 22 -apri rete:1 -provaAvvisi YES
+          prova_schermata ios-82-da-vedere 18 -apri vedere:1
+          prova_schermata ios-83-il-tuo-treno 25 -provaTreno YES
+          prova_schermata ios-84-il-tuo-treno-scelte 14 -apri impostazioni:notifiche:treno -provaTreno YES
+          prova_schermata ios-85-conviene 12 -apri conviene:1
+          prova_schermata ios-86-biglietti 25 -apri biglietti:1
+          prova_schermata ios-87-prima-o-dopo 35 -apri "tragitto:$cipro" -provaQuando YES
           # 24. Il viaggio a schermo spento: con la posizione permessa Palina resta sveglia dietro un'altra
           # app; con l'interruttore spento iOS la ferma. giri.txt dice quando ha girato il suo ciclo
           xcrun simctl privacy "$dispositivo" grant location it.palinaroma || true

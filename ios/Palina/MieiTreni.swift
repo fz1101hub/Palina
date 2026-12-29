@@ -29,7 +29,7 @@ final class MieiTreni: ObservableObject {
         dette = UserDefaults.standard.dictionary(forKey: "treni_detti") as? [String: String] ?? [:]
         controllate = UserDefaults.standard.dictionary(forKey: "treni_controllati") as? [String: Double] ?? [:]
         if Prova.treno {
-            let tra = MioTrenoKt.minutiDelGiorno(ms: adesso + 30 * 60_000)
+            let tra = RomaKt.minutiDelGiornoARoma(millisecondi: adesso + 30 * 60_000)
             elenco = [MioTreno(id: "prova", fermataId: "F:RL_ACILIA", stazione: "Acilia", lineaId: "F:ROMALIDO", nomeLinea: "Metromare", direzione: nil, capolinea: "Porta San Paolo", minuti: tra, giorni: Set((1...7).map { KotlinInt(int: $0) }), prima: 45, sempre: false, attivo: true)]
         }
     }
