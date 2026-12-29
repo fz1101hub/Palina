@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="9" failures="5" errors="0" skipped="0" time="0.000" timestamp="2026-12-29T16:20:55" hostname="localhost">
+  <testsuite name="it.palinaroma.orologio.ProvaOrologio" tests="9" failures="5" errors="0" skipped="0" time="142.953" timestamp="2026-12-29T16:20:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="a0_complicazione" classname="it.palinaroma.orologio.ProvaOrologio" time="0.030" />
+    <testcase name="a1_tabelloneDalTelefono" classname="it.palinaroma.orologio.ProvaOrologio" time="20.179">
+      <failure>java.lang.AssertionError: compare la fermata
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at it.palinaroma.orologio.ProvaOrologio.a1_tabelloneDalTelefono(ProvaOrologio.kt:77)
+</failure>
+    </testcase>
+    <testcase name="a2_riquadroEComplicazione" classname="it.palinaroma.orologio.ProvaOrologio" time="13.510" />
+    <testcase name="a3_lineaETreno" classname="it.palinaroma.orologio.ProvaOrologio" time="20.069">
+      <failure>java.lang.AssertionError: compare la fermata
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at it.palinaroma.orologio.ProvaOrologio.apriConTabellone(ProvaOrologio.kt:127)
+	at it.palinaroma.orologio.ProvaOrologio.a3_lineaETreno(ProvaOrologio.kt:143)
+</failure>
+    </testcase>
+    <testcase name="a3b_trenoECasa" classname="it.palinaroma.orologio.ProvaOrologio" time="20.076">
+      <failure>java.lang.AssertionError: compare la fermata
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at it.palinaroma.orologio.ProvaOrologio.apriConTabellone(ProvaOrologio.kt:127)
+	at it.palinaroma.orologio.ProvaOrologio.a3b_trenoECasa(ProvaOrologio.kt:170)
+</failure>
+    </testcase>
+    <testcase name="a4_seguireUnaLinea" classname="it.palinaroma.orologio.ProvaOrologio" time="20.118">
+      <failure>java.lang.AssertionError: compare la fermata
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at it.palinaroma.orologio.ProvaOrologio.apriConTabellone(ProvaOrologio.kt:127)
+	at it.palinaroma.orologio.ProvaOrologio.a4_seguireUnaLinea(ProvaOrologio.kt:195)
+</failure>
+    </testcase>
+    <testcase name="a4b_partenzeDalCapolinea" classname="it.palinaroma.orologio.ProvaOrologio" time="20.083">
+      <failure>java.lang.AssertionError: compare la fermata
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at it.palinaroma.orologio.ProvaOrologio.apriConTabellone(ProvaOrologio.kt:127)
+	at it.palinaroma.orologio.ProvaOrologio.a4b_partenzeDalCapolinea(ProvaOrologio.kt:241)
+</failure>
+    </testcase>
+    <testcase name="a5_widget" classname="it.palinaroma.orologio.ProvaOrologio" time="23.565" />
+    <testcase name="a6_viaggioAlPolso" classname="it.palinaroma.orologio.ProvaOrologio" time="5.323" />
+  </testsuite>
+</testsuites>
