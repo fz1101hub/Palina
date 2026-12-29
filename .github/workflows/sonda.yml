@@ -23,6 +23,7 @@ jobs:
           sparse-checkout: strumenti
       - name: Prova le fonti
         run: |
+          sudo apt-get install -y -q poppler-utils > /dev/null
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q gtfs-realtime-bindings==3.0.0
           /tmp/venv/bin/python strumenti/sonda.py
