@@ -286,7 +286,7 @@ data class CartaTragitto(
     val sosta: String? = null,
     /** "Cambio stretto a Termini: 3 min", o null (vedi CambiSicuri.kt). */
     val cambio: String? = null,
-    /** Quel cambio e' piu' facile perderlo che no. */
+    /** Quel cambio riesce meno di sette volte su dieci. */
     val cambioARischio: Boolean = false,
 )
 
