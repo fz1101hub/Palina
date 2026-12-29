@@ -213,6 +213,10 @@ struct SezioneImpostazioniVista: View {
                 case SezioniImpostazioni.shared.VIAGGIO: viaggio
                 case SezioniImpostazioni.shared.BIGLIETTI:
                     Section { SceltaAbbonamento() } footer: { Text(TestiAbbonamento.shared.SPIEGAZIONE) }.posto("abbonamento", evidenza)
+                    Section {
+                        RigaApriVista(titolo: TestiConto.shared.TITOLO, sotto: "", codice: "apri-conviene", dove: .conviene)
+                        RigaApriVista(titolo: TestiPunti.shared.DOVE_BIGLIETTI, sotto: "", codice: "apri-rivendite", dove: .biglietti)
+                    }
                 case SezioniImpostazioni.shared.ASPETTO: aspettoELingua
                 default: dati
                 }
@@ -334,6 +338,7 @@ struct SezioneImpostazioniVista: View {
             }
         }
         .posto("promemoria", evidenza)
+        PannelloMieiTreni().posto("treno", evidenza)
         Section {
             RigaApriVista(titolo: TestiZtl.shared.SERA_PRIMA, sotto: TestiZtl.shared.TITOLO, codice: "apri-ztl", dove: .ztl)
         }

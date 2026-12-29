@@ -153,9 +153,12 @@ final class Servizi: ObservableObject {
     // MARK: - Ultimo mezzo per casa
 
     func impostaUltimoMezzo(_ scelta: SceltaUltimoMezzo) {
+        let casaCambiata = (ultimoMezzo.casa != nil) != (scelta.casa != nil)
         ultimoMezzo = scelta
         memoria.set(CodificaUltimoMezzo.shared.scrivi(s: scelta), forKey: "ultimo_mezzo")
         Task { await programma() }
+        // "Portami a casa" tra le scorciatoie dell'icona
+        if casaCambiata { Scorciatoie.daCapo() }
     }
 
     /** Cosa direbbe stasera, con quello che Palina sa adesso (per le Impostazioni). */

@@ -29,13 +29,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import it.palinaroma.ui.ConvieneSchermo
 import it.palinaroma.ui.CorsaSchermo
+import it.palinaroma.ui.DaVedereSchermo
 import it.palinaroma.ui.DettaglioTragittoSchermo
 import it.palinaroma.ui.FermataSchermo
 import it.palinaroma.ui.HomeSchermo
 import it.palinaroma.ui.LineaSchermo
 import it.palinaroma.ui.PartenzeSchermo
 import it.palinaroma.dati.Archivio
+import it.palinaroma.ponte.chiedeCasa
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.NuovaVersione
 import it.palinaroma.dati.rispostaQuantoManca
@@ -65,6 +68,7 @@ import it.palinaroma.ui.ZtlSchermo
 import it.palinaroma.ui.HomeSempliceSchermo
 import it.palinaroma.ui.IncontroSchermo
 import it.palinaroma.ui.MappaDalVivoSchermo
+import it.palinaroma.ui.MappaReteSchermo
 import it.palinaroma.ui.PercorsoSempliceSchermo
 import it.palinaroma.ui.SceltaAuto
 import it.palinaroma.ui.SceltaVolo
@@ -307,6 +311,7 @@ private fun Navigazione() {
                 cosa.removePrefix("fermata:").takeIf { it.isNotBlank() }?.let(apriFermata)
             }
             // "Quanto manca": la fermata e i tempi letti ad alta voce (assistente o scorciatoia)
+            cosa.startsWith("voce:") && chiedeCasa(cosa.removePrefix("voce:")) -> eseguiRichiesta("casa")
             cosa.startsWith("voce:") -> {
                 val orario = withTimeoutOrNull(20_000) { Archivio.orario.first { it != null } }
                 val testo = cosa.removePrefix("voce:")

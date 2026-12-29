@@ -283,6 +283,12 @@ class MotoreTragitti(private var orario: Orario) {
         stato()
     }
 
+    /** "Prima o dopo?": quanto dura lo stesso viaggio partendo intorno all'ora cercata. Null con un'ora di arrivo. */
+    suspend fun quandoPartire(): EsitoQuandoPartire? = withContext(Dispatchers.Main) {
+        val q = richiesta?.takeIf { !it.arrivaEntro } ?: return@withContext null
+        quandoPartire(orario, q.da, q.a, q.istante, evitateAdesso())
+    }
+
     /** L'ordine dei risultati: "" (prima le partenze piu' vicine), "cambi", "piedi". */
     fun ordina(ordine: String) {
         this.ordine = ordine

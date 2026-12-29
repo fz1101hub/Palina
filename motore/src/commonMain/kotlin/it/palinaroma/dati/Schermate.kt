@@ -368,8 +368,27 @@ class MotoreCorsa(private val orario: Orario, private val treno: String) {
     suspend fun aggiorna(): StatoCorsa = withContext(Dispatchers.Main) {
         val richiesta = TrenoOrologio.leggi(treno)
             ?: return@withContext StatoCorsa(tx("Treno"), null, null, emptyList(), -1, tx("Richiesta non valida."))
-        statoCorsa(calcolaCorsaOrologio(orario, richiesta), adessoMs())
+        val corsa = calcolaCorsaOrologio(orario, richiesta)
+        if (corsa.errore == null) ultima = corsa
+        statoCorsa(corsa, adessoMs())
     }
+
+    private var ultima: CorsaOrologio? = null
+
+    private val richiesta: RichiestaCorsa? get() = TrenoOrologio.leggi(treno)?.let { RichiestaCorsa(it.corsaId, it.fermataId, it.lineaId, it.direzione, it.previsto, it.corsaAstral, it.ritardo) }
+
+    /** Il treno da seguire ogni giorno ("Il tuo treno"): null finche' non si sa, o se dalla stazione aperta non parte. */
+    fun daSeguire(): MioTreno? {
+        val r = richiesta ?: return null
+        val c = ultima ?: return null
+        val qui = c.qui ?: return null
+        if (qui >= c.fermate.lastIndex) return null
+        val stazione = orario.fermata(r.fermataId)?.nome ?: return null
+        return nuovoMioTreno(r, stazione, nomeLineaCorsa(null, r.lineaId, orario), c.fermate.last().nome)
+    }
+
+    /** Quello gia' seguito, se c'e'. */
+    fun seguito(elenco: List<MioTreno>): MioTreno? = richiesta?.let { mioTrenoDi(elenco, it) }
 }
 
 /** Le fermate di un treno pronte da disegnare (sull'iPhone e sull'Apple Watch). */

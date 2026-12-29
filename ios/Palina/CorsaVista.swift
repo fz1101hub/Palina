@@ -6,6 +6,7 @@ struct CorsaVista: View {
     let treno: String
     @EnvironmentObject private var archivio: Archivio
     @State private var stato: StatoCorsa?
+    @State private var motore: MotoreCorsa?
 
     var body: some View {
         ScrollViewReader { scorri in
@@ -18,6 +19,7 @@ struct CorsaVista: View {
                             if let fonte = stato.fonte { Text(fonte).font(.footnote).foregroundStyle(Tavolozza.accento) }
                         }
                     }
+                    if let motore, stato.errore == nil { SeguiOgniGiorno(motore: motore) }
                     if let errore = stato.errore {
                         Text(errore).foregroundStyle(.secondary)
                     }
@@ -46,6 +48,7 @@ struct CorsaVista: View {
     private func segui() async {
         guard let orario = archivio.orario else { return }
         let motore = MotoreCorsa(orario: orario, treno: treno)
+        self.motore = motore
         while !Task.isCancelled {
             await Davanti.aspetta()
             if let nuovo = try? await motore.aggiorna() { stato = nuovo }

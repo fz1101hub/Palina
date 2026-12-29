@@ -1,5 +1,7 @@
 package it.palinaroma.ponte
 
+import it.palinaroma.dati.normalizza
+import it.palinaroma.dati.TestiSemplice
 import it.palinaroma.dati.CartaSalvato
 import it.palinaroma.dati.CodificaPartenze
 import it.palinaroma.dati.Json
@@ -380,10 +382,15 @@ fun vociWidget(d: DatiWidget?, adessoMs: Long, minuti: Int = 60): String {
 /** Una scorciatoia dell'icona (tenendola premuta). */
 data class Scorciatoia(val id: String, val titolo: String, val breve: String)
 
-/** Le scorciatoie: fermata piu' vicina, i primi tragitti salvati, numero della palina. */
-fun scorciatoie(salvati: List<TragittoSalvato>): List<Scorciatoia> {
+/** Le scorciatoie: "Portami a casa" (se si sa dov'e'), fermata piu' vicina, i primi tragitti salvati, numero della palina. */
+fun scorciatoie(salvati: List<TragittoSalvato>, conCasa: Boolean): List<Scorciatoia> {
     val vicina = Scorciatoia("vicina", tx("Fermata più vicina"), tx("Più vicina"))
     val palina = Scorciatoia("palina", tx("Numero della palina"), tx("Palina"))
     val tragitti = salvati.take(2).map { Scorciatoia("tragitto:" + it.id, it.nome, it.nome.take(24)) }
-    return listOfNotNull(vicina, tragitti.getOrNull(0), palina, tragitti.getOrNull(1))
+    val casa = if (conCasa) Scorciatoia("casa", TestiSemplice.A_CASA, TestiSemplice.A_CASA) else null
+    // quattro al massimo: oltre, i telefoni non le mostrano
+    return listOfNotNull(casa, vicina, tragitti.getOrNull(0), palina, tragitti.getOrNull(1)).take(4)
 }
+
+/** Detto all'assistente: "Portami a casa" (non una fermata che si chiama "Casa"). */
+fun chiedeCasa(testo: String): Boolean = normalizza(testo).let { it == normalizza(TestiSemplice.A_CASA) || it == "portami a casa" }

@@ -21,14 +21,18 @@ import kotlinx.coroutines.flow.asStateFlow
 object Scorciatoie {
     /** Le icone del disegno: segnaposto, percorso, tastierino. */
     private fun icona(id: String): Int = when {
+        id == "casa" -> R.drawable.ic_scorciatoia_tragitto
         id == "vicina" -> R.drawable.ic_scorciatoia_vicina
         id.startsWith("tragitto:") -> R.drawable.ic_scorciatoia_tragitto
         else -> R.drawable.ic_scorciatoia_palina
     }
 
     fun aggiorna(context: Context) {
-        val elenco = scorciatoie(Archivio.salvati.value).mapIndexed { i, s ->
-            ShortcutInfoCompat.Builder(context, s.id)
+        val elenco = scorciatoie(Archivio.salvati.value, Archivio.ultimoMezzo.value.casa != null).mapIndexed { i, s ->
+            val b = ShortcutInfoCompat.Builder(context, s.id)
+            // "Hey Google, apri Portami a casa su Palina"
+            if (s.id == "casa") b.addCapabilityBinding("actions.intent.OPEN_APP_FEATURE", "feature", listOf(s.titolo))
+            b
                 .setShortLabel(s.breve)
                 .setLongLabel(s.titolo)
                 .setRank(i)

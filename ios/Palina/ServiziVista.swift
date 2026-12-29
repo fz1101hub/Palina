@@ -69,6 +69,7 @@ struct PulsantiHome: View {
                     .accessibilityAddTraits(.isButton)
                     .accessibilityLabel([TestiStatoMetro.shared.TITOLO, servizi.statoMetro?.riassunto].compactMap { $0 }.joined(separator: ". "))
                     .accessibilityIdentifier("stato-metro")
+                pulsante(TestiMappaRete.shared.TITOLO, "rete") { navigazione.percorso.append(.rete) }
                 pulsante(TestiInquadra.shared.TITOLO, "inquadra") { navigazione.percorso.append(.inquadra) }
                 if servizi.mappaDalVivo { pulsante(TestiMezziVicini.shared.BREVE, "mappa") { navigazione.percorso.append(.mappa) } }
                 if servizi.biglietto?.valido(adessoMs: adessoMs()) != true, servizi.abbonamento?.valido(ms: adessoMs()) != true {
@@ -87,6 +88,7 @@ struct PulsantiHome: View {
                 pulsante(TestiRaggio.shared.TITOLO, "raggio") { navigazione.percorso.append(.raggio) }
                 pulsante(TestiIncontro.shared.TITOLO, "incontro") { navigazione.percorso.append(.incontro) }
                 pulsante(TestiPunti.shared.TITOLO, "acqua") { navigazione.percorso.append(.acqua(nil)) }
+                pulsante(TestiDaVedere.shared.TITOLO, "vedere") { navigazione.percorso.append(.vedere) }
                 pulsante("ZTL", "ztl") { navigazione.percorso.append(.ztl) }
                 pulsante(TestiVolo.shared.TITOLO, "volo") {
                     SceltaVolo.condivisa.apri()
@@ -267,6 +269,7 @@ struct StatoMetroVista: View {
 
     var body: some View {
         List {
+            Section { NavigationLink(TestiMappaRete.shared.TITOLO, value: Destinazione.rete).foregroundStyle(Tavolozza.accento).accessibilityIdentifier("apri-rete") }
             if let s = servizi.statoMetro {
                 Section {
                     ForEach(s.linee, id: \.lineaId) { l in
@@ -361,6 +364,7 @@ struct MeseVista: View {
                 barre(TestiDiario.shared.LINEE, r.linee)
                 barre(TestiDiario.shared.FERMATE, r.fermate)
             }
+            Section { NavigationLink(TestiConto.shared.TITOLO, value: Destinazione.conviene).foregroundStyle(Tavolozza.accento).accessibilityIdentifier("apri-conto") }
             Section { InterruttoreMese() }
         }
         .listStyle(.insetGrouped)

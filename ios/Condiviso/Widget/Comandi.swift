@@ -25,9 +25,9 @@ enum Comandi {
 
 struct PortamiACasaIntent: AppIntent {
     static var title: LocalizedStringResource = "Portami a casa"
+    static var description = IntentDescription("Il percorso più facile da dove sei fino a casa.")
+    // anche per Siri: "Portami a casa con Palina" (le frasi in Voce.swift)
     static var openAppWhenRun = true
-    // solo per il pulsante: nell'app Comandi Rapidi c'e' gia' "Quanto manca"
-    static var isDiscoverable = false
 
     @MainActor
     func perform() async throws -> some IntentResult {
@@ -38,8 +38,8 @@ struct PortamiACasaIntent: AppIntent {
 
 struct FermataVicinaIntent: AppIntent {
     static var title: LocalizedStringResource = "Fermata più vicina"
+    static var description = IntentDescription("I tempi alla fermata più vicina a te.")
     static var openAppWhenRun = true
-    static var isDiscoverable = false
 
     @MainActor
     func perform() async throws -> some IntentResult {

@@ -91,6 +91,7 @@ struct PalinaApp: App {
                     await AvvisiLinee.controlla(orario: orario, preferiti: preferiti, salvati: salvati, promemorie: promemorie)
                     await Servizi.condivisi.leggiCalendario()
                     await Mattina.condivisa.programma(orario: orario)
+                    await MieiTreni.condivisi.programma(orario: orario)
                 }
                 .onChange(of: preferiti.fermate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
                 .onChange(of: preferiti.fissate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
@@ -108,6 +109,7 @@ struct PalinaApp: App {
                                 await Servizi.condivisi.aggiornaStatoMetroSeVecchio()
                                 await Servizi.condivisi.aggiorna()
                                 await Mattina.condivisa.programma(orario: archivio.orario)
+                                await MieiTreni.condivisi.programma(orario: archivio.orario)
                             }
                         }
                     }
@@ -157,6 +159,7 @@ struct PalinaApp: App {
                         await Servizi.condivisi.aggiorna()
                         await Servizi.condivisi.aggiornaStatoMetro()
                         await Mattina.condivisa.programma(orario: archivio.orario, forza: true)
+                        await MieiTreni.condivisi.programma(orario: archivio.orario, daCapo: true)
                     }
                 }
                 // "Svegliami alla fermata": sopra a tutto finche' non si tocca "Sono sveglio"
@@ -172,6 +175,8 @@ struct PalinaApp: App {
             await DatiWidgetIphone.condiviso.calcolaInSfondo()
             guard !Task.isCancelled else { return }
             await DatiWidgetIphone.condiviso.avvisiInSfondo()
+            guard !Task.isCancelled else { return }
+            await MieiTreni.condivisi.inSottofondo()
             guard !Task.isCancelled else { return }
             await Mattina.condivisa.inSottofondo()
             guard !Task.isCancelled else { return }
@@ -290,7 +295,12 @@ enum Destinazione: Hashable {
     /** Nasoni e bagni (da te, o da una fermata), le ZTL. */
     case acqua(PostoAcqua?)
     case taxi
+    case biglietti
     case ztl
+    /** La mappa della metro, "Roma da vedere", "Ti conviene l'abbonamento?". */
+    case rete
+    case vedere
+    case conviene
 }
 
 /** Una linea da aprire: la direzione e, se si arriva da una fermata, la corsa da evidenziare. */
@@ -351,7 +361,11 @@ struct Principale: View {
                     case .auto: AutoMetroVista()
                     case .acqua(let da): AcquaVista(da: da)
                     case .taxi: AcquaVista(da: nil, inizio: "taxi")
+                    case .biglietti: AcquaVista(da: nil, inizio: "biglietti")
                     case .ztl: ZtlVista()
+                    case .rete: MappaReteVista()
+                    case .vedere: DaVedereVista()
+                    case .conviene: ConvieneVista()
                     }
                 }
         }
@@ -405,7 +419,7 @@ struct Principale: View {
     }
 
     private static let schermate: [String: Destinazione] = [
-        "ztl": .ztl, "acqua": .acqua(nil), "acqua:taxi": .taxi, "mappa": .mappa, "incontro": .incontro, "mese": .mese,
+        "ztl": .ztl, "acqua": .acqua(nil), "acqua:taxi": .taxi, "acqua:biglietti": .biglietti, "rete": .rete, "vedere": .vedere, "conviene": .conviene, "mappa": .mappa, "incontro": .incontro, "mese": .mese,
         "storico": .storico, "inquadra": .inquadra, "raggio": .raggio, "novita": .novita(0), "backup": .backup,
     ]
 
@@ -536,6 +550,10 @@ enum Prova {
         case "novita": return [.novita(Int32(parti[1]) ?? 0)]
         case "inizio": return [.primoAvvio]
         case "taxi": return [.taxi]
+        case "biglietti": return [.biglietti]
+        case "rete": return [.rete]
+        case "vedere": return [.vedere]
+        case "conviene": return [.conviene]
         case "viaggio": return [.viaggio]
         case "backup": return [.impostazioni, .backup]
         case "palina": return [.cercaPalina]
@@ -605,6 +623,12 @@ enum Prova {
 
     /** `-provaBuongiorno YES`: nelle impostazioni, il buongiorno. */
     static var buongiorno: Bool { UserDefaults.standard.bool(forKey: "provaBuongiorno") }
+
+    /** `-provaQuando YES`: tra i risultati di un tragitto, "Prima o dopo?" gia' aperto. */
+    static var quando: Bool { UserDefaults.standard.bool(forKey: "provaQuando") }
+
+    /** `-provaTreno YES`: un treno seguito ogni giorno, che parte tra mezz'ora. */
+    static var treno: Bool { UserDefaults.standard.bool(forKey: "provaTreno") }
 
     /** `-provaStorico YES`: due avvisi ricevuti di esempio. */
     static var storico: Bool { UserDefaults.standard.bool(forKey: "provaStorico") }

@@ -94,5 +94,24 @@ struct ScorciatoiePalina: AppShortcutsProvider {
             shortTitle: "Quanto manca",
             systemImageName: "bus"
         )
+        AppShortcut(
+            intent: PortamiACasaIntent(),
+            phrases: [
+                "Portami a casa con \(.applicationName)",
+                "Come torno a casa con \(.applicationName)",
+                "Torna a casa con \(.applicationName)",
+            ],
+            shortTitle: "Portami a casa",
+            systemImageName: "house"
+        )
+        AppShortcut(
+            intent: FermataVicinaIntent(),
+            phrases: [
+                "Fermata più vicina con \(.applicationName)",
+                "Apri la fermata più vicina su \(.applicationName)",
+            ],
+            shortTitle: "Fermata più vicina",
+            systemImageName: "mappin.and.ellipse"
+        )
     }
 }

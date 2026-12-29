@@ -446,6 +446,8 @@ struct TragittiVista: View {
                 .listRowBackground(Color.clear)
                 .accessibilityIdentifier("ordine")
             }
+            // quanto cambia partendo un po' prima o un po' dopo (non con un'ora di arrivo)
+            if !stato.carte.isEmpty, stato.quando != 2 { PannelloQuandoPartire() }
             if !stato.carte.isEmpty {
                 Section {
                     ForEach(Array(stato.carte.enumerated()), id: \.offset) { i, carta in
@@ -1153,6 +1155,9 @@ private struct BloccoMezzo: View {
                     }
                 }
                 if let scendi = blocco.scendi { RigaTappaVista(riga: scendi) }
+                if let uscita = blocco.uscita {
+                    Label(uscita, systemImage: "figure.walk.departure").font(.subheadline.weight(.semibold)).foregroundStyle(Tavolozza.accento).accessibilityIdentifier("uscita-metro")
+                }
                 ForEach(Array(blocco.avvisi.enumerated()), id: \.offset) { _, avviso in
                     Label(avviso, systemImage: "exclamationmark.triangle.fill")
                         .font(.footnote)

@@ -404,6 +404,8 @@ data class BloccoTragitto(
     val note: String = "",
     /** "Sosta a Farmacia: 10:12 – 10:30", se prima di questo pezzo ci si ferma. */
     val sostaPrima: String? = null,
+    /** Scendendo dalla metro: "Esci su Via Cipro", se si sa e conta. */
+    val uscita: String? = null,
 )
 
 /** Il dettaglio di un tragitto: intestazione, estremi e blocchi. */
@@ -460,7 +462,7 @@ fun dettaglioTragitto(t: Tragitto, affidabilita: DatiAffidabilita? = null): Dett
                 note = noteTratto(tr, affidabilita),
             )
         }
-    }.mapIndexed { i, b -> if (t.sosta?.tratto == i) b.copy(sostaPrima = testoSosta(t.sosta)) else b },
+    }.mapIndexed { i, b -> b.copy(sostaPrima = if (t.sosta?.tratto == i) testoSosta(t.sosta) else null, uscita = uscitaDelTratto(t, i, OpzioniTragitti.senzaGradini)?.testo) },
 )
 
 /** "La vettura 4012 è a 300 m dalla fermata · rilevata 20 s fa". */

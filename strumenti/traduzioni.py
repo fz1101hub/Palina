@@ -84,6 +84,10 @@ SIRI_IPHONE = [
     "Quanto manca",
     "I prossimi passaggi a una fermata preferita, letti da Siri.",
     "Fermata",
+    "Portami a casa",
+    "Fermata più vicina",
+    "Il percorso più facile da dove sei fino a casa.",
+    "I tempi alla fermata più vicina a te.",
 ]
 
 INFO_PLIST = {

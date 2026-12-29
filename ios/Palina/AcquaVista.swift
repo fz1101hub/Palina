@@ -2,7 +2,7 @@ import MapKit
 import SwiftUI
 import Motore
 
-// "Acqua, bagni e taxi": nasoni, fontanelle, bagni pubblici e posteggi dei taxi piu' vicini, a te o
+// "Acqua, bagni, taxi, biglietti": nasoni, fontanelle, bagni pubblici e posteggi dei taxi piu' vicini, a te o
 // alla fermata da cui si arriva. I dati sono dentro l'app (motore, PuntiUtili.kt): funziona anche senza rete.
 
 /** La fermata da cui si apre. */
@@ -23,7 +23,7 @@ struct AcquaVista: View {
     @State private var zona: MKCoordinateRegion?
     @State private var centrata = false
 
-    /** [inizio]: "acqua", "bagni" o "taxi". */
+    /** [inizio]: "acqua", "bagni", "taxi" o "biglietti". */
     init(da: PostoAcqua?, inizio: String = "acqua") {
         self.da = da
         _cosa = State(initialValue: Prova.bagni ? "bagni" : inizio)
@@ -45,6 +45,7 @@ struct AcquaVista: View {
                 Text(testi.ACQUA).tag("acqua")
                 Text(testi.BAGNI).tag("bagni")
                 Text(testi.TAXI).tag("taxi")
+                Text(testi.BIGLIETTI).tag("biglietti")
             }
             .pickerStyle(.segmented)
             .padding(.horizontal)
@@ -65,6 +66,7 @@ struct AcquaVista: View {
                         Text(testi.CHIAMA_NOTA).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
+                if cosa == "biglietti" { Text(testi.BIGLIETTI_NOTA).font(.footnote).accessibilityIdentifier("nota-biglietti") }
                 if let s = scelto { riga(s).listRowBackground(Tavolozza.oro.opacity(0.18)) }
                 if let vicini {
                     if vicini.isEmpty { Text(testi.nessuno(cosa: cosa)).foregroundStyle(.secondary) }
@@ -146,6 +148,10 @@ struct AcquaVista: View {
         switch tipo {
         case "bagno": return "toilet.fill"
         case "taxi": return "car.fill"
+        case "metro": return "tram.fill"
+        case "macchinetta", "biglietteria": return "ticket.fill"
+        case "tabacchi": return "storefront.fill"
+        case "edicola": return "newspaper.fill"
         default: return "drop.fill"
         }
     }
@@ -154,6 +160,9 @@ struct AcquaVista: View {
         switch tipo {
         case "bagno": return .purple
         case "taxi": return Tavolozza.inchiostro
+        // chi li vende di sicuro si distingue da chi di solito li vende
+        case "metro", "macchinetta", "biglietteria": return .green
+        case "tabacchi", "edicola": return .gray
         default: return .blue
         }
     }

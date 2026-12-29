@@ -233,12 +233,14 @@ suspend fun controllaTreno(orario: Orario, t: MioTreno, parte: Long): NotiziaTre
 fun nuovoMioTreno(richiesta: RichiestaCorsa, stazione: String, nomeLinea: String, capolinea: String, adessoMs: Long = adessoMs()): MioTreno {
     val ms = richiesta.previsto * 1000
     val g = giornoDi(giornoARoma(ms))
-    val mezzanotte = secondiARoma(giornoARoma(ms), 0, 0)
     return MioTreno(
         "t" + adessoMs.toString(36), richiesta.fermataId, stazione, richiesta.lineaId, nomeLinea, richiesta.direzione, capolinea,
-        ((richiesta.previsto - mezzanotte) / 60).toInt().coerceIn(0, 1439), if (g <= 5) Promemoria.FERIALI else setOf(g),
+        minutiDelGiorno(ms), if (g <= 5) Promemoria.FERIALI else setOf(g),
     )
 }
+
+/** I minuti dalla mezzanotte di Roma di un istante. */
+fun minutiDelGiorno(ms: Long): Int = ((ms / 1000 - secondiARoma(giornoARoma(ms), 0, 0)) / 60).toInt().coerceIn(0, 1439)
 
 /** Quello gia' seguito che corrisponde alla [richiesta], o null. */
 fun mioTrenoDi(elenco: List<MioTreno>, richiesta: RichiestaCorsa): MioTreno? {

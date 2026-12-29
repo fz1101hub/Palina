@@ -194,6 +194,8 @@ struct HomeVista: View {
                 SchedaSeguito(stato: s)
             }
         }
+        // il treno di ogni giorno, quando sta per partire
+        CarteMieiTreni()
         if servizi.biglietto?.valido(adessoMs: Int64(Date().timeIntervalSince1970 * 1000)) == true {
             Section { SchedaBiglietto() }
         }

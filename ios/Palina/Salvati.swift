@@ -97,11 +97,19 @@ enum PosizioneRicordata {
 /** Le scorciatoie tenendo premuta l'icona (testi dal motore, come su Android). */
 @MainActor
 enum Scorciatoie {
+    private static var ultimi: [TragittoSalvato] = []
+
+    /** Con gli stessi tragitti salvati (e' cambiata la casa). */
+    static func daCapo() { aggiorna(salvati: ultimi) }
+
     static func aggiorna(salvati: [TragittoSalvato]) {
-        UIApplication.shared.shortcutItems = WidgetTelefonoKt.scorciatoie(salvati: salvati).map { s in
+        ultimi = salvati
+        UIApplication.shared.shortcutItems = WidgetTelefonoKt.scorciatoie(salvati: salvati, conCasa: Servizi.condivisi.ultimoMezzo.casa != nil).map { s in
             let icona: UIApplicationShortcutIcon
             if s.id == "vicina" {
                 icona = UIApplicationShortcutIcon(systemImageName: "mappin.and.ellipse")
+            } else if s.id == "casa" {
+                icona = UIApplicationShortcutIcon(systemImageName: "house")
             } else if s.id == "palina" {
                 icona = UIApplicationShortcutIcon(systemImageName: "circle.grid.3x3")
             } else {

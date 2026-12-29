@@ -606,10 +606,13 @@ object Archivio {
     // --- ultimo mezzo per casa, biglietto, pioggia, calendario, il tuo mese
 
     fun impostaUltimoMezzo(scelta: SceltaUltimoMezzo) {
+        val casaCambiata = (ultimoMezzo.value.casa != null) != (scelta.casa != null)
         _ultimoMezzo.value = scelta
         // dove torni la sera non finisce nel backup di Google
         memoriaQui.edit().putString("ultimo_mezzo", CodificaUltimoMezzo.scrivi(scelta)).apply()
         quandoCambianoSveglie?.invoke(app)
+        // "Portami a casa" tra le scorciatoie dell'icona
+        if (casaCambiata) quandoCambia?.invoke(app)
     }
 
     /** "Ho timbrato": il conto alla rovescia parte adesso ([tipo] null: via il biglietto). */
