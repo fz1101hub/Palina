@@ -37,8 +37,11 @@ data class StazioneMappa(
 
 data class ScambioMappa(val x1: Double, val y1: Double, val x2: Double, val y2: Double)
 
-/** Il nome di una linea in un riquadro del suo colore. */
-data class TargaMappa(val testo: String, val x: Double, val y: Double, val larghezza: Double, val colore: Long)
+/** Il nome di una linea in un riquadro del suo colore; [ferma]: bordo e scritta rossi, la linea non passa (tutta o in parte). */
+data class TargaMappa(val testo: String, val x: Double, val y: Double, val larghezza: Double, val colore: Long, val ferma: Boolean)
+
+/** Una linea che oggi non ha corse, per l'elenco sotto la mappa: "Tram 5", "Oggi non passa: c'e' il bus 19BUS". */
+data class LineaSenzaCorse(val id: String, val nome: String, val testo: String)
 
 data class DisegnoMappa(
     val larghezza: Double,
@@ -51,6 +54,8 @@ data class DisegnoMappa(
     val scritte: List<ScrittaMappa>,
     /** Sotto la mappa: le linee che non vanno, "Metro A: servizio interrotto". */
     val stato: StatoFerro?,
+    /** I tram e le ferrovie che nell'orario di oggi non hanno corse: sulla mappa sono tratteggiati. */
+    val senzaCorse: List<LineaSenzaCorse>,
 )
 
 object TestiMappaRete {
@@ -60,7 +65,9 @@ object TestiMappaRete {
     val UFFICIALE: String get() = tx("Mappa ufficiale di ATAC")
     val METRO: String get() = tx("Metro e ferrovie")
     val TRENI: String get() = tx("Treni di Trenitalia")
-    val NOTA: String get() = tx("Schema disegnato da Palina, non in scala. I colori delle FL servono solo a distinguerle; i tram sono quelli che oggi hanno corse in orario.")
+    val NOTA: String get() = tx("Schema disegnato da Palina, non in scala. Tratteggiato: lì adesso non passa nessuno.")
+    val SENZA_CORSE: String get() = tx("Linee che oggi non passano")
+    fun nonPassa(bus: String?): String = if (bus == null) tx("Oggi non ha corse in orario.") else tx("Oggi non passa: c'è il bus {0}.", bus)
     const val PAGINA_ATAC = "https://www.atac.roma.it/utility/mappe"
 }
 
@@ -103,19 +110,19 @@ object MappaRete {
             "d" -> Triple(9.0, 4.0, "d")
             "g" -> Triple(0.0, 19.0, "c")
             "u" -> Triple(0.0, -9.0, "c")
-            else -> Triple(-8.0, -6.0, "s")
+            else -> Triple(0.0, 0.0, "c")
         }
         return NodoTram(nome, lat, lon, x, y, if (lato.isEmpty()) null else ScrittaMappa(etichetta.split('\n'), x + dx, y + dy, come, 400, 10.5, tenue = true))
     }
 
     private val nodiTram: List<NodoTram> by lazy {
         listOf(
-            nodo("Mancini", 41.9305, 12.4646, 440.0, 262.0, "s"), nodo("Flaminio", 41.9120, 12.4762, 480.0, 420.0), nodo("Belle Arti", 41.9208, 12.4723, 440.0, 354.0, "a"),
+            nodo("Mancini", 41.9305, 12.4646, 440.0, 262.0, "s"), nodo("Flaminio", 41.9120, 12.4762, 480.0, 420.0), nodo("Belle Arti", 41.9208, 12.4723, 440.0, 354.0),
             nodo("Valle Giulia", 41.9168, 12.4812, 588.0, 354.0, "d"), nodo("Buenos Aires", 41.9180, 12.5004, 634.0, 434.0, "s"), nodo("Policlinico", 41.9073, 12.5137, 690.0, 490.0),
             nodo("Porta Maggiore", 41.8915, 12.5158, 700.0, 640.0, "u", "P.ta Maggiore"), nodo("Manzoni", 41.8903, 12.5064, 620.0, 640.0), nodo("Colosseo", 41.8899, 12.4942, 500.0, 680.0),
             nodo("Circo Massimo", 41.8834, 12.4880, 500.0, 725.0), nodo("Piramide", 41.8771, 12.4816, 500.0, 780.0), nodo("Porta Portese", 41.8838, 12.4743, 412.0, 800.0, "g", "Porta\nPortese"),
             nodo("Trastevere", 41.8733, 12.4660, 343.0, 786.0), nodo("Casaletto", 41.8774, 12.4404, 170.0, 800.0, "g"), nodo("Termini", 41.9010, 12.5015, 620.0, 560.0),
-            nodo("Venezia", 41.8962, 12.4806, 412.0, 640.0, "u"), nodo("Piazza dei Gerani", 41.8845, 12.5570, 960.0, 640.0, "u"), nodo("Togliatti", 41.8935, 12.5790, 1040.0, 618.0, "d"),
+            nodo("Venezia", 41.8962, 12.4806, 412.0, 640.0, "u"), nodo("Piazza dei Gerani", 41.8845, 12.5570, 880.0, 640.0, "g", "P. dei Gerani"), nodo("Togliatti", 41.8935, 12.5790, 1040.0, 600.0, "d"),
             nodo("Risorgimento", 41.9065, 12.4580, 404.0, 376.0, "s"),
         )
     }
@@ -128,12 +135,19 @@ object MappaRete {
             t("Porta Maggiore", "Manzoni", "700,640;620,640"), t("Manzoni", "Colosseo", "620,640;596,664;526,664;500,680"), t("Colosseo", "Circo Massimo", "491,680;491,725"),
             t("Circo Massimo", "Piramide", "491,725;491,780"), t("Piramide", "Porta Portese", "491,780;491,790;481,800;412,800"), t("Porta Portese", "Trastevere", "412,800;360,800;343,786"),
             t("Trastevere", "Casaletto", "343,786;329,800;170,800"), t("Trastevere", "Venezia", "343,786;412,717;412,640"), t("Termini", "Porta Maggiore", "620,589;671,640;700,640"),
-            t("Porta Maggiore", "Piazza dei Gerani", "700,640;960,640"), t("Porta Maggiore", "Togliatti", "700,640;722,618;1040,618"), t("Belle Arti", "Risorgimento", "440,354;426,354;404,376"),
+            t("Porta Maggiore", "Piazza dei Gerani", "700,640;880,640"), t("Porta Maggiore", "Togliatti", "700,640;740,600;1040,600"), t("Belle Arti", "Risorgimento", "440,354;426,354;404,376"),
         )
     }
 
+    /** Le linee dei tram e dove sta la loro targa. */
+    private val TARGHE_TRAM = listOf("2" to PuntoMappa(440.0, 238.0), "3" to PuntoMappa(655.0, 376.0), "5" to PuntoMappa(925.0, 640.0), "8" to PuntoMappa(125.0, 800.0), "14" to PuntoMappa(1134.0, 600.0), "19" to PuntoMappa(404.0, 352.0))
+
+    /** La Termini-Centocelle, che e' del comune e non di Cotral. */
+    private val CENTOCELLE = punti("620,589;647,616;960,616")
+    private const val COLORE_CENTOCELLE = 0xFF555B63L
+
     /** I nodi dei tram toccati da un percorso, in ordine. */
-    private fun nodiDi(fermate: List<Punto>): List<NodoTram> {
+    private fun nodiDi(fermate: List<Fermata>): List<NodoTram> {
         val esito = ArrayList<NodoTram>()
         for (f in fermate) {
             val n = nodiTram.map { it to metriVicini(f.lat, f.lon, it.lat, it.lon) }.filter { it.second < 320 }.minByOrNull { it.second }?.first ?: continue
@@ -235,11 +249,26 @@ object MappaRete {
         return Guasti(ferme, chiuse)
     }
 
-    /** Il disegno. [tram]: i percorsi dei tram di oggi, ognuno con le sue fermate. */
-    fun disegno(tram: List<List<Punto>>, guasti: Guasti, stato: StatoFerro?): DisegnoMappa {
+    /**
+     * Le linee dei tram e la Termini-Centocelle nell'orario di oggi: id -> le fermate di ogni direzione (vuoto:
+     * non ha corse). [bus]: il bus che ne ha preso il posto, se si riconosce dal nome.
+     */
+    class CorseTram(val percorsi: Map<String, List<List<Fermata>>>, val bus: Map<String, String>) {
+        fun passa(linea: String): Boolean = percorsi[linea].orEmpty().any { it.isNotEmpty() }
+    }
+
+    /** Il disegno. [corse] null: l'orario non c'e' ancora, e nessuno e' dato per fermo. */
+    fun disegno(corse: CorseTram?, guasti: Guasti, stato: StatoFerro?): DisegnoMappa {
         val esito = ArrayList<TracciaMappa>()
-        val coppie = tram.flatMap { nodiDi(it).zipWithNext() }.map { (a, b) -> setOf(a.nome, b.nome) }.filter { it in trattiTram }.distinct()
-        coppie.mapTo(esito) { TracciaMappa(COLORE_TRAM, 3.0, arrotonda(trattiTram.getValue(it), 12.0), false) }
+        val percorsi = corse?.percorsi?.filterKeys { it != LineeFerro.TERMINI_CENTOCELLE }?.values?.flatten().orEmpty()
+        val serviti = percorsi.flatMap { nodiDi(it).zipWithNext() }.map { (a, b) -> setOf(a.nome, b.nome) }.toSet()
+        // un tratto senza tram, o con tutte le sue linee interrotte da un avviso, e' tratteggiato
+        for ((tratto, punti) in trattiTram) {
+            val fermo = corse != null && tratto !in serviti
+            esito.add(TracciaMappa(COLORE_TRAM, if (fermo) 2.0 else 3.0, arrotonda(punti, 12.0), fermo))
+        }
+        val centocelleFerma = corse != null && !corse.passa(LineeFerro.TERMINI_CENTOCELLE) || LineeFerro.TERMINI_CENTOCELLE in guasti.ferme
+        esito.add(TracciaMappa(COLORE_CENTOCELLE, if (centocelleFerma) 2.4 else 4.0, arrotonda(CENTOCELLE, 12.0), centocelleFerma))
         // prima le linee sottili, sopra quelle della metro
         for (t in tracce.sortedBy { it.spessore }) {
             val linea = arrotonda(t.spigoli)
@@ -261,34 +290,51 @@ object MappaRete {
             if (b < tutta - 1) esito.add(TracciaMappa(t.colore, t.spessore, pezzo(linea, b, tutta), false))
             esito.add(TracciaMappa(t.colore, t.spessore * 0.45, pezzo(linea, a, b), true))
         }
-        val nodi = coppie.flatten().toSet()
-        val suoi = nodiTram.filter { it.nome in nodi && it.scritta != null }.map { n ->
-            StazioneMappa(n.nome, n.x, n.y, COLORE_TRAM, 3.4, true, n.scritta, false, emptyList(), n.nome)
-        }
+        val fermateTram = percorsi.flatten()
+        val suoi = nodiTram.filter { it.scritta != null }.map { n ->
+            // dove adesso passa un tram si toccano i suoi tempi
+            val qui = fermateTram.map { it to metriVicini(it.lat, it.lon, n.lat, n.lon) }.filter { it.second < 320 }.minByOrNull { it.second }?.first
+            StazioneMappa(n.nome, n.x, n.y, COLORE_TRAM, 3.4, true, n.scritta, false, listOfNotNull(qui?.id), n.nome)
+        } + StazioneMappa("Centocelle", 960.0, 616.0, COLORE_CENTOCELLE, 3.1, false, null, false, emptyList(), "Centocelle")
         val tutte = stazioni.map { s -> if (s.fermate.any { it in guasti.chiuse }) s.copy(chiusa = true, perVoce = s.nome + ", " + tx("chiusa")) else s }
-        val targhe = TARGHE_MAPPA.map { r -> r.split('|') }.filter { it[0] != "Tram" || coppie.isNotEmpty() }.map { c ->
-            val p = punto(c[1])
-            TargaMappa(c[0], p.x, p.y, 12 + 8.2 * c[0].length, colore(c[2]))
+        fun targa(testo: String, p: PuntoMappa, colore: Long, ferma: Boolean) = TargaMappa(testo, p.x, p.y, 12 + 8.2 * testo.length, colore, ferma)
+        val sigle = mapOf("A" to "MEA", "B" to "MEB", "B1" to "MEB1", "C" to "MEC", "Metromare" to LineeFerro.METROMARE, "Roma Nord" to "F:RVURB")
+        val targhe = TARGHE_MAPPA.map { r -> r.split('|') }.filter { it[0] != "Tram" }.map { c -> targa(c[0], punto(c[1]), colore(c[2]), (sigle[c[0]] ?: c[0]) in guasti.ferme) } +
+            TARGHE_TRAM.map { (n, p) -> targa("Tram $n", p, COLORE_TRAM, corse != null && !corse.passa(n) || n in guasti.ferme) } +
+            targa("Termini-Centocelle", PuntoMappa(1052.0, 619.0), COLORE_CENTOCELLE, centocelleFerma)
+        val senzaCorse = if (corse == null) emptyList() else (TARGHE_TRAM.map { it.first } + LineeFerro.TERMINI_CENTOCELLE).filter { !corse.passa(it) }.map { id ->
+            LineaSenzaCorse(id, if (id == LineeFerro.TERMINI_CENTOCELLE) "Termini-Centocelle" else "Tram $id", TestiMappaRete.nonPassa(corse.bus[id]))
         }
         val frecce = FRECCE_MAPPA.map { r -> r.split('|').let { c -> punto(c[1]).let { ScrittaMappa(listOf("→ " + c[0]), it.x, it.y, "c", 400, 11.0, tenue = true) } } }
         return DisegnoMappa(
             LARGHEZZA, ALTEZZA, arrotonda(punti(TEVERE_MAPPA.first()), 40.0), esito,
             SCAMBI_MAPPA.map { r -> punti(r).let { ScambioMappa(it[0].x, it[0].y, it[1].x, it[1].y) } }, tutte + suoi, targhe,
-            frecce + ScrittaMappa(listOf(tx("Tevere")), 412.0, 200.0, "s", 400, 12.0, tenue = true), stato,
+            frecce + ScrittaMappa(listOf(tx("Tevere")), 412.0, 200.0, "s", 400, 12.0, tenue = true), stato, senzaCorse,
+        )
+    }
+
+    /** I tram e la Termini-Centocelle nell'orario di oggi. Legge il database. */
+    fun corseTram(orario: Orario): CorseTram {
+        val linee = TARGHE_TRAM.map { it.first } + LineeFerro.TERMINI_CENTOCELLE
+        // "19BUS" fa il giro del 19
+        val bus = orario.tutteLeLinee.filter { it.tipo == 3 && Rete.di(it.id) == Rete.ROMA }.map { it.nome }
+        return CorseTram(
+            linee.associateWith { l -> (0..1).map { d -> orario.fermateDelPercorso(l, d) }.filter { it.isNotEmpty() } },
+            linee.mapNotNull { l -> bus.firstOrNull { it.uppercase() == l + "BUS" || it.uppercase() == l + "NAV" }?.let { l to it } }.toMap(),
         )
     }
 
     /** La mappa di adesso. Legge l'orario e gli avvisi: senza rete resta il disegno, senza lo stato. */
     suspend fun carica(orario: Orario?): DisegnoMappa = withContext(dispatcherDati) {
         val adesso = adessoMs()
-        val tram = orario?.let { o -> runCatching { o.tutteLeLinee.filter { it.tipo == 0 && Rete.di(it.id) == Rete.ROMA }.flatMap { l -> (0..1).map { d -> o.fermateDelPercorso(l.id, d).map { Punto(it.lat, it.lon) } } } }.getOrNull() }.orEmpty().filter { it.isNotEmpty() }
+        val corse = orario?.let { runCatching { corseTram(it) }.getOrNull() }
         val notizie = Infomobilita.inCorso()
         val stato = runCatching { statoFerro(notizie, orario?.caricaReteOraria(giornoDiServizio(adesso)), adesso) }.getOrNull()
-        disegno(tram, guasti(notizie, adesso), stato)
+        disegno(corse, guasti(notizie, adesso), stato)
     }
 
     /** Il disegno subito, senza aspettare niente: tutte le linee, nessun guasto. */
-    fun vuota(): DisegnoMappa = disegno(emptyList(), Guasti(emptyMap(), emptySet()), null)
+    fun vuota(): DisegnoMappa = disegno(null, Guasti(emptyMap(), emptySet()), null)
 
     /** La stazione toccata nel punto [x], [y] del foglio, entro [raggio]; vale anche toccare il nome. */
     fun tocca(d: DisegnoMappa, x: Double, y: Double, raggio: Double): StazioneMappa? {

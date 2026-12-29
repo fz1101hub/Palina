@@ -12,7 +12,7 @@ class MappaReteTest {
     fun ilFoglioEIntero() {
         val d = MappaRete.vuota()
         assertTrue(d.stazioni.size > 140)
-        for (s in d.stazioni) assertTrue(s.nome, s.x in 0.0..d.larghezza && s.y in 0.0..d.altezza && s.fermate.isNotEmpty())
+        for (s in d.stazioni) assertTrue(s.nome, s.x in 0.0..d.larghezza && s.y in 0.0..d.altezza && (s.tram || s.nome == "Centocelle" || s.fermate.isNotEmpty()))
         for (t in d.tracce) assertTrue(t.punti.size >= 2 && !t.ferma)
         // tutte le stazioni della metro, una volta sola
         val metro = d.stazioni.flatMap { it.fermate }.filter { Regex("[ABC]P\\d+").matches(it) }
@@ -45,7 +45,7 @@ class MappaReteTest {
     @Test
     fun iPezziFermiELeStazioniChiuse() {
         val g = MappaRete.guasti(listOf(notizia("Metro A, stop Battistini-Ottaviano", "MEA", StatoServizio.INTERROTTA), notizia("Metro B, chiusa stazione Policlinico", "MEB", StatoServizio.STAZIONE_CHIUSA)), adesso)
-        val d = MappaRete.disegno(emptyList(), g, null)
+        val d = MappaRete.disegno(null, g, null)
         val ferme = d.tracce.filter { it.ferma }
         assertEquals(1, ferme.size)
         // da Battistini (130) a Ottaviano (382)
@@ -53,17 +53,36 @@ class MappaReteTest {
         assertEquals(382.0, ferme.first().punti.maxOf { it.x }, 1.0)
         assertEquals(listOf("Policlinico"), d.stazioni.filter { it.chiusa }.map { it.nome })
         // senza una tratta e' ferma tutta
-        val tutta = MappaRete.disegno(emptyList(), MappaRete.guasti(listOf(notizia("Metro C, servizio interrotto", "MEC", StatoServizio.INTERROTTA)), adesso), null)
+        val tutta = MappaRete.disegno(null, MappaRete.guasti(listOf(notizia("Metro C, servizio interrotto", "MEC", StatoServizio.INTERROTTA)), adesso), null)
         assertEquals(1, tutta.tracce.count { it.ferma })
         assertEquals(1110.0, tutta.tracce.first { it.ferma }.punti.maxOf { it.y }, 1.0)
     }
 
+    private fun f(id: String, lat: Double, lon: Double) = Fermata(id, id, id, lat, lon)
+
     @Test
-    fun iTramSeguonoLOrario() {
-        assertTrue(MappaRete.vuota().stazioni.none { it.tram })
-        // un 8 che da Casaletto torna a piazza Venezia
-        val d = MappaRete.disegno(listOf(listOf(Punto(41.8774, 12.4404), Punto(41.8733, 12.4660), Punto(41.8962, 12.4806))), MappaRete.Guasti(emptyMap(), emptySet()), null)
-        assertEquals(2, d.tracce.count { it.colore == MappaRete.COLORE_TRAM })
-        assertEquals(setOf("Casaletto", "Venezia"), d.stazioni.filter { it.tram }.map { it.nome }.toSet())
+    fun iTramFermiSonoSegnalati() {
+        // senza orario nessuno e' dato per fermo
+        assertTrue(MappaRete.vuota().tracce.none { it.ferma } && MappaRete.vuota().targhe.none { it.ferma } && MappaRete.vuota().senzaCorse.isEmpty())
+        // oggi solo l'8, da Casaletto a piazza Venezia
+        val otto = listOf(listOf(f("a", 41.8774, 12.4404), f("b", 41.8733, 12.4660), f("c", 41.8962, 12.4806)))
+        val d = MappaRete.disegno(MappaRete.CorseTram(mapOf("8" to otto), mapOf("19" to "19BUS")), MappaRete.Guasti(emptyMap(), emptySet()), null)
+        assertEquals(2, d.tracce.count { it.colore == MappaRete.COLORE_TRAM && !it.ferma })
+        assertTrue(d.tracce.count { it.colore == MappaRete.COLORE_TRAM && it.ferma } > 12)
+        assertEquals(listOf("Tram 8"), d.targhe.filter { it.testo.startsWith("Tram") && !it.ferma }.map { it.testo })
+        assertTrue(d.targhe.first { it.testo == "Termini-Centocelle" }.ferma)
+        assertEquals(listOf("2", "3", "5", "14", "19", "RMG"), d.senzaCorse.map { it.id })
+        assertEquals("Oggi non passa: c'è il bus 19BUS.", d.senzaCorse.first { it.id == "19" }.testo)
+        assertEquals("Oggi non ha corse in orario.", d.senzaCorse.first { it.id == "5" }.testo)
+        // si toccano le fermate dove passa
+        assertEquals(listOf("a"), d.stazioni.first { it.nome == "Casaletto" }.fermate)
+        assertTrue(d.stazioni.first { it.nome == "Togliatti" }.fermate.isEmpty())
+    }
+
+    @Test
+    fun laTargaDellaLineaFerma() {
+        val d = MappaRete.disegno(null, MappaRete.guasti(listOf(notizia("Metro C, servizio interrotto", "MEC", StatoServizio.INTERROTTA)), adesso), null)
+        assertTrue(d.targhe.filter { it.testo == "C" }.all { it.ferma })
+        assertTrue(d.targhe.filter { it.testo == "A" }.none { it.ferma })
     }
 }
