@@ -140,6 +140,8 @@ data class NotiziaTreno(
     /** Per non ripetere la stessa notizia. */
     val chiave: String,
     val perVoce: String,
+    /** I minuti di ritardo, se si sanno. */
+    val ritardo: Int = 0,
 )
 
 private const val RITARDO_CHE_CONTA = 3
@@ -150,8 +152,8 @@ private const val RITARDO_CHE_CONTA = 3
  */
 fun notiziaTreno(t: MioTreno, parte: Long, partenze: List<PartenzaTransitous>?, corsa: DettaglioCorsa?, astral: PassaggioLinea?): NotiziaTreno {
     val titolo = tx("{0} delle {1}", t.nomeLinea.ifEmpty { tx("Treno") }, oraARoma(parte))
-    fun notizia(stato: StatoTreno, testo: String, problema: Boolean, segno: String = ""): NotiziaTreno =
-        NotiziaTreno(t, parte, stato, titolo, testo, problema, t.id + "|" + giornoARoma(parte) + "|" + stato.name + "|" + segno, "$titolo. $testo")
+    fun notizia(stato: StatoTreno, testo: String, problema: Boolean, segno: String = "", ritardo: Int = 0): NotiziaTreno =
+        NotiziaTreno(t, parte, stato, titolo, testo, problema, t.id + "|" + giornoARoma(parte) + "|" + stato.name + "|" + segno, "$titolo. $testo", ritardo)
 
     val stessa = partenze.orEmpty().filter { (t.lineaId in candidatiLinea(it.lineaId) || it.lineaId == t.lineaId) && (t.direzione == null || it.direzione == null || it.direzione == t.direzione) }.sortedBy { it.previsto }
     val questa = stessa.minByOrNull { abs(it.previsto - parte) }?.takeIf { abs(it.previsto - parte) <= 90_000 }
@@ -182,7 +184,7 @@ fun notiziaTreno(t: MioTreno, parte: Long, partenze: List<PartenzaTransitous>?, 
         ritardo >= RITARDO_CHE_CONTA -> notizia(
             StatoTreno.RITARDO, tx("{0} min di ritardo: parte alle {1}.", ritardo, oraARoma(parte + ritardo * 60_000L)) +
                 (if (qui?.binarioCambiato == true) " " + tx("Cambia binario: parte dal {0}.", binario.orEmpty()) else dalBinario),
-            true, (ritardo / 5).toString() + "|" + (binario.takeIf { qui?.binarioCambiato == true }.orEmpty()),
+            true, (ritardo / 5).toString() + "|" + (binario.takeIf { qui?.binarioCambiato == true }.orEmpty()), ritardo,
         )
         qui?.binarioCambiato == true -> notizia(StatoTreno.BINARIO, tx("Cambia binario: parte dal {0}.", binario.orEmpty()), true, binario.orEmpty())
         dalVivo -> notizia(StatoTreno.IN_ORARIO, tx("In orario.") + dalBinario, false)

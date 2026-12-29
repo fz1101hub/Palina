@@ -1,8 +1,10 @@
 package it.palinaroma.ponte
 
+import it.palinaroma.dati.CodificaVociTreno
 import it.palinaroma.dati.Json
 import it.palinaroma.dati.Rete
 import it.palinaroma.dati.ScriviJson
+import it.palinaroma.dati.VoceTreno
 import it.palinaroma.dati.decimali
 import it.palinaroma.dati.oraARoma
 import it.palinaroma.dati.separatoreDecimale
@@ -43,8 +45,14 @@ object Ponte {
     /** Il telefono pubblica il viaggio in corso ("Guidami", "Avvisami"), a ogni passo ([ViaggioPolso] in JSON; vuoto: e' finito). */
     const val VIAGGIO = "/palina/viaggio"
 
-    /** L'orologio risponde: "uscito", "successivo", "fine", "sveglio" (messaggio). */
+    /** L'orologio risponde: "uscito", "successivo", "fine", "sveglio", "casa:0" (guidami con il primo viaggio per casa). */
     const val AZIONE_VIAGGIO = "/palina/azione-viaggio"
+
+    /** L'orologio chiede la strada per casa (messaggio vuoto). */
+    const val RICHIESTA_CASA = "/palina/richiesta-casa"
+
+    /** Il telefono pubblica i viaggi per casa ([CasaPolso] in JSON). */
+    const val CASA = "/palina/casa"
 
     /** La "capacita'" che l'orologio dichiara: con Palina al polso le vibrazioni le fa lui. */
     const val CAPACITA_OROLOGIO = "palina_orologio"
@@ -290,6 +298,10 @@ data class TabelloneOrologio(
     val fermate: List<FermataOrologio>,
     /** Una nota per tutto il tabellone: "Roma Mobilità ora non pubblica il tempo reale". */
     val nota: String? = null,
+    /** Le prossime partenze dei treni seguiti (vedi TrenoAdesso.kt). */
+    val treni: List<VoceTreno> = emptyList(),
+    /** Sul telefono si e' scelta la casa: dall'orologio si puo' chiedere la strada. */
+    val casa: Boolean = false,
 )
 
 /** Il tabellone in JSON e ritorno. */
@@ -299,6 +311,8 @@ object CodificaOrologio {
             put("v", 1)
             put("creato", t.creato)
             t.nota?.let { put("nota", it) }
+            if (t.treni.isNotEmpty()) put("treniTuoi", t.treni.map { CodificaVociTreno.json(it) })
+            if (t.casa) put("casa", true)
             put(
                 "fermate",
                 t.fermate.map { f ->
@@ -341,6 +355,8 @@ object CodificaOrologio {
             TabelloneOrologio(
                 creato = o.lungo("creato") ?: 0L,
                 nota = o.testoO("nota").ifEmpty { null },
+                treni = oggetti(o["treniTuoi"]).mapNotNull { CodificaVociTreno.da(it) },
+                casa = o["casa"] == true,
                 fermate = oggetti(o["fermate"]).map { f ->
                     FermataOrologio(
                         id = f.testoO("id"),

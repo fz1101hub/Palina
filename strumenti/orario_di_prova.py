@@ -30,7 +30,7 @@ def ha_partenze(db):
 
 def scarica(nome, dove):
     file = os.path.join(dove, nome + ".deflate")
-    subprocess.run(["curl", "-sSfL", "--retry", "3", "-o", file, INDIRIZZO + nome + ".deflate"], check=True)
+    subprocess.run(["curl", "-sSfL", "--retry", "6", "--retry-all-errors", "-o", file, INDIRIZZO + nome + ".deflate"], check=True)
     compresso = open(file, "rb").read()
     db = os.path.join(dove, nome)
     open(db, "wb").write(zlib.decompress(compresso, -15))

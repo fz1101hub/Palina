@@ -284,6 +284,10 @@ data class CartaTragitto(
     val condivisione: String? = null,
     /** "Sosta a Farmacia: 10:12 – 10:30", o null. */
     val sosta: String? = null,
+    /** "Cambio stretto a Termini: 3 min", o null (vedi CambiSicuri.kt). */
+    val cambio: String? = null,
+    /** Quel cambio e' piu' facile perderlo che no. */
+    val cambioARischio: Boolean = false,
 )
 
 /** Il colore di un tratto: quello della linea, se Transitous lo da', o porpora. */
@@ -294,7 +298,9 @@ fun cartaTragitto(
     adessoMs: Long,
     ultime: Map<String, String> = emptyMap(),
     condivisione: Map<String, String> = emptyMap(),
+    cambi: Map<String, List<CambioTragitto>> = emptyMap(),
 ): CartaTragitto {
+    val stretto = peggiore(cambi[t.chiave])
     val primo = t.mezzi.firstOrNull()
     val testoPrimo = primo?.let {
         val tra = ((it.partenza - adessoMs) / 60_000).toInt()
@@ -306,7 +312,7 @@ fun cartaTragitto(
             else -> tx("{0} {1} alle {2} da {3}", mezzo, it.linea, oraARoma(it.partenza), it.da.nome)
         }.trim().replace("  ", " ")
     }
-    val cambi = when (t.cambi) {
+    val quanti = when (t.cambi) {
         0 -> tx("Nessun cambio")
         else -> txn("{0} cambio", "{0} cambi", t.cambi)
     }
@@ -319,18 +325,21 @@ fun cartaTragitto(
             else PezzoTragitto(false, it.linea.ifEmpty { it.nomeMezzo }, coloreTratto(it))
         },
         primoMezzo = testoPrimo,
-        cambiEPiedi = cambi + " · " + tx("{0} min a piedi", t.minutiAPiedi),
+        cambiEPiedi = quanti + " · " + tx("{0} min a piedi", t.minutiAPiedi),
         soppressa = t.mezzi.any { it.cancellato },
         tempoReale = t.mezzi.any { it.tempoReale },
         perVoce = tx("Dalle {0} alle {1}, {2}.", oraARoma(t.partenza), oraARoma(t.arrivo), testoDurata(t.durata)) + " " +
             (testoPartiTra(t, adessoMs)?.let { "$it. " } ?: "") +
-            (testoPrimo?.let { "$it. " } ?: "") + txn("{1}, {0} minuto a piedi.", "{1}, {0} minuti a piedi.", t.minutiAPiedi, cambi) +
+            (testoPrimo?.let { "$it. " } ?: "") + txn("{1}, {0} minuto a piedi.", "{1}, {0} minuti a piedi.", t.minutiAPiedi, quanti) +
             (if (t.mezzi.any { it.cancellato }) " " + tx("Corsa soppressa.") else "") +
-            (ultime[t.chiave]?.let { " $it." } ?: "") + (t.sosta?.let { " " + testoSosta(it) + "." } ?: ""),
+            (ultime[t.chiave]?.let { " $it." } ?: "") + (t.sosta?.let { " " + testoSosta(it) + "." } ?: "") +
+            (stretto?.let { " " + it.breve + "." } ?: ""),
         partiTra = testoPartiTra(t, adessoMs),
         ultimaCorsa = ultime[t.chiave],
         condivisione = condivisione[t.chiave],
         sosta = t.sosta?.let { testoSosta(it) },
+        cambio = stretto?.breve,
+        cambioARischio = stretto?.aRischio == true,
     )
 }
 
@@ -406,6 +415,9 @@ data class BloccoTragitto(
     val sostaPrima: String? = null,
     /** Scendendo dalla metro: "Esci su Via Cipro", se si sa e conta. */
     val uscita: String? = null,
+    /** Prima di salire: "Cambio stretto: hai 3 minuti di margine. Se lo perdi, il prossimo 64 è alle 08:22." */
+    val cambio: String? = null,
+    val cambioARischio: Boolean = false,
 )
 
 /** Il dettaglio di un tragitto: intestazione, estremi e blocchi. */
@@ -423,7 +435,7 @@ data class DettaglioTragitto(
     val blocchi: List<BloccoTragitto>,
 )
 
-fun dettaglioTragitto(t: Tragitto, affidabilita: DatiAffidabilita? = null): DettaglioTragitto = DettaglioTragitto(
+fun dettaglioTragitto(t: Tragitto, affidabilita: DatiAffidabilita? = null, cambi: List<CambioTragitto> = emptyList()): DettaglioTragitto = DettaglioTragitto(
     titolo = "${oraARoma(t.partenza)} – ${oraARoma(t.arrivo)}",
     sottotitolo = testoDurata(t.durata) + when (t.cambi) {
         0 -> " " + if (t.mezzi.isEmpty()) tx("a piedi") else "· " + tx("nessun cambio")
@@ -462,7 +474,13 @@ fun dettaglioTragitto(t: Tragitto, affidabilita: DatiAffidabilita? = null): Dett
                 note = noteTratto(tr, affidabilita),
             )
         }
-    }.mapIndexed { i, b -> b.copy(sostaPrima = if (t.sosta?.tratto == i) testoSosta(t.sosta) else null, uscita = uscitaDelTratto(t, i, OpzioniTragitti.senzaGradini)?.testo) },
+    }.mapIndexed { i, b ->
+        val cambio = cambi.firstOrNull { it.tratto == i }
+        b.copy(
+            sostaPrima = if (t.sosta?.tratto == i) testoSosta(t.sosta) else null, uscita = uscitaDelTratto(t, i, OpzioniTragitti.senzaGradini)?.testo,
+            cambio = cambio?.testo, cambioARischio = cambio?.aRischio == true,
+        )
+    },
 )
 
 /** "La vettura 4012 è a 300 m dalla fermata · rilevata 20 s fa". */

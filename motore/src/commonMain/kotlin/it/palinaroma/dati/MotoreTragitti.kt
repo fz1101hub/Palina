@@ -211,6 +211,7 @@ class MotoreTragitti(private var orario: Orario) {
         val ist = if (quando == 0) null else istante
         ultime = emptyMap()
         condivisione = emptyMap()
+        cambi = emptyMap()
         interruzioni = emptyList()
         sciopero = null
         val r = cercaPerSchermata(partenza, arrivo, sosta, ist, quando == 2, orario)
@@ -242,6 +243,9 @@ class MotoreTragitti(private var orario: Orario) {
 
     /** Monopattini o bici vicino alla partenza (con [ultimeCorse]). */
     private var condivisione: Map<String, String> = emptyMap()
+
+    /** I cambi stretti o a rischio (con [ultimeCorse]). */
+    private var cambi: Map<String, List<CambioTragitto>> = emptyMap()
 
     /** Linee e fermate sospese secondo gli avvisi (con [ultimeCorse]). */
     private var interruzioni: List<Interruzione> = emptyList()
@@ -279,6 +283,8 @@ class MotoreTragitti(private var orario: Orario) {
             }
             ultime = ultime + trovate
             if (affidabilita == null) affidabilita = Affidabilita.dati()
+            val stretti = cambiDeiTragitti(orario, r.tragitti, affidabilita)
+            if (mia == generazione) cambi = cambi + stretti
         }
         stato()
     }
@@ -361,7 +367,7 @@ class MotoreTragitti(private var orario: Orario) {
                 else -> null
             },
             riprova = !inCorso && r?.errore != null && a != null,
-            carte = if (pronto) ordinati().map { cartaTragitto(it, adesso, ultime, condivisione) } else emptyList(),
+            carte = if (pronto) ordinati().map { cartaTragitto(it, adesso, ultime, condivisione, cambi) } else emptyList(),
             aPiedi = if (pronto) r.soloAPiedi?.let { cartaAPiedi(it) } else null,
             prima = pronto && r.cursorePrima != null && r.tragitti.isNotEmpty(),
             dopo = pronto && r.cursoreDopo != null && r.tragitti.isNotEmpty(),
@@ -394,7 +400,7 @@ class MotoreTragitti(private var orario: Orario) {
         return viaggioDaTragitto(t, a ?: return null, adessoMs()).testoJson()
     }
 
-    fun dettaglio(indice: Int): DettaglioTragitto? = tragitto(indice)?.let { dettaglioTragitto(it, affidabilita) }
+    fun dettaglio(indice: Int): DettaglioTragitto? = tragitto(indice)?.let { dettaglioTragitto(it, affidabilita, cambi[it.chiave].orEmpty()) }
 
     /** Le linee del tragitto sulla mappa, dalla partenza all'arrivo. */
     fun mappa(indice: Int): List<PezzoMappa> = tragitto(indice)?.tratti.orEmpty().map { t ->

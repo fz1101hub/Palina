@@ -114,6 +114,38 @@ object ArrivoDalVivo {
         return indirizzo
     }
 
+    /**
+     * Il server c'e'? Finche' non e' acceso la funzione non si mostra (Impostazioni, viaggio). Senza rete
+     * vale l'ultima risposta; il "no" si chiede di nuovo dopo un'ora.
+     */
+    var acceso: Boolean = false
+        private set
+    private var chiestoAlle = 0L
+
+    suspend fun disponibile(): Boolean {
+        val adesso = adessoMs()
+        if (!acceso && adesso - chiestoAlle in 0 until 3600_000L) return false
+        try {
+            acceso = ponte() != null
+            chiestoAlle = adesso
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // senza rete: si riprova la prossima volta
+        }
+        return acceso
+    }
+
+    /** Per le prove delle schermate. */
+    fun perProva(si: Boolean) {
+        acceso = si
+        chiestoAlle = adessoMs()
+        if (si) {
+            ponteNoto = ponteNoto ?: "https://prova.invalid"
+            ponteLetto = adessoMs()
+        }
+    }
+
     private suspend fun manda(indirizzo: String, c: ArrivoCondiviso?, corpo: String) =
         Collegamento.http.richiedi(indirizzo, intestazioni(c), Attesa.BREVE, corpo.encodeToByteArray(), TIPO)
 

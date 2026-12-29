@@ -182,7 +182,7 @@ private fun nomiPerNotizia(linee: Collection<String>, orario: Orario?): String {
     return nomi.joinToString(", ")
 }
 
-private fun apriLineaONiente(linea: String): String = if (linea in LineeFerro.REGIONALI) "home" else "linea:$linea"
+internal fun apriLineaONiente(linea: String): String = if (linea in LineeFerro.REGIONALI) "home" else "linea:$linea"
 
 /** Il titolo della notizia e la prima frase del testo, se aggiunge qualcosa. */
 private fun testoNotizia(n: NotiziaMobilita): String {

@@ -135,8 +135,27 @@ class MotoreFermata(private val orario: Orario, private val fermataId: String) {
         if (fermata != null) {
             leggiContorno(fermata)
             arrivi = caricatore.aggiorna(orario, listOf(fermata), emptyList(), arrivi)
+            cercaConsiglio()
         }
         tabellone()
+    }
+
+    private var consiglio: ConsiglioPiedi? = null
+    private var consiglioMs = 0L
+    private var ricerca: Job? = null
+
+    /** "Fai prima a piedi": a parte, i tempi non lo aspettano. */
+    private fun cercaConsiglio() {
+        if (!OpzioniFermata.suggerimenti) {
+            consiglio = null
+            return
+        }
+        val adesso = adessoMs()
+        if (ricerca?.isActive == true || adesso - consiglioMs in 0 until 45_000L) return
+        ricerca = ambito.launch {
+            consiglio = cercaConsiglioPiedi(orario, fermataId, ancoraAttesi(arrivi.perFermata[fermataId].orEmpty(), adesso / 1000), fissate, adesso)
+            consiglioMs = adesso
+        }
     }
 
     /** Nelle stazioni unite i treni si chiedono dalla banchina della loro rete. */
@@ -163,7 +182,7 @@ class MotoreFermata(private val orario: Orario, private val fermataId: String) {
             ultime = ultimeDelleRighe(rimaste, ancoraAttesi(arrivi.perFermata[fermataId].orEmpty(), adesso / 1000)),
             membroDi = ::membroDi,
             affidabilita = affidabilita,
-        )
+        ).copy(consiglio = consiglio?.takeIf { OpzioniFermata.suggerimenti && adesso - consiglioMs < 150_000L })
     }
 }
 

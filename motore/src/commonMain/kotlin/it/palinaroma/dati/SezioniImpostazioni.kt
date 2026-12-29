@@ -1,5 +1,6 @@
 package it.palinaroma.dati
 
+import it.palinaroma.ponte.ArrivoDalVivo
 import it.palinaroma.ponte.TestiArrivo
 import it.palinaroma.ponte.TestiGuidaVoce
 import it.palinaroma.ponte.TestiSveglia
@@ -28,10 +29,10 @@ object SezioniImpostazioni {
     fun nessuna(testo: String): String = tx("Niente con «{0}».", testo.trim())
 
     fun tutte(): List<SezioneImpostazioni> = listOf(
-        SezioneImpostazioni(NOTIFICHE, tx("Notifiche"), tx("Avvisi sulle linee, buongiorno, ultimo mezzo, promemoria")),
-        SezioneImpostazioni(VIAGGIO, tx("In viaggio"), tx("Guida a voce, sveglia, arrivo dal vivo, pioggia")),
+        SezioneImpostazioni(NOTIFICHE, tx("Notifiche"), tx("Avvisi sulle linee, buongiorno, settimana, ultimo mezzo")),
+        SezioneImpostazioni(VIAGGIO, tx("In viaggio"), tx("Guida a voce, sveglia, suggerimenti, pioggia")),
         SezioneImpostazioni(BIGLIETTI, tx("Biglietti e abbonamento"), tx("Quando scadono, e quando avvisarti")),
-        SezioneImpostazioni(ASPETTO, tx("Aspetto e lingua"), tx("Chiaro o scuro, modalità semplice, lingua")),
+        SezioneImpostazioni(ASPETTO, tx("Aspetto e lingua"), tx("Chiaro o scuro, pulsanti della Home, lingua")),
         SezioneImpostazioni(DATI, tx("Dati e informazioni"), tx("Backup, orario, privacy, novità")),
     )
 
@@ -53,6 +54,7 @@ object SezioniImpostazioni {
             v(tx("Avvisi per domani"), NOTIFICHE, "avvisi", tx("cortei manifestazioni lavori")),
             v(tx("Solo in certi orari"), NOTIFICHE, "avvisi", tx("orario giorni silenzio ore")),
             v(TestiBuongiorno.TITOLO, NOTIFICHE, "buongiorno", tx("mattina sveglia pioggia meteo ora")),
+            v(TestiSettimana.TITOLO, NOTIFICHE, "settimana", tx("riepilogo domenica scioperi lavori")),
             v(TestiUltimoMezzo.TITOLO, NOTIFICHE, "ultimo-mezzo", tx("notte sera casa notturni tornare")),
             v(TestiCalendario.TITOLO, NOTIFICHE, "calendario", tx("calendario appuntamento uscire")),
             v(tx("Promemoria ricorrenti"), NOTIFICHE, "promemoria", tx("ripeti ogni settimana ricordami")),
@@ -61,7 +63,8 @@ object SezioniImpostazioni {
             v(TestiZtl.TITOLO, NOTIFICHE, "", tx("domenica ecologica blocco del traffico auto"), "ztl"),
             v(TestiGuidaVoce.TITOLO, VIAGGIO, "voce", tx("cuffie parla audio leggere ad alta voce")),
             v(TestiSveglia.TITOLO, VIAGGIO, "svegliami", tx("sveglia dormire suona scendere")),
-            v(TestiArrivo.TITOLO, VIAGGIO, "arrivo", tx("condividi posizione link dove sono")),
+            if (ArrivoDalVivo.acceso) v(TestiArrivo.TITOLO, VIAGGIO, "arrivo", tx("condividi posizione link dove sono")) else null,
+            v(TestiSuggerimenti.TITOLO, VIAGGIO, "suggerimenti", tx("a piedi prima pieno affollato prossimo attesa")),
             if (iphone) v(TestiVeglia.TITOLO, VIAGGIO, "veglia", tx("schermo spento batteria posizione")) else null,
             v(TestiPioggia.TITOLO, VIAGGIO, "pioggia", tx("meteo ombrello a piedi")),
             v(TestiMezziVicini.TITOLO, VIAGGIO, "mappa", tx("gps mezzi bus intorno")),
@@ -72,6 +75,7 @@ object SezioniImpostazioni {
             v(TestiImpostazioni.ASPETTO, ASPETTO, "aspetto", tx("tema scuro chiaro notte colori")),
             v(TestiImpostazioni.CIFRE, ASPETTO, "aspetto", tx("caratteri numeri led")),
             v(TestiSemplice.TITOLO, ASPETTO, "semplice", tx("pulsanti grandi anziani facile")),
+            v(TestiPulsantiHome.TITOLO, ASPETTO, "pulsanti-home", tx("ordine nascondi altro schermata principale")),
             v(TestiPulsanti.TITOLO, ASPETTO, "pulsanti", tx("tendina centro di controllo widget scorciatoia casa")),
             v(TestiImpostazioni.LINGUA, ASPETTO, "lingua", "language langue idioma sprache italiano english français español deutsch português"),
             v(TestiBackup.TITOLO, DATI, "backup", tx("copia esporta importa google drive telefono nuovo"), "backup"),

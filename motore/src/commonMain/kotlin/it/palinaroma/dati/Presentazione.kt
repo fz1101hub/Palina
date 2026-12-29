@@ -225,6 +225,8 @@ data class RigaArrivo(
     val fermataLinea: String = "",
     /** Quanto e' pieno il primo mezzo: 0 non si sa, 1 posti liberi, 2 pochi posti, 3 in piedi, 4 pieno. */
     val affollamento: Int = 0,
+    /** "Questo è pieno: il prossimo passa 4 min dopo (posti liberi)", o vuoto (vedi Suggerimenti.kt). */
+    val consiglio: String = "",
 )
 
 fun rigaArrivo(
@@ -240,6 +242,7 @@ fun rigaArrivo(
     val rete = Rete.di(arrivo.lineaId)
     val minuti = minutiAttesa(primo.orario, adesso)
     val soppresso = primo.avviso == "soppresso"
+    val consiglio = if (OpzioniFermata.suggerimenti) aspettaIlProssimo(arrivo, adesso).orEmpty() else ""
     return RigaArrivo(
         lineaId = arrivo.lineaId,
         direzione = arrivo.direzione ?: -1,
@@ -280,11 +283,13 @@ fun rigaArrivo(
         evidenzia = soppresso || primo.avviso != null,
         perVoce = fraseArrivo(arrivo, adesso) +
             (if (ultima.isNotEmpty()) " ($ultima)." else "") +
-            (testoAffollamento(arrivo.passaggi.firstOrNull()?.affollamento)?.let { " ($it)." } ?: ""),
+            (testoAffollamento(arrivo.passaggi.firstOrNull()?.affollamento)?.let { " ($it)." } ?: "") +
+            (if (consiglio.isNotEmpty()) " $consiglio" else ""),
         affollamento = livelloAffollamento(arrivo.passaggi.firstOrNull()?.affollamento),
         ultima = ultima,
         capolineaChiave = arrivo.capolinea,
         fermataLinea = fermataLinea,
+        consiglio = consiglio,
     )
 }
 
@@ -302,6 +307,8 @@ data class TabelloneFermata(
     val suggerimento: String?,
     val avviso: String?,
     val aggiornato: String?,
+    /** "Fai prima a piedi", se c'e' (vedi Suggerimenti.kt). */
+    val consiglio: ConsiglioPiedi? = null,
 )
 
 fun tabelloneFermata(
