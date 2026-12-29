@@ -124,32 +124,72 @@ final class MieiTreni: ObservableObject {
     }
 }
 
-/** Nel dettaglio di un treno: "Seguilo ogni giorno", o le sue scelte se lo si segue gia'. */
+/** Nel dettaglio di un treno: "Seguilo ogni giorno"; toccandolo si aprono le sue scelte. */
 struct SeguiOgniGiorno: View {
     let motore: MotoreCorsa
     @ObservedObject private var treni = MieiTreni.condivisi
     @EnvironmentObject private var archivio: Archivio
+    @State private var scelte = false
 
     var body: some View {
         let testi = TestiMioTreno.shared
-        if let mio = motore.seguito(elenco: treni.elenco) {
-            Section {
-                Label(testi.SEGUITO, systemImage: "star.fill").foregroundStyle(Tavolozza.accento).bold()
-                ScelteMioTreno(treno: mio)
-            } footer: {
-                Text(testi.SPIEGAZIONE + " " + testi.NOTA_IPHONE)
+        let mio = motore.seguito(elenco: treni.elenco)
+        if mio != nil || motore.daSeguire() != nil {
+            Button {
+                if mio == nil, treni.elenco.count < Int(MioTreno.companion.MASSIMO), let nuovo = motore.daSeguire() {
+                    treni.salva(nuovo, orario: archivio.orario)
+                }
+                scelte = true
+            } label: {
+                Label(mio == nil ? testi.SEGUI : testi.SEGUITO, systemImage: mio == nil ? "star" : "star.fill")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(Tavolozza.accento)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 12)
+                    .background(.regularMaterial, in: Capsule())
+                    .overlay(Capsule().stroke(Color(.separator), lineWidth: 0.5))
             }
-        } else if let nuovo = motore.daSeguire() {
-            Section {
-                if treni.elenco.count >= Int(MioTreno.companion.MASSIMO) {
-                    Text(testi.TROPPI).font(.footnote).foregroundStyle(.secondary)
-                } else {
-                    Button { treni.salva(nuovo, orario: archivio.orario) } label: { Label(testi.SEGUI, systemImage: "star") }
-                        .foregroundStyle(Tavolozza.accento)
-                        .accessibilityIdentifier("segui-treno")
+            .buttonStyle(.plain)
+            .padding(.bottom, 8)
+            .accessibilityIdentifier(mio == nil ? "segui-treno" : "mio-treno-scelte")
+            .sheet(isPresented: $scelte) { foglio }
+            .task {
+                // le schermate di prova: seguito e con le scelte aperte
+                if Prova.treno, mio == nil, let nuovo = motore.daSeguire() {
+                    treni.salva(nuovo, orario: nil)
+                    scelte = true
                 }
             }
         }
+    }
+
+    private var foglio: some View {
+        let testi = TestiMioTreno.shared
+        return NavigationStack {
+            List {
+                if let mio = motore.seguito(elenco: treni.elenco) {
+                    Section {
+                        ScelteMioTreno(treno: mio)
+                    } header: {
+                        Text(MioTrenoKt.titoloMioTreno(t: mio))
+                    } footer: {
+                        Text(testi.SPIEGAZIONE + " " + testi.NOTA_IPHONE)
+                    }
+                } else {
+                    // ce ne sono gia' troppi, o lo si e' appena tolto
+                    Text(treni.elenco.count >= Int(MioTreno.companion.MASSIMO) ? testi.TROPPI : testi.SPIEGAZIONE)
+                }
+            }
+            .navigationTitle(testi.TITOLO)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button(tx("Chiudi")) { scelte = false } }
+            }
+            .onChange(of: treni.elenco.count) { prima, dopo in
+                if dopo < prima { scelte = false }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
 

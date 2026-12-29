@@ -19,7 +19,6 @@ struct CorsaVista: View {
                             if let fonte = stato.fonte { Text(fonte).font(.footnote).foregroundStyle(Tavolozza.accento) }
                         }
                     }
-                    if let motore, stato.errore == nil { SeguiOgniGiorno(motore: motore) }
                     if let errore = stato.errore {
                         Text(errore).foregroundStyle(.secondary)
                     }
@@ -35,6 +34,10 @@ struct CorsaVista: View {
                 }
             }
             .listStyle(.insetGrouped)
+            // in basso e non nell'elenco, che si apre gia' scorso sulla stazione da cui si e' partiti
+            .safeAreaInset(edge: .bottom) {
+                if let motore, stato != nil, stato?.errore == nil { SeguiOgniGiorno(motore: motore) }
+            }
             .onChange(of: stato?.qui) { _, qui in
                 if let qui, qui >= 0 { withAnimation { scorri.scrollTo(Int(qui), anchor: .center) } }
             }
