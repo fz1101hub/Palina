@@ -4,13 +4,14 @@ import it.palinaroma.ponte.minutiAPiedi
 import kotlin.math.roundToInt
 
 /*
- * Nasoni, fontanelle, case dell'acqua, bagni pubblici e posteggi dei taxi: i piu' vicini a te o a una fermata.
+ * Nasoni, fontanelle, case dell'acqua, bagni pubblici, posteggi dei taxi e dove si comprano i biglietti: i piu'
+ * vicini a te o a una fermata.
  * I dati (OpenStreetMap, licenza ODbL) stanno dentro l'app: funziona anche senza rete.
  */
 
 /** [paga] e [sedia] (la sedia a rotelle): 0 non si sa; [paga] 1 gratis, 2 a pagamento; [sedia] 1 si', 2 in parte, 3 no. */
 data class PuntoUtile(
-    /** "nasone", "fontanella", "casa", "bagno", "taxi". */
+    /** "nasone", "fontanella", "casa", "bagno", "taxi"; per i biglietti "metro", "macchinetta", "biglietteria", "tabacchi", "edicola". */
     val tipo: String,
     val lat: Double,
     val lon: Double,
@@ -18,9 +19,12 @@ data class PuntoUtile(
     val sedia: Int = 0,
     /** Solo per i clienti (di un bar, di un museo). */
     val clienti: Boolean = false,
-    /** Il nome di un posteggio dei taxi ("Tritone"), se si sa. */
+    /** Il nome di un posteggio dei taxi ("Tritone"), di una stazione o di un negozio, se si sa. */
     val nome: String = "",
-)
+) {
+    /** Tabaccai ed edicole di solito vendono i biglietti, ma nessuna fonte lo dice negozio per negozio. */
+    val forse: Boolean get() = tipo == "tabacchi" || tipo == "edicola"
+}
 
 /** Una riga dell'elenco. */
 data class VocePunto(
@@ -42,6 +46,9 @@ object TestiPunti {
     val ACQUA: String get() = tx("Acqua")
     val BAGNI: String get() = tx("Bagni")
     val TAXI: String get() = tx("Taxi")
+    val BIGLIETTI: String get() = tx("Biglietti")
+    /** Sopra l'elenco dei biglietti: spesso non serve comprarne uno. */
+    val BIGLIETTI_NOTA: String get() = tx("In metro, sui bus e sui tram puoi pagare anche avvicinando la carta o il telefono al lettore: non serve comprare il biglietto prima.")
     /** Il pulsante che apre il telefono col numero unico di Roma Capitale. */
     val CHIAMA: String get() = tx("Chiama un taxi: {0}", NUMERO_TAXI)
     val CHIAMA_NOTA: String get() = tx("È il numero unico di Roma Capitale: di' chiaramente via e numero civico. Vale dentro Roma.")
@@ -50,7 +57,8 @@ object TestiPunti {
     val NESSUNO: String get() = tx("Niente entro un chilometro e mezzo.")
     val SENZA_POSIZIONE: String get() = tx("Per vedere i più vicini permetti la posizione, o apri questa schermata da una fermata.")
     fun fonte(cosa: String): String =
-        if (cosa == PuntiUtili.TAXI) tx("Posteggi segnati su OpenStreetMap ({0}): qualcuno manca, o può essere spostato. Non dicono se c'è un taxi.", giornoScritto())
+        if (cosa == PuntiUtili.BIGLIETTI) tx("Posizioni di OpenStreetMap ({0}). Tabaccai ed edicole di solito vendono i biglietti, ma non è sicuro: qualcuno può averli finiti o aver chiuso.", giornoScritto())
+        else if (cosa == PuntiUtili.TAXI) tx("Posteggi segnati su OpenStreetMap ({0}): qualcuno manca, o può essere spostato. Non dicono se c'è un taxi.", giornoScritto())
         else tx("Posizioni di OpenStreetMap ({0}): un nasone può essere chiuso o spostato.", giornoScritto())
     fun nessuno(cosa: String): String = if (cosa == PuntiUtili.TAXI) tx("Nessun posteggio entro tre chilometri: chiama lo {0}.", NUMERO_TAXI) else NESSUNO
 
@@ -67,6 +75,10 @@ object PuntiUtili {
     const val ACQUA = "acqua"
     const val BAGNI = "bagni"
     const val TAXI = "taxi"
+    const val BIGLIETTI = "biglietti"
+
+    /** Quanto deve essere piu' vicino un tabaccaio o un'edicola per venire prima di chi vende di sicuro. */
+    private const val INCERTO = 400
 
     val taxi: List<PuntoUtile> by lazy {
         val nomi = TAXI_NOMI.split('|')
@@ -84,7 +96,16 @@ object PuntiUtili {
         }
     }
 
+    val biglietti: List<PuntoUtile> by lazy {
+        val nomi = VENDITE_NOMI.split('|')
+        decodificaPolilinea(VENDITE_DOVE, 5).mapIndexed { i, p ->
+            val tipo = when (VENDITE_TIPI[i]) { 'm' -> "metro"; 'a' -> "macchinetta"; 'b' -> "biglietteria"; 't' -> "tabacchi"; else -> "edicola" }
+            PuntoUtile(tipo, p.lat, p.lon, nome = nomi.getOrElse(i) { "" })
+        }
+    }
+
     private fun di(cosa: String): List<PuntoUtile> = when (cosa) {
+        BIGLIETTI -> biglietti
         BAGNI -> bagni
         TAXI -> taxi
         else -> acqua
@@ -98,7 +119,7 @@ object PuntiUtili {
         if (lat.isNaN() || lon.isNaN()) return emptyList()
         return di(cosa).map { it to metriVicini(lat, lon, it.lat, it.lon) }.filter { it.second <= raggio }
             // un bagno solo per clienti vale meno di uno aperto a tutti poco piu' in la'
-            .sortedBy { it.second + if (it.first.clienti) 250 else 0 }.take(quanti).map { (p, m) -> voceDelPunto(p, m) }
+            .sortedBy { it.second + (if (it.first.clienti) 250 else 0) + if (it.first.forse) INCERTO else 0 }.take(quanti).map { (p, m) -> voceDelPunto(p, m) }
     }
 
     /** Il punto [p] toccato sulla mappa, con la distanza da [lat], [lon]. */
@@ -126,6 +147,11 @@ fun titoloPunto(tipo: String): String = when (tipo) {
     "casa" -> tx("Casa dell'acqua")
     "bagno" -> tx("Bagno pubblico")
     "taxi" -> tx("Posteggio taxi")
+    "metro" -> tx("Stazione della metro")
+    "macchinetta" -> tx("Macchinetta dei biglietti")
+    "biglietteria" -> tx("Biglietteria")
+    "tabacchi" -> tx("Tabaccaio")
+    "edicola" -> tx("Edicola")
     else -> tx("Fontanella")
 }
 
@@ -134,6 +160,7 @@ private fun voceDelPunto(p: PuntoUtile, metri: Double): VocePunto {
     val distanza = tx("{0} · {1} min a piedi", testoMetri(metri), minutiAPiedi(metri))
     val note = listOfNotNull(
         tx("solo per i clienti").takeIf { p.clienti },
+        when { p.tipo == "metro" -> tx("macchinette dentro la stazione"); p.forse -> tx("di solito li vende"); else -> null },
         when (p.paga) { 1 -> tx("gratis"); 2 -> tx("a pagamento"); else -> null }.takeIf { p.tipo == "bagno" },
         when (p.sedia) { 1 -> tx("accessibile in sedia a rotelle"); 2 -> tx("accessibile in parte"); 3 -> tx("non accessibile in sedia a rotelle"); else -> null },
     ).joinToString(" · ")

@@ -9,51 +9,18 @@ import urllib.parse
 import urllib.request
 
 AGENTE = {"User-Agent": "PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"}
-LUOGHI = """Colosseo
-Foro Romano
-Palatino
-Pantheon
-Fontana di Trevi
-Piazza di Spagna
-Piazza Navona
-Campo de' Fiori
-Basilica di San Pietro
-Musei Vaticani
-Castel Sant'Angelo
-Piazza Venezia
-Vittoriano
-Musei Capitolini
-Bocca della Verità
-Circo Massimo
-Terme di Caracalla
-Galleria Borghese
-Villa Borghese
-Piazza del Popolo
-Basilica di Santa Maria Maggiore
-Basilica di San Giovanni in Laterano
-Basilica di San Paolo fuori le Mura
-Basilica di Santa Maria in Trastevere
-Belvedere del Gianicolo
-Piramide Cestia
-Giardino degli Aranci
-Parco degli Acquedotti
-Basilica di San Clemente
-Catacombe di San Callisto
-Catacombe di San Sebastiano
-Ara Pacis
-MAXXI
-Terme di Diocleziano
-Palazzo Massimo alle Terme
-Centrale Montemartini
-Palazzo della Civiltà Italiana
-Parco Archeologico di Ostia Antica
-Cinecittà
-Stadio Olimpico
-Auditorium Parco della Musica
-Quartiere Coppedè
-Mercato di Porta Portese
-Tempio Maggiore
-Largo di Torre Argentina""".split("\n")
+LUOGHI = """Basilica Papale di San Pietro
+Piazza San Pietro
+Musei Vaticani, Viale Vaticano
+Piazza Garibaldi, Gianicolo
+Piramide di Caio Cestio
+Parco della Musica
+Via Portuense, Porta Portese
+Basilica di San Clemente al Laterano
+Mausoleo di Cecilia Metella
+Castello di Giulio II, Ostia Antica
+Via di San Callisto
+Palazzo della Civiltà Italiana, Quadrato della Concordia""".split("\n")
 for n in LUOGHI:
     q = urllib.parse.urlencode({"q": n + ", Roma", "format": "jsonv2", "limit": 3, "viewbox": "12.2,42.05,12.75,41.7", "bounded": 1, "accept-language": "it"})
     try:
