@@ -75,7 +75,13 @@ struct VistaTuoTreno: View {
 
     private func nota(_ t: VoceTrenoWidget) -> String {
         if vecchio(t) { return testo("Apri Palina per vedere come va") }
-        return t.guardato == 0 ? testo("È presto: guardo come va quando manca meno.") : t.testo
+        if t.guardato == 0 { return testo("È presto: guardo come va quando manca meno.") }
+        if !t.testo.isEmpty { return t.testo }
+        let f = DateFormatter()
+        f.timeZone = FornitoreTreno.calendario.timeZone
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "HH:mm"
+        return testo("Guardato alle {0}.").replacingOccurrences(of: "{0}", with: f.string(from: Date(timeIntervalSince1970: Double(t.guardato) / 1000)))
     }
 
     private func giorno(_ t: VoceTrenoWidget) -> String {

@@ -73,27 +73,30 @@ struct PulsantiHome: View {
     }
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(tasti.inHome(s: scelte.pulsanti, assenti: assenti), id: \.self) { codice in
-                    if codice == tasti.STATO {
-                        Button { apri(codice) } label: { Pillolone { stato } }
-                            .buttonStyle(.plain)
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityAddTraits(.isButton)
-                            .accessibilityLabel([TestiStatoMetro.shared.TITOLO, servizi.statoMetro?.riassunto].compactMap { $0 }.joined(separator: ". "))
-                            .accessibilityIdentifier("stato-metro")
-                    } else if codice == tasti.TIMBRA {
-                        Menu { tipiBiglietto } label: { Pillolone { Text(TestiBiglietto.shared.TIMBRATO) } }
-                            .accessibilityIdentifier("timbra")
-                    } else {
-                        Button { apri(codice) } label: { Pillolone { Text(tasti.breve(codice: codice)) } }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier(codice)
+        // "Altro" resta fermo a destra: gli altri scorrono
+        HStack(spacing: 8) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(tasti.inHome(s: scelte.pulsanti, assenti: assenti), id: \.self) { codice in
+                        if codice == tasti.STATO {
+                            Button { apri(codice) } label: { Pillolone { stato } }
+                                .buttonStyle(.plain)
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityAddTraits(.isButton)
+                                .accessibilityLabel([TestiStatoMetro.shared.TITOLO, servizi.statoMetro?.riassunto].compactMap { $0 }.joined(separator: ". "))
+                                .accessibilityIdentifier("stato-metro")
+                        } else if codice == tasti.TIMBRA {
+                            Menu { tipiBiglietto } label: { Pillolone { Text(TestiBiglietto.shared.TIMBRATO) } }
+                                .accessibilityIdentifier("timbra")
+                        } else {
+                            Button { apri(codice) } label: { Pillolone { Text(tasti.breve(codice: codice)) } }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier(codice)
+                        }
                     }
                 }
-                altro
             }
+            altro.fixedSize()
         }
     }
 

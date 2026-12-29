@@ -116,7 +116,7 @@ fun componiSettimana(
         val mie = (n.stati.filterValues { it != StatoServizio.REGOLARE }.keys + n.bus).filter { it in linee }.toSet()
         if (mie.isEmpty()) continue
         val tipo = if (mie.any { n.chiude(it) }) "chiusura" else "avviso"
-        val finoA = n.fine?.takeIf { it != n.inizio }?.let { " " + tx("Fino a {0}.", giornoDellaSettimana(istanteDelGiorno(it) + 12 * 3600)) }.orEmpty()
+        val finoA = n.fine?.takeIf { it != n.inizio && istanteDelGiorno(it) > inizio }?.let { " " + tx("Fino a {0}.", giornoDellaSettimana(istanteDelGiorno(it) + 12 * 3600)) }.orEmpty()
         val v = voce(tipo, nomi(mie), n.titolo.trimEnd('.') + "." + finoA, apriLineaONiente(mie.first()))
         val comincia = n.inizio?.let { istanteDelGiorno(it) }
         if (n.annunciata(oggi) && comincia != null && comincia >= inizio) {
@@ -150,7 +150,7 @@ fun componiSettimana(
     for (r in raccolte.values) {
         val scheda = schedaAvviso(r.a, maxOf(inizio, adessoMs / 1000))
         // "fino al 30/11": serve; "dal 2/12" lo dice gia' il giorno
-        val fino = r.a.periodi.map { it.second }.filter { it > inizio }.minOrNull()?.takeIf { it - inizio < 120 * 24 * 3600L }?.let { " " + tx("Fino a {0}.", giornoDellaSettimana(it - 60)) }.orEmpty()
+        val fino = r.a.periodi.map { it.second }.filter { it > inizio }.minOrNull()?.takeIf { it - inizio < 120 * 24 * 3600L && giornoDi(it - 60) != (r.giorno ?: dal) }?.let { " " + tx("Fino a {0}.", giornoDellaSettimana(it - 60)) }.orEmpty()
         val v = voce(if (r.a.effetto in EFFETTI_IN_CORSO) "chiusura" else "avviso", nomi(r.linee), (scheda.titolo.ifEmpty { r.titolo }).trimEnd('.') + "." + fino, apriLineaONiente(r.linee.first()))
         if (r.giorno == null) inCorso += v else voci[r.giorno]?.add(v)
     }

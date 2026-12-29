@@ -971,6 +971,8 @@ class ProvaSchermate {
             attendi(1_000)
             assertFalse("l'arrivo dal vivo si vede senza il server", telefono.hasObject(By.res("manda-arrivo")))
             strumenti.runOnMainSync { Archivio.impostaArrivoVivo(false) }
+            // la schermata deve accorgersi che e' spento, prima di riaccenderlo con il server
+            attendi(1_000)
             ArrivoDalVivo.perProva(true)
             strumenti.runOnMainSync { Archivio.impostaArrivoVivo(true) }
             scorriFinoA(By.res("manda-arrivo"))
@@ -1449,6 +1451,7 @@ class ProvaSchermate {
             aspetta(By.res("una-novita"), 15_000, "le novita'")
             attendi(800)
             schermata("102-novita")
+            scorriFinoA(By.desc("Provala: Mappa della metro"))
             premi(By.desc("Provala: Mappa della metro"), 10_000, "«Provala» della mappa della metro")
             aspetta(By.res("mappa-rete"), 15_000, "la mappa della metro")
             tornaA(By.res("cerca"), "la Home")
@@ -1667,9 +1670,31 @@ class ProvaSchermate {
             strumenti.runOnMainSync { Archivio.impostaSuggerimenti(false) }
             attendi(1_000)
             assertFalse("spenti si vedono lo stesso", telefono.hasObject(By.res("fai-prima")) || telefono.hasObject(By.res("aspetta-il-prossimo")))
+            tornaA(By.res("cerca"), "la Home")
+
+            // i cambi stretti: nelle prove lo sono tutti
+            strumenti.runOnMainSync { StatoTragitto.nuovo(Luogo("Trastevere", "", 41.8720, 12.4660, TipoLuogo.LUOGO), Luogo("Cipro", "", 41.9075, 12.4470, TipoLuogo.LUOGO)) }
+            tocca(By.res("come-arrivo"))
+            aspetta(By.res("tragitto"), 60_000, "i tragitti")
+            val stretto = telefono.wait(Until.findObject(By.res("cambio-stretto")), 15_000)
+            attendi(500)
+            schermata("122-cambio-stretto")
+            // se c'e' solo un viaggio senza cambi non c'e' niente da segnare
+            if (stretto != null) {
+                stretto.click()
+                aspetta(By.res("guidami"), 20_000, "il dettaglio")
+                scorriFinoA(By.res("cambio-dettaglio"))
+                attendi(500)
+                schermata("123-cambio-dettaglio")
+                assertTrue("nel dettaglio il cambio non e' segnato", telefono.hasObject(By.res("cambio-dettaglio")))
+            }
         } finally {
             OpzioniFermata.prova = false
-            strumenti.runOnMainSync { Archivio.impostaSuggerimenti(true) }
+            strumenti.runOnMainSync {
+                Archivio.impostaSuggerimenti(true)
+                StatoTragitto.a = null
+                StatoTragitto.da = Luogo.posizione()
+            }
             tornaA(By.res("cerca"), "la Home")
         }
     }
@@ -1886,7 +1911,8 @@ class ProvaSchermate {
                 fail("Manca $nome nel menu «Altro»")
             }
             val y = runCatching { telefono.findObjects(By.scrollable(true)).minByOrNull { it.visibleBounds.height() }?.visibleBounds?.centerY() }.getOrNull() ?: return@repeat
-            val (da, a) = if (giro < 6) telefono.displayWidth * 4 / 5 to telefono.displayWidth / 3 else telefono.displayWidth / 3 to telefono.displayWidth * 4 / 5
+            // "Altro" sta fermo a destra: si trascina a sinistra di lui
+            val (da, a) = if (giro < 6) telefono.displayWidth * 3 / 5 to telefono.displayWidth / 6 else telefono.displayWidth / 6 to telefono.displayWidth * 3 / 5
             telefono.swipe(da, y, a, y, 20)
             attendi(600)
         }

@@ -59,7 +59,7 @@ fun aspettaIlProssimo(a: Arrivo, adesso: Long): String? {
 data class ConsiglioPiedi(
     /** La riga del tabellone a cui si riferisce ([chiaveArrivo]). */
     val riga: String,
-    /** "64 passa tra 18 min. A 5 min a piedi, da Argentina, c'è 40 tra 7 min: a Termini arrivi 9 min prima." */
+    /** "Qui aspetti 18 min (64). A 5 min a piedi, da Argentina, parti tra 7 min (40): a Termini arrivi 9 min prima." */
     val testo: String,
     /** La fermata da raggiungere, e la linea da prendere li'. */
     val fermataId: String,
@@ -163,7 +163,7 @@ fun consiglioPiedi(rete: ReteOraria, fermata: Fermata, stesse: Collection<String
                 migliore = punti to ConsiglioPiedi(
                     chiaveArrivo(a),
                     tx(
-                        "{0} passa tra {1} min. A {2} min a piedi, da {3}, c'è {4} tra {5} min: a {6} arrivi {7} min prima.",
+                        "Qui aspetti {1} min ({0}). A {2} min a piedi, da {3}, parti tra {5} min ({4}): a {6} arrivi {7} min prima.",
                         nomeCortoArrivo(a), minutiAttesa(primo, adesso), (aPiedi + 59) / 60, v.nome, nome, minutiAttesa(parte, adesso), rete.fermate[schema.fermate[j]].nome, guadagno / 60,
                     ),
                     v.id, v.nome, s.linea.id, v.lat, v.lon, guadagno / 60,
@@ -214,6 +214,6 @@ suspend fun cercaConsiglioPiedi(orario: Orario, fermataId: String, arrivi: List<
 }
 
 private fun consiglioDiEsempio() = ConsiglioPiedi(
-    "", tx("{0} passa tra {1} min. A {2} min a piedi, da {3}, c'è {4} tra {5} min: a {6} arrivi {7} min prima.", "64", 18, 5, "Argentina", "40", 7, "Termini", 9),
+    "", tx("Qui aspetti {1} min ({0}). A {2} min a piedi, da {3}, parti tra {5} min ({4}): a {6} arrivi {7} min prima.", "64", 18, 5, "Argentina", "40", 7, "Termini", 9),
     "70240", "Argentina", "40", 41.8955, 12.4769, 9,
 )

@@ -77,6 +77,7 @@ WIDGET_IPHONE = [
     "Metro A, B, B1 e C, Metromare e Roma Nord: regolari, interrotte o con stazioni chiuse",
     "Il tuo treno",
     "Il treno che segui: se è in orario, in ritardo o soppresso, senza aprire l'app",
+    "Guardato alle {0}.",
     "Segui un treno: apri la sua stazione, toccalo e poi «Seguilo ogni giorno».",
     "Oggi",
     "Domani",

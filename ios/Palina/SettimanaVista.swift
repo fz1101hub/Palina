@@ -115,6 +115,11 @@ struct SettimanaVista: View {
         let testi = TestiSettimana.shared
         List {
             if let r = riepilogo {
+                if !r.periodo.isEmpty {
+                    Text(r.periodo).font(.footnote).foregroundStyle(.secondary)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+                }
                 if let m = r.messaggio { Text(m).accessibilityIdentifier("settimana-messaggio") }
                 ForEach(Array(r.giorni.enumerated()), id: \.offset) { _, g in
                     Section(g.titolo) {
@@ -139,9 +144,6 @@ struct SettimanaVista: View {
         .navigationTitle(testi.TITOLO)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("schermo-settimana")
-        .safeAreaInset(edge: .top, spacing: 0) {
-            if let p = riepilogo?.periodo, !p.isEmpty { Text(p).font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity).padding(.vertical, 4).background(.bar) }
-        }
         .refreshable { await leggi() }
         .task(id: archivio.versione) { await leggi() }
     }

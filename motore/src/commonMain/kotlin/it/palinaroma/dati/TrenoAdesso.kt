@@ -48,7 +48,7 @@ data class VistaTreno(
     val testo: String,
     /** Come [VoceTreno.codice]; "vecchio": guardato da troppo tempo. */
     val codice: String,
-    /** "guardato alle 07:20", o vuoto. */
+    /** "Guardato alle 07:20.", o vuoto. */
     val guardato: String,
     val fermataId: String,
     val perVoce: String,
@@ -61,7 +61,7 @@ object TestiTreno {
     val DA_GUARDARE: String get() = tx("Tocca per vedere se è in orario.")
     val ATTESA: String get() = tx("Più tardi")
     val IGNOTO: String get() = tx("Non si sa")
-    fun guardato(ms: Long): String = tx("guardato alle {0}", oraARoma(ms))
+    fun guardato(ms: Long): String = tx("Guardato alle {0}.", oraARoma(ms))
 }
 
 object CodificaVociTreno {
@@ -119,7 +119,10 @@ fun voceConNotizia(t: MioTreno, n: NotiziaTreno, adessoMs: Long): VoceTreno = vo
         StatoTreno.SENZA_TEMPO_REALE, StatoTreno.NON_SO -> TestiTreno.IGNOTO
     },
     testo = n.testo, guardato = adessoMs,
-)
+).let { v ->
+    // "In orario" sta gia' in grande: sotto resta quello che c'e' in piu' (il binario)
+    if (v.testo.startsWith(v.breve + ".")) v.copy(testo = v.testo.removePrefix(v.breve + ".").trimStart()) else v
+}
 
 /** Le prossime partenze dei treni seguiti, dalla piu' vicina; di quelle in [prima] si tiene quello che si era visto. */
 fun prossimeVociTreno(elenco: List<MioTreno>, prima: List<VoceTreno>, adessoMs: Long): List<VoceTreno> = elenco.flatMap { t ->

@@ -104,11 +104,13 @@ fun cambiDaGuardare(t: Tragitto, d: DatiAffidabilita?, adessoMs: Long, prossimo:
         aPiedi = 0
         // con una sosta in mezzo il tempo lo ha scelto la persona; un viaggio gia' passato quel punto non serve
         if (sceso == null || t.sosta?.tratto == i || sceso.cancellato || tr.cancellato || tr.partenza < adessoMs) continue
-        if (tr.modo == "SUBWAY") continue
-        val p = probabilitaCambio(sceso, tr, strada, d, adessoMs)
+        // nelle prove delle schermate ogni cambio e' stretto: quelli veri dipendono dall'ora
+        val finto = OpzioniFermata.prova
+        if (tr.modo == "SUBWAY" && !finto) continue
+        val p = if (finto) (SICURO + STRETTO) / 2 else probabilitaCambio(sceso, tr, strada, d, adessoMs)
         if (p >= SICURO) continue
         val dopo = prossimo(tr)
-        if (dopo != null && dopo - tr.partenza <= SUBITO_DOPO_S * 1000L) continue
+        if (!finto && dopo != null && dopo - tr.partenza <= SUBITO_DOPO_S * 1000L) continue
         val margine = (((tr.partenza - sceso.arrivo) / 1000 - strada) / 60).toInt().coerceAtLeast(0)
         val livello = if (p >= STRETTO) LivelloCambio.STRETTO else LivelloCambio.RISCHIO
         val dove = tr.da.nome

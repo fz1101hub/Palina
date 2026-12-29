@@ -171,16 +171,19 @@ private fun Bollino(l: StatoLineaFerro, grande: Boolean = false) {
 @Composable
 fun PulsantiHome(stato: StatoFerro?, assenti: Set<String>, apri: (String) -> Unit, scegli: () -> Unit) {
     val scelta by Archivio.pulsanti.collectAsStateWithLifecycle()
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        TastiHome.inHome(scelta, assenti).forEach { codice ->
-            when (codice) {
-                TastiHome.STATO -> PulsanteStato(stato) { apri(codice) }
-                TastiHome.TIMBRA -> PulsanteTimbra()
-                else -> Pulsante(TastiHome.breve(codice), codice) { apri(codice) }
+    // "Altro" resta fermo a destra: gli altri scorrono
+    Row(Modifier.fillMaxWidth().padding(end = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TastiHome.inHome(scelta, assenti).forEach { codice ->
+                when (codice) {
+                    TastiHome.STATO -> PulsanteStato(stato) { apri(codice) }
+                    TastiHome.TIMBRA -> PulsanteTimbra()
+                    else -> Pulsante(TastiHome.breve(codice), codice) { apri(codice) }
+                }
             }
         }
         PulsanteAltro(TastiHome.inAltro(scelta, assenti), stato, apri, scegli)

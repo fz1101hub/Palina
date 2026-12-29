@@ -108,7 +108,7 @@ class SuggerimentiTest {
         val c = consiglioPiedi(r, strada[0], listOf("s0"), listOf(attesa), vicine, adessoMs)
         assertNotNull(c)
         // cinque minuti e mezzo a piedi: quello tra 2 minuti e' perso, si prende quello tra 7
-        assertEquals("10 passa tra 18 min. A 6 min a piedi, da Altra, c'è 20 tra 7 min: a Via 7 arrivi 11 min prima.", c!!.testo)
+        assertEquals("Qui aspetti 18 min (10). A 6 min a piedi, da Altra, parti tra 7 min (20): a Via 7 arrivi 11 min prima.", c!!.testo)
         assertEquals("a0", c.fermataId)
         assertEquals("20", c.lineaId)
         assertEquals(11, c.guadagno)
@@ -129,7 +129,7 @@ class SuggerimentiTest {
         val r = rete(schema(linea("10"), (0..7).toList(), emptyList(), listOf(600, 625)), schema(linea("MEA", 1), listOf(8, 3, 7), emptyList(), (600..700 step 5).toList()))
         val attesa = Arrivo("10", "10", 0, "Fine", listOf(Passaggio(adesso + 25 * 60, "x", true)))
         val c = consiglioPiedi(r, strada[0], listOf("s0"), listOf(attesa), emptyMap(), adessoMs)!!
-        assertTrue(c.testo, "c'è Metro A tra 10 min" in c.testo)
+        assertTrue(c.testo, "parti tra 10 min (Metro A)" in c.testo)
         assertEquals(25, c.guadagno)
     }
 
@@ -241,8 +241,11 @@ class SuggerimentiTest {
         assertEquals("ritardo", v.codice)
         assertEquals("+6 min", v.stato)
         assertEquals("6 min di ritardo: parte alle 11:06.", v.testo)
-        assertEquals("guardato alle 10:30", v.guardato)
+        assertEquals("Guardato alle 10:30.", v.guardato)
         assertEquals("vecchio", vistaTreno(visto, parte + 5 * 60_000)!!.codice)
+        // "In orario" non si ripete sotto
+        val puntuale = notiziaTreno(treno, parte, listOf(p.copy(orario = parte)), null, null)
+        assertEquals("", vistaTreno(conNotizia(listOf(treno), voci, puntuale, parte - 30 * 60_000), parte - 28 * 60_000)!!.testo)
         // e' in ritardo: alle 11:07 si parla ancora di lui, alle 11:09 di quello di domani
         assertEquals("Oggi", vistaTreno(visto, parte + 7 * 60_000)!!.giorno)
         assertEquals("Domani", vistaTreno(visto, parte + 9 * 60_000)!!.giorno)
