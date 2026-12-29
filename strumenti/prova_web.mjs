@@ -221,6 +221,12 @@ async function prova(tema) {
   const dopo = await pagina.textContent(".conviene .nota strong");
   registro.push(`[${tema}] conviene: con 10 viaggi "${primo}", con 2 "${dopo}"`);
   if (primo === dopo) fallita = true;
+  // la tua settimana: senza ponte dice che gli avvisi non si leggono, ma si apre
+  await pagina.goto(indirizzo + "#/settimana");
+  await pagina.waitForSelector("p.piede, p.messaggio", { timeout: 20000 });
+  await pagina.waitForTimeout(6000);
+  await pagina.screenshot({ path: `${cartella}/settimana-${tema}.png`, fullPage: true });
+  registro.push(`[${tema}] settimana: ${(await pagina.textContent("main"))?.slice(0, 160)}`);
   // fin dove arrivo: tre fasce, calcolate nel browser
   await pagina.goto(indirizzo + "#/raggio");
   // con un orario pubblicato prima della 0.35 non ci sono le partenze: la pagina lo dice

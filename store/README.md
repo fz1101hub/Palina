@@ -52,7 +52,9 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   prestazioni dell'app → Diagnostica* e *ID dispositivo o altri ID* (raccolti,
   non condivisi, per il funzionamento), come indica la
   [pagina di ML Kit](https://developers.google.com/ml-kit/android-data-disclosure).
-- **«Arrivo dal vivo»** (spento finché non lo si accende): durante un viaggio
+- **«Arrivo dal vivo»** (nascosto finché il ponte non è acceso, poi spento
+  finché non lo si accende; il permesso del servizio di tipo `location` è comunque
+  nel manifesto, quindi Play chiede la dichiarazione anche senza ponte): durante un viaggio
   guidato la posizione precisa va al ponte su Cloudflare, cifrata sul telefono con
   una chiave che sta solo nel link. Il ponte non può leggerla e la cancella 20
   minuti dopo la fine, o dopo un'ora senza notizie (al massimo dopo 6 ore). Per Play: posizione precisa,
@@ -71,6 +73,10 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   tragitto. Non conservato, non collegato all'identità, trasmesso cifrato. Per
   Play: «Eventi del calendario», raccolti facoltativamente per la funzionalità
   dell'app. App Store: *Dati non collegati a te* → Altri contenuti dell'utente.
+- **«La tua settimana»**, **suggerimenti alla fermata**, **cambi stretti** e
+  **pulsanti della Home**: tutto sul dispositivo, niente di raccolto.
+- **«Portami a casa» dal polso**: il telefono chiede il tragitto a Transitous
+  dall'ultima posizione a casa, come quando lo si cerca dall'app.
 - **«Ho un volo»** e **«Auto più metro»**: a Transitous vanno i due punti del
   tragitto (come per gli altri); l'ora del volo resta sul dispositivo.
 - **L'abbonamento**, il viaggio guidato in corso e «Dove ci vediamo»: solo sul
