@@ -1,11 +1,16 @@
 name: App iOS
 
 # L'app per iPhone (SwiftUI) sopra il motore Kotlin condiviso con Android.
-# Gira sui push del ramo "ios" e, quando ci saranno, su quelli di main che
-# toccano il motore o l'app iOS.
+# Gira sui push del ramo "ios". Su main parte quando "Compila APK" ha finito: l'IPA
+# prende l'orario dall'APK appena pubblicato, non da quello della versione prima
+# (e si rinnova ogni settimana insieme all'APK).
 on:
   push:
-    branches: [ios, main]
+    branches: [ios]
+  workflow_run:
+    workflows: ["Compila APK"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -37,7 +42,7 @@ jobs:
         with:
           distribution: zulu
           java-version: 25
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
       - name: Traduzioni (ogni testo in it, en, fr, es, de, pt)
         run: |
           mkdir -p /tmp/esito
@@ -99,7 +104,7 @@ jobs:
         with:
           distribution: zulu
           java-version: 25
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
       - name: Orario incluso (dall'ultimo APK Android)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -127,6 +132,7 @@ jobs:
 
   # 2. iPhone: motore come XCFramework, progetto XcodeGen, simulatore, IPA
   iphone:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: macos-latest
     # il simulatore a volte e' lento (fino a 50 minuti di prove): l'IPA viene dopo
     timeout-minutes: 130
@@ -144,7 +150,7 @@ jobs:
         with:
           distribution: zulu
           java-version: 25
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
       - name: Motore per iPhone e Apple Watch (XCFramework)
         run: |
@@ -161,7 +167,8 @@ jobs:
           mkdir -p /tmp/apk
           gh release download ultima -p app-release.apk -D /tmp/apk
           unzip -o -j /tmp/apk/app-release.apk assets/orario.db assets/reti.db assets/orario-incluso.txt assets/reti-incluse.txt -d ios/Risorse
-          python3 strumenti/orario_di_prova.py ios/Risorse | tee -a /tmp/esito/risorse.txt
+          # solo nelle prove: quello che si pubblica ha l'orario vero dell'APK
+          [ "$GITHUB_REF_NAME" = "main" ] || python3 strumenti/orario_di_prova.py ios/Risorse | tee -a /tmp/esito/risorse.txt
           # l'orario per l'aggiornamento dall'iPhone: si deve aprire con NSData.decompressed(.zlib)
           python3 strumenti/orari_iphone.py ios/Risorse /tmp/iphone | tee -a /tmp/esito/risorse.txt
           swift strumenti/prova-deflate.swift /tmp/iphone/orario.db.deflate ios/Risorse/orario.db | tee -a /tmp/esito/risorse.txt
@@ -669,7 +676,8 @@ jobs:
   # 3. Risultati sul ramo ios-esito (si leggono senza scaricare gli artifact)
   risultati:
     needs: [android, android-emulatore, iphone]
-    if: always()
+    # su main, se l'APK non e' riuscito, qui non c'e' niente di nuovo da raccontare
+    if: always() && needs.iphone.result != 'skipped'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v8

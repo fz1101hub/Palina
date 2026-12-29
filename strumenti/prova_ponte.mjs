@@ -24,6 +24,9 @@ assert.deepEqual(_prove.oraDiRoma(Date.UTC(2026, 6, 5, 6, 10)), { giorno: 7, min
 // solo i servizi push dei browser, solo collegamenti interni
 assert.equal(_prove.sottoscrizioneValida(sub), true);
 assert.equal(_prove.sottoscrizioneValida({ ...sub, endpoint: "https://esempio.it/x" }), false);
+// chiavi finte: accettarle vorrebbe dire scrivere nel KV per niente e fallire a ogni invio
+assert.equal(_prove.sottoscrizioneValida({ ...sub, keys: { p256dh: "x", auth: b64(auth) } }), false);
+assert.equal(_prove.sottoscrizioneValida({ ...sub, keys: { ...sub.keys, auth: "abc" } }), false);
 assert.equal(_prove.pulisciVoce({ id: "p", giorni: [1, 9], minuti: 490, apri: "javascript:x" }).apri, "#/");
 
 // salvataggio, origine, cambio di orario e invio con una firma VAPID valida
@@ -49,6 +52,19 @@ assert.match(turni()[0], /^t:1:0900:[0-9a-f]$/);
 kv.delete(turni()[0]);
 assert.equal((await manda([{ ...voce, giorni: [1], minuti: 540 }])).status, 200);
 assert.equal(turni().length, 1);
+
+// lo stesso elenco di nuovo non scrive niente; troppi orari diversi si rifiutano
+{
+  let scritture = 0;
+  const put = env.PROMEMORIA.put;
+  env.PROMEMORIA.put = async (k, v) => { scritture++; return put(k, v); };
+  assert.equal((await manda([{ ...voce, giorni: [1], minuti: 540 }])).status, 200);
+  assert.equal(scritture, 0);
+  const tanti = Array.from({ length: 6 }, (_, i) => ({ ...voce, id: "p" + i, giorni: [1, 2, 3, 4, 5, 6, 7], minuti: 400 + i }));
+  assert.equal((await manda(tanti)).status, 400);
+  assert.equal(scritture, 0);
+  env.PROMEMORIA.put = put;
+}
 
 // le fonti: solo quelle dell'elenco, anche con gli indirizzi cifrati
 const ammessa = (u, metodo = "GET") => _prove.fonteAmmessa(u, metodo) !== null;
@@ -159,10 +175,20 @@ globalThis.fetch = async (url, init) => {
   inviate++;
   return new Response(null, { status: inviate === 1 ? 201 : 410 });
 };
+// un turno rimasto senza sottoscrizione, col KV che non accetta scritture, non ferma gli altri
+const turnoOrfano = [...kv.keys()].find((k) => k.startsWith("t:")).slice(0, -1) + "0";
+const elencoPrima = kv.get(turnoOrfano);
+kv.set(turnoOrfano, JSON.stringify([...(elencoPrima ? JSON.parse(elencoPrima) : []), "0rfano"]));
+const del = env.PROMEMORIA.delete, metteva = env.PROMEMORIA.put;
+env.PROMEMORIA.delete = env.PROMEMORIA.put = async () => { throw new Error("quota"); };
 const attese = [];
 const ctx = { waitUntil: (p) => attese.push(p) };
 // lunedi' 30 novembre 2026 alle 9:00 di Roma: parte; la seconda volta il browser dice 410 e si toglie tutto
 await mod.scheduled({ scheduledTime: Date.UTC(2026, 10, 30, 8, 0) }, env, ctx);
+await Promise.all(attese);
+assert.equal(inviate, 1);
+env.PROMEMORIA.delete = del;
+env.PROMEMORIA.put = metteva;
 await mod.scheduled({ scheduledTime: Date.UTC(2026, 11, 7, 8, 0) }, env, ctx);
 await Promise.all(attese);
 assert.equal(inviate, 2);

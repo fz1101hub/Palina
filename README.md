@@ -264,8 +264,9 @@ dati delle fonti: nomi delle fermate, capolinea, avvisi.
 - **Posizione**: subito l'ultima nota, poi quella da Wi-Fi e rete dei servizi di localizzazione
   di Google e infine il GPS; sui telefoni senza servizi Google si usano rete e GPS di Android.
   Resta sul telefono, tranne quando si calcola un tragitto da o verso la propria posizione
-  (le coordinate vanno a Transitous) e nella ricerca di indirizzi (solo la zona, arrotondata
-  a circa un chilometro). L'ultima posizione, le fermate aperte, le linee usate e i dati dei widget stanno in un file
+  (le coordinate vanno a Transitous; per i tragitti salvati da «Qui», il volo, il buongiorno e
+  gli appuntamenti succede da solo, anche ad app chiusa), nella ricerca di indirizzi (solo la
+  zona, arrotondata a circa un chilometro) e con «Arrivo dal vivo», che la manda cifrata. L'ultima posizione, le fermate aperte, le linee usate e i dati dei widget stanno in un file
   a parte, escluso dal backup di Android.
 - **Mappe**: OpenStreetMap tramite osmdroid, senza chiavi da registrare.
 - **Strumenti**: Kotlin 2.4, plugin Android 9.5 (che compila anche il Kotlin), Gradle 9.9,

@@ -43,7 +43,7 @@ jobs:
           distribution: zulu
           java-version: 25
 
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
       # Scarica l'orario di Roma Mobilita' (o la copia del Mobility Database) e lo
       # trasforma nel database incluso nell'APK. Se non riesce, l'APK si compila
@@ -115,6 +115,30 @@ jobs:
           python3 strumenti/crea_reti.py /tmp/reti/reti.sql app/src/main/assets /tmp/reti-prima | tee -a orario.log
           rm -rf /tmp/reti /tmp/reti-prima
           python3 strumenti/prova_reti.py app/src/main/assets app/src/main/res/raw/sectigo_ov_r36.pem | tee -a orario.log
+
+      # Senza orario di Roma l'APK sarebbe peggiore di quello che c'e' gia'. Il giro della settimana serve
+      # solo a rinnovarlo: se la fonte non risponde si ferma qui e resta pubblicato quello di prima.
+      # A una versione nuova si mette l'orario dell'ultima pubblicata: poi l'app lo aggiorna da sola.
+      - name: L'orario di Roma c'e'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          if [ -s app/src/main/assets/orario.db ]; then exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            echo "::error::Orario di Roma non disponibile: resta pubblicato l'APK di prima"
+            exit 1
+          fi
+          mkdir -p /tmp/orario-prima app/src/main/assets
+          gh release download ultima -p orario.db.deflate -p orari-iphone.json -D /tmp/orario-prima && python3 - <<'FINE' || echo "::warning::APK senza orario incluso"
+          import json, zlib
+          d, a = "/tmp/orario-prima/", "app/src/main/assets/"
+          dati = zlib.decompress(open(d + "orario.db.deflate", "rb").read(), -15)
+          creato = json.load(open(d + "orari-iphone.json"))["orario"]
+          open(a + "orario.db", "wb").write(dati)
+          open(a + "orario-incluso.txt", "w").write(str(creato))
+          print("orario incluso: quello dell'ultima versione pubblicata")
+          FINE
 
       # La password della firma arriva solo a questo passo: gli altri (e le azioni
       # di terzi) non la vedono. Agli altri passi dice solo se c'era.
@@ -252,7 +276,7 @@ jobs:
           distribution: zulu
           java-version: 25
 
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
       - uses: actions/download-artifact@v8
         continue-on-error: true

@@ -143,10 +143,10 @@ footer a { color: inherit; }
 </head>
 <body>
 <div id="mappa" hidden></div>
-<main aria-live="polite">
+<main>
 <h1 id="dove"></h1>
 <div id="ora"></div>
-<div id="stato"></div>
+<div id="stato" aria-live="polite"></div>
 <div id="testo"></div>
 <div id="quando"></div>
 <footer><a href="https://github.com/fz1101hub/Palina" rel="noreferrer">Palina Roma</a> · <span id="nota"></span></footer>

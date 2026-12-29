@@ -9,6 +9,7 @@ Uso: sorgente_altstore.py <ipa> <versione> <build> <repository> <uscita.json>
 import datetime
 import json
 import os
+import re
 import sys
 
 
@@ -25,6 +26,10 @@ def main() -> None:
 
     ultima = f"https://github.com/{repo}/releases/download/ultima/"
     sito = f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/"
+    # AltStore confronta i permessi dichiarati qui con quelli dell'IPA e, se ne manca uno, non installa:
+    # si leggono da ios/project.yml, cosi' non restano mai indietro
+    permessi = dict(re.findall(r'^\s+(NS\w+UsageDescription): "(.*)"\s*$', leggi("ios/project.yml"), re.M))
+    assert "NSLocationWhenInUseUsageDescription" in permessi, "permessi non trovati in ios/project.yml"
     sorgente = {
         "name": "Palina Roma",
         "identifier": "it.palinaroma.sorgente",
@@ -57,9 +62,7 @@ def main() -> None:
                 ],
                 "appPermissions": {
                     "entitlements": ["com.apple.security.application-groups"],
-                    "privacy": {
-                        "NSLocationWhenInUseUsageDescription": "Palina usa la tua posizione per mostrarti le fermate vicine e per calcolare i tragitti.",
-                    },
+                    "privacy": permessi,
                 },
             }
         ],

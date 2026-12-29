@@ -69,8 +69,9 @@ object TestiImpostazioni {
                 tx("La tua posizione"),
                 tx(
                     "Per le fermate vicine e per il segnalino \"sei qui\" sulle mappe la posizione resta sul telefono. " +
-                        "Solo quando calcoli un tragitto da o verso la tua posizione le coordinate vengono inviate a Transitous, " +
-                        "che calcola il percorso; quando cerchi un indirizzo gli arriva la zona in cui ti trovi, " +
+                        "Va a Transitous, che calcola i percorsi, quando cerchi un tragitto da o verso dove sei e quando Palina " +
+                        "lo ricalcola da sola, anche ad app chiusa, per quello che hai scelto tu: tragitti salvati, buongiorno, volo, appuntamenti. " +
+                        "Quando cerchi un indirizzo gli arriva solo la zona in cui ti trovi, " +
                         "arrotondata a circa un chilometro, per mostrarti prima i risultati vicini.",
                 ),
             ),

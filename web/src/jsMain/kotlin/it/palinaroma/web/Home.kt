@@ -174,7 +174,6 @@ fun mostraHome() {
                         appendChild(sezione(tx("Fermate")))
                     }
                     dentro("div") {
-                        setAttribute("role", "list")
                         if (trovate.isEmpty()) dentro("p", "messaggio vuoto", tx("Nessuna fermata trovata."))
                         trovate.forEach { appendChild(voceFermata(it)) }
                     }

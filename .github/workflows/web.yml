@@ -4,8 +4,9 @@ name: Palina sul web
 # - "web": compila, aggiunge sql.js e l'orario (gli stessi file che scarica
 #   l'iPhone, dalla release "ultima"), prova il sito in Chromium e mette le
 #   immagini nel ramo web-esito
-# - "pubblica": su GitHub Pages (ramo gh-pages), solo da main; ogni martedi'
-#   si ripubblica con l'orario nuovo dell'APK del lunedi'
+# - "pubblica": su GitHub Pages (ramo gh-pages), solo da main, quando "Compila APK"
+#   ha pubblicato l'orario nuovo (a ogni versione e ogni settimana); il martedi'
+#   si ripete, se la compilazione del lunedi' non fosse finita bene
 #
 # Cosa puo' leggere un browser (CORS, provato dal sito github.io): Transitous,
 # BusOne e Bird si'; Roma Mobilita' (tempo reale, mezzi, avvisi), Cooltra,
@@ -13,7 +14,7 @@ name: Palina sul web
 # che comprende il tempo reale di Roma.
 on:
   push:
-    branches: [ios, main]
+    branches: [ios]
     paths:
       - "web/**"
       - "motore/**"
@@ -27,10 +28,11 @@ on:
   schedule:
     - cron: "17 5 * * 2"
     - cron: "47 5 * * 5"
-  # dopo la pubblicazione del ponte: il sito lo trova e lo usa
+  # dopo l'APK (l'orario del sito viene da li') e dopo il ponte (il sito lo trova e lo usa)
   workflow_run:
-    workflows: ["Ponte del sito (Cloudflare)"]
+    workflows: ["Compila APK", "Ponte del sito (Cloudflare)"]
     types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -42,12 +44,15 @@ concurrency:
 
 jobs:
   web:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v6
         id: java
@@ -62,7 +67,7 @@ jobs:
           distribution: zulu
           java-version: 25
 
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
       - name: Compila la PWA (motore e interfaccia per il browser)
         run: ./gradlew --no-daemon --stacktrace :web:jsBrowserDistribution
@@ -121,7 +126,7 @@ jobs:
           mkdir -p /tmp/prova && cp strumenti/prova_web.mjs /tmp/prova/
           cd /tmp/prova
           npm init -y > /dev/null
-          npm i -q playwright@1 > /dev/null
+          npm i -q playwright@1.66.1 > /dev/null
           npx playwright install --with-deps chromium > /dev/null
           python3 -m http.server 8000 --directory "$SITO" > /tmp/server.log 2>&1 &
           sleep 2
@@ -192,10 +197,10 @@ jobs:
           git commit -q -m "Palina sul web ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
 
+      # rosso se il sito non si apre: l'informativa sulla privacy degli store sta li'
       - name: Controlla che il sito risponda
-        continue-on-error: true
         run: |
-          for i in $(seq 1 20); do
+          for i in $(seq 1 12); do
             codice=$(curl -s -o /dev/null -w "%{http_code}" "https://fz1101hub.github.io/Palina/dati/versione.json?prova=$i")
             echo "tentativo $i: $codice"
             [ "$codice" = "200" ] && curl -s "https://fz1101hub.github.io/Palina/dati/versione.json" && exit 0

@@ -43,6 +43,9 @@ const SERVIZI_PUSH = [
   ".notify.windows.com",
 ];
 
+/** Quanti giorni e ore diversi puo' avere un browser: cinque promemoria tutti i giorni. */
+const MASSIMO_TURNI = 35;
+
 const AGENTE = "PalinaRoma-ponte (+https://github.com/fz1101hub/Palina)";
 
 export default {
@@ -173,6 +176,8 @@ async function salvaPromemoria(richiesta, env, testate) {
   const sotto = dati && dati.sub;
   if (!sottoscrizioneValida(sotto)) return risposta("sottoscrizione non valida", 400, testate);
   const voci = (Array.isArray(dati.voci) ? dati.voci : []).slice(0, 20).map(pulisciVoce).filter(Boolean);
+  // ogni giorno e ora diversi sono una scrittura nel KV, e il piano gratuito ne ha mille al giorno per tutti
+  if (new Set(turni(voci)).size > MASSIMO_TURNI) return risposta("troppi orari", 400, testate);
   const id = await idSottoscrizione(sotto.endpoint);
   const prima = await env.PROMEMORIA.get("s:" + id, "json");
   const vecchie = new Set(prima ? turni(prima.voci) : []);
@@ -184,7 +189,8 @@ async function salvaPromemoria(richiesta, env, testate) {
     await env.PROMEMORIA.delete("s:" + id);
   } else {
     const sottoscrizione = { endpoint: sotto.endpoint, keys: { p256dh: sotto.keys.p256dh, auth: sotto.keys.auth } };
-    await env.PROMEMORIA.put("s:" + id, JSON.stringify({ sub: sottoscrizione, voci }));
+    const adesso = JSON.stringify({ sub: sottoscrizione, voci });
+    if (JSON.stringify(prima) !== adesso) await env.PROMEMORIA.put("s:" + id, adesso);
   }
   return risposta(JSON.stringify({ ok: true, promemoria: voci.length }), 200, { ...testate, "Content-Type": "application/json" });
 }
@@ -192,6 +198,11 @@ async function salvaPromemoria(richiesta, env, testate) {
 function sottoscrizioneValida(s) {
   if (!s || typeof s.endpoint !== "string" || !s.keys) return false;
   if (typeof s.keys.p256dh !== "string" || typeof s.keys.auth !== "string") return false;
+  // le chiavi vere: un punto P-256 non compresso e 16 byte. Con altre la cifratura fallirebbe ogni volta
+  try {
+    const punto = da64u(s.keys.p256dh);
+    if (punto.length !== 65 || punto[0] !== 4 || da64u(s.keys.auth).length !== 16) return false;
+  } catch (e) { return false; }
   let u;
   try { u = new URL(s.endpoint); } catch (e) { return false; }
   if (u.protocol !== "https:") return false;
@@ -262,15 +273,20 @@ function oraDiRoma(ms) {
 async function mandaPromemoria(env, ms) {
   const { giorno, minuti } = oraDiRoma(ms);
   const ids = await delTurno(env, chiaveTurno(giorno, minuti));
+  if (ids.length === 0) return;
+  // le chiavi si leggono una volta sola e la firma vale per tutti quelli dello stesso servizio:
+  // un giro del Worker ha pochi millisecondi di calcolo
+  const firme = { chiavi: await chiaviVapid(env), perServizio: new Map() };
   for (const id of ids) {
-    const s = await env.PROMEMORIA.get("s:" + id, "json");
+    const s = await env.PROMEMORIA.get("s:" + id, "json").catch(() => undefined);
+    if (s === undefined) continue; // KV non risponde: gli altri si mandano lo stesso
     if (!s) {
-      await cambiaTurno(env, chiaveTurno(giorno, minuti), id, false);
+      await cambiaTurno(env, chiaveTurno(giorno, minuti), id, false).catch(() => {});
       continue;
     }
     for (const v of s.voci.filter((x) => x.minuti === minuti && x.giorni.includes(giorno))) {
       try {
-        const esito = await inviaPush(env, s.sub, { titolo: v.titolo, testo: v.testo, apri: v.apri, id: v.id });
+        const esito = await inviaPush(firme, s.sub, { titolo: v.titolo, testo: v.testo, apri: v.apri, id: v.id });
         if (esito.status === 404 || esito.status === 410) {
           // la sottoscrizione non c'e' piu' (notifiche tolte, browser cambiato)
           for (const turno of turni(s.voci)) await cambiaTurno(env, turno, id, false);
@@ -357,9 +373,11 @@ async function cifra(sotto, testo) {
   return unisci(testa, cifrato);
 }
 
-async function inviaPush(env, sotto, dati) {
-  const chiavi = await chiaviVapid(env);
-  const jwt = await jwtVapid(chiavi, new URL(sotto.endpoint).origin);
+async function inviaPush(firme, sotto, dati) {
+  const { chiavi, perServizio } = firme;
+  const servizio = new URL(sotto.endpoint).origin;
+  if (!perServizio.has(servizio)) perServizio.set(servizio, await jwtVapid(chiavi, servizio));
+  const jwt = perServizio.get(servizio);
   return fetch(sotto.endpoint, {
     method: "POST",
     headers: {

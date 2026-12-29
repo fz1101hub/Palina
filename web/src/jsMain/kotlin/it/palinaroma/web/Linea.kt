@@ -117,10 +117,8 @@ fun mostraLinea(lineaId: String, direzioneIniziale: Int, fermataId: String?) {
         fermate.sostituisci(
             sezione(txn("{0} fermata", "{0} fermate", elenco.size)),
             el("div") {
-                setAttribute("role", "list")
                 elenco.forEach { f ->
                     dentro("a", "voce fermata-linea" + if (f.id == fermataId) " evidenziata" else "") {
-                        setAttribute("role", "listitem")
                         setAttribute("href", indirizzoFermata(f.id))
                         dentro("span", "pallino") { style.borderColor = coloreCss(motore.colore) }
                         dentro("span", "nome", f.nome)

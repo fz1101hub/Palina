@@ -43,10 +43,13 @@ object Notifiche {
 
     val negate: Boolean get() = possibili && js("Notification.permission") == "denied"
 
-    /**
-     * Manda al ponte i promemoria salvati (nessuno: si tolgono). [chiedi] chiede il
-     * permesso se serve. Null se e' andato bene, altrimenti cosa dire.
-     */
+    /** Un cambio non ancora arrivato al ponte (senza rete): si rimanda all'avvio, anche se l'elenco adesso e' vuoto. */
+    private var daMandare: Boolean
+        get() = runCatching { localStorage.getItem("promemoria_da_mandare") }.getOrNull() == "1"
+        set(si) {
+            runCatching { if (si) localStorage.setItem("promemoria_da_mandare", "1") else localStorage.removeItem("promemoria_da_mandare") }
+        }
+
     /**
      * Il permesso delle notifiche si chiede subito, nel tocco (Safari lo vuole cosi'):
      * la risposta si aspetta poi in [sincronizza].
@@ -54,15 +57,23 @@ object Notifiche {
     fun chiediPermesso(): Promise<String>? =
         if (possibili && js("Notification.permission") == "default") js("Notification.requestPermission()").unsafeCast<Promise<String>>() else null
 
+    /**
+     * Manda al ponte i promemoria salvati (nessuno: si tolgono). [chiedi] chiede il
+     * permesso se serve. Null se e' andato bene, altrimenti cosa dire.
+     */
     suspend fun sincronizza(chiedi: Boolean, permesso: Promise<String>? = null): String? {
         if (!possibili) return tx("Le notifiche non sono disponibili in questo browser.")
+        daMandare = true
         val voci = promemoriaWeb(PromemoriaSalvati.elenco, App.orario, Memoria.nomi)
         return try {
             val lavoratori: dynamic = window.navigator.asDynamic().serviceWorker
             val registrazione: dynamic = lavoratori.ready.unsafeCast<Promise<dynamic>>().await()
             var sottoscrizione: dynamic = registrazione.pushManager.getSubscription().unsafeCast<Promise<dynamic>>().await()
             if (sottoscrizione == null) {
-                if (voci.isEmpty()) return null
+                if (voci.isEmpty()) {
+                    daMandare = false
+                    return null
+                }
                 if (chiedi) {
                     val risposta = (permesso ?: js("Notification.requestPermission()").unsafeCast<Promise<String>>()).await()
                     if (risposta != "granted") return tx("Le notifiche non sono permesse: puoi permetterle nelle impostazioni del browser.")
@@ -78,6 +89,7 @@ object Notifiche {
             val init: dynamic = js("({ method: 'POST', headers: { 'Content-Type': 'application/json' } })")
             init.body = corpo
             val r: Response = window.fetch(Ponte.indirizzo + "/promemoria", init).await()
+            if (r.ok) daMandare = false
             if (r.ok) null else tx("Non riesco a salvare i promemoria: riprova più tardi.")
         } catch (e: Throwable) {
             if (e is kotlinx.coroutines.CancellationException) throw e
@@ -87,7 +99,15 @@ object Notifiche {
 
     /** All'avvio, una volta al giorno: il ponte ha ancora i promemoria di questo browser? (senza chiedere niente). */
     suspend fun riallinea() {
-        if (!possibili || PromemoriaSalvati.elenco.isEmpty() || js("Notification.permission") != "granted") return
+        if (!possibili) return
+        val permesso = js("Notification.permission") == "granted"
+        // tolto senza rete: il ponte lo manderebbe ancora ogni settimana. Senza permesso si puo' solo
+        // togliere: iscriversi farebbe comparire la domanda del browser all'apertura
+        if (daMandare && (permesso || PromemoriaSalvati.elenco.isEmpty())) {
+            sincronizza(chiedi = false)
+            return
+        }
+        if (PromemoriaSalvati.elenco.isEmpty() || !permesso) return
         val oggi = js("new Date().toISOString().slice(0, 10)").unsafeCast<String>()
         if (runCatching { localStorage.getItem("promemoria_riallineati") }.getOrNull() == oggi) return
         if (sincronizza(chiedi = false) == null) runCatching { localStorage.setItem("promemoria_riallineati", oggi) }
