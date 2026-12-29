@@ -1,0 +1,474 @@
+12-29 16:23:10.138  4104  4120 I TestRunner: started: a6_viaggioAlPolso(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:23:10.143  4104  4120 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
+12-29 16:23:10.146  4104  4120 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-29 16:23:10.148   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:10.148   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:10.165   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:10.165   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:10.195  4104  4120 D UiDevice: Turning on screen.
+12-29 16:23:10.238  4104  4120 D UiDevice: Waiting 20000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QScendi a Cipro\E.*$']].
+12-29 16:23:10.238  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QScendi a Cipro\E.*$'].
+12-29 16:23:10.246   742   742 D SysUI   : [HunServiceController]onHomeActivityLifecycleEvent ON_PAUSE
+12-29 16:23:10.247   842  4054 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=false
+12-29 16:23:10.254   742   742 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
+12-29 16:23:10.254   742   742 D SysUI   : [NotificationFullViewModule]onTopActivityChanged: isSysUiActivityOnTop=false
+12-29 16:23:10.254   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=true, isSysUiActivityOnTop=false
+12-29 16:23:10.254   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? true [onModeWatchFace=true, isSysUiActivityShowing=true]
+12-29 16:23:10.254   742   742 D SysUI   : [HunService]Do not close HUN, enableHideHunOnNewActivity flag disabled
+12-29 16:23:10.270   953  1034 D SplashScreenView: Build android.window.SplashScreenView{c7e67c2 V.E...... ......ID 0,0-0,0}
+12-29 16:23:10.270   953  1034 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-29 16:23:10.270   953  1034 D SplashScreenView: Branding: view: android.view.View{77b79d3 G.ED..... ......I. 0,0-0,0 #1020506 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-29 16:23:10.272  4104  4104 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@f3d1e78 in: PRE_ON_CREATE
+12-29 16:23:10.273   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-29 16:23:10.280  4104  4104 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@f3d1e78 in: CREATED
+12-29 16:23:10.280  4104  4104 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@f3d1e78 in: STARTED
+12-29 16:23:10.281  4104  4104 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@f3d1e78 in: RESUMED
+12-29 16:23:10.285   742   742 D SysUI   : [HunStreamAlerter]setSysUiActivityFocused: false
+12-29 16:23:10.285   742   742 D SysUI   : [NotificationFullViewModule]HomeActivityFocusEvent: hasFocus=false
+12-29 16:23:10.285   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=false, isSysUiActivityOnTop=false
+12-29 16:23:10.285   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? false [onModeWatchFace=true, isSysUiActivityShowing=false]
+12-29 16:23:10.285   742   742 D SysUI   : [NotificationTrayViewModule]onWindowFocusEvent: SysUI activity has focus? false
+12-29 16:23:10.381   742   742 D SysUI   : [TaskStackChangeHelperV19]onTaskStackChanged
+12-29 16:23:10.383   842  2793 D WearServices: [OngoingActivityKeeper]Add Ongoing Activities Listener
+12-29 16:23:10.397   842  2793 D WearServices: [OngoingActivityKeeper]Remove Ongoing Activities Listener
+12-29 16:23:10.399   742  1438 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} numActivities=1 lastActiveTime=398849 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@5c22e04} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8caffed it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=384 topActivityLetterboxHeight=384 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatControlState=hidden}} == ActivityLauncherApp(label=Palina, info=android.content.pm.LauncherActivityInfo@a4e0c05, iconSupplier=dig@bc2d45a)
+12-29 16:23:10.399   742  1438 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 17 ms
+12-29 16:23:10.401   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.401   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity}, not able to add to default recents
+12-29 16:23:10.403   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.403   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity}, not able to add to default recents
+12-29 16:23:10.404   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.404   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity}, not able to add to default recents
+12-29 16:23:10.405   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.405   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity}, not able to add to default recents
+12-29 16:23:10.418   513   533 W ziparchive: Unable to open '/data/app/~~aO0edUNcifATMGCHJW0nKQ==/it.palinaroma-Ev6C3_EblBcb0cSuGS9fBQ==/base.dm': No such file or directory
+12-29 16:23:10.424   372   372 I RanchuHwc: logCompositionFallbackIfChanged: layer 50 CompositionType fallback from 3 to 1
+12-29 16:23:10.440   372   372 I RanchuHwc: logCompositionFallbackIfChanged: layer 48 CompositionType fallback from 2 to 1
+12-29 16:23:10.440   372   372 I RanchuHwc: logCompositionFallbackIfChanged: layer 49 CompositionType fallback from 2 to 1
+12-29 16:23:10.450   513   533 I ActivityTaskManager: Displayed it.palinaroma/.orologio.Principale for user 0: +170ms
+12-29 16:23:10.452   742   742 D VRI[SysUiActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-29 16:23:10.452   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.452   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity}, not able to add to default recents
+12-29 16:23:10.452   742  1438 D SysUI   : [LauncherDefaultRecentsCombiner]Have to merge with 3 default apps
+12-29 16:23:10.455   742  4252 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 3 ms
+12-29 16:23:10.476   742  1438 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for RecentLauncherAppsLiveData#refreshRecentsDataSources
+12-29 16:23:10.478   842   842 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_POSTED it.palinaroma
+12-29 16:23:10.478   842   842 D WearServices: [NotificationCollector]onNotificationPosted StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=9 tag=null key=0|it.palinaroma|9|null|10115: Notification(channel=viaggio shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0xfff26a21 category=navigation vis=PRIVATE))
+12-29 16:23:10.478   842   917 D WearServices: [CollectorHandler]handleMessage, event: ON_NOTIFICATION_POSTED_WITH_RANKING
+12-29 16:23:10.478   842   917 D WearServices: [OngoingActivityKeeper]Adding or updating Ongoing Activities Items
+12-29 16:23:10.478   842   917 D WearServices: [StreamManagerCollectorListener]onNotificationPosted: StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=9 tag=null key=0|it.palinaroma|9|null|10115: Notification(channel=viaggio shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0xfff26a21 category=navigation vis=PRIVATE))
+12-29 16:23:10.480   742  4252 D SysUI   : [CacheInvalidationMonitor]onOngoingActivityChanged
+12-29 16:23:10.480   742  4252 D SysUI   : [CacheInvalidationMonitor]invalidateCaches because OnOngoingActivities changed: [it.palinaroma]
+12-29 16:23:10.480   742  4251 D SysUI   : [AllLauncherAppsProvider]Maybe invalidating cache because of reason [OnOngoingActivities changed: [it.palinaroma]]
+12-29 16:23:10.481   742  4251 D SysUI   : [LauncherIconCache]onInvalidateCache: OnOngoingActivities changed: [it.palinaroma]
+12-29 16:23:10.486   513   882 W InputManager-JNI: Input channel object 'a7c0089 Splash Screen it.palinaroma (client)' was disposed without first being removed with the input manager!
+12-29 16:23:10.488   742   742 D SysUI   : [HunServiceController]onHomeActivityLifecycleEvent ON_STOP
+12-29 16:23:10.490   842   917 D WearServices: [StreamManagerCollectorListener]Posting local notification: AutoValue_StreamItemData{hidden=0, isFullSync=false, localPackageName=it.palinaroma, tag=null, lastDiffedTime=1798561390478, lastPostedAsInterruptiveTime=0, getLastOngoingTime=1798561390489, priority=0, flags=10, group=null, group=null, userId=0, groupAlertBehavior=0, summaryText=null, title=Scendi a Cipro, ticker=, bitTitle=null, subText=null, contentText=Cipro · alle 17:28, bigText=Cipro · alle 17:28, hasBigPicture=false, hasLargeIcon=false, hasAppIcon=true, supplementalBitmapKeysSize=0, contentActionIndex=-1, doesContentIntentLaunchActivity=false, startScrollBottom=false, textLinesSize=0, wearableActionsCount=0, actionsCount=0, bridgedContentIntent[present]=false, bridgedContentIntentId[present]=false, displayName[present]=false, conversationTitle[present]=false, messagesSize=0, localOnly=false, shouldVibrate=false, vibrationPattern=null, hasSound=false, isOngoing=true, fullScreenIntent=null, remoteStreamItemId=null, isMediaStyle=false, getChannel=com.google.wear.services.notification.channel.Channel@4291d21d, isNotClearable=false, color=-890335, creationTimeMs=399088, isMediaNotification=false, onlyAlertOnce=true, originalPostTime=1798561390219, postTime=1798561390219, originalPackageName=it.palinaroma, groupKey=null, hasGroupSummary=false, sortKey=, peopleSize=0, category=navigation, remoteNodeId=null, isOngoingActivityStyle=true, isEmergency=false, appName=Palina, filteringData=FilteringData{originalPackageName=it.palinaroma, isMediaStyle=false, tag=null, channelId=viaggio, isEmptyNotification=false, isClockworkForegroundService=false, isFrameworksForegroundNotification=false, isLegacyGmailUndoNotification=false, hasInvalidWearableExtender=false, isFromAppHandlingMissedCallNotification=false, isFromDefaultSmsApp=false, isEmptySettingsNotification=false, dismissalId=null, groupKey=null, isOngoingActivityStyle=true}, isGroupConversation=false, bridgeTag=null, notificationSource=1, hasAlreadyShown=false, isWorkProfile=false, getStreamIdHashCode=-1790992020, getDismissalId=null}
+12-29 16:23:10.491   513   880 D ModeManager: ModeManagerInternalService.setState: ongoing_activity_present (true)
+12-29 16:23:10.493   513   513 D ModeManager: Mode: interactivity_level from state: 0 to state: 0
+12-29 16:23:10.493   513   513 D ModeManager: Mode: talkback from state: false to state: false
+12-29 16:23:10.493   513   513 D ModeManager: Mode: theater_mode from state: false to state: false
+12-29 16:23:10.493   513   513 D ModeManager: Mode: battery_saver from state: null to state: null
+12-29 16:23:10.493   513   513 D ModeManager: Mode: charging_status from state: true to state: true
+12-29 16:23:10.493   513   513 D ModeManager: Mode: off_body from state: false to state: false
+12-29 16:23:10.493   513   513 D ModeManager: Mode: do_not_disturb from state: false to state: false
+12-29 16:23:10.493   513   513 D ModeManager: Mode: bedtime_mode from state: false to state: false
+12-29 16:23:10.493   513   513 D ModeManager: Mode: ongoing_activity_present from state: false to state: true
+12-29 16:23:10.495   742  4251 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for AllLauncherAppsLiveData#refreshData
+12-29 16:23:10.496   842  2793 D WearServices: [OngoingActivityKeeper]Add Ongoing Activities Listener
+12-29 16:23:10.497   513   513 D ModeManager: Update mode states to: {do_not_disturb=do_not_disturb (false), battery_saver=battery_saver (null), off_body=off_body (false), talkback=talkback (false), interactivity_level=interactivity_level (0), bedtime_mode=bedtime_mode (false), theater_mode=theater_mode (false), charging_status=charging_status (true), ongoing_activity_present=ongoing_activity_present (true)} from: {do_not_disturb=do_not_disturb (false), battery_saver=battery_saver (null), off_body=off_body (false), talkback=talkback (false), interactivity_level=interactivity_level (0), bedtime_mode=bedtime_mode (false), theater_mode=theater_mode (false), charging_status=charging_status (true), ongoing_activity_present=ongoing_activity_present (false)} prompted by: ongoing_activity_present (true)
+12-29 16:23:10.498   513   513 D ModeManager: onModeStateUpdated
+12-29 16:23:10.498   513   513 D ModeManager: ModeManagerInternalService.setState: data_connectivity (true)
+12-29 16:23:10.498   513   513 D DataConnectivityEntryPointController: maybeCancelPendingAlarm null
+12-29 16:23:10.499   742  1438 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} numActivities=1 lastActiveTime=398849 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ffb5fc} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{33b7485 it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=384 topActivityLetterboxHeight=384 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatControlState=hidden}} == ActivityLauncherApp(label=Palina, info=android.content.pm.LauncherActivityInfo@a4e0c05, iconSupplier=dig@bc2d45a)
+12-29 16:23:10.499   742  1438 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 1 ms
+12-29 16:23:10.500   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.500   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity}, not able to add to default recents
+12-29 16:23:10.500   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.500   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity}, not able to add to default recents
+12-29 16:23:10.500   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.500   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity}, not able to add to default recents
+12-29 16:23:10.501   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.502   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity}, not able to add to default recents
+12-29 16:23:10.502   842  4051 D WearServices: [StreamTimeline]Add STREAM_POST StreamItemId{notificationKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, tag=null, id=9} null
+12-29 16:23:10.502   842  4051 D WearServices: [StreamDBQueue]Promised revision #24 to queue a new op
+12-29 16:23:10.502   842  4051 D WearServices: [WatchStreamManager]Promised set @ r#24 for (it.palinaroma,tag=null,id=9)
+12-29 16:23:10.503   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:10.503   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity}, not able to add to default recents
+12-29 16:23:10.503   742  1438 D SysUI   : [LauncherDefaultRecentsCombiner]Have to merge with 3 default apps
+12-29 16:23:10.504   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.504   742   742 D SysUI   : [LauncherViewCache]RECENTS_LAUNCHER notifyDataSetChanged
+12-29 16:23:10.504   394  1967 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.504   742   742 D SysUI   : [WatchFaceOverlayModule]received ongoing activity list, list size 1
+12-29 16:23:10.505   742   742 D SysUI   : [WatchFaceOverlayModule]ongoing activity from it.palinaroma
+12-29 16:23:10.506   742   742 D SysUI   : [WatchFaceOverlayUi]Update ongoing activity icon. Ongoing activity from it.palinaroma , contentDescription Scendi a Cipro
+12-29 16:23:10.507   742   742 D SysUI   : [LauncherViewCache]ALL_APPS_LAUNCHER notifyDataSetChanged
+12-29 16:23:10.509   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.510   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.512   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.513   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.515   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.515   742  4252 D SysUI   : [LauncherOngoingCombiner]Couldn't find matching Shortcut for OngoingActivity, falling back to Launcher Activity: it.palinaroma
+12-29 16:23:10.515   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.515   742  4252 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 12 ms
+12-29 16:23:10.517   842  2793 D WearServices: [OngoingActivityKeeper]Remove Ongoing Activities Listener
+12-29 16:23:10.521   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.521   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.521   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.521   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.522   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.522   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.522   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.522   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.522   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.522   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.522   394  1967 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.522   394   406 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.523   394   406 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.523   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.526   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.527   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.529   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.529   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.530   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.530   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.531   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.531   742   742 D SysUI   : [LauncherViewCache]RECENTS_LAUNCHER notifyDataSetChanged
+12-29 16:23:10.531   742   788 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for RecentLauncherAppsLiveData#refreshRecentsDataSources
+12-29 16:23:10.531   842  4279 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=it.palinaroma, updateAction=1, sourceDevice=3, importance=5, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=2, groupType=1, style=3, hiddenReason=3, category=2, isOngoingNotification=true, isForegroundService=false, isEmergency=false, isWorkProfile=false, contentIntent=2, hasRemoteInput=false, actionCount=0, hasBigImages=false, hasDismissalId=false}
+12-29 16:23:10.533   742  4251 D SysUI   : [UnreadItemsTracker]updateItem(): itemId = StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=24, originalRevision=24, updateCount=0}, unreadCountBefore=0
+12-29 16:23:10.533   742  4251 D SysUI   : [UnreadItemsTracker]removeItem(): itemId = StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=24, originalRevision=24, updateCount=0}, unreadCountBefore = 0
+12-29 16:23:10.533   742  4251 D SysUI   : [WearSdkAlertingProcessor]Item is hidden because of FILTERED - ONGOING_ACTIVITY_TYPE, skip alerting, itemId=StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=24, originalRevision=24, updateCount=0}
+12-29 16:23:10.534   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.535   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.536   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:10.537   742  4251 D SysUI   : [NotificationTrayViewAdapterListener]onStreamChange WearSdkNotificationChangeEvent(modifiedItem=StreamItem(StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=24, originalRevision=24, updateCount=0},StreamItemData{hidden=FILTERED, isFullSync=false, localPackageName=it.palinaroma, tag=null, local=true, lastPostedAsInterruptiveTime=0, priority=0, flags=10, group=null, group=null, userId=0, groupAlertBehavior=0, summaryText=null, title=Scendi a Cipro, ticker=, bitTitle=null, subText=null, contentText=Cipro · alle 17:28, bigText=Cipro · alle 17:28, hasBigPicture=false, hasLargeIcon=false, hasAppIcon=true, supplementalBitmapKeysSize=0, contentActionIndex=-1, doesContentIntentLaunchActivity=false, startScrollBottom=false, textLinesSize=0, wearableActionsCount=0, actionsCount=0, contentIntent[present]=true, bridgedContentIntent[present]=false, bridgedContentIntentId[present]=false, displayName[present]=false, conversationTitle[present]=false, messagesSize=0, localOnly=false, shouldVibrate=false, vibrationPattern=null, hasSound=false, isAutoCancel=false, isOngoing=true, fullScreenIntent=null, getChannel=CwChannel{id=CwChannelId{id=viaggio, package=it.palinaroma, bridged=false}, defaultChannel=false, name=In viaggio, importance=3, canBypassDnd=false, hasSound=false, sound=null, shouldShowLights=false, lightColor=0, shouldVibrate=false, vibrationPattern=null, lockscreenVisibility=-1000, canShowBadge=false, group=null, deleted=false}, isNotClearable=false, isDismissable=true, isDismissibleBySwipe=true, color=-890335, creationTimeMs=399132, isMediaNotification=false, onlyAlertOnce=true, showWhen=true, when=1798561710195, originalPostTime=1798561390219, postTime=1798561390219, originalPackageName=it.palinaroma, groupKey=null, hasGroupSummary=false, sortKey=, peopleSize=0, category=navigation, isEmergency=false, appName=Palina, filterReason=ONGOING_ACTIVITY_TYPE, isGroupConversation=false, bridgeTag=null, isAncs=false, isFromMcu=false, hasPresented=false, isWorkProfile=false}), removedItemId=null)
+12-29 16:23:10.537   742  4251 D SysUI   : [NotificationTrayViewAdapterListener]Event does not contain updates to the tray, skipping update.
+12-29 16:23:10.533   842  4279 D WearServices: [NewStreamAdapter]Publishing revision #24 to adapter clients
+12-29 16:23:10.593   513  1090 I ImeTracker: it.palinaroma:c5bee2a5: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-29 16:23:10.593   513  1090 I ImeTracker: it.palinaroma:c5bee2a5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 16:23:10.597  4104  4111 I it.palinaroma: Background concurrent mark compact GC freed 6217KB AllocSpace bytes, 2(104KB) LOS objects, 49% free, 7080KB/13MB, paused 482us,4.038ms total 162.770ms
+12-29 16:23:10.624  1542  1542 I WearInputMethodService: WearInputMethodService.onBindInput():1017 
+12-29 16:23:10.626  1542  1542 I WearInputMethodService: WearInputMethodService.onFinishInput():2248 
+12-29 16:23:10.626  1542  1542 I WearInputMethodService: WearInputMethodService.onStartInput():1732 
+12-29 16:23:10.626  1542  1542 I WearInputMethodService: WearInputMethodService.onStartInput():1744 onStartInput(), Dummy InputConnection bound
+12-29 16:23:12.615  4104  4120 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear34-15-viaggio.png
+12-29 16:23:12.616   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:12.617   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:12.617   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:12.617   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:12.738  4284  4284 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:23:12.739  4284  4284 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:23:12.748   147   147 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 16:23:12.748  4284  4288 I Gralloc4: mapper 4.x is not supported
+12-29 16:23:12.822   513   880 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:23:12.827   513  2755 W JobInfo : Job 'com.google.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-29 16:23:12.832   513   533 I ActivityManager: Broadcast completed: result=0
+12-29 16:23:12.837  1391  1797 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:23:12.847  1391  1797 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear34-15-viaggio.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear34-15-viaggio.png
+12-29 16:23:12.834  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:63): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:12.842  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:64): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:12.842  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:65): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:12.859  1391  1797 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 13ms, 0 inserts 0 updates 0 deletes
+12-29 16:23:12.860  1391  1797 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:23:12.842  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:66): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:12.842  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:67): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:12.892  4104  4120 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [TEXT='\QSono sveglio\E']].
+12-29 16:23:12.892  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSono sveglio\E'].
+12-29 16:23:12.977  4104  4138 D EGL_emulation: app_time_stats: avg=518.29ms min=39.44ms max=1863.93ms count=5
+12-29 16:23:13.096   842   842 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_POSTED it.palinaroma
+12-29 16:23:13.096   842   842 D WearServices: [NotificationCollector]onNotificationPosted StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=9 tag=null key=0|it.palinaroma|9|null|10115: Notification(channel=viaggio shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0xfff26a21 category=navigation vis=PRIVATE))
+12-29 16:23:13.096   842   842 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_POSTED it.palinaroma
+12-29 16:23:13.096   842   842 D WearServices: [NotificationCollector]onNotificationPosted StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=10 tag=null key=0|it.palinaroma|10|null|10115: Notification(channel=viaggio_avviso shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 category=alarm vis=PRIVATE))
+12-29 16:23:13.096   842   917 D WearServices: [CollectorHandler]handleMessage, event: ON_NOTIFICATION_POSTED_WITH_RANKING
+12-29 16:23:13.096   842   917 D WearServices: [OngoingActivityKeeper]Adding or updating Ongoing Activities Items
+12-29 16:23:13.096   842   917 D WearServices: [StreamManagerCollectorListener]onNotificationPosted: StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=9 tag=null key=0|it.palinaroma|9|null|10115: Notification(channel=viaggio shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0xfff26a21 category=navigation vis=PRIVATE))
+12-29 16:23:13.098   742  4251 D SysUI   : [CacheInvalidationMonitor]onOngoingActivityChanged
+12-29 16:23:13.098   742  4251 D SysUI   : [CacheInvalidationMonitor]invalidateCaches because OnOngoingActivities changed: [it.palinaroma]
+12-29 16:23:13.098   742  4252 D SysUI   : [AllLauncherAppsProvider]Maybe invalidating cache because of reason [OnOngoingActivities changed: [it.palinaroma]]
+12-29 16:23:13.099   742  4252 D SysUI   : [LauncherIconCache]onInvalidateCache: OnOngoingActivities changed: [it.palinaroma]
+12-29 16:23:13.099   742  4252 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for AllLauncherAppsLiveData#refreshData
+12-29 16:23:13.100   742   742 D SysUI   : [LauncherViewCache]ALL_APPS_LAUNCHER notifyDataSetChanged
+12-29 16:23:13.100   842   917 D WearServices: [StreamManagerCollectorListener]Posting local notification: AutoValue_StreamItemData{hidden=0, isFullSync=false, localPackageName=it.palinaroma, tag=null, lastDiffedTime=1798561393099, lastPostedAsInterruptiveTime=0, getLastOngoingTime=1798561393100, priority=0, flags=10, group=null, group=null, userId=0, groupAlertBehavior=0, summaryText=null, title=Scendi alla prossima, ticker=, bitTitle=null, subText=null, contentText=Cipro · alle 17:28, bigText=Cipro · alle 17:28, hasBigPicture=false, hasLargeIcon=false, hasAppIcon=true, supplementalBitmapKeysSize=0, contentActionIndex=-1, doesContentIntentLaunchActivity=false, startScrollBottom=false, textLinesSize=0, wearableActionsCount=0, actionsCount=0, bridgedContentIntent[present]=false, bridgedContentIntentId[present]=false, displayName[present]=false, conversationTitle[present]=false, messagesSize=0, localOnly=false, shouldVibrate=false, vibrationPattern=null, hasSound=false, isOngoing=true, fullScreenIntent=null, remoteStreamItemId=null, isMediaStyle=false, getChannel=com.google.wear.services.notification.channel.Channel@4291d21d, isNotClearable=false, color=-890335, creationTimeMs=401699, isMediaNotification=false, onlyAlertOnce=true, originalPostTime=1798561392883, postTime=1798561392883, originalPackageName=it.palinaroma, groupKey=null, hasGroupSummary=false, sortKey=, peopleSize=0, category=navigation, remoteNodeId=null, isOngoingActivityStyle=true, isEmergency=false, appName=Palina, filteringData=FilteringData{originalPackageName=it.palinaroma, isMediaStyle=false, tag=null, channelId=viaggio, isEmptyNotification=false, isClockworkForegroundService=false, isFrameworksForegroundNotification=false, isLegacyGmailUndoNotification=false, hasInvalidWearableExtender=false, isFromAppHandlingMissedCallNotification=false, isFromDefaultSmsApp=false, isEmptySettingsNotification=false, dismissalId=null, groupKey=null, isOngoingActivityStyle=true}, isGroupConversation=false, bridgeTag=null, notificationSource=1, hasAlreadyShown=false, isWorkProfile=false, getStreamIdHashCode=-1790992020, getDismissalId=null}
+12-29 16:23:13.100   742   742 D SysUI   : [WatchFaceOverlayModule]received ongoing activity list, list size 1
+12-29 16:23:13.100   842  4051 D WearServices: [StreamTimeline]Add STREAM_POST StreamItemId{notificationKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, tag=null, id=9} null
+12-29 16:23:13.100   842  4051 D WearServices: [StreamDBQueue]Promised revision #25 to queue a new op
+12-29 16:23:13.101   742   742 D SysUI   : [WatchFaceOverlayModule]ongoing activity from it.palinaroma
+12-29 16:23:13.101   742   742 D SysUI   : [WatchFaceOverlayUi]Update ongoing activity icon. Ongoing activity from it.palinaroma , contentDescription Scendi alla prossima
+12-29 16:23:13.102   842   917 D WearServices: [CollectorHandler]handleMessage, event: ON_NOTIFICATION_POSTED_WITH_RANKING
+12-29 16:23:13.102   842   917 D WearServices: [StreamManagerCollectorListener]onNotificationPosted: StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=10 tag=null key=0|it.palinaroma|10|null|10115: Notification(channel=viaggio_avviso shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 category=alarm vis=PRIVATE))
+12-29 16:23:13.103   842  4051 D WearServices: [WatchStreamManager]Promised set @ r#25 for (it.palinaroma,tag=null,id=9)
+12-29 16:23:13.105   842  4279 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=it.palinaroma, updateAction=1, sourceDevice=3, importance=5, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=3, groupType=1, style=3, hiddenReason=3, category=2, isOngoingNotification=true, isForegroundService=false, isEmergency=false, isWorkProfile=false, contentIntent=2, hasRemoteInput=false, actionCount=0, hasBigImages=false, hasDismissalId=false}
+12-29 16:23:13.106   842   917 D WearServices: [StreamManagerCollectorListener]Posting local notification: AutoValue_StreamItemData{hidden=0, isFullSync=false, localPackageName=it.palinaroma, tag=null, lastDiffedTime=1798561393102, lastPostedAsInterruptiveTime=0, getLastOngoingTime=0, priority=1, flags=16, group=null, group=null, userId=0, groupAlertBehavior=0, summaryText=null, title=Svegliati: scendi a Cipro, ticker=, bitTitle=null, subText=null, contentText=, bigText=, hasBigPicture=false, hasLargeIcon=false, hasAppIcon=true, supplementalBitmapKeysSize=0, contentActionIndex=-1, doesContentIntentLaunchActivity=false, startScrollBottom=false, textLinesSize=0, wearableActionsCount=0, actionsCount=0, bridgedContentIntent[present]=false, bridgedContentIntentId[present]=false, displayName[present]=false, conversationTitle[present]=false, messagesSize=0, localOnly=false, shouldVibrate=false, vibrationPattern=null, hasSound=false, isOngoing=false, fullScreenIntent=null, remoteStreamItemId=null, isMediaStyle=false, getChannel=com.google.wear.services.notification.channel.Channel@c3297500, isNotClearable=false, color=0, creationTimeMs=401702, isMediaNotification=false, onlyAlertOnce=false, originalPostTime=1798561392886, postTime=1798561392886, originalPackageName=it.palinaroma, groupKey=null, hasGroupSummary=false, sortKey=, peopleSize=0, category=alarm, remoteNodeId=null, isOngoingActivityStyle=false, isEmergency=false, appName=Palina, filteringData=FilteringData{originalPackageName=it.palinaroma, isMediaStyle=false, tag=null, channelId=viaggio_avviso, isEmptyNotification=false, isClockworkForegroundService=false, isFrameworksForegroundNotification=false, isLegacyGmailUndoNotification=false, hasInvalidWearableExtender=false, isFromAppHandlingMissedCallNotification=false, isFromDefaultSmsApp=false, isEmptySettingsNotification=false, dismissalId=null, groupKey=null, isOngoingActivityStyle=false}, isGroupConversation=false, bridgeTag=null, notificationSource=1, hasAlreadyShown=false, isWorkProfile=false, getStreamIdHashCode=-1520211391, getDismissalId=null}
+12-29 16:23:13.107   742   788 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} numActivities=1 lastActiveTime=398849 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@5a12954} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{b2e60fd it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=384 topActivityLetterboxHeight=384 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatControlState=hidden}} == ActivityLauncherApp(label=Palina, info=android.content.pm.LauncherActivityInfo@a4e0c05, iconSupplier=dig@bc2d45a)
+12-29 16:23:13.107   742   788 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 4 ms
+12-29 16:23:13.107   842  4279 D WearServices: [NewStreamAdapter]Publishing revision #25 to adapter clients
+12-29 16:23:13.107   842  4051 D WearServices: [StreamTimeline]Add STREAM_POST StreamItemId{notificationKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, tag=null, id=10} null
+12-29 16:23:13.107   842  4051 D WearServices: [StreamDBQueue]Promised revision #26 to queue a new op
+12-29 16:23:13.107   842  4051 D WearServices: [WatchStreamManager]Promised set @ r#26 for (it.palinaroma,tag=null,id=10)
+12-29 16:23:13.108   742  4245 D SysUI   : [UnreadItemsTracker]updateItem(): itemId = StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=25, originalRevision=24, updateCount=1}, unreadCountBefore=0
+12-29 16:23:13.108   742  4245 D SysUI   : [UnreadItemsTracker]removeItem(): itemId = StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=25, originalRevision=24, updateCount=1}, unreadCountBefore = 0
+12-29 16:23:13.108   742  4245 D SysUI   : [WearSdkAlertingProcessor]Item is hidden because of FILTERED - ONGOING_ACTIVITY_TYPE, skip alerting, itemId=StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=25, originalRevision=24, updateCount=1}
+12-29 16:23:13.108   842  4279 D WearServices: [MutedApps]NotificationTimeTracker - updateLastNotificationTime: {packageName: it.palinaroma, time: 1798561392886}
+12-29 16:23:13.108   842  4279 D WearServices: [MutedApps]NotificationTimeTracker - getPackageNotificationTimes
+12-29 16:23:13.108   842  4279 D WearServices: [MutedApps]NotificationTimeTracker - refreshCacheAsync
+12-29 16:23:13.108   842  4279 D WearServices: [ListenableDataApiReader]Fetching all data items with prefix /NotificationTimeTracker/
+12-29 16:23:13.112   742  4245 D SysUI   : [NotificationTrayViewAdapterListener]onStreamChange WearSdkNotificationChangeEvent(modifiedItem=StreamItem(StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=25, originalRevision=24, updateCount=1},StreamItemData{hidden=FILTERED, isFullSync=false, localPackageName=it.palinaroma, tag=null, local=true, lastPostedAsInterruptiveTime=0, priority=0, flags=10, group=null, group=null, userId=0, groupAlertBehavior=0, summaryText=null, title=Scendi alla prossima, ticker=, bitTitle=null, subText=null, contentText=Cipro · alle 17:28, bigText=Cipro · alle 17:28, hasBigPicture=false, hasLargeIcon=false, hasAppIcon=true, supplementalBitmapKeysSize=0, contentActionIndex=-1, doesContentIntentLaunchActivity=false, startScrollBottom=false, textLinesSize=0, wearableActionsCount=0, actionsCount=0, contentIntent[present]=true, bridgedContentIntent[present]=false, bridgedContentIntentId[present]=false, displayName[present]=false, conversationTitle[present]=false, messagesSize=0, localOnly=false, shouldVibrate=false, vibrationPattern=null, hasSound=false, isAutoCancel=false, isOngoing=true, fullScreenIntent=null, getChannel=CwChannel{id=CwChannelId{id=viaggio, package=it.palinaroma, bridged=false}, defaultChannel=false, name=In viaggio, importance=3, canBypassDnd=false, hasSound=false, sound=null, shouldShowLights=false, lightColor=0, shouldVibrate=false, vibrationPattern=null, lockscreenVisibility=-1000, canShowBadge=false, group=null, deleted=false}, isNotClearable=false, isDismissable=true, isDismissibleBySwipe=true, color=-890335, creationTimeMs=401707, isMediaNotification=false, onlyAlertOnce=true, showWhen=true, when=1798561712877, originalPostTime=1798561392883, postTime=1798561392883, originalPackageName=it.palinaroma, groupKey=null, hasGroupSummary=false, sortKey=, peopleSize=0, category=navigation, isEmergency=false, appName=Palina, filterReason=ONGOING_ACTIVITY_TYPE, isGroupConversation=false, bridgeTag=null, isAncs=false, isFromMcu=false, hasPresented=false, isWorkProfile=false}), removedItemId=null)
+12-29 16:23:13.112   742  4245 D SysUI   : [NotificationTrayViewAdapterListener]Event does not contain updates to the tray, skipping update.
+12-29 16:23:13.112   842  4279 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=it.palinaroma, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=1, groupType=1, style=3, hiddenReason=1, category=4, isOngoingNotification=false, isForegroundService=false, isEmergency=false, isWorkProfile=false, contentIntent=2, hasRemoteInput=false, actionCount=0, hasBigImages=false, hasDismissalId=false}
+12-29 16:23:13.112   842  2793 D WearServices: [OngoingActivityKeeper]Add Ongoing Activities Listener
+12-29 16:23:13.114   842  4054 D WearServices: [ListenableDataApiWriter]Writing data items with uri=wear:/friendlyappnames/it.palinaroma
+12-29 16:23:13.115   742  4251 D SysUI   : [UnreadItemsTracker]updateItem(): itemId = StreamItemIdAndRevision{notifKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, id=10, revision=26, originalRevision=26, updateCount=0}, unreadCountBefore=0
+12-29 16:23:13.115   742  4251 D SysUI   : [UnreadItemsTracker]removeItem(): itemId = StreamItemIdAndRevision{notifKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, id=10, revision=26, originalRevision=26, updateCount=0}, unreadCountBefore = 0
+12-29 16:23:13.116   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:13.116   742  4251 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, id=10, revision=26, originalRevision=26, updateCount=0}
+12-29 16:23:13.116   742  4251 D SysUI   : [NotificationTrayViewAdapterListener]onStreamChange WearSdkNotificationChangeEvent(modifiedItem=StreamItem(StreamItemIdAndRevision{notifKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, id=10, revision=26, originalRevision=26, updateCount=0},StreamItemData{hidden=NOT_HIDDEN, isFullSync=false, localPackageName=it.palinaroma, tag=null, local=true, lastPostedAsInterruptiveTime=1798561392886, priority=1, flags=16, group=null, group=null, userId=0, groupAlertBehavior=0, summaryText=null, title=Svegliati: scendi a Cipro, ticker=, bitTitle=null, subText=null, contentText=, bigText=, hasBigPicture=false, hasLargeIcon=false, hasAppIcon=true, supplementalBitmapKeysSize=0, contentActionIndex=-1, doesContentIntentLaunchActivity=false, startScrollBottom=false, textLinesSize=0, wearableActionsCount=0, actionsCount=0, contentIntent[present]=true, bridgedContentIntent[present]=false, bridgedContentIntentId[present]=false, displayName[present]=false, conversationTitle[present]=false, messagesSize=0, localOnly=false, shouldVibrate=false, vibrationPattern=null, hasSound=false, isAutoCancel=true, isOngoing=false, fullScreenIntent=null, getChannel=CwChannel{id=CwChannelId{id=viaggio_avviso, package=it.palinaroma, bridged=false}, defaultChannel=false, name=Avvisi per uscire e scendere, importance=4, canBypassDnd=false, hasSound=true, sound=content://settings/system/notification_sound, shouldShowLights=false, lightColor=0, shouldVibrate=false, vibrationPattern=null, lockscreenVisibility=-1000, canShowBadge=false, group=null, deleted=false}, isNotClearable=false, isDismissable=true, isDismissibleBySwipe=true, color=0, creationTimeMs=401713, isMediaNotification=false, onlyAlertOnce=false, showWhen=true, when=1798561392884, originalPostTime=1798561392886, postTime=1798561392886, originalPackageName=it.palinaroma, groupKey=null, hasGroupSummary=false, sortKey=, peopleSize=0, category=alarm, isEmergency=false, appName=Palina, filterReason=NOT_FILTERED, isGroupConversation=false, bridgeTag=null, isAncs=false, isFromMcu=false, hasPresented=false, isWorkProfile=false}), removedItemId=null)
+12-29 16:23:13.116   742  4251 D SysUI   : [NotificationTrayViewAdapterListener]Modified child item: StreamItemIdAndRevision{notifKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, id=10, revision=26, originalRevision=26, updateCount=0}
+12-29 16:23:13.117   742  4251 D SysUI   : [SummaryAlertHandlerNew]Checking if notification is a group
+12-29 16:23:13.117   742  4251 D SysUI   : [SummaryAlertHandlerNew]isGroupNotification false
+12-29 16:23:13.117   742  4251 D SysUI   : [SummaryAlertHandlerNew]The notification is not a group style. Ignoring...
+12-29 16:23:13.119   742   742 D SysUI   : [WatchFaceOverlayUi]Setting unread count to: 1
+12-29 16:23:13.119   742   742 D SysUI   : [WatchFaceOverlayUi]Setting unread dot visibility to true
+12-29 16:23:13.120   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity}, not able to add to default recents
+12-29 16:23:13.120   742   742 D SysUI   : [NotificationTrayViewAdapterListener]Requesting top level items from WCS.
+12-29 16:23:13.121  1679  3484 D WatchFaceService: awaitDeferredThenRunTaskOnThread task InteractiveWatchFaceImpl.setWatchUiState
+12-29 16:23:13.121  1679  1679 D WatchFaceService: Setting Watch Ui State with WatchUiState{ interruptionFilter=1, inAmbientMode=false } and fromSysUi=true. Existing state: firstSetWatchUiState=false, systemHasSentWatchUiState=true, mutableWatchState.interruptionFilter=1, mutableWatchState.isAmbient=false
+12-29 16:23:13.123   842  2793 D WearServices: [StreamTimeline]Add NOTIFICATION_API_GET_ACTIVE_NOTIFICATIONS
+12-29 16:23:13.124   842  4054 D WearServices: [MutedApps]NotificationTimeTracker - updateCache processing DataItems
+12-29 16:23:13.125   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:13.125   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity}, not able to add to default recents
+12-29 16:23:13.126   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:13.127   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity}, not able to add to default recents
+12-29 16:23:13.127   842   842 D WearServices: [NotificationCollector]onNotificationRankingUpdate
+12-29 16:23:13.127   842  4054 D WearServices: [MutedApps]NotificationTimeTracker - caching entry: {packageName: android, time: 1798561025585}
+12-29 16:23:13.127   842  4054 D WearServices: [MutedApps]NotificationTimeTracker - oldestTrackableTime: 1797956593127
+12-29 16:23:13.127   842  4054 D WearServices: [MutedApps]NotificationTimeTracker - writeTime: {packageName: it.palinaroma, time: 1798561392886}
+12-29 16:23:13.128   842   842 D WearServices: [NotificationCollector]onNotificationRankingUpdate
+12-29 16:23:13.128   842  4279 D WearServices: [NewStreamAdapter]Publishing revision #26 to adapter clients
+12-29 16:23:13.129   842   917 D WearServices: [CollectorHandler]handleMessage, event: ON_NOTIFICATION_RANKING_UPDATE
+12-29 16:23:13.130   842   917 D WearServices: [CollectorHandler]handleMessage, event: ON_NOTIFICATION_RANKING_UPDATE
+12-29 16:23:13.132   742   742 D SysUI   : [NotificationTrayViewAdapterListener]Updating tray items, # of notifications: 3
+12-29 16:23:13.133   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:13.134   842  4054 D WearServices: [ListenableDataApiWriter]Writing data items with uri=wear:/NotificationTimeTracker/it.palinaroma
+12-29 16:23:13.134   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity}, not able to add to default recents
+12-29 16:23:13.135   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:13.135   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity}, not able to add to default recents
+12-29 16:23:13.138   742   788 D SysUI   : [LauncherDefaultRecentsCombiner]Have to merge with 3 default apps
+12-29 16:23:13.142   842  2793 D WearServices: [OngoingActivityKeeper]Remove Ongoing Activities Listener
+12-29 16:23:13.143   742  4245 D SysUI   : [LauncherOngoingCombiner]Couldn't find matching Shortcut for OngoingActivity, falling back to Launcher Activity: it.palinaroma
+12-29 16:23:13.143   742  4245 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 4 ms
+12-29 16:23:13.144   742   742 D SysUI   : [LauncherViewCache]RECENTS_LAUNCHER notifyDataSetChanged
+12-29 16:23:13.144   742   788 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for RecentLauncherAppsLiveData#refreshRecentsDataSources
+12-29 16:23:13.159  2392  2400 W id.ext.services: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~aO0edUNcifATMGCHJW0nKQ==/it.palinaroma-Ev6C3_EblBcb0cSuGS9fBQ==/base.apk' with 1 weak references
+12-29 16:23:13.289   775  2096 D TrafficStats: tagSocket(77) with statsTag=0x30000707, statsUid=-1
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: Error writing to device
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 49576): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: 	... 11 more
+12-29 16:23:13.291   775  2096 D Wear_NetworkService: Socket closed
+12-29 16:23:13.291   775  2096 D TrafficStats: tagSocket(77) with statsTag=0x30000707, statsUid=-1
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: Error writing to device
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 34540): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: 	... 11 more
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: Socket closed
+12-29 16:23:13.294   775  2096 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
+12-29 16:23:13.317   842   842 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_POSTED it.palinaroma
+12-29 16:23:13.317   842   842 D WearServices: [NotificationCollector]onNotificationPosted StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=2147483647 tag=ranker_group key=0|it.palinaroma|2147483647|ranker_group|10115|ranker_group: Notification(channel=viaggio_avviso shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE))
+12-29 16:23:13.625   842   907 D WearServices: [UpdateRequestReceiver]UpdateRequestReceiver received an update intent: Intent { act=android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL flg=0x10 pkg=com.google.wear.services (has extras) }
+12-29 16:23:14.507  4104  4120 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear34-16-viaggio-sveglia.png
+12-29 16:23:14.641  4296  4296 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:23:14.642  4296  4296 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:23:14.652   147   147 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 16:23:14.652  4296  4299 I Gralloc4: mapper 4.x is not supported
+12-29 16:23:14.729   513   880 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:23:14.733   513   587 W JobInfo : Job 'com.google.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-29 16:23:14.737   513   533 I ActivityManager: Broadcast completed: result=0
+12-29 16:23:14.740  1391  1797 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:23:14.747  1391  1797 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear34-16-viaggio-sveglia.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear34-16-viaggio-sveglia.png
+12-29 16:23:14.734  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:74): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:14.753  1391  1797 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 6ms, 0 inserts 0 updates 0 deletes
+12-29 16:23:14.738  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:75): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:14.754  1391  1797 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:23:14.738  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:76): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:14.742  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:77): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:14.742  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:78): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:23:14.777  4104  4120 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QSono sveglio\E'].
+12-29 16:23:14.780   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:14.781   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:14.781   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:14.781   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:23:14.787  4104  4120 W it.palinaroma: Accessing hidden method Landroid/view/MotionEvent;->setDisplayId(I)V (blocked,test-api, reflection, allowed)
+12-29 16:23:14.794  4104  4120 D UiObject2: Clicking on (192, 192).
+12-29 16:23:14.794  4104  4120 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@10b32; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(48, 174 - 336, 210); boundsInWindow: Rect(48, 174 - 336, 210); packageName: it.palinaroma; className: android.widget.TextView; text: Sono sveglio; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-29 16:23:14.795  4104  4120 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10115; state: ENABLED
+12-29 16:23:14.854   842   842 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_REMOVED it.palinaroma
+12-29 16:23:14.854   842   842 D WearServices: [NotificationCollector]onNotificationRemoved StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=10 tag=null key=0|it.palinaroma|10|null|10115: Notification(channel=viaggio_avviso shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 category=alarm vis=PRIVATE))
+12-29 16:23:14.862  4104  4120 W GestureController: Gestures took longer than expected (67ms >> 16ms), device might be in a busy state.
+12-29 16:23:14.862  4104  4120 D UiDevice: Waiting 10000ms for SearchCondition[gone=BySelector [TEXT='\QSono sveglio\E']].
+12-29 16:23:14.862  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSono sveglio\E'].
+12-29 16:23:14.897   842   917 D WearServices: [CollectorHandler]handleMessage, event: ON_NOTIFICATION_REMOVED
+12-29 16:23:14.897   842   917 D WearServices: [OngoingActivityKeeper]Removing Ongoing Activities Items
+12-29 16:23:14.897   842   917 D WearServices: [StreamManagerCollectorListener]onNotificationRemoved: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, tag=null, id=10}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:14.899   842  4295 D WearServices: [StreamTimeline]Add STREAM_CANCEL StreamItemId{notificationKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, tag=null, id=10} SBN removed: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, tag=null, id=10}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:14.899   842  4295 D WearServices: [StreamDBQueue]Promised revision #27 to queue a new op
+12-29 16:23:14.899   842  4295 D WearServices: [WatchStreamManager]Promised remove @ r#27 for StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, tag=null, id=10}, revision=0, originalRevision=0, updateCount=0} (@26): SBN removed: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, tag=null, id=10}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:14.907   842  4279 D WearServices: [StreamDatabase]remove. itemId: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, tag=null, id=10}, revision=26, originalRevision=26, updateCount=0}
+12-29 16:23:14.907   842  4279 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=it.palinaroma, updateAction=3, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=1, groupType=1, style=3, hiddenReason=1, category=4, isOngoingNotification=false, isForegroundService=false, isEmergency=false, isWorkProfile=false, contentIntent=2, hasRemoteInput=false, actionCount=0, hasBigImages=false, hasDismissalId=false}
+12-29 16:23:14.907   842  4279 D WearServices: [NewStreamAdapter]Publishing revision #27 to adapter clients
+12-29 16:23:14.945  4104  4138 D EGL_emulation: app_time_stats: avg=650.34ms min=6.68ms max=1935.38ms count=3
+12-29 16:23:14.949   742  4245 D SysUI   : [UnreadItemsTracker]removeItem(): itemId = StreamItemIdAndRevision{notifKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, id=10, revision=26, originalRevision=26, updateCount=0}, unreadCountBefore = 1
+12-29 16:23:14.952   742  4245 D SysUI   : [NotificationTrayViewAdapterListener]onStreamChange WearSdkNotificationChangeEvent(modifiedItem=null, removedItemId=StreamItemIdAndRevision{notifKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, id=10, revision=26, originalRevision=26, updateCount=0})
+12-29 16:23:14.952   742  4245 D SysUI   : [NotificationTrayViewAdapterListener]Removed Top level item: StreamItemIdAndRevision{notifKey=0|it.palinaroma|10|null|10115, packageName=it.palinaroma, id=10, revision=26, originalRevision=26, updateCount=0}
+12-29 16:23:14.955   742   742 D SysUI   : [WatchFaceOverlayUi]Setting unread count to: 0
+12-29 16:23:14.955   742   742 D SysUI   : [WatchFaceOverlayUi]Setting unread dot visibility to false
+12-29 16:23:14.956  1679  3484 D WatchFaceService: awaitDeferredThenRunTaskOnThread task InteractiveWatchFaceImpl.setWatchUiState
+12-29 16:23:14.962  1679  1679 D WatchFaceService: Setting Watch Ui State with WatchUiState{ interruptionFilter=1, inAmbientMode=false } and fromSysUi=true. Existing state: firstSetWatchUiState=false, systemHasSentWatchUiState=true, mutableWatchState.interruptionFilter=1, mutableWatchState.isAmbient=false
+12-29 16:23:14.964   742   742 D SysUI   : [NotificationTrayViewAdapterListener]Requesting top level items from WCS.
+12-29 16:23:14.965   842  2793 D WearServices: [StreamTimeline]Add NOTIFICATION_API_GET_ACTIVE_NOTIFICATIONS
+12-29 16:23:14.968   742   742 D SysUI   : [NotificationTrayViewAdapterListener]Updating tray items, # of notifications: 2
+12-29 16:23:15.459   842   907 D WearServices: [UpdateRequestReceiver]UpdateRequestReceiver received an update intent: Intent { act=android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL flg=0x10 pkg=com.google.wear.services (has extras) }
+12-29 16:23:15.472  4104  4120 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QNessun viaggio\E.*$']].
+12-29 16:23:15.472  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNessun viaggio\E.*$'].
+12-29 16:23:15.493   842   842 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_REMOVED it.palinaroma
+12-29 16:23:15.493   842   842 D WearServices: [NotificationCollector]onNotificationRemoved StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=9 tag=null key=0|it.palinaroma|9|null|10115: Notification(channel=viaggio shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xa color=0xfff26a21 category=navigation vis=PRIVATE))
+12-29 16:23:15.493   842   842 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_REMOVED it.palinaroma
+12-29 16:23:15.493   842   842 D WearServices: [NotificationCollector]onNotificationRemoved StatusBarNotification(pkg=it.palinaroma user=UserHandle{0} id=2147483647 tag=ranker_group key=0|it.palinaroma|2147483647|ranker_group|10115|ranker_group: Notification(channel=viaggio_avviso shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE))
+12-29 16:23:15.493   842   917 D WearServices: [CollectorHandler]handleMessage, event: ON_NOTIFICATION_REMOVED
+12-29 16:23:15.493   842   917 D WearServices: [OngoingActivityKeeper]Removing Ongoing Activities Items
+12-29 16:23:15.493   842   917 D WearServices: [StreamManagerCollectorListener]onNotificationRemoved: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, tag=null, id=9}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:15.493   842   917 D WearServices: [CollectorHandler]handleMessage, event: ON_NOTIFICATION_REMOVED
+12-29 16:23:15.493   842   917 D WearServices: [OngoingActivityKeeper]Removing Ongoing Activities Items
+12-29 16:23:15.493   842   917 D WearServices: [StreamManagerCollectorListener]onNotificationRemoved: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|2147483647|ranker_group|10115|ranker_group, packageName=it.palinaroma, tag=ranker_group, id=2147483647}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:15.494   842  4295 D WearServices: [OngoingActivityKeeper]Ongoing Activities being removed, ID: OngoingActivityId{mId=9, mPackageName=it.palinaroma}
+12-29 16:23:15.494   742  4251 D SysUI   : [CacheInvalidationMonitor]onOngoingActivityChanged
+12-29 16:23:15.494   742  4251 D SysUI   : [CacheInvalidationMonitor]invalidateCaches because OnOngoingActivities changed: []
+12-29 16:23:15.494   742   742 D SysUI   : [WatchFaceOverlayModule]received empty ongoing activity list
+12-29 16:23:15.495   742   742 D SysUI   : [WatchFaceOverlayUi]remove ongoing activity icon.
+12-29 16:23:15.502   513   587 D ModeManager: ModeManagerInternalService.setState: ongoing_activity_present (false)
+12-29 16:23:15.503   513   513 D ModeManager: Mode: interactivity_level from state: 0 to state: 0
+12-29 16:23:15.503   513   513 D ModeManager: Mode: talkback from state: false to state: false
+12-29 16:23:15.503   513   513 D ModeManager: Mode: theater_mode from state: false to state: false
+12-29 16:23:15.503   513   513 D ModeManager: Mode: battery_saver from state: null to state: null
+12-29 16:23:15.503   513   513 D ModeManager: Mode: charging_status from state: true to state: true
+12-29 16:23:15.503   513   513 D ModeManager: Mode: off_body from state: false to state: false
+12-29 16:23:15.503   513   513 D ModeManager: Mode: do_not_disturb from state: false to state: false
+12-29 16:23:15.503   513   513 D ModeManager: Mode: bedtime_mode from state: false to state: false
+12-29 16:23:15.503   513   513 D ModeManager: Mode: ongoing_activity_present from state: true to state: false
+12-29 16:23:15.503   513   513 D ModeManager: Update mode states to: {do_not_disturb=do_not_disturb (false), battery_saver=battery_saver (null), off_body=off_body (false), talkback=talkback (false), interactivity_level=interactivity_level (0), bedtime_mode=bedtime_mode (false), theater_mode=theater_mode (false), charging_status=charging_status (true), ongoing_activity_present=ongoing_activity_present (false)} from: {do_not_disturb=do_not_disturb (false), battery_saver=battery_saver (null), off_body=off_body (false), talkback=talkback (false), interactivity_level=interactivity_level (0), bedtime_mode=bedtime_mode (false), theater_mode=theater_mode (false), charging_status=charging_status (true), ongoing_activity_present=ongoing_activity_present (true)} prompted by: ongoing_activity_present (false)
+12-29 16:23:15.504   513   513 D ModeManager: onModeStateUpdated
+12-29 16:23:15.504   513   513 D ModeManager: ModeManagerInternalService.setState: data_connectivity (true)
+12-29 16:23:15.504   513   513 D DataConnectivityEntryPointController: maybeCancelPendingAlarm null
+12-29 16:23:15.504   842  4054 D WearServices: [StreamTimeline]Add STREAM_CANCEL StreamItemId{notificationKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, tag=null, id=9} SBN removed: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, tag=null, id=9}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:15.504   842  4054 D WearServices: [StreamDBQueue]Promised revision #28 to queue a new op
+12-29 16:23:15.505   842  4054 D WearServices: [WatchStreamManager]Promised remove @ r#28 for StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, tag=null, id=9}, revision=0, originalRevision=0, updateCount=0} (@27): SBN removed: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, tag=null, id=9}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:15.505   742  4245 D SysUI   : [AllLauncherAppsProvider]Maybe invalidating cache because of reason [OnOngoingActivities changed: []]
+12-29 16:23:15.505   742  4245 D SysUI   : [LauncherIconCache]onInvalidateCache: OnOngoingActivities changed: []
+12-29 16:23:15.509   742   742 D SysUI   : [LauncherViewCache]ALL_APPS_LAUNCHER notifyDataSetChanged
+12-29 16:23:15.509   742  4245 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for AllLauncherAppsLiveData#refreshData
+12-29 16:23:15.512   842  4295 D WearServices: [StreamDatabase]remove. itemId: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, tag=null, id=9}, revision=25, originalRevision=24, updateCount=1}
+12-29 16:23:15.513   842  4295 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=it.palinaroma, updateAction=3, sourceDevice=3, importance=5, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=3, groupType=1, style=3, hiddenReason=3, category=2, isOngoingNotification=true, isForegroundService=false, isEmergency=false, isWorkProfile=false, contentIntent=2, hasRemoteInput=false, actionCount=0, hasBigImages=false, hasDismissalId=false}
+12-29 16:23:15.513   842  4295 D WearServices: [NewStreamAdapter]Publishing revision #28 to adapter clients
+12-29 16:23:15.513   842  4054 D WearServices: [StreamTimeline]Add STREAM_CANCEL StreamItemId{notificationKey=0|it.palinaroma|2147483647|ranker_group|10115|ranker_group, packageName=it.palinaroma, tag=ranker_group, id=2147483647} SBN removed: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|2147483647|ranker_group|10115|ranker_group, packageName=it.palinaroma, tag=ranker_group, id=2147483647}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:15.513   842  4054 D WearServices: [StreamDBQueue]Promised revision #29 to queue a new op
+12-29 16:23:15.513   842  4054 D WearServices: [WatchStreamManager]Promised remove @ r#29 for StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|2147483647|ranker_group|10115|ranker_group, packageName=it.palinaroma, tag=ranker_group, id=2147483647}, revision=0, originalRevision=0, updateCount=0} (@28): SBN removed: StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|2147483647|ranker_group|10115|ranker_group, packageName=it.palinaroma, tag=ranker_group, id=2147483647}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:15.513   842  4295 I WearServices: [WatchStreamManager]Item was not found in database StreamItemIdAndRevision{streamItemId=StreamItemId{notificationKey=0|it.palinaroma|2147483647|ranker_group|10115|ranker_group, packageName=it.palinaroma, tag=ranker_group, id=2147483647}, revision=0, originalRevision=0, updateCount=0}
+12-29 16:23:15.513   842  4295 D WearServices: [NewStreamAdapter]Publishing revision #29 to adapter clients
+12-29 16:23:15.516   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.518   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.518   742  4251 D SysUI   : [UnreadItemsTracker]removeItem(): itemId = StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=25, originalRevision=24, updateCount=1}, unreadCountBefore = 0
+12-29 16:23:15.518   742  4251 D SysUI   : [NotificationTrayViewAdapterListener]onStreamChange WearSdkNotificationChangeEvent(modifiedItem=null, removedItemId=StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=25, originalRevision=24, updateCount=1})
+12-29 16:23:15.518   742  4251 D SysUI   : [NotificationTrayViewAdapterListener]Removed Top level item: StreamItemIdAndRevision{notifKey=0|it.palinaroma|9|null|10115, packageName=it.palinaroma, id=9, revision=25, originalRevision=24, updateCount=1}
+12-29 16:23:15.519   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.520   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.520   742   742 D SysUI   : [NotificationTrayViewAdapterListener]Requesting top level items from WCS.
+12-29 16:23:15.521   394   406 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.522   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.523   842  1027 D WearServices: [OngoingActivityKeeper]Add Ongoing Activities Listener
+12-29 16:23:15.524   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.524   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.524   394   407 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.524   394   406 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.524   394   406 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.524   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.524   394  1967 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.524   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.525   394  1967 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.525   394  1967 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.525   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.525   394  1967 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.526   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.528   742   788 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} numActivities=1 lastActiveTime=398849 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e15f1c8} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7b31261 it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=384 topActivityLetterboxHeight=384 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatControlState=hidden}} == ActivityLauncherApp(label=Palina, info=android.content.pm.LauncherActivityInfo@a4e0c05, iconSupplier=dig@bc2d45a)
+12-29 16:23:15.529   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.529   742   788 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 12 ms
+12-29 16:23:15.529   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.529   842  2793 D WearServices: [OngoingActivityKeeper]Remove Ongoing Activities Listener
+12-29 16:23:15.529   842  1027 D WearServices: [StreamTimeline]Add NOTIFICATION_API_GET_ACTIVE_NOTIFICATIONS
+12-29 16:23:15.530   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.531   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.531   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:15.532   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.532   742   742 D SysUI   : [NotificationTrayViewAdapterListener]Updating tray items, # of notifications: 2
+12-29 16:23:15.532   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.533   394   583 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.533   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.533   394  1367 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.534   394   406 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.535   394   406 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.535   394   406 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.537   394   406 I AF::TrackHandle: opChanged OP_PLAY_AUDIO callback received for 
+12-29 16:23:15.538   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity}, not able to add to default recents
+12-29 16:23:15.539   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:15.539   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity}, not able to add to default recents
+12-29 16:23:15.539   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:15.539   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity}, not able to add to default recents
+12-29 16:23:15.544   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:15.544   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity}, not able to add to default recents
+12-29 16:23:15.545   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:23:15.546   742   788 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity}, not able to add to default recents
+12-29 16:23:15.546   742   788 D SysUI   : [LauncherDefaultRecentsCombiner]Have to merge with 3 default apps
+12-29 16:23:15.547   742  4251 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
+12-29 16:23:15.548   742   742 D SysUI   : [LauncherViewCache]RECENTS_LAUNCHER notifyDataSetChanged
+12-29 16:23:15.548   742   788 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for RecentLauncherAppsLiveData#refreshRecentsDataSources
+12-29 16:23:15.618  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNessun viaggio\E.*$'].
+12-29 16:23:15.722  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNessun viaggio\E.*$'].
+12-29 16:23:15.825  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNessun viaggio\E.*$'].
+12-29 16:23:15.930  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNessun viaggio\E.*$'].
+12-29 16:23:16.032  4104  4120 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNessun viaggio\E.*$'].
+12-29 16:23:16.039  4104  4120 I TestRunner: finished: a6_viaggioAlPolso(it.palinaroma.orologio.ProvaOrologio)

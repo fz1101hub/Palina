@@ -1,0 +1,474 @@
+12-29 16:21:35.705  4104  4120 I TestRunner: started: a2_riquadroEComplicazione(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:21:36.154  4104  4120 D UiDevice: Pressing home button.
+12-29 16:21:36.196   742   742 D SysUI   : [HunServiceController]onHomeActivityLifecycleEvent ON_START
+12-29 16:21:36.198   742   742 D SysUI   : [KeyHandlerRegistry]handleMainButtonPressWhileSysUiOffScreen, uiMode[MODE_WATCH_FACE]
+12-29 16:21:36.198   742   742 W SysUI   : [HunServiceController]We can't call closeHunOverlay as the service is not bound yet. We'll remember andtry when the binder is available.
+12-29 16:21:36.198   742   742 D SysUI   : [DefaultRingtoneManagerHandler]Custom sound not playing, Returning
+12-29 16:21:36.198   742   742 D PrimesLoggerHolder: Activity is null or already being tracked
+12-29 16:21:36.199   742   742 D SysUI   : [HunServiceController]onHomeActivityLifecycleEvent ON_RESUME
+12-29 16:21:36.202   842  4051 D WearServices: [ComplicationDataRateLimitedEvaluator]Schedule triggered by watch face turning visible.
+12-29 16:21:36.202   742   742 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{com.google.android.wearable.sysui/com.google.android.wearable.sysui.mainui.activity.SysUiActivity}
+12-29 16:21:36.202   742   742 D SysUI   : [NotificationFullViewModule]onTopActivityChanged: isSysUiActivityOnTop=true
+12-29 16:21:36.202   842  4051 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=true
+12-29 16:21:36.202   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=false, isSysUiActivityOnTop=true
+12-29 16:21:36.202   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? true [onModeWatchFace=true, isSysUiActivityShowing=true]
+12-29 16:21:36.202   742   742 D SysUI   : [HunService]Do not close HUN, enableHideHunOnNewActivity flag disabled
+12-29 16:21:36.206   399   399 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-29 16:21:36.209   742  4035 W PTUpdateScheduler: requestedScheduledUpdateTime is unset.
+12-29 16:21:36.227   742   742 D SysUI   : [HunServiceController]hunService onServiceConnected
+12-29 16:21:36.227   742   742 D SysUI   : [FullViewHunStarter]Closing HUN overlay
+12-29 16:21:36.228   742   742 D SysUI   : [FullViewHunStarter]detachWindow()
+12-29 16:21:36.236  1679  1679 D RWF     : [EventManager] Handled Event: VisibilityChangedEvent [isVisible = false, isInteractive=null]
+12-29 16:21:36.236  1679  1679 D RWF     : [EventManager] Handled Event: VisibilityChangedEvent [isVisible = true, isInteractive=true]
+12-29 16:21:36.249  1679  1894 D EGL_emulation: app_time_stats: avg=21385.29ms min=8.56ms max=234863.20ms count=11
+12-29 16:21:36.383   742   742 D SysUI   : [TaskStackChangeHelperV19]onTaskStackChanged
+12-29 16:21:36.384   842  2225 D WearServices: [OngoingActivityKeeper]Add Ongoing Activities Listener
+12-29 16:21:36.385   842  2225 D WearServices: [OngoingActivityKeeper]Remove Ongoing Activities Listener
+12-29 16:21:36.387   742  1438 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=6 displayId=-1 isRunning=false baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} numActivities=0 lastActiveTime=304157 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@bc40846} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatControlState=hidden}} == ActivityLauncherApp(label=Palina, info=android.content.pm.LauncherActivityInfo@a4e0c05, iconSupplier=dig@bc2d45a)
+12-29 16:21:36.388   742  1438 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 5 ms
+12-29 16:21:36.390   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity} attempting to fetch from ResolveInfo
+12-29 16:21:36.390   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.today.TodayMainActivity}, not able to add to default recents
+12-29 16:21:36.391   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:21:36.391   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.fitbit.FitbitMobile/com.fitbit.exercise.MainActivity}, not able to add to default recents
+12-29 16:21:36.391   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity} attempting to fetch from ResolveInfo
+12-29 16:21:36.391   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.wear.WearMainActivity}, not able to add to default recents
+12-29 16:21:36.392   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:21:36.392   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.safetyhub/com.google.android.wearable.safety.application.MainActivity}, not able to add to default recents
+12-29 16:21:36.392   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ActivityDisplayInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity} attempting to fetch from ResolveInfo
+12-29 16:21:36.393   742  1438 W SysUI   : [LauncherDefaultRecentsCombiner]Unable to get ResolveInfo for {com.google.android.apps.maps/com.google.android.apps.gmmwearable.MainActivity}, not able to add to default recents
+12-29 16:21:36.393   742  1438 D SysUI   : [LauncherDefaultRecentsCombiner]Have to merge with 3 default apps
+12-29 16:21:36.394   742  4035 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 1 ms
+12-29 16:21:36.395   742   742 D SysUI   : [LauncherViewCache]RECENTS_LAUNCHER notifyDataSetChanged
+12-29 16:21:36.396   742  1438 D SysUI   : [LauncherAppLiveDataPoster]post latest data to UI for RecentLauncherAppsLiveData#refreshRecentsDataSources
+12-29 16:21:36.407   372   379 I RanchuHwc: logCompositionFallbackIfChanged: layer 14 CompositionType fallback from 2 to 1
+12-29 16:21:36.488   742   742 D VRI[ChargingActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-29 16:21:36.490   372   379 I RanchuHwc: logCompositionFallbackIfChanged: layer 15 CompositionType fallback from 2 to 1
+12-29 16:21:36.497   953  1001 D WearableKeyguard: [KeyguardService] setOccluded:false
+12-29 16:21:36.497   953   953 D WearableKeyguard: [KeyguardService] updateKeyguardWindow: WINDOW_UNLOCKED
+12-29 16:21:36.497   953   953 D WearableKeyguard: [KeyguardWindowManager] updateWindow : WINDOW_UNLOCKED nextOccludedState: false
+12-29 16:21:36.497   953   953 D WearableKeyguard: [KeyguardWindowManager] shouldKeyguardLayerBeVisible isLockedNotOccluded : false isRequestingDismiss : false
+12-29 16:21:36.505   742   742 D SysUI   : [ChargingActivity]onStop
+12-29 16:21:36.518   742   742 D SysUI   : [ChargingActivity]onSaveInstanceState
+12-29 16:21:36.522   513  1093 I ImeTracker: com.google.android.wearable.sysui:4a2275d4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-29 16:21:36.522   513  1093 I ImeTracker: com.google.android.wearable.sysui:4a2275d4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 16:21:36.523   742   742 D SysUI   : [HunStreamAlerter]setSysUiActivityFocused: true
+12-29 16:21:36.523   742   742 D SysUI   : [HunStreamAlerter]HunStreamAlerter is not the current alerter, returning
+12-29 16:21:36.524   742   742 D SysUI   : [NotificationFullViewModule]HomeActivityFocusEvent: hasFocus=true
+12-29 16:21:36.524   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=true, isSysUiActivityOnTop=true
+12-29 16:21:36.524   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? true [onModeWatchFace=true, isSysUiActivityShowing=true]
+12-29 16:21:36.524   742   742 D SysUI   : [NotificationTrayViewModule]onWindowFocusEvent: SysUI activity has focus? true
+12-29 16:21:36.528  1679  3886 D WatchFaceService: awaitDeferredThenRunTaskOnThread task InteractiveWatchFaceImpl.setWatchUiState
+12-29 16:21:36.528  1679  1679 D WatchFaceService: Setting Watch Ui State with WatchUiState{ interruptionFilter=1, inAmbientMode=false } and fromSysUi=true. Existing state: firstSetWatchUiState=false, systemHasSentWatchUiState=true, mutableWatchState.interruptionFilter=1, mutableWatchState.isAmbient=false
+12-29 16:21:36.529  1542  1542 I WearInputMethodService: WearInputMethodService.onFinishInput():2248 
+12-29 16:21:36.529  1542  1542 I WearInputMethodService: WearInputMethodService.onStartInput():1732 
+12-29 16:21:36.529  1542  1542 I WearInputMethodService: WearInputMethodService.onStartInput():1744 onStartInput(), Dummy InputConnection bound
+12-29 16:21:37.058   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: Error writing to device
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 41700): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: 	... 11 more
+12-29 16:21:37.062   775  2096 D Wear_NetworkService: Socket closed
+12-29 16:21:37.062   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: Error writing to device
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 47844): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: 	... 11 more
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: Socket closed
+12-29 16:21:37.064   775  2096 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
+12-29 16:21:37.265  1679  1894 D EGL_emulation: app_time_stats: avg=35.97ms min=6.27ms max=127.95ms count=28
+12-29 16:21:37.730  4104  4120 D UiDevice: Executing shell command: am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation add-tile --ecn component it.palinaroma/it.palinaroma.orologio.Riquadro
+12-29 16:21:37.732   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:37.737   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:37.739   749   749 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
+12-29 16:21:37.769   513  1090 I ActivityManager: Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+12-29 16:21:37.771   842   907 D WearServices: [DebugSurfaceReceiver]Received debug broadcast
+12-29 16:21:37.771   842   907 D WearServices: [DebugSurfaceReceiver]Adding tile with component name it.palinaroma/.orologio.Riquadro
+12-29 16:21:37.779   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.tile.voicetotext.VoiceToTextTileService}
+12-29 16:21:37.780   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.calendar/com.google.android.apps.calendar.wear.tasks.tile.UpcomingTasksTileService}
+12-29 16:21:37.780   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.calendar/com.google.android.apps.calendar.wear.tile.CalendarTileService}
+12-29 16:21:37.781   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.contacts/com.google.android.wearable.contacts.tiles.FavoriteContactsTileService}
+12-29 16:21:37.782   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.alarm.tile.NextAlarmTileProviderService}
+12-29 16:21:37.782   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService}
+12-29 16:21:37.783   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
+12-29 16:21:37.783   842  4051 D WearServices: [AvailableTilesProvider]Available tiles loaded
+12-29 16:21:37.784   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService}
+12-29 16:21:37.786   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
+12-29 16:21:37.787   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService}
+12-29 16:21:37.804   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService}
+12-29 16:21:37.805   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
+12-29 16:21:37.812   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService}
+12-29 16:21:37.813   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
+12-29 16:21:37.818   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService}
+12-29 16:21:37.819   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
+12-29 16:21:37.819   742  1406 I SysUI   : [CommonTilesDataController]Visible tile added with id: 2
+12-29 16:21:37.823   742   742 D SysUI   : [TileStateHandler]Tiles are updated. Count: 2
+12-29 16:21:37.823   742   742 D SysUI   : [TileStateHandler]Tile 1: it.palinaroma/.orologio.Riquadro
+12-29 16:21:37.823   742   742 D SysUI   : [TileStateHandler]Tile 2: com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService
+12-29 16:21:37.835   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{com.google.android.deskclock/com.google.android.wearable.deskclock.timer.tile.prototile.TimerProtoTileProviderService}
+12-29 16:21:37.835   842  4051 I WearServices: [DefaultMetadataPreviewProvider]Requesting preview resource for tile ComponentInfo{it.palinaroma/it.palinaroma.orologio.Riquadro}
+12-29 16:21:37.835   842  4051 D WearServices: [DebugSurfaceReceiver]Index=[0]
+12-29 16:21:37.836   842  4054 D WearServices: [ListenableDataApiWriter]Writing data items with uri=wear:/tiles/data/configs/b3084584
+12-29 16:21:37.836   513   533 I ActivityManager: Broadcast completed: result=1, data="Index=[0]"
+12-29 16:21:37.854   842   842 D WearServices: [GcoreWearableListenerService]onCreate()
+12-29 16:21:37.862   742   742 D SysUI   : [WatchFaceSurfaceEngine]setSurfaceDragging true
+12-29 16:21:37.867   742  4035 W PTUpdateScheduler: requestedScheduledUpdateTime is unset.
+12-29 16:21:37.871   842  4176 D WearServices: [DispatchingGmsEventListener]onDataChanged: type = CHANGED, uri = wear://b3084584/tiles/data/configs/b3084584
+12-29 16:21:37.874   742   742 D SysUI   : [TileSurfaceManager]onItemSelected at carousel index 0
+12-29 16:21:37.874   742   742 D SysUI   : [WatchFaceSurfaceEngine]setSurfaceDragging false
+12-29 16:21:37.875   742   742 D SysUI   : [NotificationFullViewModule]UiModeChangeEvent: uiMode=MODE_CAROUSEL
+12-29 16:21:37.875   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=true, isSysUiActivityOnTop=true
+12-29 16:21:37.875   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? false [onModeWatchFace=false, isSysUiActivityShowing=true]
+12-29 16:21:37.875   742   742 D SysUI   : [NotificationFullViewModule]UiModeChangeEvent: uiMode=MODE_WATCH_FACE
+12-29 16:21:37.875   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=true, isSysUiActivityOnTop=true
+12-29 16:21:37.875   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? true [onModeWatchFace=true, isSysUiActivityShowing=true]
+12-29 16:21:37.879   742   742 D SysUI   : [WatchFaceSurfaceEngine]setSurfaceDragging true
+12-29 16:21:37.882   742   742 D SysUI   : [TileSurfaceManager]onItemSelected at carousel index 0
+12-29 16:21:37.882   742   742 D SysUI   : [WatchFaceSurfaceEngine]setSurfaceDragging false
+12-29 16:21:37.882   742   742 D SysUI   : [NotificationFullViewModule]UiModeChangeEvent: uiMode=MODE_CAROUSEL
+12-29 16:21:37.883   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=true, isSysUiActivityOnTop=true
+12-29 16:21:37.883   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? false [onModeWatchFace=false, isSysUiActivityShowing=true]
+12-29 16:21:37.883   742   742 D SysUI   : [NotificationFullViewModule]UiModeChangeEvent: uiMode=MODE_WATCH_FACE
+12-29 16:21:37.883   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=true, isSysUiActivityOnTop=true
+12-29 16:21:37.883   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? true [onModeWatchFace=true, isSysUiActivityShowing=true]
+12-29 16:21:37.887   842  4054 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=false
+12-29 16:21:37.887   842  4054 D WearServices: [ComplicationDataRateLimitedEvaluator]Schedule triggered by watch face turning visible.
+12-29 16:21:37.888   842  4054 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=true
+12-29 16:21:37.911   842  4051 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=false
+12-29 16:21:37.912   842  4051 D WearServices: [ComplicationDataRateLimitedEvaluator]Schedule triggered by watch face turning visible.
+12-29 16:21:37.912   842  4051 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=true
+12-29 16:21:38.279  1679  1894 D EGL_emulation: app_time_stats: avg=32.66ms min=22.08ms max=37.17ms count=31
+12-29 16:21:39.296  1679  1894 D EGL_emulation: app_time_stats: avg=32.80ms min=18.33ms max=35.53ms count=31
+12-29 16:21:39.364   842   842 D WearServices: [GcoreWearableListenerService]onDestroy()
+12-29 16:21:39.819   513   513 D SignalDetector: Signal strength: 4 308417 308418 b=100
+12-29 16:21:39.829   742   742 D SysUI   : [WatchFaceOverlayModule]hasVoiceInService=true, hasDataInService=true, hasCellHw=true, simStateReady=true, mobileDataEnabled=true
+12-29 16:21:39.829   742   742 D SysUI   : [WFOverlayController]Setting hasVoiceOrDataInService: true, hasCellHw: true, simStateReady: true, mobileDataSettingEnabled: true
+12-29 16:21:39.829   742   742 D SysUI   : [WFOverlayController]Updating icons.
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType CHARGING_MODE_TYPE, isEnabled true
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType MICROPHONE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LOCATION_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType AIRPLANE_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType LTE_DISCONNECTED_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BLUETOOTH_OFF_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType PHONE_DISCONNECTED_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [WFOverlayController]Setting untethered safety: false as state is: 
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType UNTETHERED_SAFETY_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_LOW_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType SCREEN_LOCK_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THEATER_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType DO_NOT_DISTURB_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BATTERY_SAVER_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType WET_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType THERMAL_MODE_TYPE, isEnabled false
+12-29 16:21:39.829   742   742 D SysUI   : [StatusIndicatorsControl]update status indicator: statusIndicatorType BEDTIME_MODE_TYPE, isEnabled false
+12-29 16:21:39.830   742   742 D SysUI   : [WatchFaceOverlayUi]Update status indicator icon, current icon Charging, new icon Charging.
+12-29 16:21:39.830   742   742 D SysUI   : [StatusIconTrayListener]voiceInService=true, dataInService=true, hasCellHw=true, simStateReady=true, isNetworkConnected=true, mobileDataEnabled=true, connectedToWifi=false, companionDisconnected=true, signalStrength:4
+12-29 16:21:39.830   742   742 D SysUI   : [StatusIconTrayListener]Updating Cellular Single Bar icon with strengthLevel=4
+12-29 16:21:39.830   742   742 D SysUI   : [StatusIconTrayListener]Updated carrier name to: T-Mobile
+12-29 16:21:39.844   742  2007 D EGL_emulation: app_time_stats: avg=1203.72ms min=16.38ms max=1940.78ms count=3
+12-29 16:21:39.846  4104  4120 D UiDevice: Executing shell command: am broadcast -a com.google.android.wearable.app.DEBUG_SYSUI --es operation show-tile --ei index 0
+12-29 16:21:39.849   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:39.850   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:39.850   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:39.850   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:39.885   513  1882 I ActivityManager: Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SYSUI flg=0x400000 (has extras) }
+12-29 16:21:39.894   742   742 D SysUI   : [ChargingActivityManager]dismissChargingScreenIfPresent() called
+12-29 16:21:39.894   742   742 D SysUI   : [ChargingActivityManager]Finishing com.google.android.clockwork.sysui.experiences.charging.ChargingActivity@f2b7700
+12-29 16:21:39.899   953  1001 D WearableKeyguard: [KeyguardService] setOccluded:false
+12-29 16:21:39.900   953   953 D WearableKeyguard: [KeyguardService] updateKeyguardWindow: WINDOW_UNLOCKED
+12-29 16:21:39.901   742   742 D SysUI   : [HunServiceController]onHomeActivityLifecycleEvent ON_PAUSE
+12-29 16:21:39.902   842  4051 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=false
+12-29 16:21:39.902   742   742 D PrimesLoggerHolder: Activity is null or already being tracked
+12-29 16:21:39.902   742   742 D SysUI   : [HunServiceController]onHomeActivityLifecycleEvent ON_RESUME
+12-29 16:21:39.903   953   953 D WearableKeyguard: [KeyguardWindowManager] updateWindow : WINDOW_UNLOCKED nextOccludedState: false
+12-29 16:21:39.903   953   953 D WearableKeyguard: [KeyguardWindowManager] shouldKeyguardLayerBeVisible isLockedNotOccluded : false isRequestingDismiss : false
+12-29 16:21:39.915   742   742 D SysUI   : [WatchFaceSurfaceEngine]setSurfaceDragging true
+12-29 16:21:39.915   742   742 D SysUI   : [TileSurfaceManager]onItemSelected at carousel index 1
+12-29 16:21:39.916   742   742 D SysUI   : [NotificationFullViewModule]UiModeChangeEvent: uiMode=MODE_CAROUSEL
+12-29 16:21:39.916   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=true, isSysUiActivityOnTop=true
+12-29 16:21:39.916   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? false [onModeWatchFace=false, isSysUiActivityShowing=true]
+12-29 16:21:39.917   842  4051 D WearServices: [ComplicationDataRateLimitedEvaluator]Schedule triggered by watch face turning visible.
+12-29 16:21:39.917   842  4051 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=true
+12-29 16:21:39.920   842  4051 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=false
+12-29 16:21:39.923   742   742 D SysUI   : [ChargingActivity]onDestroy
+12-29 16:21:39.925   742   742 D ServiceBinder[AmbientManager]: unbind
+12-29 16:21:39.928   742   742 D SysUI   : [ChargingActivityManager]deregisterChargingActivity() called with com.google.android.clockwork.sysui.experiences.charging.ChargingActivity@f2b7700
+12-29 16:21:39.929   513   533 I ActivityManager: Broadcast completed: result=1
+12-29 16:21:39.929   742   742 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@38ea2c1
+12-29 16:21:39.939   513  1882 W InputManager-JNI: Input channel object '60618da com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.charging.ChargingActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:21:39.951   742   742 D SysUI   : [AmbientLiteModule]onUiModeProgressEvent MODE_CAROUSEL with progress 1.0
+12-29 16:21:39.951   742   742 D SysUI   : [AmbientLiteModule]ambient lite enabled = false update ambient lite override = true
+12-29 16:21:39.951   742   742 D SysUI   : [WatchFaceOverlayUi]Setting overlay visibility to: gone
+12-29 16:21:39.963   953  1307 D SysUiAmbientLiteService: overrideSysUiAmbientLite(activityComponent=ComponentInfo{com.google.android.wearable.sysui/com.google.android.wearable.sysui.mainui.activity.SysUiActivity}, ambientLiteEnabled=true)
+12-29 16:21:40.212   742   750 I .wearable.sysui: Compiler allocated 5095KB to compile xr xv.m(aua, qb, java.lang.String, boolean, apx, j$.util.Optional)
+12-29 16:21:40.313  1679  1894 D EGL_emulation: app_time_stats: avg=38.88ms min=19.76ms max=208.56ms count=26
+12-29 16:21:41.064   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: Error writing to device
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 41704): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: 	... 11 more
+12-29 16:21:41.067   775  2096 D Wear_NetworkService: Socket closed
+12-29 16:21:41.067   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: Error writing to device
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 47858): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: 	... 11 more
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: Socket closed
+12-29 16:21:41.070   775  2096 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
+12-29 16:21:41.331  1679  1894 D EGL_emulation: app_time_stats: avg=32.81ms min=19.43ms max=35.89ms count=31
+12-29 16:21:42.347  1679  1894 D EGL_emulation: app_time_stats: avg=32.73ms min=18.78ms max=37.49ms count=31
+12-29 16:21:43.379  1679  1894 D EGL_emulation: app_time_stats: avg=32.25ms min=18.35ms max=36.60ms count=32
+12-29 16:21:43.938  4104  4120 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear34-04-riquadro.png
+12-29 16:21:43.940   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:43.940   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:43.945   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:43.945   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:44.121  4183  4183 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:21:44.123  4183  4183 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:21:44.234   147   147 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 16:21:44.235  4183  4186 I Gralloc4: mapper 4.x is not supported
+12-29 16:21:44.335   513  2565 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:21:44.339   513   880 W JobInfo : Job 'com.google.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-29 16:21:44.350   513   533 I ActivityManager: Broadcast completed: result=0
+12-29 16:21:44.354  1391  1797 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:21:44.350  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:41): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:44.380  1391  1797 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear34-04-riquadro.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear34-04-riquadro.png
+12-29 16:21:44.358  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:42): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:44.358  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:43): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:44.388  1391  1797 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 9ms, 0 inserts 0 updates 0 deletes
+12-29 16:21:44.396  1679  1894 D EGL_emulation: app_time_stats: avg=33.80ms min=12.91ms max=88.97ms count=30
+12-29 16:21:44.396  1391  1797 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:21:44.358  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:44): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:44.414  4104  4120 D UiDevice: Pressing home button.
+12-29 16:21:44.358  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:45): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:44.450   953  1307 D WearableKeyguard: [KeyguardService] setOccluded:false
+12-29 16:21:44.451   953   953 D WearableKeyguard: [KeyguardService] updateKeyguardWindow: WINDOW_UNLOCKED
+12-29 16:21:44.451   953   953 D WearableKeyguard: [KeyguardWindowManager] updateWindow : WINDOW_UNLOCKED nextOccludedState: false
+12-29 16:21:44.451   953   953 D WearableKeyguard: [KeyguardWindowManager] shouldKeyguardLayerBeVisible isLockedNotOccluded : false isRequestingDismiss : false
+12-29 16:21:44.452   742   742 D SysUI   : [HunServiceController]onHomeActivityLifecycleEvent ON_PAUSE
+12-29 16:21:44.453   742   742 D SysUI   : [KeyHandlerRegistry]handleMainButtonPressWhileSysUiOnScreen, uiMode[MODE_CAROUSEL]
+12-29 16:21:44.453   742   742 D SysUI   : [DefaultRingtoneManagerHandler]Custom sound not playing, Returning
+12-29 16:21:44.453   742   742 D PrimesLoggerHolder: Activity is null or already being tracked
+12-29 16:21:44.453   742   742 D SysUI   : [Carousel]fakeDragToTemporaryHome
+12-29 16:21:44.455   742   742 D SysUI   : [SysUiTilesSessionLogger]Session log: # gmg@ea11d145
+12-29 16:21:44.455   742   742 D PrimesLoggerHolder: Activity is null or already being tracked
+12-29 16:21:44.455   742   742 D SysUI   : [HunServiceController]onHomeActivityLifecycleEvent ON_RESUME
+12-29 16:21:44.463   742   742 D SysUI   : [FullViewHunStarter]Closing HUN overlay
+12-29 16:21:44.463   742   742 D SysUI   : [FullViewHunStarter]detachWindow()
+12-29 16:21:44.464   742   742 D SysUI   : [AmbientLiteModule]onUiModeProgressEvent MODE_CAROUSEL with progress 0.0
+12-29 16:21:44.465   742   742 D SysUI   : [AmbientLiteModule]ambient lite enabled = true update ambient lite override = false
+12-29 16:21:44.465   742   742 D SysUI   : [WatchFaceOverlayUi]Setting overlay visibility to: visible
+12-29 16:21:44.465   742   742 D SysUI   : [WatchFaceSurfaceEngine]setSurfaceDragging false
+12-29 16:21:44.468   953  1001 D SysUiAmbientLiteService: clearSysUiAmbientLiteOverride(activityComponent=ComponentInfo{com.google.android.wearable.sysui/com.google.android.wearable.sysui.mainui.activity.SysUiActivity})
+12-29 16:21:44.479   742   742 D SysUI   : [WatchFaceSurfaceEngine]setSurfaceDragging true
+12-29 16:21:44.479   742   742 D SysUI   : [WatchFaceSurfaceEngine]setSurfaceDragging false
+12-29 16:21:44.482   742   742 D SysUI   : [TileSurfaceManager]onItemSelected at carousel index 0
+12-29 16:21:44.484   742   742 D SysUI   : [NotificationFullViewModule]UiModeChangeEvent: uiMode=MODE_WATCH_FACE
+12-29 16:21:44.484   742   742 D SysUI   : [NotificationFullViewModule]isSysuiActivityFocused=true, isSysUiActivityOnTop=true
+12-29 16:21:44.484   742   742 D SysUI   : [NotificationFullViewModule]Set glanceable alerter? true [onModeWatchFace=true, isSysUiActivityShowing=true]
+12-29 16:21:44.485   742  2007 D EGL_emulation: app_time_stats: avg=1160.01ms min=8.74ms max=4289.99ms count=4
+12-29 16:21:44.489   842  4051 D WearServices: [ComplicationDataRateLimitedEvaluator]Schedule triggered by watch face turning visible.
+12-29 16:21:44.489   842  4051 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=true
+12-29 16:21:44.527   742   742 D SysUI   : [TileSurfaceManager]onItemSelected at carousel index 0
+12-29 16:21:45.071   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: Error writing to device
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /127.0.0.1 (port 5601) from /:: (port 47796): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):172)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: 	... 11 more
+12-29 16:21:45.073   775  2096 D Wear_NetworkService: Socket closed
+12-29 16:21:45.073   775  2096 D TrafficStats: tagSocket(123) with statsTag=0x30000707, statsUid=-1
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: Error writing to device
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: java.net.ConnectException: failed to connect to /10.0.2.2 (port 5601) from /:: (port 42008): connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:187)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:646)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at java.net.Socket.connect(Socket.java:595)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:475)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at java.net.Socket.<init>(Socket.java:275)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at bark.f(:com.google.android.gms@241217086@24.12.17 (240804-623887440):91)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at bark.run(:com.google.android.gms@241217086@24.12.17 (240804-623887440):177)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: Caused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at libcore.io.Linux.connect(Native Method)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at libcore.io.ForwardingOs.connect(ForwardingOs.java:201)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:201)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	at libcore.io.IoBridge.connect(IoBridge.java:179)
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: 	... 11 more
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: Socket closed
+12-29 16:21:45.084   775  2096 D Wear_NetworkService: Waiting 4.0 seconds to retry connection
+12-29 16:21:45.413  1679  1894 D EGL_emulation: app_time_stats: avg=32.79ms min=18.02ms max=38.35ms count=31
+12-29 16:21:45.478  4104  4120 D UiDevice: Executing shell command: am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-complication --ecn component it.palinaroma/it.palinaroma.orologio.Complicazione --ecn watchface com.google.android.wearable.app/com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace --ei slot 0 --ei type 3
+12-29 16:21:45.517   513   883 I ActivityManager: Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+12-29 16:21:45.519   842   907 D WearServices: [DebugSurfaceReceiver]Received debug broadcast
+12-29 16:21:45.519   842   907 D WearServices: [DebugSurfaceReceiver]Setting it.palinaroma/.orologio.Complicazione complication with type 3 in slot 0 on com.google.android.wearable.app/com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace watch face.
+12-29 16:21:45.524   842   913 W WearServices: [WFPackageManager]Failed to uniquely resolve watch face ComponentInfo{com.google.android.wearable.app/com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace} Found: 0
+12-29 16:21:45.527   842   913 W WearServices: [WFInfoResolver]could not resolve watch face from package manager: WatchFaceId[com.google.android.wearable.app,com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace]
+12-29 16:21:45.528   842   913 W WearServices: [WFFavoriteRepoV2]Watch face family doesn't exist for WatchFaceId[com.google.android.wearable.app,com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace]
+12-29 16:21:45.529   842   913 E WearServices: [DebugSurfaceReceiver]set-complication failed.
+12-29 16:21:45.529   842   913 E WearServices: com.google.common.util.concurrent.UncheckedExecutionException: com.google.wear.services.watchfaces.FavoriteOperationException: Watch face package is not installed.
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.Futures.wrapAndThrowUnchecked(Futures.java:1305)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.Futures.getUnchecked(Futures.java:1291)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.infra.concurrent.AbstractCwFutureListener.run(AbstractCwFutureListener.java:29)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:31)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.executeListener(AbstractFuture.java:1298)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.complete(AbstractFuture.java:1059)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.setException(AbstractFuture.java:809)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractTransformFuture.run(AbstractTransformFuture.java:106)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:31)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.executeListener(AbstractFuture.java:1298)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.complete(AbstractFuture.java:1059)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.setException(AbstractFuture.java:809)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractTransformFuture.run(AbstractTransformFuture.java:106)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:31)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.executeListener(AbstractFuture.java:1298)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.complete(AbstractFuture.java:1059)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.setException(AbstractFuture.java:809)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractTransformFuture.run(AbstractTransformFuture.java:106)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:31)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.executeListener(AbstractFuture.java:1298)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.complete(AbstractFuture.java:1059)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractFuture.setException(AbstractFuture.java:809)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.AbstractTransformFuture.run(AbstractTransformFuture.java:106)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:31)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.ExecutionList.executeListener(ExecutionList.java:145)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.common.util.concurrent.ExecutionList.execute(ExecutionList.java:133)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.infra.concurrent.InstrumentedTask.done(InstrumentedTask.java:102)
+12-29 16:21:45.529   842   913 E WearServices: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:381)
+12-29 16:21:45.529   842   913 E WearServices: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:250)
+12-29 16:21:45.529   842   913 E WearServices: 	at java.util.concurrent.FutureTask.run(FutureTask.java:269)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.infra.concurrent.InstrumentedTask.run(InstrumentedTask.java:79)
+12-29 16:21:45.529   842   913 E WearServices: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-29 16:21:45.529   842   913 E WearServices: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.infra.concurrent.CwPriorityRunnable.run(CwPriorityRunnable.java:36)
+12-29 16:21:45.529   842   913 E WearServices: 	at java.lang.Thread.run(Thread.java:1012)
+12-29 16:21:45.529   842   913 E WearServices: Caused by: com.google.wear.services.watchfaces.FavoriteOperationException: Watch face package is not installed.
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.watchfaces.favorites.WatchFaceFavoriteRepositoryImpl.addFavoriteInternal(WatchFaceFavoriteRepositoryImpl.java:688)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.watchfaces.favorites.WatchFaceFavoriteRepositoryImpl.lambda$getOrAddFavoriteAsync$5(WatchFaceFavoriteRepositoryImpl.java:220)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.watchfaces.favorites.WatchFaceFavoriteRepositoryImpl.$r8$lambda$pnJq_XYZXqFNUhaPIy3jQQzTAnI(WatchFaceFavoriteRepositoryImpl.java:0)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.watchfaces.favorites.WatchFaceFavoriteRepositoryImpl$$ExternalSyntheticLambda8.call(R8$$SyntheticClass:0)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.watchfaces.favorites.WatchFaceFavoriteRepositoryImpl.lambda$execute$22(WatchFaceFavoriteRepositoryImpl.java:446)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.watchfaces.favorites.WatchFaceFavoriteRepositoryImpl.$r8$lambda$F8aSLnt1XQHQD96IWstmEi6eAb8(WatchFaceFavoriteRepositoryImpl.java:0)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.watchfaces.favorites.WatchFaceFavoriteRepositoryImpl$$ExternalSyntheticLambda20.call(R8$$SyntheticClass:0)
+12-29 16:21:45.529   842   913 E WearServices: 	at com.google.wear.services.infra.concurrent.WrappedCwCallable.call(WrappedCwCallable.java:29)
+12-29 16:21:45.529   842   913 E WearServices: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-29 16:21:45.529   842   913 E WearServices: 	... 5 more
+12-29 16:21:45.531   513   533 I ActivityManager: Broadcast completed: result=2, data="set-complication failed. com.google.wear.services.watchfaces.FavoriteOperationException: Watch face package is not installed."
+12-29 16:21:46.446  1679  1894 D EGL_emulation: app_time_stats: avg=32.22ms min=20.32ms max=36.29ms count=32
+12-29 16:21:47.463  1679  1894 D EGL_emulation: app_time_stats: avg=32.78ms min=19.60ms max=35.00ms count=31
+12-29 16:21:48.464  1679  1894 D EGL_emulation: app_time_stats: avg=32.23ms min=18.73ms max=37.83ms count=31
+12-29 16:21:48.537  4104  4120 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear34-05-quadrante.png
+12-29 16:21:48.545   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:48.545   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:48.546   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:48.546   513   513 W IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:21:48.730  4198  4198 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:21:48.731  4198  4198 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:21:48.744   147   147 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 16:21:48.745  4198  4201 I Gralloc4: mapper 4.x is not supported
+12-29 16:21:48.855   513   880 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:21:48.866   513   883 W JobInfo : Job 'com.google.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-29 16:21:48.872   513   533 I ActivityManager: Broadcast completed: result=0
+12-29 16:21:48.886  1391  1797 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:21:48.886  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:52): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:48.894  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:53): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:48.919  1391  1797 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear34-05-quadrante.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear34-05-quadrante.png
+12-29 16:21:48.920  1391  1797 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 20ms, 0 inserts 0 updates 0 deletes
+12-29 16:21:48.921  1391  1797 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-29 16:21:48.894  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:54): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:48.894  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:55): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:48.894  1391  1391 W com.google.android.providers.media.module: type=1400 audit(0.0:56): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-42" ino=65538 scontext=u:r:mediaprovider_app:s0:c95,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:21:48.963  4104  4120 I TestRunner: finished: a2_riquadroEComplicazione(it.palinaroma.orologio.ProvaOrologio)
