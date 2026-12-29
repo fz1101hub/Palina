@@ -1534,6 +1534,8 @@ class ProvaSchermate {
             attendi(1_500)
             val titoli = centro.activeNotifications.map { it.notification.extras.getCharSequence("android.title").toString() }
             assertTrue("la notifica del treno: $titoli", titoli.any { "Metromare" in it })
+            // appena arrivata sta in cima allo schermo, sopra il pulsante delle Impostazioni
+            attendi(8_000)
             apriImpostazioni("notifiche")
             scorriFinoA(By.res("miei-treni"))
             attendi(500)

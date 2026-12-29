@@ -37,12 +37,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -75,6 +77,7 @@ import kotlinx.coroutines.delay
  */
 
 /** Nel dettaglio di un treno: "Seguilo ogni giorno", o le sue scelte se lo si segue gia'. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun SeguiOgniGiorno(richiesta: RichiestaCorsa, d: DettaglioCorsa, nomeLinea: String, stazione: String) {
     val treni by Archivio.mieiTreni.collectAsStateWithLifecycle()
@@ -90,7 +93,7 @@ fun SeguiOgniGiorno(richiesta: RichiestaCorsa, d: DettaglioCorsa, nomeLinea: Str
                 if (aperto) AlertDialog(
                     onDismissRequest = { aperto = false },
                     title = { Text(titoloMioTreno(mio)) },
-                    text = { Column(Modifier.verticalScroll(rememberScrollState())) { ScelteMioTreno(mio) } },
+                    text = { Column(Modifier.semantics { testTagsAsResourceId = true }.verticalScroll(rememberScrollState())) { ScelteMioTreno(mio) } },
                     confirmButton = { TextButton(onClick = { aperto = false }) { Text(tx("Chiudi"), color = Accento) } },
                     containerColor = Superficie,
                 )
