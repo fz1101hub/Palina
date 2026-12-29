@@ -98,7 +98,7 @@ object TestiMappaRete {
     val METRO: String get() = tx("Metro e ferrovie")
     val TRENI: String get() = tx("Treni di Trenitalia")
     val NOTA: String get() = tx("Schema disegnato da Palina, non in scala. Tratteggiato: lì adesso non passa nessuno.")
-    val SENZA_CORSE: String get() = tx("Linee che oggi non passano")
+    val SENZA_CORSE: String get() = tx("Linee ferme, anche solo in parte")
     fun nonPassa(bus: String?): String = if (bus == null) tx("Oggi non ha corse in orario.") else tx("Oggi non passa: c'è il bus {0}.", bus)
     const val PAGINA_ATAC = "https://www.atac.roma.it/utility/mappe"
 }
@@ -247,11 +247,29 @@ object MappaRete {
         return esito
     }
 
-    /** Cosa non va adesso: per ogni linea il pezzo fermo (null: tutta), e le fermate chiuse. */
-    class Guasti(val ferme: Map<String, Pair<PuntoMappa, PuntoMappa>?>, val chiuse: Set<String>)
+    /**
+     * Cosa non va adesso: per ogni linea il pezzo fermo (null: tutta), le fermate chiuse, le linee ferme [inParte]
+     * ma non si capisce dove (solo la targa rossa), e il titolo dell'avviso di ognuna.
+     */
+    class Guasti(
+        val ferme: Map<String, Pair<PuntoMappa, PuntoMappa>?>, val chiuse: Set<String>,
+        val inParte: Set<String> = emptySet(), val notizie: Map<String, String> = emptyMap(),
+    )
+
+    /** Quanto e' lontano un punto da una linea fatta di segmenti. */
+    private fun distanza(linea: List<PuntoMappa>, x: Double, y: Double): Double = linea.zipWithNext().minOf { (a, b) ->
+        val l = hypot(b.x - a.x, b.y - a.y)
+        val t = if (l == 0.0) 0.0 else (((x - a.x) * (b.x - a.x) + (y - a.y) * (b.y - a.y)) / (l * l)).coerceIn(0.0, 1.0)
+        hypot(x - a.x - t * (b.x - a.x), y - a.y - t * (b.y - a.y))
+    }
 
     /** Le fermate di una linea nella mappa, in ordine, coi loro codici. */
     private fun fermateDi(linea: String): List<Pair<StazioneMappa, String>> {
+        // le ferrovie regionali: le stazioni di Trenitalia lungo la loro riga (due linee vicine distano 6 punti)
+        if (linea in LineeFerro.REGIONALI) return tracce.filter { linea in it.linee }.flatMap { t ->
+            stazioni.mapNotNull { s -> s.fermate.firstOrNull { it.startsWith("T:") }?.let { s to it } }
+                .filter { (s, _) -> distanza(t.spigoli, s.x, s.y) < 14 }.sortedBy { (s, _) -> lungo(t.spigoli, PuntoMappa(s.x, s.y)) }
+        }
         val prefisso = when (linea) { "MEA" -> "AP"; "MEB", "MEB1" -> "BP"; "MEC" -> "CP"; LineeFerro.METROMARE -> "F:RL_"; "F:RVURB" -> "F:RN_"; else -> return emptyList() }
         val sue = stazioni.mapNotNull { s -> s.fermate.firstOrNull { it.startsWith(prefisso) }?.let { s to it } }
         fun numero(id: String) = id.removePrefix(prefisso).toIntOrNull()
@@ -266,10 +284,19 @@ object MappaRete {
     fun guasti(notizie: List<NotiziaMobilita>?, adessoMs: Long): Guasti {
         val ferme = HashMap<String, Pair<PuntoMappa, PuntoMappa>?>()
         val chiuse = HashSet<String>()
+        val inParte = HashSet<String>()
+        val titoli = HashMap<String, String>()
         for (n in valideAdesso(notizie, adessoMs)) for ((linea, stato) in n.stati) {
             val sue = fermateDi(linea)
             if (stato == StatoServizio.INTERROTTA) {
-                val tratta = trattaChiusa(n.chiusura.ifEmpty { n.titolo }, sue.map { it.first.nome })
+                val chiusura = n.chiusura.ifEmpty { n.titolo }
+                val tratta = trattaChiusa(chiusura, sue.map { it.first.nome })
+                if (linea !in titoli) titoli[linea] = n.titolo
+                // "limitato tra due fermate" che la mappa non ha: non e' ferma tutta
+                if (tratta == null && normalizza(chiusura).let { IN_PARTE.containsMatchIn(it) && "intera" !in it }) {
+                    inParte.add(linea)
+                    continue
+                }
                 val pezzo = tratta?.let { (a, b) -> PuntoMappa(sue[a].first.x, sue[a].first.y) to PuntoMappa(sue[b].first.x, sue[b].first.y) }
                 // due notizie sulla stessa linea: se una la ferma tutta, e' tutta ferma
                 ferme[linea] = if (linea in ferme && ferme[linea] == null) null else pezzo
@@ -278,7 +305,7 @@ object MappaRete {
                 sue.filter { (s, _) -> nomiStazione(s.nome).any { " $it " in t } }.forEach { chiuse.add(it.second) }
             }
         }
-        return Guasti(ferme, chiuse)
+        return Guasti(ferme, chiuse, inParte - ferme.keys, titoli)
     }
 
     /**
@@ -292,13 +319,15 @@ object MappaRete {
     /** Il disegno. [corse] null: l'orario non c'e' ancora, e nessuno e' dato per fermo. */
     fun disegno(corse: CorseTram?, guasti: Guasti, stato: StatoFerro?): DisegnoMappa {
         val esito = ArrayList<TracciaMappa>()
-        val percorsi = corse?.percorsi?.filterKeys { it != LineeFerro.TERMINI_CENTOCELLE }?.values?.flatten().orEmpty()
-        val serviti = percorsi.flatMap { nodiDi(it).zipWithNext() }.map { (a, b) -> setOf(a.nome, b.nome) }.toSet()
+        val tram = corse?.percorsi?.filterKeys { it != LineeFerro.TERMINI_CENTOCELLE }.orEmpty()
+        val percorsi = tram.values.flatten()
+        val serviti = tram.filterKeys { it !in guasti.ferme }.values.flatten().flatMap { nodiDi(it).zipWithNext() }.map { (a, b) -> setOf(a.nome, b.nome) }.toSet()
         // un tratto senza tram, o con tutte le sue linee interrotte da un avviso, e' tratteggiato
         for ((tratto, punti) in trattiTram) {
             val fermo = corse != null && tratto !in serviti
             esito.add(TracciaMappa(COLORE_TRAM, if (fermo) 2.0 else 3.0, arrotonda(punti, 12.0), fermo))
         }
+        fun colpita(linea: String) = linea in guasti.ferme || linea in guasti.inParte
         val centocelleFerma = corse != null && !corse.passa(LineeFerro.TERMINI_CENTOCELLE) || LineeFerro.TERMINI_CENTOCELLE in guasti.ferme
         esito.add(TracciaMappa(COLORE_CENTOCELLE, if (centocelleFerma) 2.4 else 4.0, arrotonda(CENTOCELLE, 12.0), centocelleFerma))
         // prima le linee sottili, sopra quelle della metro
@@ -331,11 +360,20 @@ object MappaRete {
         val tutte = stazioni.map { s -> if (s.fermate.any { it in guasti.chiuse }) s.copy(chiusa = true, perVoce = s.nome + ", " + tx("chiusa")) else s }
         fun targa(testo: String, p: PuntoMappa, colore: Long, ferma: Boolean) = TargaMappa(testo, p.x, p.y, 12 + 8.2 * testo.length, colore, ferma)
         val sigle = mapOf("A" to "MEA", "B" to "MEB", "B1" to "MEB1", "C" to "MEC", "Metromare" to LineeFerro.METROMARE, "Roma Nord" to "F:RVURB")
-        val targhe = TARGHE_MAPPA.map { r -> r.split('|') }.filter { it[0] != "Tram" }.map { c -> targa(c[0], punto(c[1]), colore(c[2]), (sigle[c[0]] ?: c[0]) in guasti.ferme) } +
-            TARGHE_TRAM.map { (n, p) -> targa("Tram $n", p, COLORE_TRAM, corse != null && !corse.passa(n) || n in guasti.ferme) } +
-            targa("Termini-Centocelle", PuntoMappa(1052.0, 620.0), COLORE_CENTOCELLE, centocelleFerma)
-        val senzaCorse = if (corse == null) emptyList() else (TARGHE_TRAM.map { it.first } + LineeFerro.TERMINI_CENTOCELLE).filter { !corse.passa(it) }.map { id ->
-            LineaSenzaCorse(id, if (id == LineeFerro.TERMINI_CENTOCELLE) "Termini-Centocelle" else "Tram $id", TestiMappaRete.nonPassa(corse.bus[id]))
+        val targhe = TARGHE_MAPPA.map { r -> r.split('|') }.filter { it[0] != "Tram" }.map { c -> targa(c[0], punto(c[1]), colore(c[2]), colpita(sigle[c[0]] ?: c[0])) } +
+            TARGHE_TRAM.map { (n, p) -> targa("Tram $n", p, COLORE_TRAM, corse != null && !corse.passa(n) || colpita(n)) } +
+            targa("Termini-Centocelle", PuntoMappa(1052.0, 620.0), COLORE_CENTOCELLE, centocelleFerma || colpita(LineeFerro.TERMINI_CENTOCELLE))
+        // la metro, la Metromare e la Roma Nord sono gia' nello stato: qui i tram, la Termini-Centocelle e le FL
+        val altre = TARGHE_TRAM.map { it.first } + LineeFerro.TERMINI_CENTOCELLE + LineeFerro.REGIONALI
+        val senzaCorse = altre.mapNotNull { id ->
+            val nome = if (id == LineeFerro.TERMINI_CENTOCELLE) "Termini-Centocelle" else if (id in LineeFerro.REGIONALI) id else "Tram $id"
+            when {
+                colpita(id) -> LineaSenzaCorse(
+                    id, nome, listOfNotNull(if (id in guasti.ferme && guasti.ferme[id] == null) tx("Servizio interrotto") else tx("Servizio interrotto in parte"), guasti.notizie[id]?.ifEmpty { null }).joinToString(". "),
+                )
+                corse != null && id !in LineeFerro.REGIONALI && !corse.passa(id) -> LineaSenzaCorse(id, nome, TestiMappaRete.nonPassa(corse.bus[id]))
+                else -> null
+            }
         }
         val frecce = FRECCE_MAPPA.map { r -> r.split('|').let { c -> punto(c[1]).let { ScrittaMappa(listOf("→ " + c[0]), it.x, it.y, "c", 400, 11.0, tenue = true) } } }
         return DisegnoMappa(

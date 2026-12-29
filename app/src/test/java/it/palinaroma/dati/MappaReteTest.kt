@@ -80,6 +80,34 @@ class MappaReteTest {
     }
 
     @Test
+    fun iTramELeFerrovieFermeSecondoGliAvvisi() {
+        val otto = listOf(listOf(f("a", 41.8774, 12.4404), f("b", 41.8733, 12.4660), f("c", 41.8962, 12.4806)))
+        val corse = MappaRete.CorseTram(mapOf("8" to otto), emptyMap())
+        // l'8 e' in orario ma un avviso lo ferma: binari tratteggiati, targa rossa, e sotto si legge perche'
+        val g = MappaRete.guasti(listOf(notizia("Tram 8, servizio interrotto", "8", StatoServizio.INTERROTTA)), adesso)
+        val d = MappaRete.disegno(corse, g, null)
+        assertTrue(d.tracce.none { it.colore == MappaRete.COLORE_TRAM && !it.ferma })
+        assertTrue(d.targhe.first { it.testo == "Tram 8" }.ferma)
+        assertEquals("Servizio interrotto. Tram 8, servizio interrotto", d.senzaCorse.first { it.id == "8" }.testo)
+        // la fermata si apre lo stesso
+        assertEquals(listOf("a"), d.stazioni.first { it.nome == "Casaletto" }.fermate)
+        // limitato, senza sapere dove: solo la targa
+        val parte = MappaRete.disegno(corse, MappaRete.guasti(listOf(notizia("Tram 8 limitato tra Casaletto e viale Trastevere", "8", StatoServizio.INTERROTTA)), adesso), null)
+        assertEquals(2, parte.tracce.count { it.colore == MappaRete.COLORE_TRAM && !it.ferma })
+        assertTrue(parte.targhe.first { it.testo == "Tram 8" }.ferma)
+        assertTrue(parte.senzaCorse.first { it.id == "8" }.testo.startsWith("Servizio interrotto in parte"))
+        // una ferrovia regionale: il pezzo tra due sue stazioni
+        val fl = MappaRete.disegno(null, MappaRete.guasti(listOf(notizia("FL1, circolazione sospesa tra Fiumicino Aeroporto e Ponte Galeria", "FL1", StatoServizio.INTERROTTA)), adesso), null)
+        val ferma = fl.tracce.single { it.ferma }
+        assertTrue("" + ferma.punti, ferma.punti.maxOf { it.x } < 215 && fl.targhe.first { it.testo == "FL1" }.ferma)
+        assertEquals(listOf("FL1"), fl.senzaCorse.map { it.id })
+        // e tutta, se non si dice dove
+        val tutta = MappaRete.disegno(null, MappaRete.guasti(listOf(notizia("FL3, circolazione sospesa", "FL3", StatoServizio.INTERROTTA)), adesso), null)
+        assertEquals(2, tutta.tracce.count { it.ferma })
+        assertEquals("Servizio interrotto. FL3, circolazione sospesa", tutta.senzaCorse.single().testo)
+    }
+
+    @Test
     fun laTargaDellaLineaFerma() {
         val d = MappaRete.disegno(null, MappaRete.guasti(listOf(notizia("Metro C, servizio interrotto", "MEC", StatoServizio.INTERROTTA)), adesso), null)
         assertTrue(d.targhe.filter { it.testo == "C" }.all { it.ferma })

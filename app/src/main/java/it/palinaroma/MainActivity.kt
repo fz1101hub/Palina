@@ -45,6 +45,7 @@ import it.palinaroma.dati.fermataConNome
 import it.palinaroma.dati.fermataDaNome
 import it.palinaroma.dati.leggiRichiestaAvvisami
 import it.palinaroma.dati.Aspetto
+import it.palinaroma.dati.Luogo
 import it.palinaroma.ui.MeseSchermo
 import it.palinaroma.ui.ImpostazioniSchermo
 import it.palinaroma.ui.SezioneImpostazioniSchermo

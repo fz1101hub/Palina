@@ -146,7 +146,7 @@ fun passaDallaTratta(m: Tratto, chiusura: String, stazioni: List<String>): Boole
     return maxOf(viaggio.min(), inizio) < minOf(viaggio.max(), fine)
 }
 
-private val IN_PARTE = Regex("\\b(tra|tratta|limitat\\w*|limita|limitano)\\b")
+internal val IN_PARTE = Regex("\\b(tra|tratta|limitat\\w*|limita|limitano)\\b")
 
 /** Ferma solo in parte ("tra Termini e Ottaviano"). */
 private fun inParte(a: AvvisoServizio, stazioni: List<String>): Boolean {
