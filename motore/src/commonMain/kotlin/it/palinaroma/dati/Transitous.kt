@@ -547,7 +547,7 @@ private fun leggiTratto(m: Map<String, Any?>, primo: Boolean, ultimo: Boolean, n
             Passo(it.testo("relativeDirection") ?: "CONTINUE", it.testo("streetName").orEmpty(), it.numero("distance") ?: 0.0)
         }.filter { it.metri > 0 || it.svolta == "STAIRS" || it.svolta == "ELEVATOR" }.let { passiUtili(it) },
         cancellato = m.vero("cancelled"),
-        avvisi = m.oggetti("alerts").mapNotNull { it.testo("headerText") ?: it.testo("descriptionText") }.distinct(),
+        avvisi = m.oggetti("alerts").mapNotNull { it.testo("headerText") ?: it.testo("descriptionText") }.map { senzaCaratteriDiControllo(it) }.distinct(),
         corsaId = m.testo("tripId").orEmpty(),
         numero = m.testo("tripShortName").orEmpty(),
         lineaId = m.testo("routeId").orEmpty(),

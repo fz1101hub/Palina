@@ -40,4 +40,11 @@ class ComandiAVoceTest {
         assertNull(fermataConNome("casa", nomi))
         assertNull(fermataConNome("", nomi))
     }
+
+    @Test
+    fun leVirgoletteDiWindowsNegliAvvisi() {
+        assertEquals("XV edizione Gara podistica \"WE RUN ROME\"", pulisciTestoAvviso("XV edizione Gara podistica \u0093WE RUN ROME\u0094"))
+        assertEquals("l'Appia - 5 \u20ac...", pulisciTestoAvviso("<p>l&#146;Appia \u0096 5 \u0080\u0085</p>"))
+        assertEquals("citt\u00e0 \u00ab64\u00bb", senzaCaratteriDiControllo("citt\u00e0 \u00ab64\u00bb"))
+    }
 }

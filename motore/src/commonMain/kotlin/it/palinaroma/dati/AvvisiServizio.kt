@@ -242,17 +242,32 @@ fun testoEffetto(effetto: Int): String? = when (effetto) {
 fun testoInLingua(testi: Map<String, String>, lingua: String = Lingue.attuale.codice): String =
     (testi[lingua] ?: testi[""] ?: testi["it"] ?: testi.values.firstOrNull()).orEmpty()
 
+/**
+ * Negli avvisi di Roma Mobilita' le virgolette e i trattini di Windows arrivano come caratteri di
+ * controllo (0x80-0x9F), che sullo schermo sono quadratini: diventano quelli veri.
+ */
+fun senzaCaratteriDiControllo(testo: String): String =
+    if (testo.none { it in '\u007f'..'\u009f' }) testo else buildString {
+        for (c in testo) when (c) {
+            '\u0091', '\u0092' -> append('\'')
+            '\u0093', '\u0094' -> append('"')
+            '\u0096', '\u0097' -> append('-')
+            '\u0085' -> append("...")
+            '\u0080' -> append('\u20ac')
+            in '\u007f'..'\u009f' -> append(' ')
+            else -> append(c)
+        }
+    }
+
 /** Toglie i tag HTML e gli spazi in piu' (i testi di Roma Mobilita' a volte li hanno). */
-fun pulisciTestoAvviso(testo: String): String =
+fun pulisciTestoAvviso(testo: String): String = senzaCaratteriDiControllo(
     testo.replace(Regex("<br\\s*/?>|</p>", RegexOption.IGNORE_CASE), "\n")
         .replace(Regex("<[^>]+>"), "")
         .replace("&nbsp;", " ").replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">")
         // "nell&#039;area", "&#8217;": i caratteri scritti con il numero
         .replace(Regex("&#(\\d{1,5});")) { m -> m.groupValues[1].toIntOrNull()?.takeIf { it in 32..0xFFFF }?.toChar()?.toString() ?: m.value }
-        .replace("&amp;", "&")
-        .lines().map { it.trim().replace(Regex("\\s+"), " ") }
-        .filter { it.isNotEmpty() }
-        .joinToString("\n")
+        .replace("&amp;", "&"),
+).lines().map { it.trim().replace(Regex("\\s+"), " ") }.filter { it.isNotEmpty() }.joinToString("\n")
 
 private fun giornoEOraBreve(secondi: Long): String {
     val ms = secondi * 1000
