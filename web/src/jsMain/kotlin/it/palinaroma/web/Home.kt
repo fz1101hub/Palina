@@ -7,6 +7,7 @@ import it.palinaroma.dati.TestiDaVedere
 import it.palinaroma.dati.TestiMappaRete
 import it.palinaroma.dati.TestiPunti
 import it.palinaroma.dati.TestiRaggio
+import it.palinaroma.dati.TestiSettimana
 import it.palinaroma.dati.TestiStatoMetro
 import it.palinaroma.dati.VoceFermata
 import it.palinaroma.dati.adessoMs
@@ -241,6 +242,7 @@ private fun pagina(stato: StatoHome?, vicine: List<VoceFermata>): List<HTMLEleme
         if (Ponte.indirizzo.isNotEmpty()) {
             dentro("a", "scelta", TestiStatoMetro.TITOLO) { setAttribute("href", "#/stato") }
             if (MappaAccesa.si) dentro("a", "scelta", TestiMezziVicini.BREVE) { setAttribute("href", "#/mappa") }
+            dentro("a", "scelta", TestiSettimana.TITOLO) { setAttribute("href", "#/settimana") }
         }
         dentro("a", "scelta", TestiMappaRete.TITOLO) { setAttribute("href", "#/rete") }
         dentro("a", "scelta", TestiRaggio.TITOLO) { setAttribute("href", "#/raggio") }

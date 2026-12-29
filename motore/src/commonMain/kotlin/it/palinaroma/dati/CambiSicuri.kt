@@ -165,7 +165,8 @@ suspend fun cambiDeiTragitti(orario: Orario, tragitti: List<Tragitto>, d: DatiAf
             val reti = HashMap<String, ReteOraria?>()
             conCambi.associate { t ->
                 val g = giornoDiServizio(t.partenza)
-                val rete = reti.getOrPut(g.toString()) { orario.caricaReteOraria(g) }
+                // nel browser leggere tutto l'orario ferma la pagina: si fa a meno della corsa dopo
+                val rete = if (Collegamento.sistema == Sistema.WEB) null else reti.getOrPut(g.toString()) { orario.caricaReteOraria(g) }
                 t.chiave to cambiDaGuardare(t, d, adessoMs) { tr -> rete?.let { corsaDopo(it, tr) } }
             }.filterValues { it.isNotEmpty() }
         }

@@ -382,6 +382,7 @@ private fun cartaTragitto(carta: CartaTragitto, indirizzo: String): HTMLElement 
     carta.partiTra?.let { dentro("div", "parti", it) }
     appendChild(pezzi(carta.pezzi))
     carta.sosta?.let { dentro("div", "parti", it) }
+    carta.cambio?.let { dentro("div", "parti", "⚠️ $it") }
     carta.condivisione?.let { dentro("div", "parti", "🛴 $it") }
     carta.primoMezzo?.let { dentro("div", "primo", it) }
     dentro("div", "capo") {
@@ -554,6 +555,7 @@ fun mostraDettaglioTragitto(indice: Int) {
         dentro("div", "estremo", d.partenza + " · " + d.oraPartenza)
         d.blocchi.forEach { b ->
             b.sostaPrima?.let { dentro("div", "estremo", it) }
+            b.cambio?.let { dentro("div", "fonte oro cambio", "⚠️ $it") }
             dentro("div", "blocco" + if (b.aPiedi) " a-piedi" else "") {
                 style.borderLeftColor = if (b.aPiedi) "var(--bordo)" else coloreCss(b.colore)
                 dentro("div", "titolo-blocco") {

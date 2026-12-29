@@ -192,7 +192,8 @@ private fun nomeCortoArrivo(a: Arrivo): String = if (a.lineaId in LineeFerro.TUT
 suspend fun cercaConsiglioPiedi(orario: Orario, fermataId: String, arrivi: List<Arrivo>, fissate: Set<String>, adessoMs: Long): ConsiglioPiedi? {
     if (OpzioniFermata.prova) return consiglioDiEsempio()
     val attese = attesePerConsiglio(arrivi, fissate, adessoMs / 1000)
-    if (attese.isEmpty()) return null
+    // nel browser leggere tutto l'orario ferma la pagina
+    if (attese.isEmpty() || Collegamento.sistema == Sistema.WEB) return null
     return try {
         withContext(dispatcherDati) {
             val fermata = orario.fermata(fermataId)

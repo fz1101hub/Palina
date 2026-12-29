@@ -168,6 +168,9 @@ def scrivi_tsv(righe):
 
 def problemi(righe, trovati):
     errori = []
+    # i nomi dei widget in italiano stanno in un file scritto a mano: senza, l'app non si compila
+    italiane = open(os.path.join(RADICE, "app/src/main/res/values/strings.xml"), encoding="utf-8").read()
+    errori += [f"manca in values/strings.xml: {nome}" for nome in RISORSE_APP if f'name="{nome}"' not in italiane]
     for chiave, dove in sorted(trovati.items()):
         riga = righe.get(chiave)
         if riga is None:

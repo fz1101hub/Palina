@@ -462,6 +462,10 @@ jobs:
           prova_schermata ios-85-conviene 12 -apri conviene:1
           prova_schermata ios-86-biglietti 25 -apri biglietti:1
           prova_schermata ios-87-prima-o-dopo 35 -apri "tragitto:$cipro" -provaQuando YES
+          prova_schermata ios-88-settimana 25 -apri settimana:1 -provaAvvisi YES
+          prova_schermata ios-89-pulsanti-home 10 -apri pulsanti:1
+          prova_schermata ios-90-suggerimenti 25 -apri fermata:70078 -provaSuggerimenti YES
+          prova_schermata ios-91-settimana-scelte 12 -apri impostazioni:notifiche:settimana
           # 24. Il viaggio a schermo spento: con la posizione permessa Palina resta sveglia dietro un'altra
           # app; con l'interruttore spento iOS la ferma. giri.txt dice quando ha girato il suo ciclo
           xcrun simctl privacy "$dispositivo" grant location it.palinaroma || true
@@ -531,6 +535,11 @@ jobs:
           xcrun simctl launch "$orologio" it.palinaroma.watchkitapp -provaEsempio YES -provaViaggio YES -provaSveglia YES
           sleep 8
           xcrun simctl io "$orologio" screenshot /tmp/esito/schermate/watch-05-sveglia.png
+          # "Portami a casa" dal polso
+          xcrun simctl terminate "$orologio" it.palinaroma.watchkitapp
+          xcrun simctl launch "$orologio" it.palinaroma.watchkitapp -provaEsempio YES -provaCasa YES
+          sleep 8
+          xcrun simctl io "$orologio" screenshot /tmp/esito/schermate/watch-06-casa.png
           xcrun simctl spawn "$dispositivo" log show --last 3m --predicate 'process == "Palina"' --style compact > /tmp/esito/log-app.txt 2>&1 || true
           ls ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i palina > /tmp/esito/crash.txt || true
           # i rapporti degli arresti dell'app, per capire dove

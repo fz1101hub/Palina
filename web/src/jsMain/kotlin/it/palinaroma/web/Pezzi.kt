@@ -78,6 +78,7 @@ fun rigaTabellone(riga: RigaArrivo, fissa: ((RigaArrivo) -> Unit)? = null, indir
         setAttribute("aria-hidden", "true")
         dentro("div", "capolinea" + if (riga.capolineaNoto) "" else " incerto", riga.capolinea)
         if (riga.poi.isNotEmpty()) dentro("div", "poi", riga.poi)
+        if (riga.consiglio.isNotEmpty()) dentro("div", "fonte oro", riga.consiglio)
         // dalla sera: e' l'ultimo (o il penultimo) di oggi
         if (riga.ultima.isNotEmpty()) dentro("div", "ultima", riga.ultima)
     }
