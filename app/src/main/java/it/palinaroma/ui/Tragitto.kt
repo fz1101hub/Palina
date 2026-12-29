@@ -616,8 +616,8 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                             }
                         }
                     }
-                    // quanto cambia partendo un po' prima o un po' dopo (non ha senso con un'ora di arrivo)
-                    if (esito.tragitti.isNotEmpty() && stato.quando !is Quando.Arrivo) {
+                    // quanto cambia partendo un po' prima o un po' dopo (non con un'ora di arrivo o una sosta)
+                    if (esito.tragitti.isNotEmpty() && stato.quando !is Quando.Arrivo && stato.sosta == null) {
                         item(key = "quando-partire") {
                             PannelloQuandoPartire(stato.partenzaTrovata, stato.arrivoTrovato, (stato.quando as? Quando.Partenza)?.istante) { parte ->
                                 stato.quando = Quando.Partenza(parte)

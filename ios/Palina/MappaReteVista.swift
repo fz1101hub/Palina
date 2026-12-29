@@ -20,7 +20,10 @@ struct MappaReteVista: View {
                     .frame(height: g.size.height * 0.62)
                 Divider()
                 List {
-                    Text(testi.TOCCA).font(.footnote).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(disegno.stato?.riassunto ?? testi.SOTTO).bold()
+                        Text(testi.TOCCA).font(.footnote).foregroundStyle(.secondary)
+                    }
                     // prima quello che non va
                     ForEach((disegno.stato?.linee ?? []).filter { ["ferma", "stazione", "avviso"].contains($0.codice) }, id: \.lineaId) { l in
                         riga(l.nome, l.dettaglio.isEmpty ? l.stato : l.stato + ". " + l.dettaglio, l.codice == "ferma")

@@ -107,11 +107,24 @@ struct PannelloQuandoPartire: View {
         Section {
             if !aperto {
                 Button(testi.APRI) { aperto = true }.foregroundStyle(Tavolozza.accento).accessibilityIdentifier("prima-o-dopo")
-            } else if let e = esito {
-                if let errore = e.errore {
-                    Text(errore).foregroundStyle(.secondary)
-                } else {
-                    Text(e.risposta).font(.body.weight(.semibold)).foregroundStyle(Tavolozza.accento).accessibilityIdentifier("quando-risposta")
+            } else {
+                VStack(alignment: .leading) {
+                    if let e = esito {
+                        Text(e.errore ?? e.risposta)
+                            .font(.body.weight(e.errore == nil ? .semibold : .regular))
+                            .foregroundStyle(e.errore == nil ? Tavolozza.accento : .secondary)
+                            .accessibilityIdentifier("quando-risposta")
+                    } else {
+                        HStack(spacing: 12) { ProgressView(); Text(testi.CALCOLO).foregroundStyle(.secondary) }
+                    }
+                }
+                // cercando a un'altra ora la risposta si rifa'
+                .task(id: tragitti.chiaveQuando) {
+                    esito = nil
+                    let nuovo = await tragitti.quandoPartire()
+                    if !Task.isCancelled { esito = nuovo }
+                }
+                if let e = esito, e.errore == nil {
                     ForEach(Array(e.partenze.enumerated()), id: \.offset) { _, p in
                         Button { tragitti.parti(Date(timeIntervalSince1970: Double(p.parte) / 1000)) } label: { riga(p) }
                             .buttonStyle(.plain)
@@ -120,11 +133,8 @@ struct PannelloQuandoPartire: View {
                             .accessibilityLabel(p.perVoce)
                     }
                     Text(testi.FONTE).font(.footnote).foregroundStyle(.secondary)
-                    Button(tx("Chiudi")) { aperto = false }.foregroundStyle(Tavolozza.accento)
                 }
-            } else {
-                HStack(spacing: 12) { ProgressView(); Text(testi.CALCOLO).foregroundStyle(.secondary) }
-                    .task { esito = try? await tragitti.motore?.quandoPartire() ?? EsitoQuandoPartire(risposta: "", partenze: [], errore: testi.NIENTE) }
+                Button(tx("Chiudi")) { aperto = false }.foregroundStyle(Tavolozza.accento)
             }
         } header: {
             if aperto { Text(testi.TITOLO) }

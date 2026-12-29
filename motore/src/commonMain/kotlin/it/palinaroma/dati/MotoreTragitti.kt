@@ -283,6 +283,9 @@ class MotoreTragitti(private var orario: Orario) {
         stato()
     }
 
+    /** Cambia quando [quandoPartire] darebbe un'altra risposta: un'altra ricerca, o altre linee evitate. */
+    fun chiaveQuando(): String = richiesta?.let { "${it.da.lat},${it.da.lon},${it.a.lat},${it.a.lon},${it.istante}," + evitateAdesso().joinToString("+") { e -> e.nome } }.orEmpty()
+
     /** "Prima o dopo?": quanto dura lo stesso viaggio partendo intorno all'ora cercata. Null con un'ora di arrivo. */
     suspend fun quandoPartire(): EsitoQuandoPartire? = withContext(Dispatchers.Main) {
         val q = richiesta?.takeIf { !it.arrivaEntro } ?: return@withContext null

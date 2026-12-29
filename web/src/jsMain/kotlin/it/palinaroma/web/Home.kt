@@ -3,6 +3,8 @@ package it.palinaroma.web
 import it.palinaroma.dati.FermataConTempi
 import it.palinaroma.dati.StatoHome
 import it.palinaroma.dati.TestiMezziVicini
+import it.palinaroma.dati.TestiDaVedere
+import it.palinaroma.dati.TestiMappaRete
 import it.palinaroma.dati.TestiPunti
 import it.palinaroma.dati.TestiRaggio
 import it.palinaroma.dati.TestiStatoMetro
@@ -240,8 +242,10 @@ private fun pagina(stato: StatoHome?, vicine: List<VoceFermata>): List<HTMLEleme
             dentro("a", "scelta", TestiStatoMetro.TITOLO) { setAttribute("href", "#/stato") }
             if (MappaAccesa.si) dentro("a", "scelta", TestiMezziVicini.BREVE) { setAttribute("href", "#/mappa") }
         }
+        dentro("a", "scelta", TestiMappaRete.TITOLO) { setAttribute("href", "#/rete") }
         dentro("a", "scelta", TestiRaggio.TITOLO) { setAttribute("href", "#/raggio") }
         dentro("a", "scelta", TestiPunti.TITOLO) { setAttribute("href", "#/acqua") }
+        dentro("a", "scelta", TestiDaVedere.TITOLO) { setAttribute("href", "#/vedere") }
         dentro("a", "scelta", "ZTL") { setAttribute("href", "#/ztl") }
     }
     stato?.avviso?.let { parti += el("p", "nota", it) }

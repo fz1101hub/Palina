@@ -9,6 +9,7 @@ import it.palinaroma.dati.Punto
 import it.palinaroma.dati.PuntiUtili
 import it.palinaroma.dati.Rete
 import it.palinaroma.dati.SchermataZtl
+import it.palinaroma.dati.TestiConto
 import it.palinaroma.dati.TestiPagella
 import it.palinaroma.dati.TestiPunti
 import it.palinaroma.dati.TestiZtl
@@ -35,18 +36,18 @@ internal fun testata(titolo: String) = el("header", "testata") {
 
 private const val SENZA_NUMERO = -1000.0
 
-/** [inizio]: cosa si vede per primo ("acqua", "bagni" o "taxi"). */
+/** [inizio]: cosa si vede per primo ("acqua", "bagni", "taxi" o "biglietti"). */
 fun mostraAcqua(inizio: String? = null) {
     document.title = TestiPunti.TITOLO + " · Palina Roma"
     val scelte = el("div", "scelte")
     val riquadro = riquadroMappa()
     val elenco = el("section", "punti")
     App.radice.sostituisci(testata(TestiPunti.TITOLO), scelte, riquadro, elenco)
-    var cosa = inizio?.takeIf { it == PuntiUtili.BAGNI || it == PuntiUtili.TAXI } ?: PuntiUtili.ACQUA
+    var cosa = inizio?.takeIf { it == PuntiUtili.BAGNI || it == PuntiUtili.TAXI || it == PuntiUtili.BIGLIETTI } ?: PuntiUtili.ACQUA
     var mappa: Mappa? = null
     var scelto: VocePunto? = null
 
-    fun colore() = when (cosa) { PuntiUtili.BAGNI -> "#6A1B9A"; PuntiUtili.TAXI -> "#2B2323"; else -> "#1976D2" }
+    fun colore() = when (cosa) { PuntiUtili.BAGNI -> "#6A1B9A"; PuntiUtili.TAXI -> "#2B2323"; PuntiUtili.BIGLIETTI -> "#2E7D32"; else -> "#1976D2" }
 
     fun riga(v: VocePunto) = el("a", "voce") {
         setAttribute("href", "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&to=${v.lat}%2C${v.lon}")
@@ -64,7 +65,7 @@ fun mostraAcqua(inizio: String? = null) {
 
     fun disegna() {
         scelte.sostituisci(
-            *listOf(PuntiUtili.ACQUA to TestiPunti.ACQUA, PuntiUtili.BAGNI to TestiPunti.BAGNI, PuntiUtili.TAXI to TestiPunti.TAXI).map { (c, t) ->
+            *listOf(PuntiUtili.ACQUA to TestiPunti.ACQUA, PuntiUtili.BAGNI to TestiPunti.BAGNI, PuntiUtili.TAXI to TestiPunti.TAXI, PuntiUtili.BIGLIETTI to TestiPunti.BIGLIETTI).map { (c, t) ->
                 el("button", "scelta" + if (c == cosa) " attiva" else "", t) {
                     setAttribute("type", "button")
                     setAttribute("aria-pressed", (c == cosa).toString())
@@ -96,7 +97,11 @@ fun mostraAcqua(inizio: String? = null) {
         val vicini = if (lat != null && lon != null) PuntiUtili.vicini(cosa, lat, lon, raggio = PuntiUtili.raggio(cosa)) else null
         elenco.sostituisci(
             *(
-                (if (cosa == PuntiUtili.TAXI) chiamaTaxi() else emptyList()) +
+                when (cosa) {
+                    PuntiUtili.TAXI -> chiamaTaxi()
+                    PuntiUtili.BIGLIETTI -> listOf(el("p", "messaggio rientro", TestiPunti.BIGLIETTI_NOTA), el("p", "rientro") { dentro("a", testo = TestiConto.TITOLO) { setAttribute("href", "#/conviene") } })
+                    else -> emptyList()
+                } +
                     listOfNotNull(scelto?.let { riga(it).apply { classList.add("scelto") } }) +
                     when {
                         vicini == null -> listOf(el("p", "messaggio rientro", TestiPunti.SENZA_POSIZIONE))

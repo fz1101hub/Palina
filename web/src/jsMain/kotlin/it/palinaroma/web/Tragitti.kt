@@ -329,6 +329,8 @@ private fun risultatiTragitti(s: StatoTragitti, inCorso: Boolean, aspettoPosizio
                     if (s.conTaxi) dentro("a", testo = TestiPunti.TAXI_VICINO) { setAttribute("href", "#/acqua/taxi") }
                 }
             }
+            // quanto cambia partendo un po' prima o un po' dopo (non con un'ora di arrivo o una sosta)
+            if (s.carte.isNotEmpty() && s.quando != 2 && s.sosta == null) parti += QuandoWeb.pannello { sveglia.trySend(Unit) }
             if (s.prima) parti += pulsanteAltri(tx("Partenze precedenti"), dopo = false, s.caricandoAltri)
             if (s.carte.size > 1) {
                 parti += el("label", "ordine") {
@@ -564,6 +566,7 @@ fun mostraDettaglioTragitto(indice: Int) {
                 b.sali?.let { r -> dentro("div", "tappa", r.testo + " · " + r.ora + " · " + r.stato) }
                 if (b.fermate.isNotEmpty()) dentro("div", "sotto", b.fermate)
                 b.scendi?.let { r -> dentro("div", "tappa", r.testo + " · " + r.ora + " · " + r.stato) }
+                b.uscita?.let { dentro("div", "fonte oro uscita", it) }
                 b.passi.forEach { dentro("div", "sotto passo", it) }
                 b.avvisi.forEach { dentro("div", "fonte oro", it) }
             }

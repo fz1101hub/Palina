@@ -108,6 +108,12 @@ async function prova(tema) {
     await pagina.waitForSelector(".carta-tragitto", { timeout: 60000 });
     registro.push(`[${tema}] tragitti: ${(await pagina.$$(".carta-tragitto")).length} carte`);
     await pagina.screenshot({ path: `${cartella}/tragitti-${tema}.png`, fullPage: true });
+    // "Prima o dopo?": quanto dura lo stesso viaggio partendo a un'altra ora
+    await pagina.click(".risultati p.rientro button.scelta");
+    await pagina.waitForFunction(() => document.querySelectorAll(".partenza-possibile").length > 2, null, { timeout: 60000 });
+    registro.push(`[${tema}] prima o dopo: ${(await pagina.$$(".partenza-possibile")).length} partenze, "${await pagina.textContent(".quando-partire p")}"`);
+    await pagina.screenshot({ path: `${cartella}/quando-${tema}.png`, fullPage: true });
+    await pagina.click(".quando-partire .capo button");
     // senza gradini: la ricerca riparte
     await pagina.click(".interruttore input");
     await pagina.waitForTimeout(500);
@@ -172,6 +178,49 @@ async function prova(tema) {
   await pagina.waitForTimeout(1500);
   await pagina.screenshot({ path: `${cartella}/taxi-${tema}.png` });
   registro.push(`[${tema}] taxi: ${await pagina.locator(".punti .voce").count()} posteggi`);
+  // dove comprare il biglietto
+  await pagina.click(".scelte button:nth-of-type(4)");
+  await pagina.waitForSelector(".punti .voce", { timeout: 10000 });
+  await pagina.waitForTimeout(1500);
+  await pagina.screenshot({ path: `${cartella}/biglietti-${tema}.png` });
+  registro.push(`[${tema}] biglietti: ${await pagina.locator(".punti .voce").count()} punti vendita, il primo ${await pagina.textContent(".punti .voce .nome")}`);
+  // la mappa della metro: si apre sul centro, si ingrandisce, e una stazione si tocca
+  await pagina.goto(indirizzo + "#/rete");
+  await pagina.waitForSelector(".rete svg circle", { timeout: 30000 });
+  await pagina.waitForTimeout(6000);
+  await pagina.screenshot({ path: `${cartella}/rete-${tema}.png` });
+  registro.push(`[${tema}] rete: ${await pagina.locator(".rete svg polyline").count()} linee, ${await pagina.locator(".rete svg circle").count()} stazioni, "${await pagina.textContent("p.messaggio")}"`);
+  await pagina.click(".zoom-rete button:nth-of-type(2)");
+  await pagina.waitForTimeout(300);
+  await pagina.screenshot({ path: `${cartella}/rete-vicina-${tema}.png` });
+  const punto = await pagina.evaluate(() => {
+    const foglio = document.querySelector(".rete").getBoundingClientRect();
+    const scritta = [...document.querySelectorAll(".rete text.scritta")].map((t) => t.getBoundingClientRect())
+      .find((r) => r.left > foglio.left + 20 && r.right < foglio.right - 20 && r.top > foglio.top + 20 && r.bottom < foglio.bottom - 20);
+    return scritta ? { x: scritta.left + scritta.width / 2, y: scritta.top + scritta.height / 2 } : null;
+  });
+  if (punto) {
+    await pagina.mouse.click(punto.x, punto.y);
+    await pagina.waitForTimeout(1500);
+  }
+  const aperta = await pagina.evaluate(() => location.hash.startsWith("#/fermata/") || document.querySelectorAll(".nota .riga-modulo a").length === 2);
+  registro.push(`[${tema}] rete: toccata una stazione, ${aperta ? "si apre" : "non si apre"}`);
+  if (!aperta) fallita = true;
+  // Roma da vedere: i luoghi con la loro fermata
+  await pagina.goto(indirizzo + "#/vedere");
+  await pagina.waitForFunction(() => document.querySelectorAll(".fermata-comoda").length > 25, null, { timeout: 60000 });
+  await pagina.waitForTimeout(1500);
+  await pagina.screenshot({ path: `${cartella}/vedere-${tema}.png` });
+  registro.push(`[${tema}] da vedere: ${await pagina.locator(".da-vedere .voce").count()} luoghi, ${await pagina.locator(".fermata-comoda").count()} con la fermata, il primo ${await pagina.textContent(".da-vedere .nome")}`);
+  // ti conviene l'abbonamento?
+  await pagina.goto(indirizzo + "#/conviene");
+  await pagina.waitForSelector(".conviene .nota strong", { timeout: 10000 });
+  await pagina.screenshot({ path: `${cartella}/conviene-${tema}.png`, fullPage: true });
+  const primo = await pagina.textContent(".conviene .nota strong");
+  for (let i = 0; i < 8; i++) await pagina.click(".quanti button:first-of-type");
+  const dopo = await pagina.textContent(".conviene .nota strong");
+  registro.push(`[${tema}] conviene: con 10 viaggi "${primo}", con 2 "${dopo}"`);
+  if (primo === dopo) fallita = true;
   // fin dove arrivo: tre fasce, calcolate nel browser
   await pagina.goto(indirizzo + "#/raggio");
   // con un orario pubblicato prima della 0.35 non ci sono le partenze: la pagina lo dice

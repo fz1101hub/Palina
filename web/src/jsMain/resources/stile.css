@@ -312,3 +312,49 @@ a.pulsante { text-decoration: none; }
 .colonna .asta.male { background: #E57373; }
 .colonna .asta.vuota { background: var(--divisore); }
 .colonna .ora { white-space: nowrap; overflow: visible; text-align: center; }
+
+/* la mappa della metro: i colori del foglio come sulle app */
+.rete {
+  --rete-fondo: #15131A; --rete-testo: #F1EEF5; --rete-tenue: #A8A3B0; --rete-acqua: #22384A; --rete-rosso: #FF8A80;
+  height: 62vh; min-height: 320px; margin: 0 16px 10px 16px; overflow: auto; border: 1px solid var(--bordo); border-radius: 18px;
+  background: var(--rete-fondo); cursor: pointer; touch-action: pan-x pan-y pinch-zoom;
+}
+@media (prefers-color-scheme: light) {
+  .rete { --rete-fondo: #FFFFFF; --rete-testo: #1D1B20; --rete-tenue: #6B6670; --rete-acqua: #D6E8F5; --rete-rosso: #C62828; }
+}
+.rete svg { display: block; height: auto; max-width: none; }
+.rete polyline, .rete line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rete .acqua { stroke: var(--rete-acqua); }
+.rete .foglio { fill: var(--rete-fondo); }
+.rete .scambio { stroke: var(--rete-testo); }
+.rete .scambio.dentro { stroke: var(--rete-fondo); }
+.rete .croce { stroke: var(--rete-rosso); stroke-width: 3.4; stroke-linecap: round; fill: none; }
+.rete .scritta { fill: var(--rete-testo); paint-order: stroke; stroke: var(--rete-fondo); stroke-width: 3px; stroke-linejoin: round; }
+.rete .scritta.tenue { fill: var(--rete-tenue); }
+.rete .targa.ferma { fill: var(--rete-fondo); stroke: var(--rete-rosso); stroke-width: 2; }
+.rete .nome-targa { fill: #FFFFFF; }
+.rete .nome-targa.ferma { fill: var(--rete-rosso); }
+
+/* roma da vedere, il conto dell'abbonamento, prima o dopo */
+.da-vedere .voce { gap: 6px; line-height: 1.45; }
+.da-vedere .capo { align-items: center; }
+.fermata-comoda { display: flex; flex-direction: column; text-decoration: none; }
+.quanti { display: flex; align-items: center; gap: 12px; font-size: 16px; padding-top: 8px; }
+.quanti span { flex: 1; }
+.quanti strong { min-width: 34px; text-align: center; font-size: 22px; color: var(--accento); }
+.quanti .scelta { min-width: 44px; min-height: 44px; justify-content: center; font-size: 20px; }
+.scelta:disabled { opacity: .4; }
+.asta-conto { display: block; height: 7px; border-radius: 4px; background: var(--bordo); overflow: hidden; margin: 5px 0; }
+.asta-conto > * { display: block; height: 100%; border-radius: 4px; background: var(--porpora); }
+.migliore .asta-conto > * { background: #F2A900; }
+.migliore .capo strong, .migliore .ora-partenza { color: var(--accento); }
+.quando-partire .capo { display: flex; justify-content: space-between; align-items: center; }
+.quando-partire .sotto { font-size: 13px; color: var(--tenue); }
+.partenza-possibile {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 0 10px; align-items: center; width: 100%; min-height: 48px; padding: 6px 0;
+  border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.partenza-possibile .sotto { grid-column: 1 / -1; }
+.partenza-possibile .ora-partenza { font-weight: 700; font-variant-numeric: tabular-nums; }
+.partenza-possibile.migliore .durata, .partenza-possibile.scelta-ora .durata { font-weight: 700; }
+.zoom-rete .scelta { min-width: 44px; justify-content: center; }

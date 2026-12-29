@@ -155,6 +155,13 @@ final class Tragitti: ObservableObject {
         aggiorna()
     }
 
+    /** "Prima o dopo?": la chiave cambia quando la risposta non vale piu'. */
+    var chiaveQuando: String { motore?.chiaveQuando() ?? "" }
+
+    func quandoPartire() async -> EsitoQuandoPartire {
+        (try? await motore?.quandoPartire()) ?? EsitoQuandoPartire(risposta: "", partenze: [], errore: TestiQuandoPartire.shared.NIENTE)
+    }
+
     func altri(dopo: Bool) async {
         guard let motore, !caricandoAltri else { return }
         caricandoAltri = true
@@ -446,8 +453,8 @@ struct TragittiVista: View {
                 .listRowBackground(Color.clear)
                 .accessibilityIdentifier("ordine")
             }
-            // quanto cambia partendo un po' prima o un po' dopo (non con un'ora di arrivo)
-            if !stato.carte.isEmpty, stato.quando != 2 { PannelloQuandoPartire() }
+            // quanto cambia partendo un po' prima o un po' dopo (non con un'ora di arrivo o una sosta)
+            if !stato.carte.isEmpty, stato.quando != 2, stato.sosta == nil { PannelloQuandoPartire() }
             if !stato.carte.isEmpty {
                 Section {
                     ForEach(Array(stato.carte.enumerated()), id: \.offset) { i, carta in

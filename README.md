@@ -35,6 +35,13 @@ App personale per i mezzi pubblici di Roma, con l'aspetto di un tabellone delle 
 - **taxi**: i posteggi più vicini (OpenStreetMap, confrontati con l'elenco di Roma Capitale) e il numero unico 060609;
 - **arrivo dal vivo** (spento finché non lo accendi): durante un viaggio guidato, un link con cui chi ti aspetta vede dove sei finché non arrivi. Passa dal ponte su Cloudflare, cifrato sul telefono: la chiave sta solo nel link. Serve il ponte acceso (vedi sotto); finché non c'è l'app lo dice;
 - **pulsanti rapidi**: «Portami a casa» e «Fermata più vicina» tra le impostazioni rapide di Android e nel Centro di Controllo (da iOS 18);
+- **mappa della metro**: uno schema disegnato per Palina (`strumenti/mappa/`, non ricalcato da quello di ATAC) con le metro, Metromare, Roma Nord, FL1–FL8, tutti i tram e la Termini–Centocelle; si ingrandisce, si tocca una stazione per i tempi, e quello che adesso non passa è tratteggiato, con la targa rossa; funziona senza rete. Un pulsante apre quella ufficiale sul sito di ATAC;
+- **il tuo treno**: da un treno, «Seguilo ogni giorno»; prima della partenza Palina controlla se è in ritardo, soppresso, cambia binario o non è in orario, e lo dice con una notifica (quanto prima e in quali giorni si sceglie). Sull'iPhone, dove iOS decide quando far lavorare l'app, la notifica diventa un invito a guardare se il controllo non è riuscito in tempo;
+- **prima o dopo?**: tra i risultati di un tragitto, quanto dura lo stesso viaggio partendo un po' prima o un po' dopo, con l'orario programmato;
+- **quale uscita**: scendendo dalla metro, su quale strada uscire per andare dove vai (uscite di OpenStreetMap), quando fa differenza;
+- **biglietti**: dove comprarli vicino a te (macchinette, biglietterie, tabaccai, edicole) e **«Ti conviene l'abbonamento?»**, il confronto tra biglietti, mensile e annuale con i viaggi che fai;
+- **Roma da vedere**: 33 luoghi con due righe e la fermata più comoda;
+- **«Portami a casa» a voce**: con Siri («Portami a casa con Palina») e con l'assistente di Android, e tenendo premuta l'icona;
 - **avvisi ricevuti**: le notifiche delle ultime due settimane, per rileggerle; solo sul dispositivo;
 - **primo avvio** in tre passi (casa e lavoro, notifiche, posizione), **«Cosa c'è di nuovo»** dopo ogni aggiornamento, con «Provala», e **Impostazioni** divise per argomento, con la ricerca;
 - **acqua e bagni**: nasoni, fontanelle, case dell'acqua e bagni pubblici più vicini a te o a una fermata, con distanza, accessibilità e se si paga; stanno dentro l'app, funziona senza rete (© OpenStreetMap contributors, ODbL);
@@ -298,7 +305,7 @@ strumenti/      crea_orario.py: dalle istruzioni SQL al database incluso nell'AP
 Dati open data di Roma Servizi per la Mobilità (licenza CC BY 3.0 IT), inclusi nell'APK
 con attribuzione. Tragitti calcolati da
 [Transitous](https://transitous.org/sources/) (uso non commerciale, con attribuzione).
-Mappe, nasoni e bagni © OpenStreetMap contributors (ODbL); confini delle ZTL di Roma Servizi per
+Mappe, nasoni, bagni, taxi, punti vendita e uscite della metro © OpenStreetMap contributors (ODbL); confini delle ZTL di Roma Servizi per
 la Mobilità (CC BY 3.0 IT). I confini, i nasoni e i bagni si rifanno prima di una versione nuova col
 workflow «Dati fissi» (`strumenti/dati_fissi.py`), che li mette sul ramo `dati-fissi`. App personale, non affiliata ad ATAC, a Roma Servizi per la
 Mobilità né a Transitous.

@@ -20,6 +20,16 @@ object TestiNovita {
 fun novita(): List<Novita> {
     val iphone = Collegamento.sistema == Sistema.IOS
     return listOf(
+        Novita(40, "🚇", TestiMappaRete.TITOLO, tx("Metro, treni e tram in un solo disegno: tocca una stazione per i tempi. Tratteggiato dove adesso non si passa."), "rete"),
+        Novita(40, "🚆", TestiMioTreno.TITOLO, tx("Il treno che prendi ogni giorno: Palina ti avvisa prima di uscire se è in ritardo, soppresso o cambia binario."), "impostazioni:notifiche:treno"),
+        Novita(40, "🏛", TestiDaVedere.TITOLO, TestiDaVedere.SPIEGAZIONE, "vedere"),
+        Novita(40, "🎟", TestiConto.TITOLO, tx("Biglietti, mensile o annuale: quanto spendi con i viaggi che fai."), "conviene"),
+        Novita(40, "🏪", TestiPunti.DOVE_BIGLIETTI, tx("Macchinette, tabaccai ed edicole vicino a te, anche senza rete."), "acqua:biglietti"),
+        Novita(40, "🕐", tx("Il momento giusto, l'uscita giusta"), tx("Nei tragitti: quanto dura lo stesso viaggio partendo prima o dopo, e su quale strada uscire dalla metro."), "tragitto"),
+        Novita(
+            40, "🗣", tx("«Portami a casa» a voce"),
+            if (iphone) tx("Di' a Siri «Portami a casa con Palina». C'è anche tenendo premuta l'icona.") else tx("Di' all'assistente «Apri Portami a casa su Palina». C'è anche tenendo premuta l'icona."), "",
+        ),
         Novita(39, "🎧", tx("La guida a voce"), tx("Durante «Guidami», con le cuffie, Palina ti dice quando uscire, cosa prendere e dove scendere. Si spegne quando vuoi."), "impostazioni:viaggio:voce"),
         Novita(39, "🗺", tx("Fin dove arrivo"), tx("La mappa di dove arrivi in 15, 30 e 45 minuti con i mezzi, da te o da un punto qualsiasi."), "raggio"),
         Novita(39, "📷", tx("Inquadra la palina"), tx("Punta la fotocamera sul numero della fermata: i tempi si aprono da soli."), "inquadra"),

@@ -75,6 +75,10 @@ Risposte coerenti con `web/src/jsMain/resources/privacy.html`:
   tragitto (come per gli altri); l'ora del volo resta sul dispositivo.
 - **L'abbonamento**, il viaggio guidato in corso e «Dove ci vediamo»: solo sul
   dispositivo, non raccolti.
+- **«Il tuo treno»**: il treno scelto resta sul dispositivo; il controllo prima
+  della partenza chiede i tempi di quella stazione come aprendola. Le **mappe**,
+  **Roma da vedere**, i **punti vendita** e **«Ti conviene l'abbonamento?»**
+  sono dentro l'app: niente di nuovo da dichiarare.
 - **«Il tuo mese»** e il biglietto timbrato: solo sul dispositivo, non raccolti
   (il mese è escluso dal backup di Android e si cancella spegnendolo).
 - **Backup e sincronizzazione**: i dati dell'utente (preferite, tragitti,

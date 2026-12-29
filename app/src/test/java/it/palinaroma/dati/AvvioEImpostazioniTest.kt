@@ -13,14 +13,14 @@ class AvvioEImpostazioniTest {
     @Test
     fun cosaMostrareAllAvvio() {
         // appena installata: i tre passi; aggiornata dalla 0.33, che non ricordava niente: le novita'
-        assertEquals(AllAvvio.PRIMO_AVVIO, allAvvio(0, 39, nuova = true, conDati = false))
-        assertEquals(AllAvvio.NOVITA, allAvvio(0, 39, nuova = false, conDati = false))
+        assertEquals(AllAvvio.PRIMO_AVVIO, allAvvio(0, 40, nuova = true, conDati = false))
+        assertEquals(AllAvvio.NOVITA, allAvvio(0, 40, nuova = false, conDati = false))
         // un telefono nuovo con i dati rimessi da una copia: non e' la prima volta
-        assertEquals(AllAvvio.NOVITA, allAvvio(0, 39, nuova = true, conDati = true))
-        assertEquals(AllAvvio.NIENTE, allAvvio(39, 39, nuova = false, conDati = true))
+        assertEquals(AllAvvio.NOVITA, allAvvio(0, 40, nuova = true, conDati = true))
+        assertEquals(AllAvvio.NIENTE, allAvvio(40, 40, nuova = false, conDati = true))
         // una versione senza novita' da raccontare
-        assertEquals(AllAvvio.NIENTE, allAvvio(39, 40, nuova = false, conDati = true))
-        assertTrue(novitaDopo(38).all { it.versione == 39 } && novitaDopo(38).size == 7)
+        assertEquals(AllAvvio.NIENTE, allAvvio(40, 41, nuova = false, conDati = true))
+        assertTrue(novitaDopo(39).all { it.versione == 40 } && novitaDopo(39).size == 7 && novitaDopo(38).size == 14)
         val tutte = novitaDopo(0)
         assertEquals(tutte, novitaRecenti(tutte) + novitaPrecedenti(tutte))
         assertEquals(tutte.map { it.versione }.sortedDescending(), tutte.map { it.versione })

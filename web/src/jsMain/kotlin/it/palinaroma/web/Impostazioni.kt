@@ -13,7 +13,9 @@ import it.palinaroma.dati.senzaPromemoria
 import it.palinaroma.dati.testoMinutiDelGiorno
 import it.palinaroma.dati.OpzioniTragitti
 import it.palinaroma.dati.TestiImpostazioni
+import it.palinaroma.dati.TestiConto
 import it.palinaroma.dati.TestiPioggia
+import it.palinaroma.dati.TestiPunti
 import it.palinaroma.dati.CodificaAbbonamento
 import it.palinaroma.dati.TestiAbbonamento
 import it.palinaroma.dati.TestiMezziVicini
@@ -137,6 +139,11 @@ private fun sezioneAbbonamento(): HTMLElement = el("section") {
     scade.type = "date"
     scade.setAttribute("aria-label", TestiAbbonamento.SCADE)
     val stato = dentro("p", "messaggio rientro")
+    dentro("p", "rientro") {
+        dentro("a", testo = TestiConto.TITOLO) { setAttribute("href", "#/conviene") }
+        appendChild(el("br"))
+        dentro("a", testo = TestiPunti.DOVE_BIGLIETTI) { setAttribute("href", "#/acqua/biglietti") }
+    }
     fun disegna() {
         val a = CodificaAbbonamento.leggi(Memoria.abbonamento)
         tipo.value = a?.tipo.orEmpty()
