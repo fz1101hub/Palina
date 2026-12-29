@@ -1751,9 +1751,13 @@ class ProvaSchermate {
         }
         val dati = CodificaWidget.leggi(Archivio.datiWidget())
         val densita = ctx.resources.displayMetrics.density
-        listOf(Triple("tabellone", 360, 190), Triple("vicina", 170, 170), Triple("tragitto", 170, 170), Triple("metro", 250, 130), Triple("treno", 250, 130)).forEach { (nome, larghezza, altezza) ->
+        listOf(Triple("tabellone", 360, 190), Triple("vicina", 170, 170), Triple("tragitto", 170, 170), Triple("metro", 250, 130), Triple("treno", 250, 130), Triple("treno-stretto", 190, 110)).forEach { (nome, larghezza, altezza) ->
             runCatching {
-                val remota = Widget.vista(ctx, nome, dati, System.currentTimeMillis())
+                // il piu' piccolo che si puo' fare, con la frase piu' lunga
+                if (nome == "treno-stretto") Archivio.salvaVociTreno(
+                    Archivio.vociTreno().mapIndexed { i, v -> if (i == 0) v.copy(codice = "problema", breve = "Soppresso", testo = "Treno soppresso: il prossimo parte alle 18:58 dal binario 3.", guardato = System.currentTimeMillis()) else v },
+                )
+                val remota = Widget.vista(ctx, nome.substringBefore("-"), dati, System.currentTimeMillis())
                 var immagine: Bitmap? = null
                 strumenti.runOnMainSync {
                     val vista = remota.apply(ctx, FrameLayout(ctx))

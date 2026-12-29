@@ -328,8 +328,10 @@ object Widget {
         v.setTextViewText(R.id.nome, t?.titolo.orEmpty())
         v.setTextViewText(R.id.capolinea1, t?.sotto.orEmpty())
         v.setTextViewText(R.id.stato1, t?.stato.orEmpty())
-        v.setTextViewText(R.id.nota, if (t == null) TestiTreno.NESSUNO else listOf(t.testo, t.guardato).filter { it.isNotEmpty() }.joinToString(" "))
-        for (id in listOf(R.id.nome, R.id.capolinea1, R.id.stato1)) v.setViewVisibility(id, if (t == null) View.GONE else View.VISIBLE)
+        v.setTextViewText(R.id.nota, if (t == null) TestiTreno.NESSUNO else t.testo.ifEmpty { t.guardato })
+        for (id in listOf(R.id.nome, R.id.stato1)) v.setViewVisibility(id, if (t == null) View.GONE else View.VISIBLE)
+        // quando c'e' qualcosa da dire lo spazio serve a quello: da dove parte lo si sa gia'
+        v.setViewVisibility(R.id.capolinea1, if (t == null || (t.testo.isNotEmpty() && t.guardato.isNotEmpty())) View.GONE else View.VISIBLE)
         v.setInt(R.id.nota, "setMaxLines", if (t == null) 4 else 2)
         val colore = when (t?.codice) {
             "orario" -> R.color.widget_regolare

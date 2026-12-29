@@ -136,7 +136,10 @@ struct VistaTuoTreno: View {
                     }
                     if let t = voce.treno {
                         Text(t.titolo).font(.system(size: 15, weight: .bold)).foregroundStyle(scrittura).lineLimit(2).minimumScaleFactor(0.8)
-                        Text(t.sotto).font(.system(size: 11.5)).foregroundStyle(tenue).lineLimit(famiglia == .systemSmall ? 2 : 1)
+                        // nel piccolo, quando c'e' qualcosa da dire lo spazio serve a quello
+                        if famiglia != .systemSmall || t.guardato == 0 || t.testo.isEmpty {
+                            Text(t.sotto).font(.system(size: 11.5)).foregroundStyle(tenue).lineLimit(famiglia == .systemSmall ? 2 : 1)
+                        }
                         Spacer(minLength: 0)
                         Text(stato(t)).font(.system(size: 21, weight: .bold)).foregroundStyle(colore(t, scuro)).lineLimit(1).minimumScaleFactor(0.6)
                         Text(nota(t)).font(.system(size: 11.5)).foregroundStyle(tenue).lineLimit(2).minimumScaleFactor(0.9)
