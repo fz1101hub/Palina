@@ -166,12 +166,12 @@ object ArchivioOrologio {
      * (vedi [Ricevitore]). Al massimo una richiesta ogni 20 secondi, salvo [forza].
      * Falso se nessun telefono con Palina e' raggiungibile.
      */
-    suspend fun richiedi(context: Context, forza: Boolean = false): Boolean {
+    suspend fun richiedi(context: Context, forza: Boolean = false, leggera: Boolean = false): Boolean {
         val adesso = System.currentTimeMillis()
         if (!forza && adesso - ultimaRichiesta < 20_000) return _telefono.value != StatoTelefono.NON_RAGGIUNGIBILE
         ultimaRichiesta = adesso
         // con le linee seguite: il telefono le tiene nel tabellone anche lontano dalla fermata
-        return manda(context, Ponte.RICHIESTA, RichiestaOrologio.scrivi(listOfNotNull(Seguito.stato.value?.lineaSeguita)))
+        return manda(context, Ponte.RICHIESTA, RichiestaOrologio.scrivi(listOfNotNull(Seguito.stato.value?.lineaSeguita), leggera))
     }
 
     /**
@@ -226,9 +226,9 @@ object ArchivioOrologio {
     }
 
     /** Come [richiedi], senza aspettare: per riquadro e complicazione. */
-    fun richiediInSfondo(context: Context) {
+    fun richiediInSfondo(context: Context, leggera: Boolean = false) {
         val app = context.applicationContext
-        sfondo.launch { richiedi(app) }
+        sfondo.launch { richiedi(app, leggera = leggera) }
     }
 
     /** All'apertura: il dato condiviso c'e' gia' se il telefono l'ha pubblicato mentre l'app era chiusa. */

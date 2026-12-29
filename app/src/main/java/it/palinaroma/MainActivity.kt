@@ -78,12 +78,14 @@ import it.palinaroma.ui.SettimanaSchermo
 import it.palinaroma.ui.ViaggioSchermo
 import it.palinaroma.ui.VoloSchermo
 import it.palinaroma.ui.comeLuogo
+import it.palinaroma.ui.segnaPausa
 import it.palinaroma.ui.rotta
 import it.palinaroma.ui.SceltaDiscesaSchermo
 import it.palinaroma.avviso.Avvisatore
 import it.palinaroma.sfondo.AvvisiLinee
 import it.palinaroma.sfondo.Sveglie
 import it.palinaroma.dati.PIANO_B
+import it.palinaroma.dati.SezioniImpostazioni
 import it.palinaroma.dati.leggiPianoB
 import it.palinaroma.dati.VAI
 import it.palinaroma.dati.leggiVai
@@ -154,6 +156,12 @@ class MainActivity : ComponentActivity() {
         Richieste.da(intent, this)
     }
 
+    override fun onPause() {
+        super.onPause()
+        // davanti c'e' la richiesta di un permesso? (vedi permessoNegatoPerSempre)
+        segnaPausa()
+    }
+
     override fun onResume() {
         super.onResume()
         // "Avvisami" chiesto mentre si lasciava l'app: il servizio puo' partire adesso
@@ -162,6 +170,8 @@ class MainActivity : ComponentActivity() {
         AvvisiLinee.subito(applicationContext)
         // l'ultimo mezzo per casa si ricalcola da dove sei adesso
         Sveglie.aggiorna(applicationContext)
+        // Android tiene viva l'app per giorni: l'orario vecchio si guarda anche qui, non solo all'avvio
+        Archivio.aggiornaSeVecchio()
     }
 
     override fun onStop() {
@@ -180,6 +190,8 @@ class MainActivity : ComponentActivity() {
 /** Le schermate che una richiesta apre cosi' come sono. */
 private val SCHERMATE = setOf("ztl", "acqua", "mappa", "incontro", "mese", "storico", "inquadra", "raggio", "novita", "backup", "rete", "vedere", "conviene", "settimana")
 
+private const val ROTTA_FERMATA = "fermata/{id}"
+
 /** Millisecondi della dissolvenza tra una schermata e l'altra. */
 private const val DURATA_PASSAGGIO = 220
 
@@ -197,7 +209,13 @@ private fun Navigazione() {
             nav.popBackStack()
         }
     }
-    val apriFermata: (String) -> Unit = { vai("fermata/" + Uri.encode(it)) }
+    // da una fermata a un'altra ("Fai prima a piedi") serve una schermata nuova: con launchSingleTop
+    // resterebbe quella di prima, con i tempi vecchi sotto il nome nuovo, e "indietro" la salterebbe
+    val apriFermata: (String) -> Unit = { id ->
+        val sopra = nav.currentBackStackEntry
+        val giaAperta = sopra?.destination?.route == ROTTA_FERMATA && sopra.arguments?.getString("id") == id
+        if (!giaAperta) nav.navigate("fermata/" + Uri.encode(id))
+    }
     val apriLinea: (String, Int?) -> Unit = { id, direzione ->
         vai("linea/" + Uri.encode(id) + "?dir=" + (direzione ?: -1))
     }
@@ -272,7 +290,7 @@ private fun Navigazione() {
             }
             cosa.startsWith("acqua:") -> {
                 tornaAllaHome()
-                vai("acqua?inizio=" + cosa.removePrefix("acqua:"))
+                vai("acqua?inizio=" + Uri.encode(cosa.removePrefix("acqua:")))
             }
             cosa == "volo" -> {
                 tornaAllaHome()
@@ -284,7 +302,10 @@ private fun Navigazione() {
                 tornaAllaHome()
                 val parti = cosa.split(':')
                 vai("orario")
-                parti.getOrNull(1)?.let { vai("impostazioni/$it?ancora=" + parti.getOrElse(2) { "" }) }
+                // la richiesta puo' venire da un'altra app: una sezione che non c'e' lascia l'elenco
+                parti.getOrNull(1)?.takeIf { sezione -> SezioniImpostazioni.tutte().any { it.codice == sezione } }?.let {
+                    vai("impostazioni/$it?ancora=" + Uri.encode(parti.getOrElse(2) { "" }))
+                }
             }
             // "Portami a casa": il percorso piu' facile da qui, poi "Comincia"
             cosa == "casa" -> {
@@ -429,7 +450,7 @@ private fun Navigazione() {
             )
         }
         composable(
-            "fermata/{id}",
+            ROTTA_FERMATA,
             arguments = listOf(navArgument("id") { type = NavType.StringType }),
         ) { voce ->
             val fermataId = voce.arguments?.getString("id").orEmpty()

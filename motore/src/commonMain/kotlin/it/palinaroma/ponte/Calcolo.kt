@@ -67,6 +67,8 @@ suspend fun calcolaTabelloneOrologio(
     abitudini: Map<String, List<Long>> = emptyMap(),
     /** Le linee di cui interessano le chiusure (vedi SceltaAvvisi.kt): se la metro e' ferma, in cima al tabellone. */
     conAvvisi: Set<String> = emptySet(),
+    /** Senza i feed delle vetture (alcuni MB): bastano le partenze di Transitous, che il tempo reale lo tiene gia'. */
+    leggero: Boolean = false,
 ): TabelloneOrologio {
     val adesso = adessoMs / 1000
     val abituale = fermataAbituale(abitudini, adessoMs)
@@ -103,8 +105,8 @@ suspend fun calcolaTabelloneOrologio(
     // le fonti di tutte le fermate (anche quelle delle stazioni di scambio), in parallelo
     val membriPer = scelte.associate { it.first.id to orario.stazioneUnita(it.first.id) }
     val tutte = membriPer.values.flatten().distinct()
-    val conRoma = tutte.any { Rete.di(it) == Rete.ROMA }
-    val conCotral = tutte.any { Rete.di(it) == Rete.COTRAL }
+    val conRoma = !leggero && tutte.any { Rete.di(it) == Rete.ROMA }
+    val conCotral = !leggero && tutte.any { Rete.di(it) == Rete.COTRAL }
     val (corse, mezzi, fonti) = coroutineScope {
         val c = async { if (conRoma) provando { TempoReale.corse() } else null }
         val m = async {

@@ -100,5 +100,11 @@ class PonteTest {
         assertEquals(0, RichiestaOrologio.scrivi(emptyList()).size)
         assertEquals(emptyList<LineaSeguita>(), RichiestaOrologio.leggi(ByteArray(0)))
         assertEquals(emptyList<LineaSeguita>(), RichiestaOrologio.leggi("rotto".toByteArray()))
+        // dal quadrante: senza i feed delle vetture; un telefono con la versione di prima la legge come le altre
+        assertEquals(seguite, RichiestaOrologio.leggi(RichiestaOrologio.scrivi(seguite, leggera = true)))
+        assertEquals(true, RichiestaOrologio.leggera(RichiestaOrologio.scrivi(emptyList(), leggera = true)))
+        assertEquals(false, RichiestaOrologio.leggera(RichiestaOrologio.scrivi(seguite)))
+        assertEquals(false, RichiestaOrologio.leggera(ByteArray(0)))
+        assertEquals(false, RichiestaOrologio.leggera("rotto".toByteArray()))
     }
 }

@@ -14,6 +14,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.PersistableBundle
+import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import it.palinaroma.MainActivity
@@ -188,16 +189,21 @@ object Promemorie {
     }
 
     /** Il lavoro: le notifiche dei promemoria di adesso, poi la prossima sveglia. */
-    suspend fun esegui(context: Context) {
+    suspend fun esegui(context: Context, attesaMs: Long = 25_000) {
         withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
-        // con la rete lenta il lavoro dura: se intanto e' arrivata l'ora di un altro, tocca a lui
-        var giri = 0
-        while (mostraQuelliDiAdesso(context) && ++giri < 5) Unit
+        // uno alla volta: la sveglia e il lavoro in coda non mostrano due volte lo stesso
+        unoAllaVolta.withLock {
+            // con la rete lenta il lavoro dura: se intanto e' arrivata l'ora di un altro, tocca a lui
+            var giri = 0
+            while (mostraQuelliDiAdesso(context, attesaMs) && ++giri < 5) Unit
+        }
         programma(context, recupera = false)
     }
 
+    private val unoAllaVolta = Mutex()
+
     /** Le notifiche dei promemoria scaduti; falso se non ce n'erano. */
-    private suspend fun mostraQuelliDiAdesso(context: Context): Boolean {
+    private suspend fun mostraQuelliDiAdesso(context: Context, attesaMs: Long): Boolean {
         val orario = Archivio.orario.value ?: return false
         val adesso = System.currentTimeMillis()
         // da dove si era arrivati (al massimo un'ora fa: un promemoria di ieri non serve piu')
@@ -207,7 +213,7 @@ object Promemorie {
         val daMostrare = if (!Archivio.promemoriaQui.value) emptyList()
         else promemoriaTra(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), dal, fino)
         for (p in daMostrare) {
-            val n = withTimeoutOrNull(25_000) {
+            val n = withTimeoutOrNull(attesaMs) {
                 withContext(Dispatchers.IO) {
                     notificaPromemoria(p, orario, Archivio.nomi.value, Archivio.salvati.value, Archivio.posizioneRicordata())
                 }
@@ -223,9 +229,22 @@ object Promemorie {
 class RicevitoreSfondo : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            Promemorie.SCATTA -> Promemorie.scatta(context)
+            Promemorie.SCATTA -> {
+                Promemorie.scatta(context)
+                if (dormeSuiVecchi(context)) {
+                    val inSospeso = goAsync()
+                    val app = context.applicationContext
+                    ambito.launch {
+                        try {
+                            subito { Promemorie.esegui(app, attesaMs = 6_000) }
+                        } finally {
+                            inSospeso.finish()
+                        }
+                    }
+                }
+            }
             // si calcola tutto nel telefono: di solito bastano i secondi del ricevitore
-            Sveglie.SCATTA -> sveglie(context)
+            Sveglie.SCATTA -> sveglie(context) { Sveglie.diBuongiorno(it) }
             Sveglie.SPEGNI_BUONGIORNO -> Sveglie.spegniBuongiorno(context)
             else -> {
                 Promemorie.programma(context)
@@ -235,16 +254,30 @@ class RicevitoreSfondo : BroadcastReceiver() {
         }
     }
 
-    private fun sveglie(context: Context) {
+    /** [intanto]: quello che si prova a fare subito dove un lavoro aspetterebbe troppo (vedi [dormeSuiVecchi]). */
+    private fun sveglie(context: Context, intanto: (suspend (Context) -> Unit)? = null) {
         val app = context.applicationContext
         val inSospeso = goAsync()
+        val anche = intanto?.takeIf { dormeSuiVecchi(app) }
         ambito.launch {
             try {
+                anche?.let { cosa -> subito { cosa(app) } }
                 withTimeoutOrNull(8_000) { Sveglie.aggiorna(app).join() } ?: Sveglie.finisciDopo(app)
             } finally {
                 inSospeso.finish()
             }
         }
+    }
+
+    /**
+     * Android 8-11, telefono fermo da un po' (Doze): un lavoro aspetta anche un'ora, mentre per i pochi
+     * secondi della sveglia la rete c'e'. Si prova qui; se non si fa in tempo resta il lavoro in coda.
+     */
+    private fun dormeSuiVecchi(context: Context): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.S && context.getSystemService(PowerManager::class.java)?.isDeviceIdleMode == true
+
+    private suspend fun subito(cosa: suspend () -> Unit) {
+        withTimeoutOrNull(9_000) { runCatching { cosa() } }
     }
 
     private companion object {
@@ -280,11 +313,17 @@ class LavoroSfondo : JobService() {
         return true
     }
 
-    override fun onStopJob(params: JobParameters): Boolean = false
+    // la rete e' caduta (o Android si e' ripreso il tempo): quelli che si fanno una volta sola si rimettono
+    // in coda; quelli periodici tornano da soli
+    override fun onStopJob(params: JobParameters): Boolean = params.extras.getString("cosa") in UNA_VOLTA
 
     override fun onDestroy() {
         ambito.cancel()
         super.onDestroy()
+    }
+
+    private companion object {
+        val UNA_VOLTA = setOf("promemoria", "avvisi-ora", "buongiorno", "settimana")
     }
 }
 

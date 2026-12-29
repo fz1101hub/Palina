@@ -1,6 +1,8 @@
 package it.palinaroma
 
 import android.content.Context
+import android.net.Uri
+import com.google.android.gms.wearable.MessageClient
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
@@ -34,10 +36,13 @@ import it.palinaroma.avviso.Avvisatore
 import it.palinaroma.avviso.InviaPolso
 import it.palinaroma.avviso.Suoneria
 import it.palinaroma.sfondo.Sveglie
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.Dispatchers
@@ -51,6 +56,26 @@ import kotlinx.coroutines.withTimeoutOrNull
  * anche per il riquadro e la complicazione.
  */
 class ServizioOrologio : WearableListenerService() {
+    /**
+     * I messaggi al servizio arrivano uno alla volta: un tabellone che aspetta la rete terrebbe fermo anche
+     * un «Sono sveglio» toccato al polso. Mentre il servizio e' vivo le azioni si ascoltano anche qui.
+     */
+    private val azioniSubito = MessageClient.OnMessageReceivedListener { evento ->
+        if (evento.path == Ponte.AZIONE_VIAGGIO && nuova(evento)) ambito.launch { runCatching { azione(evento) } }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        runCatching {
+            Wearable.getMessageClient(this).addListener(azioniSubito, Uri.parse("wear://*" + Ponte.AZIONE_VIAGGIO), MessageClient.FILTER_LITERAL)
+        }
+    }
+
+    override fun onDestroy() {
+        runCatching { Wearable.getMessageClient(this).removeListener(azioniSubito) }
+        super.onDestroy()
+    }
+
     override fun onMessageReceived(evento: MessageEvent) {
         // qui siamo gia' fuori dal thread principale: si puo' aspettare il calcolo. Un errore
         // (per esempio l'orario chiuso perche' appena aggiornato) non deve far chiudere l'app
@@ -65,7 +90,8 @@ class ServizioOrologio : WearableListenerService() {
         when (evento.path) {
             Ponte.RICHIESTA -> runBlocking {
                 val seguite = RichiestaOrologio.leggi(evento.data)
-                val tabellone = withTimeoutOrNull(40_000) { tabelloneOrologio(applicationContext, seguite = seguite) } ?: return@runBlocking
+                val leggera = RichiestaOrologio.leggera(evento.data)
+                val tabellone = withTimeoutOrNull(40_000) { tabelloneOrologio(applicationContext, seguite = seguite, leggero = leggera) } ?: return@runBlocking
                 pubblica(Ponte.TABELLONE, CodificaOrologio.scrivi(tabellone))
             }
             Ponte.RICHIESTA_CORSA -> runBlocking {
@@ -75,22 +101,7 @@ class ServizioOrologio : WearableListenerService() {
                 pubblica(Ponte.CORSA, CodificaCorsa.scrivi(corsa))
             }
             Ponte.RICHIESTA_CASA -> runBlocking { pubblica(Ponte.CASA, casaPerOrologio(applicationContext)) }
-            Ponte.AZIONE_VIAGGIO -> runBlocking(Dispatchers.Main) {
-                val azione = String(evento.data, Charsets.UTF_8)
-                if (CasaAlPolso.eAzione(azione)) {
-                    guidaACasa(azione)
-                    return@runBlocking
-                }
-                when (azione) {
-                    "uscito" -> Avvisatore.stoUscendo(applicationContext)
-                    "successivo" -> Avvisatore.prendiSuccessivo(applicationContext)
-                    "sveglio" -> {
-                        Suoneria.ferma(applicationContext)
-                        InviaPolso.sveglio(applicationContext)
-                    }
-                    "fine" -> Avvisatore.smetti(applicationContext)
-                }
-            }
+            Ponte.AZIONE_VIAGGIO -> if (nuova(evento)) runBlocking(Dispatchers.Main) { azione(evento) }
             Ponte.RICHIESTA_PARTENZE -> runBlocking {
                 val richiesta = RichiestaPartenze.leggi(String(evento.data, Charsets.UTF_8)) ?: return@runBlocking
                 val partenze = withTimeoutOrNull(40_000) {
@@ -99,6 +110,24 @@ class ServizioOrologio : WearableListenerService() {
                 } ?: PartenzeOrologio(richiesta.chiave, System.currentTimeMillis(), schedaConMessaggio(tx("Il telefono non ha trovato le partenze in tempo: riprova.")))
                 pubblica(Ponte.PARTENZE, CodificaPartenzeOrologio.scrivi(partenze))
             }
+        }
+    }
+
+    /** Un tocco al polso durante il viaggio. */
+    private suspend fun azione(evento: MessageEvent) {
+        val azione = String(evento.data, Charsets.UTF_8)
+        if (CasaAlPolso.eAzione(azione)) {
+            guidaACasa(azione)
+            return
+        }
+        when (azione) {
+            "uscito" -> Avvisatore.stoUscendo(applicationContext)
+            "successivo" -> Avvisatore.prendiSuccessivo(applicationContext)
+            "sveglio" -> {
+                Suoneria.ferma(applicationContext)
+                InviaPolso.sveglio(applicationContext)
+            }
+            "fine" -> Avvisatore.smetti(applicationContext)
         }
     }
 
@@ -128,6 +157,22 @@ class ServizioOrologio : WearableListenerService() {
             dataMap.putLong("chiesto", System.currentTimeMillis())
         }.asPutDataRequest().setUrgent()
         runCatching { withTimeoutOrNull(15_000) { Wearable.getDataClient(applicationContext).putDataItem(dato).await() } }
+    }
+
+    private companion object {
+        val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+        /** Le ultime azioni gia' eseguite: la stessa puo' arrivare dal servizio e da [azioniSubito]. */
+        private val fatte = ArrayDeque<String>()
+
+        @Synchronized
+        fun nuova(evento: MessageEvent): Boolean {
+            val chiave = evento.sourceNodeId + ":" + evento.requestId
+            if (chiave in fatte) return false
+            fatte.addLast(chiave)
+            while (fatte.size > 20) fatte.removeFirst()
+            return true
+        }
     }
 }
 
@@ -164,6 +209,7 @@ suspend fun tabelloneOrologio(
     context: Context,
     adessoMs: Long = System.currentTimeMillis(),
     seguite: List<LineaSeguita> = emptyList(),
+    leggero: Boolean = false,
 ): TabelloneOrologio? {
     val orario = withTimeoutOrNull(20_000) { Archivio.orario.filterNotNull().first() } ?: return null
     // in sottofondo Android non da' la posizione nuova: prima quella che si conosce, poi quella
@@ -184,6 +230,7 @@ suspend fun tabelloneOrologio(
             nomi = Archivio.nomi.value,
             abitudini = Archivio.abitudini.value,
             conAvvisi = withContext(Dispatchers.IO) { Archivio.lineeConAvvisiAdesso().linee },
+            leggero = leggero,
         )
         tabellone.copy(treni = treni.await(), casa = Archivio.ultimoMezzo.value.casa?.haCoordinate == true)
     }

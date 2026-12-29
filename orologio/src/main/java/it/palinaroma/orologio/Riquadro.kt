@@ -178,16 +178,20 @@ private fun spazio(altezza: Float): LayoutElementBuilders.Spacer =
 /**
  * La complicazione: la linea e il conto alla rovescia del prossimo passaggio
  * della prima fermata. Il conto alla rovescia lo aggiorna l'orologio da solo;
- * i dati si chiedono di nuovo al telefono ogni 5 minuti.
+ * i dati si chiedono di nuovo al telefono quando il passaggio e' andato o ogni quarto d'ora.
  */
 class Complicazione : SuspendingComplicationDataSourceService() {
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? {
         if (request.complicationType != ComplicationType.SHORT_TEXT) return null
         val tabellone = ArchivioOrologio.carica(this)
-        if (ArchivioOrologio.vecchio(tabellone)) ArchivioOrologio.richiediInSfondo(this)
-        val adesso = System.currentTimeMillis() / 1000
+        val adessoMs = System.currentTimeMillis()
+        val adesso = adessoMs / 1000
         val prossimo = tabellone?.fermate?.firstNotNullOfOrNull { f -> f.primoPassaggio(adesso)?.let { f to it } }
-            ?: return NoDataComplicationData()
+        // l'orologio passa di qui ogni cinque minuti, giorno e notte: finche' il passaggio c'e' ancora
+        // bastano dati di un quarto d'ora fa, e al telefono si chiedono senza scaricare tutte le vetture
+        val eta = if (tabellone == null) Long.MAX_VALUE else adessoMs - tabellone.creato
+        if (eta !in 0..(if (prossimo != null) 15 else 8) * 60_000L) ArchivioOrologio.richiediInSfondo(this, leggera = true)
+        if (prossimo == null) return NoDataComplicationData()
         val (fermata, passaggio) = prossimo
         return testoComplicazione(passaggio.first.linea, passaggio.second, fermata.nomeBreve, apriApp())
     }

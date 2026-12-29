@@ -73,7 +73,7 @@ private val SFONDO_WIDGET = Color(0xFF1E1C1A)
 private fun ContenutoDelWidget(c: ContenutoWidget) {
     val apri = rememberPendingIntentAction { ctx ->
         PendingIntent.getActivity(
-            ctx, 3,
+            ctx, 4, // il 3 e' della notifica del viaggio (ViaggioAlPolso), che apre un'altra pagina
             Intent(ctx, Principale::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )

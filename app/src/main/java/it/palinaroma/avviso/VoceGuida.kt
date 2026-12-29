@@ -136,6 +136,10 @@ object VoceGuida {
     fun zitta(context: Context) {
         inAttesa = null
         runCatching { voce?.stop() }
+        // finito il viaggio la sintesi vocale del telefono non resta accesa per Palina
+        runCatching { voce?.shutdown() }
+        voce = null
+        pronta = false
         lascia(context.applicationContext)
     }
 }

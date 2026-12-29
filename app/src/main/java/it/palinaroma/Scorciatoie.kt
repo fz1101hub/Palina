@@ -7,6 +7,7 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.PIANO_B
 import it.palinaroma.dati.leggiRichiestaAvvisami
 import it.palinaroma.dati.tx
 import it.palinaroma.ponte.scorciatoie
@@ -85,6 +86,8 @@ object Richieste {
         if (cosa.startsWith("avvisami:") && intent.getStringExtra(CHIAVE) != chiaveInterna(context)) {
             cosa = leggiRichiestaAvvisami(cosa)?.let { "fermata:" + it[0] } ?: return
         }
+        // "pianob:" toglie delle linee dai tragitti: lo stesso; da un'altra app si aprono i tragitti e basta
+        if (cosa.startsWith(PIANO_B) && intent.getStringExtra(CHIAVE) != chiaveInterna(context)) cosa = "tragitto"
         intent.removeExtra(CHIAVE)
         // la notifica del promemoria da cui si e' toccato "Avvisami" non serve piu'
         intent.getStringExtra(NOTIFICA)?.let { tag ->

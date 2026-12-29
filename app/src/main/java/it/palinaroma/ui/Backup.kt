@@ -49,8 +49,10 @@ import it.palinaroma.dati.GoogleAndroid
 import it.palinaroma.dati.Sincronia
 import it.palinaroma.dati.TestiBackup
 import it.palinaroma.dati.VoceCopia
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.io.File
+import kotlinx.coroutines.withContext
 
 /**
  * "Backup e sincronizzazione": stato, dispositivi, promemoria su questo telefono,
@@ -62,12 +64,18 @@ fun BackupSchermo(indietro: () -> Unit) {
     // ogni modifica, unione o copia fa ridisegnare
     val versione by Sincronia.versione.collectAsStateWithLifecycle()
     val promemoriaQui by Archivio.promemoriaQui.collectAsStateWithLifecycle()
+    val ambito = rememberCoroutineScope()
     var messaggio by remember { mutableStateOf<String?>(null) }
     var daRipristinare by remember { mutableStateOf<VoceCopia?>(null) }
     val scegliFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val testo = runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() } }.getOrNull()
-        messaggio = Sincronia.importa(testo.orEmpty()).messaggio
+        ambito.launch {
+            // il file puo' stare su un disco in rete: si legge fuori dal thread dell'interfaccia
+            val testo = withContext(Dispatchers.IO) {
+                runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() } }.getOrNull()
+            }
+            messaggio = Sincronia.importa(testo.orEmpty()).messaggio
+        }
     }
 
     Scaffold(containerColor = Sfondo, topBar = { BarraSuperiore(TestiBackup.TITOLO, indietro = indietro) }) { margini ->

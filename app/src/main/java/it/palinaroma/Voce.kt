@@ -1,7 +1,10 @@
 package it.palinaroma
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import it.palinaroma.avviso.localeDellaVoce
 
 /**
@@ -32,6 +35,15 @@ object LettoreVoce {
                 inAttesa = null
                 return@TextToSpeech
             }
+            // letto, la sintesi vocale del telefono si lascia andare
+            t?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(id: String?) = Unit
+                override fun onDone(id: String?) = libera(t)
+
+                @Deprecated("Lo chiama Android 8")
+                override fun onError(id: String?) = libera(t)
+                override fun onError(id: String?, errore: Int) = libera(t)
+            })
             val testoInAttesa = inAttesa
             if (t != null && testoInAttesa != null) {
                 inAttesa = null
@@ -45,7 +57,13 @@ object LettoreVoce {
         v.speak(testo, TextToSpeech.QUEUE_FLUSH, null, "palina")
     }
 
-    fun ferma() {
-        voce?.stop()
+    /** Se intanto e' arrivata un'altra frase [t] la sta leggendo ancora: ci pensa la fine di quella. */
+    private fun libera(t: TextToSpeech) {
+        Handler(Looper.getMainLooper()).post {
+            if (voce !== t || t.isSpeaking) return@post
+            t.shutdown()
+            voce = null
+            pronta = false
+        }
     }
 }

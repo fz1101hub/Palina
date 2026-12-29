@@ -7,6 +7,7 @@ import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.location.Location
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -45,6 +46,7 @@ import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.aggiornamentiPosizione
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.haPermessoPosizione
@@ -75,18 +77,40 @@ fun rememberPermessoPosizione(): MutableState<Boolean> {
     val ciclo = LocalLifecycleOwner.current
     val stato = remember { mutableStateOf(haPermessoPosizione(context)) }
     LaunchedEffect(ciclo) {
-        ciclo.repeatOnLifecycle(Lifecycle.State.RESUMED) { stato.value = haPermessoPosizione(context) }
+        ciclo.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            stato.value = haPermessoPosizione(context)
+            if (stato.value) Archivio.soloQui(context).takeIf { it.contains(RIFIUTATA) }?.edit()?.remove(RIFIUTATA)?.apply()
+        }
     }
     return stato
 }
 
+/** Quando si e' lasciata la schermata l'ultima volta: la richiesta del permesso e' una finestra sopra a Palina. */
+private var pausaMs = 0L
+
+fun segnaPausa() {
+    pausaMs = SystemClock.elapsedRealtime()
+}
+
+/** Meno di cosi' la finestra di Android non e' comparsa: ha risposto da sola. */
+private const val FINESTRA_VISTA_MS = 700L
+
+/** Un rifiuto vero c'e' gia' stato (Android poi propone di spiegare a cosa serve): il prossimo e' definitivo. */
+private const val RIFIUTATA = "posizione_rifiutata"
+
 /**
  * Dopo un rifiuto: true se Android non mostrera' piu' la richiesta e il permesso
- * si puo' dare solo dalle impostazioni dell'app.
+ * si puo' dare solo dalle impostazioni dell'app. Chiudere la finestra senza scegliere
+ * non e' un rifiuto: Android risponde come per quello definitivo, ma la richiesta si vedra'
+ * ancora. Li distingue il tempo: quando e' definitivo la finestra non compare nemmeno.
  */
 fun permessoNegatoPerSempre(context: Context): Boolean {
     val attivita = context as? Activity ?: return false
-    return PERMESSI_POSIZIONE.none { ActivityCompat.shouldShowRequestPermissionRationale(attivita, it) }
+    if (PERMESSI_POSIZIONE.any { ActivityCompat.shouldShowRequestPermissionRationale(attivita, it) }) {
+        Archivio.soloQui(context).edit().putBoolean(RIFIUTATA, true).apply()
+        return false
+    }
+    return Archivio.soloQui(context).getBoolean(RIFIUTATA, false) || SystemClock.elapsedRealtime() - pausaMs < FINESTRA_VISTA_MS
 }
 
 /** Apre la pagina dell'app nelle impostazioni del telefono, dove si danno i permessi. */

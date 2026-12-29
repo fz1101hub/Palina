@@ -308,13 +308,15 @@ object Sveglie {
         if (!urgente) runCatching { pianificatore.schedule(lavoro().setOverrideDeadline(0).build()) }
     }
 
+    private val unBuongiorno = Mutex()
+
     /** Prepara e mostra il buongiorno di adesso (il lavoro di [scattaBuongiorno]). */
-    suspend fun diBuongiorno(context: Context) {
+    suspend fun diBuongiorno(context: Context) = unBuongiorno.withLock {
         withTimeoutOrNull(30_000) { Archivio.pronto.first { it } }
-        val alle = buongiornoDaDire(context, System.currentTimeMillis()) ?: return
+        val alle = buongiornoDaDire(context, System.currentTimeMillis()) ?: return@withLock
         val n = preparaBuongiorno(alle)
         // spento mentre si preparava
-        if (!Archivio.buongiorno.value.attivo) return
+        if (!Archivio.buongiorno.value.attivo) return@withLock
         segnaDetta(context, ID_BUONGIORNO, alle.toString())
         if (n != null) mostra(context, ID_BUONGIORNO, n.titolo, n.testo, n.apri, 6 * 3600_000L, spegniBuongiorno = true)
     }

@@ -253,7 +253,7 @@ fun CampanellaLinea(lineaId: String, orario: Orario?) {
         Icon(
             if (c.accesa) Icons.Filled.Notifications else Icons.Outlined.Notifications,
             contentDescription = c.etichetta,
-            tint = if (c.accesa) Oro else Testo,
+            tint = if (c.accesa) Accento else Testo,
         )
     }
 }

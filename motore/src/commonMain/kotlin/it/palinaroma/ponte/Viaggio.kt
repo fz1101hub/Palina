@@ -479,6 +479,9 @@ object TestiSveglia {
     val SPIEGAZIONE: String get() = tx("Prima di ogni discesa suona e vibra finché non la fermi, anche col telefono in silenzioso. Con le cuffie si sente nelle cuffie.")
     val FERMA: String get() = tx("Sono sveglio")
     val PROVA: String get() = tx("Prova la sveglia")
+
+    /** Da Android 14 un'app puo' non avere il permesso di accendere lo schermo da bloccato. */
+    val SCHERMO: String get() = tx("Senza un permesso in più la sveglia suona, ma a telefono bloccato non accende lo schermo.")
     val PROVA_TESTO: String get() = tx("Suonerà così.")
     val VOLUME: String get() = tx("Se il volume è basso alzalo prima di addormentarti.")
     val CANALE: String get() = tx("Sveglia alla fermata")

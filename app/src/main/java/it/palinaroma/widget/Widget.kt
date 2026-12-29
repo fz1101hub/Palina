@@ -195,9 +195,9 @@ object Widget {
             .setExtras(PersistableBundle().apply { putBoolean("forza", forza) })
         val subito = forza && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
         if (subito) lavoro.setExpedited(true)
-        val esito = runCatching { pianificatore.schedule(lavoro.build()) }
+        val esito = runCatching { pianificatore.schedule(lavoro.build()) }.getOrDefault(JobScheduler.RESULT_FAILURE)
         // un lavoro "subito" puo' essere rifiutato (quote di Android): allora quando si puo'
-        if (subito && esito.isFailure && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (subito && esito != JobScheduler.RESULT_SUCCESS && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             runCatching { pianificatore.schedule(lavoro.setExpedited(false).build()) }
         }
     }

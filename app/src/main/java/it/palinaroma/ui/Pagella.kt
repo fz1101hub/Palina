@@ -64,7 +64,7 @@ private fun coloreVoto(percento: Int): Color {
     return when {
         percento < 0 -> Divisore
         percento >= 75 -> if (scuro) Color(0xFF81C784) else Color(0xFF2E7D32)
-        percento >= 50 -> Oro
+        percento >= 50 -> Accento
         else -> if (scuro) Color(0xFFEF9A9A) else Color(0xFFC62828)
     }
 }

@@ -10,6 +10,7 @@ import it.palinaroma.dati.oraARoma
 import it.palinaroma.dati.separatoreDecimale
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.txn
+import it.palinaroma.dati.vero
 import kotlin.math.roundToInt
 
 /**
@@ -122,14 +123,19 @@ data class LineaSeguita(val fermataId: String, val lineaId: String)
 
 /** La richiesta di un tabellone: vuota, o con le linee seguite. */
 object RichiestaOrologio {
-    fun scrivi(seguite: List<LineaSeguita>): ByteArray =
-        if (seguite.isEmpty()) {
+    /** [leggera]: per il quadrante, che si aggiorna da solo tutto il giorno (vedi [calcolaTabelloneOrologio]). */
+    fun scrivi(seguite: List<LineaSeguita>, leggera: Boolean = false): ByteArray =
+        if (seguite.isEmpty() && !leggera) {
             ByteArray(0)
         } else {
             ScriviJson.testo(
-                mapOf("seguite" to seguite.map { mapOf("fermata" to it.fermataId, "linea" to it.lineaId) }),
+                mapOf("seguite" to seguite.map { mapOf("fermata" to it.fermataId, "linea" to it.lineaId) }) +
+                    if (leggera) mapOf("leggera" to true) else emptyMap(),
             ).encodeToByteArray()
         }
+
+    fun leggera(dati: ByteArray?): Boolean =
+        dati != null && dati.isNotEmpty() && runCatching { oggetto(Json.leggi(dati.decodeToString())).vero("leggera") }.getOrDefault(false)
 
     fun leggi(dati: ByteArray?): List<LineaSeguita> {
         if (dati == null || dati.isEmpty()) return emptyList()

@@ -13,8 +13,10 @@
     <!-- il viaggio in corso sul telefono: il polso vibra quando c'e' da scendere -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- niente backup: i dati (fermate, viaggio, casa) sono una copia di quelli del telefono, che li rimanda -->
     <application
         android:name=".OrologioApp"
+        android:allowBackup="false"
         android:localeConfig="@xml/locales_config"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"

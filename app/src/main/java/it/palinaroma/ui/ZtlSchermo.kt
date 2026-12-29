@@ -93,6 +93,8 @@ fun ZtlSchermo(indietro: () -> Unit) {
             }
         }
     }
+    // senza un browser (profili di lavoro, telefoni aziendali) non deve chiudersi l'app
+    val apriPagina: (String) -> Unit = { u -> runCatching { pagine.openUri(u) } }
     val avviso by Archivio.avvisoBlocco.collectAsStateWithLifecycle()
     val chiediNotifiche = rememberChiediNotifiche()
     Scaffold(topBar = { BarraSuperiore(TestiZtl.TITOLO, indietro = indietro) }) { margini ->
@@ -107,8 +109,8 @@ fun ZtlSchermo(indietro: () -> Unit) {
                 return@LazyColumn
             }
             v.qui?.let { q -> item(key = "qui") { Text(q, fontWeight = FontWeight.Medium, modifier = Modifier.testTag("qui-ztl")) } }
-            if (v.bloccoVicino) item(key = "blocco") { SchedaBlocco(v, true) { pagine.openUri(it) } }
-            v.smog?.let { t -> item(key = "smog") { RiquadroZtl(t, null, true, v.smogUrl?.let { u -> { pagine.openUri(u) } }) } }
+            if (v.bloccoVicino) item(key = "blocco") { SchedaBlocco(v, true) { apriPagina(it) } }
+            v.smog?.let { t -> item(key = "smog") { RiquadroZtl(t, null, true, v.smogUrl?.let { u -> { apriPagina(u) } }) } }
             v.straordinario?.let { t -> item(key = "straordinario") { RiquadroZtl(t, null, true, null) } }
             item(key = "mappa") {
                 Box(Modifier.fillMaxWidth().height(260.dp).testTag("mappa-ztl")) {
@@ -129,8 +131,8 @@ fun ZtlSchermo(indietro: () -> Unit) {
             }
             items(v.schede, key = { it.codice }) { z -> RigaZtl(z) }
             item(key = "nota") { Text(TestiZtl.NOTA, style = MaterialTheme.typography.bodySmall, color = Secondario) }
-            item(key = "verde") { RiquadroZtl("Fascia Verde", v.fasciaVerde, false, { pagine.openUri(Ztl.PAGINA_FASCIA_VERDE) }) }
-            if (!v.bloccoVicino && v.bloccoTitolo != null) item(key = "blocco") { SchedaBlocco(v, false) { pagine.openUri(it) } }
+            item(key = "verde") { RiquadroZtl("Fascia Verde", v.fasciaVerde, false, { apriPagina(Ztl.PAGINA_FASCIA_VERDE) }) }
+            if (!v.bloccoVicino && v.bloccoTitolo != null) item(key = "blocco") { SchedaBlocco(v, false) { apriPagina(it) } }
             item(key = "avviso") {
                 Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
                     RigaInterruttore(TestiZtl.SERA_PRIMA, TestiZtl.SERA_PRIMA_NOTA, avviso, "avviso-blocco") { si ->
@@ -143,7 +145,7 @@ fun ZtlSchermo(indietro: () -> Unit) {
             item(key = "fonte") {
                 Column {
                     Text(v.fonte, style = MaterialTheme.typography.bodySmall, color = Secondario)
-                    TextButton(onClick = { pagine.openUri(Ztl.PAGINA) }) { Text(TestiZtl.PAGINA, color = Accento) }
+                    TextButton(onClick = { apriPagina(Ztl.PAGINA) }) { Text(TestiZtl.PAGINA, color = Accento) }
                 }
             }
         }

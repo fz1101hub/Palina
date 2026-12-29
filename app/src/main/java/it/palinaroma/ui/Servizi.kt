@@ -625,7 +625,7 @@ private fun PermessiCheMancano() {
 }
 
 @Composable
-private fun RigaPermesso(testo: String, consenti: () -> Unit) {
+internal fun RigaPermesso(testo: String, consenti: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()

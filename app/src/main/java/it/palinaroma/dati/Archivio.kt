@@ -412,7 +412,24 @@ object Archivio {
 
     /** Se l'orario ha piu' di una settimana lo aggiorna da solo, ma solo in Wi-Fi. */
     private fun aggiornaInWiFi() {
-        if (_orario.value != null && daAggiornare() && reteSenzaCosti()) aggiorna()
+        if (_orario.value != null && daAggiornare() && reteSenzaCosti()) {
+            ultimoTentativoMs = System.currentTimeMillis()
+            aggiorna()
+        }
+    }
+
+    @Volatile
+    private var ultimoTentativoMs = 0L
+
+    /** Tornando in Palina: se l'orario e' vecchio e c'e' il Wi-Fi si aggiorna (se non riesce si riprova dopo sei ore). */
+    fun aggiornaSeVecchio() {
+        val adesso = System.currentTimeMillis()
+        if (!_pronto.value || adesso - ultimoTentativoMs in 0 until 6 * 3600_000L) return
+        ambito.launch {
+            if (_orario.value == null || !daAggiornare() || !reteSenzaCosti()) return@launch
+            ultimoTentativoMs = adesso
+            aggiorna()
+        }
     }
 
     private fun apri() {

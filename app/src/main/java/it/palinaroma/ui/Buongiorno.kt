@@ -2,7 +2,11 @@
 
 package it.palinaroma.ui
 
+import android.app.NotificationManager
 import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,7 +36,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import it.palinaroma.avviso.Suoneria
 import it.palinaroma.avviso.SvegliaActivity
 import it.palinaroma.dati.Archivio
@@ -128,6 +136,17 @@ fun SceltaSvegliami(breve: Boolean = false) {
         Archivio.impostaSvegliami(if (si) SvegliaDiscesa.PRIMA.codice else "")
     }
     if (scelta.isEmpty()) return
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        fun schermoConsentito() = context.getSystemService(NotificationManager::class.java)?.canUseFullScreenIntent() != false
+        var consentito by remember { mutableStateOf(schermoConsentito()) }
+        val ciclo = LocalLifecycleOwner.current
+        LaunchedEffect(ciclo) { ciclo.repeatOnLifecycle(Lifecycle.State.RESUMED) { consentito = schermoConsentito() } }
+        if (!consentito) {
+            RigaPermesso(TestiSveglia.SCHERMO) {
+                runCatching { context.startActivity(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + context.packageName))) }
+            }
+        }
+    }
     Column(Modifier.padding(horizontal = 16.dp).testTag("scelte-sveglia")) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TestiSveglia.scelte().forEach { (codice, etichetta) ->
