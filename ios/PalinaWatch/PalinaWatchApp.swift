@@ -68,18 +68,13 @@ struct TabelloneWatch: View {
                     }
                 }
             }
-            if let stato = archivio.stato, stato.casa, archivio.viaggio == nil {
-                NavigationLink(value: VOCE_CASA) {
-                    Label(TestiCasaPolso.shared.TITOLO, systemImage: "house.fill").font(.headline).foregroundStyle(ColoriWatch.oro)
-                }
-                .accessibilityIdentifier("casa-polso")
-            }
             if let stato = archivio.stato, stato.trenoTraPoco { trenoTuo(stato) }
+            if let stato = archivio.stato, stato.fermate.isEmpty { portamiACasa(stato) }
             if let stato = archivio.stato, !stato.fermate.isEmpty {
                 if let nota = stato.nota {
                     Text(nota).font(.footnote).foregroundStyle(ColoriWatch.oro)
                 }
-                ForEach(stato.fermate, id: \.id) { fermata in
+                ForEach(Array(stato.fermate.enumerated()), id: \.element.id) { i, fermata in
                     Section {
                         ForEach(Array(fermata.righe.enumerated()), id: \.offset) { _, riga in
                             if let treno = riga.treno {
@@ -105,6 +100,8 @@ struct TabelloneWatch: View {
                             Text(fermata.sotto).font(.caption2).foregroundStyle(.secondary).textCase(nil)
                         }
                     }
+                    // al polso si guarda prima di tutto quanto manca: la strada per casa viene dopo la prima fermata
+                    if i == 0 { portamiACasa(stato) }
                 }
                 if !stato.trenoTraPoco { trenoTuo(stato) }
                 if let aggiornato = stato.aggiornato {
@@ -130,6 +127,17 @@ struct TabelloneWatch: View {
             }
         }
         .onChange(of: fase) { _, nuova in if nuova == .active { archivio.chiedi(forza: true) } }
+    }
+
+    /** "Portami a casa": con un viaggio gia' in corso non serve. */
+    @ViewBuilder
+    private func portamiACasa(_ stato: StatoWatch) -> some View {
+        if stato.casa, archivio.viaggio == nil {
+            NavigationLink(value: VOCE_CASA) {
+                Label(TestiCasaPolso.shared.TITOLO, systemImage: "house.fill").font(.headline).foregroundStyle(ColoriWatch.oro)
+            }
+            .accessibilityIdentifier("casa-polso")
+        }
     }
 
     /** Il prossimo treno seguito: toccandolo si vedono le sue fermate. */

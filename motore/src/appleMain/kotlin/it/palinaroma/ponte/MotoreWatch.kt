@@ -3,6 +3,7 @@ package it.palinaroma.ponte
 import it.palinaroma.dati.CodificaAbitudini
 import it.palinaroma.dati.Orario
 import it.palinaroma.dati.ScriviJson
+import it.palinaroma.dati.TRENO_IN_CIMA_MS
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.Punto
 import it.palinaroma.dati.SchedaPartenze
@@ -189,7 +190,7 @@ class MotoreWatch {
         return StatoWatch(
             treno = vistaTreno(t.treni, adessoMs),
             trenoRichiesta = treno?.let { TrenoOrologio(null, it.fermataId, it.lineaId, it.direzione, it.parte / 1000, null, null).testoJson() }.orEmpty(),
-            trenoTraPoco = treno != null && treno.parte - adessoMs < 3 * 3600_000L,
+            trenoTraPoco = treno != null && treno.parte - adessoMs < TRENO_IN_CIMA_MS,
             casa = t.casa,
             fermate = fermate,
             nota = t.nota,

@@ -23,6 +23,7 @@ import it.palinaroma.ponte.viaggioPolsoDiEsempio
 import it.palinaroma.ponte.corsaDiEsempio
 import it.palinaroma.ponte.riga
 import it.palinaroma.ponte.tabelloneDiEsempio
+import it.palinaroma.ponte.trenoDiEsempio
 import it.palinaroma.ponte.CodificaPartenzeOrologio
 import it.palinaroma.ponte.RichiestaPartenze
 import it.palinaroma.ponte.partenzeDiEsempio
@@ -168,14 +169,15 @@ class ProvaOrologio {
     @Test
     fun a3b_trenoECasa() {
         apriConTabellone()
-        assertTrue("il pulsante per casa", orologio.hasObject(By.textContains("Portami a casa")))
-        assertTrue("il treno", scorriFino(By.descContains("Il tuo treno"), 2))
+        // il treno parte tra piu' di un'ora: sta dopo le fermate. Se manca poco sale in cima
+        val adesso = System.currentTimeMillis() / 1000
+        ArchivioOrologio.salva(contesto, CodificaOrologio.scrivi(tabelloneDiEsempio(adesso).copy(treni = listOf(trenoDiEsempio(adesso + 1500, adesso)))))
+        assertTrue("il treno in cima", orologio.wait(Until.hasObject(By.descContains("Il tuo treno")), 10_000) == true)
         Thread.sleep(500)
-        schermata("05b-treno-e-casa")
-        assertTrue("torna su", run {
-            repeat(3) { orologio.swipe(orologio.displayWidth / 2, orologio.displayHeight / 3, orologio.displayWidth / 2, orologio.displayHeight * 4 / 5, 20) }
-            orologio.wait(Until.hasObject(By.textContains("Portami a casa")), 5_000) == true
-        })
+        schermata("05b-treno-in-cima")
+        assertTrue("il pulsante per casa", scorriFino(By.textContains("Portami a casa"), 6))
+        Thread.sleep(500)
+        schermata("05e-pulsante-casa")
         orologio.findObject(By.textContains("Portami a casa"))!!.click()
         assertTrue("la schermata per casa", orologio.wait(Until.hasObject(By.textContains("Cerco la strada")), 10_000) == true || orologio.hasObject(By.textContains("non risponde")))
         ArchivioOrologio.salvaCasa(CodificaCasa.scrivi(casaDiEsempio(System.currentTimeMillis())))

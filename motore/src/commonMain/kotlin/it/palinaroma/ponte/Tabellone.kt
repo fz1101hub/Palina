@@ -430,15 +430,16 @@ fun TabelloneOrologio.riga(fermataId: String, chiaveLinea: String, capolinea: St
 fun testoDistanza(metri: Int): String =
     if (metri < 1000) "$metri m" else decimali(metri / 1000.0, 1, separatoreDecimale()) + " km"
 
+/** Un treno seguito, sei minuti in ritardo, che parte a [parte] (secondi). */
+fun trenoDiEsempio(parte: Long, adesso: Long): VoceTreno = VoceTreno(
+    "t", tx("{0} delle {1}", "Metromare", oraARoma(parte * 1000)), tx("da {0} verso {1}", "Basilica San Paolo", "Cristoforo Colombo"), "F:RL_SANPAOLO", "F:ROMALIDO", 0, parte * 1000,
+    6, "ritardo", tx("+{0} min", 6), tx("{0} min di ritardo: parte alle {1}.", 6, oraARoma((parte + 360) * 1000)), adesso * 1000,
+)
+
 /** Un tabellone di esempio, per le prove e le anteprime. [adesso] in secondi. */
 fun tabelloneDiEsempio(adesso: Long): TabelloneOrologio = TabelloneOrologio(
     creato = adesso * 1000,
-    treni = listOf(
-        VoceTreno(
-            "t", tx("{0} delle {1}", "Metromare", oraARoma((adesso + 1500) * 1000)), tx("da {0} verso {1}", "Basilica San Paolo", "Cristoforo Colombo"), "F:RL_SANPAOLO", "F:ROMALIDO", 0, (adesso + 1500) * 1000,
-            6, "ritardo", tx("+{0} min", 6), tx("{0} min di ritardo: parte alle {1}.", 6, oraARoma((adesso + 1860) * 1000)), adesso * 1000,
-        ),
-    ),
+    treni = listOf(trenoDiEsempio(adesso + 6300, adesso)),
     casa = true,
     fermate = listOf(
         FermataOrologio(

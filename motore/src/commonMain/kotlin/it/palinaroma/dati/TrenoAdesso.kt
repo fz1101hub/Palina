@@ -35,6 +35,9 @@ data class VoceTreno(
     val finoA: Long get() = parte + (if (codice == "problema") 10 else ritardo.coerceAtLeast(0) + 2) * 60_000L
 }
 
+/** Al polso: se manca meno di cosi' il treno sta in cima, se no dopo le fermate. */
+const val TRENO_IN_CIMA_MS = 3600_000L
+
 /** La voce da mostrare adesso, gia' pronta. */
 data class VistaTreno(
     val titolo: String,

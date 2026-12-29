@@ -74,6 +74,7 @@ import it.palinaroma.ponte.FermataTreno
 import it.palinaroma.ponte.RigaOrologio
 import it.palinaroma.ponte.TabelloneOrologio
 import it.palinaroma.ponte.TrenoOrologio
+import it.palinaroma.dati.TRENO_IN_CIMA_MS
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.txn
 import it.palinaroma.dati.vistaTreno
@@ -288,8 +289,6 @@ fun SchermataPalina(
                 )
             }
         } else {
-            // con un viaggio gia' in corso non serve
-            if (t.casa && viaggio == null) item { PulsanteCasa(apriCasa) }
             val treno = voceAdesso(t.treni, adesso * 1000)
             val vista = vistaTreno(t.treni, adesso * 1000)
             val traPoco = treno != null && treno.parte - adesso * 1000 < TRENO_IN_CIMA_MS
@@ -300,7 +299,14 @@ fun SchermataPalina(
             }
             if (traPoco) scheda()
             t.nota?.let { nota -> item { Nota(nota) } }
-            items(t.fermate, key = { it.id }) { f -> SchedaFermata(f, adesso) { r -> apriRiga(f, r) } }
+            // al polso si guarda prima di tutto quanto manca: la strada per casa viene dopo la prima fermata
+            val fermate: ScalingLazyListScope.(List<FermataOrologio>) -> Unit = { sue ->
+                items(sue, key = { it.id }) { f -> SchedaFermata(f, adesso) { r -> apriRiga(f, r) } }
+            }
+            fermate(t.fermate.take(1))
+            // con un viaggio gia' in corso non serve
+            if (t.casa && viaggio == null) item { PulsanteCasa(apriCasa) }
+            fermate(t.fermate.drop(1))
             if (!traPoco) scheda()
             item { TestoAggiornato(t, telefono, adesso) }
         }

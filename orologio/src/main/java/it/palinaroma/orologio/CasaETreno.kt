@@ -47,9 +47,6 @@ import kotlinx.coroutines.delay
 private val Verde = Color(0xFF81C784)
 private val Rosso = Color(0xFFEF9A9A)
 
-/** Se manca meno di cosi' il treno sta in cima, se no dopo le fermate. */
-internal const val TRENO_IN_CIMA_MS = 3 * 3600_000L
-
 /** Il prossimo treno seguito: toccandolo si vedono le sue fermate. */
 @Composable
 internal fun SchedaTreno(t: VistaTreno, apri: () -> Unit) {
