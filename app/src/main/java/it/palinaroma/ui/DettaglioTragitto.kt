@@ -482,10 +482,11 @@ private fun RigaVettura(t: Tratto, vettura: MezzoRT, adesso: Long) {
             .background(AccentoFondo, RoundedCornerShape(8.dp))
             .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         FonteTempo(true)
         Text(
-            "  " + testoVetturaTragitto(t, vettura, adesso),
+            testoVetturaTragitto(t, vettura, adesso),
             style = MaterialTheme.typography.bodySmall,
             color = Accento,
         )
