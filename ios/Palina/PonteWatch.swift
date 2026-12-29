@@ -1,4 +1,6 @@
 import Foundation
+import UIKit
+import UserNotifications
 import WatchConnectivity
 import Motore
 
@@ -21,6 +23,8 @@ final class PonteWatch: NSObject, WCSessionDelegate {
 
     /** Un pulsante del viaggio toccato sull'orologio. */
     var azioneViaggio: (@MainActor (String) -> Void)?
+    /** Fa partire il viaggio guidato (Seguito, quando il motore e' pronto); nil: Palina e' in sottofondo senza finestra. */
+    var guida: (@MainActor (String) async -> StatoSegui?)?
     private let spedizione = SpedizionePolso()
     /** L'ultimo stato mandato: "Sono sveglio" lo rimanda senza la sveglia. */
     private var ultimoViaggio: StatoSegui?
@@ -89,7 +93,10 @@ final class PonteWatch: NSObject, WCSessionDelegate {
         if preferiti == nil { preferitiSfondo = scelte }
         // senza finestra la posizione e' l'ultima ricordata per i widget
         let qui: (Double, Double)? = posizione?.recente.map { ($0.lat, $0.lon) } ?? PosizioneRicordata.leggi()
-        return try? await MotorePerWatch(orario: orario).tabellone(
+        // il tuo treno insieme al resto: se la fonte e' lenta si manda quello che si sapeva
+        async let treni = MieiTreni.condivisi.guarda(orario: orario, attesaMs: 6_000)
+        let motore = MotorePerWatch(orario: orario)
+        let json = try? await motore.tabellone(
             preferiti: scelte.fermate,
             fissate: scelte.fissate,
             conPosizione: qui != nil,
@@ -101,6 +108,51 @@ final class PonteWatch: NSObject, WCSessionDelegate {
             // la metro ferma, in cima al tabellone
             conAvvisi: AvvisiLinee.attive(orario: orario, preferiti: scelte, salvati: DatiWidgetIphone.condiviso.salvatiPerOrologio())
         )
+        let voci = await treni
+        return json.map { motore.conTrenoECasa(json: $0, treni: voci, casa: Servizi.condivisi.ultimoMezzo.casa?.haCoordinate == true) }
+    }
+
+    // MARK: "Portami a casa" dal polso
+
+    /** I viaggi per casa da dov'e' l'iPhone (JSON). */
+    func casa() async -> String? {
+        let orario = await orarioPerOrologio()
+        // la posizione di adesso se Palina e' aperta, se no l'ultima ricordata nell'ultima ora
+        let viva = posizione?.recente
+        let ricordata = PosizioneRicordata.conOra(entro: 3600)
+        let qui = viva.map { Punto(lat: $0.lat, lon: $0.lon) } ?? ricordata.map { Punto(lat: $0.lat, lon: $0.lon) }
+        let quando: Int64 = viva != nil ? 0 : (ricordata?.ms ?? 0)
+        return try? await CasaAlPolso.shared.cerca(orario: orario, casa: Servizi.condivisi.ultimoMezzo.casa, qui: qui, quiMs: quando, adessoMs: Int64(Date().timeIntervalSince1970 * 1000))
+    }
+
+    /**
+     * Il viaggio scelto al polso. Con Palina chiusa i passi arrivano lo stesso (le notifiche si programmano
+     * tutte subito); per i ritardi serve aprirla, e una notifica sull'iPhone lo dice.
+     */
+    private func guidaACasa(_ azione: String) async -> Bool {
+        let adesso = Int64(Date().timeIntervalSince1970 * 1000)
+        guard let json = CasaAlPolso.shared.viaggio(azione: azione, adessoMs: adesso) else { return false }
+        var stato = await guida?(json)
+        if stato == nil, let orario = await orarioPerOrologio() {
+            // senza finestra: il viaggio si salva, e Palina lo riprende appena si apre
+            let motore = MotoreSegui(orario: orario)
+            motore.impostaSveglia(codice: Sveglia.condivisa.scelta)
+            stato = motore.avviaViaggio(json: json)
+            if let s = stato {
+                UserDefaults.standard.set(s.json, forKey: "seguito")
+                Seguito.programmaSenzaFinestra(s.futuri)
+            }
+        }
+        guard let stato else { return false }
+        viaggio(stato, avvisi: [])
+        if UIApplication.shared.applicationState != .active {
+            let c = UNMutableNotificationContent()
+            c.title = TestiCasaPolso.shared.TITOLO
+            c.body = TestiCasaPolso.shared.APRI_TELEFONO
+            c.userInfo = ["apri": "viaggio"]
+            try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "casa-polso", content: c, trigger: nil))
+        }
+        return true
     }
 
     func partenze(richiesta: String) async -> String? {
@@ -121,15 +173,25 @@ final class PonteWatch: NSObject, WCSessionDelegate {
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         guard let azione = message["azioneViaggio"] as? String else { return }
-        Task { @MainActor in self.azioneViaggio?(azione) }
+        Task { @MainActor in
+            if CasaAlPolso.shared.eAzione(azione: azione) { _ = await self.guidaACasa(azione) } else { self.azioneViaggio?(azione) }
+        }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
         let richiesta = message["richiesta"] as? String
         let treno = message["treno"] as? String
         let partenze = message["partenze"] as? String
+        let casa = message["casa"] as? String
         Task { @MainActor in
-            if let treno {
+            if let casa {
+                // "cerca", o "casa:0": il viaggio scelto (se non c'e' piu', quelli di adesso)
+                if CasaAlPolso.shared.eAzione(azione: casa), await self.guidaACasa(casa) {
+                    replyHandler(["partito": true])
+                } else {
+                    replyHandler(["casa": await self.casa() ?? ""])
+                }
+            } else if let treno {
                 replyHandler(["corsa": await self.corsa(treno: treno) ?? ""])
             } else if let partenze {
                 replyHandler(["partenze": await self.partenze(richiesta: partenze) ?? ""])

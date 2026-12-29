@@ -20,6 +20,12 @@ object TestiNovita {
 fun novita(): List<Novita> {
     val iphone = Collegamento.sistema == Sistema.IOS
     return listOf(
+        Novita(41, "🏠", tx("La Home come vuoi tu"), tx("Scegli quali pulsanti stanno in cima e in che ordine. Gli altri li trovi in «Altro»."), "impostazioni:aspetto:pulsanti-home"),
+        Novita(41, "🚶", TestiSuggerimenti.A_PIEDI, tx("Alla fermata Palina ti dice se a due passi c'è una linea che arriva prima, o se il prossimo mezzo è più vuoto."), "impostazioni:viaggio:suggerimenti"),
+        Novita(41, "⏱", tx("I cambi stretti"), tx("Nei tragitti, un segno sui cambi che un ritardo può farti perdere, e quando passa la corsa dopo."), "tragitto"),
+        Novita(41, "🗓", TestiSettimana.TITOLO, tx("Scioperi, chiusure e lavori sulle tue linee nei prossimi sette giorni. Se vuoi arriva da sola, la domenica sera."), "settimana"),
+        Novita(41, "🚆", tx("Il tuo treno a colpo d'occhio"), tx("Un widget, e l'orologio, dicono se è in orario senza aprire l'app."), "impostazioni:notifiche:treno"),
+        Novita(41, "⌚️", tx("«Portami a casa» dal polso"), tx("Dall'orologio: la strada per casa da dove sei, e una vibrazione a ogni passo."), ""),
         Novita(40, "🚇", TestiMappaRete.TITOLO, tx("Metro, treni e tram in un solo disegno: tocca una stazione per i tempi. Tratteggiato quello che oggi è fermo."), "rete"),
         Novita(40, "🚆", TestiMioTreno.TITOLO, tx("Il treno che prendi ogni giorno: Palina ti avvisa prima di uscire se è in ritardo, soppresso o cambia binario."), "impostazioni:notifiche:treno"),
         Novita(40, "🏛", TestiDaVedere.TITOLO, TestiDaVedere.SPIEGAZIONE, "vedere"),

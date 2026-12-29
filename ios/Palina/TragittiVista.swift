@@ -680,6 +680,9 @@ struct CartaTragittoVista: View {
             }
             SequenzaPezzi(pezzi: carta.pezzi)
             if let sosta = carta.sosta { Text(sosta).font(.footnote.bold()).foregroundStyle(Tavolozza.accento) }
+            if let cambio = carta.cambio {
+                Label(cambio, systemImage: "exclamationmark.triangle.fill").font(carta.cambioARischio ? .footnote.bold() : .footnote).foregroundStyle(Tavolozza.accento)
+            }
             if let condivisione = carta.condivisione {
                 Text("🛴 " + condivisione).font(.footnote).foregroundStyle(Tavolozza.accento)
             }
@@ -945,6 +948,12 @@ struct DettaglioTragittoVista: View {
                             // "Passa per...": la sosta tra i due pezzi del viaggio
                             if let sosta = blocco.sostaPrima {
                                 Label(sosta, systemImage: "mappin.circle.fill").font(.subheadline.bold()).foregroundStyle(Tavolozza.accento)
+                            }
+                            // il cambio stretto o a rischio, prima del mezzo che si puo' perdere
+                            if let cambio = blocco.cambio {
+                                Label(cambio, systemImage: "exclamationmark.triangle.fill")
+                                    .font(blocco.cambioARischio ? .footnote.bold() : .footnote).foregroundStyle(Tavolozza.accento)
+                                    .accessibilityIdentifier("cambio-dettaglio")
                             }
                             if blocco.aPiedi {
                                 BloccoAPiedi(blocco: blocco)

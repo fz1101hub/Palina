@@ -1,5 +1,6 @@
 import SwiftUI
 import UserNotifications
+import WidgetKit
 import Motore
 
 /**
@@ -52,6 +53,41 @@ final class MieiTreni: ObservableObject {
         elenco = nuovo
         guard !Prova.treno else { return }
         memoria.set(CodificaMioTreno.shared.scrivi(elenco: nuovo), forKey: "miei_treni")
+        // il widget cambia subito; come va il treno lo si guarda poi
+        salvaVoci(TrenoAdessoKt.prossimeVociTreno(elenco: nuovo, prima: voci, adessoMs: adesso))
+    }
+
+    // MARK: - Il widget e l'orologio
+
+    /** Le prossime partenze, con quello che si e' visto (TrenoAdesso.kt nel motore); il widget le legge dal gruppo. */
+    private(set) var voci: [VoceTreno] = CodificaVociTreno.shared.leggi(json: GruppoWidget.memoria.string(forKey: GruppoWidget.chiaveTreno))
+
+    private func salvaVoci(_ nuove: [VoceTreno]) {
+        guard nuove != voci || GruppoWidget.memoria.string(forKey: GruppoWidget.chiaveTreno) == nil else { return }
+        voci = nuove
+        GruppoWidget.memoria.set(CodificaVociTreno.shared.scrivi(voci: nuove), forKey: GruppoWidget.chiaveTreno)
+        WidgetCenter.shared.reloadTimelines(ofKind: "palina-treno")
+    }
+
+    /** Guarda come vanno i treni che partono tra poco (se non lo si e' appena fatto). */
+    @discardableResult
+    func guarda(orario: Orario?, attesaMs: Int64 = 12_000) async -> [VoceTreno] {
+        let chi = elenco
+        guard let orario, !chi.isEmpty else {
+            salvaVoci(TrenoAdessoKt.prossimeVociTreno(elenco: chi, prima: voci, adessoMs: adesso))
+            return voci
+        }
+        if let nuove = try? await TrenoAdessoKt.aggiornaVociTreno(orario: orario, elenco: chi, prima: voci, adessoMs: adesso, ogniMs: 4 * 60_000, attesaMs: attesaMs) {
+            // cambiati mentre si guardava: si tengono solo quelli di adesso
+            salvaVoci(chi == elenco ? nuove : TrenoAdessoKt.prossimeVociTreno(elenco: elenco, prima: nuove, adessoMs: adesso))
+        }
+        return voci
+    }
+
+    /** Una notizia appena letta (la carta in Home, il controllo delle notifiche): il widget dice la stessa cosa. */
+    func vista(_ n: NotiziaTreno) {
+        guard n.stato != .nonSo else { return }
+        salvaVoci(TrenoAdessoKt.conNotizia(elenco: elenco, prima: voci, n: n, adessoMs: adesso))
     }
 
     /** All'apertura, all'uscita e in sottofondo. [daCapo]: sono cambiate le scelte o la lingua. */
@@ -71,6 +107,7 @@ final class MieiTreni: ObservableObject {
             await metti(n.id, n.titolo, n.testo, n.apri, tra: Double(n.alleMs - ora) / 1000)
         }
         if let orario { await controlla(orario, previste) }
+        await guarda(orario: orario)
         memoria.set(controllate, forKey: "treni_controllati")
         memoria.set(dette, forKey: "treni_detti")
     }
@@ -82,6 +119,7 @@ final class MieiTreni: ObservableObject {
         for n in previste where n.alleMs - adesso < Self.vicino {
             guard let t = elenco.first(where: { n.id.hasPrefix(Self.prefisso + $0.id + "@") }), let parte = Int64(n.id.split(separator: "@").last ?? "") else { continue }
             guard let notizia = try? await MioTrenoKt.controllaTreno(orario: orario, t: t, parte: parte), notizia.stato != .nonSo, !Task.isCancelled else { continue }
+            vista(notizia)
             let tra = Double(n.alleMs - adesso) / 1000
             if MioTrenoKt.daDireTreno(n: notizia, detta: dette[t.id]) {
                 await metti(n.id, notizia.titolo, notizia.testo, n.apri, tra: tra)
@@ -117,6 +155,8 @@ final class MieiTreni: ObservableObject {
 
     /** iOS ha svegliato Palina: solo se un treno parte fra poco. */
     func inSottofondo() async {
+        // il widget mostra anche quello di domani: le voci si preparano comunque
+        if !elenco.isEmpty { salvaVoci(TrenoAdessoKt.prossimeVociTreno(elenco: elenco, prima: voci, adessoMs: adesso)) }
         guard let prima = MioTrenoKt.prossimoControlloTreni(elenco: elenco, adessoMs: adesso - 60_000)?.int64Value, prima - adesso < Self.vicino || !MioTrenoKt.treniDaControllare(elenco: elenco, adessoMs: adesso, tolleranzaMs: 0).isEmpty else { return }
         let orario = await Task.detached(priority: .utility) { Archivio.orarioPerSfondo() }.value
         await programma(orario: orario)
@@ -307,7 +347,10 @@ private struct CartaMioTreno: View {
             guard let orario = archivio.orario else { return }
             while !Task.isCancelled {
                 await Davanti.aspetta()
-                if let n = try? await MioTrenoKt.controllaTreno(orario: orario, t: treno, parte: parte) { notizia = n }
+                if let n = try? await MioTrenoKt.controllaTreno(orario: orario, t: treno, parte: parte) {
+                    notizia = n
+                    MieiTreni.condivisi.vista(n)
+                }
                 try? await Task.sleep(nanoseconds: 60_000_000_000)
             }
         }

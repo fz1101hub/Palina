@@ -43,7 +43,7 @@ object TestiCasaPolso {
     val TITOLO: String get() = tx("Portami a casa")
     val CERCO: String get() = tx("Cerco la strada…")
     val GUIDAMI: String get() = tx("Guidami")
-    val SCEGLI: String get() = tx("Scegli dov'è casa da Palina sul telefono: Impostazioni, «Ultimo mezzo per casa».")
+    val SCEGLI: String get() = tx("Scegli dov'è casa da Palina sul telefono: Impostazioni, Notifiche, «L'ultimo mezzo per casa».")
     val SENZA_POSIZIONE: String get() = tx("Il telefono non sa dove sei: apri Palina sul telefono e riprova.")
     val GIA_A_CASA: String get() = tx("Sei già a casa, o quasi.")
     val NIENTE: String get() = tx("Non trovo una strada per casa adesso.")

@@ -37,6 +37,8 @@ struct PalinaApp: App {
             evitate: memoria.string(forKey: "tragitti_linee_evitate")
         )
         OpzioniTragitti.shared.conPioggia = memoria.object(forKey: "tragitti_pioggia") as? Bool ?? true
+        // i suggerimenti alla fermata: anche per l'orologio
+        Task { @MainActor in _ = ScelteHome.condivise }
         // prove: piove (o no) sempre
         if let piove = Prova.piove { Meteo.shared.prova(piove: KotlinBoolean(bool: piove)) }
         // prove: Transitous non risponde
@@ -92,6 +94,7 @@ struct PalinaApp: App {
                     await Servizi.condivisi.leggiCalendario()
                     await Mattina.condivisa.programma(orario: orario)
                     await MieiTreni.condivisi.programma(orario: orario)
+                    await Settimana.condivisa.programma(orario: orario)
                 }
                 .onChange(of: preferiti.fermate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
                 .onChange(of: preferiti.fissate) { DatiWidgetIphone.condiviso.chiedi(forza: true) }
@@ -110,6 +113,7 @@ struct PalinaApp: App {
                                 await Servizi.condivisi.aggiorna()
                                 await Mattina.condivisa.programma(orario: archivio.orario)
                                 await MieiTreni.condivisi.programma(orario: archivio.orario)
+                                await Settimana.condivisa.programma(orario: archivio.orario)
                             }
                         }
                     }
@@ -160,6 +164,7 @@ struct PalinaApp: App {
                         await Servizi.condivisi.aggiornaStatoMetro()
                         await Mattina.condivisa.programma(orario: archivio.orario, forza: true)
                         await MieiTreni.condivisi.programma(orario: archivio.orario, daCapo: true)
+                        await Settimana.condivisa.programma(orario: archivio.orario, forza: true)
                     }
                 }
                 // "Svegliami alla fermata": sopra a tutto finche' non si tocca "Sono sveglio"
@@ -179,6 +184,8 @@ struct PalinaApp: App {
             await MieiTreni.condivisi.inSottofondo()
             guard !Task.isCancelled else { return }
             await Mattina.condivisa.inSottofondo()
+            guard !Task.isCancelled else { return }
+            await Settimana.condivisa.inSottofondo()
             guard !Task.isCancelled else { return }
             await Sincronia.condivisa.sincronizzaGoogle()
         }
@@ -301,6 +308,9 @@ enum Destinazione: Hashable {
     case rete
     case vedere
     case conviene
+    /** "La tua settimana", e quali pulsanti stanno in Home. */
+    case settimana
+    case pulsantiHome
 }
 
 /** Una linea da aprire: la direzione e, se si arriva da una fermata, la corsa da evidenziare. */
@@ -366,6 +376,8 @@ struct Principale: View {
                     case .rete: MappaReteVista()
                     case .vedere: DaVedereVista()
                     case .conviene: ConvieneVista()
+                    case .settimana: SettimanaVista()
+                    case .pulsantiHome: PulsantiHomeVista()
                     }
                 }
         }
@@ -419,7 +431,7 @@ struct Principale: View {
     }
 
     private static let schermate: [String: Destinazione] = [
-        "ztl": .ztl, "acqua": .acqua(nil), "acqua:taxi": .taxi, "acqua:biglietti": .biglietti, "rete": .rete, "vedere": .vedere, "conviene": .conviene, "mappa": .mappa, "incontro": .incontro, "mese": .mese,
+        "ztl": .ztl, "acqua": .acqua(nil), "acqua:taxi": .taxi, "acqua:biglietti": .biglietti, "rete": .rete, "vedere": .vedere, "conviene": .conviene, "settimana": .settimana, "mappa": .mappa, "incontro": .incontro, "mese": .mese,
         "storico": .storico, "inquadra": .inquadra, "raggio": .raggio, "novita": .novita(0), "backup": .backup,
     ]
 
@@ -554,6 +566,8 @@ enum Prova {
         case "rete": return [.rete]
         case "vedere": return [.vedere]
         case "conviene": return [.conviene]
+        case "settimana": return [.settimana]
+        case "pulsanti": return [.pulsantiHome]
         case "viaggio": return [.viaggio]
         case "backup": return [.impostazioni, .backup]
         case "palina": return [.cercaPalina]
@@ -629,6 +643,9 @@ enum Prova {
 
     /** `-provaTreno YES`: un treno seguito ogni giorno, che parte tra mezz'ora. */
     static var treno: Bool { UserDefaults.standard.bool(forKey: "provaTreno") }
+
+    /** `-provaSuggerimenti YES`: alla fermata, "Fai prima a piedi" e "aspetta il prossimo" finti. */
+    static var suggerimenti: Bool { UserDefaults.standard.bool(forKey: "provaSuggerimenti") }
 
     /** `-provaStorico YES`: due avvisi ricevuti di esempio. */
     static var storico: Bool { UserDefaults.standard.bool(forKey: "provaStorico") }

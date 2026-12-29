@@ -118,7 +118,7 @@ struct ViaggioVista: View {
                         Attribuzione()
                     }
                 }
-                if arrivo.acceso { Section { PannelloArrivoVivo(stato: s) } }
+                if arrivo.acceso, arrivo.attivo != nil || arrivo.disponibile { Section { PannelloArrivoVivo(stato: s) } }
                 Section { SceltaSvegliamiVista(breve: true) }
                 Section { SceltaVoceGuida(breve: true) }.id("voce-guida")
             } else {

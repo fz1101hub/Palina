@@ -97,6 +97,25 @@ final class ArchivioWatch: NSObject, ObservableObject, WCSessionDelegate {
         return motore.partenze(json: json)
     }
 
+    /** L'esito di una domanda "Portami a casa": i viaggi, partito, o nessuna risposta. */
+    enum EsitoCasa { case viaggi(CasaPolso), partito, niente }
+
+    /** [cosa]: "cerca", o "casa:0" per farsi guidare con quel viaggio. */
+    func casa(_ cosa: String) async -> EsitoCasa {
+        if UserDefaults.standard.bool(forKey: "provaEsempio") { return .viaggi(CasaPolsoKt.casaDiEsempio(adessoMs: Int64(Date().timeIntervalSince1970 * 1000))) }
+        let sessione = WCSession.default
+        guard sessione.activationState == .activated, sessione.isReachable else { return .niente }
+        let risposta: (String?, Bool) = await withCheckedContinuation { continua in
+            sessione.sendMessage(["casa": cosa], replyHandler: { r in
+                continua.resume(returning: (r["casa"] as? String, r["partito"] as? Bool ?? false))
+            }, errorHandler: { _ in
+                continua.resume(returning: (nil, false))
+            })
+        }
+        if risposta.1 { return .partito }
+        return CodificaCasa.shared.leggi(json: risposta.0).map { .viaggi($0) } ?? .niente
+    }
+
     /** La stessa richiesta per un'altra direzione o per domani. */
     func altraRichiesta(_ richiesta: String, direzione: Int?, domani: Bool) -> String {
         motore.altraRichiestaPartenze(richiesta: richiesta, direzione: direzione.map { KotlinInt(int: Int32($0)) }, domani: domani) ?? richiesta

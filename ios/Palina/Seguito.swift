@@ -88,6 +88,11 @@ final class Seguito: NSObject, ObservableObject {
             Task { await chiudi() }
         }
         pronto = true
+        // "Portami a casa" dal polso
+        PonteWatch.condiviso.guida = { [weak self] json in
+            guard let self, await self.guida(json) else { return nil }
+            return self.stato
+        }
         if let azione = azioneInAttesa {
             azioneInAttesa = nil
             if case .scendi = azione { return }
@@ -384,6 +389,22 @@ final class Seguito: NSObject, ObservableObject {
             programmati[a.id] = "\(a.alleMs)|\(a.testo)"
         }
         if programmati != viaggioProgrammato { viaggioProgrammato = programmati }
+    }
+
+    /** I passi di un viaggio cominciato dall'orologio con Palina chiusa: le stesse notifiche, con gli stessi nomi. */
+    static func programmaSenzaFinestra(_ futuri: [AvvisoFuturo]) {
+        let ora = Int64(Date().timeIntervalSince1970 * 1000)
+        var programmati: [String: String] = [:]
+        for a in futuri {
+            let tra = Double(a.alleMs - ora) / 1000
+            guard tra > 1 else { continue }
+            UNUserNotificationCenter.current().add(UNNotificationRequest(
+                identifier: prefissoViaggio + a.id, content: contenutoViaggio(titolo: a.titolo, testo: a.testo),
+                trigger: UNTimeIntervalNotificationTrigger(timeInterval: tra, repeats: false)
+            ))
+            programmati[a.id] = "\(a.alleMs)|\(a.testo)"
+        }
+        UserDefaults.standard.set(programmati, forKey: "segui_viaggio")
     }
 
     private static func contenutoViaggio(titolo: String, testo: String) -> UNMutableNotificationContent {

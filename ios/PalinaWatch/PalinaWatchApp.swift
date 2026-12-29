@@ -20,6 +20,8 @@ struct PalinaWatchApp: App {
                         // "partenze:" + la richiesta delle partenze dal capolinea, altrimenti un treno
                         if voce == VOCE_VIAGGIO {
                             ViaggioWatch()
+                        } else if voce == VOCE_CASA {
+                            CasaWatch()
                         } else if voce.hasPrefix(PREFISSO_PARTENZE) {
                             PartenzeWatch(iniziale: String(voce.dropFirst(PREFISSO_PARTENZE.count)))
                         } else {
@@ -30,7 +32,7 @@ struct PalinaWatchApp: App {
             .environmentObject(archivio)
             // il viaggio comincia (o e' in corso) sull'iPhone: qui si apre da solo
             .onChange(of: archivio.viaggio == nil) { _, finito in
-                if finito { percorso.removeAll { $0 == VOCE_VIAGGIO } } else if percorso.isEmpty { percorso = [VOCE_VIAGGIO] }
+                if finito { percorso.removeAll { $0 == VOCE_VIAGGIO } } else if percorso.isEmpty || percorso.last == VOCE_CASA { percorso = [VOCE_VIAGGIO] }
             }
             .onAppear {
                 if archivio.viaggio != nil { percorso = [VOCE_VIAGGIO] }
@@ -39,6 +41,8 @@ struct PalinaWatchApp: App {
                    let treno = archivio.stato?.fermate.flatMap({ $0.righe }).compactMap({ $0.treno }).first {
                     percorso = [treno]
                 }
+                // -provaCasa YES apre "Portami a casa"
+                if UserDefaults.standard.bool(forKey: "provaCasa") { percorso = [VOCE_CASA] }
                 // -provaPartenze YES apre le partenze della prima linea che le ha
                 if UserDefaults.standard.bool(forKey: "provaPartenze"),
                    let richiesta = archivio.stato?.fermate.flatMap({ $0.righe }).compactMap({ $0.partenze }).first {
@@ -64,6 +68,13 @@ struct TabelloneWatch: View {
                     }
                 }
             }
+            if let stato = archivio.stato, stato.casa, archivio.viaggio == nil {
+                NavigationLink(value: VOCE_CASA) {
+                    Label(TestiCasaPolso.shared.TITOLO, systemImage: "house.fill").font(.headline).foregroundStyle(ColoriWatch.oro)
+                }
+                .accessibilityIdentifier("casa-polso")
+            }
+            if let stato = archivio.stato, stato.trenoTraPoco { trenoTuo(stato) }
             if let stato = archivio.stato, !stato.fermate.isEmpty {
                 if let nota = stato.nota {
                     Text(nota).font(.footnote).foregroundStyle(ColoriWatch.oro)
@@ -95,6 +106,7 @@ struct TabelloneWatch: View {
                         }
                     }
                 }
+                if !stato.trenoTraPoco { trenoTuo(stato) }
                 if let aggiornato = stato.aggiornato {
                     Text(stato.vecchio ? tx("iPhone non raggiungibile · {0}", aggiornato) : aggiornato)
                         .font(.caption2)
@@ -118,6 +130,112 @@ struct TabelloneWatch: View {
             }
         }
         .onChange(of: fase) { _, nuova in if nuova == .active { archivio.chiedi(forza: true) } }
+    }
+
+    /** Il prossimo treno seguito: toccandolo si vedono le sue fermate. */
+    @ViewBuilder
+    private func trenoTuo(_ stato: StatoWatch) -> some View {
+        if let t = stato.treno {
+            NavigationLink(value: stato.trenoRichiesta) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text((TestiTreno.shared.TITOLO + " · " + t.giorno).uppercased()).font(.system(size: 11, weight: .bold)).foregroundStyle(Color.oroPalina).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(t.titolo).font(.footnote.bold()).lineLimit(2)
+                    Text(t.stato).font(.headline).foregroundStyle(ColoriWatch.treno(t.codice))
+                    if !t.testo.isEmpty { Text(t.testo).font(.caption2).foregroundStyle(.secondary).lineLimit(3) }
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel(TestiTreno.shared.TITOLO + ". " + t.perVoce)
+            .accessibilityIdentifier("treno-polso")
+        }
+    }
+}
+
+/** La voce di navigazione di "Portami a casa". */
+let VOCE_CASA = "casa"
+
+/** I primi viaggi per casa, da dov'e' l'iPhone; toccandone uno l'iPhone guida e l'orologio segue i passi. */
+struct CasaWatch: View {
+    @EnvironmentObject private var archivio: ArchivioWatch
+    @State private var casa: CasaPolso?
+    @State private var senzaRisposta = false
+    @State private var scelto: Int?
+    @State private var partito = false
+    @State private var tentativo = 0
+
+    var body: some View {
+        let testi = TestiCasaPolso.shared
+        List {
+            if partito {
+                Text(testi.PARTITO).foregroundStyle(ColoriWatch.oro)
+            } else if let casa {
+                if let m = casa.messaggio { Text(m).font(.footnote).foregroundStyle(.secondary) }
+                ForEach(Array(casa.viaggi.enumerated()), id: \.offset) { i, v in
+                    Button { guida(i) } label: { viaggio(v, inCorso: scelto == i) }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityLabel(v.esci + ", " + v.arrivo + ". " + v.perVoce)
+                        .accessibilityHint(testi.GUIDAMI)
+                        .accessibilityIdentifier("viaggio-casa")
+                }
+                .disabled(scelto != nil)
+                if casa.viaggi.isEmpty { riprova }
+            } else if senzaRisposta {
+                Text(testi.NON_RISPONDE).foregroundStyle(.secondary)
+                riprova
+            } else {
+                HStack { ProgressView(); Text(testi.CERCO).font(.footnote) }
+            }
+        }
+        .navigationTitle(testi.TITOLO)
+        .task(id: tentativo) {
+            senzaRisposta = false
+            casa = nil
+            prendi(await archivio.casa("cerca"))
+        }
+    }
+
+    private var riprova: some View { Button(tx("Riprova")) { tentativo += 1 }.tint(ColoriWatch.oro) }
+
+    private func prendi(_ esito: ArchivioWatch.EsitoCasa) {
+        guard !Task.isCancelled else { return }
+        switch esito {
+        case .viaggi(let c): casa = c
+        case .partito: partito = true
+        case .niente: senzaRisposta = casa == nil
+        }
+    }
+
+    /** Partito, il viaggio arriva dall'iPhone e si apre da solo. */
+    private func guida(_ i: Int) {
+        scelto = i
+        Task {
+            prendi(await archivio.casa("casa:\(i)"))
+            scelto = nil
+        }
+    }
+
+    private func viaggio(_ v: ViaggioCasa, inCorso: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(v.esci).font(.headline).foregroundStyle(ColoriWatch.oro)
+            Text(v.arrivo).font(.footnote)
+            HStack(spacing: 4) {
+                ForEach(Array(v.pezzi.prefix(4).enumerated()), id: \.offset) { _, p in
+                    if p.aPiedi {
+                        Label(p.nome, systemImage: "figure.walk").labelStyle(.titleAndIcon).font(.caption2).foregroundStyle(.secondary)
+                    } else {
+                        Text(p.nome).font(.caption2.bold()).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7)
+                            .padding(.horizontal, 5).padding(.vertical, 1).background(ColoriWatch.da(argb: p.colore), in: RoundedRectangle(cornerRadius: 4))
+                    }
+                }
+            }
+            if !v.primo.isEmpty { Text(v.primo).font(.caption2).foregroundStyle(.secondary).lineLimit(2) }
+            HStack(spacing: 6) {
+                Text(TestiCasaPolso.shared.GUIDAMI).font(.caption.bold()).foregroundStyle(ColoriWatch.oro)
+                if inCorso { ProgressView().frame(width: 16, height: 16) }
+            }
+        }
     }
 }
 
@@ -285,6 +403,16 @@ struct PartenzeWatch: View {
 
 enum ColoriWatch {
     static let oro = Color(red: 0xF2 / 255, green: 0xA9 / 255, blue: 0)
+
+    /** Come va il treno (VistaTreno.codice). */
+    static func treno(_ codice: String) -> Color {
+        switch codice {
+        case "orario": return .green
+        case "ritardo": return oro
+        case "problema": return .red
+        default: return .secondary
+        }
+    }
 
     static func da(argb: Int64) -> Color {
         let v = UInt32(truncatingIfNeeded: argb)

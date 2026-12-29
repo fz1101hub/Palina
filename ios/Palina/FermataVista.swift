@@ -37,6 +37,20 @@ struct FermataVista: View {
                 if let avviso = tabellone?.avviso {
                     Text(avviso).font(.footnote).foregroundStyle(Tavolozza.accento)
                 }
+                // "Fai prima a piedi": si tocca per i tempi dell'altra fermata
+                if let c = tabellone?.consiglio {
+                    Section {
+                        NavigationLink(value: Destinazione.fermata(c.fermataId)) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Label(TestiSuggerimenti.shared.A_PIEDI, systemImage: "figure.walk").font(.subheadline.bold()).foregroundStyle(Tavolozza.accento)
+                                Text(c.testo).font(.subheadline)
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
+                        .listRowBackground(Tavolozza.oro.opacity(0.14))
+                    }
+                    .accessibilityIdentifier("fai-prima")
+                }
                 tempi
                 // gli avvisi di Roma Mobilita' sotto i tempi d'attesa, che restano in cima
                 SezioneAvvisi(avvisi: avvisi)
@@ -277,6 +291,10 @@ struct RigaTabellone: View {
                     .lineLimit(3)
                 if !riga.poi.isEmpty {
                     Text(riga.poi).font(.caption).foregroundStyle(.secondary)
+                }
+                // "Questo è pieno: il prossimo passa 4 min dopo"
+                if !riga.consiglio.isEmpty {
+                    Text(riga.consiglio).font(.caption.bold()).foregroundStyle(Tavolozza.accento)
                 }
                 // dalla sera: e' l'ultimo (o il penultimo) di oggi
                 if !riga.ultima.isEmpty {

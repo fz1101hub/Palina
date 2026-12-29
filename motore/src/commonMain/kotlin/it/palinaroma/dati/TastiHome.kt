@@ -115,8 +115,8 @@ object TestiPulsantiHome {
     val TITOLO: String get() = tx("Pulsanti della Home")
     val ALTRO: String get() = tx("Altro")
     val SCEGLI: String get() = tx("Scegli i pulsanti")
-    val SPIEGAZIONE: String get() = tx("Quelli accesi stanno in cima alla Home, nell'ordine che vuoi. Gli altri li trovi in «Altro».")
+    val SPIEGAZIONE: String get() = tx("Quelli che scegli stanno in cima alla Home, nell'ordine che vuoi. Gli altri li trovi in «Altro».")
     val DI_PARTENZA: String get() = tx("Rimetti come all'inizio")
-    fun prima(nome: String): String = tx("Sposta prima {0}", nome)
-    fun dopo(nome: String): String = tx("Sposta dopo {0}", nome)
+    fun prima(nome: String): String = tx("Sposta {0} prima", nome)
+    fun dopo(nome: String): String = tx("Sposta {0} dopo", nome)
 }

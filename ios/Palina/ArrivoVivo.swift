@@ -36,6 +36,8 @@ final class ArrivoVivo: ObservableObject {
     /** L'interruttore delle Impostazioni: spento finche' non lo si accende. */
     @Published private(set) var acceso: Bool
     @Published private(set) var attivo: ArrivoCondiviso?
+    /** Il server che serve per il link e' acceso: se no la funzione non si mostra. */
+    @Published private(set) var disponibile = ArrivoDalVivo.shared.acceso
     @Published private(set) var preparo = false
     @Published private(set) var errore: String?
     /** Il messaggio da mandare: apre la scelta di a chi. */
@@ -50,7 +52,12 @@ final class ArrivoVivo: ObservableObject {
     private init() {
         acceso = UserDefaults.standard.bool(forKey: "arrivo_dal_vivo")
         attivo = ArrivoDalVivo.shared.leggi(testo: UserDefaults.standard.string(forKey: "arrivo_condiviso"))
-        if Prova.guida { acceso = true }
+        if Prova.guida {
+            acceso = true
+            ArrivoDalVivo.shared.perProva(si: true)
+            disponibile = true
+        }
+        if acceso { Task { if let si = try? await ArrivoDalVivo.shared.disponibile() { disponibile = si.boolValue } } }
         Veglia.condivisa.precisa(attivo != nil)
     }
 

@@ -126,6 +126,23 @@ struct LineaMetroWidget: Codable, Hashable {
     }
 }
 
+/** Una partenza di un treno seguito, come la scrive il motore (VoceTreno in TrenoAdesso.kt). */
+struct VoceTrenoWidget: Codable, Hashable {
+    var titolo: String
+    var sotto: String
+    var fermataId: String
+    /** La partenza da orario e quando si e' guardato, in millisecondi (0: non ancora). */
+    var parte: Int64
+    var ritardo: Int
+    var codice: String
+    var breve: String
+    var testo: String
+    var guardato: Int64
+
+    /** Fino a quando mostrarla (come VoceTreno.finoA nel motore). */
+    var finoA: Int64 { parte + Int64(codice == "problema" ? 10 : max(ritardo, 0) + 2) * 60_000 }
+}
+
 enum GruppoWidget {
     /**
      * Il gruppo condiviso tra l'app e i widget. AltStore cambia il nome del
@@ -140,6 +157,14 @@ enum GruppoWidget {
     static let chiave = "widget_telefono"
     /** Lo stato della metro (CodificaStatoFerro del motore). */
     static let chiaveMetro = "stato_ferro"
+
+    /** Le prossime partenze dei treni seguiti (CodificaVociTreno del motore). */
+    static let chiaveTreno = "voci_treno"
+
+    static func treni() -> [VoceTrenoWidget] {
+        guard let testo = memoria.string(forKey: chiaveTreno), let dati = testo.data(using: .utf8) else { return [] }
+        return (try? JSONDecoder().decode([VoceTrenoWidget].self, from: dati)) ?? []
+    }
 
     static func statoMetro() -> StatoMetroWidget? {
         guard let testo = memoria.string(forKey: chiaveMetro), let dati = testo.data(using: .utf8) else { return nil }

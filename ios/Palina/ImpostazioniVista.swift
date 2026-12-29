@@ -101,12 +101,13 @@ struct SezioneImpostazioniVista: View {
     @ObservedObject private var sincronia = Sincronia.condivisa
     @ObservedObject private var servizi = Servizi.condivisi
     @ObservedObject private var mattina = Mattina.condivisa
+    @State private var arrivoDisponibile = ArrivoDalVivo.shared.acceso
     /** Quella cercata, in evidenza per un momento. */
     @State private var evidenza = ""
 
     /** C'e' qualcosa di acceso che arriva con una notifica. */
     private var conNotifiche: Bool {
-        scelteAvvisi.scelta.attiva || mattina.scelta.attivo || !promemorie.elenco.isEmpty || servizi.ultimoMezzo.attivo || servizi.conCalendario || servizi.abbonamento != nil || servizi.volo != nil
+        scelteAvvisi.scelta.attiva || mattina.scelta.attivo || !promemorie.elenco.isEmpty || servizi.ultimoMezzo.attivo || Settimana.condivisa.scelta.attivo || servizi.conCalendario || servizi.abbonamento != nil || servizi.volo != nil
     }
     private let testi = TestiImpostazioni.shared
 
@@ -238,6 +239,7 @@ struct SezioneImpostazioniVista: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("sezione")
         .task(id: fase) { await leggiPermesso() }
+        .task { if let si = try? await ArrivoDalVivo.shared.disponibile() { arrivoDisponibile = si.boolValue } }
         .task(id: archivio.versione) {
             // prove: scarica l'orario pubblicato nella release, come "Aggiorna ora" (una volta, a orario aperto)
             if Prova.aggiorna, archivio.orario != nil, !provato {
@@ -299,6 +301,7 @@ struct SezioneImpostazioniVista: View {
         .onAppear { leggiLineeConAvvisi() }
         .onChange(of: scelteAvvisi.scelta) { leggiLineeConAvvisi() }
         Section { SceltaBuongiornoVista() }.posto("buongiorno", evidenza)
+        Section { SceltaSettimanaVista() }.posto("settimana", evidenza)
         Section { SceltaUltimoMezzoVista() }.posto("ultimo-mezzo", evidenza)
         Section { SceltaCalendarioVista() }.posto("calendario", evidenza)
         Section(tx("Promemoria ricorrenti")) {
@@ -350,7 +353,9 @@ struct SezioneImpostazioniVista: View {
     private var viaggio: some View {
         Section { SceltaVoceGuida() }.posto("voce", evidenza)
         Section { SceltaSvegliamiVista() }.posto("svegliami", evidenza)
-        Section { SceltaArrivoVivo() }.posto("arrivo", evidenza)
+        // finche' il server che serve per il link non c'e', la funzione non si mostra
+        if arrivoDisponibile { Section { SceltaArrivoVivo() }.posto("arrivo", evidenza) }
+        Section { InterruttoreSuggerimenti() }.posto("suggerimenti", evidenza)
         Section { InterruttoreVeglia() }.posto("veglia", evidenza)
         Section { InterruttorePioggia() }.posto("pioggia", evidenza)
         Section { InterruttoreMappa() }.posto("mappa", evidenza)
@@ -399,6 +404,10 @@ struct SezioneImpostazioniVista: View {
             Text(testi.grandezzaTesto(sistema: "iOS"))
         }
         .posto("aspetto", evidenza)
+        Section {
+            RigaApriVista(titolo: TestiPulsantiHome.shared.TITOLO, sotto: TestiPulsantiHome.shared.SPIEGAZIONE, codice: "apri-pulsanti-home", dove: .pulsantiHome)
+        }
+        .posto("pulsanti-home", evidenza)
         Section { InterruttoreSemplice() }.posto("semplice", evidenza)
         Section {
             VStack(alignment: .leading, spacing: 4) {

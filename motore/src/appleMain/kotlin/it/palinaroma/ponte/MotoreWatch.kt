@@ -10,6 +10,9 @@ import it.palinaroma.dati.StatoCorsa
 import it.palinaroma.dati.statoCorsa
 import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.testoAggiornato
+import it.palinaroma.dati.VistaTreno
+import it.palinaroma.dati.VoceTreno
+import it.palinaroma.dati.vistaTreno
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -44,6 +47,10 @@ class MotorePerWatch(private val orario: Orario) {
             ),
         )
     }
+
+    /** Il tabellone [json] con il treno di ogni giorno e il pulsante per casa. */
+    fun conTrenoECasa(json: String, treni: List<VoceTreno>, casa: Boolean): String =
+        CodificaOrologio.leggi(json)?.let { CodificaOrologio.scrivi(it.copy(treni = treni, casa = casa)) } ?: json
 
     /** Le partenze dal capolinea chieste dall'orologio ([richiesta] in JSON). */
     suspend fun partenze(richiesta: String): String = withContext(Dispatchers.Main) {
@@ -96,6 +103,12 @@ data class StatoWatch(
     val aggiornato: String?,
     /** I tempi hanno piu' di un minuto: l'iPhone non ha risposto. */
     val vecchio: Boolean,
+    /** Il prossimo treno seguito, come chiederne le fermate (JSON) e se parte tra poco (sta in cima). */
+    val treno: VistaTreno? = null,
+    val trenoRichiesta: String = "",
+    val trenoTraPoco: Boolean = false,
+    /** Sull'iPhone si e' scelta la casa: c'e' "Portami a casa". */
+    val casa: Boolean = false,
 )
 
 /** Sull'Apple Watch: l'ultimo tabellone ricevuto dall'iPhone e le righe da disegnare. */
@@ -172,7 +185,12 @@ class MotoreWatch {
                 },
             )
         }
+        val treno = t.treni.filter { it.finoA > adessoMs }.minByOrNull { it.parte }
         return StatoWatch(
+            treno = vistaTreno(t.treni, adessoMs),
+            trenoRichiesta = treno?.let { TrenoOrologio(null, it.fermataId, it.lineaId, it.direzione, it.parte / 1000, null, null).testoJson() }.orEmpty(),
+            trenoTraPoco = treno != null && treno.parte - adessoMs < 3 * 3600_000L,
+            casa = t.casa,
             fermate = fermate,
             nota = t.nota,
             aggiornato = tx("aggiornato {0}", testoAggiornato(t.creato, adessoMs)),

@@ -58,52 +58,86 @@ private struct Pillolone<Contenuto: View>: View {
  */
 struct PulsantiHome: View {
     @ObservedObject private var servizi = Servizi.condivisi
+    @ObservedObject private var scelte = ScelteHome.condivise
     @EnvironmentObject private var navigazione: Navigazione
+
+    private let tasti = TastiHome.shared
+
+    /** Quelli che adesso non servono: il biglietto con l'abbonamento, "Il tuo mese" e la mappa se spenti. */
+    private var assenti: Set<String> {
+        var via = Set<String>()
+        if servizi.biglietto?.valido(adessoMs: adessoMs()) == true || servizi.abbonamento?.valido(ms: adessoMs()) == true { via.insert(tasti.TIMBRA) }
+        if !servizi.contaMese { via.insert(tasti.MESE) }
+        if !servizi.mappaDalVivo { via.insert(tasti.MAPPA) }
+        return via
+    }
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                Button { navigazione.percorso.append(.stato) } label: { Pillolone { stato } }
-                    .buttonStyle(.plain)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityAddTraits(.isButton)
-                    .accessibilityLabel([TestiStatoMetro.shared.TITOLO, servizi.statoMetro?.riassunto].compactMap { $0 }.joined(separator: ". "))
-                    .accessibilityIdentifier("stato-metro")
-                pulsante(TestiMappaRete.shared.TITOLO, "rete") { navigazione.percorso.append(.rete) }
-                pulsante(TestiInquadra.shared.TITOLO, "inquadra") { navigazione.percorso.append(.inquadra) }
-                if servizi.mappaDalVivo { pulsante(TestiMezziVicini.shared.BREVE, "mappa") { navigazione.percorso.append(.mappa) } }
-                if servizi.biglietto?.valido(adessoMs: adessoMs()) != true, servizi.abbonamento?.valido(ms: adessoMs()) != true {
-                    Menu {
-                        ForEach(BigliettoKt.tipiBiglietto(), id: \.codice) { t in
-                            Button { servizi.timbra(t.codice) } label: {
-                                Text(t.nome)
-                                Text(t.spiegazione)
-                            }
-                        }
-                    } label: {
-                        Pillolone { Text(TestiBiglietto.shared.TIMBRATO) }
+                ForEach(tasti.inHome(s: scelte.pulsanti, assenti: assenti), id: \.self) { codice in
+                    if codice == tasti.STATO {
+                        Button { apri(codice) } label: { Pillolone { stato } }
+                            .buttonStyle(.plain)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityAddTraits(.isButton)
+                            .accessibilityLabel([TestiStatoMetro.shared.TITOLO, servizi.statoMetro?.riassunto].compactMap { $0 }.joined(separator: ". "))
+                            .accessibilityIdentifier("stato-metro")
+                    } else if codice == tasti.TIMBRA {
+                        Menu { tipiBiglietto } label: { Pillolone { Text(TestiBiglietto.shared.TIMBRATO) } }
+                            .accessibilityIdentifier("timbra")
+                    } else {
+                        Button { apri(codice) } label: { Pillolone { Text(tasti.breve(codice: codice)) } }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier(codice)
                     }
-                    .accessibilityIdentifier("timbra")
                 }
-                pulsante(TestiRaggio.shared.TITOLO, "raggio") { navigazione.percorso.append(.raggio) }
-                pulsante(TestiIncontro.shared.TITOLO, "incontro") { navigazione.percorso.append(.incontro) }
-                pulsante(TestiPunti.shared.TITOLO, "acqua") { navigazione.percorso.append(.acqua(nil)) }
-                pulsante(TestiDaVedere.shared.TITOLO, "vedere") { navigazione.percorso.append(.vedere) }
-                pulsante("ZTL", "ztl") { navigazione.percorso.append(.ztl) }
-                pulsante(TestiVolo.shared.TITOLO, "volo") {
-                    SceltaVolo.condivisa.apri()
-                    navigazione.percorso.append(.volo)
-                }
-                if servizi.contaMese { pulsante(TestiDiario.shared.TITOLO, "mese") { navigazione.percorso.append(.mese) } }
+                altro
             }
         }
     }
 
-    private func pulsante(_ testo: String, _ codice: String, _ azione: @escaping () -> Void) -> some View {
-        Button(action: azione) { Pillolone { Text(testo) } }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier(codice)
+    /** Quelli che non stanno in Home, e dove si scelgono. */
+    private var altro: some View {
+        Menu {
+            ForEach(tasti.inAltro(s: scelte.pulsanti, assenti: assenti), id: \.self) { codice in
+                if codice == tasti.TIMBRA {
+                    Menu(tasti.titolo(codice: codice)) { tipiBiglietto }
+                } else {
+                    Button { apri(codice) } label: {
+                        Text(tasti.titolo(codice: codice))
+                        // anche da qui si vede se la metro non va
+                        if codice == tasti.STATO, let r = servizi.statoMetro?.riassunto { Text(r) }
+                    }
+                }
+            }
+            Divider()
+            Button { navigazione.percorso.append(.pulsantiHome) } label: { Label(TestiPulsantiHome.shared.SCEGLI, systemImage: "slider.horizontal.3") }
+        } label: {
+            Pillolone { HStack(spacing: 4) { Text(TestiPulsantiHome.shared.ALTRO); Image(systemName: "chevron.down").font(.caption2.bold()) } }
+        }
+        .accessibilityIdentifier("altro")
     }
+
+    @ViewBuilder
+    private var tipiBiglietto: some View {
+        ForEach(BigliettoKt.tipiBiglietto(), id: \.codice) { t in
+            Button { servizi.timbra(t.codice) } label: {
+                Text(t.nome)
+                Text(t.spiegazione)
+            }
+        }
+    }
+
+    private func apri(_ codice: String) {
+        if codice == tasti.VOLO { SceltaVolo.condivisa.apri() }
+        if let dove = Self.destinazioni[codice] { navigazione.percorso.append(dove) }
+    }
+
+    private static let destinazioni: [String: Destinazione] = [
+        "stato": .stato, "rete": .rete, "mappa": .mappa, "inquadra": .inquadra, "raggio": .raggio, "incontro": .incontro, "acqua": .acqua(nil),
+        "vedere": .vedere, "ztl": .ztl, "volo": .volo, "settimana": .settimana, "mese": .mese,
+    ]
 
     private var stato: some View {
         HStack(spacing: 5) {
