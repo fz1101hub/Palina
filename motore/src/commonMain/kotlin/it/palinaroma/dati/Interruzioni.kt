@@ -124,7 +124,7 @@ fun diceChiusa(a: AvvisoServizio, nome: String): Boolean {
 }
 
 /** I modi di scrivere una stazione: "Ottaviano - S. Pietro" -> "ottaviano s pietro", "ottaviano"; "S. Giovanni" -> "san giovanni". */
-private fun nomiStazione(nome: String): Set<String> {
+internal fun nomiStazione(nome: String): Set<String> {
     val senzaSigla = nome.substringBefore('(').replace(Regex("\\s(MA|MB1?|MC)\\s*$"), "")
     return listOf(senzaSigla, senzaSigla.split(Regex("\\s+-\\s+|/"))[0])
         .map { normalizza(it).replace(Regex("^s "), "san ") }.filter { it.length >= 4 }.toSet()

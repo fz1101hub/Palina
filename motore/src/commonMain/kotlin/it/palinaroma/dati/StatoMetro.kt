@@ -130,7 +130,7 @@ fun servizioProgrammato(rete: ReteOraria, lineaId: String, adessoMs: Long): Serv
 }
 
 /** Le notizie che valgono in questo momento. */
-private fun valideAdesso(notizie: List<NotiziaMobilita>?, adessoMs: Long): List<NotiziaMobilita> {
+internal fun valideAdesso(notizie: List<NotiziaMobilita>?, adessoMs: Long): List<NotiziaMobilita> {
     val oggi = giornoARoma(adessoMs).toString()
     return ancoraValide(notizie.orEmpty()).filter { n -> !n.annunciata(oggi) && n.comeAvviso()?.attivo(adessoMs / 1000) == true }
 }

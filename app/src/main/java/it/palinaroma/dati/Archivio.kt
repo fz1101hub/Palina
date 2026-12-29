@@ -152,6 +152,10 @@ object Archivio {
     private val _svegliami = MutableStateFlow("")
     val svegliami: StateFlow<String> = _svegliami.asStateFlow()
 
+    /** "Il tuo treno": quelli da controllare prima che partano. Restano su questo telefono, che li controlla. */
+    private val _mieiTreni = MutableStateFlow<List<MioTreno>>(emptyList())
+    val mieiTreni: StateFlow<List<MioTreno>> = _mieiTreni.asStateFlow()
+
     /** Il buongiorno: acceso finche' non lo si spegne. */
     private val _buongiorno = MutableStateFlow(SceltaBuongiorno())
     val buongiorno: StateFlow<SceltaBuongiorno> = _buongiorno.asStateFlow()
@@ -267,6 +271,7 @@ object Archivio {
         _semplice.value = impostazioni.getBoolean("semplice", false)
         _svegliami.value = impostazioni.getString("svegliami", null).orEmpty()
         _buongiorno.value = CodificaBuongiorno.leggi(memoriaQui.getString("buongiorno", null))
+        _mieiTreni.value = CodificaMioTreno.leggi(memoriaQui.getString("miei_treni", null))
         _avvisoBlocco.value = memoriaQui.getBoolean("avviso_blocco", false)
         _orariNotifiche.value = CodificaOrariNotifiche.leggi(impostazioni.getString("orari_notifiche", null))
         _voceGuida.value = impostazioni.getString("voce_guida", null).orEmpty()
@@ -630,6 +635,16 @@ object Archivio {
         _svegliami.value = codice
         impostazioni.edit().putString("svegliami", codice).apply()
         quandoCambiaSveglia?.invoke(app)
+    }
+
+    fun salvaMioTreno(t: MioTreno) = scriviMieiTreni(conMioTreno(_mieiTreni.value, t))
+
+    fun togliMioTreno(id: String) = scriviMieiTreni(senzaMioTreno(_mieiTreni.value, id))
+
+    private fun scriviMieiTreni(nuovi: List<MioTreno>) {
+        _mieiTreni.value = nuovi
+        memoriaQui.edit().putString("miei_treni", CodificaMioTreno.scrivi(nuovi)).apply()
+        quandoCambianoSveglie?.invoke(app)
     }
 
     /** Il buongiorno arriva da questo telefono: la scelta resta qui, non passa sugli altri. */

@@ -269,6 +269,7 @@ class LavoroSfondo : JobService() {
                     }
                     "sveglie" -> Sveglie.giro(applicationContext)
                     "buongiorno" -> Sveglie.diBuongiorno(applicationContext)
+                    "treni" -> Sveglie.controllaTreni(applicationContext)
                     "sincronia" -> Sincronia.sincronizzaGoogle()
                 }
             } finally {

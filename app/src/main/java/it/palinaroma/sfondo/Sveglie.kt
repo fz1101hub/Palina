@@ -26,6 +26,10 @@ import it.palinaroma.dati.Buongiorno
 import it.palinaroma.dati.NotificaBuongiorno
 import it.palinaroma.dati.TestiBuongiorno
 import it.palinaroma.dati.Ztl
+import it.palinaroma.dati.controllaTreno
+import it.palinaroma.dati.daDireTreno
+import it.palinaroma.dati.prossimoControlloTreni
+import it.palinaroma.dati.treniDaControllare
 import it.palinaroma.dati.avvisiBlocco
 import it.palinaroma.dati.prossimiBuongiorno
 import it.palinaroma.dati.ID_BIGLIETTO
@@ -71,7 +75,9 @@ object Sveglie {
     private const val LAVORO = 4714
     private const val LAVORO_SUBITO = 4715
     private const val LAVORO_BUONGIORNO = 4716
+    private const val LAVORO_TRENI = 4717
     private const val ID_BUONGIORNO = "buongiorno"
+    private const val ID_TRENO = "treno-"
     private const val ID_BLOCCO = "blocco"
     const val SPEGNI_BUONGIORNO = "it.palinaroma.sveglie.SPEGNI_BUONGIORNO"
 
@@ -107,11 +113,11 @@ object Sveglie {
 
     /** Dice quello che e' ora di dire e mette la prossima sveglia. */
     suspend fun giro(context: Context) = unaAllaVolta.withLock {
-        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null || Archivio.abbonamento.value != null || Archivio.buongiorno.value.attivo || Archivio.avvisoBlocco.value ||
+        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null || Archivio.abbonamento.value != null || Archivio.buongiorno.value.attivo || Archivio.avvisoBlocco.value || Archivio.mieiTreni.value.any { it.attivo } ||
             Archivio.sceltaAvvisi.value.let { it.scioperi || it.domani }
         if (serve) programma(context, System.currentTimeMillis() + RISERVA_MS)
         // il biglietto e gli appuntamenti sono gia' pronti; l'ultimo mezzo aspetta l'orario
-        val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context), buongiorno(context), blocco(context), avvisiAllOra(context))
+        val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context), buongiorno(context), blocco(context), avvisiAllOra(context), treni(context))
         if (Archivio.ultimoMezzo.value.pronto) withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
         programma(context, (subito + listOfNotNull(ultimoMezzo(context))).minOrNull())
     }
@@ -319,6 +325,49 @@ object Sveglie {
     fun spegniBuongiorno(context: Context) {
         Archivio.impostaBuongiorno(Archivio.buongiorno.value.copy(attivo = false))
         nonServePiu(context, ID_BUONGIORNO)
+    }
+
+    // --- il tuo treno
+
+    /** Due controlli non si fanno piu' vicini di cosi': il giro passa anche quando si apre l'app. */
+    private const val TRENI_OGNI_MS = 4 * 60_000L
+
+    /** Quando e' ora parte un lavoro con la rete; qui solo la sveglia dopo. */
+    private fun treni(context: Context): Long? {
+        val elenco = Archivio.mieiTreni.value
+        val adesso = System.currentTimeMillis()
+        // tolti o spenti: la notifica gia' uscita non vale piu'
+        for (chiave in memoria(context).all.keys.toList()) {
+            val id = chiave.removePrefix("detta_$ID_TRENO").takeIf { it != chiave } ?: continue
+            if (elenco.none { it.id == id && it.attivo }) nonServePiu(context, ID_TRENO + id)
+        }
+        if (treniDaControllare(elenco, adesso, margine(context)).isNotEmpty() && puoDire(context) && adesso - memoria(context).getLong("treni_visti", 0L) !in 0 until TRENI_OGNI_MS) {
+            val pianificatore = context.getSystemService(JobScheduler::class.java)
+            if (pianificatore != null && pianificatore.getPendingJob(LAVORO_TRENI) == null) {
+                fun lavoro() = JobInfo.Builder(LAVORO_TRENI, ComponentName(context, LavoroSfondo::class.java))
+                    .setExtras(PersistableBundle().apply { putString("cosa", "treni") })
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                val urgente = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                    runCatching { pianificatore.schedule(lavoro().setExpedited(true).build()) }.getOrDefault(JobScheduler.RESULT_FAILURE) == JobScheduler.RESULT_SUCCESS
+                if (!urgente) runCatching { pianificatore.schedule(lavoro().build()) }
+            }
+        }
+        return prossimoControlloTreni(elenco, adesso + margine(context))?.let { svegliaPer(context, it, adesso) }
+    }
+
+    /** Va a vedere come vanno i treni che partono fra poco e dice quello che c'e' da dire. */
+    suspend fun controllaTreni(context: Context) {
+        withTimeoutOrNull(30_000) { Archivio.pronto.first { it } }
+        val orario = Archivio.orario.value ?: return
+        memoria(context).edit().putLong("treni_visti", System.currentTimeMillis()).apply()
+        for ((t, parte) in treniDaControllare(Archivio.mieiTreni.value, System.currentTimeMillis(), margine(context))) {
+            val n = withTimeoutOrNull(40_000) { controllaTreno(orario, t, parte) } ?: continue
+            val cosa = ID_TRENO + t.id
+            // cambiato o tolto mentre si guardava
+            if (t !in Archivio.mieiTreni.value || !daDireTreno(n, memoria(context).getString("detta_$cosa", null)) || !puoDire(context)) continue
+            segnaDetta(context, cosa, n.chiave)
+            mostra(context, cosa, n.titolo, n.testo, "fermata:" + t.fermataId, parte + 30 * 60_000L - System.currentTimeMillis())
+        }
     }
 
     /** Il giorno prima di una domenica ecologica, all'ora scelta; le date si rileggono al piu' una volta al giorno. */
