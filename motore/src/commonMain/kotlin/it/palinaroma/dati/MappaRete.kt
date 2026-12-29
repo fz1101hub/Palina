@@ -122,7 +122,7 @@ object MappaRete {
             nodo("Porta Maggiore", 41.8915, 12.5158, 700.0, 640.0, "u", "P.ta Maggiore"), nodo("Manzoni", 41.8903, 12.5064, 620.0, 640.0), nodo("Colosseo", 41.8899, 12.4942, 500.0, 680.0),
             nodo("Circo Massimo", 41.8834, 12.4880, 500.0, 725.0), nodo("Piramide", 41.8771, 12.4816, 500.0, 780.0), nodo("Porta Portese", 41.8838, 12.4743, 412.0, 800.0, "g", "Porta\nPortese"),
             nodo("Trastevere", 41.8733, 12.4660, 343.0, 786.0), nodo("Casaletto", 41.8774, 12.4404, 170.0, 800.0, "g"), nodo("Termini", 41.9010, 12.5015, 620.0, 560.0),
-            nodo("Venezia", 41.8962, 12.4806, 412.0, 640.0, "u"), nodo("Piazza dei Gerani", 41.8845, 12.5570, 880.0, 640.0, "g", "P. dei Gerani"), nodo("Togliatti", 41.8935, 12.5790, 1040.0, 600.0, "d"),
+            nodo("Venezia", 41.8962, 12.4806, 412.0, 640.0, "u"), nodo("Piazza dei Gerani", 41.8845, 12.5570, 880.0, 640.0, "g", "P. dei Gerani"), nodo("Togliatti", 41.8935, 12.5790, 1040.0, 594.0, "d"),
             nodo("Risorgimento", 41.9065, 12.4580, 404.0, 376.0, "s"),
         )
     }
@@ -135,12 +135,12 @@ object MappaRete {
             t("Porta Maggiore", "Manzoni", "700,640;620,640"), t("Manzoni", "Colosseo", "620,640;596,664;526,664;500,680"), t("Colosseo", "Circo Massimo", "491,680;491,725"),
             t("Circo Massimo", "Piramide", "491,725;491,780"), t("Piramide", "Porta Portese", "491,780;491,790;481,800;412,800"), t("Porta Portese", "Trastevere", "412,800;360,800;343,786"),
             t("Trastevere", "Casaletto", "343,786;329,800;170,800"), t("Trastevere", "Venezia", "343,786;412,717;412,640"), t("Termini", "Porta Maggiore", "620,589;671,640;700,640"),
-            t("Porta Maggiore", "Piazza dei Gerani", "700,640;880,640"), t("Porta Maggiore", "Togliatti", "700,640;740,600;1040,600"), t("Belle Arti", "Risorgimento", "440,354;426,354;404,376"),
+            t("Porta Maggiore", "Piazza dei Gerani", "700,640;880,640"), t("Porta Maggiore", "Togliatti", "700,640;746,594;1040,594"), t("Belle Arti", "Risorgimento", "440,354;426,354;404,376"),
         )
     }
 
     /** Le linee dei tram e dove sta la loro targa. */
-    private val TARGHE_TRAM = listOf("2" to PuntoMappa(440.0, 238.0), "3" to PuntoMappa(655.0, 376.0), "5" to PuntoMappa(925.0, 640.0), "8" to PuntoMappa(125.0, 800.0), "14" to PuntoMappa(1134.0, 600.0), "19" to PuntoMappa(404.0, 352.0))
+    private val TARGHE_TRAM = listOf("2" to PuntoMappa(440.0, 238.0), "3" to PuntoMappa(655.0, 376.0), "5" to PuntoMappa(925.0, 640.0), "8" to PuntoMappa(125.0, 800.0), "14" to PuntoMappa(1134.0, 594.0), "19" to PuntoMappa(404.0, 352.0))
 
     /** La Termini-Centocelle, che e' del comune e non di Cotral. */
     private val CENTOCELLE = punti("620,589;647,616;960,616")
@@ -301,7 +301,7 @@ object MappaRete {
         val sigle = mapOf("A" to "MEA", "B" to "MEB", "B1" to "MEB1", "C" to "MEC", "Metromare" to LineeFerro.METROMARE, "Roma Nord" to "F:RVURB")
         val targhe = TARGHE_MAPPA.map { r -> r.split('|') }.filter { it[0] != "Tram" }.map { c -> targa(c[0], punto(c[1]), colore(c[2]), (sigle[c[0]] ?: c[0]) in guasti.ferme) } +
             TARGHE_TRAM.map { (n, p) -> targa("Tram $n", p, COLORE_TRAM, corse != null && !corse.passa(n) || n in guasti.ferme) } +
-            targa("Termini-Centocelle", PuntoMappa(1052.0, 619.0), COLORE_CENTOCELLE, centocelleFerma)
+            targa("Termini-Centocelle", PuntoMappa(1052.0, 620.0), COLORE_CENTOCELLE, centocelleFerma)
         val senzaCorse = if (corse == null) emptyList() else (TARGHE_TRAM.map { it.first } + LineeFerro.TERMINI_CENTOCELLE).filter { !corse.passa(it) }.map { id ->
             LineaSenzaCorse(id, if (id == LineeFerro.TERMINI_CENTOCELLE) "Termini-Centocelle" else "Tram $id", TestiMappaRete.nonPassa(corse.bus[id]))
         }
