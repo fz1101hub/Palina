@@ -170,7 +170,7 @@ class ViaggiTest {
         // sul mezzo prima: si tiene quello e si cambia il resto
         val nuovo = v.conPercorso(altro, 3, false, t0 + 44 * minuto, t0 + 35 * minuto)
         assertEquals(listOf("", "30", "70", ""), nuovo.tratti.map { it.linea })
-        assertEquals("Perdi Metro A delle 14:45", nuovo.daDire!!.titolo)
+        assertEquals("Perdi la Metro A delle 14:45", nuovo.daDire!!.titolo)
         assertEquals("Nuovo percorso: 70. Arrivi alle 15:15.", nuovo.daDire!!.testo)
         assertEquals("bordo", nuovo.momento(t0 + 35 * minuto)!!.fase)
         // "L'ho perso" alla fermata: si riparte da li'

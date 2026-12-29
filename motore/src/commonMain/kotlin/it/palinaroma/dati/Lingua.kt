@@ -86,6 +86,39 @@ fun txn(uno: String, molti: String, n: Int, vararg altri: Any?): String {
     return riempi(testo, arrayOf<Any?>(n, *altri))
 }
 
+/** Prima di "8", "80", "H", "n8": l'8, l'80, l'H, l'n8. */
+private val ARTICOLI_ELISI = mapOf("il" to "l'", "del" to "dell'", "al" to "all'", "dal" to "dall'", "nel" to "nell'", "sul" to "sull'")
+/** Prima di "030": lo zero trenta. */
+private val ARTICOLI_ZETA = mapOf("il" to "lo ", "del" to "dello ", "al" to "allo ", "dal" to "dallo ", "nel" to "nello ", "sul" to "sullo ")
+/** Prima di "Metro A", "Metromare", "FL1". */
+private val ARTICOLI_FEMMINILI = mapOf("il" to "la ", "del" to "della ", "al" to "alla ", "dal" to "dalla ", "nel" to "nella ", "sul" to "sulla ")
+
+private val NOMI_FEMMINILI = Regex("^(Metro( |mare)|FL\\d|Roma[ -–](Nord|Viterbo|Lido|Giardinetti)|Termini[-–])")
+/** Una lettera che si legge con una vocale davanti (acca, effe, enne...), da sola o prima di un numero. */
+private val SIGLA_CON_VOCALE = Regex("^([AEFHILMNORSUX]$|[AEFHILMNORSUXn]\\d|n[A-Z])")
+
+/**
+ * L'articolo italiano davanti a una linea o a una data dipende da come si legge: «il 64» ma «l'8»,
+ * «l'80», «lo 030», «la Metro A». I testi hanno sempre «il {0}»: qui si accorda col valore.
+ */
+private fun accordaArticolo(sb: StringBuilder, valore: String) {
+    if (!sb.endsWith("l ") || valore.isEmpty()) return
+    val inizio = sb.dropLast(1).indexOfLast { !it.isLetter() } + 1
+    val articolo = sb.substring(inizio, sb.length - 1)
+    val cifre = valore.takeWhile { it.isDigit() }
+    val forme = when {
+        NOMI_FEMMINILI.containsMatchIn(valore) -> ARTICOLI_FEMMINILI
+        cifre.startsWith("0") -> ARTICOLI_ZETA
+        // otto, undici, ottanta..., ottocento...
+        cifre == "8" || cifre == "11" || (cifre.length in 2..3 && cifre[0] == '8') -> ARTICOLI_ELISI
+        SIGLA_CON_VOCALE.containsMatchIn(valore) -> ARTICOLI_ELISI
+        else -> return
+    }
+    val giusto = forme[articolo.lowercase()] ?: return
+    sb.setLength(inizio)
+    sb.append(if (articolo[0].isUpperCase()) giusto.replaceFirstChar { it.uppercase() } else giusto)
+}
+
 private fun riempi(testo: String, valori: Array<out Any?>): String {
     if ('{' !in testo) return testo
     val sb = StringBuilder(testo.length + 16)
@@ -96,7 +129,9 @@ private fun riempi(testo: String, valori: Array<out Any?>): String {
             val fine = testo.indexOf('}', i)
             val indice = if (fine > i) testo.substring(i + 1, fine).toIntOrNull() else null
             if (indice != null && indice in valori.indices) {
-                sb.append(valori[indice]?.toString() ?: "")
+                val valore = valori[indice]?.toString() ?: ""
+                if (Lingue.attuale == Lingua.IT) accordaArticolo(sb, valore)
+                sb.append(valore)
                 i = fine + 1
                 continue
             }

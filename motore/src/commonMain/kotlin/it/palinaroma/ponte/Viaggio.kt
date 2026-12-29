@@ -302,7 +302,7 @@ private fun riassunto(tratti: List<TrattoViaggio>): String = tratti.filter { !it
 /** Il percorso [t] al posto di quello da [perso] in poi; [daQui] vero se si riparte da dove si e' (il mezzo e' passato). */
 fun Viaggio.conPercorso(t: Tragitto, perso: Int, daQui: Boolean, daMs: Long, adessoMs: Long): Viaggio {
     val nuovi = t.tratti.map { trattoViaggio(it) }
-    val titolo = tx("Perdi {0} delle {1}", tratti[perso].nome, oraARoma(tratti[perso].partenza))
+    val titolo = tx("Perdi il {0} delle {1}", tratti[perso].nome, oraARoma(tratti[perso].partenza))
     val v = if (daQui) {
         copy(tratti = nuovi, fatti = fatti + tratti.take(perso), daQui = daMs)
     } else {
