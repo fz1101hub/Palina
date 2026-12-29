@@ -58,9 +58,11 @@ import it.palinaroma.dati.MioTreno
 import it.palinaroma.dati.NotiziaTreno
 import it.palinaroma.dati.PrezziAtac
 import it.palinaroma.dati.RichiestaCorsa
+import it.palinaroma.dati.StatoTreno
 import it.palinaroma.dati.TestiConto
 import it.palinaroma.dati.TestiMioTreno
 import it.palinaroma.dati.VIAGGI_MASSIMI
+import it.palinaroma.dati.conNotizia
 import it.palinaroma.dati.contoAbbonamento
 import it.palinaroma.dati.controllaTreno
 import it.palinaroma.dati.mioTrenoDi
@@ -168,7 +170,11 @@ fun CartaMioTreno(t: MioTreno, parte: Long, modifier: Modifier = Modifier, apri:
         val o = orario ?: return@LaunchedEffect
         ciclo.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (true) {
-                seRiesce { controllaTreno(o, t, parte) }?.let { notizia = it }
+                seRiesce { controllaTreno(o, t, parte) }?.let {
+                    notizia = it
+                    // il widget e l'orologio dicono la stessa cosa
+                    if (it.stato != StatoTreno.NON_SO) Archivio.salvaVociTreno(conNotizia(Archivio.mieiTreni.value, Archivio.vociTreno(), it, System.currentTimeMillis()))
+                }
                 delay(60_000)
             }
         }

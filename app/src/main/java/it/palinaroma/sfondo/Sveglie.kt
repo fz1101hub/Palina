@@ -23,14 +23,19 @@ import it.palinaroma.R
 import it.palinaroma.dati.Appuntamento
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.Buongiorno
+import it.palinaroma.dati.MotoreSettimana
+import it.palinaroma.dati.NotificaAvviso
 import it.palinaroma.dati.NotificaBuongiorno
+import it.palinaroma.dati.StatoTreno
 import it.palinaroma.dati.TestiBuongiorno
 import it.palinaroma.dati.Ztl
+import it.palinaroma.dati.conNotizia
 import it.palinaroma.dati.controllaTreno
 import it.palinaroma.dati.daDireTreno
 import it.palinaroma.dati.prossimoControlloTreni
 import it.palinaroma.dati.treniDaControllare
 import it.palinaroma.dati.avvisiBlocco
+import it.palinaroma.dati.prossimeSettimane
 import it.palinaroma.dati.prossimiBuongiorno
 import it.palinaroma.dati.ID_BIGLIETTO
 import it.palinaroma.dati.ID_ULTIMO_MEZZO
@@ -51,6 +56,7 @@ import it.palinaroma.dati.prossimoControlloUltimoMezzo
 import it.palinaroma.dati.prossimaOraAvvisi
 import it.palinaroma.dati.seraDi
 import it.palinaroma.dati.ultimaOraAvvisi
+import it.palinaroma.ponte.TestiCasaPolso
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -75,10 +81,13 @@ object Sveglie {
     private const val LAVORO = 4714
     private const val LAVORO_SUBITO = 4715
     private const val LAVORO_BUONGIORNO = 4716
-    private const val LAVORO_TRENI = 4717
+    // 4717 e' degli avvisi all'ora scelta, 4718 della sincronia: due lavori con lo stesso numero si scacciano
+    private const val LAVORO_TRENI = 4719
+    private const val LAVORO_SETTIMANA = 4720
     private const val ID_BUONGIORNO = "buongiorno"
     private const val ID_TRENO = "treno-"
     private const val ID_BLOCCO = "blocco"
+    private const val ID_SETTIMANA = "settimana"
     const val SPEGNI_BUONGIORNO = "it.palinaroma.sveglie.SPEGNI_BUONGIORNO"
 
     /** Se un giro si interrompe (il sistema chiude Palina a meta') si riprova: la catena non si spezza. */
@@ -113,11 +122,11 @@ object Sveglie {
 
     /** Dice quello che e' ora di dire e mette la prossima sveglia. */
     suspend fun giro(context: Context) = unaAllaVolta.withLock {
-        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null || Archivio.abbonamento.value != null || Archivio.buongiorno.value.attivo || Archivio.avvisoBlocco.value || Archivio.mieiTreni.value.any { it.attivo } ||
+        val serve = Archivio.biglietto.value != null || Archivio.ultimoMezzo.value.pronto || Archivio.conCalendario.value || Archivio.volo.value != null || Archivio.abbonamento.value != null || Archivio.buongiorno.value.attivo || Archivio.settimana.value.attivo || Archivio.avvisoBlocco.value || Archivio.mieiTreni.value.any { it.attivo } ||
             Archivio.sceltaAvvisi.value.let { it.scioperi || it.domani }
         if (serve) programma(context, System.currentTimeMillis() + RISERVA_MS)
         // il biglietto e gli appuntamenti sono gia' pronti; l'ultimo mezzo aspetta l'orario
-        val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context), buongiorno(context), blocco(context), avvisiAllOra(context), treni(context))
+        val subito = listOfNotNull(biglietto(context), abbonamento(context), appuntamenti(context), buongiorno(context), settimana(context), blocco(context), avvisiAllOra(context), treni(context))
         if (Archivio.ultimoMezzo.value.pronto) withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
         programma(context, (subito + listOfNotNull(ultimoMezzo(context))).minOrNull())
     }
@@ -327,6 +336,56 @@ object Sveglie {
         nonServePiu(context, ID_BUONGIORNO)
     }
 
+    // --- la tua settimana
+
+    /** Un telefono spento all'ora scelta la dice alla riaccensione, anche la mattina dopo. */
+    private const val SETTIMANA_ENTRO_MS = 14 * 3600_000L
+
+    private fun settimanaDaDire(context: Context, adesso: Long): Long? {
+        val alle = prossimeSettimane(Archivio.settimana.value, adesso - SETTIMANA_ENTRO_MS).firstOrNull() ?: return null
+        if (alle > adesso + margine(context) || alle < Archivio.settimanaDal()) return null
+        return alle.takeIf { !giaDetta(context, ID_SETTIMANA, alle.toString()) && puoDire(context) }
+    }
+
+    /** All'ora scelta parte un lavoro con la rete; qui solo la sveglia dopo. */
+    private fun settimana(context: Context): Long? {
+        val s = Archivio.settimana.value
+        val adesso = System.currentTimeMillis()
+        if (!s.attivo) {
+            if (memoria(context).contains("detta_$ID_SETTIMANA")) nonServePiu(context, ID_SETTIMANA)
+            return null
+        }
+        val pianificatore = context.getSystemService(JobScheduler::class.java)
+        val daDire = settimanaDaDire(context, adesso) != null
+        if (daDire && pianificatore != null && pianificatore.getPendingJob(LAVORO_SETTIMANA) == null) {
+            val lavoro = JobInfo.Builder(LAVORO_SETTIMANA, ComponentName(context, LavoroSfondo::class.java))
+                .setExtras(PersistableBundle().apply { putString("cosa", "settimana") })
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+            runCatching { pianificatore.schedule(lavoro.build()) }
+        }
+        // se gli avvisi non rispondono si riprova tra mezz'ora
+        if (daDire) return adesso + 30 * 60_000L
+        return prossimeSettimane(s, adesso + margine(context)).firstOrNull()?.let { svegliaPer(context, it, adesso) }
+    }
+
+    /** Prepara e mostra il riepilogo di adesso. Senza gli avvisi non dice niente: si riprova al prossimo giro. */
+    suspend fun diSettimana(context: Context) {
+        withTimeoutOrNull(30_000) { Archivio.pronto.first { it } }
+        val alle = settimanaDaDire(context, System.currentTimeMillis()) ?: return
+        val n = preparaSettimana(alle) ?: return
+        // spenta mentre si preparava
+        if (!Archivio.settimana.value.attivo) return
+        segnaDetta(context, ID_SETTIMANA, alle.toString())
+        mostraSettimana(context, n)
+    }
+
+    /** Il riepilogo delle [alle], con quello che si sa adesso (anche per "Prova adesso"). */
+    suspend fun preparaSettimana(alle: Long): NotificaAvviso? = withContext(Dispatchers.IO) {
+        MotoreSettimana().notifica(Archivio.orario.value, Archivio.sceltaAvvisi.value, Archivio.leMieLinee(), Archivio.lineeSpesso(), alle, System.currentTimeMillis())
+    }
+
+    fun mostraSettimana(context: Context, n: NotificaAvviso) = mostra(context, ID_SETTIMANA, n.titolo, n.testo, n.apri, 24 * 3600_000L)
+
     // --- il tuo treno
 
     /** Due controlli non si fanno piu' vicini di cosi': il giro passa anche quando si apre l'app. */
@@ -362,6 +421,8 @@ object Sveglie {
         memoria(context).edit().putLong("treni_visti", System.currentTimeMillis()).apply()
         for ((t, parte) in treniDaControllare(Archivio.mieiTreni.value, System.currentTimeMillis(), margine(context))) {
             val n = withTimeoutOrNull(40_000) { controllaTreno(orario, t, parte) } ?: continue
+            // il widget e l'orologio dicono la stessa cosa della notifica
+            if (n.stato != StatoTreno.NON_SO) Archivio.salvaVociTreno(conNotizia(Archivio.mieiTreni.value, Archivio.vociTreno(), n, System.currentTimeMillis()))
             val cosa = ID_TRENO + t.id
             // cambiato o tolto mentre si guardava
             if (t !in Archivio.mieiTreni.value || !daDireTreno(n, memoria(context).getString("detta_$cosa", null)) || !puoDire(context)) continue
@@ -501,6 +562,9 @@ object Sveglie {
         }
         return inVista.map { it.quandoAvvisare(orari) }.filter { it > adesso + margine(context) }.minOrNull()?.let { svegliaPer(context, it, adesso) }
     }
+
+    /** Il viaggio per casa cominciato dall'orologio, con Palina chiusa: toccando si riparte davvero. */
+    fun invitaAGuidare(context: Context) = mostra(context, "casa-polso", TestiCasaPolso.TITOLO, TestiCasaPolso.APRI_TELEFONO, "viaggio", 30 * 60_000L)
 
     // --- la notifica
 

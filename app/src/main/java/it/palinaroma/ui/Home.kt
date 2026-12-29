@@ -111,6 +111,7 @@ import it.palinaroma.dati.tx
 import it.palinaroma.dati.Arrivo
 import it.palinaroma.dati.ArriviFermate
 import it.palinaroma.dati.CaricatoreArrivi
+import it.palinaroma.dati.TastiHome
 import it.palinaroma.dati.richiestaHome
 import it.palinaroma.dati.Fermata
 import it.palinaroma.dati.Linea
@@ -156,19 +157,10 @@ fun HomeSchermo(
     apriTragitto: () -> Unit,
     apriTragittoVerso: (String) -> Unit,
     apriScendi: () -> Unit = {},
-    apriStato: () -> Unit = {},
-    apriMese: () -> Unit = {},
+    /** Un pulsante della Home: il codice di [TastiHome]. */
+    apriPulsante: (String) -> Unit = {},
     apriRichiesta: (String) -> Unit = {},
     apriViaggio: () -> Unit = {},
-    apriMappa: () -> Unit = {},
-    apriIncontro: () -> Unit = {},
-    apriVolo: () -> Unit = {},
-    apriAcqua: () -> Unit = {},
-    apriZtl: () -> Unit = {},
-    apriInquadra: () -> Unit = {},
-    apriRaggio: () -> Unit = {},
-    apriRete: () -> Unit = {},
-    apriVedere: () -> Unit = {},
 ) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val pronto by Archivio.pronto.collectAsStateWithLifecycle()
@@ -236,9 +228,7 @@ fun HomeSchermo(
             } else {
                 Tabellone(
                     o, apriFermata, apriCerca = { cercando = true }, apriOrario = apriOrario, apriTragitto = apriTragitto, apriScendi = apriScendi,
-                    apriStato = apriStato, apriMese = apriMese, apriRichiesta = apriRichiesta,
-                    apriViaggio = apriViaggio, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo, apriAcqua = apriAcqua, apriZtl = apriZtl,
-                    apriInquadra = apriInquadra, apriRaggio = apriRaggio, apriRete = apriRete, apriVedere = apriVedere,
+                    apriPulsante = apriPulsante, apriRichiesta = apriRichiesta, apriViaggio = apriViaggio,
                 )
             }
         }
@@ -338,19 +328,9 @@ private fun Tabellone(
     apriOrario: () -> Unit,
     apriTragitto: () -> Unit,
     apriScendi: () -> Unit,
-    apriStato: () -> Unit,
-    apriMese: () -> Unit,
+    apriPulsante: (String) -> Unit,
     apriRichiesta: (String) -> Unit,
     apriViaggio: () -> Unit,
-    apriMappa: () -> Unit,
-    apriIncontro: () -> Unit,
-    apriVolo: () -> Unit,
-    apriAcqua: () -> Unit,
-    apriZtl: () -> Unit,
-    apriInquadra: () -> Unit,
-    apriRaggio: () -> Unit,
-    apriRete: () -> Unit,
-    apriVedere: () -> Unit,
 ) {
     val context = LocalContext.current
     val avvisoInCorso by Avvisatore.stato.collectAsStateWithLifecycle()
@@ -490,9 +470,12 @@ private fun Tabellone(
         item { CampoCerca(apriCerca) }
         item(key = "pulsanti") {
             PulsantiHome(
-                statoFerro, conBiglietto = biglietto?.valido(adessoMs) == true || abbonamento?.valido(adessoMs) == true, conMese = contaMese, conMappa = mappaDalVivo,
-                apriStato = apriStato, apriMese = apriMese, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo, apriAcqua = apriAcqua, apriZtl = apriZtl,
-                apriInquadra = apriInquadra, apriRaggio = apriRaggio, apriRete = apriRete, apriVedere = apriVedere,
+                statoFerro,
+                assenti = setOfNotNull(
+                    TastiHome.TIMBRA.takeIf { biglietto?.valido(adessoMs) == true || abbonamento?.valido(adessoMs) == true },
+                    TastiHome.MESE.takeIf { !contaMese }, TastiHome.MAPPA.takeIf { !mappaDalVivo },
+                ),
+                apri = apriPulsante, scegli = { apriRichiesta("impostazioni:aspetto:pulsanti-home") },
             )
         }
         avvisoInCorso?.let { s ->
@@ -514,7 +497,7 @@ private fun Tabellone(
         // il volo salvato: quando uscire per l'aeroporto
         voloInVista(partenzaVolo, adessoMs)?.let { p ->
             item(key = "titolo-volo") { Intestazione(TestiVolo.SEZIONE) }
-            item(key = "volo") { CartaAppuntamento(p, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), apriVolo) }
+            item(key = "volo") { CartaAppuntamento(p, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { apriPulsante(TastiHome.VOLO) } }
         }
         // "Dal calendario": quando uscire per gli appuntamenti
         val inVista = appuntamentiInVista(appuntamenti, adessoMs)

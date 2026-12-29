@@ -6,12 +6,12 @@ package it.palinaroma.dati
  */
 
 /** [ordine]: i codici come li ha messi la persona; [nascosti]: quelli che stanno in "Altro". */
-data class SceltaPulsanti(val ordine: List<String> = PulsantiHome.TUTTI, val nascosti: Set<String> = PulsantiHome.TUTTI.toSet() - PulsantiHome.IN_VISTA)
+data class SceltaPulsanti(val ordine: List<String> = TastiHome.TUTTI, val nascosti: Set<String> = TastiHome.TUTTI.toSet() - TastiHome.IN_VISTA)
 
 /** Un pulsante nell'elenco delle Impostazioni. */
 data class VocePulsante(val codice: String, val titolo: String, val inHome: Boolean, val primo: Boolean, val ultimo: Boolean)
 
-object PulsantiHome {
+object TastiHome {
     const val STATO = "stato"
     const val RETE = "rete"
     const val MAPPA = "mappa"
@@ -46,6 +46,13 @@ object PulsantiHome {
         SETTIMANA -> TestiSettimana.TITOLO
         MESE -> TestiDiario.TITOLO
         else -> codice
+    }
+
+    /** Come si chiama sul pulsante, dove c'e' poco posto. */
+    fun breve(codice: String): String = when (codice) {
+        STATO -> TestiStatoMetro.BREVE
+        ZTL -> "ZTL"
+        else -> titolo(codice)
     }
 
     /** I pulsanti da mostrare in Home, in ordine. [assenti]: quelli che adesso non servono (il biglietto con l'abbonamento, "Il tuo mese" spento). */
@@ -95,11 +102,11 @@ object CodificaPulsanti {
         if (json.isNullOrBlank()) return SceltaPulsanti()
         return runCatching {
             val o = Json.leggi(json).comeOggetto()
-            val ordine = (o["ordine"] as? List<*>).orEmpty().filterIsInstance<String>().filter { it in PulsantiHome.TUTTI }.distinct()
+            val ordine = (o["ordine"] as? List<*>).orEmpty().filterIsInstance<String>().filter { it in TastiHome.TUTTI }.distinct()
             if (ordine.isEmpty()) return SceltaPulsanti()
             val nascosti = (o["nascosti"] as? List<*>).orEmpty().filterIsInstance<String>().toSet()
-            val nuovi = PulsantiHome.TUTTI.filter { it !in ordine }
-            SceltaPulsanti(ordine + nuovi, nascosti.filterTo(HashSet()) { it in ordine } + nuovi.filter { it !in PulsantiHome.IN_VISTA })
+            val nuovi = TastiHome.TUTTI.filter { it !in ordine }
+            SceltaPulsanti(ordine + nuovi, nascosti.filterTo(HashSet()) { it in ordine } + nuovi.filter { it !in TastiHome.IN_VISTA })
         }.getOrDefault(SceltaPulsanti())
     }
 }

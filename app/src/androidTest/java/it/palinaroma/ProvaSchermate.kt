@@ -9,7 +9,10 @@ import it.palinaroma.avviso.Avvisatore
 import it.palinaroma.avviso.Suoneria
 import it.palinaroma.dati.comandoAVoce
 import it.palinaroma.dati.conOra
+import it.palinaroma.dati.OpzioniFermata
 import it.palinaroma.dati.OrariNotifiche
+import it.palinaroma.dati.SceltaPulsanti
+import it.palinaroma.dati.TastiHome
 import it.palinaroma.dati.testoMinutiDelGiorno
 import it.palinaroma.dati.ultimaOraAvvisi
 import it.palinaroma.dati.minutiDelGiornoARoma
@@ -65,6 +68,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
 import android.widget.FrameLayout
+import it.palinaroma.ponte.ArrivoDalVivo
 import it.palinaroma.ponte.CodificaWidget
 import it.palinaroma.sfondo.AvvisiLinee
 import it.palinaroma.widget.Widget
@@ -809,7 +813,10 @@ class ProvaSchermate {
             tocca(By.res("conta-mese"))
             assertTrue("il diario non si e' cancellato", Archivio.diario.value.isEmpty())
             tornaA(By.res("cerca"), "la Home")
-            assertFalse("«Il tuo mese» e' ancora in Home", telefono.hasObject(By.res("mese")))
+            pulsanteHome("altro")
+            aspetta(By.res("scegli-pulsanti"), 10_000, "il menu «Altro»")
+            assertFalse("«Il tuo mese» e' ancora nel menu", telefono.hasObject(By.res("mese")))
+            telefono.pressBack()
         } finally {
             Infomobilita.prova(0, 0)
             strumenti.runOnMainSync {
@@ -958,8 +965,13 @@ class ProvaSchermate {
             attendi(3_000)
             schermata("63-viaggio")
             assertTrue("mancano i passi", telefono.hasObject(By.text("Verso Cipro")))
-            // «Arrivo dal vivo» non c'e' finche' non lo si accende; senza il ponte dice che non e' ancora attivo
-            assertFalse("l'arrivo dal vivo e' gia' acceso", telefono.hasObject(By.res("arrivo-vivo")))
+            // «Arrivo dal vivo» non si vede finche' il suo server non c'e', nemmeno se lo si era acceso
+            ArrivoDalVivo.perProva(false)
+            strumenti.runOnMainSync { Archivio.impostaArrivoVivo(true) }
+            attendi(1_000)
+            assertFalse("l'arrivo dal vivo si vede senza il server", telefono.hasObject(By.res("manda-arrivo")))
+            strumenti.runOnMainSync { Archivio.impostaArrivoVivo(false) }
+            ArrivoDalVivo.perProva(true)
             strumenti.runOnMainSync { Archivio.impostaArrivoVivo(true) }
             scorriFinoA(By.res("manda-arrivo"))
             tocca(By.res("manda-arrivo"))
@@ -1593,6 +1605,75 @@ class ProvaSchermate {
         }
     }
 
+    /** I pulsanti della Home: il menu «Altro», la scelta nelle Impostazioni, l'ordine; e «La tua settimana». */
+    @Test
+    fun e8_pulsantiESettimana() {
+        val prima = Archivio.settimana.value
+        try {
+            pulsanteHome("altro")
+            aspetta(By.res("scegli-pulsanti"), 10_000, "il menu «Altro»")
+            attendi(500)
+            schermata("116-menu-altro")
+            premi(By.res("scegli-pulsanti"), 10_000, "«Scegli i pulsanti»")
+            aspetta(By.res("sezione"), 15_000, "le Impostazioni")
+            scorriFinoA(By.res("home-volo"))
+            tocca(By.res("home-volo"))
+            attendi(600)
+            assertTrue("il volo non e' in Home", "volo" in TastiHome.inHome(Archivio.pulsanti.value, emptySet()))
+            repeat(2) {
+                scorriFinoA(By.res("su-volo"))
+                tocca(By.res("su-volo"))
+                attendi(400)
+            }
+            assertEquals(2, TastiHome.inHome(Archivio.pulsanti.value, emptySet()).indexOf("volo"))
+            attendi(500)
+            schermata("117-scegli-pulsanti")
+            tornaA(By.res("cerca"), "la Home")
+            aspetta(By.res("volo"), 10_000, "il volo in Home")
+            schermata("118-home-con-volo")
+
+            pulsanteHome("settimana")
+            aspetta(By.res("schermo-settimana"), 15_000, "«La tua settimana»")
+            aspettaUnoDi(40_000, "il riepilogo", By.res("settimana-messaggio"), By.res(Pattern.compile("settimana-(sciopero|chiusura|avviso|festivo|blocco)")))
+            attendi(800)
+            schermata("119-settimana")
+            tornaA(By.res("cerca"), "la Home")
+            apriImpostazioni("notifiche")
+            scorriFinoA(By.res("settimana-attiva"))
+            tocca(By.res("settimana-attiva"))
+            scorriFinoA(By.res("prova-settimana"))
+            attendi(500)
+            schermata("120-settimana-scelte")
+            assertTrue("la settimana non si e' accesa", Archivio.settimana.value.attivo)
+            tornaA(By.res("cerca"), "la Home")
+        } finally {
+            strumenti.runOnMainSync {
+                Archivio.impostaPulsanti(SceltaPulsanti())
+                Archivio.impostaSettimana(prima)
+            }
+        }
+    }
+
+    /** «Fai prima a piedi» e «il prossimo è più vuoto» (finti: quelli veri dipendono dal traffico). */
+    @Test
+    fun e9_suggerimentiAllaFermata() {
+        try {
+            OpzioniFermata.prova = true
+            strumenti.runOnMainSync { Richieste.vai("fermata:" + Archivio.preferiti.value.first()) }
+            aspetta(By.text("LINEE DI QUESTA FERMATA"), 30_000, "la fermata")
+            aspetta(By.res("fai-prima"), 60_000, "«Fai prima a piedi»")
+            attendi(2_000)
+            schermata("121-suggerimenti")
+            strumenti.runOnMainSync { Archivio.impostaSuggerimenti(false) }
+            attendi(1_000)
+            assertFalse("spenti si vedono lo stesso", telefono.hasObject(By.res("fai-prima")) || telefono.hasObject(By.res("aspetta-il-prossimo")))
+        } finally {
+            OpzioniFermata.prova = false
+            strumenti.runOnMainSync { Archivio.impostaSuggerimenti(true) }
+            tornaA(By.res("cerca"), "la Home")
+        }
+    }
+
     @Test
     fun b7_esportaCancellaReimporta() {
         // la schermata del backup, dalle impostazioni
@@ -1636,9 +1717,15 @@ class ProvaSchermate {
         val ctx = strumenti.targetContext
         runCatching { kotlinx.coroutines.runBlocking { Widget.calcola(ctx, forza = true) } }
         runCatching { kotlinx.coroutines.runBlocking { Archivio.salvaStatoFerro(statoFerroAdesso(Archivio.orario.value, System.currentTimeMillis())) } }
+        runCatching {
+            strumenti.runOnMainSync {
+                Archivio.salvaMioTreno(MioTreno("widget", "F:RL_ACILIA", "Acilia", "F:ROMALIDO", "Metromare", null, "Porta San Paolo", (minutiDelGiornoARoma(System.currentTimeMillis()) + 40) % 1440, (1..7).toSet()))
+            }
+            kotlinx.coroutines.runBlocking { Archivio.guardaTreni() }
+        }
         val dati = CodificaWidget.leggi(Archivio.datiWidget())
         val densita = ctx.resources.displayMetrics.density
-        listOf(Triple("tabellone", 360, 190), Triple("vicina", 170, 170), Triple("tragitto", 170, 170), Triple("metro", 250, 130)).forEach { (nome, larghezza, altezza) ->
+        listOf(Triple("tabellone", 360, 190), Triple("vicina", 170, 170), Triple("tragitto", 170, 170), Triple("metro", 250, 130), Triple("treno", 250, 130)).forEach { (nome, larghezza, altezza) ->
             runCatching {
                 val remota = Widget.vista(ctx, nome, dati, System.currentTimeMillis())
                 var immagine: Bitmap? = null
@@ -1659,6 +1746,7 @@ class ProvaSchermate {
                 telefono.executeShellCommand("cp ${file.path} $CARTELLA/$prefisso-36-widget-$nome.png")
             }.onFailure { Log.e("ProvaSchermate", "widget $nome", it) }
         }
+        strumenti.runOnMainSync { Archivio.togliMioTreno("widget") }
     }
 
     /** Le Impostazioni, in una sezione ("notifiche", "viaggio", "biglietti", "aspetto", "dati"). */
@@ -1776,20 +1864,33 @@ class ProvaSchermate {
     private fun pulsanteHome(nome: String) {
         aspetta(By.res("cerca"), 20_000, "la Home")
         attendi(500)
+        // quelli che non stanno in Home sono nel menu "Altro"
+        val inHome = nome in listOf("stato-metro", "altro") || nome in TastiHome.inHome(Archivio.pulsanti.value, emptySet())
+        val tasto = if (inHome) nome else "altro"
         // la riga puo' essere rimasta scorsa da prima: verso la fine, poi indietro
-        repeat(18) { giro ->
-            val b = telefono.findObject(By.res(nome))
+        repeat(12) { giro ->
+            val b = telefono.findObject(By.res(tasto))
             if (b != null && runCatching { b.visibleBounds.let { r -> r.width() > 60 && r.centerX() in 40 until telefono.displayWidth - 40 } }.getOrDefault(false)) {
-                premi(By.res(nome), 5_000, nome)
+                premi(By.res(tasto), 5_000, tasto)
                 attendi(800)
-                return
+                if (inHome) return
+                repeat(4) {
+                    if (telefono.hasObject(By.res(nome))) {
+                        premi(By.res(nome), 5_000, nome)
+                        attendi(800)
+                        return
+                    }
+                    telefono.findObjects(By.scrollable(true)).lastOrNull()?.let { m -> runCatching { m.scroll(Direction.DOWN, 0.6f) } }
+                    attendi(600)
+                }
+                fail("Manca $nome nel menu «Altro»")
             }
             val y = runCatching { telefono.findObjects(By.scrollable(true)).minByOrNull { it.visibleBounds.height() }?.visibleBounds?.centerY() }.getOrNull() ?: return@repeat
-            val (da, a) = if (giro < 9) telefono.displayWidth * 4 / 5 to telefono.displayWidth / 3 else telefono.displayWidth / 3 to telefono.displayWidth * 4 / 5
+            val (da, a) = if (giro < 6) telefono.displayWidth * 4 / 5 to telefono.displayWidth / 3 else telefono.displayWidth / 3 to telefono.displayWidth * 4 / 5
             telefono.swipe(da, y, a, y, 20)
             attendi(600)
         }
-        fail("Manca il pulsante $nome in Home")
+        fail("Manca il pulsante $tasto in Home")
     }
 
     /** Scrive nel campo di ricerca; se lo schermo si aggiorna proprio allora, riprova. */

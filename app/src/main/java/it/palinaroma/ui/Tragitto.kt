@@ -2,6 +2,9 @@
 
 package it.palinaroma.ui
 
+import it.palinaroma.dati.Affidabilita
+import it.palinaroma.dati.cambiDeiTragitti
+import it.palinaroma.dati.CambioTragitto
 import it.palinaroma.dati.OpzioniTragitti
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -194,6 +197,8 @@ object StatoTragitto {
     var ultime by mutableStateOf<Map<String, String>>(emptyMap())
     /** Monopattini o bici vicino alla partenza, quando il primo tratto a piedi e' lungo. */
     var condivisione by mutableStateOf<Map<String, String>>(emptyMap())
+    /** I cambi stretti o a rischio di ogni tragitto. */
+    var cambi by mutableStateOf<Map<String, List<CambioTragitto>>>(emptyMap())
     /** Le linee e le fermate dei risultati sospese o chiuse adesso (avvisi di Roma Mobilita'). */
     var interruzioni by mutableStateOf<List<Interruzione>>(emptyList())
     /** Lo sciopero nel giorno del viaggio, o null. */
@@ -274,6 +279,7 @@ object StatoTragitto {
         esito = EsitoTragitti.InCorso
         ultime = emptyMap()
         condivisione = emptyMap()
+        cambi = emptyMap()
         interruzioni = emptyList()
         sciopero = null
         val partenza = risolvi(context, daScelto)
@@ -309,6 +315,9 @@ object StatoTragitto {
         val trovate = if ((esito as? EsitoTragitti.Pronto)?.risultato?.senzaRete == true) emptyMap() else seRiesce { ultimeCorseTragitti(tragitti) }
         if ((esito as? EsitoTragitti.Pronto)?.tragitti !== tragitti) return
         if (trovate != null) ultime = ultime + trovate
+        val stretti = Archivio.orario.value?.let { cambiDeiTragitti(it, tragitti, Affidabilita.dati()) }.orEmpty()
+        if ((esito as? EsitoTragitti.Pronto)?.tragitti !== tragitti) return
+        cambi = cambi + stretti
         segnati = tragitti
     }
 
@@ -626,7 +635,7 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                         }
                     }
                     itemsIndexed(stato.ordinati(), key = { _, t -> t.chiave }) { i, t ->
-                        CartaTragitto(t, adesso, stato.ultime, stato.condivisione) { apriDettaglio(i) }
+                        CartaTragitto(t, adesso, stato.ultime, stato.condivisione, stato.cambi) { apriDettaglio(i) }
                     }
                     if (esito.cursoreDopo != null && esito.tragitti.isNotEmpty()) {
                         item {
@@ -880,7 +889,7 @@ internal fun DialogoOrario(arrivo: Boolean, iniziale: Long, chiudi: () -> Unit, 
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun CartaTragitto(t: Tragitto, adesso: Long, ultime: Map<String, String>, condivisione: Map<String, String>, onClick: () -> Unit) {
+private fun CartaTragitto(t: Tragitto, adesso: Long, ultime: Map<String, String>, condivisione: Map<String, String>, cambi: Map<String, List<CambioTragitto>>, onClick: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = Superficie),
         shape = RoundedCornerShape(12.dp),
@@ -890,7 +899,7 @@ private fun CartaTragitto(t: Tragitto, adesso: Long, ultime: Map<String, String>
             .clickable(onClick = onClick),
     ) {
         // i testi della carta vengono dal motore, uguali sull'iPhone
-        val carta = cartaTragitto(t, adesso, ultime, condivisione)
+        val carta = cartaTragitto(t, adesso, ultime, condivisione, cambi)
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             // ultima o penultima corsa della giornata: in cima, perche' cambia la scelta
             carta.ultimaCorsa?.let {
@@ -915,6 +924,7 @@ private fun CartaTragitto(t: Tragitto, adesso: Long, ultime: Map<String, String>
             carta.partiTra?.let { Text(it, color = Accento, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium) }
             SequenzaTratti(t.tratti)
             carta.sosta?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Accento, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("sosta")) }
+            carta.cambio?.let { Text("⚠️ " + it, style = MaterialTheme.typography.bodySmall, color = Accento, fontWeight = if (carta.cambioARischio) FontWeight.Bold else null, modifier = Modifier.testTag("cambio-stretto")) }
             carta.condivisione?.let { Text("🛴 " + it, style = MaterialTheme.typography.bodySmall, color = Accento) }
             carta.primoMezzo?.let { testo ->
                 Text(

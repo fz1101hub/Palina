@@ -14,7 +14,9 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import androidx.test.uiautomator.BySelector
+import it.palinaroma.ponte.CodificaCasa
 import it.palinaroma.ponte.CodificaCorsa
+import it.palinaroma.ponte.casaDiEsempio
 import it.palinaroma.ponte.CodificaOrologio
 import it.palinaroma.ponte.CodificaPolso
 import it.palinaroma.ponte.viaggioPolsoDiEsempio
@@ -158,6 +160,31 @@ class ProvaOrologio {
         schermata("08-treno-fermate")
         assertTrue("il capolinea", scorriFino(By.textContains("Cristoforo Colombo"), 8))
         orologio.pressBack()
+        orologio.pressBack()
+        assertTrue("di nuovo l'elenco", orologio.wait(Until.hasObject(By.text("Palina")), 10_000) == true)
+    }
+
+    /** Il treno seguito in cima, e la strada per casa come se l'avesse mandata il telefono. */
+    @Test
+    fun a3b_trenoECasa() {
+        apriConTabellone()
+        assertTrue("il pulsante per casa", orologio.hasObject(By.textContains("Portami a casa")))
+        assertTrue("il treno", scorriFino(By.descContains("Il tuo treno"), 2))
+        Thread.sleep(500)
+        schermata("05b-treno-e-casa")
+        assertTrue("torna su", run {
+            repeat(3) { orologio.swipe(orologio.displayWidth / 2, orologio.displayHeight / 3, orologio.displayWidth / 2, orologio.displayHeight * 4 / 5, 20) }
+            orologio.wait(Until.hasObject(By.textContains("Portami a casa")), 5_000) == true
+        })
+        orologio.findObject(By.textContains("Portami a casa"))!!.click()
+        assertTrue("la schermata per casa", orologio.wait(Until.hasObject(By.textContains("Cerco la strada")), 10_000) == true || orologio.hasObject(By.textContains("non risponde")))
+        ArchivioOrologio.salvaCasa(CodificaCasa.scrivi(casaDiEsempio(System.currentTimeMillis())))
+        assertTrue("i viaggi per casa", orologio.wait(Until.hasObject(By.descContains("a casa alle")), 10_000) == true)
+        Thread.sleep(800)
+        schermata("05c-casa")
+        orologio.swipe(orologio.displayWidth / 2, orologio.displayHeight * 3 / 4, orologio.displayWidth / 2, orologio.displayHeight / 3, 20)
+        Thread.sleep(800)
+        schermata("05d-casa-altri")
         orologio.pressBack()
         assertTrue("di nuovo l'elenco", orologio.wait(Until.hasObject(By.text("Palina")), 10_000) == true)
     }

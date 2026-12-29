@@ -133,7 +133,8 @@ fun prossimeVociTreno(elenco: List<MioTreno>, prima: List<VoceTreno>, adessoMs: 
 /** Quali vanno guardate adesso: quelle che partono tra poco, se non si e' appena fatto. */
 fun vociDaGuardare(elenco: List<MioTreno>, voci: List<VoceTreno>, adessoMs: Long, ogniMs: Long): List<VoceTreno> = voci.filter { v ->
     val prima = maxOf(GUARDA_DA_MS, (elenco.firstOrNull { it.id == v.id }?.prima ?: 0) * 60_000L)
-    v.parte - adessoMs <= prima && adessoMs - v.guardato > ogniMs
+    // le partenze gia' passate restano nell'elenco salvato: non si guardano piu'
+    v.finoA > adessoMs && v.parte - adessoMs <= prima && adessoMs - v.guardato > ogniMs
 }.take(2)
 
 /** Le voci aggiornate; se la rete non risponde in tempo restano quelle di prima. */

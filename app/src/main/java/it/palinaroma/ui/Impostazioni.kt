@@ -72,11 +72,13 @@ import it.palinaroma.dati.TestiNovita
 import it.palinaroma.dati.TestiPrimoAvvio
 import it.palinaroma.dati.TestiPulsanti
 import it.palinaroma.dati.TestiStorico
+import it.palinaroma.dati.TestiSuggerimenti
 import it.palinaroma.dati.TestiZtl
 import it.palinaroma.dati.tx
 import it.palinaroma.ponte.ModoVoce
 import it.palinaroma.ponte.StatoSegui
 import it.palinaroma.ponte.TestiArrivo
+import it.palinaroma.ponte.ArrivoDalVivo
 import it.palinaroma.ponte.TestiGuidaVoce
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -197,6 +199,7 @@ fun SezioneImpostazioniSchermo(sezione: String, ancora: String, indietro: () -> 
                     voce("storico") { RigaApri(TestiStorico.TITOLO, TestiStorico.SPIEGAZIONE, "apri-storico") { apri("storico") } }
                     voce("avvisi") { InterruttoriAvvisi() }
                     voce("buongiorno") { SceltaBuongiornoVista() }
+                    voce("settimana") { SceltaSettimanaVista { apri("settimana") } }
                     voce("ultimo-mezzo") { SceltaUltimoMezzoCasa(scegliCasa) }
                     voce("calendario") { SceltaCalendario() }
                     voce("promemoria") { PannelloPromemoria() }
@@ -206,7 +209,11 @@ fun SezioneImpostazioniSchermo(sezione: String, ancora: String, indietro: () -> 
                 SezioniImpostazioni.VIAGGIO -> {
                     voce("voce") { SceltaVoceGuida() }
                     voce("svegliami") { SceltaSvegliami() }
-                    voce("arrivo") { SceltaArrivoVivo() }
+                    if (rememberArrivoDisponibile()) voce("arrivo") { SceltaArrivoVivo() }
+                    voce("suggerimenti") {
+                        val suggerimenti by Archivio.suggerimenti.collectAsStateWithLifecycle()
+                        RigaInterruttore(TestiSuggerimenti.TITOLO, TestiSuggerimenti.SPIEGAZIONE, suggerimenti, "suggerimenti") { Archivio.impostaSuggerimenti(it) }
+                    }
                     voce("pioggia") { SceltaPioggia() }
                     voce("mappa") { SceltaMappaDalVivo() }
                 }
@@ -220,6 +227,7 @@ fun SezioneImpostazioniSchermo(sezione: String, ancora: String, indietro: () -> 
                 }
                 SezioniImpostazioni.ASPETTO -> {
                     Box(Modifier.onGloballyPositioned { posti["aspetto"] = it.positionInParent().y.toInt() }) { PannelloAspetto() }
+                    voce("pulsanti-home") { SceltaPulsantiHome() }
                     voce("semplice") { SceltaModalitaSemplice() }
                     voce("pulsanti") { PannelloPulsanti() }
                     Box(Modifier.onGloballyPositioned { posti["lingua"] = it.positionInParent().y.toInt() }) { PannelloLingua() }
@@ -294,6 +302,14 @@ fun SceltaVoceGuida(breve: Boolean = false) {
 
 // --- l'arrivo dal vivo
 
+/** Si mostra solo se il server che serve per il link e' acceso. */
+@Composable
+fun rememberArrivoDisponibile(): Boolean {
+    var disponibile by remember { mutableStateOf(ArrivoDalVivo.acceso) }
+    LaunchedEffect(Unit) { disponibile = ArrivoDalVivo.disponibile() }
+    return disponibile
+}
+
 @Composable
 fun SceltaArrivoVivo() {
     val context = LocalContext.current
@@ -310,7 +326,8 @@ fun SceltaArrivoVivo() {
 fun PannelloArrivoVivo(s: StatoSegui) {
     val acceso by Archivio.arrivoVivo.collectAsStateWithLifecycle()
     val attivo by ArrivoVivo.attivo.collectAsStateWithLifecycle()
-    if (!acceso) return
+    // una condivisione in corso si deve poter fermare comunque
+    if (!acceso || (attivo == null && !rememberArrivoDisponibile())) return
     val context = LocalContext.current
     val ambito = rememberCoroutineScope()
     var preparo by remember { mutableStateOf(false) }

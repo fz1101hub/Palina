@@ -33,6 +33,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -60,6 +61,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -69,6 +71,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -82,16 +85,12 @@ import it.palinaroma.dati.Abbonamento
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.CartaAbbonamento
 import it.palinaroma.dati.TestiAbbonamento
-import it.palinaroma.dati.TestiIncontro
-import it.palinaroma.dati.TestiInquadra
-import it.palinaroma.dati.TestiDaVedere
 import it.palinaroma.dati.TestiMappaRete
 import it.palinaroma.dati.TestiConto
-import it.palinaroma.dati.TestiRaggio
 import it.palinaroma.dati.TestiMezziVicini
-import it.palinaroma.dati.TestiPunti
+import it.palinaroma.dati.TastiHome
+import it.palinaroma.dati.TestiPulsantiHome
 import it.palinaroma.dati.TestiSemplice
-import it.palinaroma.dati.TestiVolo
 import it.palinaroma.dati.abbonamentoNuovo
 import it.palinaroma.dati.abbonamentoRinnovato
 import it.palinaroma.dati.cartaAbbonamento
@@ -166,62 +165,116 @@ private fun Bollino(l: StatoLineaFerro, grande: Boolean = false) {
 }
 
 /**
- * Sotto la ricerca della Home: lo stato della metro ("Metro ✓", o le linee che non vanno),
- * "Ho timbrato" e "Il tuo mese". Una riga sola, che scorre se non ci sta.
+ * Sotto la ricerca della Home: i pulsanti scelti nelle Impostazioni, nell'ordine scelto, e "Altro" con
+ * quelli che restano. Una riga sola, che scorre se non ci sta. [assenti]: quelli che adesso non servono.
  */
 @Composable
-fun PulsantiHome(
-    stato: StatoFerro?,
-    conBiglietto: Boolean,
-    conMese: Boolean,
-    conMappa: Boolean,
-    apriStato: () -> Unit,
-    apriMese: () -> Unit,
-    apriMappa: () -> Unit,
-    apriIncontro: () -> Unit,
-    apriVolo: () -> Unit,
-    apriAcqua: () -> Unit,
-    apriZtl: () -> Unit,
-    apriInquadra: () -> Unit,
-    apriRaggio: () -> Unit,
-    apriRete: () -> Unit,
-    apriVedere: () -> Unit,
-) {
+fun PulsantiHome(stato: StatoFerro?, assenti: Set<String>, apri: (String) -> Unit, scegli: () -> Unit) {
+    val scelta by Archivio.pulsanti.collectAsStateWithLifecycle()
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        TastiHome.inHome(scelta, assenti).forEach { codice ->
+            when (codice) {
+                TastiHome.STATO -> PulsanteStato(stato) { apri(codice) }
+                TastiHome.TIMBRA -> PulsanteTimbra()
+                else -> Pulsante(TastiHome.breve(codice), codice) { apri(codice) }
+            }
+        }
+        PulsanteAltro(TastiHome.inAltro(scelta, assenti), stato, apri, scegli)
+    }
+}
+
+/** "Metro ✓", o le linee che non vanno. */
+@Composable
+private fun PulsanteStato(stato: StatoFerro?, apri: () -> Unit) {
+    FilterChip(
+        selected = false,
+        onClick = apri,
+        label = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                val brevi = stato?.inBreve.orEmpty()
+                Text(TestiStatoMetro.BREVE)
+                if (stato != null && brevi.isEmpty()) stato.linee.firstOrNull()?.let { Text(stato.segno, color = coloreStato(it), fontWeight = FontWeight.Bold) }
+                brevi.forEach { l ->
+                    Bollino(l)
+                    Text(l.segno, color = coloreStato(l), fontWeight = FontWeight.Bold)
+                }
+            }
+        },
+        colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
+        modifier = Modifier
+            .testTag("stato-metro")
+            .semantics { contentDescription = listOfNotNull(TestiStatoMetro.TITOLO, stato?.riassunto).joinToString(". ") },
+    )
+}
+
+/** Quelli che non stanno in Home, e dove si scelgono. "Ho timbrato" chiede quale biglietto nello stesso menu. */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun PulsanteAltro(altri: List<String>, stato: StatoFerro?, apri: (String) -> Unit, scegli: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    var timbra by remember { mutableStateOf(false) }
+    val chiediNotifiche = rememberChiediNotifiche()
+    Box {
         FilterChip(
             selected = false,
-            onClick = apriStato,
-            label = {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    val brevi = stato?.inBreve.orEmpty()
-                    Text(TestiStatoMetro.BREVE)
-                    if (stato != null && brevi.isEmpty()) stato.linee.firstOrNull()?.let { Text(stato.segno, color = coloreStato(it), fontWeight = FontWeight.Bold) }
-                    brevi.forEach { l ->
-                        Bollino(l)
-                        Text(l.segno, color = coloreStato(l), fontWeight = FontWeight.Bold)
-                    }
-                }
+            onClick = {
+                timbra = false
+                menu = true
             },
+            label = { Text(TestiPulsantiHome.ALTRO) },
+            trailingIcon = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null) },
             colors = FilterChipDefaults.filterChipColors(containerColor = Superficie),
-            modifier = Modifier
-                .testTag("stato-metro")
-                .semantics { contentDescription = listOfNotNull(TestiStatoMetro.TITOLO, stato?.riassunto).joinToString(". ") },
+            modifier = Modifier.testTag("altro"),
         )
-        Pulsante(TestiMappaRete.TITOLO, "rete", apriRete)
-        if (conMappa) Pulsante(TestiMezziVicini.BREVE, "mappa", apriMappa)
-        Pulsante(TestiInquadra.TITOLO, "inquadra", apriInquadra)
-        if (!conBiglietto) PulsanteTimbra()
-        Pulsante(TestiRaggio.TITOLO, "raggio", apriRaggio)
-        Pulsante(TestiIncontro.TITOLO, "incontro", apriIncontro)
-        Pulsante(TestiPunti.TITOLO, "acqua", apriAcqua)
-        Pulsante(TestiDaVedere.TITOLO, "vedere", apriVedere)
-        Pulsante("ZTL", "ztl", apriZtl)
-        Pulsante(TestiVolo.TITOLO, "volo", apriVolo)
-        if (conMese) Pulsante(TestiDiario.TITOLO, "mese", apriMese)
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            if (timbra) {
+                tipiBiglietto().forEach { t ->
+                    DropdownMenuItem(
+                        text = {
+                            Column(Modifier.padding(vertical = 4.dp)) {
+                                Text(t.nome, fontWeight = FontWeight.Bold)
+                                Text(t.spiegazione, style = MaterialTheme.typography.bodySmall, color = Secondario)
+                            }
+                        },
+                        onClick = {
+                            menu = false
+                            chiediNotifiche()
+                            Archivio.timbra(t.codice)
+                        },
+                    )
+                }
+            } else {
+                altri.forEach { codice ->
+                    DropdownMenuItem(
+                        text = { Text(TastiHome.titolo(codice)) },
+                        // anche da qui si vede se la metro non va
+                        trailingIcon = if (codice != TastiHome.STATO || stato == null) null else ({ stato.inBreve.firstOrNull()?.let { Bollino(it) } ?: Text(stato.segno) }),
+                        onClick = {
+                            if (codice == TastiHome.TIMBRA) {
+                                timbra = true
+                            } else {
+                                menu = false
+                                apri(codice)
+                            }
+                        },
+                        modifier = Modifier.testTag(codice),
+                    )
+                }
+                if (altri.isNotEmpty()) HorizontalDivider(color = Divisore)
+                DropdownMenuItem(
+                    text = { Text(TestiPulsantiHome.SCEGLI, color = Accento) },
+                    onClick = {
+                        menu = false
+                        scegli()
+                    },
+                    modifier = Modifier.testTag("scegli-pulsanti"),
+                )
+            }
+        }
     }
 }
 

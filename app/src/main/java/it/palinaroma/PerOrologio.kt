@@ -11,6 +11,9 @@ import it.palinaroma.dati.Punto
 import it.palinaroma.dati.haPermessoPosizione
 import it.palinaroma.dati.posizioneAttuale
 import it.palinaroma.dati.ultimaPosizioneNota
+import it.palinaroma.ponte.CasaAlPolso
+import it.palinaroma.ponte.CasaPolso
+import it.palinaroma.ponte.CodificaCasa
 import it.palinaroma.ponte.CodificaCorsa
 import it.palinaroma.ponte.CodificaOrologio
 import it.palinaroma.ponte.CorsaOrologio
@@ -18,6 +21,7 @@ import it.palinaroma.ponte.LineaSeguita
 import it.palinaroma.ponte.Ponte
 import it.palinaroma.ponte.RichiestaOrologio
 import it.palinaroma.ponte.TabelloneOrologio
+import it.palinaroma.ponte.TestiCasaPolso
 import it.palinaroma.ponte.TrenoOrologio
 import it.palinaroma.ponte.CodificaPartenzeOrologio
 import it.palinaroma.ponte.PartenzeOrologio
@@ -29,6 +33,9 @@ import it.palinaroma.ponte.calcolaTabelloneOrologio
 import it.palinaroma.avviso.Avvisatore
 import it.palinaroma.avviso.InviaPolso
 import it.palinaroma.avviso.Suoneria
+import it.palinaroma.sfondo.Sveglie
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -67,8 +74,14 @@ class ServizioOrologio : WearableListenerService() {
                     ?: CorsaOrologio(treno.chiave, System.currentTimeMillis(), tx("Treno"), null, null, emptyList(), null, tx("Il telefono non ha trovato il treno in tempo: riprova."))
                 pubblica(Ponte.CORSA, CodificaCorsa.scrivi(corsa))
             }
+            Ponte.RICHIESTA_CASA -> runBlocking { pubblica(Ponte.CASA, casaPerOrologio(applicationContext)) }
             Ponte.AZIONE_VIAGGIO -> runBlocking(Dispatchers.Main) {
-                when (String(evento.data, Charsets.UTF_8)) {
+                val azione = String(evento.data, Charsets.UTF_8)
+                if (CasaAlPolso.eAzione(azione)) {
+                    guidaACasa(azione)
+                    return@runBlocking
+                }
+                when (azione) {
                     "uscito" -> Avvisatore.stoUscendo(applicationContext)
                     "successivo" -> Avvisatore.prendiSuccessivo(applicationContext)
                     "sveglio" -> {
@@ -89,6 +102,25 @@ class ServizioOrologio : WearableListenerService() {
         }
     }
 
+    /**
+     * Il viaggio per casa scelto al polso. Con Palina chiusa Android puo' non lasciar partire il servizio
+     * che aggiorna i passi: l'orologio li ha comunque, e sul telefono una notifica invita ad aprirlo.
+     */
+    private suspend fun guidaACasa(azione: String) {
+        val app = applicationContext
+        // il motore che guida ha bisogno dell'orario: con Palina appena svegliata si sta ancora aprendo
+        withTimeoutOrNull(20_000) { Archivio.orario.filterNotNull().first() }
+        val s = CasaAlPolso.viaggio(azione)?.let { Avvisatore.avviaViaggio(app, it) }
+        if (s == null) {
+            // la richiesta e' vecchia: si cerca di nuovo e l'orologio mostra i viaggi di adesso
+            pubblica(Ponte.CASA, casaPerOrologio(app))
+            return
+        }
+        InviaPolso.prepara(app)
+        InviaPolso.aggiorna(app, s, emptyList())
+        if (Avvisatore.fermoInSottofondo) Sveglie.invitaAGuidare(app)
+    }
+
     private suspend fun pubblica(percorso: String, json: String) {
         val dato = PutDataMapRequest.create(percorso).apply {
             dataMap.putString(Ponte.CAMPO_JSON, json)
@@ -97,6 +129,24 @@ class ServizioOrologio : WearableListenerService() {
         }.asPutDataRequest().setUrgent()
         runCatching { withTimeoutOrNull(15_000) { Wearable.getDataClient(applicationContext).putDataItem(dato).await() } }
     }
+}
+
+/** I viaggi per casa da dov'e' il telefono, in JSON. */
+suspend fun casaPerOrologio(context: Context): String {
+    val orario = withTimeoutOrNull(20_000) { Archivio.orario.filterNotNull().first() }
+    val nota = ultimaPosizioneNota()
+    val fresca = nota?.takeIf { System.currentTimeMillis() - it.time < 2 * 60_000L }
+        ?: if (haPermessoPosizione(context)) runCatching { posizioneAttuale(context, 6_000) }.getOrNull() else null
+    val quale = fresca ?: nota
+    // piu' vecchia di un'ora non dice piu' dove sei
+    val ricordata = Archivio.posizioneRicordata(3600_000L)
+    val (qui, quando) = when {
+        quale != null && System.currentTimeMillis() - quale.time < 3600_000L -> Punto(quale.latitude, quale.longitude) to quale.time
+        ricordata != null -> ricordata to Archivio.posizioneRicordataMs()
+        else -> null to 0L
+    }
+    return withTimeoutOrNull(35_000) { CasaAlPolso.cerca(orario, Archivio.ultimoMezzo.value.casa, qui, quando) }
+        ?: CodificaCasa.scrivi(CasaPolso(System.currentTimeMillis(), emptyList(), TestiCasaPolso.NIENTE))
 }
 
 /** Le fermate del [treno] chiesto dall'orologio, come nel dettaglio della corsa sul telefono (calcolo nel motore). */
@@ -121,15 +171,20 @@ suspend fun tabelloneOrologio(
     val qui = ultimaPosizioneNota()?.let { Punto(it.latitude, it.longitude) }
         ?: Archivio.posizioneRicordata()
         ?: if (haPermessoPosizione(context)) runCatching { posizioneAttuale(context, 5_000) }.getOrNull()?.let { Punto(it.latitude, it.longitude) } else null
-    return calcolaTabelloneOrologio(
-        orario,
-        Archivio.preferiti.value,
-        Archivio.fissate.value,
-        qui,
-        adessoMs,
-        seguite,
-        nomi = Archivio.nomi.value,
-        abitudini = Archivio.abitudini.value,
-        conAvvisi = withContext(Dispatchers.IO) { Archivio.lineeConAvvisiAdesso().linee },
-    )
+    // il tuo treno insieme al resto: se la fonte e' lenta si manda quello che si sapeva
+    return coroutineScope {
+        val treni = async { runCatching { withTimeoutOrNull(9_000) { Archivio.guardaTreni(attesaMs = 8_000L) } }.getOrNull() ?: Archivio.vociTreno() }
+        val tabellone = calcolaTabelloneOrologio(
+            orario,
+            Archivio.preferiti.value,
+            Archivio.fissate.value,
+            qui,
+            adessoMs,
+            seguite,
+            nomi = Archivio.nomi.value,
+            abitudini = Archivio.abitudini.value,
+            conAvvisi = withContext(Dispatchers.IO) { Archivio.lineeConAvvisiAdesso().linee },
+        )
+        tabellone.copy(treni = treni.await(), casa = Archivio.ultimoMezzo.value.casa?.haCoordinate == true)
+    }
 }

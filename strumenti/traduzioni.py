@@ -47,6 +47,8 @@ RISORSE_APP = {
     "widget_tragitto_descrizione": "Quando uscire per un tragitto salvato: mezzi, cambi e tempo di viaggio",
     "widget_metro_nome": "Palina: stato della metro",
     "widget_metro_descrizione": "Metro A, B, B1 e C, Metromare e Roma Nord: regolari, interrotte o con stazioni chiuse",
+    "widget_treno_nome": "Palina: il tuo treno",
+    "widget_treno_descrizione": "Il treno che segui: se è in orario, in ritardo o soppresso, senza aprire l'app",
     # i pulsanti nelle impostazioni rapide
     "pulsante_casa": "Portami a casa",
     "pulsante_vicina": "Fermata più vicina",
@@ -73,6 +75,14 @@ WIDGET_IPHONE = [
     "Fine viaggio",
     "Stato della metro",
     "Metro A, B, B1 e C, Metromare e Roma Nord: regolari, interrotte o con stazioni chiuse",
+    "Il tuo treno",
+    "Il treno che segui: se è in orario, in ritardo o soppresso, senza aprire l'app",
+    "Segui un treno: apri la sua stazione, toccalo e poi «Seguilo ogni giorno».",
+    "Oggi",
+    "Domani",
+    "È presto: guardo come va quando manca meno.",
+    "Apri Palina per vedere come va",
+    "Non si sa",
     # i pulsanti del Centro di Controllo
     "Portami a casa",
     "Il percorso più facile da qui a casa",

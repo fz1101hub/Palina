@@ -52,6 +52,7 @@ class PalinaApp : Application() {
             Sveglie.aggiorna(context)
         }
         // ultimo mezzo per casa, biglietto, appuntamenti
+        Archivio.quandoCambiaTreno = { context -> Widget.trenoCambiato(context) }
         Archivio.quandoCambianoSveglie = { context -> Sveglie.aggiorna(context) }
         Archivio.quandoCambiaSveglia = { context -> Avvisatore.svegliaCambiata(context) }
         Sveglie.aggiorna(this)

@@ -13,6 +13,8 @@ import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.Node
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
+import it.palinaroma.ponte.CasaPolso
+import it.palinaroma.ponte.CodificaCasa
 import it.palinaroma.ponte.CodificaCorsa
 import it.palinaroma.ponte.CodificaOrologio
 import it.palinaroma.ponte.CorsaOrologio
@@ -64,6 +66,10 @@ object ArchivioOrologio {
     /** Le ultime partenze dal capolinea chieste (vedi [richiediPartenze]). */
     private val _partenze = MutableStateFlow<PartenzeOrologio?>(null)
     val partenze: StateFlow<PartenzeOrologio?> = _partenze.asStateFlow()
+
+    /** L'ultima risposta a "Portami a casa" (vedi [richiediCasa]). */
+    private val _casa = MutableStateFlow<CasaPolso?>(null)
+    val casa: StateFlow<CasaPolso?> = _casa.asStateFlow()
 
     @Volatile
     private var caricato = false
@@ -122,6 +128,13 @@ object ArchivioOrologio {
         _telefono.value = StatoTelefono.RAGGIUNTO
     }
 
+    /** I viaggi per casa arrivati dal telefono. */
+    fun salvaCasa(json: String) {
+        val nuova = CodificaCasa.leggi(json) ?: return
+        _casa.value = nuova
+        _telefono.value = StatoTelefono.RAGGIUNTO
+    }
+
     /** Ridisegna riquadro, widget e complicazione con i dati nuovi. */
     fun aggiornaSuperfici(context: Context) {
         val app = context.applicationContext
@@ -174,6 +187,9 @@ object ArchivioOrologio {
      */
     suspend fun richiediPartenze(context: Context, richiesta: RichiestaPartenze): Boolean =
         manda(context, Ponte.RICHIESTA_PARTENZE, richiesta.testoJson().toByteArray(Charsets.UTF_8))
+
+    /** Chiede al telefono la strada per casa: arriva poi in [casa] (vedi [Ricevitore]). */
+    suspend fun richiediCasa(context: Context): Boolean = manda(context, Ponte.RICHIESTA_CASA, ByteArray(0))
 
     /** Un messaggio ai telefoni con Palina (o, se non si trovano, a quelli collegati). */
     /** Un messaggio breve al telefono (i pulsanti del viaggio). */
@@ -242,6 +258,7 @@ class Ricevitore : WearableListenerService() {
                 Ponte.TABELLONE -> ArchivioOrologio.salva(applicationContext, json)
                 Ponte.CORSA -> ArchivioOrologio.salvaCorsa(json)
                 Ponte.PARTENZE -> ArchivioOrologio.salvaPartenze(json)
+                Ponte.CASA -> ArchivioOrologio.salvaCasa(json)
                 Ponte.VIAGGIO -> ViaggioAlPolso.salva(applicationContext, json)
             }
         }

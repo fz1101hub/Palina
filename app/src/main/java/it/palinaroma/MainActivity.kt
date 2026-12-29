@@ -46,6 +46,7 @@ import it.palinaroma.dati.fermataDaNome
 import it.palinaroma.dati.leggiRichiestaAvvisami
 import it.palinaroma.dati.Aspetto
 import it.palinaroma.dati.Luogo
+import it.palinaroma.dati.TastiHome
 import it.palinaroma.ui.MeseSchermo
 import it.palinaroma.ui.ImpostazioniSchermo
 import it.palinaroma.ui.SezioneImpostazioniSchermo
@@ -73,6 +74,7 @@ import it.palinaroma.ui.MappaReteSchermo
 import it.palinaroma.ui.PercorsoSempliceSchermo
 import it.palinaroma.ui.SceltaAuto
 import it.palinaroma.ui.SceltaVolo
+import it.palinaroma.ui.SettimanaSchermo
 import it.palinaroma.ui.ViaggioSchermo
 import it.palinaroma.ui.VoloSchermo
 import it.palinaroma.ui.comeLuogo
@@ -176,7 +178,7 @@ class MainActivity : ComponentActivity() {
 }
 
 /** Le schermate che una richiesta apre cosi' come sono. */
-private val SCHERMATE = setOf("ztl", "acqua", "mappa", "incontro", "mese", "storico", "inquadra", "raggio", "novita", "backup", "rete", "vedere", "conviene")
+private val SCHERMATE = setOf("ztl", "acqua", "mappa", "incontro", "mese", "storico", "inquadra", "raggio", "novita", "backup", "rete", "vedere", "conviene", "settimana")
 
 /** Millisecondi della dissolvenza tra una schermata e l'altra. */
 private const val DURATA_PASSAGGIO = 220
@@ -418,22 +420,12 @@ private fun Navigazione() {
                 apriTragitto = apriTragitto,
                 apriTragittoVerso = apriTragittoVerso,
                 apriScendi = { vai("scendi") },
-                apriStato = { vai("stato") },
-                apriMese = { vai("mese") },
+                apriPulsante = { codice ->
+                    if (codice == TastiHome.VOLO) SceltaVolo.apri()
+                    vai(codice)
+                },
                 apriRichiesta = { Richieste.vai(it) },
                 apriViaggio = { vai("viaggio") },
-                apriMappa = { vai("mappa") },
-                apriIncontro = { vai("incontro") },
-                apriVolo = {
-                    SceltaVolo.apri()
-                    vai("volo")
-                },
-                apriAcqua = { vai("acqua") },
-                apriZtl = { vai("ztl") },
-                apriInquadra = { vai("inquadra") },
-                apriRaggio = { vai("raggio") },
-                apriRete = { vai("rete") },
-                apriVedere = { vai("vedere") },
             )
         }
         composable(
@@ -453,6 +445,7 @@ private fun Navigazione() {
                     )
                 },
                 apriAcqua = { f -> vai("acqua?da=${f.lat},${f.lon}&nome=" + Uri.encode(f.nome)) },
+                apriFermata = apriFermata,
                 comeArrivare = { fermata ->
                     StatoTragitto.verso(fermata.comeLuogo())
                     apriTragitto()
@@ -536,6 +529,9 @@ private fun Navigazione() {
         }
         composable("rete") {
             MappaReteSchermo(indietro = indietro, apriFermata = apriFermata)
+        }
+        composable("settimana") {
+            SettimanaSchermo(indietro = indietro, apri = { Richieste.vai(it) }, scegli = { vai("impostazioni/notifiche?ancora=settimana") })
         }
         composable("vedere") {
             DaVedereSchermo(

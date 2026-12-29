@@ -24,32 +24,32 @@ class SuggerimentiTest {
     @Test
     fun pulsantiDellaHome() {
         val s = SceltaPulsanti()
-        assertEquals(listOf("stato", "rete", "mappa", "timbra"), PulsantiHome.inHome(s, emptySet()))
-        assertEquals(listOf("stato", "rete", "mappa"), PulsantiHome.inHome(s, setOf("timbra", "mese")))
-        assertFalse("mese" in PulsantiHome.inAltro(s, setOf("timbra", "mese")))
-        assertEquals(PulsantiHome.TUTTI.size, PulsantiHome.voci(s).size)
+        assertEquals(listOf("stato", "rete", "mappa", "timbra"), TastiHome.inHome(s, emptySet()))
+        assertEquals(listOf("stato", "rete", "mappa"), TastiHome.inHome(s, setOf("timbra", "mese")))
+        assertFalse("mese" in TastiHome.inAltro(s, setOf("timbra", "mese")))
+        assertEquals(TastiHome.TUTTI.size, TastiHome.voci(s).size)
         // acceso: va in fondo a quelli in Home
-        val conVolo = PulsantiHome.mostra(s, "volo", true)
-        assertEquals("volo", PulsantiHome.inHome(conVolo, emptySet()).last())
-        val prima = PulsantiHome.sposta(PulsantiHome.sposta(conVolo, "volo", su = true), "volo", su = true)
-        assertEquals(listOf("stato", "rete", "volo", "mappa", "timbra"), PulsantiHome.inHome(prima, emptySet()))
-        assertEquals(prima, PulsantiHome.sposta(prima, "stato", su = true))
+        val conVolo = TastiHome.mostra(s, "volo", true)
+        assertEquals("volo", TastiHome.inHome(conVolo, emptySet()).last())
+        val prima = TastiHome.sposta(TastiHome.sposta(conVolo, "volo", su = true), "volo", su = true)
+        assertEquals(listOf("stato", "rete", "volo", "mappa", "timbra"), TastiHome.inHome(prima, emptySet()))
+        assertEquals(prima, TastiHome.sposta(prima, "stato", su = true))
         assertEquals(prima, CodificaPulsanti.leggi(CodificaPulsanti.scrivi(prima)))
-        val senza = PulsantiHome.mostra(prima, "stato", false)
-        assertEquals(listOf("rete", "volo", "mappa", "timbra"), PulsantiHome.inHome(senza, emptySet()))
-        assertTrue("stato" in PulsantiHome.inAltro(senza, emptySet()))
-        assertEquals(listOf("mappa", "rete", "volo", "timbra"), PulsantiHome.inHome(PulsantiHome.conOrdine(senza, listOf("mappa", "rete", "stato", "volo")), emptySet()))
+        val senza = TastiHome.mostra(prima, "stato", false)
+        assertEquals(listOf("rete", "volo", "mappa", "timbra"), TastiHome.inHome(senza, emptySet()))
+        assertTrue("stato" in TastiHome.inAltro(senza, emptySet()))
+        assertEquals(listOf("mappa", "rete", "volo", "timbra"), TastiHome.inHome(TastiHome.conOrdine(senza, listOf("mappa", "rete", "stato", "volo")), emptySet()))
         // tutti nascosti: resta solo "Altro"
-        assertEquals(emptyList<String>(), PulsantiHome.inHome(PulsantiHome.TUTTI.fold(s) { v, c -> PulsantiHome.mostra(v, c, false) }, emptySet()))
+        assertEquals(emptyList<String>(), TastiHome.inHome(TastiHome.TUTTI.fold(s) { v, c -> TastiHome.mostra(v, c, false) }, emptySet()))
     }
 
     @Test
     fun pulsantiDiUnaVersioneDiversa() {
         // "volo" non c'era ancora: finisce in "Altro"; uno che non c'e' piu' sparisce
         val s = CodificaPulsanti.leggi("""{"ordine":["rete","vecchio","stato"],"nascosti":["stato","vecchio"]}""")
-        assertEquals(listOf("rete", "mappa", "timbra"), PulsantiHome.inHome(s, emptySet()))
-        assertTrue("volo" in PulsantiHome.inAltro(s, emptySet()))
-        assertEquals(PulsantiHome.TUTTI.toSet(), s.ordine.toSet())
+        assertEquals(listOf("rete", "mappa", "timbra"), TastiHome.inHome(s, emptySet()))
+        assertTrue("volo" in TastiHome.inAltro(s, emptySet()))
+        assertEquals(TastiHome.TUTTI.toSet(), s.ordine.toSet())
         assertEquals(SceltaPulsanti(), CodificaPulsanti.leggi("{rotto"))
         assertEquals(SceltaPulsanti(), CodificaPulsanti.leggi(null))
     }

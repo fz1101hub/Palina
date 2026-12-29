@@ -2,6 +2,7 @@
 
 package it.palinaroma.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +29,8 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -62,6 +65,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import it.palinaroma.dati.TestiSuggerimenti
+import it.palinaroma.dati.aspettaIlProssimo
+import it.palinaroma.dati.cercaConsiglioPiedi
+import it.palinaroma.dati.ConsiglioPiedi
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.titoloPromemoria
 import it.palinaroma.dati.minutiProposti
@@ -129,6 +136,7 @@ fun FermataSchermo(
     apriCorsa: (RichiestaCorsa) -> Unit,
     comeArrivare: (Fermata) -> Unit,
     apriAcqua: (Fermata) -> Unit = {},
+    apriFermata: (String) -> Unit = {},
 ) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val preferiti by Archivio.preferiti.collectAsStateWithLifecycle()
@@ -275,6 +283,18 @@ fun FermataSchermo(
         }
     }
 
+    // "Fai prima a piedi": a parte e al piu' ogni 45 secondi, i tempi non lo aspettano
+    val suggerimenti by Archivio.suggerimenti.collectAsStateWithLifecycle()
+    var consiglio by remember(fermataId) { mutableStateOf<ConsiglioPiedi?>(null) }
+    var consiglioMs by remember(fermataId) { mutableLongStateOf(0L) }
+    LaunchedEffect(aggiornatoAlle, suggerimenti, fissate) {
+        val orarioAperto = o ?: return@LaunchedEffect
+        val adessoQui = System.currentTimeMillis()
+        if (!suggerimenti || aggiornatoAlle == 0L || (consiglio != null && adessoQui - consiglioMs < 45_000L)) return@LaunchedEffect
+        consiglio = cercaConsiglioPiedi(orarioAperto, fermataId, ancoraAttesi(arrivi.orEmpty(), adessoQui / 1000), fissate, adessoQui)
+        consiglioMs = adessoQui
+    }
+
     // Se l'aggiornamento non riesce (per esempio senza rete) i mezzi gia' passati spariscono da soli.
     val visibili = remember(arrivi, adesso) { arrivi?.let { ancoraAttesi(it, adesso) } }
     val diviso = remember(visibili, fissate) { visibili?.let { dividiArrivi(it, fissate) } }
@@ -352,6 +372,9 @@ fun FermataSchermo(
                         )
                     }
                 }
+                consiglio?.takeIf { suggerimenti && adessoMs - consiglioMs < 150_000L }?.let { c ->
+                    item(key = "fai-prima") { CartaFaiPrima(c) { apriFermata(c.fermataId) } }
+                }
                 val d = diviso
                 if (d != null) {
                     item {
@@ -362,6 +385,7 @@ fun FermataSchermo(
                             conFissate = fissate.isNotEmpty(),
                             adesso = adesso,
                             affidabilita = affidabilita,
+                            suggerimenti = suggerimenti,
                             testoVuoto = when {
                                 errore != null || aggiornatoAlle == 0L -> null
                                 soloTempoReale -> tx("Nessun mezzo seguito in tempo reale nei prossimi 90 minuti.")
@@ -562,6 +586,7 @@ private fun TabelloneFermata(
     conFissate: Boolean,
     adesso: Long,
     affidabilita: DatiAffidabilita?,
+    suggerimenti: Boolean,
     testoVuoto: String?,
     apri: (Arrivo) -> (() -> Unit)?,
     fissa: (String) -> Unit,
@@ -576,7 +601,7 @@ private fun TabelloneFermata(
         if (conFissate) {
             TitolettoTabellone(tx("Le tue linee"), Accento)
             diviso.fissate.forEach { a ->
-                RigaArrivo(a, adesso, affidabilita, fissata = true, ultima = ultime[chiaveArrivo(a)], apri = apri(a), fissa = { fissa(a.lineaId) }, avvisa = { avvisa(a) })
+                RigaArrivo(a, adesso, affidabilita, suggerimenti, fissata = true, ultima = ultime[chiaveArrivo(a)], apri = apri(a), fissa = { fissa(a.lineaId) }, avvisa = { avvisa(a) })
             }
             diviso.senzaPassaggi.forEach { id ->
                 RigaFissataVuota(nomiLinee[id] ?: id, id, togli = { fissa(id) })
@@ -591,10 +616,27 @@ private fun TabelloneFermata(
             )
         }
         diviso.altre.forEach { a ->
-            RigaArrivo(a, adesso, affidabilita, fissata = false, ultima = ultime[chiaveArrivo(a)], apri = apri(a), fissa = { fissa(a.lineaId) }, avvisa = { avvisa(a) })
+            RigaArrivo(a, adesso, affidabilita, suggerimenti, fissata = false, ultima = ultime[chiaveArrivo(a)], apri = apri(a), fissa = { fissa(a.lineaId) }, avvisa = { avvisa(a) })
         }
         if (diviso.fissate.isEmpty() && diviso.altre.isEmpty() && testoVuoto != null) {
             Text(testoVuoto, color = Secondario, modifier = Modifier.padding(vertical = 16.dp))
+        }
+    }
+}
+
+/** "Fai prima a piedi": toccandola si apre l'altra fermata, per vedere i suoi tempi. */
+@Composable
+private fun CartaFaiPrima(c: ConsiglioPiedi, apri: () -> Unit) {
+    Card(
+        onClick = apri,
+        colors = CardDefaults.cardColors(containerColor = AccentoFondo),
+        border = BorderStroke(1.dp, Oro),
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth().testTag("fai-prima").semantics(mergeDescendants = true) { contentDescription = TestiSuggerimenti.A_PIEDI + ". " + c.testo },
+    ) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp).clearAndSetSemantics { }, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text("🚶 " + TestiSuggerimenti.A_PIEDI, fontWeight = FontWeight.Bold, color = Accento)
+            Text(c.testo, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -610,6 +652,7 @@ private fun RigaArrivo(
     arrivo: Arrivo,
     adesso: Long,
     affidabilita: DatiAffidabilita?,
+    suggerimenti: Boolean,
     fissata: Boolean,
     ultima: String?,
     apri: (() -> Unit)?,
@@ -617,8 +660,10 @@ private fun RigaArrivo(
     avvisa: () -> Unit,
 ) {
     val primo = arrivo.passaggi.first()
+    // "Questo è pieno: il prossimo passa 4 min dopo"
+    val consiglio = if (suggerimenti) aspettaIlProssimo(arrivo, adesso) else null
     val frase = fraseArrivo(arrivo, adesso) + (ultima?.let { " ($it)." } ?: "") +
-        (testoAffollamento(primo.affollamento)?.let { " ($it)." } ?: "")
+        (testoAffollamento(primo.affollamento)?.let { " ($it)." } ?: "") + (consiglio?.let { " $it" } ?: "")
     val reteLinea = Rete.di(arrivo.lineaId)
     Column {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -657,6 +702,9 @@ private fun RigaArrivo(
                     val poi = dettagliArrivo(arrivo, adesso, affidabilita)
                     if (poi.isNotEmpty()) {
                         Text(poi, style = MaterialTheme.typography.bodySmall, color = Secondario)
+                    }
+                    if (consiglio != null) {
+                        Text(consiglio, style = MaterialTheme.typography.bodySmall, color = Accento, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("aspetta-il-prossimo"))
                     }
                     // dalla sera: e' l'ultimo (o il penultimo) di oggi
                     if (!ultima.isNullOrEmpty()) {

@@ -165,6 +165,9 @@ object Avvisatore {
      */
     private var daAvviare = false
 
+    /** Il servizio che aggiorna i passi non e' potuto partire: serve aprire Palina. */
+    val fermoInSottofondo: Boolean get() = daAvviare
+
     private fun avviaServizio(context: Context) {
         daAvviare = runCatching { ContextCompat.startForegroundService(context, Intent(context, ServizioAvviso::class.java)) }
             .onFailure { Log.w("Avvisatore", "servizio non avviato", it) }

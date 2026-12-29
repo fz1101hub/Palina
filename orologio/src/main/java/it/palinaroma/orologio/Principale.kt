@@ -76,6 +76,7 @@ import it.palinaroma.ponte.TabelloneOrologio
 import it.palinaroma.ponte.TrenoOrologio
 import it.palinaroma.dati.tx
 import it.palinaroma.dati.txn
+import it.palinaroma.dati.vistaTreno
 import it.palinaroma.ponte.Seguimento
 import it.palinaroma.ponte.seguimento
 import it.palinaroma.ponte.chiaveLinea
@@ -186,7 +187,13 @@ fun AppPalina(apertura: MutableStateFlow<String?>) {
     NotifichePerIlViaggio()
     SwipeDismissableNavHost(navController = navigazione, startDestination = "elenco") {
         composable("elenco") {
-            SchermataPalina(adesso, { navigazione.navigate("viaggio") }) { f, r -> navigazione.navigate(rottaRiga(f.id, r.chiaveLinea, r.capolinea)) }
+            SchermataPalina(adesso, { navigazione.navigate("viaggio") }, { navigazione.navigate("casa") }, { navigazione.navigate(rottaTreno(it)) }) { f, r ->
+                navigazione.navigate(rottaRiga(f.id, r.chiaveLinea, r.capolinea))
+            }
+        }
+        composable("casa") {
+            // cominciato il viaggio, indietro si torna all'elenco
+            ContenutoCasa(apriViaggio = { navigazione.navigate("viaggio") { popUpTo("elenco") } }) { contenuto -> Schermo(contenuto = contenuto) }
         }
         composable("viaggio") {
             ContenutoViaggio(adesso * 1000) { contenuto -> Schermo(contenuto = contenuto) }
@@ -242,7 +249,13 @@ private fun Nota(testo: String, colore: Color = GrigioOrologio) {
 }
 
 @Composable
-fun SchermataPalina(adesso: Long, apriViaggio: () -> Unit, apriRiga: (FermataOrologio, RigaOrologio) -> Unit) {
+fun SchermataPalina(
+    adesso: Long,
+    apriViaggio: () -> Unit,
+    apriCasa: () -> Unit = {},
+    apriTreno: (TrenoOrologio) -> Unit = {},
+    apriRiga: (FermataOrologio, RigaOrologio) -> Unit,
+) {
     val context = LocalContext.current
     val tabellone by ArchivioOrologio.tabellone.collectAsStateWithLifecycle()
     val telefono by ArchivioOrologio.telefono.collectAsStateWithLifecycle()
@@ -275,8 +288,20 @@ fun SchermataPalina(adesso: Long, apriViaggio: () -> Unit, apriRiga: (FermataOro
                 )
             }
         } else {
+            // con un viaggio gia' in corso non serve
+            if (t.casa && viaggio == null) item { PulsanteCasa(apriCasa) }
+            val treno = voceAdesso(t.treni, adesso * 1000)
+            val vista = vistaTreno(t.treni, adesso * 1000)
+            val traPoco = treno != null && treno.parte - adesso * 1000 < TRENO_IN_CIMA_MS
+            val scheda: ScalingLazyListScope.() -> Unit = {
+                if (treno != null && vista != null) item {
+                    SchedaTreno(vista) { apriTreno(TrenoOrologio(null, treno.fermataId, treno.lineaId, treno.direzione, treno.parte / 1000, null, null)) }
+                }
+            }
+            if (traPoco) scheda()
             t.nota?.let { nota -> item { Nota(nota) } }
             items(t.fermate, key = { it.id }) { f -> SchedaFermata(f, adesso) { r -> apriRiga(f, r) } }
+            if (!traPoco) scheda()
             item { TestoAggiornato(t, telefono, adesso) }
         }
         item {

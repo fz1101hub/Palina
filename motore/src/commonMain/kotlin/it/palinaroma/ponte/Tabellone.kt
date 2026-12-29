@@ -433,6 +433,13 @@ fun testoDistanza(metri: Int): String =
 /** Un tabellone di esempio, per le prove e le anteprime. [adesso] in secondi. */
 fun tabelloneDiEsempio(adesso: Long): TabelloneOrologio = TabelloneOrologio(
     creato = adesso * 1000,
+    treni = listOf(
+        VoceTreno(
+            "t", tx("{0} delle {1}", "Metromare", oraARoma((adesso + 1500) * 1000)), tx("da {0} verso {1}", "Basilica San Paolo", "Cristoforo Colombo"), "F:RL_SANPAOLO", "F:ROMALIDO", 0, (adesso + 1500) * 1000,
+            6, "ritardo", tx("+{0} min", 6), tx("{0} min di ritardo: parte alle {1}.", 6, oraARoma((adesso + 1860) * 1000)), adesso * 1000,
+        ),
+    ),
+    casa = true,
     fermate = listOf(
         FermataOrologio(
             id = "F:RL_SANPAOLO",

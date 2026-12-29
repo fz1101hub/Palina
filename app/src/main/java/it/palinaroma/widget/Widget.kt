@@ -29,6 +29,10 @@ import it.palinaroma.R
 import it.palinaroma.dati.Archivio
 import it.palinaroma.dati.StatoFerro
 import it.palinaroma.dati.TestiStatoMetro
+import it.palinaroma.dati.TestiTreno
+import it.palinaroma.dati.VoceTreno
+import it.palinaroma.dati.vistaTreno
+import it.palinaroma.dati.vociDaGuardare
 import it.palinaroma.dati.oraARoma
 import it.palinaroma.dati.statoFerroAdesso
 import it.palinaroma.dati.tx
@@ -69,6 +73,9 @@ class WidgetTragitto : WidgetPalina()
 
 /** Lo stato della metro: sei linee a colpo d'occhio. */
 class WidgetMetro : WidgetPalina()
+
+/** Il treno di ogni giorno: se e' in orario, in ritardo o soppresso. */
+class WidgetTreno : WidgetPalina()
 
 abstract class WidgetPalina : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -114,7 +121,7 @@ class RicevitoreWidget : BroadcastReceiver() {
                 Widget.programmaMinuto(context)
                 // dati vecchi di un quarto d'ora: si richiedono
                 val dati = CodificaWidget.leggi(Archivio.datiWidget())
-                if (dati == null || System.currentTimeMillis() - dati.creato > 15 * 60_000L) Widget.chiediDati(context, forza = false)
+                if (dati == null || System.currentTimeMillis() - dati.creato > 15 * 60_000L || Widget.trenoDaGuardare(context)) Widget.chiediDati(context, forza = false)
             }
             Widget.TOCCA -> Widget.chiediDati(context, forza = true)
         }
@@ -149,7 +156,7 @@ object Widget {
     const val TOCCA = "it.palinaroma.widget.TOCCA"
     private const val LAVORO = 4711
 
-    private val classi = listOf(WidgetTabellone::class.java, WidgetVicina::class.java, WidgetTragitto::class.java, WidgetMetro::class.java)
+    private val classi = listOf(WidgetTabellone::class.java, WidgetVicina::class.java, WidgetTragitto::class.java, WidgetMetro::class.java, WidgetTreno::class.java)
 
     private fun ids(context: Context, classe: Class<*>): IntArray =
         AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, classe))
@@ -218,6 +225,19 @@ object Widget {
     private fun scelte(context: Context, classe: Class<*>): List<String> =
         ids(context, classe).map { scelta(context, it) }.filter { it.isNotEmpty() }.distinct()
 
+    /** Il treno parte tra poco e lo si e' guardato da un po': qui si guarda piu' spesso che per gli altri. */
+    fun trenoDaGuardare(context: Context): Boolean = ids(context, WidgetTreno::class.java).isNotEmpty() &&
+        Archivio.mieiTreni.value.let { treni -> vociDaGuardare(treni, Archivio.vociTreno(), System.currentTimeMillis(), TRENO_OGNI_MS).isNotEmpty() }
+
+    private const val TRENO_OGNI_MS = 8 * 60_000L
+
+    /** I treni seguiti sono cambiati, o si e' appena guardato come vanno. */
+    fun trenoCambiato(context: Context) {
+        if (ids(context, WidgetTreno::class.java).isEmpty()) return
+        disegnaTutti(context)
+        if (trenoDaGuardare(context)) chiediDati(context, forza = false)
+    }
+
     /** Calcola i dati dei widget con il motore e li ridisegna. */
     suspend fun calcola(context: Context, forza: Boolean) {
         withTimeoutOrNull(20_000) { Archivio.pronto.first { it } }
@@ -238,6 +258,7 @@ object Widget {
             tabellonePrima = prima?.tabellone,
         )
         Archivio.salvaDatiWidget(CodificaWidget.scrivi(dati))
+        if (ids(context, WidgetTreno::class.java).isNotEmpty()) Archivio.guardaTreni(ogniMs = if (forza) 60_000L else 4 * 60_000L)
         if (ids(context, WidgetMetro::class.java).isNotEmpty()) Archivio.salvaStatoFerro(statoFerroAdesso(orario, System.currentTimeMillis()))
         disegnaTutti(context)
     }
@@ -255,6 +276,7 @@ object Widget {
                     WidgetTabellone::class.java -> tabellone(context, dati, adesso, scelta, id)
                     WidgetVicina::class.java -> vicina(context, dati, adesso)
                     WidgetMetro::class.java -> metro(context, Archivio.statoFerro())
+                    WidgetTreno::class.java -> treno(context, Archivio.vociTreno(), adesso)
                     else -> tragitto(context, dati, adesso, scelta, id)
                 }
                 runCatching { gestore.updateAppWidget(id, vista) }
@@ -297,11 +319,43 @@ object Widget {
         return v
     }
 
+    /** Il prossimo treno seguito: toccando si aprono i suoi tempi, o si guarda di nuovo se si sa poco. */
+    internal fun treno(context: Context, voci: List<VoceTreno>, adessoMs: Long): RemoteViews {
+        val v = RemoteViews(context.packageName, R.layout.widget_treno)
+        val t = vistaTreno(voci, adessoMs)
+        v.setTextViewText(R.id.etichetta, TestiTreno.TITOLO.uppercase())
+        v.setTextViewText(R.id.ora, t?.giorno.orEmpty())
+        v.setTextViewText(R.id.nome, t?.titolo.orEmpty())
+        v.setTextViewText(R.id.capolinea1, t?.sotto.orEmpty())
+        v.setTextViewText(R.id.stato1, t?.stato.orEmpty())
+        v.setTextViewText(R.id.nota, if (t == null) TestiTreno.NESSUNO else listOf(t.testo, t.guardato).filter { it.isNotEmpty() }.joinToString(" "))
+        for (id in listOf(R.id.nome, R.id.capolinea1, R.id.stato1)) v.setViewVisibility(id, if (t == null) View.GONE else View.VISIBLE)
+        v.setInt(R.id.nota, "setMaxLines", if (t == null) 4 else 2)
+        val colore = when (t?.codice) {
+            "orario" -> R.color.widget_regolare
+            "ritardo" -> R.color.widget_avviso
+            "problema" -> R.color.widget_ferma
+            else -> R.color.widget_tenue
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) v.setColor(R.id.stato1, "setTextColor", colore) else v.setTextColor(R.id.stato1, context.getColor(colore))
+        v.setContentDescription(R.id.radice, t?.perVoce ?: TestiTreno.NESSUNO)
+        v.setOnClickPendingIntent(
+            R.id.radice,
+            when {
+                t == null -> apri(context, 15, "impostazioni:notifiche:treno")
+                t.codice == "vecchio" -> tocca(context)
+                else -> apri(context, 16, "fermata:" + t.fermataId)
+            },
+        )
+        return v
+    }
+
     /** Un widget disegnato ([tipo] "tabellone", "vicina", "tragitto"): per le prove. */
     internal fun vista(context: Context, tipo: String, dati: DatiWidget?, adessoMs: Long, scelta: String = ""): RemoteViews = when (tipo) {
         "tabellone" -> tabellone(context, dati, adessoMs, scelta, 0)
         "vicina" -> vicina(context, dati, adessoMs)
         "metro" -> metro(context, Archivio.statoFerro())
+        "treno" -> treno(context, Archivio.vociTreno(), adessoMs)
         else -> tragitto(context, dati, adessoMs, scelta, 0)
     }
 

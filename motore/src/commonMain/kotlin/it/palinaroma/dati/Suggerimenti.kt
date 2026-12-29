@@ -12,6 +12,9 @@ import kotlinx.coroutines.withContext
 /** La scelta delle Impostazioni: l'app la salva e la rimette all'avvio. */
 object OpzioniFermata {
     var suggerimenti: Boolean = true
+
+    /** Per le prove delle schermate: consigli finti, perche' quelli veri dipendono dal traffico. */
+    var prova: Boolean = false
 }
 
 object TestiSuggerimenti {
@@ -33,6 +36,7 @@ private const val PROSSIMO_IGNOTO = 5
 fun aspettaIlProssimo(a: Arrivo, adesso: Long): String? {
     val primo = a.passaggi.getOrNull(0) ?: return null
     val dopo = a.passaggi.getOrNull(1) ?: return null
+    if (OpzioniFermata.prova && primo.avviso == null) return tx("Questo è pieno: il prossimo passa {0} min dopo ({1}).", minutiAttesa(dopo.orario, primo.orario).coerceAtLeast(1), tx("posti liberi"))
     if (primo.avviso != null || dopo.avviso != null || !primo.tracciato || !dopo.tracciato || primo.orario - adesso > 15 * 60) return null
     val qui = livelloAffollamento(primo.affollamento)
     val poi = livelloAffollamento(dopo.affollamento)
@@ -185,11 +189,11 @@ private fun nomeCortoArrivo(a: Arrivo): String = if (a.lineaId in LineeFerro.TUT
  * Cerca il consiglio per la fermata, con il tempo reale delle fermate intorno. Null se non serve o non si
  * riesce: e' un di piu', la schermata non lo aspetta.
  */
-suspend fun cercaConsiglioPiedi(orario: Orario, fermataId: String, arrivi: List<Arrivo>, fissate: Set<String>, adessoMs: Long): ConsiglioPiedi? = try {
+suspend fun cercaConsiglioPiedi(orario: Orario, fermataId: String, arrivi: List<Arrivo>, fissate: Set<String>, adessoMs: Long): ConsiglioPiedi? {
+    if (OpzioniFermata.prova) return consiglioDiEsempio()
     val attese = attesePerConsiglio(arrivi, fissate, adessoMs / 1000)
-    if (attese.isEmpty()) {
-        null
-    } else {
+    if (attese.isEmpty()) return null
+    return try {
         withContext(dispatcherDati) {
             val fermata = orario.fermata(fermataId)
             val rete = if (fermata == null) null else orario.caricaReteOraria(giornoDiServizio(adessoMs))
@@ -201,9 +205,14 @@ suspend fun cercaConsiglioPiedi(orario: Orario, fermataId: String, arrivi: List<
                 consiglioPiedi(rete, fermata, stesse, attese, vicine, adessoMs)
             }
         }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
     }
-} catch (e: CancellationException) {
-    throw e
-} catch (_: Exception) {
-    null
 }
+
+private fun consiglioDiEsempio() = ConsiglioPiedi(
+    "", tx("{0} passa tra {1} min. A {2} min a piedi, da {3}, c'è {4} tra {5} min: a {6} arrivi {7} min prima.", "64", 18, 5, "Argentina", "40", 7, "Termini", 9),
+    "70240", "Argentina", "40", 41.8955, 12.4769, 9,
+)

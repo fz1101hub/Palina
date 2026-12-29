@@ -247,6 +247,15 @@ fun DettaglioTragittoSchermo(indice: Int, indietro: () -> Unit, apriFermata: (St
                             )
                         }
                     }
+                    // il cambio stretto o a rischio, prima del mezzo che si puo' perdere
+                    StatoTragitto.cambi[tragitto.chiave]?.firstOrNull { it.tratto == i }?.let { c ->
+                        item(key = "cambio-$i") {
+                            Text(
+                                "⚠️ " + c.testo, style = MaterialTheme.typography.bodySmall, color = Accento, fontWeight = if (c.aRischio) FontWeight.Bold else null,
+                                modifier = Modifier.padding(start = 52.dp, end = 16.dp, top = 4.dp, bottom = 4.dp).testTag("cambio-dettaglio"),
+                            )
+                        }
+                    }
                     item(key = "tratto-$i") {
                         if (tratto.aPiedi) BloccoAPiedi(tratto) else BloccoMezzo(tratto, vetture[i], adesso, apriFermata, remember(tragitto, i) { uscitaDelTratto(tragitto, i, OpzioniTragitti.senzaGradini) })
                     }

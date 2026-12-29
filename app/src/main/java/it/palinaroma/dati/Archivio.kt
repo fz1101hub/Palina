@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
@@ -156,6 +158,18 @@ object Archivio {
     private val _mieiTreni = MutableStateFlow<List<MioTreno>>(emptyList())
     val mieiTreni: StateFlow<List<MioTreno>> = _mieiTreni.asStateFlow()
 
+    /** I pulsanti in cima alla Home: quali e in che ordine. Vale per questo telefono. */
+    private val _pulsanti = MutableStateFlow(SceltaPulsanti())
+    val pulsanti: StateFlow<SceltaPulsanti> = _pulsanti.asStateFlow()
+
+    /** "Fai prima a piedi" e "aspetta il prossimo" alla fermata: accesi finche' non li si spegne. */
+    private val _suggerimenti = MutableStateFlow(true)
+    val suggerimenti: StateFlow<Boolean> = _suggerimenti.asStateFlow()
+
+    /** "La tua settimana": spenta finche' non la si accende. */
+    private val _settimana = MutableStateFlow(SceltaSettimana())
+    val settimana: StateFlow<SceltaSettimana> = _settimana.asStateFlow()
+
     /** Il buongiorno: acceso finche' non lo si spegne. */
     private val _buongiorno = MutableStateFlow(SceltaBuongiorno())
     val buongiorno: StateFlow<SceltaBuongiorno> = _buongiorno.asStateFlow()
@@ -210,6 +224,9 @@ object Archivio {
 
     /** Chi deve rimettere le sveglie (ultimo mezzo, biglietto, appuntamenti) quando cambia una scelta. */
     var quandoCambianoSveglie: ((Context) -> Unit)? = null
+
+    /** Chi ridisegna il widget "Il tuo treno". */
+    var quandoCambiaTreno: ((Context) -> Unit)? = null
 
     /** "Svegliami alla fermata" cambiata. */
     var quandoCambiaSveglia: ((Context) -> Unit)? = null
@@ -270,6 +287,10 @@ object Archivio {
         _mappaDalVivo.value = impostazioni.getBoolean("mappa_dal_vivo", true)
         _semplice.value = impostazioni.getBoolean("semplice", false)
         _svegliami.value = impostazioni.getString("svegliami", null).orEmpty()
+        _pulsanti.value = CodificaPulsanti.leggi(memoriaQui.getString("pulsanti_home", null))
+        _suggerimenti.value = impostazioni.getBoolean("suggerimenti", true)
+        OpzioniFermata.suggerimenti = _suggerimenti.value
+        _settimana.value = CodificaSettimana.leggi(memoriaQui.getString("settimana", null))
         _buongiorno.value = CodificaBuongiorno.leggi(memoriaQui.getString("buongiorno", null))
         _mieiTreni.value = CodificaMioTreno.leggi(memoriaQui.getString("miei_treni", null))
         _avvisoBlocco.value = memoriaQui.getBoolean("avviso_blocco", false)
@@ -555,8 +576,10 @@ object Archivio {
     fun partenzeNote(): Map<String, PartenzeTragitto> = partenze.value.ifEmpty { CodificaWidget.leggi(datiWidget())?.partenze.orEmpty() }
 
     /** Le linee e le fermate di cui arrivano gli avvisi, con le scelte di adesso. */
-    fun lineeConAvvisiAdesso(): LeTueLinee =
-        lineeConAvvisi(sceltaAvvisi.value, leMieLinee(), lineeFrequenti(lineeUsate.value, System.currentTimeMillis()))
+    fun lineeConAvvisiAdesso(): LeTueLinee = lineeConAvvisi(sceltaAvvisi.value, leMieLinee(), lineeSpesso())
+
+    /** Le linee usate spesso nelle ultime settimane. */
+    fun lineeSpesso(): Set<String> = lineeFrequenti(lineeUsate.value, System.currentTimeMillis())
 
     /** Quando si e' letto l'ultima volta il feed dei bus per gli avvisi (0: mai). */
     var avvisiFeedMs: Long
@@ -634,6 +657,27 @@ object Archivio {
         impostazioni.edit().putBoolean("mappa_dal_vivo", si).apply()
     }
 
+    fun impostaPulsanti(scelta: SceltaPulsanti) {
+        _pulsanti.value = scelta
+        memoriaQui.edit().putString("pulsanti_home", CodificaPulsanti.scrivi(scelta)).apply()
+    }
+
+    fun impostaSuggerimenti(si: Boolean) {
+        _suggerimenti.value = si
+        OpzioniFermata.suggerimenti = si
+        impostazioni.edit().putBoolean("suggerimenti", si).apply()
+    }
+
+    /** Come il buongiorno: arriva da questo telefono, la scelta resta qui. */
+    fun impostaSettimana(scelta: SceltaSettimana) {
+        _settimana.value = scelta
+        memoriaQui.edit().putString("settimana", CodificaSettimana.scrivi(scelta)).putLong("settimana_dal", System.currentTimeMillis()).apply()
+        quandoCambianoSveglie?.invoke(app)
+    }
+
+    /** Da quando vale: spostando giorno e ora non arriva subito quella di prima. */
+    fun settimanaDal(): Long = memoriaQui.getLong("settimana_dal", 0L)
+
     fun impostaSvegliami(codice: String) {
         _svegliami.value = codice
         impostazioni.edit().putString("svegliami", codice).apply()
@@ -647,6 +691,8 @@ object Archivio {
     private fun scriviMieiTreni(nuovi: List<MioTreno>) {
         _mieiTreni.value = nuovi
         memoriaQui.edit().putString("miei_treni", CodificaMioTreno.scrivi(nuovi)).apply()
+        // il widget cambia subito; come va il treno lo guarda il prossimo aggiornamento
+        salvaVociTreno(prossimeVociTreno(nuovi, vociTreno(), System.currentTimeMillis()))
         quandoCambianoSveglie?.invoke(app)
     }
 
@@ -781,6 +827,30 @@ object Archivio {
 
     fun salvaStatoFerro(s: StatoFerro) {
         memoriaQui.edit().putString("stato_ferro", CodificaStatoFerro.scrivi(s)).apply()
+    }
+
+    /** Le prossime partenze dei treni seguiti, per il widget e l'orologio. */
+    fun vociTreno(): List<VoceTreno> = if (::app.isInitialized) CodificaVociTreno.leggi(memoriaQui.getString("voci_treno", null)) else emptyList()
+
+    fun salvaVociTreno(voci: List<VoceTreno>) {
+        val testo = CodificaVociTreno.scrivi(voci)
+        if (testo == memoriaQui.getString("voci_treno", null)) return
+        memoriaQui.edit().putString("voci_treno", testo).apply()
+        quandoCambiaTreno?.invoke(app)
+    }
+
+    private val unTreno = Mutex()
+
+    /** Guarda come vanno i treni che partono tra poco (se non lo si e' appena fatto). */
+    suspend fun guardaTreni(ogniMs: Long = 4 * 60_000L, attesaMs: Long = 12_000L): List<VoceTreno> = unTreno.withLock {
+        val elenco = _mieiTreni.value
+        val o = orario.value
+        val voci = if (elenco.isEmpty() || o == null) prossimeVociTreno(elenco, vociTreno(), System.currentTimeMillis())
+        else aggiornaVociTreno(o, elenco, vociTreno(), System.currentTimeMillis(), ogniMs, attesaMs)
+        // cambiati mentre si guardava: si tengono solo quelli di adesso
+        val buone = if (elenco == _mieiTreni.value) voci else prossimeVociTreno(_mieiTreni.value, voci, System.currentTimeMillis())
+        salvaVociTreno(buone)
+        buone
     }
 
     /** "Evita una linea" nei tragitti, o "Usa di nuovo" se e' gia' evitata. */
