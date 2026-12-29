@@ -98,9 +98,25 @@ C
 ProvaSchermateit.palinaromac1_avvisiDellaMetro"∫
 
 logcatandroid§
-°/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-c1_avvisiDellaMetro.txt˚
+°/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-c1_avvisiDellaMetro.txt´
 7
-ProvaSchermateit.palinaromac2_metroBigliettoEMese"Ω
+ProvaSchermateit.palinaromac2_metroBigliettoEMese≠	
+âjava.lang.AssertionError: Non compare di nuovo ¬´Ho timbrato¬ª dopo 10 secondi
+	at org.junit.Assert.fail(Assert.java:89)
+	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
+	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
+java.lang.RuntimeExceptionÇjava.lang.RuntimeException: java.lang.AssertionError: Non compare di nuovo ¬´Ho timbrato¬ª dopo 10 secondi
+	at org.junit.Assert.fail(Assert.java:89)
+	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
+	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
+
+	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:77)
+	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:38)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+"Ω
 
 logcatandroidß
 §/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-c2_metroBigliettoEMese.txtá
@@ -118,29 +134,9 @@ C
 ProvaSchermateit.palinaromac5_dalCalendario"∑
 
 logcatandroid°
-û/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-c5_dalCalendario.txt©
+û/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-c5_dalCalendario.txtÒ
 2
-ProvaSchermateit.palinaromac6_viaggioGuidatoµ
-çjava.lang.AssertionError: Non compare BySelector [RES='\Qmanda-arrivo\E'] dopo 20 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1817)
-	at it.palinaroma.ProvaSchermate.premi(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.tocca(ProvaSchermate.kt:1834)
-	at it.palinaroma.ProvaSchermate.c6_viaggioGuidato(ProvaSchermate.kt:977)
-java.lang.RuntimeExceptionÜjava.lang.RuntimeException: java.lang.AssertionError: Non compare BySelector [RES='\Qmanda-arrivo\E'] dopo 20 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1817)
-	at it.palinaroma.ProvaSchermate.premi(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.tocca(ProvaSchermate.kt:1834)
-	at it.palinaroma.ProvaSchermate.c6_viaggioGuidato(ProvaSchermate.kt:977)
-
-	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:77)
-	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:38)
-	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
-	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
-"∏
+ProvaSchermateit.palinaromac6_viaggioGuidato"∏
 
 logcatandroid¢
 ü/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-c6_viaggioGuidato.txtÌ
@@ -208,28 +204,9 @@ B
 ProvaSchermateit.palinaromae1_taxiEPortamiACasa"ª
 
 logcatandroid•
-¢/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-e1_taxiEPortamiACasa.txtπ
+¢/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-e1_taxiEPortamiACasa.txt˜
 5
-ProvaSchermateit.palinaromae2_primoAvvioENovitaø
-
-“java.lang.AssertionError: Non compare ¬´Provala¬ª della mappa della metro dopo 10 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1817)
-	at it.palinaroma.ProvaSchermate.premi(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.e2_primoAvvioENovita(ProvaSchermate.kt:1452)
-java.lang.RuntimeExceptionÀjava.lang.RuntimeException: java.lang.AssertionError: Non compare ¬´Provala¬ª della mappa della metro dopo 10 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1817)
-	at it.palinaroma.ProvaSchermate.premi(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.e2_primoAvvioENovita(ProvaSchermate.kt:1452)
-
-	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:77)
-	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:38)
-	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
-	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
-"ª
+ProvaSchermateit.palinaromae2_primoAvvioENovita"ª
 
 logcatandroid•
 ¢/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-e2_primoAvvioENovita.txtÛ
