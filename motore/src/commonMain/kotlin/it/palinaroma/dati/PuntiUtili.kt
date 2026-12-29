@@ -41,12 +41,13 @@ data class VocePunto(
 )
 
 object TestiPunti {
-    val TITOLO: String get() = tx("Acqua, bagni e taxi")
-    val SPIEGAZIONE: String get() = tx("Nasoni, fontanelle, bagni pubblici e posteggi dei taxi più vicini. Funziona anche senza rete.")
+    val TITOLO: String get() = tx("Acqua, bagni, taxi, biglietti")
+    val SPIEGAZIONE: String get() = tx("Nasoni, bagni pubblici, posteggi dei taxi e dove comprare i biglietti. Funziona anche senza rete.")
     val ACQUA: String get() = tx("Acqua")
     val BAGNI: String get() = tx("Bagni")
     val TAXI: String get() = tx("Taxi")
     val BIGLIETTI: String get() = tx("Biglietti")
+    val DOVE_BIGLIETTI: String get() = tx("Dove comprare il biglietto")
     /** Sopra l'elenco dei biglietti: spesso non serve comprarne uno. */
     val BIGLIETTI_NOTA: String get() = tx("In metro, sui bus e sui tram puoi pagare anche avvicinando la carta o il telefono al lettore: non serve comprare il biglietto prima.")
     /** Il pulsante che apre il telefono col numero unico di Roma Capitale. */

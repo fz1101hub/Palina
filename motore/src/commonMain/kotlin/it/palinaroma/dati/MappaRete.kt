@@ -62,6 +62,7 @@ object TestiMappaRete {
     val TITOLO: String get() = tx("Mappa della metro")
     val SOTTO: String get() = tx("Metro, treni e tram")
     val TOCCA: String get() = tx("Tocca una stazione per i tempi.")
+    val STAZIONI: String get() = tx("Tutte le stazioni")
     val UFFICIALE: String get() = tx("Mappa ufficiale di ATAC")
     val METRO: String get() = tx("Metro e ferrovie")
     val TRENI: String get() = tx("Treni di Trenitalia")
@@ -350,6 +351,9 @@ object MappaRete {
         }
         return d.stazioni.filter { it.fermate.isNotEmpty() }.map { it to lontana(it) }.filter { it.second <= raggio }.minByOrNull { it.second }?.first
     }
+
+    /** Le stazioni in ordine alfabetico, per chi non puo' toccare il disegno. */
+    fun inElenco(d: DisegnoMappa): List<StazioneMappa> = d.stazioni.filter { it.fermate.isNotEmpty() }.sortedBy { normalizza(it.nome) }
 
     /** Se la stazione ne apre due (la metro e il treno): i pulsanti da mostrare, codice ed etichetta. */
     fun scelte(s: StazioneMappa): List<Pair<String, String>> {

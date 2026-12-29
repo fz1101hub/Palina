@@ -208,6 +208,9 @@ object StatoTragitto {
 
     /** L'arrivo dei risultati, con le coordinate anche quando era "La mia posizione". */
     val arrivoTrovato: Luogo? get() = richiesta?.a
+
+    /** La partenza dei risultati, con le coordinate. */
+    val partenzaTrovata: Luogo? get() = richiesta?.da
     private var chiaveUltima: String? = null
 
     /** "Come arrivare" da una fermata: la sosta e l'ora della ricerca di prima non c'entrano. */
@@ -610,6 +613,15 @@ fun TragittoSchermo(indietro: () -> Unit, scegliLuogo: (String) -> Unit, apriDet
                                         colors = FilterChipDefaults.filterChipColors(selectedContainerColor = AccentoFondo, selectedLabelColor = Accento),
                                     )
                                 }
+                            }
+                        }
+                    }
+                    // quanto cambia partendo un po' prima o un po' dopo (non ha senso con un'ora di arrivo)
+                    if (esito.tragitti.isNotEmpty() && stato.quando !is Quando.Arrivo) {
+                        item(key = "quando-partire") {
+                            PannelloQuandoPartire(stato.partenzaTrovata, stato.arrivoTrovato, (stato.quando as? Quando.Partenza)?.istante) { parte ->
+                                stato.quando = Quando.Partenza(parte)
+                                ambito.launch { stato.cerca(context) }
                             }
                         }
                     }

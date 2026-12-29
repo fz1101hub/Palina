@@ -1,5 +1,7 @@
 package it.palinaroma.ui
 
+import it.palinaroma.dati.TestiPunti
+import it.palinaroma.dati.TestiConto
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -198,6 +200,7 @@ fun SezioneImpostazioniSchermo(sezione: String, ancora: String, indietro: () -> 
                     voce("ultimo-mezzo") { SceltaUltimoMezzoCasa(scegliCasa) }
                     voce("calendario") { SceltaCalendario() }
                     voce("promemoria") { PannelloPromemoria() }
+                    voce("treno") { PannelloMieiTreni() }
                     voce("ztl") { RigaApri(TestiZtl.SERA_PRIMA, TestiZtl.TITOLO, "apri-ztl") { apri("ztl") } }
                 }
                 SezioniImpostazioni.VIAGGIO -> {
@@ -207,7 +210,14 @@ fun SezioneImpostazioniSchermo(sezione: String, ancora: String, indietro: () -> 
                     voce("pioggia") { SceltaPioggia() }
                     voce("mappa") { SceltaMappaDalVivo() }
                 }
-                SezioniImpostazioni.BIGLIETTI -> voce("abbonamento") { SceltaAbbonamento() }
+                SezioniImpostazioni.BIGLIETTI -> {
+                    voce("abbonamento") { SceltaAbbonamento() }
+                    voce("conviene") {
+                        RigaApri(TestiConto.TITOLO, "", "apri-conviene") { apri("conviene") }
+                        Riga()
+                        RigaApri(TestiPunti.DOVE_BIGLIETTI, "", "apri-rivendite") { apri("acqua?inizio=biglietti") }
+                    }
+                }
                 SezioniImpostazioni.ASPETTO -> {
                     Box(Modifier.onGloballyPositioned { posti["aspetto"] = it.positionInParent().y.toInt() }) { PannelloAspetto() }
                     voce("semplice") { SceltaModalitaSemplice() }

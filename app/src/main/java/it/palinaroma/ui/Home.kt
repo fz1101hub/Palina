@@ -99,6 +99,7 @@ import it.palinaroma.dati.fermataAbituale
 import it.palinaroma.dati.cartaTragittoSalvato
 import it.palinaroma.dati.tragittoDiRitorno
 import it.palinaroma.dati.Archivio
+import it.palinaroma.dati.treniDaControllare
 import it.palinaroma.dati.TestiCalendario
 import it.palinaroma.dati.TestiVolo
 import it.palinaroma.dati.cartaAbbonamento
@@ -161,6 +162,8 @@ fun HomeSchermo(
     apriZtl: () -> Unit = {},
     apriInquadra: () -> Unit = {},
     apriRaggio: () -> Unit = {},
+    apriRete: () -> Unit = {},
+    apriVedere: () -> Unit = {},
 ) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val pronto by Archivio.pronto.collectAsStateWithLifecycle()
@@ -226,7 +229,7 @@ fun HomeSchermo(
                     o, apriFermata, apriCerca = { cercando = true }, apriOrario = apriOrario, apriTragitto = apriTragitto, apriScendi = apriScendi,
                     apriStato = apriStato, apriMese = apriMese, apriRichiesta = apriRichiesta,
                     apriViaggio = apriViaggio, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo, apriAcqua = apriAcqua, apriZtl = apriZtl,
-                    apriInquadra = apriInquadra, apriRaggio = apriRaggio,
+                    apriInquadra = apriInquadra, apriRaggio = apriRaggio, apriRete = apriRete, apriVedere = apriVedere,
                 )
             }
         }
@@ -337,6 +340,8 @@ private fun Tabellone(
     apriZtl: () -> Unit,
     apriInquadra: () -> Unit,
     apriRaggio: () -> Unit,
+    apriRete: () -> Unit,
+    apriVedere: () -> Unit,
 ) {
     val context = LocalContext.current
     val avvisoInCorso by Avvisatore.stato.collectAsStateWithLifecycle()
@@ -418,6 +423,7 @@ private fun Tabellone(
         if (volo != null) cicloVita.repeatOnLifecycle(Lifecycle.State.RESUMED) { seRiesce { Sveglie.leggiVolo(context.applicationContext) } }
     }
     val contaMese by Archivio.contaMese.collectAsStateWithLifecycle()
+    val mieiTreni by Archivio.mieiTreni.collectAsStateWithLifecycle()
     val appuntamenti by Archivio.appuntamenti.collectAsStateWithLifecycle()
     // gli appuntamenti si rileggono tornando in Palina: la posizione e il calendario possono essere cambiati
     val conCalendario by Archivio.conCalendario.collectAsStateWithLifecycle()
@@ -477,11 +483,15 @@ private fun Tabellone(
             PulsantiHome(
                 statoFerro, conBiglietto = biglietto?.valido(adessoMs) == true || abbonamento?.valido(adessoMs) == true, conMese = contaMese, conMappa = mappaDalVivo,
                 apriStato = apriStato, apriMese = apriMese, apriMappa = apriMappa, apriIncontro = apriIncontro, apriVolo = apriVolo, apriAcqua = apriAcqua, apriZtl = apriZtl,
-                apriInquadra = apriInquadra, apriRaggio = apriRaggio,
+                apriInquadra = apriInquadra, apriRaggio = apriRaggio, apriRete = apriRete, apriVedere = apriVedere,
             )
         }
         avvisoInCorso?.let { s ->
             item(key = "avviso") { SchedaAvvisoInCorso(s, apriScendi, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), apriViaggio) }
+        }
+        // il treno di ogni giorno, quando sta per partire
+        items(treniDaControllare(mieiTreni, adessoMs), key = { "treno-" + it.first.id }) { (t, parte) ->
+            CartaMioTreno(t, parte, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { apriFermata(t.fermataId) }
         }
         if (biglietto?.valido(adessoMs) == true) {
             item(key = "biglietto") { BigliettoInCorso(adessoMs, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }

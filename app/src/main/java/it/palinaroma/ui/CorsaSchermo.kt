@@ -171,6 +171,7 @@ fun CorsaSchermo(
                 contentPadding = PaddingValues(top = 4.dp, bottom = 24.dp),
             ) {
                 item { RigaFonteCorsa(d) }
+                item(key = "mio-treno") { SeguiOgniGiorno(richiesta, d, nomeLinea, o?.fermata(fermataId)?.nome.orEmpty()) }
                 itemsIndexed(d.fermate, key = { i, f -> "$i-${f.idTransitous}" }) { i, f ->
                     val idApp = remember(f.idTransitous) { fermataDaTransitous(f.idTransitous) }
                     val apribile = idApp != null && o?.fermata(idApp) != null

@@ -2,6 +2,11 @@
 
 package it.palinaroma.ui
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import it.palinaroma.dati.uscitaDelTratto
+import it.palinaroma.dati.UscitaConsigliata
+import it.palinaroma.dati.OpzioniTragitti
 import android.graphics.DashPathEffect
 import android.location.Location
 import android.graphics.Paint
@@ -243,7 +248,7 @@ fun DettaglioTragittoSchermo(indice: Int, indietro: () -> Unit, apriFermata: (St
                         }
                     }
                     item(key = "tratto-$i") {
-                        if (tratto.aPiedi) BloccoAPiedi(tratto) else BloccoMezzo(tratto, vetture[i], adesso, apriFermata)
+                        if (tratto.aPiedi) BloccoAPiedi(tratto) else BloccoMezzo(tratto, vetture[i], adesso, apriFermata, remember(tragitto, i) { uscitaDelTratto(tragitto, i, OpzioniTragitti.senzaGradini) })
                     }
                 }
                 item { RigaEstremo(false, tragitto.tratti.last().a.nome, tragitto.arrivo) }
@@ -349,7 +354,7 @@ private fun BloccoAPiedi(t: Tratto) {
 }
 
 @Composable
-private fun BloccoMezzo(t: Tratto, vettura: MezzoRT?, adesso: Long, apriFermata: (String) -> Unit) {
+private fun BloccoMezzo(t: Tratto, vettura: MezzoRT?, adesso: Long, apriFermata: (String) -> Unit, uscita: UscitaConsigliata? = null) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val salita by produceState<Fermata?>(initialValue = null, orario, t) {
         val o = orario
@@ -441,6 +446,7 @@ private fun BloccoMezzo(t: Tratto, vettura: MezzoRT?, adesso: Long, apriFermata:
                 }
             }
             RigaFermataTragitto(tx("Scendi a {0}"), t.a, t.arrivo, t.arrivoPrevisto, t.tempoReale)
+            uscita?.let { u -> Text("↗ " + u.testo, color = Accento, fontWeight = FontWeight.SemiBold, modifier = Modifier.testTag("uscita-metro").semantics { contentDescription = u.testo }) }
             t.avvisi.forEach { avviso ->
                 Row(
                     Modifier

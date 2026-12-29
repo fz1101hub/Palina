@@ -84,6 +84,9 @@ import it.palinaroma.dati.CartaAbbonamento
 import it.palinaroma.dati.TestiAbbonamento
 import it.palinaroma.dati.TestiIncontro
 import it.palinaroma.dati.TestiInquadra
+import it.palinaroma.dati.TestiDaVedere
+import it.palinaroma.dati.TestiMappaRete
+import it.palinaroma.dati.TestiConto
 import it.palinaroma.dati.TestiRaggio
 import it.palinaroma.dati.TestiMezziVicini
 import it.palinaroma.dati.TestiPunti
@@ -181,6 +184,8 @@ fun PulsantiHome(
     apriZtl: () -> Unit,
     apriInquadra: () -> Unit,
     apriRaggio: () -> Unit,
+    apriRete: () -> Unit,
+    apriVedere: () -> Unit,
 ) {
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
@@ -206,12 +211,14 @@ fun PulsantiHome(
                 .testTag("stato-metro")
                 .semantics { contentDescription = listOfNotNull(TestiStatoMetro.TITOLO, stato?.riassunto).joinToString(". ") },
         )
+        Pulsante(TestiMappaRete.TITOLO, "rete", apriRete)
         if (conMappa) Pulsante(TestiMezziVicini.BREVE, "mappa", apriMappa)
         Pulsante(TestiInquadra.TITOLO, "inquadra", apriInquadra)
         if (!conBiglietto) PulsanteTimbra()
         Pulsante(TestiRaggio.TITOLO, "raggio", apriRaggio)
         Pulsante(TestiIncontro.TITOLO, "incontro", apriIncontro)
         Pulsante(TestiPunti.TITOLO, "acqua", apriAcqua)
+        Pulsante(TestiDaVedere.TITOLO, "vedere", apriVedere)
         Pulsante("ZTL", "ztl", apriZtl)
         Pulsante(TestiVolo.TITOLO, "volo", apriVolo)
         if (conMese) Pulsante(TestiDiario.TITOLO, "mese", apriMese)
@@ -243,7 +250,7 @@ private fun coloreStato(l: StatoLineaFerro): Color = if (LocalTavolozza.current 
 }
 
 @Composable
-fun StatoMetroSchermo(indietro: () -> Unit, apriLinea: (String) -> Unit) {
+fun StatoMetroSchermo(indietro: () -> Unit, apriLinea: (String) -> Unit, apriRete: () -> Unit = {}) {
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     var giro by remember { mutableIntStateOf(0) }
     val stato = rememberStatoFerro(orario, giro)
@@ -262,6 +269,7 @@ fun StatoMetroSchermo(indietro: () -> Unit, apriLinea: (String) -> Unit) {
                 item { Text(tx("Controllo gli avvisi…"), color = Secondario, modifier = Modifier.padding(16.dp)) }
                 return@LazyColumn
             }
+            item(key = "mappa-rete") { TextButton(onClick = apriRete, modifier = Modifier.padding(horizontal = 8.dp).testTag("apri-rete")) { Text(TestiMappaRete.TITOLO, color = Accento, fontWeight = FontWeight.Bold) } }
             items(stato.linee, key = { it.lineaId }) { l ->
                 Row(
                     Modifier
@@ -675,7 +683,7 @@ private fun RigaBarra(b: BarraMese) {
 }
 
 @Composable
-fun MeseSchermo(indietro: () -> Unit) {
+fun MeseSchermo(indietro: () -> Unit, apriConto: () -> Unit = {}) {
     val diario by Archivio.diario.collectAsStateWithLifecycle()
     val orario by Archivio.orario.collectAsStateWithLifecycle()
     val nomi by Archivio.nomi.collectAsStateWithLifecycle()
@@ -728,6 +736,7 @@ fun MeseSchermo(indietro: () -> Unit) {
                     }
                 }
             }
+            TextButton(onClick = apriConto, modifier = Modifier.testTag("apri-conto")) { Text(TestiConto.TITOLO, color = Accento, fontWeight = FontWeight.Bold) }
             Card(colors = CardDefaults.cardColors(containerColor = Superficie), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(vertical = 8.dp)) {
                     SceltaMese()

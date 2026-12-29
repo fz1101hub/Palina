@@ -1,5 +1,6 @@
 package it.palinaroma.dati
 
+import it.palinaroma.ponte.TrattoViaggio
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.PI
@@ -78,6 +79,17 @@ object UsciteMetro {
         val destra = (u.lon - altre.map { it.lon }.average()) * cos(u.lat * PI / 180)
         return if (abs(su) > abs(destra)) { if (su > 0) tx("nord") else tx("sud") } else if (destra > 0) tx("est") else tx("ovest")
     }
+}
+
+/** Lo stesso per un viaggio guidato, dove dei mezzi si sa la linea di Transitous. */
+fun uscitaDelViaggio(tratti: List<TrattoViaggio>, i: Int, sedia: Boolean): UscitaConsigliata? {
+    fun metro(t: TrattoViaggio) = !t.aPiedi && codiceDaTransitous(t.lineaId) in LineeFerro.METRO
+    val qui = tratti.getOrNull(i)?.takeIf { metro(it) } ?: return null
+    val dopo = tratti.drop(i + 1).firstOrNull { !it.aPiedi }
+    if (dopo != null && metro(dopo)) return null
+    val meta = dopo?.da ?: tratti.last().a
+    if (metriVicini(qui.a.lat, qui.a.lon, meta.lat, meta.lon) < 80) return null
+    return UsciteMetro.per(qui.a.lat, qui.a.lon, Punto(meta.lat, meta.lon), sedia)
 }
 
 /**

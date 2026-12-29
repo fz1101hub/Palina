@@ -171,7 +171,7 @@ class MainActivity : ComponentActivity() {
 }
 
 /** Le schermate che una richiesta apre cosi' come sono. */
-private val SCHERMATE = setOf("ztl", "acqua", "mappa", "incontro", "mese", "storico", "inquadra", "raggio", "novita", "backup")
+private val SCHERMATE = setOf("ztl", "acqua", "mappa", "incontro", "mese", "storico", "inquadra", "raggio", "novita", "backup", "rete", "vedere", "conviene")
 
 /** Millisecondi della dissolvenza tra una schermata e l'altra. */
 private const val DURATA_PASSAGGIO = 220
@@ -263,9 +263,9 @@ private fun Navigazione() {
                 tornaAllaHome()
                 vai(cosa)
             }
-            cosa == "acqua:taxi" -> {
+            cosa.startsWith("acqua:") -> {
                 tornaAllaHome()
-                vai("acqua?inizio=taxi")
+                vai("acqua?inizio=" + cosa.removePrefix("acqua:"))
             }
             cosa == "volo" -> {
                 tornaAllaHome()
@@ -406,6 +406,8 @@ private fun Navigazione() {
                 apriZtl = { vai("ztl") },
                 apriInquadra = { vai("inquadra") },
                 apriRaggio = { vai("raggio") },
+                apriRete = { vai("rete") },
+                apriVedere = { vai("vedere") },
             )
         }
         composable(
@@ -506,6 +508,21 @@ private fun Navigazione() {
                 indietro = indietro, scegliCasa = { vai("luogo/casa") }, apri = apriDalleImpostazioni,
             )
         }
+        composable("rete") {
+            MappaReteSchermo(indietro = indietro, apriFermata = apriFermata)
+        }
+        composable("vedere") {
+            DaVedereSchermo(
+                indietro = indietro, apriFermata = apriFermata,
+                portami = { l ->
+                    StatoTragitto.verso(l)
+                    apriTragitto()
+                },
+            )
+        }
+        composable("conviene") {
+            ConvieneSchermo(indietro = indietro)
+        }
         composable("storico") {
             StoricoSchermo(indietro = indietro, apri = { Richieste.vai(it) })
         }
@@ -586,10 +603,10 @@ private fun Navigazione() {
             AutoMetroSchermo(indietro = indietro, apriTragitto = apriTragitto)
         }
         composable("stato") {
-            StatoMetroSchermo(indietro = indietro, apriLinea = { apriLinea(it, null) })
+            StatoMetroSchermo(indietro = indietro, apriLinea = { apriLinea(it, null) }, apriRete = { vai("rete") })
         }
         composable("mese") {
-            MeseSchermo(indietro = indietro)
+            MeseSchermo(indietro = indietro, apriConto = { vai("conviene") })
         }
         composable(
             "partenze/{id}?dir={dir}",

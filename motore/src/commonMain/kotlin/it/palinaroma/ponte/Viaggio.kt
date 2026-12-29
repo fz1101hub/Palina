@@ -1,5 +1,7 @@
 package it.palinaroma.ponte
 
+import it.palinaroma.dati.uscitaDelViaggio
+import it.palinaroma.dati.OpzioniTragitti
 import it.palinaroma.dati.CorsaRT
 import it.palinaroma.dati.Json
 import it.palinaroma.dati.Luogo
@@ -387,7 +389,7 @@ private fun unisci(vararg pezzi: String): String = pezzi.filter { it.isNotEmpty(
 private fun passi(v: Viaggio, m: MomentoViaggio): Pair<List<PassoViaggio>, Int> {
     val elenco = ArrayList<PassoViaggio>()
     var adesso = 0
-    fun passo(t: TrattoViaggio, stato: String) {
+    fun passo(t: TrattoViaggio, stato: String, uscita: String = "") {
         // un minuto a piedi tra due fermate dello stesso palo non e' un passo
         if (t.aPiedi && t.durata < 45 && t.metri < 40) return
         // le fermate fino a quella dove si scende: quante sono, come nel dettaglio del tragitto
@@ -405,6 +407,8 @@ private fun passi(v: Viaggio, m: MomentoViaggio): Pair<List<PassoViaggio>, Int> 
             unisci(
                 tx("Sali a {0}", t.da.nome) + if (t.binario.isNotEmpty()) " (" + tx("binario {0}", t.binario) + ")" else "",
                 tx("scendi a {0} alle {1}", t.a.nome, oraARoma(t.arrivo)),
+                // scendendo dalla metro, da che parte si esce
+                uscita,
             )
         }
         elenco += PassoViaggio(
@@ -422,7 +426,7 @@ private fun passi(v: Viaggio, m: MomentoViaggio): Pair<List<PassoViaggio>, Int> 
             else -> "dopo"
         }
         val prima = elenco.size
-        passo(t, stato)
+        passo(t, stato, uscitaDelViaggio(v.tratti, i, OpzioniTragitti.senzaGradini)?.testo.orEmpty())
         if (stato == "adesso" && elenco.size > prima) adesso = prima
     }
     val ora = oraARoma(v.arrivoPrevisto())
