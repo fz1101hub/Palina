@@ -1,7 +1,7 @@
 immagine: system-images;android-37.0;android-wear-signed;x86_64 (orologio su wearos_large_round)
 esito: fallita
 > Task :orologio:connectedDebugAndroidTest FAILED
-BUILD FAILED in 5m 25s
+BUILD FAILED in 4m 53s
 * What went wrong:
 Execution failed for task ':orologio:connectedDebugAndroidTest'.
 > There were failing tests. See the report at: file:///home/runner/work/Palina/Palina/orologio/build/reports/androidTests/connected/debug/index.html
@@ -18,37 +18,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-    <testcase name="a1_tabelloneDalTelefono" classname="it.palinaroma.orologio.ProvaOrologio" time="20.179">
-      <failure>java.lang.AssertionError: compare la fermata
+    <testcase name="a3b_trenoECasa" classname="it.palinaroma.orologio.ProvaOrologio" time="29.672">
+      <failure>java.lang.AssertionError: di nuovo l'elenco
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at it.palinaroma.orologio.ProvaOrologio.a1_tabelloneDalTelefono(ProvaOrologio.kt:77)
+	at it.palinaroma.orologio.ProvaOrologio.a3b_trenoECasa(ProvaOrologio.kt:191)
 </failure>
---
-    <testcase name="a3_lineaETreno" classname="it.palinaroma.orologio.ProvaOrologio" time="20.069">
-      <failure>java.lang.AssertionError: compare la fermata
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at it.palinaroma.orologio.ProvaOrologio.apriConTabellone(ProvaOrologio.kt:127)
-	at it.palinaroma.orologio.ProvaOrologio.a3_lineaETreno(ProvaOrologio.kt:143)
---
-    <testcase name="a3b_trenoECasa" classname="it.palinaroma.orologio.ProvaOrologio" time="20.076">
-      <failure>java.lang.AssertionError: compare la fermata
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at it.palinaroma.orologio.ProvaOrologio.apriConTabellone(ProvaOrologio.kt:127)
-	at it.palinaroma.orologio.ProvaOrologio.a3b_trenoECasa(ProvaOrologio.kt:170)
---
-    <testcase name="a4_seguireUnaLinea" classname="it.palinaroma.orologio.ProvaOrologio" time="20.118">
-      <failure>java.lang.AssertionError: compare la fermata
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at it.palinaroma.orologio.ProvaOrologio.apriConTabellone(ProvaOrologio.kt:127)
-	at it.palinaroma.orologio.ProvaOrologio.a4_seguireUnaLinea(ProvaOrologio.kt:195)
---
-    <testcase name="a4b_partenzeDalCapolinea" classname="it.palinaroma.orologio.ProvaOrologio" time="20.083">
-      <failure>java.lang.AssertionError: compare la fermata
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at it.palinaroma.orologio.ProvaOrologio.apriConTabellone(ProvaOrologio.kt:127)
-	at it.palinaroma.orologio.ProvaOrologio.a4b_partenzeDalCapolinea(ProvaOrologio.kt:241)

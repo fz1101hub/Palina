@@ -1,413 +1,631 @@
-12-29 16:19:25.083  3786  3818 I TestRunner: started: a3b_trenoECasa(it.palinaroma.orologio.ProvaOrologio)
-12-29 16:19:25.089  3786  3818 D UiDevice: Turning on screen.
-12-29 16:19:25.101  3786  3829 D WidgetUpdateClientImpl: Broadcasting an update request to the widget tray emulator (provider=ComponentInfo{it.palinaroma/it.palinaroma.orologio.ServizioWidget}, instanceId=null)
-12-29 16:19:25.103   537  1117 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@9d72eea does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
-12-29 16:19:25.109  3786  3818 D UiDevice: Waiting 20000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QBasilica San Paolo\E.*$']].
-12-29 16:19:25.109  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:25.120  3786  3786 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
-12-29 16:19:25.120  3786  3786 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@1e33e15 in: DESTROYED
-12-29 16:19:25.124   537   552 W InputChannel-JNI: Channel already disposed.
-12-29 16:19:25.124  3786  3786 D ViewRootImpl: Skipping stats log for color mode
-12-29 16:19:25.137   537  1337 D DOS_DisplayControlLock: released: android.os.BinderProxy@a1a90c0
-12-29 16:19:25.137   537  1337 I DOS_DisplayControlLock: All released
-12-29 16:19:25.137   537   591 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
-12-29 16:19:25.138  3786  3786 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@8a60f98 in: PRE_ON_CREATE
-12-29 16:19:25.140  3786  3786 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@8a60f98 in: CREATED
-12-29 16:19:25.141  3786  3786 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@8a60f98 in: STARTED
-12-29 16:19:25.142  3786  3786 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@8a60f98 in: RESUMED
-12-29 16:19:25.145   537   969 W InputChannel-JNI: Channel already disposed.
-12-29 16:19:25.149  3786  3786 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@d71936b
-12-29 16:19:25.157   948  1076 I Surface : Creating surface for consumer unnamed-948-3 with slotExpansion=1 for 64 slots
-12-29 16:19:25.157   948  1076 I Surface : Creating surface for consumer VRI[palinaroma]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
-12-29 16:19:25.159   948   948 I DisplayOffloadManager: updateTopActivity: taskId = 1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
-12-29 16:19:25.159   537  1117 D DisplayOffload: updateTopTask: taskId=1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
-12-29 16:19:25.186  3786  3786 D VRI[Principale]: WindowInsets changed: 454x454 
-12-29 16:19:25.224   948   948 I WakefulDisplayControlLock: acquire: acquired without timeout, using default, mTag=task-opening
-12-29 16:19:25.225   948   948 I DisplayOffloadManager: updateTopActivity: taskId = 8; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
-12-29 16:19:25.226   537  1117 D DOS_DisplayControlLock: acquired: SystemUIRCDCLock android.os.BinderProxy@a1a90c0
-12-29 16:19:25.226   537  1117 I DOS_DisplayControlLock: First acquired
-12-29 16:19:25.226   537  1117 I DisplayControlPolicy: isOffloadStartPending: hasUnreleased lock
-12-29 16:19:25.226   537  1117 D DisplayOffload: updateTopTask: taskId=8; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
-12-29 16:19:25.227   434   457 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:19:25.228   434   457 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:19:25.228   434   457 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:19:25.229  3786  3786 I Surface : Creating surface for consumer unnamed-3786-2 with slotExpansion=1 for 64 slots
-12-29 16:19:25.230  3786  3786 I Surface : Creating surface for consumer VRI[Principale]#2(BLAST Consumer)2 with slotExpansion=1 for 64 slots
-12-29 16:19:25.239   833   882 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=8 effectiveUid=10093 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=265883 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@843025c} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{e683965 it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(54, 54 - 400, 400) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 454, 454) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false} == ActivityLauncherApp(label=Palina, activity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}, launcherIconRequest=AllAppsLauncherIconRequest(packageName=it.palinaroma, activityName=it.palinaroma.orologio.Principale, isDefaultApp=false), loadLauncherIcon=ebg@3845a95)
-12-29 16:19:25.239   833   882 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 2ms
-12-29 16:19:25.241   537   591 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
-12-29 16:19:25.242   833  3744 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 2ms
-12-29 16:19:25.244   434   457 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:19:25.244   434   457 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:19:25.244   434   457 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:19:25.250   537  1732 D DOS_DisplayControlLock: released: android.os.BinderProxy@a1a90c0
-12-29 16:19:25.250   537  1732 D DOS_DisplayControlLock: acquired: minimum time guarantee java.lang.Object@b0761fd
-12-29 16:19:25.254   833   833 D VRI[SysUiActivity]: visibilityChanged oldVisibility=true newVisibility=false
-12-29 16:19:25.254  1424  1424 D WallpaperService: onVisibilityChanged(false): U.I0@e0e6c03
-12-29 16:19:25.254  1424  1424 I WatchFaceService: onVisibilityChanged(false)
-12-29 16:19:25.254  1424  1424 I DWF:WatchFaceRenderer: State changed visible [ false ] ambient [ false ] isHeadless [ false ]
-12-29 16:19:25.254  1424  1424 I DWF:WatchFaceTimer: stopTimer
-12-29 16:19:25.255  1424  1424 I DWF:WatchFaceViewer: [267448332] pause
-12-29 16:19:25.255  1424  1424 I DWF:ModelTime: unregisterReceiver
-12-29 16:19:25.255  1424  1424 I DWF:ModelLanguage: unregisterReceiver
-12-29 16:19:25.255  1424  1424 I DWF:WearHealthProvider: onPause
-12-29 16:19:25.267   537   591 D DOS_DisplayControlLock: released: java.lang.Object@b0761fd
-12-29 16:19:25.267   537   591 I DOS_DisplayControlLock: All released
-12-29 16:19:25.267   537   591 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
-12-29 16:19:25.268   537   560 I DOLayout: onWallpaperVisibilityChanged: visible=false displayId=0
-12-29 16:19:25.269   537   537 I DisplayOffload: skipping watchface visibility update, since pipe not found (10025,false)
-12-29 16:19:25.270   537   556 I ActivityTaskManager: Displayed it.palinaroma/.orologio.Principale for user 0: +170ms
-12-29 16:19:25.330   948   956 W System  : A resource failed to call release. 
-12-29 16:19:25.330   948   956 W System  : A resource failed to call release. 
-12-29 16:19:25.330   948   956 W System  : A resource failed to call release. 
-12-29 16:19:25.330   948   956 W System  : A resource failed to call release. 
-12-29 16:19:25.330   948   956 W System  : A resource failed to call release. 
-12-29 16:19:25.330   948   956 W System  : A resource failed to call release. 
-12-29 16:19:25.330   948   956 W System  : A resource failed to call release. 
-12-29 16:19:25.358   833   840 W System  : A resource failed to call HardwareBuffer.close. 
-12-29 16:19:25.489  1300  1306 W System  : A resource failed to call AbstractCursor.close. 
-12-29 16:19:25.489  1300  1306 W System  : A resource failed to call AbstractCursor.close. 
-12-29 16:19:25.489  1300  1306 W System  : A resource failed to call AbstractCursor.close. 
-12-29 16:19:25.807   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:25.807   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:25.808   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:25.808   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:25.808   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:25.808   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:25.921  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:26.514  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:26.616  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:26.718  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:26.822  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:26.923  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.026  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.128  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.230  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.335  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.437  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.540  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.612   977  1156 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
-12-29 16:19:27.613   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:19:27.613   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:27.613   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:27.613   977  1156 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:19:27.613   977  1156 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:19:27.613   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:19:27.613   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:27.613   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:27.613   977  1156 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:19:27.613   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:19:27.613   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:27.613   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:27.613   977  1156 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:19:27.613   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:19:27.613   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:27.613   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:27.613   977  1156 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:19:27.613   977  1156 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:19:27.613   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:19:27.613   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:27.613   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:27.613   977  1156 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:19:27.613   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:19:27.613   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:27.613   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:27.613   977  1156 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:19:27.616   833   833 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
-12-29 16:19:27.641  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.744  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.848  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:27.849   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:27.850   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:27.850   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:27.850   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:27.850   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:27.850   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:27.956  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.058  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.161  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.263  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.367  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.470  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.573  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.677  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.779  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.881  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:28.986  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.090  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.193  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.296  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.398  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.500  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.603  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.707  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.809  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.825   537  1487 I AppSearchIcing: icing-search-engine.cc:2487: Persisting data to disk with mode 3
-12-29 16:19:29.828   537  1487 I AppSearchIcing: icing-search-engine.cc:2502: PersistToDisk completed.
-12-29 16:19:29.912  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:29.913   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:29.913   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:29.914   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:29.914   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:29.914   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:29.915   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:30.021  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:30.124  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:30.228  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:30.330  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:30.432  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:30.535  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:30.640  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:30.742  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:30.846  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:30.951  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.055  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.160  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.262  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.365  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.468  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.570  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.672  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.774  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.878  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.982  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:31.984   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:31.984   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:31.985   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:31.985   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:31.985   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:31.986   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:32.092  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:32.196  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:32.299  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:32.403  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:32.505  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:32.608  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:32.710  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:32.812  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:32.914  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.018  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.121  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.224  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.328  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.432  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.535  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.639  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.743  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.848  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:33.952  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.054  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.055   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:34.055   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:34.055   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:34.055   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:34.055   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:34.056   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:34.163  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.267  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.371  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.475  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.579  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.683  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.787  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.892  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:34.994  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:35.096  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:35.200  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:35.305  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:35.407  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:35.510  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:35.614  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:35.719  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:35.824  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:35.927  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.029  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.134  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.135   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:36.135   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:36.137   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:36.137   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:36.137   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:36.137   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:36.246  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.350  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.453  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.556  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.658  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.760  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.862  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:36.966  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.070  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.173  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.275  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.380  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.482  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.586  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.613   977  1156 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
-12-29 16:19:37.613   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:19:37.613   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:37.613   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:37.613   977  1156 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:19:37.614   977  1156 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:19:37.614   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:19:37.614   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:37.614   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:37.614   977  1156 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:19:37.614   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:19:37.614   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:37.614   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:37.614   977  1156 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:19:37.614   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:19:37.614   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:37.614   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:37.614   977  1156 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:19:37.614   977  1156 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:19:37.614   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:19:37.614   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:37.614   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:37.615   977  1156 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:19:37.615   977  1156 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:19:37.615   977  1156 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:19:37.615   977  1156 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:19:37.615   977  1156 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:19:37.616   833   833 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
-12-29 16:19:37.690  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.793  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.897  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:37.999  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:38.101  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:38.206  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:38.207   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:38.208   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:38.210   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:38.210   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:38.210   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:38.210   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:38.314  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:38.416  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:38.521  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:38.623  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:38.728  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:38.832  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:38.936  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.040  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.143  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.247  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.349  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.452  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.556  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.658  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.760  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.864  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:39.966  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:40.068  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:40.170  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:40.274  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:40.275   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:40.276   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:40.276   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:40.276   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:40.276   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:40.276   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:40.382  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:40.488  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:40.592  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:40.695  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:40.799  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:40.903  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.007  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.110  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.214  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.318  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.423  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.526  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.630  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.734  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.838  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:41.943  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.047  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.151  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.254  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.358  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.359   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:42.359   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:42.360   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:42.361   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:42.361   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:42.361   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:42.464  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.568  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.672  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.775  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.880  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:42.984  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:43.088  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:43.192  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:43.296  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:43.401  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:43.504  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:43.608  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:43.710  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:43.813  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:43.920  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.022  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.126  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.228  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.330  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.434  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.435   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:44.436   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:44.436   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:44.436   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:44.436   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:44.437   537   537 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:19:44.542  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.646  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.750  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.853  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:44.954  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:45.057  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:45.160  3786  3818 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:19:45.162  3786  3818 E TestRunner: failed: a3b_trenoECasa(it.palinaroma.orologio.ProvaOrologio)
-12-29 16:19:45.162  3786  3818 E TestRunner: ----- begin exception -----
-12-29 16:19:45.162  3786  3818 E TestRunner: java.lang.AssertionError: compare la fermata
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.Assert.fail(Assert.java:89)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.Assert.assertTrue(Assert.java:42)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at it.palinaroma.orologio.ProvaOrologio.apriConTabellone(ProvaOrologio.kt:127)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at it.palinaroma.orologio.ProvaOrologio.a3b_trenoECasa(ProvaOrologio.kt:170)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
-12-29 16:19:45.162  3786  3818 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2637)
-12-29 16:19:45.162  3786  3818 E TestRunner: ----- end exception -----
-12-29 16:19:45.163  3786  3818 I TestRunner: finished: a3b_trenoECasa(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:52:18.242  3789  3810 I TestRunner: started: a3b_trenoECasa(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:52:18.244  3789  3810 D UiDevice: Turning on screen.
+12-29 16:52:18.253   546  1268 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@b3b199f7 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-29 16:52:18.261  3789  3823 D WidgetUpdateClientImpl: Broadcasting an update request to the widget tray emulator (provider=ComponentInfo{it.palinaroma/it.palinaroma.orologio.ServizioWidget}, instanceId=null)
+12-29 16:52:18.264  3789  3810 D UiDevice: Waiting 20000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QBasilica San Paolo\E.*$']].
+12-29 16:52:18.264  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
+12-29 16:52:18.266   546  1716 W InputChannel-JNI: Channel already disposed.
+12-29 16:52:18.277  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@f31a9bb in: PRE_ON_CREATE
+12-29 16:52:18.278   546  1654 D DOS_DisplayControlLock: released: android.os.BinderProxy@9c1738c
+12-29 16:52:18.278   546  1654 I DOS_DisplayControlLock: All released
+12-29 16:52:18.278   989   989 I DisplayOffloadManager: updateTopActivity: taskId = 1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
+12-29 16:52:18.278   546   602 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
+12-29 16:52:18.278   546  1654 D DisplayOffload: updateTopTask: taskId=1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
+12-29 16:52:18.279  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@f31a9bb in: CREATED
+12-29 16:52:18.280  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@f31a9bb in: STARTED
+12-29 16:52:18.280   989  1083 I Surface : Creating surface for consumer unnamed-989-3 with slotExpansion=1 for 64 slots
+12-29 16:52:18.280   989  1083 I Surface : Creating surface for consumer VRI[palinaroma]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
+12-29 16:52:18.280  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@f31a9bb in: RESUMED
+12-29 16:52:18.282   546   893 W InputChannel-JNI: Channel already disposed.
+12-29 16:52:18.292  3789  3789 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@e9fd5fa
+12-29 16:52:18.318   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.318   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.318   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.326  3789  3789 D VRI[Principale]: WindowInsets changed: 454x454 
+12-29 16:52:18.334   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.334   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.334   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.351   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.352   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.352   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.352   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:18.374  3789  3789 I Surface : Creating surface for consumer unnamed-3789-2 with slotExpansion=1 for 64 slots
+12-29 16:52:18.374  3789  3789 I Surface : Creating surface for consumer VRI[Principale]#2(BLAST Consumer)2 with slotExpansion=1 for 64 slots
+12-29 16:52:18.413   845   845 D VRI[SysUiActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-29 16:52:18.414  1454  1454 D WallpaperService: onVisibilityChanged(false): U.I0@30ed40f
+12-29 16:52:18.414  1454  1454 I WatchFaceService: onVisibilityChanged(false)
+12-29 16:52:18.414  1454  1454 I DWF:WatchFaceRenderer: State changed visible [ false ] ambient [ false ] isHeadless [ false ]
+12-29 16:52:18.414  1454  1454 I DWF:WatchFaceTimer: stopTimer
+12-29 16:52:18.414  1454  1454 I DWF:WatchFaceViewer: [13613288] pause
+12-29 16:52:18.414  1454  1454 I DWF:ModelTime: unregisterReceiver
+12-29 16:52:18.414  1454  1454 I DWF:ModelLanguage: unregisterReceiver
+12-29 16:52:18.414  1454  1454 I DWF:WearHealthProvider: onPause
+12-29 16:52:18.414   989   989 I WakefulDisplayControlLock: acquire: acquired without timeout, using default, mTag=task-opening
+12-29 16:52:18.415   989   989 I DisplayOffloadManager: updateTopActivity: taskId = 8; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
+12-29 16:52:18.415   546  1652 D DOS_DisplayControlLock: acquired: SystemUIRCDCLock android.os.BinderProxy@9c1738c
+12-29 16:52:18.415   546  1652 I DOS_DisplayControlLock: First acquired
+12-29 16:52:18.415   546  1652 I DisplayControlPolicy: isOffloadStartPending: hasUnreleased lock
+12-29 16:52:18.415   546  1652 D DisplayOffload: updateTopTask: taskId=8; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
+12-29 16:52:18.416   845   923 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=8 effectiveUid=10093 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=227043 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@68baec} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{413aeb5 it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(54, 54 - 400, 400) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 454, 454) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false} == ActivityLauncherApp(label=Palina, activity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}, launcherIconRequest=AllAppsLauncherIconRequest(packageName=it.palinaroma, activityName=it.palinaroma.orologio.Principale, isDefaultApp=false), loadLauncherIcon=ebg@3d8f2e3)
+12-29 16:52:18.416   845   923 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 13ms
+12-29 16:52:18.416   845  3748 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0ms
+12-29 16:52:18.418   546   571 I DOLayout: onWallpaperVisibilityChanged: visible=false displayId=0
+12-29 16:52:18.427   546   546 I DisplayOffload: skipping watchface visibility update, since pipe not found (10025,false)
+12-29 16:52:18.428   546   602 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
+12-29 16:52:18.461   989  1030 W System  : A resource failed to call release. 
+12-29 16:52:18.462   989  1030 W System  : A resource failed to call release. 
+12-29 16:52:18.462   989  1030 W System  : A resource failed to call release. 
+12-29 16:52:18.462   989  1030 W System  : A resource failed to call release. 
+12-29 16:52:18.462   989  1030 W System  : A resource failed to call release. 
+12-29 16:52:18.462   989  1030 W System  : A resource failed to call release. 
+12-29 16:52:18.462   989  1030 W System  : A resource failed to call release. 
+12-29 16:52:18.479   546   567 I ActivityTaskManager: Displayed it.palinaroma/.orologio.Principale for user 0: +211ms
+12-29 16:52:18.514   845   851 W System  : A resource failed to call HardwareBuffer.close. 
+12-29 16:52:18.917   546  1047 D DOS_DisplayControlLock: released: android.os.BinderProxy@9c1738c
+12-29 16:52:18.917   546  1047 I DOS_DisplayControlLock: All released
+12-29 16:52:18.917   546   602 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
+12-29 16:52:19.672   997  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-29 16:52:19.672   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-29 16:52:19.672   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:19.672   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:19.672   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:19.673   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-29 16:52:19.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-29 16:52:19.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:19.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:19.675   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-29 16:52:19.675   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-29 16:52:19.675   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:19.675   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:19.675   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:19.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-29 16:52:19.676   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:19.676   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:19.676   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:19.676   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-29 16:52:19.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-29 16:52:19.676   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:19.676   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:19.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-29 16:52:19.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-29 16:52:19.676   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:19.676   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:19.676   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:19.679   845   845 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
+12-29 16:52:20.021  3789  3810 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [DESC='^.*\QIl tuo treno\E.*$']].
+12-29 16:52:20.022  3789  3810 D UiDevice: Searching for node with selector: BySelector [DESC='^.*\QIl tuo treno\E.*$'].
+12-29 16:52:20.022  3789  3833 D WidgetUpdateClientImpl: Broadcasting an update request to the widget tray emulator (provider=ComponentInfo{it.palinaroma/it.palinaroma.orologio.ServizioWidget}, instanceId=null)
+12-29 16:52:20.566  3789  3810 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-05b-treno-in-cima.png
+12-29 16:52:20.568   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:20.568   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:20.568   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:20.569   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:20.569   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:20.569   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:20.635  3983  3983 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-29 16:52:20.635  3983  3983 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:52:20.635  3983  3983 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:52:20.638   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:20.638   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:20.654  3983  3986 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-29 16:52:20.698   546  1047 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:52:20.701  1253  1253 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-29 16:52:20.702  1253  1253 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-29 16:52:20.703   546   567 I ActivityManager: Broadcast completed: result=0
+12-29 16:52:20.712  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QPortami a casa\E.*$'].
+12-29 16:52:20.718  1253  1417 W JobInfo : Requested important-while-foreground flag for job15 is ignored and takes no effect
+12-29 16:52:20.718  1253  1417 D WM-SystemJobScheduler: Scheduling work ID 9ed99ae7-684d-469e-8689-476678e92a1fJob ID 15
+12-29 16:52:20.726  1253  1253 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=9ed99ae7-684d-469e-8689-476678e92a1f, generation=0)
+12-29 16:52:20.727  3789  3810 D UiDevice: Swiping from (227, 340) to (227, 181) in 25 steps.
+12-29 16:52:20.729  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
+12-29 16:52:20.729  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
+12-29 16:52:20.729  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
+12-29 16:52:20.729  1253  1417 D WM-GreedyScheduler: Starting work for 9ed99ae7-684d-469e-8689-476678e92a1f
+12-29 16:52:20.730  1253  1417 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=9ed99ae7-684d-469e-8689-476678e92a1f, generation=0)
+12-29 16:52:20.731  1253  1417 D WM-Processor: Work WorkGenerationalId(workSpecId=9ed99ae7-684d-469e-8689-476678e92a1f, generation=0) is already enqueued for processing
+12-29 16:52:20.743  1253  1253 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-29 16:52:20.744  1253  3991 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-29 16:52:20.740  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:121): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:20.748  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:122): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:20.757  1253  3991 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-05b-treno-in-cima.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-05b-treno-in-cima.png
+12-29 16:52:20.757  1253  3991 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-29 16:52:20.758  1253  3991 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-29 16:52:20.759  1253  1417 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=9ed99ae7-684d-469e-8689-476678e92a1f, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-29 16:52:20.748  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:123): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:20.764  1253  1253 D WM-Processor: Processor 9ed99ae7-684d-469e-8689-476678e92a1f executed; reschedule = false
+12-29 16:52:20.764  1253  1253 D WM-SystemJobService: 9ed99ae7-684d-469e-8689-476678e92a1f executed on JobScheduler
+12-29 16:52:20.767  1253  1417 D WM-GreedyScheduler: Cancelling work ID 9ed99ae7-684d-469e-8689-476678e92a1f
+12-29 16:52:20.769  1253  1253 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=9ed99ae7-684d-469e-8689-476678e92a1f, generation=0)
+12-29 16:52:20.748  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:124): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:20.771  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
+12-29 16:52:20.771  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
+12-29 16:52:20.771  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
+12-29 16:52:20.748  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:125): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:22.274  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QPortami a casa\E.*$'].
+12-29 16:52:22.282  3789  3810 D UiDevice: Swiping from (227, 340) to (227, 181) in 25 steps.
+12-29 16:52:22.606   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:22.607   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:22.607   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:22.607   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:22.607   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:22.607   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:24.040  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QPortami a casa\E.*$'].
+12-29 16:52:24.561  3789  3810 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-05e-pulsante-casa.png
+12-29 16:52:24.630  3992  3992 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-29 16:52:24.631  3992  3992 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:52:24.631  3992  3992 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:52:24.633   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:24.633   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:24.647  3992  3995 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-29 16:52:24.691   546  1806 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:52:24.694  1253  1253 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-29 16:52:24.696  1253  1253 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-29 16:52:24.697   546   567 I ActivityManager: Broadcast completed: result=0
+12-29 16:52:24.705  1253  1453 W JobInfo : Requested important-while-foreground flag for job16 is ignored and takes no effect
+12-29 16:52:24.705  1253  1453 D WM-SystemJobScheduler: Scheduling work ID 0226d098-c457-4bbf-9df5-681f4c8d0083Job ID 16
+12-29 16:52:24.709  3789  3810 D UiDevice: Retrieving node with selector: BySelector [TEXT='^.*\QPortami a casa\E.*$'].
+12-29 16:52:24.711  1253  1253 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=0226d098-c457-4bbf-9df5-681f4c8d0083, generation=0)
+12-29 16:52:24.712   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:24.712   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:24.712   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:24.717  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
+12-29 16:52:24.717   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:24.717  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
+12-29 16:52:24.717  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
+12-29 16:52:24.717  1253  1453 D WM-GreedyScheduler: Starting work for 0226d098-c457-4bbf-9df5-681f4c8d0083
+12-29 16:52:24.719  1253  1453 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=0226d098-c457-4bbf-9df5-681f4c8d0083, generation=0)
+12-29 16:52:24.719  1253  1453 D WM-Processor: Work WorkGenerationalId(workSpecId=0226d098-c457-4bbf-9df5-681f4c8d0083, generation=0) is already enqueued for processing
+12-29 16:52:24.721   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:24.721   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:24.731  1253  1253 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-29 16:52:24.731  1253  4000 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-29 16:52:24.732  1253  4000 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-05e-pulsante-casa.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-05e-pulsante-casa.png
+12-29 16:52:24.733  1253  4000 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-29 16:52:24.733  1253  4000 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-29 16:52:24.734  1253  1453 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=0226d098-c457-4bbf-9df5-681f4c8d0083, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-29 16:52:24.737  1253  1253 D WM-Processor: Processor 0226d098-c457-4bbf-9df5-681f4c8d0083 executed; reschedule = false
+12-29 16:52:24.737  1253  1253 D WM-SystemJobService: 0226d098-c457-4bbf-9df5-681f4c8d0083 executed on JobScheduler
+12-29 16:52:24.728  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:132): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:24.728  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:133): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:24.743  1253  1453 D WM-GreedyScheduler: Cancelling work ID 0226d098-c457-4bbf-9df5-681f4c8d0083
+12-29 16:52:24.744  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
+12-29 16:52:24.744  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
+12-29 16:52:24.744  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
+12-29 16:52:24.728  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:134): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:24.728  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:135): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:24.754  3789  3810 D UiObject2: Clicking on (227, 377).
+12-29 16:52:24.755  3789  3810 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@f3ea; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(102, 356 - 352, 398); boundsInWindow: Rect(102, 356 - 352, 398); packageName: it.palinaroma; className: android.widget.TextView; text: ⌂ Portami a casa; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-29 16:52:24.728  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:136): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:24.795  3789  3789 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@d557e7c
+12-29 16:52:24.880  3789  3810 W GestureController: Gestures took longer than expected (126ms >> 16ms), device might be in a busy state.
+12-29 16:52:24.881  3789  3810 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QCerco la strada\E.*$']].
+12-29 16:52:24.881  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:25.439  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:25.543  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:25.649  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:25.755  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:25.862  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:25.968  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:26.072  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:26.174  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:26.276  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:26.380  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:26.483  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:26.586  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:26.690  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:26.795  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:26.796   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:26.797   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:26.797   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:26.797   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:26.797   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:26.797   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:26.904  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.009  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.113  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.217  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.319  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.423  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.526  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.630  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.734  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.839  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:27.947  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.051  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.158  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.261  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.368  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.473  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.577  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.683  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.789  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.891  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:28.892   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:28.892   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:28.892   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:28.892   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:28.892   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:28.892   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:28.998  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:29.100  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:29.205  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:29.311  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:29.417  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:29.522  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:29.625  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:29.672   997  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-29 16:52:29.672   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-29 16:52:29.672   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:29.672   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:29.672   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:29.672   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-29 16:52:29.672   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-29 16:52:29.672   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:29.673   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:29.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-29 16:52:29.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-29 16:52:29.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:29.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:29.674   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:29.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-29 16:52:29.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:29.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:29.674   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:29.674   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-29 16:52:29.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-29 16:52:29.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:29.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:29.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-29 16:52:29.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-29 16:52:29.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:29.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:29.674   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:29.676   845   845 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
+12-29 16:52:29.728  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:29.835  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:29.937  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.041  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.149  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.252  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.358  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.462  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.571  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.675  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.777  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.880  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.982  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:30.984   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:30.984   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:30.984   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:30.985   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:30.985   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:30.985   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:31.092  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:31.198  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:31.304  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:31.410  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:31.516  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:31.618  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:31.723  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:31.829  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:31.934  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.039  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.145  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.251  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.355  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.461  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.567  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.670  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.777  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.884  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.990  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:32.992   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:32.993   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:32.993   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:32.993   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:32.993   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:32.993   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:33.100  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:33.207  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:33.311  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:33.414  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:33.520  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:33.626  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:33.729  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:33.833  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:33.939  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.043  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.150  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.255  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.359  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.465  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.570  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.674  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.779  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.885  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCerco la strada\E.*$'].
+12-29 16:52:34.892  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\Qnon risponde\E.*$'].
+12-29 16:52:34.898  3789  3810 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [DESC='^.*\Qa casa alle\E.*$']].
+12-29 16:52:34.898  3789  3810 D UiDevice: Searching for node with selector: BySelector [DESC='^.*\Qa casa alle\E.*$'].
+12-29 16:52:35.001  3789  3810 D UiDevice: Searching for node with selector: BySelector [DESC='^.*\Qa casa alle\E.*$'].
+12-29 16:52:35.004   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:35.004   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:35.004   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:35.005   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:35.005   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:35.005   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:35.848  3789  3810 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-05c-casa.png
+12-29 16:52:35.917  4001  4001 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-29 16:52:35.917  4001  4001 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:52:35.917  4001  4001 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:52:35.919   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:35.919   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:35.935  4001  4004 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-29 16:52:35.980   546  1293 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:52:35.983  1253  1253 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-29 16:52:35.983  1253  1253 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-29 16:52:35.984   546   567 I ActivityManager: Broadcast completed: result=0
+12-29 16:52:35.996  3789  3810 D UiDevice: Swiping from (227, 340) to (227, 151) in 20 steps.
+12-29 16:52:35.999  1253  1417 W JobInfo : Requested important-while-foreground flag for job17 is ignored and takes no effect
+12-29 16:52:35.999  1253  1417 D WM-SystemJobScheduler: Scheduling work ID 122f0e7d-f7aa-4399-9ab6-e8809b58e263Job ID 17
+12-29 16:52:36.010  1253  1253 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=122f0e7d-f7aa-4399-9ab6-e8809b58e263, generation=0)
+12-29 16:52:36.012  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
+12-29 16:52:36.012  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
+12-29 16:52:36.012  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
+12-29 16:52:36.012  1253  1417 D WM-GreedyScheduler: Starting work for 122f0e7d-f7aa-4399-9ab6-e8809b58e263
+12-29 16:52:36.013  1253  1417 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=122f0e7d-f7aa-4399-9ab6-e8809b58e263, generation=0)
+12-29 16:52:36.016  1253  1417 D WM-Processor: Work WorkGenerationalId(workSpecId=122f0e7d-f7aa-4399-9ab6-e8809b58e263, generation=0) is already enqueued for processing
+12-29 16:52:36.022  1253  1253 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-29 16:52:36.022  1253  4009 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-29 16:52:36.020  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:143): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:36.030  1253  4009 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-05c-casa.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-05c-casa.png
+12-29 16:52:36.031  1253  4009 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 7ms, 0 inserts 0 updates 0 deletes
+12-29 16:52:36.032  1253  4009 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-29 16:52:36.033  1253  1417 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=122f0e7d-f7aa-4399-9ab6-e8809b58e263, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-29 16:52:36.020  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:144): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:36.020  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:145): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:36.020  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:146): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:36.020  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:147): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:36.050  1253  1253 D WM-Processor: Processor 122f0e7d-f7aa-4399-9ab6-e8809b58e263 executed; reschedule = false
+12-29 16:52:36.050  1253  1253 D WM-SystemJobService: 122f0e7d-f7aa-4399-9ab6-e8809b58e263 executed on JobScheduler
+12-29 16:52:36.053  1253  1417 D WM-GreedyScheduler: Cancelling work ID 122f0e7d-f7aa-4399-9ab6-e8809b58e263
+12-29 16:52:36.055  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
+12-29 16:52:36.055  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
+12-29 16:52:36.055  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
+12-29 16:52:37.606  3789  3810 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-05d-casa-altri.png
+12-29 16:52:37.608   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:37.608   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:37.608   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:37.609   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:37.610   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:37.610   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:37.674  4010  4010 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-29 16:52:37.674  4010  4010 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 16:52:37.674  4010  4010 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 16:52:37.677   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:37.677   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-29 16:52:37.690  4010  4013 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-29 16:52:37.734   546  1047 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-29 16:52:37.737  1253  1253 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-29 16:52:37.738  1253  1253 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-29 16:52:37.739   546   567 I ActivityManager: Broadcast completed: result=0
+12-29 16:52:37.747  1253  1453 W JobInfo : Requested important-while-foreground flag for job18 is ignored and takes no effect
+12-29 16:52:37.747  1253  1453 D WM-SystemJobScheduler: Scheduling work ID 67efeedb-bd14-499b-9bb1-be237cbb59adJob ID 18
+12-29 16:52:37.749  3789  3810 D UiDevice: Pressing back button.
+12-29 16:52:37.753  1253  1253 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=67efeedb-bd14-499b-9bb1-be237cbb59ad, generation=0)
+12-29 16:52:37.753  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
+12-29 16:52:37.753  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
+12-29 16:52:37.753  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
+12-29 16:52:37.753  1253  1453 D WM-GreedyScheduler: Starting work for 67efeedb-bd14-499b-9bb1-be237cbb59ad
+12-29 16:52:37.756  1253  1417 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=67efeedb-bd14-499b-9bb1-be237cbb59ad, generation=0)
+12-29 16:52:37.757  1253  1453 D WM-Processor: Work WorkGenerationalId(workSpecId=67efeedb-bd14-499b-9bb1-be237cbb59ad, generation=0) is already enqueued for processing
+12-29 16:52:37.762  1253  1253 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-29 16:52:37.763  1253  4018 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-29 16:52:37.760  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:154): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:37.773  1253  4018 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-05d-casa-altri.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-05d-casa-altri.png
+12-29 16:52:37.774  1253  4018 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-29 16:52:37.774  1253  4018 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-29 16:52:37.764  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:155): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:37.778  1253  1453 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=67efeedb-bd14-499b-9bb1-be237cbb59ad, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-29 16:52:37.764  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:156): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:37.764  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:157): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:37.799  1253  1253 D WM-Processor: Processor 67efeedb-bd14-499b-9bb1-be237cbb59ad executed; reschedule = false
+12-29 16:52:37.799  1253  1253 D WM-SystemJobService: 67efeedb-bd14-499b-9bb1-be237cbb59ad executed on JobScheduler
+12-29 16:52:37.801  1253  1453 D WM-GreedyScheduler: Cancelling work ID 67efeedb-bd14-499b-9bb1-be237cbb59ad
+12-29 16:52:37.802  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
+12-29 16:52:37.802  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
+12-29 16:52:37.802  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
+12-29 16:52:37.764  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:158): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-29 16:52:37.894  3789  3810 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [TEXT='\QPalina\E']].
+12-29 16:52:37.894  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:37.939  3789  3789 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@e9fd5fa
+12-29 16:52:38.470   546  1483 I AppSearchIcing: icing-search-engine.cc:2487: Persisting data to disk with mode 3
+12-29 16:52:38.471   546  1483 I AppSearchIcing: icing-search-engine.cc:2502: PersistToDisk completed.
+12-29 16:52:38.549  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:38.653  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:38.757  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:38.864  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:38.968  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:39.071  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:39.175  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:39.285  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:39.394  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:39.503  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:39.612  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:39.614   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:39.614   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:39.614   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:39.615   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:39.615   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:39.615   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:39.672   997  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-29 16:52:39.672   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-29 16:52:39.672   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:39.672   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:39.672   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:39.673   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-29 16:52:39.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-29 16:52:39.673   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:39.673   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:39.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-29 16:52:39.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-29 16:52:39.673   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:39.673   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:39.673   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:39.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-29 16:52:39.673   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:39.673   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:39.673   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:39.673   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-29 16:52:39.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-29 16:52:39.673   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:39.673   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:39.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-29 16:52:39.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-29 16:52:39.673   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-29 16:52:39.673   997  1229 V SatelliteController: satelliteConfigParser is not ready
+12-29 16:52:39.673   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-29 16:52:39.677   845   845 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
+12-29 16:52:39.729  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:39.833  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:39.941  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:40.044  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:40.152  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:40.261  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:40.370  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:40.479  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:40.582  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:40.686  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:40.795  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:40.904  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.008  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.116  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.223  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.328  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.431  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.540  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.643  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.644   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:41.645   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:41.645   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:41.645   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:41.646   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:41.646   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:41.760  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.863  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:41.965  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:42.068  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:42.175  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:42.279  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:42.383  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:42.486  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:42.594  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:42.703  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:42.811  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:42.915  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.019  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.124  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.228  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.333  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.437  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.540  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.643  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.646   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:43.646   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:43.646   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:43.646   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:43.646   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:43.646   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:43.757  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.865  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:43.973  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:44.082  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:44.187  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:44.295  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:44.403  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:44.505  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:44.613  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:44.717  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:44.824  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:44.930  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.034  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.138  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.246  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.355  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.458  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.561  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.667  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.668   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:45.668   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:45.668   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:45.669   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:45.669   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:45.669   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:45.782  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.886  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:45.993  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:46.096  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:46.204  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:46.314  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:46.418  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:46.523  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:46.626  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:46.734  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:46.838  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:46.945  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.049  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.159  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.267  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.370  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.473  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.581  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.685  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.687   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:47.688   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:47.688   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:47.688   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:47.688   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:47.688   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-29 16:52:47.795  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.903  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPalina\E'].
+12-29 16:52:47.911  3789  3810 E TestRunner: failed: a3b_trenoECasa(it.palinaroma.orologio.ProvaOrologio)
+12-29 16:52:47.911  3789  3810 E TestRunner: ----- begin exception -----
+12-29 16:52:47.911  3789  3810 E TestRunner: java.lang.AssertionError: di nuovo l'elenco
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.Assert.fail(Assert.java:89)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.Assert.assertTrue(Assert.java:42)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at it.palinaroma.orologio.ProvaOrologio.a3b_trenoECasa(ProvaOrologio.kt:191)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-29 16:52:47.911  3789  3810 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2637)
+12-29 16:52:47.912  3789  3810 E TestRunner: ----- end exception -----
+12-29 16:52:47.914  3789  3810 I TestRunner: finished: a3b_trenoECasa(it.palinaroma.orologio.ProvaOrologio)
