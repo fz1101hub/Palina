@@ -3,6 +3,7 @@ package it.palinaroma.dati
 import kotlinx.coroutines.withContext
 import kotlin.math.hypot
 import kotlin.math.min
+import kotlin.math.pow
 
 /*
  * La mappa della rete su ferro: metro, ferrovie e tram in uno schema disegnato per Palina (le coordinate
@@ -38,7 +39,37 @@ data class StazioneMappa(
 data class ScambioMappa(val x1: Double, val y1: Double, val x2: Double, val y2: Double)
 
 /** Il nome di una linea in un riquadro del suo colore; [ferma]: bordo e scritta rossi, la linea non passa (tutta o in parte). */
-data class TargaMappa(val testo: String, val x: Double, val y: Double, val larghezza: Double, val colore: Long, val ferma: Boolean)
+data class TargaMappa(val testo: String, val x: Double, val y: Double, val larghezza: Double, val colore: Long, val ferma: Boolean) {
+    /** Il nome sul suo colore: bianco, o scuro su quelli chiari (il giallo della FL5). */
+    val coloreTesto: Long get() = if (contrasto(colore, BIANCO) >= 3.0) BIANCO else NERO
+}
+
+private const val BIANCO = 0xFFFFFFFFL
+private const val NERO = 0xFF1D1B20L
+private const val FOGLIO_SCURO = 0xFF15131AL
+
+private fun luminanza(argb: Long): Double {
+    fun canale(spostamento: Int): Double = ((argb shr spostamento) and 0xFF).toInt().let { v -> (v / 255.0).let { if (it <= 0.03928) it / 12.92 else ((it + 0.055) / 1.055).pow(2.4) } }
+    return 0.2126 * canale(16) + 0.7152 * canale(8) + 0.0722 * canale(0)
+}
+
+private fun contrasto(a: Long, b: Long): Double {
+    val x = luminanza(a)
+    val y = luminanza(b)
+    return (maxOf(x, y) + 0.05) / (minOf(x, y) + 0.05)
+}
+
+/** Il colore di una linea sul foglio: con il tema scuro i colori troppo scuri (il blu della FL2) si schiariscono quanto basta. */
+fun coloreSulFoglio(colore: Long, scuro: Boolean): Long {
+    if (!scuro) return colore
+    var c = colore
+    var giri = 0
+    while (contrasto(c, FOGLIO_SCURO) < 3.0 && giri++ < 20) {
+        fun chiaro(spostamento: Int): Long = ((c shr spostamento) and 0xFF).let { it + (255 - it) * 8 / 100 } shl spostamento
+        c = 0xFF000000L or chiaro(16) or chiaro(8) or chiaro(0)
+    }
+    return c
+}
 
 /** Una linea che oggi non ha corse, per l'elenco sotto la mappa: "Tram 5", "Oggi non passa: c'e' il bus 19BUS". */
 data class LineaSenzaCorse(val id: String, val nome: String, val testo: String)

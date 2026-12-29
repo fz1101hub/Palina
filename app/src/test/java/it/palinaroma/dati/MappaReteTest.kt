@@ -85,4 +85,20 @@ class MappaReteTest {
         assertTrue(d.targhe.filter { it.testo == "C" }.all { it.ferma })
         assertTrue(d.targhe.filter { it.testo == "A" }.none { it.ferma })
     }
+
+    @Test
+    fun iColoriSiLeggono() {
+        val d = MappaRete.vuota()
+        fun targa(n: String) = d.targhe.first { it.testo == n }
+        // i colori ufficiali delle ferrovie laziali
+        assertEquals(0xFF004174L, targa("FL2").colore)
+        assertEquals(0xFFDCCC00L, targa("FL5").colore)
+        // bianco sui colori scuri, scuro sul giallo della FL5
+        assertEquals(0xFFFFFFFFL, targa("FL1").coloreTesto)
+        assertTrue(targa("FL5").coloreTesto != 0xFFFFFFFFL)
+        // sul foglio scuro il blu della FL2 si schiarisce, gli altri restano com'erano
+        assertEquals(0xFF004174L, coloreSulFoglio(0xFF004174L, scuro = false))
+        assertTrue(coloreSulFoglio(0xFF004174L, scuro = true) != 0xFF004174L)
+        assertEquals(0xFFE27439L, coloreSulFoglio(0xFFE27439L, scuro = true))
+    }
 }

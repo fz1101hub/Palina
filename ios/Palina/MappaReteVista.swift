@@ -201,7 +201,13 @@ private struct FoglioRete: View {
         let acqua: Color
         let rosso: Color
 
+        private let scuro: Bool
+
+        /** Con il tema scuro i colori troppo scuri si schiariscono. */
+        func linea(_ colore: Int64) -> Color { Color(argb: MappaReteKt.coloreSulFoglio(colore: colore, scuro: scuro)) }
+
         init(scuro: Bool) {
+            self.scuro = scuro
             fondo = scuro ? Color(argb: 0xFF15131A) : .white
             testo = scuro ? Color(argb: 0xFFF1EEF5) : Color(argb: 0xFF1D1B20)
             tenue = scuro ? Color(argb: 0xFFA8A3B0) : Color(argb: 0xFF6B6670)
@@ -224,14 +230,14 @@ private struct FoglioRete: View {
         c.stroke(via(disegno.tevere), with: .color(col.acqua), style: StrokeStyle(lineWidth: 16, lineCap: .round, lineJoin: .round))
         for t in disegno.tracce {
             c.stroke(
-                via(t.punti), with: .color(Color(argb: t.colore)),
+                via(t.punti), with: .color(col.linea(t.colore)),
                 style: StrokeStyle(lineWidth: t.spessore, lineCap: t.ferma ? .butt : .round, lineJoin: .round, dash: t.ferma ? [6, 5] : [])
             )
         }
         for st in disegno.stazioni where !st.tram && st.colore != 0 {
             let cerchio = Path(ellipseIn: CGRect(x: st.x - st.raggio, y: st.y - st.raggio, width: st.raggio * 2, height: st.raggio * 2))
             c.fill(cerchio, with: .color(col.fondo))
-            c.stroke(cerchio, with: .color(Color(argb: st.colore)), lineWidth: 1.7)
+            c.stroke(cerchio, with: .color(col.linea(st.colore)), lineWidth: 1.7)
         }
         for i in disegno.scambi {
             var p = Path()
@@ -244,7 +250,7 @@ private struct FoglioRete: View {
         for st in disegno.stazioni where st.tram {
             let quadro = Path(CGRect(x: st.x - st.raggio, y: st.y - st.raggio, width: st.raggio * 2, height: st.raggio * 2))
             c.fill(quadro, with: .color(col.fondo))
-            c.stroke(quadro, with: .color(Color(argb: st.colore)), lineWidth: 1.6)
+            c.stroke(quadro, with: .color(col.linea(st.colore)), lineWidth: 1.6)
         }
         for st in disegno.stazioni where st.chiusa {
             var p = Path()
@@ -256,7 +262,7 @@ private struct FoglioRete: View {
         }
         for t in disegno.targhe {
             let riquadro = Path(roundedRect: CGRect(x: t.x - t.larghezza / 2, y: t.y - 10, width: t.larghezza, height: 20), cornerRadius: 5)
-            c.fill(riquadro, with: .color(t.ferma ? col.fondo : Color(argb: t.colore)))
+            c.fill(riquadro, with: .color(t.ferma ? col.fondo : col.linea(t.colore)))
             if t.ferma { c.stroke(riquadro, with: .color(col.rosso), lineWidth: 2) }
         }
         // le scritte con un alone del colore del foglio: si leggono anche sopra una linea
@@ -266,7 +272,7 @@ private struct FoglioRete: View {
             for t in disegno.scritte { scrivi(t, col) }
             for t in disegno.targhe {
                 let font = UIFont.systemFont(ofSize: 12.5, weight: .bold)
-                let testo = NSAttributedString(string: t.testo, attributes: [.font: font, .foregroundColor: UIColor(t.ferma ? col.rosso : .white)])
+                let testo = NSAttributedString(string: t.testo, attributes: [.font: font, .foregroundColor: UIColor(t.ferma ? col.rosso : Color(argb: t.coloreTesto))])
                 testo.draw(at: CGPoint(x: t.x - testo.size().width / 2, y: t.y + 4.5 - font.ascender))
             }
             UIGraphicsPopContext()

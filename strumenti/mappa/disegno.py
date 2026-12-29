@@ -12,7 +12,8 @@ TENUE = "#A8A3B0" if SCURA else "#6B6670"
 ACQUA = "#22384A" if SCURA else "#D6E8F5"
 A, B, C = "#E27439", "#0570B5", "#008456"
 MM, RN = "#00A6D6", "#7A5CA8"
-FL = {"FL1": "#3C8C5A", "FL2": "#B5478E", "FL3": "#C8553D", "FL4": "#00877A", "FL5": "#9A6B3F", "FL6": "#6A7FB5", "FL7": "#C28A00", "FL8": "#5E7A2E"}
+# i colori ufficiali delle ferrovie laziali, come sono scritti sulle linee di OpenStreetMap (29/12/2026)
+FL = {"FL1": "#007663", "FL2": "#004174", "FL3": "#88ACA0", "FL4": "#965B0E", "FL5": "#DCCC00", "FL6": "#D880B4", "FL7": "#9ACC66", "FL8": "#6CBF68"}
 
 # (nome, x, y, dove sta il nome: d destra, s sinistra, u sopra, g sotto; r/l in diagonale)
 TRAM = "#7C8794" if not SCURA else "#8E99A6"

@@ -74,6 +74,7 @@ import it.palinaroma.dati.PuntoMappa
 import it.palinaroma.dati.ScrittaMappa
 import it.palinaroma.dati.StazioneMappa
 import it.palinaroma.dati.TestiMappaRete
+import it.palinaroma.dati.coloreSulFoglio
 import it.palinaroma.dati.tx
 import kotlinx.coroutines.delay
 
@@ -86,7 +87,7 @@ private val ROSSO = Color(0xFFC62828)
 private val ROSSO_SCURO = Color(0xFFFF8A80)
 
 /** I colori del foglio: con il tema dell'app. */
-private class FoglioMappa(scuro: Boolean) {
+private class FoglioMappa(val scuro: Boolean) {
     val fondo = if (scuro) Color(0xFF15131A) else Color.White
     val testo = if (scuro) Color(0xFFF1EEF5) else Color(0xFF1D1B20)
     val tenue = if (scuro) Color(0xFFA8A3B0) else Color(0xFF6B6670)
@@ -264,13 +265,13 @@ private fun FoglioRete(d: DisegnoMappa, modifier: Modifier, tocca: (StazioneMapp
                 drawPath(tevere, foglio.acqua, style = Stroke(16f, cap = StrokeCap.Round, join = StrokeJoin.Round))
                 d.tracce.forEachIndexed { i, t ->
                     drawPath(
-                        forme[i], Color(t.colore),
+                        forme[i], Color(coloreSulFoglio(t.colore, foglio.scuro)),
                         style = Stroke(t.spessore.toFloat(), cap = if (t.ferma) StrokeCap.Butt else StrokeCap.Round, join = StrokeJoin.Round, pathEffect = if (t.ferma) PathEffect.dashPathEffect(floatArrayOf(6f, 5f)) else null),
                     )
                 }
                 for (st in d.stazioni) if (!st.tram && st.colore != 0L) {
                     drawCircle(foglio.fondo, st.raggio.toFloat(), Offset(st.x.toFloat(), st.y.toFloat()))
-                    drawCircle(Color(st.colore), st.raggio.toFloat(), Offset(st.x.toFloat(), st.y.toFloat()), style = Stroke(1.7f))
+                    drawCircle(Color(coloreSulFoglio(st.colore, foglio.scuro)), st.raggio.toFloat(), Offset(st.x.toFloat(), st.y.toFloat()), style = Stroke(1.7f))
                 }
                 for (c in d.scambi) {
                     // una riga lunga zero non si disegna
@@ -283,7 +284,7 @@ private fun FoglioRete(d: DisegnoMappa, modifier: Modifier, tocca: (StazioneMapp
                     val r = st.raggio.toFloat()
                     val angolo = Offset(st.x.toFloat() - r, st.y.toFloat() - r)
                     drawRect(foglio.fondo, angolo, Size(2 * r, 2 * r))
-                    drawRect(Color(st.colore), angolo, Size(2 * r, 2 * r), style = Stroke(1.6f))
+                    drawRect(Color(coloreSulFoglio(st.colore, foglio.scuro)), angolo, Size(2 * r, 2 * r), style = Stroke(1.6f))
                 }
                 for (st in d.stazioni) if (st.chiusa) {
                     val x = st.x.toFloat()
@@ -296,14 +297,14 @@ private fun FoglioRete(d: DisegnoMappa, modifier: Modifier, tocca: (StazioneMapp
                 for (t in d.targhe) {
                     val angolo = Offset((t.x - t.larghezza / 2).toFloat(), t.y.toFloat() - 10)
                     val misura = Size(t.larghezza.toFloat(), 20f)
-                    drawRoundRect(if (t.ferma) foglio.fondo else Color(t.colore), angolo, misura, CornerRadius(5f))
+                    drawRoundRect(if (t.ferma) foglio.fondo else Color(coloreSulFoglio(t.colore, foglio.scuro)), angolo, misura, CornerRadius(5f))
                     if (t.ferma) drawRoundRect(foglio.rosso, angolo, misura, CornerRadius(5f), style = Stroke(2f))
                     pennello.reset()
                     pennello.isAntiAlias = true
                     pennello.typeface = Typeface.DEFAULT_BOLD
                     pennello.textSize = 12.5f
                     pennello.textAlign = Paint.Align.CENTER
-                    pennello.color = (if (t.ferma) foglio.rosso else Color.White).toArgb()
+                    pennello.color = (if (t.ferma) foglio.rosso else Color(t.coloreTesto)).toArgb()
                     drawIntoCanvas { it.nativeCanvas.drawText(t.testo, t.x.toFloat(), t.y.toFloat() + 4.5f, pennello) }
                 }
             }

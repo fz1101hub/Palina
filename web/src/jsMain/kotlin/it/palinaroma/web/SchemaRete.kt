@@ -6,8 +6,10 @@ import it.palinaroma.dati.PuntoMappa
 import it.palinaroma.dati.ScrittaMappa
 import it.palinaroma.dati.StazioneMappa
 import it.palinaroma.dati.TestiMappaRete
+import it.palinaroma.dati.coloreSulFoglio
 import it.palinaroma.dati.tx
 import kotlinx.browser.document
+import kotlinx.browser.window
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -42,21 +44,22 @@ private fun Element.scritta(t: ScrittaMappa) = t.righe.forEachIndexed { i, riga 
 }
 
 /** Il disegno intero. */
-private fun disegnaRete(d: DisegnoMappa): Element {
+private fun disegnaRete(d: DisegnoMappa, scuro: Boolean): Element {
+    fun colore(argb: Long) = coloreCss(coloreSulFoglio(argb, scuro))
     val foglio = document.createElementNS(SVG, "svg")
     foglio.setAttribute("viewBox", "0 0 ${d.larghezza} ${d.altezza}")
     // sotto c'e' l'elenco delle stazioni: il lettore dello schermo usa quello
     foglio.setAttribute("aria-hidden", "true")
     foglio.svg("polyline", "points" to punti(d.tevere), "class" to "acqua", "stroke-width" to 16)
     d.tracce.forEach { t ->
-        val linea = foglio.svg("polyline", "points" to punti(t.punti), "stroke" to coloreCss(t.colore), "stroke-width" to t.spessore, "class" to "traccia")
+        val linea = foglio.svg("polyline", "points" to punti(t.punti), "stroke" to colore(t.colore), "stroke-width" to t.spessore, "class" to "traccia")
         if (t.ferma) {
             linea.setAttribute("stroke-dasharray", "6 5")
             linea.setAttribute("stroke-linecap", "butt")
         }
     }
     d.stazioni.filter { !it.tram && it.colore != 0L }.forEach { s ->
-        foglio.svg("circle", "cx" to s.x, "cy" to s.y, "r" to s.raggio, "class" to "foglio", "stroke" to coloreCss(s.colore), "stroke-width" to 1.7)
+        foglio.svg("circle", "cx" to s.x, "cy" to s.y, "r" to s.raggio, "class" to "foglio", "stroke" to colore(s.colore), "stroke-width" to 1.7)
     }
     d.scambi.forEach { s ->
         // una riga lunga zero non si disegna
@@ -65,7 +68,7 @@ private fun disegnaRete(d: DisegnoMappa): Element {
         foglio.svg("line", "x1" to s.x1, "y1" to s.y1, "x2" to s.x2, "y2" to y2, "class" to "scambio dentro", "stroke-width" to 12)
     }
     d.stazioni.filter { it.tram }.forEach { s ->
-        foglio.svg("rect", "x" to s.x - s.raggio, "y" to s.y - s.raggio, "width" to s.raggio * 2, "height" to s.raggio * 2, "class" to "foglio", "stroke" to coloreCss(s.colore), "stroke-width" to 1.6)
+        foglio.svg("rect", "x" to s.x - s.raggio, "y" to s.y - s.raggio, "width" to s.raggio * 2, "height" to s.raggio * 2, "class" to "foglio", "stroke" to colore(s.colore), "stroke-width" to 1.6)
     }
     d.stazioni.filter { it.chiusa }.forEach { s ->
         foglio.svg("path", "d" to "M${s.x - 7} ${s.y - 7}L${s.x + 7} ${s.y + 7}M${s.x - 7} ${s.y + 7}L${s.x + 7} ${s.y - 7}", "class" to "croce")
@@ -74,8 +77,9 @@ private fun disegnaRete(d: DisegnoMappa): Element {
     d.scritte.forEach { foglio.scritta(it) }
     d.targhe.forEach { t ->
         val riquadro = foglio.svg("rect", "x" to t.x - t.larghezza / 2, "y" to t.y - 10, "width" to t.larghezza, "height" to 20, "rx" to 5)
-        if (t.ferma) riquadro.setAttribute("class", "targa ferma") else riquadro.setAttribute("fill", coloreCss(t.colore))
-        foglio.svg("text", "x" to t.x, "y" to t.y + 4.5, "text-anchor" to "middle", "font-size" to 12.5, "font-weight" to 700, "class" to if (t.ferma) "nome-targa ferma" else "nome-targa", testo = t.testo)
+        if (t.ferma) riquadro.setAttribute("class", "targa ferma") else riquadro.setAttribute("fill", colore(t.colore))
+        val nome = foglio.svg("text", "x" to t.x, "y" to t.y + 4.5, "text-anchor" to "middle", "font-size" to 12.5, "font-weight" to 700, "class" to if (t.ferma) "nome-targa ferma" else "nome-targa", testo = t.testo)
+        if (!t.ferma) nome.setAttribute("fill", coloreCss(t.coloreTesto))
     }
     return foglio
 }
@@ -155,13 +159,14 @@ fun mostraRete() {
         // "Nessuna interruzione", o che gli avvisi non si leggono (sul sito serve il ponte)
         riassunto.textContent = listOfNotNull(d.stato?.riassunto?.removeSuffix("."), TestiMappaRete.TOCCA).joinToString(". ")
         val prima = disegnata.isEmpty()
-        val nuovo = d.toString()
+        val scuro = window.matchMedia("(prefers-color-scheme: dark)").matches
+        val nuovo = d.toString() + scuro
         if (nuovo == disegnata) return
         val x = if (prima) 600.0 / d.larghezza else centroX()
         val y = if (prima) 590.0 / d.altezza else centroY()
         disegnata = nuovo
         while (foglio.firstChild != null) foglio.removeChild(foglio.firstChild!!)
-        foglio.appendChild(disegnaRete(d))
+        foglio.appendChild(disegnaRete(d, scuro))
         ingrandisci(zoom, x, y)
         val guai = d.stato?.linee.orEmpty().filter { it.codice in setOf("ferma", "stazione", "avviso") }
         sotto.aggiorna(
