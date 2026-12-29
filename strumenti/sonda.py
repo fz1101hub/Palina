@@ -1,28 +1,33 @@
 #!/usr/bin/env python3
 """
 Sonda dei dati (lanciata dal workflow "Sonda dei dati"): cosa offrono le fonti.
-- "Roma da vedere": dove sono i luoghi piu' visitati, da OpenStreetMap (Nominatim).
+- I colori delle ferrovie laziali (FL1-FL8) scritti sulle linee di OpenStreetMap.
 """
+import collections
 import json
-import time
 import urllib.parse
 import urllib.request
 
 AGENTE = {"User-Agent": "PalinaRoma-CI (+https://github.com/fz1101hub/Palina)"}
-LUOGHI = """Viale dei Romagnoli 717
-Via Lemonia
-Piazzale Giuseppe Garibaldi
-Città del Vaticano, Piazza San Pietro
-Musei Vaticani, Città del Vaticano
-Scavi di Ostia Antica
-Ostia Antica, stazione
-Porta Portese""".split("\n")
-for n in LUOGHI:
-    q = urllib.parse.urlencode({"q": n, "format": "jsonv2", "limit": 3, "viewbox": "12.2,42.05,12.75,41.7", "bounded": 1, "accept-language": "it"})
+SERVER = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+DOMANDA = """[out:json][timeout:90];
+(relation["ref"~"^FL ?[1-8]$"](41.0,11.5,42.9,13.6);
+ relation["type"="route_master"]["ref"~"^FL ?[1-8]$"];
+ relation["route"~"subway|light_rail|tram|train"]["ref"~"^(A|B|B1|C|MEB|FC|RL|RV)$"](41.7,12.2,42.1,12.8););
+out tags;"""
+for s in SERVER:
     try:
-        with urllib.request.urlopen(urllib.request.Request("https://nominatim.openstreetmap.org/search?" + q, headers=AGENTE), timeout=40) as f:
-            r = json.loads(f.read())
-        print("LUOGO", n, "|", " || ".join(f"{float(x['lat']):.5f},{float(x['lon']):.5f} {x['category']}/{x['type']} {x['display_name'][:60]}" for x in r))
+        r = urllib.request.Request(s, urllib.parse.urlencode({"data": DOMANDA}).encode(), AGENTE)
+        with urllib.request.urlopen(r, timeout=120) as f:
+            elementi = json.loads(f.read())["elements"]
+        break
     except Exception as e:  # noqa: BLE001
-        print("LUOGO", n, e)
-    time.sleep(1.2)
+        print("SERVER", s, e)
+else:
+    raise SystemExit("Overpass non risponde")
+conto = collections.defaultdict(collections.Counter)
+for e in elementi:
+    t = e["tags"]
+    conto[t.get("ref", "?")][(t.get("colour"), t.get("colour:text"), t.get("ref:colour"), t.get("ref:colour_bg"), t.get("operator"))] += 1
+for ref in sorted(conto):
+    print("COLORE", ref, "|", "; ".join(f"{n}x {c}" for c, n in conto[ref].most_common()))
