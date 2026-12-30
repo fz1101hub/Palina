@@ -1,0 +1,174 @@
+12-30 02:12:10.621  5258  5275 I TestRunner: started: e4_romaDaVedere(it.palinaroma.ProvaSchermate)
+12-30 02:12:10.626  5258  5258 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@1011898 in: DESTROYED
+12-30 02:12:10.644  1783  9187 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:12:10.657  1647  5390 I OpenGLRenderer: Initialized EGL, version 1.4
+12-30 02:12:10.657  1647  5390 D OpenGLRenderer: Swap behavior 1
+12-30 02:12:10.664  1647  5390 D EGL_emulation: eglCreateContext: 0x772d9e71b320: maj 3 min 0 rcv 3
+12-30 02:12:10.678  2599  2619 I zygote  : Background concurrent copying GC freed 7651(603KB) AllocSpace objects, 2(696KB) LOS objects, 49% free, 4MB/9MB, paused 843us total 125.848ms
+12-30 02:12:10.683  1647  5390 D EGL_emulation: eglMakeCurrent: 0x772d9e71b320: ver 3 0 (tinfo 0x772d9a2684e0)
+12-30 02:12:10.716  5258  5275 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-30 02:12:10.724  1802  1823 I zygote64: NativeAllocBackground concurrent copying GC freed 7532(399KB) AllocSpace objects, 0(0B) LOS objects, 46% free, 6MB/12MB, paused 531us total 107.995ms
+12-30 02:12:10.732  5258  5275 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-30 02:12:10.735  1783  5372 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-30 02:12:10.735  1783  5372 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-30 02:12:10.744  1783  1783 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-30 02:12:10.744  1783  1783 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-30 02:12:10.763  1783  1783 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-30 02:12:10.764  1783  1783 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-30 02:12:10.764  1783  1783 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-30 02:12:10.765  1783  1783 W Places  : BLE failure while scanning - code 5
+12-30 02:12:10.772  1647  1657 I zygote64: NativeAllocBackground concurrent copying GC freed 5368(557KB) AllocSpace objects, 1(20KB) LOS objects, 39% free, 9MB/15MB, paused 9.075ms total 148.461ms
+12-30 02:12:10.777  1783  5372 I Places  : Converted 0 out of 1 WiFi scans
+12-30 02:12:10.782  1398  1398 I boot-pipe: done populating /dev/random
+12-30 02:12:10.797  1783  9188 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:12:10.802  1783  5372 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-30 02:12:10.804  1783  9019 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:12:10.806  1783  9251 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:12:10.827  1783  9251 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:12:10.841  1783  9019 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:12:10.856  1783  5372 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-30 02:12:10.856  1783  5372 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:12:10.856  1783  5372 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-30 02:12:10.856  1783  5372 W LogUtils: 
+12-30 02:12:10.856  1783  5372 W LogUtils: [CONTEXT service_id=253 ]
+12-30 02:12:10.856  1783  5372 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-30 02:12:10.858  1783  9253 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:12:10.861  1783  9251 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:12:10.880  2599  5720 E PlaceStateUpdater: Received no places
+12-30 02:12:10.881  2599  5720 E PlaceStateUpdater: Received no places
+12-30 02:12:10.958  9249  9249 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:12:10.984  5958  6038 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-30 02:12:10.994  9249  9249 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:12:11.005  9249  9249 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-30 02:12:11.008  9249  9249 I app_process: System.exit called, status: 0
+12-30 02:12:11.008  9249  9249 I AndroidRuntime: VM exiting with result code 0.
+12-30 02:12:11.013  5258  5275 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-30 02:12:11.144  9267  9267 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:12:11.172  9267  9267 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:12:11.184  9267  9267 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-30 02:12:11.186  9267  9267 I app_process: System.exit called, status: 0
+12-30 02:12:11.186  9267  9267 I AndroidRuntime: VM exiting with result code 0.
+12-30 02:12:11.189  5258  5275 D UiDevice: Turning on screen.
+12-30 02:12:11.190  5258  5275 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-30 02:12:11.510  5258  5275 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-30 02:12:11.511  5258  5275 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-30 02:12:11.536  5258  5275 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-30 02:12:11.536  5258  5275 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-30 02:12:11.561  5258  5275 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-30 02:12:11.573  5258  5275 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-30 02:12:11.573  5258  5275 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-30 02:12:11.616  5258  5258 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@cbd1666 in: PRE_ON_CREATE
+12-30 02:12:11.621  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:12:11.626  5258  5258 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@cbd1666 in: CREATED
+12-30 02:12:11.626  5258  5258 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@cbd1666 in: STARTED
+12-30 02:12:11.642  5258  5258 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@cbd1666 in: RESUMED
+12-30 02:12:11.673  2599  2793 D EGL_emulation: eglMakeCurrent: 0xd741ad00: ver 3 0 (tinfo 0xd73ef9e0)
+12-30 02:12:11.673  5958  6038 D EGL_emulation: eglMakeCurrent: 0x772daabffec0: ver 3 0 (tinfo 0x772daa9afce0)
+12-30 02:12:11.706  2599  5416 E ContentStoreEUAS: Failed to commit the deferred actions
+12-30 02:12:11.719  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cd8; boundsInParent: Rect(0, 0 - 1080, 2400); boundsInScreen: Rect(0, 0 - 1080, 2400); packageName: com.google.android.apps.nexuslauncher; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 02:12:11.720  5258  5275 W ByMatcher: Skipping null child (0 of 1)
+12-30 02:12:11.721  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006cd8; boundsInParent: Rect(0, 0 - 1080, 2400); boundsInScreen: Rect(0, 0 - 1080, 2400); packageName: com.google.android.apps.nexuslauncher; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 02:12:11.721  5258  5275 W ByMatcher: Skipping null child (0 of 1)
+12-30 02:12:11.784  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:12:11.786  5258  5269 I zygote64: Background concurrent copying GC freed 251805(7MB) AllocSpace objects, 10(1720KB) LOS objects, 22% free, 20MB/26MB, paused 2.657ms total 113.711ms
+12-30 02:12:11.790  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:12:11.794  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:12:11.834  5258  5275 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-30 02:12:11.865  5258  5331 D EGL_emulation: eglMakeCurrent: 0x772dac0166a0: ver 3 0 (tinfo 0x772d9e8221a0)
+12-30 02:12:11.910  1647  1683 I ActivityManager: Displayed it.palinaroma/.MainActivity: +329ms
+12-30 02:12:11.956  1802  2096 D EGL_emulation: eglMakeCurrent: 0x772daec3b5e0: ver 3 0 (tinfo 0x772daec0da40)
+12-30 02:12:12.074  1400  1400 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-30 02:12:12.076  1647  2008 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@5ad8780)
+12-30 02:12:12.080  1647  1670 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@5ad8780)
+12-30 02:12:12.132  1647  1952 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@72be1b9)
+12-30 02:12:12.133  1647  1670 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@72be1b9)
+12-30 02:12:12.163  2599  2723 I PBSessionCacheImpl: Deleted sessionId[86705444041] from persistence.
+12-30 02:12:12.181  2599  2599 W SearchService: Abort, client detached.
+12-30 02:12:12.585  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-30 02:12:12.585  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-30 02:12:12.818  2197  9256 I Vision  : Requesting optional module download of ocr.
+12-30 02:12:12.818  2197  9256 I Vision  : Exceeded maximum feature download tries for ocr
+12-30 02:12:12.818  2197  9256 W Vision  : Request of optional module download of ocr failed.
+12-30 02:12:12.819  2197  9256 I Vision  : Checking for download completion for 1549459 -- ocr
+12-30 02:12:13.161  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-30 02:12:13.161  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-30 02:12:13.673  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
+12-30 02:12:13.687  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qaltro\E']].
+12-30 02:12:13.687  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qaltro\E'].
+12-30 02:12:13.700  5258  5275 D UiObject2: Clicking on (925, 447).
+12-30 02:12:13.716  1384  5477 W audio_hw_generic: Not supplying enough data to HAL, expected position 21631852 , only wrote 21631680
+12-30 02:12:13.786  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3170304
+12-30 02:12:13.794  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-30 02:12:13.795  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3170304
+12-30 02:12:13.855  5258  5331 D EGL_emulation: eglMakeCurrent: 0x772dac0166a0: ver 3 0 (tinfo 0x772d9e8221a0)
+12-30 02:12:13.890  5258  5331 D EGL_emulation: eglMakeCurrent: 0x772dac0166a0: ver 3 0 (tinfo 0x772d9e8221a0)
+12-30 02:12:14.520  5258  5275 D UiDevice: Searching for node with selector: BySelector [RES='\Qvedere\E'].
+12-30 02:12:14.539  5258  5331 D EGL_emulation: eglMakeCurrent: 0x772dac0166a0: ver 3 0 (tinfo 0x772d9e8221a0)
+12-30 02:12:14.568  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qvedere\E']].
+12-30 02:12:14.568  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qvedere\E'].
+12-30 02:12:15.132  5258  5275 D UiObject2: Clicking on (795, 972).
+12-30 02:12:15.182  5258  5331 D EGL_emulation: eglMakeCurrent: 0x772dac0166a0: ver 3 0 (tinfo 0x772d9e8221a0)
+12-30 02:12:15.223  5258  5331 D EGL_emulation: eglMakeCurrent: 0x772dac0166a0: ver 3 0 (tinfo 0x772d9e8221a0)
+12-30 02:12:15.953  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qda-vedere\E']].
+12-30 02:12:15.953  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qda-vedere\E'].
+12-30 02:12:17.186  2599  9277 I EventLogSendingHelper: Sending log events.
+12-30 02:12:17.205  1783  9251 E ctxmgr  : [AppIntervalImpl] closeInterval: ongoing [CONTEXT service_id=47 ]
+12-30 02:12:17.209  1783  9188 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 02:12:17.217  1783  5372 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-30 02:12:17.218  1783  1783 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-30 02:12:17.218  1783  1783 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-30 02:12:17.221  1783  5372 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-30 02:12:18.063  1783  5372 I Places  : Converted 0 out of 1 WiFi scans
+12-30 02:12:18.352  1384  1384 W audio_hw_generic: Not supplying enough data to HAL, expected position 22074673 , only wrote 21854160
+12-30 02:12:20.892  5258  5275 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-109-da-vedere.png
+12-30 02:12:20.921  1400  2033 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-30 02:12:20.927  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:12:20.929  9279  9279 D         : HostConnection::get() New Host Connection established 0x7d8ffae2f780, tid 9279
+12-30 02:12:21.108  2549  2549 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-109-da-vedere.png
+12-30 02:12:21.112  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qtipo-chiesa\E']].
+12-30 02:12:21.112  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qtipo-chiesa\E'].
+12-30 02:12:21.126  5258  5275 D UiObject2: Clicking on (988, 294).
+12-30 02:12:21.144  1384  5477 W audio_hw_generic: Not supplying enough data to HAL, expected position 21854328 , only wrote 21854160
+12-30 02:12:21.950  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qluogo-sanpietro\E']].
+12-30 02:12:21.950  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qluogo-sanpietro\E'].
+12-30 02:12:22.046  1647  1670 E memtrack: Couldn't load memtrack module
+12-30 02:12:22.046  1647  1670 W android.os.Debug: failed to get memory consumption info: -1
+12-30 02:12:22.222  1783  1783 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-30 02:12:22.823  2197  9288 I Vision  : Requesting optional module download of ocr.
+12-30 02:12:22.828  2197  9288 I Vision  : Checking for download completion for 1559468 -- ocr
+12-30 02:12:22.829  2197  9288 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 02:12:23.268  5258  5275 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/api26-110-da-vedere-chiese.png
+12-30 02:12:23.296  1400  2033 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-30 02:12:23.302  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 02:12:23.304  9290  9290 D         : HostConnection::get() New Host Connection established 0x75d5df22f780, tid 9290
+12-30 02:12:23.482  2549  2549 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/schermate/api26-110-da-vedere-chiese.png
+12-30 02:12:23.487  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='portami-.+']].
+12-30 02:12:23.487  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='portami-.+'].
+12-30 02:12:23.501  5258  5275 D UiObject2: Clicking on (899, 733).
+12-30 02:12:23.522  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcampo-a\E']].
+12-30 02:12:23.522  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcampo-a\E'].
+12-30 02:12:24.023  5258  5269 I zygote64: Background concurrent copying GC freed 162351(5MB) AllocSpace objects, 4(1024KB) LOS objects, 20% free, 23MB/29MB, paused 718us total 118.709ms
+12-30 02:12:24.184  5258  5275 D UiDevice: Pressing back button.
+12-30 02:12:24.852  1391  1404 D hwcomposer: hw_composer sent 215 syncs in 60s
+12-30 02:12:25.192  5258  5275 W InteractionController: Timed out waiting 1000ms for command and events.
+12-30 02:12:25.193  5258  5275 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qda-vedere\E']].
+12-30 02:12:25.193  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qda-vedere\E'].
+12-30 02:12:25.212  5258  5275 D UiDevice: Pressing back button.
+12-30 02:12:25.398  1647  2008 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@7f866b)
+12-30 02:12:25.398  1647  1670 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@7f866b)
+12-30 02:12:25.479  1647  4954 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@30305c8)
+12-30 02:12:25.479  1647  1670 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@30305c8)
+12-30 02:12:25.550  5258  5269 I zygote64: Background concurrent copying GC freed 245653(7MB) AllocSpace objects, 0(0B) LOS objects, 22% free, 20MB/26MB, paused 701us total 118.021ms
+12-30 02:12:26.217  5258  5275 W InteractionController: Timed out waiting 1000ms for command and events.
+12-30 02:12:26.217  5258  5275 D UiDevice: Waiting 6000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-30 02:12:26.217  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-30 02:12:26.232  5258  5275 I TestRunner: finished: e4_romaDaVedere(it.palinaroma.ProvaSchermate)

@@ -1,0 +1,581 @@
+12-30 01:57:05.886  5258  5275 I TestRunner: started: b5_seguiECondividiIlTuoArrivo(it.palinaroma.ProvaSchermate)
+12-30 01:57:05.887  2599  2841 I DeviceStateChecker: DeviceStateChecker cancelled
+12-30 01:57:05.887  2599  2678 E PlaceStateUpdater: Received no places
+12-30 01:57:05.891  1647  5390 I OpenGLRenderer: Initialized EGL, version 1.4
+12-30 01:57:05.891  1647  5390 D OpenGLRenderer: Swap behavior 1
+12-30 01:57:05.893  1647  5390 D EGL_emulation: eglCreateContext: 0x772d9e71b320: maj 3 min 0 rcv 3
+12-30 01:57:05.900  1647  5390 D EGL_emulation: eglMakeCurrent: 0x772d9e71b320: ver 3 0 (tinfo 0x772d9a2684e0)
+12-30 01:57:05.926  2599  2841 E PlaceStateUpdater: Received no places
+12-30 01:57:05.928  5258  5275 D UiDevice: Executing shell command: mkdir -p /data/local/tmp/schermate
+12-30 01:57:05.946  1783  6445 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:05.960  5258  5275 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_FINE_LOCATION
+12-30 01:57:05.991  1802  1823 I zygote64: NativeAllocBackground concurrent copying GC freed 5824(331KB) AllocSpace objects, 0(0B) LOS objects, 47% free, 6MB/12MB, paused 724us total 129.649ms
+12-30 01:57:05.996  1647  1657 I zygote64: NativeAllocBackground concurrent copying GC freed 8117(727KB) AllocSpace objects, 1(20KB) LOS objects, 41% free, 8MB/14MB, paused 892us total 139.601ms
+12-30 01:57:06.008  1783  5372 I LogUtils: [Places]: ?: PlacesBleScanner start() with priority 2 [CONTEXT service_id=253 ]
+12-30 01:57:06.009  1783  5372 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 1 [CONTEXT service_id=253 ]
+12-30 01:57:06.017  1783  1783 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-30 01:57:06.017  1783  1783 I BeaconBle: BLE 'KK+' software access layer enabled [CONTEXT service_id=111 ]
+12-30 01:57:06.022  1783  5372 I Places  : Converted 1 out of 1 WiFi scans
+12-30 01:57:06.032  1783  6590 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:06.032  1783  6590 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:06.033  1783  5372 I PlacesLogger: [PlaceInferenceEngine]: Too few candidate results: percentageOfMissingArea 100 [CONTEXT service_id=253 ]
+12-30 01:57:06.036  1783  6661 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:06.045  1783  6594 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:06.049  1783  6661 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:06.052  1783  1783 I BeaconBle: Client requested scan, settings=BleSettings [scanMode=ZERO_POWER, callbackType=ALL_MATCHES, reportDelayMillis=0, 1 filters, 0 clients, callingClientName=Places] [CONTEXT service_id=111 ]
+12-30 01:57:06.052  1783  1783 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-30 01:57:06.053  1783  1783 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-30 01:57:06.055  1783  1783 W Places  : BLE failure while scanning - code 5
+12-30 01:57:06.079  2599  2841 E PlaceStateUpdater: Received no places
+12-30 01:57:06.083  1783  5372 W LogUtils: [Places]: ?: getPlaceInfos (SLS) failure
+12-30 01:57:06.083  1783  5372 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at bjxl.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:06.083  1783  5372 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-30 01:57:06.083  1783  5372 W LogUtils: 
+12-30 01:57:06.083  1783  5372 W LogUtils: [CONTEXT service_id=253 ]
+12-30 01:57:06.084  1783  6445 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:06.085  2599  2841 E PlaceStateUpdater: Received no places
+12-30 01:57:06.105  1783  5372 W LogUtils: [Places]: ?: Failed to download inference model weights SLS
+12-30 01:57:06.105  1783  5372 W LogUtils: ckdr: NOT_FOUND: Requested entity was not found.
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at ckdq.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at sjo.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):57)
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at bjxj.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at bjvu.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:06.105  1783  5372 W LogUtils: 	at java.lang.Thread.run(Thread.java:764)
+12-30 01:57:06.105  1783  5372 W LogUtils: 
+12-30 01:57:06.105  1783  5372 W LogUtils: [CONTEXT service_id=253 ]
+12-30 01:57:06.106  1783  5372 W PlacesLogger: [PlaceInferenceEngine]: Failed to download model weights. Status code: 7 [CONTEXT service_id=253 ]
+12-30 01:57:06.107  1783  6662 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:06.108  1783  6661 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:06.203  6659  6659 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 01:57:06.223  5958  6038 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-30 01:57:06.239  6659  6659 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 01:57:06.259  6659  6659 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-30 01:57:06.263  6659  6659 I app_process: System.exit called, status: 0
+12-30 01:57:06.263  6659  6659 I AndroidRuntime: VM exiting with result code 0.
+12-30 01:57:06.270  5258  5275 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.ACCESS_COARSE_LOCATION
+12-30 01:57:06.382  6675  6675 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 01:57:06.409  6675  6675 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 01:57:06.421  6675  6675 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-30 01:57:06.423  6675  6675 I app_process: System.exit called, status: 0
+12-30 01:57:06.423  6675  6675 I AndroidRuntime: VM exiting with result code 0.
+12-30 01:57:06.428  5258  5275 D UiDevice: Turning on screen.
+12-30 01:57:06.428  5258  5275 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-30 01:57:06.749  5258  5275 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-30 01:57:06.749  5258  5275 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-30 01:57:06.773  5258  5275 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-30 01:57:06.773  5258  5275 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-30 01:57:06.794  5258  5275 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-30 01:57:06.803  5258  5275 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qit.palinaroma\E']].
+12-30 01:57:06.803  5258  5275 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-30 01:57:06.816  5258  5258 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@4d9db51 in: PRE_ON_CREATE
+12-30 01:57:06.830  5258  5258 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@4d9db51 in: CREATED
+12-30 01:57:06.832  5258  5258 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@4d9db51 in: STARTED
+12-30 01:57:06.835  5258  5258 D LifecycleMonitor: Lifecycle status change: it.palinaroma.MainActivity@4d9db51 in: RESUMED
+12-30 01:57:06.839  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 01:57:06.895  5958  6038 D EGL_emulation: eglMakeCurrent: 0x772daabffec0: ver 3 0 (tinfo 0x772daa9afce0)
+12-30 01:57:06.895  2599  2793 D EGL_emulation: eglMakeCurrent: 0xd741ad00: ver 3 0 (tinfo 0xd73ef9e0)
+12-30 01:57:06.909  5258  5275 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Pixel Launcherid=26, type=TYPE_APPLICATION, layer=21005, bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]
+12-30 01:57:06.914  2599  6375 E ContentStoreEUAS: Failed to commit the deferred actions
+12-30 01:57:06.941  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 01:57:06.947  1390  1390 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-30 01:57:06.959  1390  1390 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-30 01:57:07.006  5258  5331 D EGL_emulation: eglMakeCurrent: 0x772dac0166a0: ver 3 0 (tinfo 0x772d9e8221a0)
+12-30 01:57:07.025  1647  3719 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@5efca78)
+12-30 01:57:07.052  5258  5275 D UiDevice: Searching for node with selector: BySelector [PKG='\Qit.palinaroma\E'].
+12-30 01:57:07.060  1647  1670 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@5efca78)
+12-30 01:57:07.061  1647  1683 I ActivityManager: Displayed it.palinaroma/.MainActivity: +234ms
+12-30 01:57:07.080  1802  2096 D EGL_emulation: eglMakeCurrent: 0x772daec3b5e0: ver 3 0 (tinfo 0x772daec0da40)
+12-30 01:57:07.081  1647  1952 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@637958d)
+12-30 01:57:07.082  1647  1670 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@637958d)
+12-30 01:57:07.106  1802  2096 D EGL_emulation: eglMakeCurrent: 0x772daec3b5e0: ver 3 0 (tinfo 0x772daec0da40)
+12-30 01:57:07.108  1400  2033 E SurfaceFlinger: Failed to find layer (Splash Screen it.palinaroma#0) in layer parent (no-parent).
+12-30 01:57:07.143  1400  1400 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-30 01:57:07.236  2599  5416 I PBSessionCacheImpl: Deleted sessionId[86705434994] from persistence.
+12-30 01:57:07.236  2599  2599 W SearchService: Abort, client detached.
+12-30 01:57:07.313  5258  5269 I zygote64: Background concurrent copying GC freed 166595(6MB) AllocSpace objects, 112(2MB) LOS objects, 21% free, 21MB/27MB, paused 9.669ms total 241.596ms
+12-30 01:57:07.722  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qcerca\E']].
+12-30 01:57:07.722  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcerca\E'].
+12-30 01:57:08.296  5258  5275 D UiDevice: Executing shell command: pm grant it.palinaroma android.permission.POST_NOTIFICATIONS
+12-30 01:57:08.413  6686  6686 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 01:57:08.443  6686  6686 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 01:57:08.455  6686  6686 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-30 01:57:08.459  6686  6686 I app_process: System.exit called, status: 1
+12-30 01:57:08.459  6686  6686 I AndroidRuntime: VM exiting with result code 1.
+12-30 01:57:08.463  5258  5275 D UiDevice: Waiting 2000ms for SearchCondition[findObject=BySelector [RES='\Qriga-fermata\E']].
+12-30 01:57:08.463  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qriga-fermata\E'].
+12-30 01:57:10.775  1398  1398 I boot-pipe: done populating /dev/random
+12-30 01:57:11.478  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qcome-arrivo\E'].
+12-30 01:57:11.500  5258  5275 D UiDevice: Retrieving nodes with selector: BySelector [RES='\Qriga-fermata\E'].
+12-30 01:57:11.523  5258  5275 D UiObject2: Clicking on (540, 1785).
+12-30 01:57:11.543  1384  5477 W audio_hw_generic: Not supplying enough data to HAL, expected position 6818604 , only wrote 6818400
+12-30 01:57:11.545  5258  5275 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QAggiornato\E.*$'].
+12-30 01:57:11.664  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82110; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(84, 663 - 707, 867); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-30 01:57:11.664  5258  5275 W ByMatcher: Skipping null child (2 of 5)
+12-30 01:57:11.692  5258  5275 W ByMatcher: Skipping null child (3 of 5)
+12-30 01:57:11.742  5258  5275 W ByMatcher: Skipping null child (4 of 5)
+12-30 01:57:11.745  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82265; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(902, 703 - 1028, 829); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-30 01:57:11.745  5258  5275 W ByMatcher: Skipping null child (0 of 2)
+12-30 01:57:11.747  5258  5275 W ByMatcher: Skipping null child (1 of 2)
+12-30 01:57:11.749  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@822c2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 921 - 1038, 1079); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-30 01:57:11.749  5258  5275 W ByMatcher: Skipping null child (0 of 1)
+12-30 01:57:11.751  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82455; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 1213 - 1038, 1525); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: preferita; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - apri la fermata]
+12-30 01:57:11.751  5258  5275 W ByMatcher: Skipping null child (0 of 4)
+12-30 01:57:11.753  5258  5275 W ByMatcher: Skipping null child (1 of 4)
+12-30 01:57:11.756  5258  5275 W ByMatcher: Skipping null child (2 of 4)
+12-30 01:57:11.763  5258  5275 W ByMatcher: Skipping null child (3 of 4)
+12-30 01:57:11.769  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@81896; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 231); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-30 01:57:11.773  5258  5275 W ByMatcher: Skipping null child (0 of 1)
+12-30 01:57:11.776  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@81a48; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(624, 2085 - 1038, 2232); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: come-arrivo; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-30 01:57:11.778  5258  5275 W ByMatcher: Skipping null child (0 of 3)
+12-30 01:57:11.787  5258  5275 W ByMatcher: Skipping null child (1 of 3)
+12-30 01:57:11.791  5258  5275 W ByMatcher: Skipping null child (2 of 3)
+12-30 01:57:11.793  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82110; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(84, 663 - 707, 867); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-30 01:57:11.793  5258  5275 W ByMatcher: Skipping null child (2 of 5)
+12-30 01:57:11.795  5258  5275 W ByMatcher: Skipping null child (3 of 5)
+12-30 01:57:11.797  5258  5275 W ByMatcher: Skipping null child (4 of 5)
+12-30 01:57:11.798  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82265; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(902, 703 - 1028, 829); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null]
+12-30 01:57:11.798  5258  5275 W ByMatcher: Skipping null child (0 of 2)
+12-30 01:57:11.800  5258  5275 W ByMatcher: Skipping null child (1 of 2)
+12-30 01:57:11.802  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@822c2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 921 - 1038, 1079); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-30 01:57:11.802  5258  5275 W ByMatcher: Skipping null child (0 of 1)
+12-30 01:57:11.803  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82455; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 1213 - 1038, 1525); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: preferita; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - apri la fermata]
+12-30 01:57:11.803  5258  5275 W ByMatcher: Skipping null child (0 of 4)
+12-30 01:57:11.804  5258  5275 W ByMatcher: Skipping null child (1 of 4)
+12-30 01:57:11.804  5258  5275 W ByMatcher: Skipping null child (2 of 4)
+12-30 01:57:11.804  5258  5275 W ByMatcher: Skipping null child (3 of 4)
+12-30 01:57:11.805  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@81896; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 231); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-30 01:57:11.805  5258  5275 W ByMatcher: Skipping null child (0 of 1)
+12-30 01:57:11.806  5258  5275 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@81a48; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(624, 2085 - 1038, 2232); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: come-arrivo; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-30 01:57:11.806  5258  5275 W ByMatcher: Skipping null child (0 of 3)
+12-30 01:57:11.807  5258  5275 W ByMatcher: Skipping null child (1 of 3)
+12-30 01:57:11.808  5258  5275 W ByMatcher: Skipping null child (2 of 3)
+12-30 01:57:11.808  5258  5275 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QNon riesco a leggere i passaggi\E.*$'].
+12-30 01:57:12.206  5258  5275 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QWait\E'].
+12-30 01:57:12.218  5258  5275 D UiDevice: Node not found with selector: BySelector [TEXT='\QWait\E'].
+12-30 01:57:12.218  5258  5275 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QAttendi\E'].
+12-30 01:57:12.231  5258  5275 D UiDevice: Node not found with selector: BySelector [TEXT='\QAttendi\E'].
+12-30 01:57:12.231  5258  5275 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QOK\E'].
+12-30 01:57:12.247  2599  6696 I EventLogSendingHelper: Sending log events.
+12-30 01:57:12.256  5258  5275 D UiDevice: Node not found with selector: BySelector [TEXT='\QOK\E'].
+12-30 01:57:12.289  1783  6662 E ctxmgr  : [AppIntervalImpl] closeInterval: ongoing [CONTEXT service_id=47 ]
+12-30 01:57:12.296  1783  6662 I LogUtils: [Places]: ?: Couldn't find platform key file. [CONTEXT service_id=253 ]
+12-30 01:57:12.305  1783  5372 I LogUtils: [Places]: ?: PlacesBleScanner stop() [CONTEXT service_id=253 ]
+12-30 01:57:12.306  1783  1783 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-30 01:57:12.306  1783  1783 I BeaconBle: Scan canceled successfully. [CONTEXT service_id=111 ]
+12-30 01:57:12.312  1783  5372 I PlacesLogger: [PlaceInferenceEngine]: [anon] Changed inference mode: 0 [CONTEXT service_id=253 ]
+12-30 01:57:12.463  1783  2758 W GLSUser : [AppCertManager] Failed to get security token.
+12-30 01:57:12.463  1783  2758 W GLSUser : java.io.IOException: Invalid scope
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:12.463  1783  2758 W GLSUser : 	at java.lang.Thread.run(Thread.java:764)
+12-30 01:57:12.483  1783  2758 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 01:57:12.483  1783  2758 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 01:57:12.483  1783  2758 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:12.488  1783  2758 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 01:57:12.488  1783  2758 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 01:57:12.488  1783  2758 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:12.521  1783  2758 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-30 01:57:12.521  1783  2758 W GLSUser : java.io.IOException: Invalid device key response.
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 01:57:12.521  1783  2758 W GLSUser : 	at java.lang.Thread.run(Thread.java:764)
+12-30 01:57:13.256  5258  5275 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QAggiornato\E.*$'].
+12-30 01:57:13.269  5258  5275 D UiDevice: Waiting 20000ms for SearchCondition[findObject=BySelector [RES='\Qavvisami\E']].
+12-30 01:57:13.269  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.281  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.381  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.394  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.495  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.514  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.615  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.628  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.729  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.743  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.834  1783  5372 I Places  : Converted 1 out of 1 WiFi scans
+12-30 01:57:13.843  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.860  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.960  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:13.976  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.077  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.089  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.190  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.204  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.304  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.318  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.418  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.431  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.532  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.545  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.645  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.659  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.753  1384  1384 W audio_hw_generic: Not supplying enough data to HAL, expected position 7124576 , only wrote 6972480
+12-30 01:57:14.760  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.773  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.873  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.887  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:14.987  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.001  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.102  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.115  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.216  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.235  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.335  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.348  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.448  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.461  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.562  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.580  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.680  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.692  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.792  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.804  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.905  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:15.917  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.018  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.031  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.131  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.145  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.245  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.258  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.358  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.372  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.472  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.485  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.586  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.598  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.699  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.712  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.812  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.825  1647  1670 E memtrack: Couldn't load memtrack module
+12-30 01:57:16.825  1647  1670 W android.os.Debug: failed to get memory consumption info: -1
+12-30 01:57:16.826  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.926  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:16.939  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.039  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.052  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.152  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.165  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.266  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.279  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.312  1783  1783 I BeaconBle: Scan : No clients left, canceling alarm. [CONTEXT service_id=111 ]
+12-30 01:57:17.379  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.391  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.492  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.503  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.604  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.621  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.722  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.738  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.839  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.851  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.952  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:17.965  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.065  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.081  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.182  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.194  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.295  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.309  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.409  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.424  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.525  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.539  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.639  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.652  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.753  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.767  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.867  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.881  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.981  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:18.995  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.095  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.109  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.209  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.222  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.323  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.336  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.437  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.450  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.551  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.564  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.664  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.683  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.783  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.796  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.897  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:19.910  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.010  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.023  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.124  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.135  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.235  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.248  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.348  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.364  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.464  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.477  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.577  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.592  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.693  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.705  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.806  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.820  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.921  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:20.934  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.035  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.048  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.148  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.160  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.260  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.272  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.372  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.384  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.485  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.496  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.597  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.613  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.714  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.734  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.834  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.846  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.946  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:21.958  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.059  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.071  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.172  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.184  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.284  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.303  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.403  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.416  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.516  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.529  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.629  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.642  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.743  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.755  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.856  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.871  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.972  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:22.986  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.087  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.100  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.200  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.212  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.313  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.326  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.426  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.440  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.540  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.553  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.653  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.667  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.768  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.785  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.886  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:23.900  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.000  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.013  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.114  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.127  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.227  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.239  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.340  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.352  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.452  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.465  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.566  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.579  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.680  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.691  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.792  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.803  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.904  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:24.919  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.019  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.031  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.132  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.144  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.244  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.258  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.359  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.370  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.471  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.486  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.587  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.599  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.700  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.713  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.813  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.829  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.930  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:25.942  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.042  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.054  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.155  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.167  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.268  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.279  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.380  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.391  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.491  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.503  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.604  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.619  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.719  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.731  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.832  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.848  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.949  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:26.961  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.061  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.074  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.175  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.188  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.289  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.303  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.310  1647  1670 E memtrack: Couldn't load memtrack module
+12-30 01:57:27.310  1647  1670 W android.os.Debug: failed to get memory consumption info: -1
+12-30 01:57:27.404  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.416  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.516  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.529  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.630  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.642  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.743  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.756  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.857  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.879  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.979  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:27.996  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.096  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.110  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.211  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.228  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.328  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.342  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.442  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.456  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.556  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.570  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.670  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.685  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.786  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.799  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.839  1783  5372 I Places  : Converted 1 out of 1 WiFi scans
+12-30 01:57:28.900  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:28.914  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.014  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.026  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.127  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.141  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.242  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.254  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.354  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.368  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.468  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.482  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.582  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.594  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.695  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.707  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.807  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.822  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.922  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:29.940  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.040  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.053  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.153  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.167  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.267  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.280  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.381  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.395  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.495  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.509  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.610  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.628  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.728  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.740  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.841  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.852  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.953  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:30.964  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.065  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.077  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.177  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.190  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.290  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.303  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.404  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.416  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.517  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.530  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.630  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.646  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.747  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.758  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.859  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.872  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.972  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:31.991  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.092  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.104  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.204  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.216  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.316  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.329  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.429  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.441  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.542  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.553  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.653  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.669  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.770  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.784  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.885  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.898  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:32.998  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:33.010  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:33.110  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:33.123  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:33.223  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:33.236  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:33.336  5258  5275 D UiDevice: Retrieving node with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:33.348  5258  5275 D UiDevice: Node not found with selector: BySelector [RES='\Qavvisami\E'].
+12-30 01:57:33.348  5258  5275 I TestRunner: finished: b5_seguiECondividiIlTuoArrivo(it.palinaroma.ProvaSchermate)
