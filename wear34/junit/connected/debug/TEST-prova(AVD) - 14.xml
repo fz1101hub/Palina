@@ -1,29 +1,17 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuites tests="9" failures="2" errors="0" skipped="0" time="0.000" timestamp="2026-12-29T16:53:28" hostname="localhost">
-  <testsuite name="it.palinaroma.orologio.ProvaOrologio" tests="9" failures="2" errors="0" skipped="0" time="112.301" timestamp="2026-12-29T16:53:28" hostname="localhost">
+<testsuites tests="9" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T01:22:34" hostname="localhost">
+  <testsuite name="it.palinaroma.orologio.ProvaOrologio" tests="9" failures="0" errors="0" skipped="0" time="103.491" timestamp="2026-12-30T01:22:34" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="a0_complicazione" classname="it.palinaroma.orologio.ProvaOrologio" time="0.099" />
-    <testcase name="a1_tabelloneDalTelefono" classname="it.palinaroma.orologio.ProvaOrologio" time="10.341">
-      <failure>java.lang.AssertionError: c'e' il pulsante per aggiornare
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at it.palinaroma.orologio.ProvaOrologio.a1_tabelloneDalTelefono(ProvaOrologio.kt:90)
-</failure>
-    </testcase>
-    <testcase name="a2_riquadroEComplicazione" classname="it.palinaroma.orologio.ProvaOrologio" time="12.661" />
-    <testcase name="a3_lineaETreno" classname="it.palinaroma.orologio.ProvaOrologio" time="15.424" />
-    <testcase name="a3b_trenoECasa" classname="it.palinaroma.orologio.ProvaOrologio" time="26.247">
-      <failure>java.lang.AssertionError: di nuovo l'elenco
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at it.palinaroma.orologio.ProvaOrologio.a3b_trenoECasa(ProvaOrologio.kt:191)
-</failure>
-    </testcase>
-    <testcase name="a4_seguireUnaLinea" classname="it.palinaroma.orologio.ProvaOrologio" time="22.680" />
-    <testcase name="a4b_partenzeDalCapolinea" classname="it.palinaroma.orologio.ProvaOrologio" time="18.757" />
-    <testcase name="a5_widget" classname="it.palinaroma.orologio.ProvaOrologio" time="0.007" />
-    <testcase name="a6_viaggioAlPolso" classname="it.palinaroma.orologio.ProvaOrologio" time="6.085" />
+    <testcase name="a0_complicazione" classname="it.palinaroma.orologio.ProvaOrologio" time="0.100" />
+    <testcase name="a1_tabelloneDalTelefono" classname="it.palinaroma.orologio.ProvaOrologio" time="18.169" />
+    <testcase name="a2_riquadroEComplicazione" classname="it.palinaroma.orologio.ProvaOrologio" time="12.653" />
+    <testcase name="a3_lineaETreno" classname="it.palinaroma.orologio.ProvaOrologio" time="15.758" />
+    <testcase name="a3b_trenoECasa" classname="it.palinaroma.orologio.ProvaOrologio" time="17.498" />
+    <testcase name="a4_seguireUnaLinea" classname="it.palinaroma.orologio.ProvaOrologio" time="23.172" />
+    <testcase name="a4b_partenzeDalCapolinea" classname="it.palinaroma.orologio.ProvaOrologio" time="10.652" />
+    <testcase name="a5_widget" classname="it.palinaroma.orologio.ProvaOrologio" time="0.011" />
+    <testcase name="a6_viaggioAlPolso" classname="it.palinaroma.orologio.ProvaOrologio" time="5.478" />
   </testsuite>
 </testsuites>
