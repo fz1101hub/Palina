@@ -1,579 +1,561 @@
-12-29 16:52:48.083  3789  3810 I TestRunner: started: a4_seguireUnaLinea(it.palinaroma.orologio.ProvaOrologio)
-12-29 16:52:48.094  3789  3810 D UiDevice: Turning on screen.
-12-29 16:52:48.103  3789  3833 D WidgetUpdateClientImpl: Broadcasting an update request to the widget tray emulator (provider=ComponentInfo{it.palinaroma/it.palinaroma.orologio.ServizioWidget}, instanceId=null)
-12-29 16:52:48.104   546  1293 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@b3b199f7 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
-12-29 16:52:48.113  3789  3810 D UiDevice: Waiting 20000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QBasilica San Paolo\E.*$']].
-12-29 16:52:48.113  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
-12-29 16:52:48.113   546  1652 W InputChannel-JNI: Channel already disposed.
-12-29 16:52:48.121  3789  3789 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
-12-29 16:52:48.121  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@f31a9bb in: DESTROYED
-12-29 16:52:48.123  3789  3789 D ViewRootImpl: Skipping stats log for color mode
-12-29 16:52:48.130  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@facc56e in: PRE_ON_CREATE
-12-29 16:52:48.131   989   989 I DisplayOffloadManager: updateTopActivity: taskId = 1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
-12-29 16:52:48.132  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@facc56e in: CREATED
-12-29 16:52:48.132  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@facc56e in: STARTED
-12-29 16:52:48.132   546  1164 D DOS_DisplayControlLock: released: android.os.BinderProxy@9c1738c
-12-29 16:52:48.132   546  1164 I DOS_DisplayControlLock: All released
-12-29 16:52:48.132   546  1164 D DisplayOffload: updateTopTask: taskId=1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
-12-29 16:52:48.132  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@facc56e in: RESUMED
-12-29 16:52:48.132   546   602 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
-12-29 16:52:48.134   546  1652 W InputChannel-JNI: Channel already disposed.
-12-29 16:52:48.137  3789  3789 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@b627a59
-12-29 16:52:48.161  3789  3789 D VRI[Principale]: WindowInsets changed: 454x454 
-12-29 16:52:48.202  3789  3789 I Surface : Creating surface for consumer unnamed-3789-3 with slotExpansion=1 for 64 slots
-12-29 16:52:48.202  3789  3789 I Surface : Creating surface for consumer VRI[Principale]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
-12-29 16:52:48.259   989  1083 I Surface : Creating surface for consumer unnamed-989-4 with slotExpansion=1 for 64 slots
-12-29 16:52:48.259   845   923 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=9 effectiveUid=10093 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=256888 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@511612d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{9d04662 it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=false isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(54, 54 - 400, 400) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 454, 454) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false} == ActivityLauncherApp(label=Palina, activity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}, launcherIconRequest=AllAppsLauncherIconRequest(packageName=it.palinaroma, activityName=it.palinaroma.orologio.Principale, isDefaultApp=false), loadLauncherIcon=ebg@3d8f2e3)
-12-29 16:52:48.259   845   923 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 7ms
-12-29 16:52:48.259   845  3748 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0ms
-12-29 16:52:48.260   989  1083 I Surface : Creating surface for consumer VRI[palinaroma]#4(BLAST Consumer)4 with slotExpansion=1 for 64 slots
-12-29 16:52:48.326   546   557 I system_server: NativeAlloc concurrent mark compact GC freed 5695KB AllocSpace bytes, 11(220KB) LOS objects, 96% free, 21MB/576MB, paused 1.008ms,1.310ms total 344.857ms
-12-29 16:52:48.328   546   567 I ActivityTaskManager: Displayed it.palinaroma/.orologio.Principale for user 0: +146ms
-12-29 16:52:48.333   989   989 I WakefulDisplayControlLock: acquire: acquired without timeout, using default, mTag=task-opening
-12-29 16:52:48.334   989   989 I DisplayOffloadManager: updateTopActivity: taskId = 9; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
-12-29 16:52:48.335   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:48.335   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:48.335   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:48.336   546  1293 D DOS_DisplayControlLock: acquired: SystemUIRCDCLock android.os.BinderProxy@3b81d97
-12-29 16:52:48.336   546  1293 I DOS_DisplayControlLock: First acquired
-12-29 16:52:48.336   546  1293 I DisplayControlPolicy: isOffloadStartPending: hasUnreleased lock
-12-29 16:52:48.336   546  1293 D DisplayOffload: updateTopTask: taskId=9; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
-12-29 16:52:48.336   546   602 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
-12-29 16:52:48.351   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:48.351   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:48.351   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:48.357  1454  1454 D WallpaperService: onVisibilityChanged(false): U.I0@30ed40f
-12-29 16:52:48.357  1454  1454 I WatchFaceService: onVisibilityChanged(false)
-12-29 16:52:48.358  1454  1454 I DWF:WatchFaceRenderer: State changed visible [ false ] ambient [ false ] isHeadless [ false ]
-12-29 16:52:48.358  1454  1454 I DWF:WatchFaceTimer: stopTimer
-12-29 16:52:48.358  1454  1454 I DWF:WatchFaceViewer: [13613288] pause
-12-29 16:52:48.358  1454  1454 I DWF:ModelTime: unregisterReceiver
-12-29 16:52:48.358  1454  1454 I DWF:ModelLanguage: unregisterReceiver
-12-29 16:52:48.358  1454  1454 I DWF:WearHealthProvider: onPause
-12-29 16:52:48.360   546   733 I DOLayout: onWallpaperVisibilityChanged: visible=false displayId=0
-12-29 16:52:48.361   546   546 I DisplayOffload: skipping watchface visibility update, since pipe not found (10025,false)
-12-29 16:52:48.388   989  1030 W System  : A resource failed to call release. 
-12-29 16:52:48.388   989  1030 W System  : A resource failed to call release. 
-12-29 16:52:48.388   989  1030 W System  : A resource failed to call release. 
-12-29 16:52:48.388   989  1030 W System  : A resource failed to call release. 
-12-29 16:52:48.388   989  1030 W System  : A resource failed to call release. 
-12-29 16:52:48.388   989  1030 W System  : A resource failed to call release. 
-12-29 16:52:48.388   989  1030 W System  : A resource failed to call release. 
-12-29 16:52:48.405   845   851 W System  : A resource failed to call HardwareBuffer.close. 
-12-29 16:52:48.835   546  1653 D DOS_DisplayControlLock: released: android.os.BinderProxy@3b81d97
-12-29 16:52:48.835   546  1653 I DOS_DisplayControlLock: All released
-12-29 16:52:48.836   546   602 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
-12-29 16:52:49.672   997  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
-12-29 16:52:49.672   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:52:49.672   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:49.672   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:49.672   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:52:49.673   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:52:49.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:52:49.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:49.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:49.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:52:49.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:52:49.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:49.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:49.675   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:52:49.675   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:52:49.675   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:49.675   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:49.675   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:52:49.675   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:52:49.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:52:49.676   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:49.676   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:49.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:52:49.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:52:49.676   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:49.676   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:49.676   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:52:49.679   845   845 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
-12-29 16:52:49.898  3789  3810 D UiDevice: Searching for node with selector: BySelector [DESC='^.*\Qverso Casaletto\E.*$'].
-12-29 16:52:49.899   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:49.899   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:49.899   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:49.900   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:49.900   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:49.900   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:49.905  3789  3810 D UiDevice: Swiping from (227, 340) to (227, 181) in 25 steps.
-12-29 16:52:51.456  3789  3810 D UiDevice: Searching for node with selector: BySelector [DESC='^.*\Qverso Casaletto\E.*$'].
-12-29 16:52:51.466  3789  3810 D UiDevice: Swiping from (227, 340) to (227, 181) in 25 steps.
-12-29 16:52:51.918   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:51.919   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:51.919   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:51.919   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:51.919   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:51.919   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:53.572  3789  3810 D UiDevice: Searching for node with selector: BySelector [DESC='^.*\Qverso Casaletto\E.*$'].
-12-29 16:52:53.581  3789  3810 D UiDevice: Retrieving node with selector: BySelector [DESC='^.*\Qverso Casaletto\E.*$'].
-12-29 16:52:53.584  3789  3810 D UiObject2: Clicking on (227, 450).
-12-29 16:52:53.584  3789  3810 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@6f7e2096; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(45, 446 - 409, 454); boundsInWindow: Rect(45, 446 - 409, 454); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Linea 8 verso Casaletto: 8 minuti, 25 minuti; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
-12-29 16:52:53.628  3789  3789 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@b6102b
-12-29 16:52:53.631  3789  3810 W GestureController: Gestures took longer than expected (48ms >> 16ms), device might be in a busy state.
-12-29 16:52:53.631  3789  3810 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QCasaletto\E.*$']].
-12-29 16:52:53.631  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCasaletto\E.*$'].
-12-29 16:52:54.161   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:54.162   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:54.162   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:54.162   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:54.162   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:54.162   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:54.973  3789  3810 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-09-linea-bus.png
-12-29 16:52:55.040  4027  4027 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
-12-29 16:52:55.040  4027  4027 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-29 16:52:55.040  4027  4027 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-29 16:52:55.043   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:55.043   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:55.058  4027  4030 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
-12-29 16:52:55.101   546   893 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
-12-29 16:52:55.103  1253  1253 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:52:55.104  1253  1253 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:52:55.104   546   567 I ActivityManager: Broadcast completed: result=0
-12-29 16:52:55.113  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSegui\E'].
-12-29 16:52:55.119  3789  3810 D UiDevice: Swiping from (227, 340) to (227, 181) in 25 steps.
-12-29 16:52:55.121  1253  1453 W JobInfo : Requested important-while-foreground flag for job19 is ignored and takes no effect
-12-29 16:52:55.121  1253  1453 D WM-SystemJobScheduler: Scheduling work ID a1e6a18d-43d3-4aa5-b14b-1bed91fcf5caJob ID 19
-12-29 16:52:55.126  1253  1253 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=a1e6a18d-43d3-4aa5-b14b-1bed91fcf5ca, generation=0)
-12-29 16:52:55.127  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:52:55.127  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:52:55.127  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:52:55.127  1253  1453 D WM-GreedyScheduler: Starting work for a1e6a18d-43d3-4aa5-b14b-1bed91fcf5ca
-12-29 16:52:55.128  1253  1453 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=a1e6a18d-43d3-4aa5-b14b-1bed91fcf5ca, generation=0)
-12-29 16:52:55.128  1253  1453 D WM-Processor: Work WorkGenerationalId(workSpecId=a1e6a18d-43d3-4aa5-b14b-1bed91fcf5ca, generation=0) is already enqueued for processing
-12-29 16:52:55.133  1253  1253 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
-12-29 16:52:55.133  1253  4035 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:52:55.132  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:165): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:55.144  1253  4035 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-09-linea-bus.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-09-linea-bus.png
-12-29 16:52:55.145  1253  4035 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 2ms, 0 inserts 0 updates 0 deletes
-12-29 16:52:55.146  1253  4035 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:52:55.136  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:166): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:55.148  1253  1417 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=a1e6a18d-43d3-4aa5-b14b-1bed91fcf5ca, tags={ com.android.providers.media.MediaServiceV2 } ]
-12-29 16:52:55.136  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:167): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:55.136  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:168): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:55.136  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:169): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:55.167  1253  1253 D WM-Processor: Processor a1e6a18d-43d3-4aa5-b14b-1bed91fcf5ca executed; reschedule = false
-12-29 16:52:55.167  1253  1253 D WM-SystemJobService: a1e6a18d-43d3-4aa5-b14b-1bed91fcf5ca executed on JobScheduler
-12-29 16:52:55.171  1253  1417 D WM-GreedyScheduler: Cancelling work ID a1e6a18d-43d3-4aa5-b14b-1bed91fcf5ca
-12-29 16:52:55.172  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:52:55.172  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:52:55.172  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:52:56.169   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:56.169   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:56.169   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:56.170   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:56.170   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:56.170   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:56.790  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSegui\E'].
-12-29 16:52:56.798  3789  3810 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QSegui\E'].
-12-29 16:52:56.801  3789  3810 D UiObject2: Clicking on (97, 382).
-12-29 16:52:56.801  3789  3810 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@13b7d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(58, 365 - 136, 399); boundsInWindow: Rect(58, 365 - 136, 399); packageName: it.palinaroma; className: android.widget.TextView; text: Segui; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
-12-29 16:52:56.850  3789  3810 W GestureController: Gestures took longer than expected (48ms >> 16ms), device might be in a busy state.
-12-29 16:52:56.850  3789  3810 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [TEXT='\QSmetti di seguire\E']].
-12-29 16:52:56.850  3789  3810 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSmetti di seguire\E'].
-12-29 16:52:56.912   868  1075 E WearServices: [WatchStreamDB]Cannot extract expiration time due to throttling: state is empty
-12-29 16:52:56.923   868  4039 E WearServices: [WatchStreamDB]Cannot extract expiration time due to throttling: state is empty
-12-29 16:52:58.894  3789  3810 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-10-seguita.png
-12-29 16:52:58.897   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:58.897   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:58.898   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:58.898   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:58.898   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:58.898   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:52:58.966  4042  4042 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
-12-29 16:52:58.966  4042  4042 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-29 16:52:58.966  4042  4042 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-29 16:52:58.968   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:58.968   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:52:58.983  4042  4045 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
-12-29 16:52:59.031   546   893 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
-12-29 16:52:59.034  1253  1253 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:52:59.035  1253  1253 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:52:59.037   546   567 I ActivityManager: Broadcast completed: result=0
-12-29 16:52:59.047  1253  1417 W JobInfo : Requested important-while-foreground flag for job20 is ignored and takes no effect
-12-29 16:52:59.047  1253  1417 D WM-SystemJobScheduler: Scheduling work ID 56b851b6-605b-4669-921c-bc07e8e59bc8Job ID 20
-12-29 16:52:59.051  3789  3810 I ProvaOrologio: Live Update: promuovibile=true promossa=true consentite=true
-12-29 16:52:59.052  3789  3810 D UiDevice: Pressing back button.
-12-29 16:52:59.056  1253  1253 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=56b851b6-605b-4669-921c-bc07e8e59bc8, generation=0)
-12-29 16:52:59.057  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:52:59.057  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:52:59.057  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:52:59.057  1253  1417 D WM-GreedyScheduler: Starting work for 56b851b6-605b-4669-921c-bc07e8e59bc8
-12-29 16:52:59.058  1253  1453 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=56b851b6-605b-4669-921c-bc07e8e59bc8, generation=0)
-12-29 16:52:59.058  1253  1417 D WM-Processor: Work WorkGenerationalId(workSpecId=56b851b6-605b-4669-921c-bc07e8e59bc8, generation=0) is already enqueued for processing
-12-29 16:52:59.063  1253  1253 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
-12-29 16:52:59.065  1253  4050 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:52:59.064  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:176): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:59.064  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:177): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:59.078  1253  4050 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-10-seguita.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-10-seguita.png
-12-29 16:52:59.085  1253  4050 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 8ms, 0 inserts 0 updates 0 deletes
-12-29 16:52:59.086  1253  4050 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:52:59.087  1253  1417 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=56b851b6-605b-4669-921c-bc07e8e59bc8, tags={ com.android.providers.media.MediaServiceV2 } ]
-12-29 16:52:59.064  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:178): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:59.095  1253  1253 D WM-Processor: Processor 56b851b6-605b-4669-921c-bc07e8e59bc8 executed; reschedule = false
-12-29 16:52:59.095  1253  1253 D WM-SystemJobService: 56b851b6-605b-4669-921c-bc07e8e59bc8 executed on JobScheduler
-12-29 16:52:59.097  1253  1253 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=56b851b6-605b-4669-921c-bc07e8e59bc8, generation=0)
-12-29 16:52:59.064  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:179): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:59.098  1253  1453 D WM-GreedyScheduler: Cancelling work ID 56b851b6-605b-4669-921c-bc07e8e59bc8
-12-29 16:52:59.100  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:52:59.100  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:52:59.100  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:52:59.064  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:180): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:52:59.259  3789  3789 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@b627a59
-12-29 16:52:59.672   997  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
-12-29 16:52:59.672   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:52:59.672   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:59.672   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:59.672   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:52:59.675   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:52:59.675   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:52:59.675   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:59.675   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:59.675   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:52:59.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:52:59.676   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:59.676   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:59.676   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:52:59.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:52:59.676   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:59.676   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:59.676   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:52:59.676   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:52:59.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:52:59.676   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:59.676   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:59.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:52:59.676   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:52:59.676   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:52:59.676   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:52:59.676   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:52:59.677   845   845 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
-12-29 16:53:00.208  3789  3810 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-11-elenco-seguita.png
-12-29 16:53:00.274  4051  4051 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
-12-29 16:53:00.274  4051  4051 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-29 16:53:00.274  4051  4051 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-29 16:53:00.277   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:00.277   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:00.293  4051  4054 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
-12-29 16:53:00.338   546   893 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
-12-29 16:53:00.340  1253  1253 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:53:00.341  1253  1253 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:53:00.342   546   567 I ActivityManager: Broadcast completed: result=0
-12-29 16:53:00.354  3789  3810 D UiDevice: Pressing home button.
-12-29 16:53:00.355  1253  1453 W JobInfo : Requested important-while-foreground flag for job21 is ignored and takes no effect
-12-29 16:53:00.355  1253  1453 D WM-SystemJobScheduler: Scheduling work ID 539903a0-3c27-4d24-99f8-4775a182faa8Job ID 21
-12-29 16:53:00.359  1253  1253 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=539903a0-3c27-4d24-99f8-4775a182faa8, generation=0)
-12-29 16:53:00.360  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:53:00.360  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:53:00.360  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:53:00.360  1253  1453 D WM-GreedyScheduler: Starting work for 539903a0-3c27-4d24-99f8-4775a182faa8
-12-29 16:53:00.361  1253  1453 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=539903a0-3c27-4d24-99f8-4775a182faa8, generation=0)
-12-29 16:53:00.362  1253  1453 D WM-Processor: Work WorkGenerationalId(workSpecId=539903a0-3c27-4d24-99f8-4775a182faa8, generation=0) is already enqueued for processing
-12-29 16:53:00.367  1253  1253 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
-12-29 16:53:00.373  1253  4059 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:53:00.368  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:187): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:00.372  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:188): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:00.386   546   568 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@7ecb5eb6 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
-12-29 16:53:00.388  1253  4059 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-11-elenco-seguita.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-11-elenco-seguita.png
-12-29 16:53:00.389  1253  4059 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
-12-29 16:53:00.390  1253  4059 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:53:00.390  1253  1417 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=539903a0-3c27-4d24-99f8-4775a182faa8, tags={ com.android.providers.media.MediaServiceV2 } ]
-12-29 16:53:00.372  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:189): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:00.399  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@facc56e in: PAUSED
-12-29 16:53:00.401   845   845 W SysUI   : [HunServiceController]We can't call closeHunOverlay as the service is not bound yet. We'll remember andtry when the binder is available.
-12-29 16:53:00.404   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:00.404   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:00.405   989   989 I DisplayOffloadManager: updateTopActivity: taskId = 9; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
-12-29 16:53:00.406   546  1293 D DisplayOffload: updateTopTask: taskId=9; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
-12-29 16:53:00.406   845   845 I Surface : Creating surface for consumer unnamed-845-8 with slotExpansion=1 for 64 slots
-12-29 16:53:00.406   845   845 I Surface : Creating surface for consumer VRI[SysUiActivity]#8(BLAST Consumer)8 with slotExpansion=1 for 64 slots
-12-29 16:53:00.372  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:190): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:00.425   546   571 I DOLayout: onWallpaperVisibilityChanged: visible=true displayId=0
-12-29 16:53:00.426   546   546 I DisplayOffload: skipping watchface visibility update, since pipe not found (10025,true)
-12-29 16:53:00.372  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:191): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:00.521  1454  1454 D WallpaperService: onVisibilityChanged(true): U.I0@30ed40f
-12-29 16:53:00.521  1454  1454 I WatchFaceService: onVisibilityChanged(true)
-12-29 16:53:00.521  1454  1454 I DWF:WatchFaceRenderer: State changed visible [ true ] ambient [ false ] isHeadless [ false ]
-12-29 16:53:00.522  1454  1454 I DWF:WatchFaceTimer: startTimer
-12-29 16:53:00.522  1454  1454 I DWF:WatchFaceTimer: stopTimer
-12-29 16:53:00.522  1454  1454 I DWF:WatchFaceViewer: [13613288] resume
-12-29 16:53:00.522  1454  1454 I DWF:ModelTime: registerReceiver
-12-29 16:53:00.523  1454  1454 I DWF:ModelLanguage: registerReceiver
-12-29 16:53:00.523  1454  1454 I DWF:WearHealthProvider: onResume
-12-29 16:53:00.532   845   921 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=9 effectiveUid=10093 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=269167 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@511612d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{86ea0d7 it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=true isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(54, 54 - 400, 400) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 454, 454) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false} == ActivityLauncherApp(label=Palina, activity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}, launcherIconRequest=AllAppsLauncherIconRequest(packageName=it.palinaroma, activityName=it.palinaroma.orologio.Principale, isDefaultApp=false), loadLauncherIcon=ebg@3d8f2e3)
-12-29 16:53:00.540   845   921 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 15ms
-12-29 16:53:00.545   845  3748 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 5ms
-12-29 16:53:00.546  1253  1253 D WM-Processor: Processor 539903a0-3c27-4d24-99f8-4775a182faa8 executed; reschedule = false
-12-29 16:53:00.546  1253  1253 D WM-SystemJobService: 539903a0-3c27-4d24-99f8-4775a182faa8 executed on JobScheduler
-12-29 16:53:00.548   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:00.549  1253  1453 D WM-GreedyScheduler: Cancelling work ID 539903a0-3c27-4d24-99f8-4775a182faa8
-12-29 16:53:00.551   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:00.551   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:00.552   845   845 E TaskSnapshot: getHardwareBuffer is deprecated!
-12-29 16:53:00.553   989   989 I WakefulDisplayControlLock: acquire: acquired without timeout, using default, mTag=task-opening
-12-29 16:53:00.554   989   989 I DisplayOffloadManager: updateTopActivity: taskId = 1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
-12-29 16:53:00.554   546   925 D DOS_DisplayControlLock: acquired: SystemUIRCDCLock android.os.BinderProxy@3b81d97
-12-29 16:53:00.554   546   925 I DOS_DisplayControlLock: First acquired
-12-29 16:53:00.554   546   925 I DisplayControlPolicy: isOffloadStartPending: hasUnreleased lock
-12-29 16:53:00.554   546   925 D DisplayOffload: updateTopTask: taskId=1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
-12-29 16:53:00.555   546   602 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
-12-29 16:53:00.555  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:53:00.555  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:53:00.555  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:53:00.568   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:00.568   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:00.568   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:00.569   546   925 D DOS_DisplayControlLock: released: android.os.BinderProxy@3b81d97
-12-29 16:53:00.569   546   925 D DOS_DisplayControlLock: acquired: minimum time guarantee java.lang.Object@94f4bb6
-12-29 16:53:00.577  3789  3789 D VRI[Principale]: visibilityChanged oldVisibility=true newVisibility=false
-12-29 16:53:00.577   546   818 I Surface : Creating surface for consumer unnamed-546-6 with slotExpansion=1 for 64 slots
-12-29 16:53:00.577   546   818 I Surface : Creating surface for consumer ImageReader-227x227f4m1-546-5 with slotExpansion=1 for 64 slots
-12-29 16:53:00.577   546   818 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
-12-29 16:53:00.578   546   818 E ConsumerBase: [ImageReader-227x227f4m1-546-5] abandonLocked: ConsumerBase is abandoned!
-12-29 16:53:00.597   546   602 D DOS_DisplayControlLock: released: java.lang.Object@94f4bb6
-12-29 16:53:00.597   546   602 I DOS_DisplayControlLock: All released
-12-29 16:53:00.597   546   602 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
-12-29 16:53:00.615  3789  3789 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@facc56e in: STOPPED
-12-29 16:53:00.641   989  1030 W System  : A resource failed to call release. 
-12-29 16:53:00.641   989  1030 W System  : A resource failed to call release. 
-12-29 16:53:00.641   989  1030 W System  : A resource failed to call release. 
-12-29 16:53:00.641   989  1030 W System  : A resource failed to call release. 
-12-29 16:53:00.641   989  1030 W System  : A resource failed to call release. 
-12-29 16:53:00.641   989  1030 W System  : A resource failed to call release. 
-12-29 16:53:01.014  1295  3931 I TapAndPay: deviceSupportsHce has detected emulator [CONTEXT service_id=79 ]
-12-29 16:53:01.014  1295  4066 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
-12-29 16:53:01.015  1295  3931 I TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
-12-29 16:53:01.022  1295  4066 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
-12-29 16:53:01.041  1295  3931 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
-12-29 16:53:01.043  1295  3931 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
-12-29 16:53:01.044  1295  4067 I TapAndPay: Sending QUICK_ACCESS_WALLET_STATE_CHANGED broadcast to wallet app. [CONTEXT service_id=79 ]
-12-29 16:53:01.052  1295  3931 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
-12-29 16:53:01.114  1295  3844 W GmsUrlRequestImpl: [https://android.googleapis.com/auth/devicekey] Content-Type header is overwritten.
-12-29 16:53:01.124  1295  1328 W System  : A resource failed to call AbstractCursor.close. 
-12-29 16:53:01.125  1295  1328 W System  : A resource failed to call AbstractCursor.close. 
-12-29 16:53:01.125  1295  1328 W System  : A resource failed to call AbstractCursor.close. 
-12-29 16:53:01.125  1295  1328 W System  : A resource failed to call AbstractCursor.close. 
-12-29 16:53:01.197  1295  3844 W GLSUser : [AppCertManager] Exception while requesting key: 
-12-29 16:53:01.197  1295  3844 W GLSUser : java.util.concurrent.ExecutionException: boig: Parsing Exception
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at dvfq.j(:com.google.android.gms@261136087@26.11.36 (240800-892401869):21)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at dvfz.u(:com.google.android.gms@261136087@26.11.36 (240800-892401869):71)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at abnu.b(:com.google.android.gms@261136087@26.11.36 (240800-892401869):420)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at abns.b(:com.google.android.gms@261136087@26.11.36 (240800-892401869):29)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at abnn.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):1)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at abnq.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):58)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at wyo.call(:com.google.android.gms@261136087@26.11.36 (240800-892401869):56)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at amkg.c(:com.google.android.gms@261136087@26.11.36 (240800-892401869):50)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at amkg.run(:com.google.android.gms@261136087@26.11.36 (240800-892401869):73)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at ampq.run(:com.google.android.gms@261136087@26.11.36 (240800-892401869):8)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at java.lang.Thread.run(Thread.java:1572)
-12-29 16:53:01.197  1295  3844 W GLSUser : Caused by: boig: Parsing Exception
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at bojl.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):15)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at dvid.run(:com.google.android.gms@261136087@26.11.36 (240800-892401869):47)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	... 6 more
-12-29 16:53:01.197  1295  3844 W GLSUser : Caused by: ejbg: Protocol message end-group tag did not match expected tag.
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at ejdf.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):62)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at ejce.l(:com.google.android.gms@261136087@26.11.36 (240800-892401869):59)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at ejag.p(:com.google.android.gms@261136087@26.11.36 (240800-892401869):19)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at eiyj.e(:com.google.android.gms@261136087@26.11.36 (240800-892401869):5)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at eiyj.b(:com.google.android.gms@261136087@26.11.36 (240800-892401869):1)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at eiyj.m(:com.google.android.gms@261136087@26.11.36 (240800-892401869):1)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at bojk.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):15)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at bojp.call(:com.google.android.gms@261136087@26.11.36 (240800-892401869):8)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
-12-29 16:53:01.197  1295  3844 W GLSUser : 	... 6 more
-12-29 16:53:01.200  1295  3931 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
-12-29 16:53:03.533  3789  3810 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-12-quadrante-seguita.png
-12-29 16:53:03.540   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:03.540   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:03.541   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:03.541   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:03.542   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:03.542   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:03.608  4074  4074 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
-12-29 16:53:03.608  4074  4074 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-29 16:53:03.608  4074  4074 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-29 16:53:03.610   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:03.610   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:03.610   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:03.629  4074  4077 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
-12-29 16:53:03.673   546  1056 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
-12-29 16:53:03.676  1253  1253 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:53:03.676  1253  1253 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:53:03.677   546   567 I ActivityManager: Broadcast completed: result=0
-12-29 16:53:03.687  3789  3810 D UiDevice: Swiping from (227, 444) to (227, 151) in 30 steps.
-12-29 16:53:03.689  1253  1417 W JobInfo : Requested important-while-foreground flag for job22 is ignored and takes no effect
-12-29 16:53:03.689  1253  1417 D WM-SystemJobScheduler: Scheduling work ID d000d7bf-c3eb-4c90-9e60-03213997bab3Job ID 22
-12-29 16:53:03.692  1253  1253 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=d000d7bf-c3eb-4c90-9e60-03213997bab3, generation=0)
-12-29 16:53:03.694  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:53:03.694  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:53:03.694  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:53:03.695  1253  1417 D WM-GreedyScheduler: Starting work for d000d7bf-c3eb-4c90-9e60-03213997bab3
-12-29 16:53:03.696  1253  1417 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=d000d7bf-c3eb-4c90-9e60-03213997bab3, generation=0)
-12-29 16:53:03.697  1253  1453 D WM-Processor: Work WorkGenerationalId(workSpecId=d000d7bf-c3eb-4c90-9e60-03213997bab3, generation=0) is already enqueued for processing
-12-29 16:53:03.713  1253  1253 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
-12-29 16:53:03.713  1253  4082 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:53:03.712  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:198): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:03.716  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:199): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:03.726  1253  4082 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-12-quadrante-seguita.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-12-quadrante-seguita.png
-12-29 16:53:03.726  1253  4082 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
-12-29 16:53:03.727  1253  4082 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:53:03.728  1253  1453 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=d000d7bf-c3eb-4c90-9e60-03213997bab3, tags={ com.android.providers.media.MediaServiceV2 } ]
-12-29 16:53:03.716  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:200): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:03.716  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:201): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:03.716  1253  1253 W pool-4-thread-1: type=1400 audit(0.0:202): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:03.745  1253  1253 D WM-Processor: Processor d000d7bf-c3eb-4c90-9e60-03213997bab3 executed; reschedule = false
-12-29 16:53:03.746  1253  1253 D WM-SystemJobService: d000d7bf-c3eb-4c90-9e60-03213997bab3 executed on JobScheduler
-12-29 16:53:03.747  1253  1417 D WM-GreedyScheduler: Cancelling work ID d000d7bf-c3eb-4c90-9e60-03213997bab3
-12-29 16:53:03.750  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:53:03.752  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:53:03.752  1253  1417 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:53:03.770   845   845 W SysUI   : [SysuiInteractionJank]Failed to create configuration builder with view
-12-29 16:53:03.771   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:03.771   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:03.831   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:03.831   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:03.953   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:03.953   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:03.986   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:03.986   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.018   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.018   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.054   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.054   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.086   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.086   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.119   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.119   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.152   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.152   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.186   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.186   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.218   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.219   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.252   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.252   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.479   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.479   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.552   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.552   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.602   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.602   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.652   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.652   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.702   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.702   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.769   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.769   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.819   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.819   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.869   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.869   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.936   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.936   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.986   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:04.986   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.036   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.036   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.087   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.087   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.136   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.136   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.186   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.186   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.235   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.235   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.266   845   851 W System  : A resource failed to call HardwareBuffer.close. 
-12-29 16:53:05.285   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.285   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.314   845   845 I SysUI   : [TrayPositionController][MODE_STREAM] tray [OPENED], reason [ANIMATE_FROM_DRAG]
-12-29 16:53:05.322   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.322   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.332   845   848 W clockwork.sysui: Missing inline cache for java.lang.Object cdk.a(java.lang.Object)
-12-29 16:53:05.332   845   848 W clockwork.sysui: Missing inline cache for java.lang.Object cdk.a(java.lang.Object)
-12-29 16:53:05.363   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:05.363   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:07.383  3789  3810 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-13-notifiche.png
-12-29 16:53:07.386   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:07.386   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:07.386   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:07.386   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:07.386   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:07.386   546   546 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
-12-29 16:53:07.464  4090  4090 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
-12-29 16:53:07.465  4090  4090 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-29 16:53:07.465  4090  4090 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-29 16:53:07.467   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:07.467   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:07.467   439   452 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
-12-29 16:53:07.483  4090  4093 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
-12-29 16:53:07.546   546  1786 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
-12-29 16:53:07.549  1253  1253 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:53:07.550  1253  1253 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
-12-29 16:53:07.552   546   567 I ActivityManager: Broadcast completed: result=0
-12-29 16:53:07.564  3789  3810 D UiDevice: Pressing home button.
-12-29 16:53:07.576  1253  1453 W JobInfo : Requested important-while-foreground flag for job23 is ignored and takes no effect
-12-29 16:53:07.576  1253  1453 D WM-SystemJobScheduler: Scheduling work ID 8a639103-1d38-45ed-8027-aaa877be0338Job ID 23
-12-29 16:53:07.579  1253  1253 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=8a639103-1d38-45ed-8027-aaa877be0338, generation=0)
-12-29 16:53:07.580   546   568 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@7ecb5eb6 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
-12-29 16:53:07.583  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:53:07.583  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:53:07.583  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:53:07.583  1253  1453 D WM-GreedyScheduler: Starting work for 8a639103-1d38-45ed-8027-aaa877be0338
-12-29 16:53:07.590   845   845 I SysUI   : [TrayPositionController][MODE_STREAM] tray [RETRACTED], reason [ANIMATE_FROM_NON_DRAG]
-12-29 16:53:07.592  1253  1453 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=8a639103-1d38-45ed-8027-aaa877be0338, generation=0)
-12-29 16:53:07.593  1253  1417 D WM-Processor: Work WorkGenerationalId(workSpecId=8a639103-1d38-45ed-8027-aaa877be0338, generation=0) is already enqueued for processing
-12-29 16:53:07.612  1253  1253 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
-12-29 16:53:07.613  1253  4098 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:53:07.608  1253  1253 W pool-4-thread-2: type=1400 audit(0.0:209): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:07.608  1253  1253 W pool-4-thread-2: type=1400 audit(0.0:210): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:07.627  1253  4098 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-13-notifiche.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-13-notifiche.png
-12-29 16:53:07.628  1253  4098 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
-12-29 16:53:07.628  1253  4098 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
-12-29 16:53:07.630  1253  1453 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8a639103-1d38-45ed-8027-aaa877be0338, tags={ com.android.providers.media.MediaServiceV2 } ]
-12-29 16:53:07.608  1253  1253 W pool-4-thread-2: type=1400 audit(0.0:211): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:07.635   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:07.635   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:07.612  1253  1253 W pool-4-thread-2: type=1400 audit(0.0:212): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:07.612  1253  1253 W pool-4-thread-2: type=1400 audit(0.0:213): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c86,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
-12-29 16:53:07.650  1253  1253 D WM-Processor: Processor 8a639103-1d38-45ed-8027-aaa877be0338 executed; reschedule = false
-12-29 16:53:07.650  1253  1253 D WM-SystemJobService: 8a639103-1d38-45ed-8027-aaa877be0338 executed on JobScheduler
-12-29 16:53:07.654  1253  1453 D WM-GreedyScheduler: Cancelling work ID 8a639103-1d38-45ed-8027-aaa877be0338
-12-29 16:53:07.656  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: f17ce8f8-1062-4d96-8c56-53c3c961a881}. Requires device idle.
-12-29 16:53:07.656  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: 75eeb478-a227-43a0-941b-c36eb2f684c0}. Requires device idle.
-12-29 16:53:07.656  1253  1453 D WM-GreedyScheduler: Ignoring {WorkSpec: c161f962-05d8-4281-8103-57a2a2f961bf}. Requires device idle.
-12-29 16:53:07.701   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:07.701   845   845 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
-12-29 16:53:09.672   997  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
-12-29 16:53:09.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:53:09.673   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:53:09.673   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:53:09.673   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:53:09.673   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:53:09.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:53:09.673   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:53:09.673   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:53:09.673   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:53:09.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:53:09.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:53:09.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:53:09.674   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:53:09.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
-12-29 16:53:09.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:53:09.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:53:09.674   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:53:09.674   997  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
-12-29 16:53:09.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
-12-29 16:53:09.674   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:53:09.674   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:53:09.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
-12-29 16:53:09.674   997  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
-12-29 16:53:09.675   997  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
-12-29 16:53:09.675   997  1229 V SatelliteController: satelliteConfigParser is not ready
-12-29 16:53:09.675   997  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
-12-29 16:53:09.679   845   845 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
-12-29 16:53:09.691  3789  3810 I TestRunner: finished: a4_seguireUnaLinea(it.palinaroma.orologio.ProvaOrologio)
+12-30 01:21:27.367  3684  3700 I TestRunner: started: a4_seguireUnaLinea(it.palinaroma.orologio.ProvaOrologio)
+12-30 01:21:27.370  3684  3700 D UiDevice: Turning on screen.
+12-30 01:21:27.377   840  1823 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=8 effectiveUid=10093 displayId=0 isRunning=false baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=212108 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@71d44ce} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(54, 54 - 400, 400) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false} == ActivityLauncherApp(label=Palina, activity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}, launcherIconRequest=AllAppsLauncherIconRequest(packageName=it.palinaroma, activityName=it.palinaroma.orologio.Principale, isDefaultApp=false), loadLauncherIcon=ebg@6eccbee)
+12-30 01:21:27.377   840  1823 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 6ms
+12-30 01:21:27.379   543  1157 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@52bc05b4 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-30 01:21:27.381  3684  3712 D WidgetUpdateClientImpl: Broadcasting an update request to the widget tray emulator (provider=ComponentInfo{it.palinaroma/it.palinaroma.orologio.ServizioWidget}, instanceId=null)
+12-30 01:21:27.385   840  3871 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 8ms
+12-30 01:21:27.392  3684  3684 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-30 01:21:27.392  3684  3684 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@b0605e3 in: DESTROYED
+12-30 01:21:27.393   543  1310 W InputChannel-JNI: Channel already disposed.
+12-30 01:21:27.393  3684  3684 D ViewRootImpl: Skipping stats log for color mode
+12-30 01:21:27.395  3684  3700 D UiDevice: Waiting 20000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QBasilica San Paolo\E.*$']].
+12-30 01:21:27.395  3684  3700 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QBasilica San Paolo\E.*$'].
+12-30 01:21:27.398  3684  3684 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@6592f78 in: PRE_ON_CREATE
+12-30 01:21:27.399  3684  3684 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@6592f78 in: CREATED
+12-30 01:21:27.400  3684  3684 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@6592f78 in: STARTED
+12-30 01:21:27.400  3684  3684 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@6592f78 in: RESUMED
+12-30 01:21:27.401   543  1307 W InputChannel-JNI: Channel already disposed.
+12-30 01:21:27.405  3684  3684 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@63366a8
+12-30 01:21:27.414   983  1091 I Surface : Creating surface for consumer unnamed-983-4 with slotExpansion=1 for 64 slots
+12-30 01:21:27.414   983  1091 I Surface : Creating surface for consumer VRI[palinaroma]#4(BLAST Consumer)4 with slotExpansion=1 for 64 slots
+12-30 01:21:27.420   983   983 I DisplayOffloadManager: updateTopActivity: taskId = 1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
+12-30 01:21:27.421  3684  3684 D VRI[Principale]: WindowInsets changed: 454x454 
+12-30 01:21:27.421   543  1317 D DOS_DisplayControlLock: released: android.os.BinderProxy@2e82f03
+12-30 01:21:27.421   543  1317 I DOS_DisplayControlLock: All released
+12-30 01:21:27.428   543   598 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
+12-30 01:21:27.429   543   812 D DisplayOffload: updateTopTask: taskId=1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
+12-30 01:21:27.432   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:27.432   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:27.432   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:27.432   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:27.432   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:27.432   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:27.449  3684  3684 I Surface : Creating surface for consumer unnamed-3684-3 with slotExpansion=1 for 64 slots
+12-30 01:21:27.449  3684  3684 I Surface : Creating surface for consumer VRI[Principale]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
+12-30 01:21:27.455   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:27.455   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:27.455   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:27.466   983   983 I WakefulDisplayControlLock: acquire: acquired without timeout, using default, mTag=task-opening
+12-30 01:21:27.466   983   983 I DisplayOffloadManager: updateTopActivity: taskId = 9; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
+12-30 01:21:27.467   543   558 D DOS_DisplayControlLock: acquired: SystemUIRCDCLock android.os.BinderProxy@2e82f03
+12-30 01:21:27.467   543   558 I DOS_DisplayControlLock: First acquired
+12-30 01:21:27.467   543   558 I DisplayControlPolicy: isOffloadStartPending: hasUnreleased lock
+12-30 01:21:27.467   543  1307 D DisplayOffload: updateTopTask: taskId=9; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
+12-30 01:21:27.470   543   598 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
+12-30 01:21:27.471   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:27.471   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:27.471   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:27.479   543   563 I ActivityTaskManager: Displayed it.palinaroma/.orologio.Principale for user 0: +98ms
+12-30 01:21:27.488   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:27.488   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:27.488   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:27.500   840  1823 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=9 effectiveUid=10093 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=212225 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@a78d83e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{54b269f it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(54, 54 - 400, 400) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 454, 454) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false} == ActivityLauncherApp(label=Palina, activity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}, launcherIconRequest=AllAppsLauncherIconRequest(packageName=it.palinaroma, activityName=it.palinaroma.orologio.Principale, isDefaultApp=false), loadLauncherIcon=ebg@6eccbee)
+12-30 01:21:27.500   840  1823 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 2ms
+12-30 01:21:27.500   840  3871 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0ms
+12-30 01:21:27.501   840   840 D VRI[SysUiActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-30 01:21:27.502  1479  1479 D WallpaperService: onVisibilityChanged(false): U.I0@8f99166
+12-30 01:21:27.502  1479  1479 I WatchFaceService: onVisibilityChanged(false)
+12-30 01:21:27.502  1479  1479 I DWF:WatchFaceRenderer: State changed visible [ false ] ambient [ false ] isHeadless [ false ]
+12-30 01:21:27.502  1479  1479 I DWF:WatchFaceTimer: stopTimer
+12-30 01:21:27.502  1479  1479 I DWF:WatchFaceViewer: [6741472] pause
+12-30 01:21:27.502  1479  1479 I DWF:ModelTime: unregisterReceiver
+12-30 01:21:27.502  1479  1479 I DWF:ModelLanguage: unregisterReceiver
+12-30 01:21:27.502  1479  1479 I DWF:WearHealthProvider: onPause
+12-30 01:21:27.504   543   567 I DOLayout: onWallpaperVisibilityChanged: visible=false displayId=0
+12-30 01:21:27.510   543   543 I DisplayOffload: skipping watchface visibility update, since pipe not found (10025,false)
+12-30 01:21:27.530   983   992 W System  : A resource failed to call release. 
+12-30 01:21:27.530   983   992 W System  : A resource failed to call release. 
+12-30 01:21:27.530   983   992 W System  : A resource failed to call release. 
+12-30 01:21:27.530   983   992 W System  : A resource failed to call release. 
+12-30 01:21:27.530   983   992 W System  : A resource failed to call release. 
+12-30 01:21:27.530   983   992 W System  : A resource failed to call release. 
+12-30 01:21:27.530   983   992 W System  : A resource failed to call release. 
+12-30 01:21:27.549   840   846 W System  : A resource failed to call HardwareBuffer.close. 
+12-30 01:21:27.967   543   558 D DOS_DisplayControlLock: released: android.os.BinderProxy@2e82f03
+12-30 01:21:27.967   543   558 I DOS_DisplayControlLock: All released
+12-30 01:21:27.967   543   598 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
+12-30 01:21:29.030  3684  3700 D UiDevice: Searching for node with selector: BySelector [DESC='^.*\Qverso Casaletto\E.*$'].
+12-30 01:21:29.036  3684  3700 D UiDevice: Swiping from (227, 340) to (227, 181) in 25 steps.
+12-30 01:21:29.439   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:29.439   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:29.439   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:29.439   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:29.439   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:29.439   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:30.724  3684  3700 D UiDevice: Searching for node with selector: BySelector [DESC='^.*\Qverso Casaletto\E.*$'].
+12-30 01:21:30.733  3684  3700 D UiDevice: Swiping from (227, 340) to (227, 181) in 25 steps.
+12-30 01:21:31.456   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:31.456   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:31.456   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:31.456   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:31.457   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:31.457   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:32.458  3684  3700 D UiDevice: Searching for node with selector: BySelector [DESC='^.*\Qverso Casaletto\E.*$'].
+12-30 01:21:32.466  3684  3700 D UiDevice: Retrieving node with selector: BySelector [DESC='^.*\Qverso Casaletto\E.*$'].
+12-30 01:21:32.468  3684  3700 D UiObject2: Clicking on (227, 453).
+12-30 01:21:32.468  3684  3700 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@6f7e2f9a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(45, 452 - 409, 454); boundsInWindow: Rect(45, 452 - 409, 454); packageName: it.palinaroma; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Linea 8 verso Casaletto: 8 minuti, 25 minuti; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-30 01:21:32.494  3684  3684 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@35b5b7
+12-30 01:21:32.500  3684  3700 W GestureController: Gestures took longer than expected (32ms >> 16ms), device might be in a busy state.
+12-30 01:21:32.500  3684  3700 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\QCasaletto\E.*$']].
+12-30 01:21:32.500  3684  3700 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\QCasaletto\E.*$'].
+12-30 01:21:33.397  1007  1186 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-30 01:21:33.397  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-30 01:21:33.397  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:33.397  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:33.397  1007  1186 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-30 01:21:33.398  1007  1186 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-30 01:21:33.398  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-30 01:21:33.398  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:33.398  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:33.398  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-30 01:21:33.398  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-30 01:21:33.398  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:33.398  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:33.398  1007  1186 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-30 01:21:33.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-30 01:21:33.399  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:33.399  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:33.399  1007  1186 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-30 01:21:33.399  1007  1186 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-30 01:21:33.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-30 01:21:33.399  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:33.399  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:33.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-30 01:21:33.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-30 01:21:33.399  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:33.399  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:33.399  1007  1186 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-30 01:21:33.401   840   840 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
+12-30 01:21:33.825  3684  3700 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-09-linea-bus.png
+12-30 01:21:33.826   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:33.827   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:33.827   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:33.827   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:33.827   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:33.827   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:33.880  3919  3919 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-30 01:21:33.880  3919  3919 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 01:21:33.880  3919  3919 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 01:21:33.882   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:33.882   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:33.895  3919  3922 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-30 01:21:33.939   543   812 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-30 01:21:33.941  1270  1270 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:33.942  1270  1270 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:33.942   543   563 I ActivityManager: Broadcast completed: result=0
+12-30 01:21:33.949  1270  1534 W JobInfo : Requested important-while-foreground flag for job18 is ignored and takes no effect
+12-30 01:21:33.949  1270  1534 D WM-SystemJobScheduler: Scheduling work ID 7dbb2f3b-c031-4833-8fa7-c094e8aa9b10Job ID 18
+12-30 01:21:33.950  3684  3700 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSegui\E'].
+12-30 01:21:33.953  1270  1534 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:33.953  1270  1534 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:33.953  1270  1534 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:33.953  1270  1534 D WM-GreedyScheduler: Starting work for 7dbb2f3b-c031-4833-8fa7-c094e8aa9b10
+12-30 01:21:33.954  1270  1534 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=7dbb2f3b-c031-4833-8fa7-c094e8aa9b10, generation=0)
+12-30 01:21:33.956  1270  1270 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=7dbb2f3b-c031-4833-8fa7-c094e8aa9b10, generation=0)
+12-30 01:21:33.957  1270  1534 D WM-Processor: Work WorkGenerationalId(workSpecId=7dbb2f3b-c031-4833-8fa7-c094e8aa9b10, generation=0) is already enqueued for processing
+12-30 01:21:33.960  1270  1270 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-30 01:21:33.963  1270  3927 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:33.966  1270  3927 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-09-linea-bus.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-09-linea-bus.png
+12-30 01:21:33.966  1270  3927 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-30 01:21:33.966  1270  3927 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:33.967  1270  1534 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=7dbb2f3b-c031-4833-8fa7-c094e8aa9b10, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-30 01:21:33.969  1270  1270 D WM-Processor: Processor 7dbb2f3b-c031-4833-8fa7-c094e8aa9b10 executed; reschedule = false
+12-30 01:21:33.969  1270  1270 D WM-SystemJobService: 7dbb2f3b-c031-4833-8fa7-c094e8aa9b10 executed on JobScheduler
+12-30 01:21:33.969  1270  1474 D WM-GreedyScheduler: Cancelling work ID 7dbb2f3b-c031-4833-8fa7-c094e8aa9b10
+12-30 01:21:33.970  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:33.970  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:33.970  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:33.960  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:164): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:33.960  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:165): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:33.960  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:166): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:33.960  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:167): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:33.989  3684  3700 D UiDevice: Swiping from (227, 340) to (227, 181) in 25 steps.
+12-30 01:21:33.960  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:168): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:35.708  3684  3700 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSegui\E'].
+12-30 01:21:35.713  3684  3700 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QSegui\E'].
+12-30 01:21:35.716  3684  3700 D UiObject2: Clicking on (97, 382).
+12-30 01:21:35.716  3684  3700 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@14a81; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(58, 365 - 136, 399); boundsInWindow: Rect(58, 365 - 136, 399); packageName: it.palinaroma; className: android.widget.TextView; text: Segui; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-30 01:21:35.751  3684  3700 W GestureController: Gestures took longer than expected (35ms >> 16ms), device might be in a busy state.
+12-30 01:21:35.751  3684  3700 D UiDevice: Waiting 10000ms for SearchCondition[hasObject=BySelector [TEXT='\QSmetti di seguire\E']].
+12-30 01:21:35.751  3684  3700 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSmetti di seguire\E'].
+12-30 01:21:35.785   866  1082 E WearServices: [WatchStreamDB]Cannot extract expiration time due to throttling: state is empty
+12-30 01:21:35.792   866  1082 E WearServices: [WatchStreamDB]Cannot extract expiration time due to throttling: state is empty
+12-30 01:21:37.784  3684  3700 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-10-seguita.png
+12-30 01:21:37.786   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:37.786   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:37.786   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:37.786   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:37.786   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:37.786   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:37.839  3932  3932 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-30 01:21:37.839  3932  3932 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 01:21:37.839  3932  3932 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 01:21:37.841   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:37.841   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:37.855  3932  3935 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-30 01:21:37.901   543  1321 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-30 01:21:37.904  1270  1270 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:37.904  1270  1270 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:37.905   543   563 I ActivityManager: Broadcast completed: result=0
+12-30 01:21:37.915  3684  3700 I ProvaOrologio: Live Update: promuovibile=true promossa=true consentite=true
+12-30 01:21:37.915  3684  3700 D UiDevice: Pressing back button.
+12-30 01:21:37.917  1270  1474 W JobInfo : Requested important-while-foreground flag for job19 is ignored and takes no effect
+12-30 01:21:37.918  1270  1474 D WM-SystemJobScheduler: Scheduling work ID 8f5c5f71-7acd-4156-a93c-0c07338e0f91Job ID 19
+12-30 01:21:37.922  1270  1270 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=8f5c5f71-7acd-4156-a93c-0c07338e0f91, generation=0)
+12-30 01:21:37.927  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:37.927  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:37.927  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:37.927  1270  1474 D WM-GreedyScheduler: Starting work for 8f5c5f71-7acd-4156-a93c-0c07338e0f91
+12-30 01:21:37.930  1270  1474 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=8f5c5f71-7acd-4156-a93c-0c07338e0f91, generation=0)
+12-30 01:21:37.931  1270  1474 D WM-Processor: Work WorkGenerationalId(workSpecId=8f5c5f71-7acd-4156-a93c-0c07338e0f91, generation=0) is already enqueued for processing
+12-30 01:21:37.935  1270  1270 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-30 01:21:37.935  1270  3940 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:37.932  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:175): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:37.948  1270  3940 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-10-seguita.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-10-seguita.png
+12-30 01:21:37.948  1270  3940 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-30 01:21:37.948  1270  3940 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:37.932  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:176): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:37.955  1270  1474 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8f5c5f71-7acd-4156-a93c-0c07338e0f91, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-30 01:21:37.932  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:177): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:37.932  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:178): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:37.932  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:179): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:38.012  1270  1270 D WM-Processor: Processor 8f5c5f71-7acd-4156-a93c-0c07338e0f91 executed; reschedule = false
+12-30 01:21:38.012  1270  1270 D WM-SystemJobService: 8f5c5f71-7acd-4156-a93c-0c07338e0f91 executed on JobScheduler
+12-30 01:21:38.015  1270  1474 D WM-GreedyScheduler: Cancelling work ID 8f5c5f71-7acd-4156-a93c-0c07338e0f91
+12-30 01:21:38.015  1270  1270 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=8f5c5f71-7acd-4156-a93c-0c07338e0f91, generation=0)
+12-30 01:21:38.026  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:38.026  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:38.026  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:38.095  3684  3684 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@63366a8
+12-30 01:21:39.049  3684  3700 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-11-elenco-seguita.png
+12-30 01:21:39.104  3941  3941 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-30 01:21:39.104  3941  3941 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 01:21:39.104  3941  3941 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 01:21:39.106   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:39.106   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:39.120  3941  3944 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-30 01:21:39.166   543   558 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-30 01:21:39.169  1270  1270 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:39.169  1270  1270 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:39.171   543   563 I ActivityManager: Broadcast completed: result=0
+12-30 01:21:39.177  3684  3700 D UiDevice: Pressing home button.
+12-30 01:21:39.184  1270  1474 W JobInfo : Requested important-while-foreground flag for job20 is ignored and takes no effect
+12-30 01:21:39.185  1270  1474 D WM-SystemJobScheduler: Scheduling work ID 9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72Job ID 20
+12-30 01:21:39.187  1270  1270 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72, generation=0)
+12-30 01:21:39.195  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:39.195  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:39.195  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:39.195  1270  1474 D WM-GreedyScheduler: Starting work for 9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72
+12-30 01:21:39.196  1270  1474 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72, generation=0)
+12-30 01:21:39.196  1270  1534 D WM-Processor: Work WorkGenerationalId(workSpecId=9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72, generation=0) is already enqueued for processing
+12-30 01:21:39.199   543   564 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@1dd5ca73 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-30 01:21:39.200  1270  1270 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-30 01:21:39.200  1270  3949 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:39.210  3684  3684 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@6592f78 in: PAUSED
+12-30 01:21:39.212   840   840 D ViewRootImpl: Skipping stats log for color mode
+12-30 01:21:39.213   840   840 W SysUI   : [HunServiceController]We can't call closeHunOverlay as the service is not bound yet. We'll remember andtry when the binder is available.
+12-30 01:21:39.214  1270  3949 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-11-elenco-seguita.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-11-elenco-seguita.png
+12-30 01:21:39.214  1270  3949 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-30 01:21:39.214  1270  3949 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:39.215  1270  1534 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-30 01:21:39.216  1270  1270 D WM-Processor: Processor 9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72 executed; reschedule = false
+12-30 01:21:39.216  1270  1270 D WM-SystemJobService: 9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72 executed on JobScheduler
+12-30 01:21:39.218  1270  1474 D WM-GreedyScheduler: Cancelling work ID 9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72
+12-30 01:21:39.218   983   983 I DisplayOffloadManager: updateTopActivity: taskId = 9; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
+12-30 01:21:39.219  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:39.219  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:39.219  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:39.219  1270  1270 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=9ced2c0b-ab50-4e0f-ba3b-3eb3b7817b72, generation=0)
+12-30 01:21:39.219   543  1314 D DisplayOffload: updateTopTask: taskId=9; activityToFront=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}
+12-30 01:21:39.196  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:186): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:39.227   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:39.227   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:39.229   840   840 I Surface : Creating surface for consumer unnamed-840-8 with slotExpansion=1 for 64 slots
+12-30 01:21:39.229   840   840 I Surface : Creating surface for consumer VRI[SysUiActivity]#8(BLAST Consumer)8 with slotExpansion=1 for 64 slots
+12-30 01:21:39.196  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:187): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:39.231   543   567 I DOLayout: onWallpaperVisibilityChanged: visible=true displayId=0
+12-30 01:21:39.231  1479  1479 D WallpaperService: onVisibilityChanged(true): U.I0@8f99166
+12-30 01:21:39.231  1479  1479 I WatchFaceService: onVisibilityChanged(true)
+12-30 01:21:39.231  1479  1479 I DWF:WatchFaceRenderer: State changed visible [ true ] ambient [ false ] isHeadless [ false ]
+12-30 01:21:39.231  1479  1479 I DWF:WatchFaceTimer: startTimer
+12-30 01:21:39.231  1479  1479 I DWF:WatchFaceTimer: stopTimer
+12-30 01:21:39.232  1479  1479 I DWF:WatchFaceViewer: [6741472] resume
+12-30 01:21:39.232  1479  1479 I DWF:ModelTime: registerReceiver
+12-30 01:21:39.232  1479  1479 I DWF:ModelLanguage: registerReceiver
+12-30 01:21:39.232  1479  1479 I DWF:WearHealthProvider: onResume
+12-30 01:21:39.236   543   543 I DisplayOffload: skipping watchface visibility update, since pipe not found (10025,true)
+12-30 01:21:39.196  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:188): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:39.196  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:189): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:39.196  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:190): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:39.319   840   892 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=9 effectiveUid=10093 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=it.palinaroma/.orologio.Principale } baseActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} topActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} origActivity=null realActivity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=224041 supportsMultiWindow=false supportsMultiWindowWithoutConstraints=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@a78d83e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{35684d3 it.palinaroma.orologio.Principale} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=true isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(54, 54 - 400, 400) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 454, 454) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false} == ActivityLauncherApp(label=Palina, activity=ComponentInfo{it.palinaroma/it.palinaroma.orologio.Principale}, launcherIconRequest=AllAppsLauncherIconRequest(packageName=it.palinaroma, activityName=it.palinaroma.orologio.Principale, isDefaultApp=false), loadLauncherIcon=ebg@6eccbee)
+12-30 01:21:39.321   840   892 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 2ms
+12-30 01:21:39.322   840  3095 I SysUI   : [SysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 1ms
+12-30 01:21:39.328   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:39.330   983   983 I WakefulDisplayControlLock: acquire: acquired without timeout, using default, mTag=task-opening
+12-30 01:21:39.331   983   983 I DisplayOffloadManager: updateTopActivity: taskId = 1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
+12-30 01:21:39.331   543   558 D DOS_DisplayControlLock: acquired: SystemUIRCDCLock android.os.BinderProxy@a341bd1
+12-30 01:21:39.331   543   558 I DOS_DisplayControlLock: First acquired
+12-30 01:21:39.331   543   558 I DisplayControlPolicy: isOffloadStartPending: hasUnreleased lock
+12-30 01:21:39.331   543   558 D DisplayOffload: updateTopTask: taskId=1; activityToFront=ComponentInfo{com.google.android.clockwork.sysui/com.google.android.clockwork.sysui.mainui.activity.SysUiActivity}
+12-30 01:21:39.331   543   598 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
+12-30 01:21:39.333   840   840 E TaskSnapshot: getHardwareBuffer is deprecated!
+12-30 01:21:39.338   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:39.338   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:39.355   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:39.355   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:39.355   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:39.355   543  1314 D DOS_DisplayControlLock: released: android.os.BinderProxy@a341bd1
+12-30 01:21:39.355   543  1314 D DOS_DisplayControlLock: acquired: minimum time guarantee java.lang.Object@286f4ca
+12-30 01:21:39.358  3684  3684 D VRI[Principale]: visibilityChanged oldVisibility=true newVisibility=false
+12-30 01:21:39.360   543   808 I Surface : Creating surface for consumer unnamed-543-6 with slotExpansion=1 for 64 slots
+12-30 01:21:39.361   543   808 I Surface : Creating surface for consumer ImageReader-227x227f4m1-543-5 with slotExpansion=1 for 64 slots
+12-30 01:21:39.361   543   808 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-30 01:21:39.361   543   808 E ConsumerBase: [ImageReader-227x227f4m1-543-5] abandonLocked: ConsumerBase is abandoned!
+12-30 01:21:39.365   543   598 D DOS_DisplayControlLock: released: java.lang.Object@286f4ca
+12-30 01:21:39.366   543   598 I DOS_DisplayControlLock: All released
+12-30 01:21:39.366   543   598 E DOHalAdapter: setBrightnessConfiguration: failed, status=UNSUPPORTED_OPERATION
+12-30 01:21:39.389   983   992 W System  : A resource failed to call release. 
+12-30 01:21:39.390   983   992 W System  : A resource failed to call release. 
+12-30 01:21:39.390   983   992 W System  : A resource failed to call release. 
+12-30 01:21:39.390   983   992 W System  : A resource failed to call release. 
+12-30 01:21:39.391   983   992 W System  : A resource failed to call release. 
+12-30 01:21:39.391   983   992 W System  : A resource failed to call release. 
+12-30 01:21:39.397  3684  3684 D LifecycleMonitor: Lifecycle status change: it.palinaroma.orologio.Principale@6592f78 in: STOPPED
+12-30 01:21:39.747  1649  2784 I ChimeraPrvdrProxy: Shutting down chimera ContentProvider com.google.android.gms.reminders.provider.RemindersChimeraProvider
+12-30 01:21:39.758  1324  3958 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-30 01:21:39.814  1324  1340 W System  : A resource failed to call AbstractCursor.close. 
+12-30 01:21:39.814  1324  1340 W System  : A resource failed to call AbstractCursor.close. 
+12-30 01:21:39.814  1324  1340 W System  : A resource failed to call AbstractCursor.close. 
+12-30 01:21:39.814  1324  1340 W System  : A resource failed to call AbstractCursor.close. 
+12-30 01:21:39.816   543  1303 D FileUtils: Rounded bytes from 4105580544 to 8000000000
+12-30 01:21:39.829  1324  3734 W GmsUrlRequestImpl: [https://android.googleapis.com/auth/devicekey] Content-Type header is overwritten.
+12-30 01:21:39.857  1324  3734 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-30 01:21:39.857  1324  3734 W GLSUser : java.util.concurrent.ExecutionException: boig: Parsing Exception
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at dvfq.j(:com.google.android.gms@261136087@26.11.36 (240800-892401869):21)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at dvfz.u(:com.google.android.gms@261136087@26.11.36 (240800-892401869):71)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at abnu.b(:com.google.android.gms@261136087@26.11.36 (240800-892401869):420)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at abns.b(:com.google.android.gms@261136087@26.11.36 (240800-892401869):29)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at abnn.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):1)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at abnq.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):58)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at wyo.call(:com.google.android.gms@261136087@26.11.36 (240800-892401869):56)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at amkg.c(:com.google.android.gms@261136087@26.11.36 (240800-892401869):50)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at amkg.run(:com.google.android.gms@261136087@26.11.36 (240800-892401869):73)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at ampq.run(:com.google.android.gms@261136087@26.11.36 (240800-892401869):8)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at java.lang.Thread.run(Thread.java:1572)
+12-30 01:21:39.857  1324  3734 W GLSUser : Caused by: boig: Parsing Exception
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at bojl.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):15)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at dvid.run(:com.google.android.gms@261136087@26.11.36 (240800-892401869):47)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at amkg.c(:com.google.android.gms@261136087@26.11.36 (240800-892401869):50)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at amkg.run(:com.google.android.gms@261136087@26.11.36 (240800-892401869):92)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	... 4 more
+12-30 01:21:39.857  1324  3734 W GLSUser : Caused by: ejbg: Protocol message end-group tag did not match expected tag.
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at ejdf.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):62)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at ejce.l(:com.google.android.gms@261136087@26.11.36 (240800-892401869):59)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at ejag.p(:com.google.android.gms@261136087@26.11.36 (240800-892401869):19)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at eiyj.e(:com.google.android.gms@261136087@26.11.36 (240800-892401869):5)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at eiyj.b(:com.google.android.gms@261136087@26.11.36 (240800-892401869):1)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at eiyj.m(:com.google.android.gms@261136087@26.11.36 (240800-892401869):1)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at bojk.a(:com.google.android.gms@261136087@26.11.36 (240800-892401869):15)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at bojp.call(:com.google.android.gms@261136087@26.11.36 (240800-892401869):8)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at amkg.c(:com.google.android.gms@261136087@26.11.36 (240800-892401869):50)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	at amkg.run(:com.google.android.gms@261136087@26.11.36 (240800-892401869):73)
+12-30 01:21:39.857  1324  3734 W GLSUser : 	... 4 more
+12-30 01:21:39.860  1324  3956 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-30 01:21:39.867  1324  3958 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-30 01:21:39.868  1324  3815 I TapAndPay: Sending QUICK_ACCESS_WALLET_STATE_CHANGED broadcast to wallet app. [CONTEXT service_id=79 ]
+12-30 01:21:39.869  1324  3958 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-30 01:21:42.333  3684  3700 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-12-quadrante-seguita.png
+12-30 01:21:42.334   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:42.334   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:42.334   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:42.334   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:42.335   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:42.335   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:42.390  3968  3968 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-30 01:21:42.390  3968  3968 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 01:21:42.390  3968  3968 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 01:21:42.392   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:42.392   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:42.392   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:42.408  3968  3971 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-30 01:21:42.456   543  1303 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-30 01:21:42.459  1270  1270 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:42.462  1270  1270 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:42.462   543   563 I ActivityManager: Broadcast completed: result=0
+12-30 01:21:42.469  3684  3700 D UiDevice: Swiping from (227, 444) to (227, 151) in 30 steps.
+12-30 01:21:42.473  1270  1474 W JobInfo : Requested important-while-foreground flag for job21 is ignored and takes no effect
+12-30 01:21:42.473  1270  1474 D WM-SystemJobScheduler: Scheduling work ID 4e9a3b94-52b3-4349-8194-d3bb4e0381e9Job ID 21
+12-30 01:21:42.477  1270  1270 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=4e9a3b94-52b3-4349-8194-d3bb4e0381e9, generation=0)
+12-30 01:21:42.478  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:42.478  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:42.478  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:42.478  1270  1474 D WM-GreedyScheduler: Starting work for 4e9a3b94-52b3-4349-8194-d3bb4e0381e9
+12-30 01:21:42.479  1270  1474 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=4e9a3b94-52b3-4349-8194-d3bb4e0381e9, generation=0)
+12-30 01:21:42.480  1270  1474 D WM-Processor: Work WorkGenerationalId(workSpecId=4e9a3b94-52b3-4349-8194-d3bb4e0381e9, generation=0) is already enqueued for processing
+12-30 01:21:42.483  1270  1270 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-30 01:21:42.484  1270  3976 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:42.480  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:197): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:42.480  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:198): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:42.500  1270  3976 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-12-quadrante-seguita.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-12-quadrante-seguita.png
+12-30 01:21:42.501  1270  3976 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-30 01:21:42.501  1270  3976 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:42.501  1270  1534 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=4e9a3b94-52b3-4349-8194-d3bb4e0381e9, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-30 01:21:42.503  1270  1270 D WM-Processor: Processor 4e9a3b94-52b3-4349-8194-d3bb4e0381e9 executed; reschedule = false
+12-30 01:21:42.503  1270  1270 D WM-SystemJobService: 4e9a3b94-52b3-4349-8194-d3bb4e0381e9 executed on JobScheduler
+12-30 01:21:42.480  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:199): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:42.480  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:200): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:42.518  1270  1534 D WM-GreedyScheduler: Cancelling work ID 4e9a3b94-52b3-4349-8194-d3bb4e0381e9
+12-30 01:21:42.519  1270  1534 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:42.519  1270  1534 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:42.519  1270  1534 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:42.480  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:201): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:42.573   840   840 W SysUI   : [SysuiInteractionJank]Failed to create configuration builder with view
+12-30 01:21:42.574   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.574   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.621   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.621   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.689   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.689   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.739   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.739   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.789   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.789   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.839   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.839   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.888   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.888   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.939   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.939   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.988   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:42.988   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.039   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.039   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.088   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.088   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.139   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.139   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.295   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.296   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.317   840   846 W System  : A resource failed to call HardwareBuffer.close. 
+12-30 01:21:43.322   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.322   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.372   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.372   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.398  1007  1186 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-30 01:21:43.398  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-30 01:21:43.398  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:43.398  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:43.398  1007  1186 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-30 01:21:43.399  1007  1186 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-30 01:21:43.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-30 01:21:43.399  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:43.399  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:43.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-30 01:21:43.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-30 01:21:43.399  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:43.399  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:43.399  1007  1186 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-30 01:21:43.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-30 01:21:43.399  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:43.399  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:43.399  1007  1186 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-30 01:21:43.399  1007  1186 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-30 01:21:43.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-30 01:21:43.399  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:43.399  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:43.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-30 01:21:43.399  1007  1186 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-30 01:21:43.399  1007  1186 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-30 01:21:43.399  1007  1186 V SatelliteController: satelliteConfigParser is not ready
+12-30 01:21:43.399  1007  1186 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-30 01:21:43.401   840   840 W SysUI   : [StatusIconTrayListener]Unrecognized RIL radio type 20.
+12-30 01:21:43.422   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.422   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.511   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.511   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.555   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.555   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.605   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.605   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.656   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.656   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.705   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.705   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.755   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.755   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.805   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.805   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.855   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.855   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.905   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.905   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.955   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:43.955   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:44.005   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:44.005   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:44.055   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:44.055   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:44.079   840   840 I SysUI   : [TrayPositionController][MODE_STREAM] tray [OPENED], reason [ANIMATE_FROM_DRAG]
+12-30 01:21:44.088   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:44.088   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:44.121   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:44.121   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:44.132   840   843 W clockwork.sysui: Missing inline cache for java.lang.Object cdk.a(java.lang.Object)
+12-30 01:21:44.132   840   843 W clockwork.sysui: Missing inline cache for java.lang.Object cdk.a(java.lang.Object)
+12-30 01:21:46.129  3684  3700 D UiDevice: Executing shell command: screencap -p /data/local/tmp/schermate/wear37-13-notifiche.png
+12-30 01:21:46.130   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:46.131   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:46.131   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:46.131   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:46.131   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:46.131   543   543 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-30 01:21:46.183  3981  3981 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-30 01:21:46.183  3981  3981 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 01:21:46.183  3981  3981 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 01:21:46.185   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:46.185   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:46.185   442   468 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-30 01:21:46.202  3981  3984 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-30 01:21:46.255   543   558 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-30 01:21:46.257  1270  1270 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:46.258  1270  1270 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:21:46.258   543   563 I ActivityManager: Broadcast completed: result=0
+12-30 01:21:46.266  3684  3700 D UiDevice: Pressing home button.
+12-30 01:21:46.268  1270  1534 W JobInfo : Requested important-while-foreground flag for job22 is ignored and takes no effect
+12-30 01:21:46.268  1270  1534 D WM-SystemJobScheduler: Scheduling work ID 557f4ec9-0905-4f25-b09a-ef84ee473b0fJob ID 22
+12-30 01:21:46.276  1270  1270 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=557f4ec9-0905-4f25-b09a-ef84ee473b0f, generation=0)
+12-30 01:21:46.277  1270  1534 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:46.277  1270  1534 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:46.277  1270  1534 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:46.277  1270  1534 D WM-GreedyScheduler: Starting work for 557f4ec9-0905-4f25-b09a-ef84ee473b0f
+12-30 01:21:46.278  1270  1534 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=557f4ec9-0905-4f25-b09a-ef84ee473b0f, generation=0)
+12-30 01:21:46.279   543   564 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@1dd5ca73 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-30 01:21:46.279  1270  1534 D WM-Processor: Work WorkGenerationalId(workSpecId=557f4ec9-0905-4f25-b09a-ef84ee473b0f, generation=0) is already enqueued for processing
+12-30 01:21:46.284   840   840 I SysUI   : [TrayPositionController][MODE_STREAM] tray [RETRACTED], reason [ANIMATE_FROM_NON_DRAG]
+12-30 01:21:46.287  1270  1270 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-30 01:21:46.287  1270  3989 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:46.308  1270  3989 W ModernMediaScanner: Failed to visit /data/local/tmp/schermate/wear37-13-notifiche.png: java.nio.file.AccessDeniedException: /data/local/tmp/schermate/wear37-13-notifiche.png
+12-30 01:21:46.308  1270  3989 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 0ms, 0 inserts 0 updates 0 deletes
+12-30 01:21:46.309  1270  3989 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:21:46.314  1270  1534 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=557f4ec9-0905-4f25-b09a-ef84ee473b0f, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-30 01:21:46.284  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:208): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:46.284  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:209): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:46.321   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:46.321   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:46.284  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:210): avc:  denied  { getattr } for  path="/data/local/tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:46.284  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:211): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:46.284  1270  1270 W pool-4-thread-1: type=1400 audit(0.0:212): avc:  denied  { search } for  name="tmp" dev="dm-6" ino=65538 scontext=u:r:mediaprovider_app:s0:c84,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.google.android.providers.media.module
+12-30 01:21:46.345  1270  1270 D WM-Processor: Processor 557f4ec9-0905-4f25-b09a-ef84ee473b0f executed; reschedule = false
+12-30 01:21:46.346  1270  1270 D WM-SystemJobService: 557f4ec9-0905-4f25-b09a-ef84ee473b0f executed on JobScheduler
+12-30 01:21:46.347  1270  1474 D WM-GreedyScheduler: Cancelling work ID 557f4ec9-0905-4f25-b09a-ef84ee473b0f
+12-30 01:21:46.347  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: edca4373-0bf6-4308-ab7b-8db6f5c535ec}. Requires device idle.
+12-30 01:21:46.347  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 0ee5c64c-b929-49ce-9c1f-00af60739c8a}. Requires device idle.
+12-30 01:21:46.347  1270  1474 D WM-GreedyScheduler: Ignoring {WorkSpec: 69e2faa0-327a-4d43-923c-c5bf2db9bafb}. Requires device idle.
+12-30 01:21:46.405   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:46.405   840   840 E SysUI   : [TransformationSpecSystemProperty]Invalid easing values: 
+12-30 01:21:48.386  3684  3700 I TestRunner: finished: a4_seguireUnaLinea(it.palinaroma.orologio.ProvaOrologio)
