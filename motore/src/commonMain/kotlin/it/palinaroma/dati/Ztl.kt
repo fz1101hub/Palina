@@ -559,8 +559,6 @@ fun schermataZtl(s: SituazioneZtl, dove: Punto?, adessoMs: Long): SchermataZtl {
     )
 }
 
-/** I confini della Fascia Verde, per la mappa. */
-fun contornoFasciaVerde(): List<List<Punto>> = confiniLetti["FASCIA_VERDE"].orEmpty()
 
 /**
  * Per chi arriva in auto a [lat], [lon] alle [ms]: "Arrivi nella ZTL Centro Storico, attiva fino

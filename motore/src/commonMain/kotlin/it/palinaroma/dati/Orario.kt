@@ -34,9 +34,6 @@ class Orario(private val db: BaseDati, private val reti: BaseDati? = null) {
         mappa
     }
 
-    /** Ci sono le fermate di Cotral e Trenitalia (l'APK le include). */
-    val conAltreReti: Boolean get() = reti != null
-
     /**
      * Le stazioni di scambio (vedi [StazioneUnita]), per ognuna delle fermate che
      * le compongono: le stazioni dei treni Cotral con le banchine della metro di

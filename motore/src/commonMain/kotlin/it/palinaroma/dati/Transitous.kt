@@ -185,9 +185,6 @@ object Transitous {
     const val FONTI = "https://transitous.org/sources/"
     const val SITO_APP = "https://github.com/fz1101hub/Palina"
 
-    /** Nome con cui Transitous identifica l'orario di Roma Mobilita'. */
-    const val DATI_ROMA = "it-Lazio-Rome"
-
     /** Centro di Roma, per favorire i risultati in citta'. */
     val ROMA = Punto(41.9028, 12.4964)
 

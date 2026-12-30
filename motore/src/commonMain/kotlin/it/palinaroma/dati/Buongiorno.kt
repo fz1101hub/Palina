@@ -56,7 +56,6 @@ object TestiBuongiorno {
     val SPIEGAZIONE: String get() = tx("Una notifica al mattino: se il tuo tragitto è regolare, a che ora uscire, se piove, se c'è sciopero o un blocco del traffico.")
     val ORA: String get() = tx("A che ora")
     val TRAGITTO: String get() = tx("Tragitto")
-    val PRIMO: String get() = tx("Il primo dei salvati")
     val ENTRO: String get() = tx("Devo arrivare entro")
     val QUANDO_CAPITA: String get() = tx("Non importa")
     val SPEGNI: String get() = tx("Non mandarmelo più")
