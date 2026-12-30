@@ -366,7 +366,7 @@ private val GIA_COMINCIATA = Regex("\\b(oggi|in corso|al momento|stasera|questa 
 /** La parola prima di un giorno che non e' un inizio: "dal lunedi' al venerdi'", "il sabato", "fino al 30 agosto". */
 private val NON_E_UN_INIZIO = setOf("a", "al", "il", "la", "le", "i", "ogni", "tutti", "tutte", "del", "dei", "nei", "nelle", "fino", "sino", "entro", "ex")
 private val GIORNO_NOMINATO = Regex("(?:\\b([a-z]+) )?\\b(?:(${GIORNI.joinToString("|")}) )?(\\d{1,2}) (${MESI.joinToString("|")})\\b")
-private val GIORNO_SETTIMANA = Regex("(?:\\b([a-z]+) )?\\b(${GIORNI.joinToString("|")})\\b")
+private val GIORNO_SETTIMANA = Regex("(?:\\b([a-z]+) )?\\b(${GIORNI.joinToString("|")})\\b(?: (\\d{1,2})\\b(?! ore))?")
 private val DAL_AL = Regex("\\bdal (\\d{1,2})(?: (${MESI.joinToString("|")}))? al (\\d{1,2}) (${MESI.joinToString("|")})\\b")
 private val AL_FUTURO = Regex("\\b(sara|saranno|verra|verranno|in programma|previst[aeio]|modificheranno|devieranno)\\b")
 
@@ -381,7 +381,7 @@ private val FINO_A = Regex("\\b(fino|sino|entro)( ad?| al| alle| all| alla)?( or
 
 /** "riapre il 16 gennaio", "riapertura prevista lunedi'", "lavori completati il 30": e' quando finisce, non quando comincia. */
 private val RIAPERTURA = Regex(
-    "\\b(riapr\\w*|riapert\\w*|riprend\\w*(?! i lavori)|ripres[aeio]|riattiv\\w*|ripristin\\w*|di nuovo (apert|attiv|regolar)\\w*|conclus\\w*|conclud\\w*|completat\\w*|completament[oi]|terminat[aeio]|termin(a|ano|era|eranno|ata))\\b" +
+    "\\b(riapr\\w*|riapert\\w*|riprend\\w*(?! i lavori)|ripres[aeio]|riattiv\\w*|ripristin\\w*|di nuovo (apert|attiv|regolar)\\w*|conclus\\w*|conclud\\w*(?! il servizio)|completat\\w*|completament[oi]|terminat[aeio]|termin(a|ano|era|eranno|ata)(?! (in anticipo|prima|alle|il servizio)))\\b" +
         "(( \\w+){0,6}? ((al|dal|il|per|da) )?((${GIORNI.joinToString("|")}) )?\\d{1,2} (${MESI.joinToString("|")})|( \\w+){0,3}? (${GIORNI.joinToString("|")}|domani))\\b",
 )
 
@@ -389,7 +389,7 @@ private val RIAPERTURA = Regex(
 private val PIU_DATE = Regex("\\b((?:(?:(?:${GIORNI.joinToString("|")}) )?\\d{1,2} )+)e (?:(?:${GIORNI.joinToString("|")}) )?(\\d{1,2}) (${MESI.joinToString("|")})\\b")
 
 /** "sabato e domenica", "venerdi', sabato e domenica". */
-private val PIU_GIORNI = Regex("(?:\\b([a-z]+) )??\\b((?:(?:${GIORNI.joinToString("|")}) )+)e (${GIORNI.joinToString("|")})\\b")
+private val PIU_GIORNI = Regex("(?:\\b([a-z]+) )??\\b((?:(?:${GIORNI.joinToString("|")})(?: \\d{1,2})? )+)e (${GIORNI.joinToString("|")})(?: (\\d{1,2})(?! ore))?\\b")
 private val FINE_SETTIMANA = Regex("\\b(nel|questo|prossimo|nel corso del) (prossimo )?(fine settimana|weekend|week end)\\b")
 private val LETTERE_LINEA = Regex("\\b(metro|metropolitan[ae]|linee|linea)(?: metro)?(?: (?:e |ed )?[abc]1?\\b)+")
 
@@ -424,20 +424,23 @@ private fun giorniDi(testo: String, uscita: LocalDate): Pair<LocalDate, LocalDat
         val g = giornoVicino(giorno.toInt(), MESI.indexOf(mese) + 1, uscita) ?: continue
         return g to g.takeIf { prima != "da" && prima != "dal" }
     }
-    fun prossimo(nome: String): LocalDate = uscita.plus(DatePeriod(days = (GIORNI.indexOf(nome) + 1 - uscita.dayOfWeek.isoDayNumber + 7) % 7))
+    /** Il prossimo "sabato"; con il numero ("sabato 23", senza il mese) quello che cade quel giorno, se c'e'. */
+    fun prossimo(nome: String, numero: Int? = null): LocalDate {
+        val primo = uscita.plus(DatePeriod(days = (GIORNI.indexOf(nome) + 1 - uscita.dayOfWeek.isoDayNumber + 7) % 7))
+        return if (numero == null) primo else (0..6).map { primo.plus(DatePeriod(days = it * 7)) }.firstOrNull { it.day == numero } ?: primo
+    }
     PIU_GIORNI.find(t)?.takeIf { it.groupValues[1] !in NON_E_UN_INIZIO }?.let { m ->
-        val fine = prossimo(m.groupValues[3])
-        val inizio = prossimo(m.groupValues[2].substringBefore(' '))
+        val fine = prossimo(m.groupValues[3], m.groupValues[4].toIntOrNull())
+        val inizio = m.groupValues[2].trim().split(' ').let { prossimo(it[0], it.getOrNull(1)?.toIntOrNull()) }
         // uscita la domenica: il sabato e' quello di ieri
         return (if (inizio > fine) inizio.minus(DatePeriod(days = 7)) else inizio) to fine
     }
     // "nel fine settimana", ma non "nei fine settimana" (tutti)
     if (FINE_SETTIMANA.containsMatchIn(t)) return if (uscita.dayOfWeek.isoDayNumber == 7) uscita.minus(DatePeriod(days = 1)) to uscita else prossimo("sabato") to prossimo("sabato").plus(DatePeriod(days = 1))
     for (m in GIORNO_SETTIMANA.findAll(t)) {
-        val (prima, nome) = m.destructured
+        val (prima, nome, numero) = m.destructured
         if (prima in NON_E_UN_INIZIO || prima == "dal") continue
-        val mancano = (GIORNI.indexOf(nome) + 1 - uscita.dayOfWeek.isoDayNumber + 7) % 7
-        val g = uscita.plus(DatePeriod(days = mancano))
+        val g = prossimo(nome, numero.toIntOrNull())
         return g to g.takeIf { prima != "da" }
     }
     if (Regex("\\b(domani)\\b").containsMatchIn(t)) return uscita.plus(DatePeriod(days = 1)).let { it to it }

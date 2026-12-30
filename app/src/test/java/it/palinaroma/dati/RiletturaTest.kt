@@ -55,6 +55,10 @@ class RiletturaTest {
         assertEquals("2027-01-15" to "2027-01-17", giorni("Metro C, 15, 16 e 17 gennaio stop"))
         assertEquals("2027-01-31" to "2027-02-01", giorni("Metro C, 31 e 1 febbraio stop"))
         assertNull(giorni("Metro C, 30 e 31 febbraio stop"))
+        assertEquals("2027-01-16" to "2027-01-17", giorni("Metro B, stop tra Laurentina ed Eur Magliana sabato 16 e domenica 17"))
+        assertEquals("2027-01-23" to "2027-01-24", giorni("Metro B, stop tra Laurentina ed Eur Magliana sabato 23 e domenica 24"))
+        assertEquals("2027-01-23" to "2027-01-23", giorni("Metro B, sabato 23 chiusa dalle 21"))
+        assertEquals("2027-01-17" to "2027-01-17", giorni("Metro B, domenica 24 ore di stop"))
         // uscita la domenica stessa: e' gia' in corso, non della settimana dopo
         assertNull(giorni("Metro C, sabato e domenica stop", gennaio(17)))
         // tutti i sabati, o tutti i fine settimana: non e' un giorno solo
@@ -71,6 +75,7 @@ class RiletturaTest {
             "Metro A, chiusa stazione Spagna: riapre il 16 gennaio", "Metro A, stazione Spagna chiusa. Riapertura prevista il 20 gennaio", "Metro A, stazione Spagna chiusa: riapre sabato",
             "Metro B, stop tra Castro Pretorio e Rebibbia. Lavori completati il 30 gennaio", "Metro A, stazione Barberini chiusa, sarà riaperta domani",
         )) assertNull(t, giorni(t))
+        assertEquals("2027-01-16" to "2027-01-16", giorni("Metro A, termina in anticipo il servizio sabato 16 gennaio"))
         // "Termini" e' una stazione, non una fine
         assertEquals("2027-01-16" to "2027-01-16", giorni("Metro A, stop a Termini sabato 16 gennaio"))
         assertEquals("2027-01-16" to "2027-01-16", giorni("Metro A, sabato 16 gennaio stop. Riapre il 18 gennaio"))
