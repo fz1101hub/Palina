@@ -43,8 +43,8 @@ const SERVIZI_PUSH = [
   ".notify.windows.com",
 ];
 
-/** Quanti giorni e ore diversi puo' avere un browser: cinque promemoria tutti i giorni. */
-const MASSIMO_TURNI = 35;
+/** Quanti giorni e ore diversi puo' avere un browser: sette promemoria tutti i giorni. */
+const MASSIMO_TURNI = 49;
 
 const AGENTE = "PalinaRoma-ponte (+https://github.com/fz1101hub/Palina)";
 

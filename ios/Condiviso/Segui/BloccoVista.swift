@@ -178,8 +178,8 @@ struct SchermataBlocco: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.top, stato.fase == "scendi" ? 8 : 10)
-            .padding(.bottom, 9)
+            .padding(.top, aBordo ? 8 : 10)
+            .padding(.bottom, aBordo ? 7 : 9)
         }
         .background(Blocco.fondo)
         .overlay(ContainerRelativeShape().strokeBorder(Blocco.bordo, lineWidth: 1))
@@ -191,7 +191,7 @@ struct SchermataBlocco: View {
                 .font(.system(size: 22, weight: .semibold))
             VStack(alignment: .leading, spacing: 1) {
                 Text(stato.titolo ?? "").font(.system(size: 20, weight: .black)).lineLimit(1).minimumScaleFactor(0.7)
-                Text(stato.testo ?? "").font(.system(size: 14, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(scaduto ? attributi.testoScaduto : (stato.testo ?? "")).font(.system(size: 14, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
         }

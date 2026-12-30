@@ -209,6 +209,8 @@ fun notizieDaDire(
     inOrario: Boolean = true,
 ): EsitoAvvisi {
     val oggi = giornoARoma(adessoMs).toString()
+    // dopo mezzanotte la metro e' ancora quella di ieri: la chiusura di sabato vale fino all'ultima corsa
+    val servizio = giornoDiServizio(adessoMs).toString()
     val primaVolta = visti.none { it.startsWith(METRO) }
     // (notizia, linea) -> f, s, x
     val dette = LinkedHashMap<Pair<Long, String>, String>()
@@ -223,7 +225,7 @@ fun notizieDaDire(
     }
     val notifiche = ArrayList<NotificaAvviso>()
     for (n in notizie.sortedBy { it.aggiornata }) {
-        if (n.annunciata(oggi) || n.finita(oggi)) continue
+        if (n.annunciata(oggi) || n.finita(servizio)) continue
         // comincia oggi, e la sera prima lo si e' gia' detto: a mezzanotte e un minuto non si sveglia nessuno
         if (n.inizio == oggi && minutiDelGiornoARoma(adessoMs) < 6 * 60) continue
         val chiuse = ArrayList<String>()
@@ -314,6 +316,8 @@ private const val TOLTO = "(revocato|rinviato|differito|annullato|posticipato)"
 private val SCIOPERO_TOLTO = listOf(
     // "Revocato lo sciopero", "REVOCATO - Sciopero del 9 gennaio", "sospeso lo sciopero"
     Regex("\\b(revocato|rinviato|differito|annullato|posticipato|sospeso)\\W+((lo|uno)\\s+)?sciopero\\b", RegexOption.IGNORE_CASE),
+    // "Rinviato al 20 gennaio lo sciopero del 9 gennaio"
+    Regex("\\b(rinviato|spostato|differito|posticipato)\\s+(al|a)\\s[^.;\\n]{0,30}\\bsciopero\\b", RegexOption.IGNORE_CASE),
     // "revoca dello sciopero", "rinvio sciopero"
     Regex("\\b(revoca|rinvio|differimento|annullamento)\\b[^.\\n]{0,30}\\bsciopero\\b", RegexOption.IGNORE_CASE),
     // "sciopero revocato", "lo sciopero del 9 gennaio e' stato rinviato"
@@ -322,10 +326,13 @@ private val SCIOPERO_TOLTO = listOf(
     Regex("\\bstrike\\b[^.,;:\\n]{0,30}\\b(called off|cancell?ed|postponed)\\b|\\b(called off|cancell?ed|postponed)\\W+(the )?strike\\b", RegexOption.IGNORE_CASE),
 )
 
-internal fun scioperoTolto(t: String): Boolean = SCIOPERO_TOLTO.any { it.containsMatchIn(t) }
+/** "Revocato da Cisl e Uil, confermato da Usb": lo sciopero resta. */
+private val SCIOPERO_CONFERMATO = Regex("\\bconferma(to|no|ta)?\\b[^.;\\n]{0,20}\\b(da|dall\\w*|lo sciopero|usb|cobas|orsa|faisa|cub|sgb)\\b", RegexOption.IGNORE_CASE)
+
+internal fun scioperoTolto(t: String): Boolean = SCIOPERO_TOLTO.any { it.containsMatchIn(t) } && !SCIOPERO_CONFERMATO.containsMatchIn(t)
 
 fun scioperoRevocato(a: AvvisoServizio): Boolean =
-    listOf(testoInLingua(a.titolo, "it"), testoInLingua(a.testo, "it")).any { t -> SCIOPERO_TOLTO.any { it.containsMatchIn(t) } }
+    listOf(testoInLingua(a.titolo, "it"), testoInLingua(a.testo, "it")).any { scioperoTolto(it) }
 
 fun eUnoSciopero(a: AvvisoServizio): Boolean =
     a.causa == 4 || PAROLA_SCIOPERO.containsMatchIn(testoInLingua(a.titolo, "it")) || PAROLA_SCIOPERO.containsMatchIn(testoInLingua(a.titolo))
@@ -624,7 +631,7 @@ suspend fun chiusureInBreve(attive: Set<String>, adessoMs: Long): String? =
     chiusureInVista(null, attive, adessoMs).take(2).joinToString("\n") { it.titolo }.ifEmpty { null }
 
 fun schedeChiusure(notizie: List<NotiziaMobilita>, attive: Set<String>, orario: Orario?, adessoMs: Long): List<SchedaAvviso> =
-    ancoraValide(notizie).filter { n -> giornoARoma(adessoMs).toString().let { !n.annunciata(it) && !n.finita(it) } }.mapNotNull { n ->
+    ancoraValide(notizie).filter { n -> !n.annunciata(giornoARoma(adessoMs).toString()) && !n.finita(giornoDiServizio(adessoMs).toString()) }.mapNotNull { n ->
         val mie = n.stati.keys.filter { it in attive && n.chiude(it) }
         if (mie.isEmpty()) return@mapNotNull null
         val nomi = nomiPerNotizia(if ("MEB1" in mie && "MEB" in n.stati) mie - "MEB1" + "MEB" else mie, orario).split(", ")

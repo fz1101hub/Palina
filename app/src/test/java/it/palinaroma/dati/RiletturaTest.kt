@@ -51,6 +51,12 @@ class RiletturaTest {
             "Metro C, stop nel fine settimana tra Giardinetti e Pantano",
         )) assertEquals(t, duegiorni, giorni(t))
         assertEquals("2027-01-16" to "2027-01-16", giorni("Metro C, il 16 gennaio stop tra Giardinetti e Pantano"))
+        assertEquals("2027-01-15" to "2027-01-17", giorni("Metro C, venerdì, sabato e domenica stop"))
+        assertEquals("2027-01-15" to "2027-01-17", giorni("Metro C, 15, 16 e 17 gennaio stop"))
+        assertEquals("2027-01-31" to "2027-02-01", giorni("Metro C, 31 e 1 febbraio stop"))
+        assertNull(giorni("Metro C, 30 e 31 febbraio stop"))
+        // uscita la domenica stessa: e' gia' in corso, non della settimana dopo
+        assertNull(giorni("Metro C, sabato e domenica stop", gennaio(17)))
         // tutti i sabati, o tutti i fine settimana: non e' un giorno solo
         assertNull(giorni("Metropolitane, il venerdì e il sabato ultime corse all’1,30 di notte"))
         assertNull(giorni("Metro C, nei fine settimana corse ogni 12 minuti"))
@@ -60,7 +66,23 @@ class RiletturaTest {
     }
 
     @Test
+    fun ilGiornoDellaRiaperturaNonELInizio() {
+        for (t in listOf(
+            "Metro A, chiusa stazione Spagna: riapre il 16 gennaio", "Metro A, stazione Spagna chiusa. Riapertura prevista il 20 gennaio", "Metro A, stazione Spagna chiusa: riapre sabato",
+            "Metro B, stop tra Castro Pretorio e Rebibbia. Lavori completati il 30 gennaio", "Metro A, stazione Barberini chiusa, sarà riaperta domani",
+        )) assertNull(t, giorni(t))
+        // "Termini" e' una stazione, non una fine
+        assertEquals("2027-01-16" to "2027-01-16", giorni("Metro A, stop a Termini sabato 16 gennaio"))
+        assertEquals("2027-01-16" to "2027-01-16", giorni("Metro A, sabato 16 gennaio stop. Riapre il 18 gennaio"))
+    }
+
+    @Test
     fun chiusuraAnticipataELineaFerma() {
+        assertEquals(StatoServizio.MODIFICATA, statiDellaNotizia("Metro C, chiusura anticipata alle 21, bus sostitutivi", "")["MEC"])
+        assertEquals(StatoServizio.INTERROTTA, statiDellaNotizia("Metro A, bloccata la circolazione tra Termini e Anagnina", "")["MEA"])
+        // bloccato e' l'ascensore, o il traffico
+        for (t in listOf("Metro B, scala mobile bloccata a Colosseo", "Metro A, ascensore bloccato a Termini", "Metro A ascensore bloccato a Termini", "Tram 8, traffico bloccato in viale Trastevere: rallentamenti"))
+            assertFalse(t, StatoServizio.INTERROTTA in statiDellaNotizia(t, "").values)
         assertEquals(StatoServizio.MODIFICATA, statiDellaNotizia("Metro C, chiusura anticipata alle 21", "")["MEC"])
         assertEquals(StatoServizio.INTERROTTA, statiDellaNotizia("Metro A ferma tra Termini e Anagnina", "")["MEA"])
         assertEquals(StatoServizio.INTERROTTA, statiDellaNotizia("Metro A, circolazione bloccata", "")["MEA"])
@@ -75,6 +97,8 @@ class RiletturaTest {
         assertTrue(notifiche(gennaio(16, 0, 10)).isEmpty())
         assertEquals(1, notifiche(gennaio(16, 7, 0)).size)
         assertEquals(1, schedeChiusure(listOf(n), setOf("MEC"), null, gennaio(16, 12)).size)
+        // la notte la metro e' ancora quella di sabato
+        assertEquals(1, schedeChiusure(listOf(n), setOf("MEC"), null, gennaio(17, 0, 30)).size)
         assertTrue(notifiche(gennaio(17, 9)).isEmpty())
         assertTrue(schedeChiusure(listOf(n), setOf("MEC"), null, gennaio(17, 9)).isEmpty())
     }
@@ -91,6 +115,10 @@ class RiletturaTest {
         assertEquals("2027-01-09", revoca.sciopero)
         assertEquals(1, scioperiDalleNotizie(listOf(annuncio), sera).size)
         assertTrue(scioperiDalleNotizie(listOf(annuncio, revoca), sera).isEmpty())
+        // rinviato: si toglie il giorno di prima, non quello nuovo
+        assertTrue(scioperiDalleNotizie(listOf(annuncio, sciopero(4, "Rinviato al 20 gennaio lo sciopero del 9 gennaio", gennaio(7))), sera).none { it.id.endsWith("2027-01-09") })
+        // un sindacato si ritira, un altro no
+        assertEquals(1, scioperiDalleNotizie(listOf(annuncio, sciopero(5, "Sciopero del 9 gennaio revocato da Cisl e Uil, confermato da Usb", gennaio(7))), sera).size)
         // ne annunciano un altro dopo la revoca: vale quello
         assertEquals(1, scioperiDalleNotizie(listOf(annuncio, revoca, sciopero(3, "Sabato 9 gennaio sciopero di 4 ore", gennaio(8))), sera).size)
     }
@@ -114,6 +142,14 @@ class RiletturaTest {
         assertEquals(listOf("2027-01-31") + dopo, giorni("Domenica ecologica rinviata al 31 gennaio", "La domenica ecologica prevista per il 24 gennaio si terrà il 31 gennaio."))
         assertEquals(listOf("2027-01-31") + dopo, giorni("Domenica ecologica rinviata al 31 gennaio"))
         assertEquals(dopo, giorni("Annullata la domenica ecologica del 24 gennaio"))
+        assertEquals(dopo, giorni("Domenica ecologica del 24 gennaio, sospesa per maltempo"))
+        assertEquals(listOf("2027-01-31") + dopo, giorni("Domenica ecologica spostata dal 24 al 31 gennaio"))
+        // un articolo su febbraio che ricorda il rinvio di gennaio non tocca febbraio
+        assertTrue("2027-02-21" in giorni("Domenica ecologica, il 21 febbraio stop alle auto", "Dopo quella rinviata al 31 gennaio, torna la domenica ecologica."))
+        // gli orari ufficiali della domenica nuova si leggono
+        val conOrari = blocchiTraffico(listOf(NotiziaTraffico("Domenica ecologica rinviata al 31 gennaio", "Stop dalle 8.30 alle 12.30 e dalle 16.30 alle 19.30.", "https://x/y/", adesso - 86_400_000, adesso - 86_400_000)), adesso).first()
+        assertTrue(conOrari.confermato)
+        assertEquals(listOf(510 to 750, 990 to 1170), conOrari.fasce)
         // sospesa e' la ztl, non la domenica
         assertEquals(listOf("2027-01-24") + dopo, giorni("Domenica ecologica, il 24 gennaio stop alle auto. Sospesa la ztl", "dalle 7.30 alle 12.30 e dalle 16.30 alle 20.30"))
     }

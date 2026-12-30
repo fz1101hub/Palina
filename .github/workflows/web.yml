@@ -40,7 +40,8 @@ permissions:
 
 concurrency:
   group: web-${{ github.ref }}
-  cancel-in-progress: true
+  # "Compila APK" finita male non deve fermare il sito che si sta pubblicando: aspetta, e poi non fa niente
+  cancel-in-progress: ${{ github.event_name != 'workflow_run' }}
 
 jobs:
   web:

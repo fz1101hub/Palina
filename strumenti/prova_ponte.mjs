@@ -60,7 +60,7 @@ assert.equal(turni().length, 1);
   env.PROMEMORIA.put = async (k, v) => { scritture++; return put(k, v); };
   assert.equal((await manda([{ ...voce, giorni: [1], minuti: 540 }])).status, 200);
   assert.equal(scritture, 0);
-  const tanti = Array.from({ length: 6 }, (_, i) => ({ ...voce, id: "p" + i, giorni: [1, 2, 3, 4, 5, 6, 7], minuti: 400 + i }));
+  const tanti = Array.from({ length: 8 }, (_, i) => ({ ...voce, id: "p" + i, giorni: [1, 2, 3, 4, 5, 6, 7], minuti: 400 + i }));
   assert.equal((await manda(tanti)).status, 400);
   assert.equal(scritture, 0);
   env.PROMEMORIA.put = put;

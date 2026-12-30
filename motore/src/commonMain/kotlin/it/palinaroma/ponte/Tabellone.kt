@@ -293,6 +293,8 @@ data class FermataOrologio(
     val righe: List<RigaOrologio>,
     /** Il nome che le hai dato sul telefono ("Lavoro"), vuoto se nessuno. */
     val etichetta: String = "",
+    /** Gli orari non si sono letti: se non c'e' niente non vuol dire che non passa niente. */
+    val senzaOrario: Boolean = false,
 )
 
 /** Il nome corto per riquadri e complicazioni: quello dato sul telefono ("Lavoro") o quello della fermata. */
@@ -329,6 +331,7 @@ object CodificaOrologio {
                         put("preferita", f.preferita)
                         f.distanza?.let { put("distanza", it) }
                         if (f.etichetta.isNotEmpty()) put("etichetta", f.etichetta)
+                        if (f.senzaOrario) put("senzaOrario", true)
                         put(
                             "righe",
                             f.righe.map { r ->
@@ -371,6 +374,7 @@ object CodificaOrologio {
                         preferita = f["preferita"] == true,
                         distanza = f.intero("distanza"),
                         etichetta = f.testoO("etichetta"),
+                        senzaOrario = f["senzaOrario"] == true,
                         righe = oggetti(f["righe"]).map { r ->
                             RigaOrologio(
                                 linea = r.testoO("linea"),

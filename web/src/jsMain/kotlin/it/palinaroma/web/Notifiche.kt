@@ -90,7 +90,9 @@ object Notifiche {
             init.body = corpo
             val r: Response = window.fetch(Ponte.indirizzo + "/promemoria", init).await()
             if (r.ok) daMandare = false
-            if (r.ok) null else tx("Non riesco a salvare i promemoria: riprova più tardi.")
+            if (r.ok) null
+            else if (r.status.toInt() == 400) tx("Troppi promemoria in giorni e ore diversi: togline qualcuno e riprova.")
+            else tx("Non riesco a salvare i promemoria: riprova più tardi.")
         } catch (e: Throwable) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             tx("Non riesco a salvare i promemoria: riprova più tardi.")

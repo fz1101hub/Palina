@@ -13,6 +13,7 @@ import it.palinaroma.dati.TragittoSalvato
 import it.palinaroma.dati.adessoMs
 import it.palinaroma.dati.cartaTragittoSalvato
 import it.palinaroma.dati.fermataAbituale
+import it.palinaroma.dati.testoNienteAllaFermata
 import it.palinaroma.dati.titoloAbituale
 import it.palinaroma.dati.comeOggetto
 import it.palinaroma.dati.lineeFissate
@@ -263,6 +264,7 @@ fun widgetTabellone(d: DatiWidget?, adesso: Long, quante: Int = 3, fermataId: St
     val righe = scelte.mapNotNull { riga(it, adesso) }.take(quante)
     val nota = when {
         adesso * 1000 - d.creato > 60 * 60_000L -> tx("Tempi di più di un'ora fa: tocca per aggiornare")
+        righe.isEmpty() && f.senzaOrario -> testoNienteAllaFermata(true)
         righe.isEmpty() && fisse.isNotEmpty() -> tx("Le linee che hai fissato non passano nei prossimi 90 minuti.")
         righe.isEmpty() -> tx("Nessun passaggio a breve")
         fisse.isNotEmpty() -> tx("Solo le linee che hai fissato · tocca per aggiornare")

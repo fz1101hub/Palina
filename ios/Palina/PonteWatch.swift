@@ -133,9 +133,9 @@ final class PonteWatch: NSObject, WCSessionDelegate {
 
     /** Un messaggio dall'orologio va finito anche ad app chiusa: senza, iOS puo' fermare Palina a meta'. */
     private func finoInFondo(_ lavoro: () async -> Void) async {
-        let id = UIApplication.shared.beginBackgroundTask(withName: "orologio")
+        let compito = InSottofondo("orologio")
         await lavoro()
-        if id != .invalid { UIApplication.shared.endBackgroundTask(id) }
+        compito.fine()
     }
 
     /**
@@ -210,5 +210,23 @@ final class PonteWatch: NSObject, WCSessionDelegate {
                 if let json { self.aggiornaContesto("json", json) }
             }
         }
+    }
+}
+
+/** Il tempo chiesto a iOS per finire una cosa in sottofondo. Se non ne da' altro va detto che si e' finito, o chiude Palina. */
+@MainActor
+private final class InSottofondo {
+    private var id = UIBackgroundTaskIdentifier.invalid
+
+    init(_ nome: String) {
+        id = UIApplication.shared.beginBackgroundTask(withName: nome) { [weak self] in
+            MainActor.assumeIsolated { self?.fine() }
+        }
+    }
+
+    func fine() {
+        guard id != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(id)
+        id = .invalid
     }
 }

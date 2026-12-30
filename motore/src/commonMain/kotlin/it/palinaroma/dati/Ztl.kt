@@ -269,10 +269,13 @@ private val ECOLOGICA = Regex("domenic\\w+ ecologic|eco-?domenic|giornat\\w+ eco
 private val GIORNO_MESE = Regex("\\b(\\d{1,2})(?:[ -]e[ -]\\d{1,2})?[ -]($M)\\b")
 private val DUE_ORE = Regex("(?:^|[^\\d.,:])(dalle(?: ore)? )?$ORA ?(?:-|alle(?: ore)?) ?$ORA(?!\\d)")
 /** La domenica salta. "Sospesa la ztl" nello stesso titolo invece parla d'altro. */
-private val SALTATA = Regex("\\b(rinviat|spostat|posticipat|annullat|revocat|cancellat)|\\bsospes\\w* (la |le )?(domenic|giornat|eco)|\\b(domenic|giornat)\\w+ ecologic\\w*[^.,;:]{0,30} sospes")
+private val SALTATA = Regex("\\b(rinviat|spostat|posticipat|annullat|revocat|cancellat)|\\bsospes\\w* (la |le )?(domenic|giornat|eco)|\\b(domenic|giornat)\\w+ ecologic\\w*[^.;]{0,40}\\bsospes\\w*(?! l[ae] (ztl|zon))")
 
 /** "Rinviata al 31 gennaio": il giorno nuovo. */
 private val RINVIATA_AL = Regex("\\b(?:rinviat|spostat|posticipat)\\w* (?:al?|alla) (?:prossim\\w+ )?(?:domenica )?(\\d{1,2})[ -]($M)\\b")
+
+/** "Spostata dal 24 al 31 gennaio": quello di prima e quello nuovo. */
+private val RINVIATA_DAL_AL = Regex("\\b(?:rinviat|spostat|posticipat)\\w* (?:da|dal|dalla) (?:domenica )?(\\d{1,2})(?:[ -]($M))? (?:a|al|alla) (?:domenica )?(\\d{1,2})[ -]($M)\\b")
 
 private fun fasceOrarie(testo: String): List<Pair<Int, Int>> {
     val trovate = ArrayList<Pair<Int, Int>>()
@@ -309,11 +312,23 @@ fun blocchiTraffico(notizie: List<NotiziaTraffico>, adessoMs: Long): List<Blocco
         val slug = n.url.trimEnd('/').substringAfterLast('/')
         val nominate = domeniche(titolo) + domeniche(slug) + domeniche(testo)
         // la domenica di cui parla: la prima nominata, o il giorno in cui e' uscita ("nella mattinata oltre mille verifiche")
-        val nuova = listOf(titolo, slug.replace('-', ' '), testo).firstNotNullOfOrNull { RINVIATA_AL.find(it) }?.let { domeniche(it.groupValues[1] + " " + it.groupValues[2]).firstOrNull() }
-        if (nuova != null) {
-            // quella di prima: la nominata, o la decisa piu' vicina tra l'annuncio e il giorno nuovo
-            (nominate.firstOrNull { it != nuova } ?: giorni.keys.filter { it in uscita..nuova && it != nuova }.minOrNull())?.let { giorni.remove(it) }
-            giorni[nuova] = BloccoTraffico(nuova, FASCE_SOLITE, false, n.url)
+        /** Il giorno di prima (se si dice) e quello nuovo. */
+        fun rinvio(t: String): Pair<LocalDate?, LocalDate>? {
+            RINVIATA_DAL_AL.find(t)?.groupValues?.let { v ->
+                val dopo = domeniche(v[3] + " " + v[4]).firstOrNull() ?: return@let
+                return domeniche(v[1] + " " + v[2].ifEmpty { v[4] }).firstOrNull() to dopo
+            }
+            return RINVIATA_AL.find(t)?.let { domeniche(it.groupValues[1] + " " + it.groupValues[2]).firstOrNull() }?.let { null to it }
+        }
+        val delTitolo = domeniche(titolo) + domeniche(slug)
+        // il testo di un'altra domenica puo' ricordare il rinvio di quella prima: conta solo se e' di questa che parla
+        val spostata = rinvio(titolo) ?: rinvio(slug.replace('-', ' ')) ?: rinvio(testo)?.takeIf { delTitolo.isEmpty() || it.second in delTitolo || SALTATA.containsMatchIn(titolo) }
+        if (spostata != null) {
+            val (vecchia, nuova) = spostata
+            // quella di prima: la nominata, o la prima decisa tra l'annuncio e il giorno nuovo
+            (vecchia ?: nominate.firstOrNull { it < nuova && it >= uscita } ?: giorni.keys.filter { it >= uscita && it < nuova }.minOrNull())?.let { giorni.remove(it) }
+            val fasce = fasceOrarie(testo)
+            giorni[nuova] = if (fasce.isNotEmpty()) BloccoTraffico(nuova, fasce, true, n.url) else giorni[nuova] ?: BloccoTraffico(nuova, FASCE_SOLITE, false, n.url)
             continue
         }
         val sua = nominate.firstOrNull() ?: uscita.takeIf { it.dayOfWeek.isoDayNumber == 7 }

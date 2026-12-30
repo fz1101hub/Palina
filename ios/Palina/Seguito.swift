@@ -96,7 +96,8 @@ final class Seguito: NSObject, ObservableObject {
         // un seguimento di prima (l'app era stata chiusa): si riprende, o si chiude se e' finito
         if let salvato = memoria.string(forKey: "seguito"), let ripreso = motore.riprendi(json: salvato) {
             stato = ripreso
-            Task { await mostra(ripreso) }
+            // con quello che vale quando tocca a lui: un «Fine» dal polso puo' arrivare prima
+            Task { if let s = stato { await mostra(s) } }
         } else if stato == nil {
             // il viaggio e' finito mentre Palina era chiusa: si chiude anche la condivisione
             ArrivoVivo.condiviso.giro(nil, ultimo: nil)
@@ -328,7 +329,12 @@ final class Seguito: NSObject, ObservableObject {
 
     private func data(_ ms: Int64) -> Date { Date(timeIntervalSince1970: Double(ms) / 1000) }
 
+    /** Quante volte si e' mostrato qualcosa: se mentre si aspetta iOS ne arriva un altro, vale quello. */
+    private var mostrati = 0
+
     private func mostra(_ s: StatoSegui) async {
+        mostrati += 1
+        let mio = mostrati
         // subito, non al prossimo giro: si puo' spegnere lo schermo appena toccato "Guidami"
         Veglia.condivisa.segui(true)
         memoria.set(s.json, forKey: "seguito")
@@ -382,6 +388,8 @@ final class Seguito: NSObject, ObservableObject {
                 _ = try? Activity.request(attributes: attributi, content: attivita, pushType: nil)
             }
         }
+        // finito, o cambiato, mentre si aspettava la Live Activity: gli avvisi di prima non si rimettono
+        guard mio == mostrati, stato != nil else { return }
         programma(id: Self.idAvviso, alle: s.avvisoAlleMs, titolo: s.avvisoTitolo, testo: s.avvisoTesto, ultimo: &avvisoProgrammato)
         programma(id: Self.idDiscesa, alle: s.discesaAlleMs, titolo: s.discesaTitolo, testo: s.discesaTesto, ultimo: &discesaProgrammata)
         programmaViaggio(s.futuri)

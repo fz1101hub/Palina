@@ -180,8 +180,17 @@ private val SOLO_ACCESSO = Regex("\\b(ascensor[ei]|scal[ae] mobil[ei]|montascale
 private val FERMA = Regex(
     "\\b(interrott[aeio]|interruzione|sospes[aeio]|sospensione|sospesa|si fermano|si ferma|stop|sostitutiv[aeio]|navett[ae]|sostituit[aeio]|" +
         "limitat[aeio]|limitano|limita|limitando|non attiv[aeo]|non e attiv[ao]|su bus|servizio bus|bus (al posto|nella tratta|tra)|fermi|" +
-        "(metro|linea)( [abc]1?)? ferma(?! (a|al|alla|in) )|bloccat[aeio])\\b",
+        "(metro|linea)( [abc]1?)? ferma(?! (a|al|alla|in) ))\\b",
 )
+
+/** "Circolazione bloccata", "bloccata la linea": e' il servizio. Un ascensore o il traffico bloccato no. */
+private val BLOCCATA = Regex(
+    "\\b(metro|linea|tram|servizio|circolazione|tratta|treni|ferrovia|metromare|roma nord)( ([abc]1?|\\d{1,2}|e|resta|ancora|completamente|temporaneamente))* bloccat[aeio]\\b|" +
+        "\\bbloccat[aeio] (la |il |i |l )?(circolazione|servizio|linea|metro|tratta|treni)\\b|^bloccat[ao] (tra|fra|da)\\b",
+)
+
+/** I bus che dalla chiusura anticipata prendono il posto dei treni. */
+private val AL_POSTO = Regex("\\b(bus|navett[ae]|sostitutiv[aeio])\\b")
 
 private val CHIUDE_PRIMA = Regex("\\b(chiusur[ae] anticipat[ae]|chiud(e|ono) (prima|in anticipo))\\b")
 
@@ -216,7 +225,7 @@ private fun statoDi(pezzo: String, diUnaStazione: Boolean = false): StatoServizi
     if (STAZIONE.containsMatchIn(t) && !accesso) {
         if (chiuso || STAZIONE_SALTATA.containsMatchIn(t)) return StatoServizio.STAZIONE_CHIUSA
     }
-    if (FERMA.containsMatchIn(t)) return StatoServizio.INTERROTTA
+    if (FERMA.containsMatchIn(t) || (!accesso && BLOCCATA.containsMatchIn(t))) return StatoServizio.INTERROTTA
     if (chiuso && !STAZIONE.containsMatchIn(t)) return if (diUnaStazione) StatoServizio.STAZIONE_CHIUSA else StatoServizio.INTERROTTA
     return null
 }
@@ -232,11 +241,16 @@ private fun statiDelTesto(testo: String, iniziali: Set<String>): Map<String, Sta
     val stati = LinkedHashMap<String, StatoServizio>()
     var linee = iniziali
     var stazione = false
+    var primaDelSolito = false
     for (pezzo in testo.split(PEZZI)) {
         val nominate = lineeNominate(pezzo)
         if (nominate.isNotEmpty()) linee = nominate
-        val stato = statoDi(pezzo, stazione)
-        stazione = STAZIONE.containsMatchIn(normalizza(pezzo))
+        val piano = normalizza(pezzo)
+        val letto = statoDi(pezzo, stazione)
+        // "chiusura anticipata alle 21, bus sostitutivi": i bus ci sono solo dopo
+        val stato = if (letto == StatoServizio.INTERROTTA && primaDelSolito && nominate.isEmpty() && AL_POSTO.containsMatchIn(piano)) StatoServizio.MODIFICATA else letto
+        primaDelSolito = CHIUDE_PRIMA.containsMatchIn(piano) || (primaDelSolito && nominate.isEmpty())
+        stazione = STAZIONE.containsMatchIn(piano)
         if (stato != null) linee.forEach { stati[it] = peggiore(stati[it], stato) }
     }
     return stati
@@ -365,15 +379,24 @@ private fun giornoVicino(giorno: Int, mese: Int, uscita: LocalDate): LocalDate? 
 /** "fino alle 21 di sabato", "sino a domenica", "fino al 30 agosto": e' la fine, non l'inizio. */
 private val FINO_A = Regex("\\b(fino|sino|entro)( ad?| al| alle| all| alla)?( ore)?( \\d{1,2}( \\d{2})?)?( di| del)?( (${GIORNI.joinToString("|")}))?( \\d{1,2})?( (${MESI.joinToString("|")}))?\\b")
 
-private val DUE_DATE = Regex("\\b(?:(?:${GIORNI.joinToString("|")}) )?(\\d{1,2}) e (?:(?:${GIORNI.joinToString("|")}) )?(\\d{1,2}) (${MESI.joinToString("|")})\\b")
-private val DUE_GIORNI = Regex("(?:\\b([a-z]+) )?\\b(${GIORNI.joinToString("|")}) e (${GIORNI.joinToString("|")})\\b")
+/** "riapre il 16 gennaio", "riapertura prevista lunedi'", "lavori completati il 30": e' quando finisce, non quando comincia. */
+private val RIAPERTURA = Regex(
+    "\\b(riapr\\w*|riapert\\w*|riprend\\w*(?! i lavori)|ripres[aeio]|riattiv\\w*|ripristin\\w*|di nuovo (apert|attiv|regolar)\\w*|conclus\\w*|conclud\\w*|completat\\w*|completament[oi]|terminat[aeio]|termin(a|ano|era|eranno|ata))\\b" +
+        "(( \\w+){0,6}? ((al|dal|il|per|da) )?((${GIORNI.joinToString("|")}) )?\\d{1,2} (${MESI.joinToString("|")})|( \\w+){0,3}? (${GIORNI.joinToString("|")}|domani))\\b",
+)
+
+/** "sabato 16 e domenica 17 gennaio", "15, 16 e 17 gennaio". */
+private val PIU_DATE = Regex("\\b((?:(?:(?:${GIORNI.joinToString("|")}) )?\\d{1,2} )+)e (?:(?:${GIORNI.joinToString("|")}) )?(\\d{1,2}) (${MESI.joinToString("|")})\\b")
+
+/** "sabato e domenica", "venerdi', sabato e domenica". */
+private val PIU_GIORNI = Regex("(?:\\b([a-z]+) )??\\b((?:(?:${GIORNI.joinToString("|")}) )+)e (${GIORNI.joinToString("|")})\\b")
 private val FINE_SETTIMANA = Regex("\\b(nel|questo|prossimo|nel corso del) (prossimo )?(fine settimana|weekend|week end)\\b")
 private val LETTERE_LINEA = Regex("\\b(metro|metropolitan[ae]|linee|linea)(?: metro)?(?: (?:e |ed )?[abc]1?\\b)+")
 
 /** (inizio, fine) da un testo normalizzato: "da lunedi 28 dicembre", "sabato", "domani"; null se non c'e' un inizio. */
 private fun giorniDi(testo: String, uscita: LocalDate): Pair<LocalDate, LocalDate?>? {
     // "metro a sabato": la "a" e' la linea, non una preposizione
-    val t = FINO_A.replace(LETTERE_LINEA.replace(testo, "$1"), " ; ")
+    val t = RIAPERTURA.replace(FINO_A.replace(LETTERE_LINEA.replace(testo, "$1"), " ; "), " ; ")
     DAL_AL.find(t)?.let { m ->
         val (g1, m1, g2, m2) = m.destructured
         val fine = giornoVicino(g2.toInt(), MESI.indexOf(m2) + 1, uscita)
@@ -382,12 +405,17 @@ private fun giorniDi(testo: String, uscita: LocalDate): Pair<LocalDate, LocalDat
             return if (fine != null && inizio > fine) inizio.minus(DatePeriod(years = 1)) to fine else inizio to fine
         }
     }
-    // "sabato 16 e domenica 17 gennaio", "il 16 e 17 gennaio"
-    DUE_DATE.find(t)?.let { m ->
-        val (g1, g2, mese) = m.destructured
-        val numero = MESI.indexOf(mese) + 1
-        val fine = giornoVicino(g2.toInt(), numero, uscita)
-        giornoVicino(g1.toInt(), numero, uscita)?.let { return it to fine }
+    PIU_DATE.find(t)?.let { m ->
+        val ultimo = m.groupValues[2].toInt()
+        val giorni = m.groupValues[1].trim().split(' ').mapNotNull { it.toIntOrNull() } + ultimo
+        // solo i giorni di fila: prima puo' esserci un'ora ("dalle 21, 16 e 17 gennaio")
+        var i = giorni.size - 1
+        while (i > 0 && giorni[i] - giorni[i - 1] in 1..3) i--
+        val numero = MESI.indexOf(m.groupValues[3]) + 1
+        val fine = giornoVicino(ultimo, numero, uscita)
+        if (i < giorni.size - 1) giornoVicino(giorni[i], numero, uscita)?.let { return it to fine }
+        // "31 e 1 gennaio": il primo e' del mese prima
+        else if (giorni[i - 1] > ultimo) fine?.minus(DatePeriod(months = 1))?.let { p -> runCatching { LocalDate(p.year, p.month.number, giorni[i - 1]) }.getOrNull() }?.let { return it to fine }
     }
     for (m in GIORNO_NOMINATO.findAll(t)) {
         val (prima, _, giorno, mese) = m.destructured
@@ -397,7 +425,12 @@ private fun giorniDi(testo: String, uscita: LocalDate): Pair<LocalDate, LocalDat
         return g to g.takeIf { prima != "da" && prima != "dal" }
     }
     fun prossimo(nome: String): LocalDate = uscita.plus(DatePeriod(days = (GIORNI.indexOf(nome) + 1 - uscita.dayOfWeek.isoDayNumber + 7) % 7))
-    DUE_GIORNI.find(t)?.takeIf { it.groupValues[1] !in NON_E_UN_INIZIO }?.let { m -> return prossimo(m.groupValues[2]) to prossimo(m.groupValues[3]) }
+    PIU_GIORNI.find(t)?.takeIf { it.groupValues[1] !in NON_E_UN_INIZIO }?.let { m ->
+        val fine = prossimo(m.groupValues[3])
+        val inizio = prossimo(m.groupValues[2].substringBefore(' '))
+        // uscita la domenica: il sabato e' quello di ieri
+        return (if (inizio > fine) inizio.minus(DatePeriod(days = 7)) else inizio) to fine
+    }
     // "nel fine settimana", ma non "nei fine settimana" (tutti)
     if (FINE_SETTIMANA.containsMatchIn(t)) return if (uscita.dayOfWeek.isoDayNumber == 7) uscita.minus(DatePeriod(days = 1)) to uscita else prossimo("sabato") to prossimo("sabato").plus(DatePeriod(days = 1))
     for (m in GIORNO_SETTIMANA.findAll(t)) {
@@ -518,15 +551,23 @@ fun NotiziaMobilita.comeAvvisoFermate(): AvvisoServizio? = if (saltate.isEmpty()
     url = url.ifEmpty { null },
 )
 
+private val SCIOPERO_DEL = Regex("\\bsciopero (?:\\w+ ){0,4}?(?:del|dell|di|previsto (?:per )?(?:il )?) ?(?:(?:${GIORNI.joinToString("|")}) )?(\\d{1,2}) (${MESI.joinToString("|")})\\b")
+
+/** Il giorno in cui non si sciopera piu': "Rinviato al 20 gennaio lo sciopero del 9 gennaio" e' il 9. */
+private fun giornoTolto(n: NotiziaMobilita): String? =
+    SCIOPERO_DEL.find(normalizza(n.titolo))?.let { m -> giornoVicino(m.groupValues[1].toInt(), MESI.indexOf(m.groupValues[2]) + 1, giornoARoma(n.pubblicata * 1000))?.toString() } ?: n.sciopero
+
 /**
  * Gli scioperi, uno per giorno, come avvisi di tutta la rete: prima del giorno
  * la notizia che lo annuncia, quel giorno l'ultima aggiornata (dice cosa e' chiuso).
  */
 fun scioperiDalleNotizie(notizie: List<NotiziaMobilita>, adesso: Long): List<AvvisoServizio> {
     val oggi = giornoARoma(adesso * 1000).toString()
+    // le revoche escono di solito come notizie nuove
+    val tolte = notizie.filter { it.sciopero != null && scioperoTolto(it.titolo) }.map { giornoTolto(it) to it.aggiornata }
     return notizie.filter { it.sciopero != null && it.sciopero >= oggi }.distinctBy { it.id }.groupBy { it.sciopero!! }.mapNotNull { (giorno, sue) ->
-        // la revoca esce di solito come una notizia nuova: vale se dopo non se ne annuncia un altro
-        val revoca = sue.filter { scioperoTolto(it.titolo) }.maxOfOrNull { it.aggiornata }
+        // la revoca vale se dopo non se ne annuncia un altro
+        val revoca = tolte.filter { it.first == giorno }.maxOfOrNull { it.second }
         if (revoca != null && sue.none { !scioperoTolto(it.titolo) && it.pubblicata > revoca }) return@mapNotNull null
         val scelta = if (giorno == oggi) {
             sue.filter { !it.archiviata }.maxByOrNull { it.aggiornata } ?: sue.maxBy { it.aggiornata }

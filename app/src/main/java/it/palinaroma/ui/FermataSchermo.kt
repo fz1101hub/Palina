@@ -379,7 +379,8 @@ fun FermataSchermo(
                 if (d != null) {
                     item {
                         TabelloneFermata(
-                            diviso = d,
+                            // senza gli orari non si sa se le linee fissate non passano
+                            diviso = if (soloTempoReale || errore != null) d.copy(senzaPassaggi = emptyList()) else d,
                             ultime = ultimeDelleRighe(rimaste, d.fissate + d.altre),
                             nomiLinee = nomiLinee,
                             conFissate = fissate.isNotEmpty(),

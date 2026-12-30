@@ -203,6 +203,9 @@ object Promemorie {
     private val unoAllaVolta = Mutex()
 
     /** Le notifiche dei promemoria scaduti; falso se non ce n'erano. */
+    /** Quelli gia' mostrati di un giro interrotto. */
+    private val fatti = HashSet<String>()
+
     private suspend fun mostraQuelliDiAdesso(context: Context, attesaMs: Long): Boolean {
         val orario = Archivio.orario.value ?: return false
         val adesso = System.currentTimeMillis()
@@ -211,7 +214,7 @@ object Promemorie {
         val fino = adesso + 60_000
         val dal = daGuardare(context, adesso)
         val daMostrare = if (!Archivio.promemoriaQui.value) emptyList()
-        else promemoriaTra(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), dal, fino)
+        else promemoriaTra(promemoriaValidi(Archivio.promemoria.value, Archivio.salvati.value), dal, fino).filter { it.id !in fatti }
         for (p in daMostrare) {
             val n = withTimeoutOrNull(attesaMs) {
                 withContext(Dispatchers.IO) {
@@ -219,7 +222,10 @@ object Promemorie {
                 }
             }
             mostra(context, n ?: notificaSenzaTempi(p, adesso, Archivio.salvati.value, Archivio.nomi.value[p.fermataId]))
+            // se ci si ferma a meta' (i pochi secondi della sveglia di notte) questo non si ripete
+            fatti += p.id
         }
+        fatti.clear()
         salvaGuardatiFino(context, fino)
         return daMostrare.isNotEmpty()
     }
@@ -440,7 +446,9 @@ object AvvisiLinee {
             context, n.id.hashCode(),
             Intent(context, MainActivity::class.java)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                .putExtra(MainActivity.APRI, n.apri),
+                .putExtra(MainActivity.APRI, n.apri)
+                // il piano B toglie una linea dai tragitti: si applica solo se lo chiede Palina stessa
+                .putExtra(Richieste.CHIAVE, Richieste.chiaveInterna(context)),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val b = NotificationCompat.Builder(context, CANALE)
