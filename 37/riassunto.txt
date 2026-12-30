@@ -1,26 +1,3 @@
 immagine: system-images;android-37.0;google_apis;x86_64 (app su pixel_7)
-esito: fallita
-> Task :app:connectedDebugAndroidTest FAILED
-BUILD FAILED in 29m 38s
-* What went wrong:
-Execution failed for task ':app:connectedDebugAndroidTest'.
-> There were failing tests. See the report at: file:///home/runner/work/Palina/Palina/app/build/reports/androidTests/connected/debug/index.html
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.9.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-    <testcase name="c2_metroBigliettoEMese" classname="it.palinaroma.ProvaSchermate" time="32.535">
-      <failure>java.lang.AssertionError: Non compare di nuovo «Ho timbrato» dopo 10 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
-</failure>
+esito: riuscita
+BUILD SUCCESSFUL in 28m 27s

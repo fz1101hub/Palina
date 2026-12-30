@@ -1,4 +1,4 @@
-›
+›
 G
 ProvaSchermateit.palinaroma&a1_schermataPrincipaleConOrarioIncluso"Í
 
@@ -98,25 +98,9 @@ C
 ProvaSchermateit.palinaromac1_avvisiDellaMetro"º
 
 logcatandroid¤
-¡/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-c1_avvisiDellaMetro.txt«
+¡/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-c1_avvisiDellaMetro.txtû
 7
-ProvaSchermateit.palinaromac2_metroBigliettoEMese­	
-‰java.lang.AssertionError: Non compare di nuovo Â«Ho timbratoÂ» dopo 10 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
-java.lang.RuntimeException‚java.lang.RuntimeException: java.lang.AssertionError: Non compare di nuovo Â«Ho timbratoÂ» dopo 10 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
-
-	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:77)
-	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:38)
-	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
-	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
-"½
+ProvaSchermateit.palinaromac2_metroBigliettoEMese"½
 
 logcatandroid§
 ¤/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 17/logcat-it.palinaroma.ProvaSchermate-c2_metroBigliettoEMese.txt‡
