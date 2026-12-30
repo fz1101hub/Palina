@@ -1,60 +1,54 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuites tests="46" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-29T17:13:45" hostname="localhost">
-  <testsuite name="it.palinaroma.ProvaSchermate" tests="46" failures="1" errors="0" skipped="0" time="1279.104" timestamp="2026-12-29T17:13:45" hostname="localhost">
+<testsuites tests="46" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T01:46:00" hostname="localhost">
+  <testsuite name="it.palinaroma.ProvaSchermate" tests="46" failures="0" errors="0" skipped="0" time="1398.552" timestamp="2026-12-30T01:46:00" hostname="localhost">
     <properties>
       <property name="device" value="emulator-5554" />
     </properties>
-    <testcase name="a1_schermataPrincipaleConOrarioIncluso" classname="it.palinaroma.ProvaSchermate" time="4.442" />
-    <testcase name="a2_fermateVicine" classname="it.palinaroma.ProvaSchermate" time="8.270" />
-    <testcase name="a3_cercaUnaFermataEApriLaConITempi" classname="it.palinaroma.ProvaSchermate" time="24.530" />
-    <testcase name="a4_lineaSullaMappaConLeVetture" classname="it.palinaroma.ProvaSchermate" time="20.652" />
-    <testcase name="a5_tragittoFinoAlColosseo" classname="it.palinaroma.ProvaSchermate" time="15.890" />
-    <testcase name="a6_impostazioniETemaScuro" classname="it.palinaroma.ProvaSchermate" time="36.646" />
-    <testcase name="a7_testoGrandeDiAndroid" classname="it.palinaroma.ProvaSchermate" time="16.235" />
-    <testcase name="a8_cotralETreni" classname="it.palinaroma.ProvaSchermate" time="115.128" />
-    <testcase name="a9_altreLingue" classname="it.palinaroma.ProvaSchermate" time="64.697" />
-    <testcase name="b1_avvisamiDallaFermata" classname="it.palinaroma.ProvaSchermate" time="28.438" />
-    <testcase name="b2_tragittoSalvatoEWidget" classname="it.palinaroma.ProvaSchermate" time="39.393" />
-    <testcase name="b3_diSolitoAQuestOra" classname="it.palinaroma.ProvaSchermate" time="12.056" />
-    <testcase name="b4_tragittoSenzaGradini" classname="it.palinaroma.ProvaSchermate" time="14.869" />
-    <testcase name="b5_seguiECondividiIlTuoArrivo" classname="it.palinaroma.ProvaSchermate" time="20.321" />
-    <testcase name="b6_promemoriaDelTragittoSalvato" classname="it.palinaroma.ProvaSchermate" time="8.421" />
-    <testcase name="b7_esportaCancellaReimporta" classname="it.palinaroma.ProvaSchermate" time="32.545" />
-    <testcase name="b8_evitaUnaLinea" classname="it.palinaroma.ProvaSchermate" time="18.291" />
-    <testcase name="b8b_evitaUnaFermata" classname="it.palinaroma.ProvaSchermate" time="24.349" />
-    <testcase name="b9_partenzeDalCapolinea" classname="it.palinaroma.ProvaSchermate" time="7.948" />
-    <testcase name="c1_avvisiDellaMetro" classname="it.palinaroma.ProvaSchermate" time="135.472" />
-    <testcase name="c2_metroBigliettoEMese" classname="it.palinaroma.ProvaSchermate" time="31.124">
-      <failure>java.lang.AssertionError: Non compare di nuovo «Ho timbrato» dopo 10 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
-</failure>
-    </testcase>
-    <testcase name="c3_senzaReteConPioggiaESosta" classname="it.palinaroma.ProvaSchermate" time="24.242" />
-    <testcase name="c4_ultimoMezzoPerCasa" classname="it.palinaroma.ProvaSchermate" time="35.697" />
-    <testcase name="c5_dalCalendario" classname="it.palinaroma.ProvaSchermate" time="10.021" />
-    <testcase name="c6_viaggioGuidato" classname="it.palinaroma.ProvaSchermate" time="43.551" />
-    <testcase name="c7_mappaDalVivo" classname="it.palinaroma.ProvaSchermate" time="32.494" />
-    <testcase name="c8_abbonamento" classname="it.palinaroma.ProvaSchermate" time="21.705" />
-    <testcase name="c9_incontroVoloEAuto" classname="it.palinaroma.ProvaSchermate" time="22.392" />
-    <testcase name="d1_modalitaSemplice" classname="it.palinaroma.ProvaSchermate" time="12.907" />
-    <testcase name="d2_acquaEBagni" classname="it.palinaroma.ProvaSchermate" time="16.713" />
-    <testcase name="d3_ztl" classname="it.palinaroma.ProvaSchermate" time="24.965" />
-    <testcase name="d4_pagellaDellaLinea" classname="it.palinaroma.ProvaSchermate" time="14.983" />
-    <testcase name="d5_buongiornoESveglia" classname="it.palinaroma.ProvaSchermate" time="30.197" />
-    <testcase name="d6_orariAScelta" classname="it.palinaroma.ProvaSchermate" time="21.252" />
-    <testcase name="d7_cercaNelleImpostazioniEStorico" classname="it.palinaroma.ProvaSchermate" time="12.219" />
-    <testcase name="d8_finDoveArrivo" classname="it.palinaroma.ProvaSchermate" time="22.156" />
-    <testcase name="d9_inquadraLaPalina" classname="it.palinaroma.ProvaSchermate" time="27.588" />
-    <testcase name="e1_taxiEPortamiACasa" classname="it.palinaroma.ProvaSchermate" time="32.392" />
-    <testcase name="e2_primoAvvioENovita" classname="it.palinaroma.ProvaSchermate" time="19.775" />
-    <testcase name="e3_mappaDellaMetro" classname="it.palinaroma.ProvaSchermate" time="26.650" />
-    <testcase name="e4_romaDaVedere" classname="it.palinaroma.ProvaSchermate" time="14.991" />
-    <testcase name="e5_ilTuoTreno" classname="it.palinaroma.ProvaSchermate" time="40.471" />
-    <testcase name="e6_convieneEBiglietti" classname="it.palinaroma.ProvaSchermate" time="18.624" />
-    <testcase name="e7_primaODopo" classname="it.palinaroma.ProvaSchermate" time="8.946" />
-    <testcase name="e8_pulsantiESettimana" classname="it.palinaroma.ProvaSchermate" time="43.376" />
-    <testcase name="e9_suggerimentiAllaFermata" classname="it.palinaroma.ProvaSchermate" time="21.080" />
+    <testcase name="a1_schermataPrincipaleConOrarioIncluso" classname="it.palinaroma.ProvaSchermate" time="5.737" />
+    <testcase name="a2_fermateVicine" classname="it.palinaroma.ProvaSchermate" time="8.945" />
+    <testcase name="a3_cercaUnaFermataEApriLaConITempi" classname="it.palinaroma.ProvaSchermate" time="24.176" />
+    <testcase name="a4_lineaSullaMappaConLeVetture" classname="it.palinaroma.ProvaSchermate" time="21.487" />
+    <testcase name="a5_tragittoFinoAlColosseo" classname="it.palinaroma.ProvaSchermate" time="16.827" />
+    <testcase name="a6_impostazioniETemaScuro" classname="it.palinaroma.ProvaSchermate" time="36.847" />
+    <testcase name="a7_testoGrandeDiAndroid" classname="it.palinaroma.ProvaSchermate" time="18.963" />
+    <testcase name="a8_cotralETreni" classname="it.palinaroma.ProvaSchermate" time="48.118" />
+    <testcase name="a9_altreLingue" classname="it.palinaroma.ProvaSchermate" time="65.567" />
+    <testcase name="b1_avvisamiDallaFermata" classname="it.palinaroma.ProvaSchermate" time="28.802" />
+    <testcase name="b2_tragittoSalvatoEWidget" classname="it.palinaroma.ProvaSchermate" time="41.652" />
+    <testcase name="b3_diSolitoAQuestOra" classname="it.palinaroma.ProvaSchermate" time="12.225" />
+    <testcase name="b4_tragittoSenzaGradini" classname="it.palinaroma.ProvaSchermate" time="15.923" />
+    <testcase name="b5_seguiECondividiIlTuoArrivo" classname="it.palinaroma.ProvaSchermate" time="27.536" />
+    <testcase name="b6_promemoriaDelTragittoSalvato" classname="it.palinaroma.ProvaSchermate" time="8.797" />
+    <testcase name="b7_esportaCancellaReimporta" classname="it.palinaroma.ProvaSchermate" time="32.959" />
+    <testcase name="b8_evitaUnaLinea" classname="it.palinaroma.ProvaSchermate" time="17.938" />
+    <testcase name="b8b_evitaUnaFermata" classname="it.palinaroma.ProvaSchermate" time="18.565" />
+    <testcase name="b9_partenzeDalCapolinea" classname="it.palinaroma.ProvaSchermate" time="8.396" />
+    <testcase name="c1_avvisiDellaMetro" classname="it.palinaroma.ProvaSchermate" time="221.601" />
+    <testcase name="c2_metroBigliettoEMese" classname="it.palinaroma.ProvaSchermate" time="36.142" />
+    <testcase name="c3_senzaReteConPioggiaESosta" classname="it.palinaroma.ProvaSchermate" time="25.251" />
+    <testcase name="c4_ultimoMezzoPerCasa" classname="it.palinaroma.ProvaSchermate" time="36.666" />
+    <testcase name="c5_dalCalendario" classname="it.palinaroma.ProvaSchermate" time="10.388" />
+    <testcase name="c6_viaggioGuidato" classname="it.palinaroma.ProvaSchermate" time="43.231" />
+    <testcase name="c7_mappaDalVivo" classname="it.palinaroma.ProvaSchermate" time="30.170" />
+    <testcase name="c8_abbonamento" classname="it.palinaroma.ProvaSchermate" time="21.982" />
+    <testcase name="c9_incontroVoloEAuto" classname="it.palinaroma.ProvaSchermate" time="23.240" />
+    <testcase name="d1_modalitaSemplice" classname="it.palinaroma.ProvaSchermate" time="13.577" />
+    <testcase name="d2_acquaEBagni" classname="it.palinaroma.ProvaSchermate" time="17.142" />
+    <testcase name="d3_ztl" classname="it.palinaroma.ProvaSchermate" time="25.672" />
+    <testcase name="d4_pagellaDellaLinea" classname="it.palinaroma.ProvaSchermate" time="84.704" />
+    <testcase name="d5_buongiornoESveglia" classname="it.palinaroma.ProvaSchermate" time="30.682" />
+    <testcase name="d6_orariAScelta" classname="it.palinaroma.ProvaSchermate" time="21.870" />
+    <testcase name="d7_cercaNelleImpostazioniEStorico" classname="it.palinaroma.ProvaSchermate" time="12.832" />
+    <testcase name="d8_finDoveArrivo" classname="it.palinaroma.ProvaSchermate" time="22.181" />
+    <testcase name="d9_inquadraLaPalina" classname="it.palinaroma.ProvaSchermate" time="28.149" />
+    <testcase name="e1_taxiEPortamiACasa" classname="it.palinaroma.ProvaSchermate" time="34.121" />
+    <testcase name="e2_primoAvvioENovita" classname="it.palinaroma.ProvaSchermate" time="20.854" />
+    <testcase name="e3_mappaDellaMetro" classname="it.palinaroma.ProvaSchermate" time="23.834" />
+    <testcase name="e4_romaDaVedere" classname="it.palinaroma.ProvaSchermate" time="15.029" />
+    <testcase name="e5_ilTuoTreno" classname="it.palinaroma.ProvaSchermate" time="41.685" />
+    <testcase name="e6_convieneEBiglietti" classname="it.palinaroma.ProvaSchermate" time="19.204" />
+    <testcase name="e7_primaODopo" classname="it.palinaroma.ProvaSchermate" time="9.479" />
+    <testcase name="e8_pulsantiESettimana" classname="it.palinaroma.ProvaSchermate" time="44.361" />
+    <testcase name="e9_suggerimentiAllaFermata" classname="it.palinaroma.ProvaSchermate" time="25.045" />
   </testsuite>
 </testsuites>

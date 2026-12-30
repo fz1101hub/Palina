@@ -1,4 +1,4 @@
-ž
+ž
 G
 ProvaSchermateit.palinaroma&a1_schermataPrincipaleConOrarioIncluso"Ð
 
@@ -78,12 +78,9 @@ C
 ProvaSchermateit.palinaromab7_esportaCancellaReimporta"Å
 
 logcatandroid¯
-¬/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 8.0.0/logcat-it.palinaroma.ProvaSchermate-b7_esportaCancellaReimporta.txtò
+¬/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 8.0.0/logcat-it.palinaroma.ProvaSchermate-b7_esportaCancellaReimporta.txt5
 1
-ProvaSchermateit.palinaromab8_evitaUnaLinea"º
-
-logcatandroid¤
-¡/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 8.0.0/logcat-it.palinaroma.ProvaSchermate-b8_evitaUnaLinea.txtø
+ProvaSchermateit.palinaromab8_evitaUnaLineaø
 4
 ProvaSchermateit.palinaromab8b_evitaUnaFermata"½
 
@@ -98,25 +95,9 @@ C
 ProvaSchermateit.palinaromac1_avvisiDellaMetro"½
 
 logcatandroid§
-¤/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 8.0.0/logcat-it.palinaroma.ProvaSchermate-c1_avvisiDellaMetro.txt®
+¤/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 8.0.0/logcat-it.palinaroma.ProvaSchermate-c1_avvisiDellaMetro.txtþ
 7
-ProvaSchermateit.palinaromac2_metroBigliettoEMese­	
-‰java.lang.AssertionError: Non compare di nuovo Â«Ho timbratoÂ» dopo 10 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
-java.lang.RuntimeException‚java.lang.RuntimeException: java.lang.AssertionError: Non compare di nuovo Â«Ho timbratoÂ» dopo 10 secondi
-	at org.junit.Assert.fail(Assert.java:89)
-	at it.palinaroma.ProvaSchermate.aspetta(ProvaSchermate.kt:1842)
-	at it.palinaroma.ProvaSchermate.c2_metroBigliettoEMese(ProvaSchermate.kt:802)
-
-	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:77)
-	at com.android.tools.androidtest.testengine.descriptor.AndroidDynamicTestDescriptor.execute(AndroidDynamicTestDescriptor.kt:38)
-	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
-	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
-"À
+ProvaSchermateit.palinaromac2_metroBigliettoEMese"À
 
 logcatandroidª
 §/home/runner/work/Palina/Palina/app/build/outputs/androidTest-results/connected/debug/prova(AVD) - 8.0.0/logcat-it.palinaroma.ProvaSchermate-c2_metroBigliettoEMese.txtŠ
