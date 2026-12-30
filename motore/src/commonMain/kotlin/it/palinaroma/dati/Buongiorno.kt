@@ -161,6 +161,8 @@ object Buongiorno {
         val fresca = alleMs - adessoMs < VECCHIA_MS
         val viaggio = async { salvato?.let { tranquillo { cerca(it, s, orario, posizione, alleMs) } } }
         val avvisi = async { tranquillo { withTimeoutOrNull(12_000) { AvvisiRoma.tutti() } } }
+        // metro e scioperi sono solo nelle notizie del sito: se non si leggono non si puo' dire "tutto regolare"
+        val notizie = async { tranquillo { withTimeoutOrNull(12_000) { Infomobilita.inCorso() } } }
         val meteo = async { tranquillo { Meteo.previsioni() } }
         val ztl = async { tranquillo { withTimeoutOrNull(12_000) { Ztl.situazione(adessoMs) } } }
         val t = viaggio.await()
@@ -173,7 +175,7 @@ object Buongiorno {
         }
         componiBuongiorno(
             MattinaBuongiorno(
-                alleMs, salvato?.nome, salvato?.id, t, problemi, !tutti.isNullOrEmpty(),
+                alleMs, salvato?.nome, salvato?.id, t, problemi, orario != null && !tutti.isNullOrEmpty() && notizie.await() != null,
                 tutti?.let { a -> scioperi(a, alleMs / 1000).firstOrNull { it.oggi } },
                 // fino a sera: chi esce la mattina torna nel pomeriggio
                 meteo.await()?.let { quandoPiove(it, alleMs, secondiARoma(giorno, 20, 0) * 1000) },

@@ -2,6 +2,7 @@ package it.palinaroma.dati
 
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.daysUntil
 import kotlinx.datetime.plus
 
 /*
@@ -76,7 +77,10 @@ fun cartaBiglietto(b: BigliettoTimbrato?, adessoMs: Long): CartaBiglietto? {
     // appena timbrato l'ora della schermata puo' essere indietro di qualche secondo
     val resta = (b.scade - adessoMs).coerceAtMost(b.scade - b.dal)
     val minuti = ((resta + 59_999) / 60_000).toInt()
-    val testo = if (minuti >= 48 * 60) txn("{0} giorno", "{0} giorni", minuti / 1440) else testoDurata(minuti * 60)
+    // il settimanale scade a mezzanotte: si contano i giorni del calendario, compreso oggi
+    val aGiorni = tipiBiglietto().first { it.codice == b.tipo }.minuti <= 0
+    val giorni = if (aGiorni) giornoARoma(adessoMs).daysUntil(giornoARoma(b.scade)) else minuti / 1440
+    val testo = if (minuti >= 48 * 60) txn("{0} giorno", "{0} giorni", giorni.coerceAtMost(7)) else testoDurata(minuti * 60)
     val fino = if (giornoARoma(b.scade) == giornoARoma(adessoMs)) tx("Vale fino alle {0}", oraARoma(b.scade)) else tx("Vale fino a {0}", giornoEOra(b.scade, adessoMs))
     val totale = (b.scade - b.dal).coerceAtLeast(1)
     return CartaBiglietto(

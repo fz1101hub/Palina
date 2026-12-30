@@ -115,7 +115,7 @@ object TestiPrimoAvvio {
     val CONSENTI: String get() = tx("Consenti le notifiche")
 
     val POSIZIONE: String get() = tx("La tua posizione")
-    val POSIZIONE_NOTA: String get() = tx("Serve per le fermate vicine e per i tragitti da dove sei. Resta sul telefono: va a Transitous solo quando calcoli un tragitto da lì.")
+    val POSIZIONE_NOTA: String get() = tx("Serve per le fermate vicine e per i tragitti da dove sei. Resta sul telefono: va a Transitous solo per calcolare i percorsi che partono da lì, anche ad app chiusa per quelli che hai salvato e per il buongiorno, il volo e gli appuntamenti.")
     val USA_POSIZIONE: String get() = tx("Usa la mia posizione")
     val POSIZIONE_FATTA: String get() = tx("La posizione è attiva.")
     val NOTIFICHE_FATTE: String get() = tx("Le notifiche sono attive.")

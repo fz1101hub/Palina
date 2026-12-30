@@ -201,7 +201,7 @@ fun campanella(lineaId: String, attive: Set<String>, orario: Orario?): Campanell
 
 /** La campanella toccata. Spegnendo la Metro B tace anche la B1: le notizie sulla "Metro B" valgono per tutte e due. */
 fun SceltaAvvisi.conCampanella(lineaId: String, accesa: Boolean): SceltaAvvisi =
-    copy(linee = linee + (lineaId to accesa) + (if (lineaId == "MEB" && !accesa) mapOf("MEB1" to false) else emptyMap()))
+    copy(linee = (if (lineaId == "MEB") linee - "MEB1" else linee) + (lineaId to accesa) + (if (lineaId == "MEB" && !accesa) mapOf("MEB1" to false) else emptyMap()))
 
 /** "Adesso: 64, 70, Metro A", per le Impostazioni; null se non c'e' nessuna linea. Con tutta la metro si elencano solo le altre. */
 fun testoLineeConAvvisi(s: SceltaAvvisi, tue: LeTueLinee, frequenti: Set<String>, orario: Orario?): String? {

@@ -106,6 +106,8 @@ class CanaleDrive(
         val proprio = files.firstOrNull { it.nome == mio }
         // il file di questo dispositivo: se l'utente l'ha cancellato si ricrea
         if (proprio == null || m.daInviare(CANALE_GOOGLE, adessoMs)) {
+            // file nuovo: se l'invio si ferma a meta' resta vuoto, e al giro dopo va mandato lo stesso
+            if (proprio == null) m.nonInviato(CANALE_GOOGLE)
             val id = proprio?.id ?: creaFile(c, mio)
             val mandata = m.improntaDati()
             val r = chiama("PATCH", "$CARICA/files/$id?uploadType=media&fields=id,version", m.fileDaInviare(adessoMs).encodeToByteArray(), "application/json")

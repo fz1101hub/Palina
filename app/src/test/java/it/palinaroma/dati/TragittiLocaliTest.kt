@@ -309,7 +309,9 @@ class TragittiLocaliTest {
         val normale = partenze(22, "MEA")
         assertTrue(normale > 200)
         assertEquals(normale, partenze(24, "MEA"))
-        assertEquals("regolare", statoFerro(emptyList(), rete(24), il(24, 10, 0)).linee.first { it.lineaId == "MEA" }.codice)
+        assertEquals("regolare", statoFerro(emptyList(), rete(28), il(28, 10, 0)).linee.first { it.lineaId == "MEA" }.codice)
+        // la vigilia ha un orario tutto suo: con quello di un giovedi' qualunque si direbbe il falso
+        assertEquals("ignoto", statoFerro(emptyList(), rete(24), il(24, 10, 0)).linee.first { it.lineaId == "MEA" }.codice)
         // il bus provvisorio che finisce da solo invece non c'e' piu'
         assertTrue(partenze(22, "20") > 0)
         assertEquals(0, partenze(24, "20"))
@@ -341,7 +343,7 @@ class TragittiLocaliTest {
         assertNull("troppo tardi per avvisare", avvisoBiglietto(bit, t0 + 95 * 60_000))
         // la settimanale finisce alla mezzanotte del settimo giorno, contando quello della timbratura
         assertEquals(il(29, 0, 0), BigliettoTimbrato("CIS", t0).scade)
-        assertEquals("6 giorni", cartaBiglietto(BigliettoTimbrato("CIS", t0), t0)!!.resta)
+        assertEquals("7 giorni", cartaBiglietto(BigliettoTimbrato("CIS", t0), t0)!!.resta)
         assertEquals(bit, CodificaBiglietto.leggi(CodificaBiglietto.scrivi(bit)))
         assertNull(CodificaBiglietto.leggi(""))
         assertNull(CodificaBiglietto.leggi("XXX|12"))

@@ -89,9 +89,12 @@ private val EFFETTI_IN_CORSO = setOf(1, 2, EFFETTO_STAZIONE_CHIUSA)
 
 /** Il conto, senza rete. [feed] null: non si e' letto. [dal]: il primo dei sette giorni. */
 fun componiSettimana(
-    feed: List<AvvisoServizio>?, notizie: List<NotiziaMobilita>, annunci: List<NotiziaMobilita>, blocchi: List<BloccoTraffico>,
+    feed: List<AvvisoServizio>?, notizieLette: List<NotiziaMobilita>?, annunci: List<NotiziaMobilita>, blocchi: List<BloccoTraffico>,
     linee: Set<String>, orario: Orario?, dal: LocalDate, adessoMs: Long,
 ): RiepilogoSettimana {
+    val notizie = notizieLette.orEmpty()
+    // metro e scioperi escono solo nelle notizie: senza, "tranquilla" non si puo' dire
+    val letto = feed != null && notizieLette != null
     val date = (0 until GIORNI).map { dal.plus(DatePeriod(days = it)) }
     val inizio = secondiARoma(dal, 0, 0)
     val fine = secondiARoma(dal, 0, 0, giorniDopo = GIORNI)
@@ -171,12 +174,12 @@ fun componiSettimana(
         periodo = tx("Da {0} a {1}", giornoDellaSettimana(inizio + 12 * 3600), giornoDellaSettimana(fine - 12 * 3600)),
         giorni = giorni,
         messaggio = when {
-            feed == null && giorni.none { g -> g.voci.any { it.tipo != "festivo" } } -> TestiSettimana.SENZA_RETE
+            !letto && giorni.none { g -> g.voci.any { it.tipo != "festivo" } } -> TestiSettimana.SENZA_RETE
             giorni.isEmpty() -> TestiSettimana.NIENTE
             else -> null
         },
         suggerimento = TestiSettimana.SENZA_LINEE.takeIf { linee.isEmpty() },
-        letto = feed != null,
+        letto = letto,
     )
 }
 
@@ -219,7 +222,7 @@ suspend fun riepilogoSettimana(orario: Orario?, linee: Set<String>, dal: LocalDa
     val notizie = async { tranquillo { Infomobilita.inCorso() } }
     val annunci = async { tranquillo { Infomobilita.annunciScioperi().orEmpty() + Infomobilita.ultime().orEmpty() } }
     val ztl = async { tranquillo { Ztl.situazione(adessoMs) } }
-    componiSettimana(feed.await()?.takeIf { it.isNotEmpty() }, notizie.await().orEmpty(), annunci.await().orEmpty(), ztl.await()?.blocchi.orEmpty(), linee, orario, dal, adessoMs)
+    componiSettimana(feed.await()?.takeIf { it.isNotEmpty() }, notizie.await(), annunci.await().orEmpty(), ztl.await()?.blocchi.orEmpty(), linee, orario, dal, adessoMs)
 }
 
 /** Per l'iPhone e il sito. */

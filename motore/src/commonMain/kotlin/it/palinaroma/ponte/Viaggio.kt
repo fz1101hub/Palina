@@ -173,7 +173,7 @@ fun Viaggio.arrivoPrevisto(): Long {
 
 /** Quando avvisare che si scende alla prossima: quando il mezzo lascia la fermata prima, o un minuto e mezzo prima. */
 internal fun TrattoViaggio.avvisoDiscesa(): Long =
-    fermate.lastOrNull()?.ora?.takeIf { arrivo - it in 20_000..600_000 } ?: (arrivo - 90_000)
+    fermate.lastOrNull()?.ora?.takeIf { arrivo - it in 20_000..600_000 } ?: maxOf(arrivo - 90_000, partenza + 15_000)
 
 internal fun TrattoViaggio.fermateMancanti(adessoMs: Long): Int = fermate.count { it.ora > adessoMs } + 1
 

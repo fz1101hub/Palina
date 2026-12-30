@@ -223,7 +223,9 @@ fun notizieDaDire(
     }
     val notifiche = ArrayList<NotificaAvviso>()
     for (n in notizie.sortedBy { it.aggiornata }) {
-        if (n.annunciata(oggi)) continue
+        if (n.annunciata(oggi) || n.finita(oggi)) continue
+        // comincia oggi, e la sera prima lo si e' gia' detto: a mezzanotte e un minuto non si sveglia nessuno
+        if (n.inizio == oggi && minutiDelGiornoARoma(adessoMs) < 6 * 60) continue
         val chiuse = ArrayList<String>()
         val riprese = ArrayList<Pair<String, String>>()
         var ultima: NotiziaMobilita = n
@@ -319,6 +321,8 @@ private val SCIOPERO_TOLTO = listOf(
     Regex("\\bsciopero\\s+((è|e'|e’)\\s+)?(stato\\s+)?sospeso\\b", RegexOption.IGNORE_CASE),
     Regex("\\bstrike\\b[^.,;:\\n]{0,30}\\b(called off|cancell?ed|postponed)\\b|\\b(called off|cancell?ed|postponed)\\W+(the )?strike\\b", RegexOption.IGNORE_CASE),
 )
+
+internal fun scioperoTolto(t: String): Boolean = SCIOPERO_TOLTO.any { it.containsMatchIn(t) }
 
 fun scioperoRevocato(a: AvvisoServizio): Boolean =
     listOf(testoInLingua(a.titolo, "it"), testoInLingua(a.testo, "it")).any { t -> SCIOPERO_TOLTO.any { it.containsMatchIn(t) } }
@@ -552,8 +556,8 @@ suspend fun avvisiProgrammati(orario: Orario?, scelta: SceltaAvvisi, tue: LeTueL
     if (visti == null || !(scelta.scioperi || scelta.domani)) return emptyList()
     val feed = AvvisiRoma.dalFeed()?.takeIf { it.isNotEmpty() } ?: return null
     val linee = lineeConAvvisi(scelta, tue, frequenti).linee
-    val notizie = Infomobilita.inCorso().orEmpty()
-    val annunci = if (scelta.scioperi) Infomobilita.annunciScioperi().orEmpty() + Infomobilita.ultime().orEmpty() else emptyList()
+    val notizie = Infomobilita.inCorso() ?: return null
+    val annunci = if (scelta.scioperi) (Infomobilita.annunciScioperi() ?: return null) + Infomobilita.ultime().orEmpty() else emptyList()
     return programmaAvvisi(feed, notizie, annunci, linee, orario, scelta, visti, adessoMs)
 }
 
@@ -620,7 +624,7 @@ suspend fun chiusureInBreve(attive: Set<String>, adessoMs: Long): String? =
     chiusureInVista(null, attive, adessoMs).take(2).joinToString("\n") { it.titolo }.ifEmpty { null }
 
 fun schedeChiusure(notizie: List<NotiziaMobilita>, attive: Set<String>, orario: Orario?, adessoMs: Long): List<SchedaAvviso> =
-    ancoraValide(notizie).filter { !it.annunciata(giornoARoma(adessoMs).toString()) }.mapNotNull { n ->
+    ancoraValide(notizie).filter { n -> giornoARoma(adessoMs).toString().let { !n.annunciata(it) && !n.finita(it) } }.mapNotNull { n ->
         val mie = n.stati.keys.filter { it in attive && n.chiude(it) }
         if (mie.isEmpty()) return@mapNotNull null
         val nomi = nomiPerNotizia(if ("MEB1" in mie && "MEB" in n.stati) mie - "MEB1" + "MEB" else mie, orario).split(", ")

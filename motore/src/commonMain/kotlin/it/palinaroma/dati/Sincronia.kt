@@ -308,6 +308,12 @@ class MotoreSincronia(private val cartella: CartellaUtente, val dispositivo: Inf
         salvaStato()
     }
 
+    /** Il file di questo dispositivo sul [canale] non c'e' piu': e' tutto da rimandare. */
+    fun nonInviato(canale: String) {
+        inviate = inviate - canale
+        salvaStato()
+    }
+
     /** Il file da esportare (lo stesso formato dei canali). */
     fun esporta(adessoMs: Long): String = fileDaInviare(adessoMs)
 

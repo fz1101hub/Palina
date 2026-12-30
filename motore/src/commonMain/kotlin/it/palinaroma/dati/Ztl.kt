@@ -268,7 +268,11 @@ fun leggiNotizieTraffico(json: String): List<NotiziaTraffico> = (Json.leggi(json
 private val ECOLOGICA = Regex("domenic\\w+ ecologic|eco-?domenic|giornat\\w+ ecologic")
 private val GIORNO_MESE = Regex("\\b(\\d{1,2})(?:[ -]e[ -]\\d{1,2})?[ -]($M)\\b")
 private val DUE_ORE = Regex("(?:^|[^\\d.,:])(dalle(?: ore)? )?$ORA ?(?:-|alle(?: ore)?) ?$ORA(?!\\d)")
-private val SALTATA = Regex("\\b(rinviat|annullat|revocat|cancellat|sospes)")
+/** La domenica salta. "Sospesa la ztl" nello stesso titolo invece parla d'altro. */
+private val SALTATA = Regex("\\b(rinviat|spostat|posticipat|annullat|revocat|cancellat)|\\bsospes\\w* (la |le )?(domenic|giornat|eco)|\\b(domenic|giornat)\\w+ ecologic\\w*[^.,;:]{0,30} sospes")
+
+/** "Rinviata al 31 gennaio": il giorno nuovo. */
+private val RINVIATA_AL = Regex("\\b(?:rinviat|spostat|posticipat)\\w* (?:al?|alla) (?:prossim\\w+ )?(?:domenica )?(\\d{1,2})[ -]($M)\\b")
 
 private fun fasceOrarie(testo: String): List<Pair<Int, Int>> {
     val trovate = ArrayList<Pair<Int, Int>>()
@@ -305,6 +309,13 @@ fun blocchiTraffico(notizie: List<NotiziaTraffico>, adessoMs: Long): List<Blocco
         val slug = n.url.trimEnd('/').substringAfterLast('/')
         val nominate = domeniche(titolo) + domeniche(slug) + domeniche(testo)
         // la domenica di cui parla: la prima nominata, o il giorno in cui e' uscita ("nella mattinata oltre mille verifiche")
+        val nuova = listOf(titolo, slug.replace('-', ' '), testo).firstNotNullOfOrNull { RINVIATA_AL.find(it) }?.let { domeniche(it.groupValues[1] + " " + it.groupValues[2]).firstOrNull() }
+        if (nuova != null) {
+            // quella di prima: la nominata, o la decisa piu' vicina tra l'annuncio e il giorno nuovo
+            (nominate.firstOrNull { it != nuova } ?: giorni.keys.filter { it in uscita..nuova && it != nuova }.minOrNull())?.let { giorni.remove(it) }
+            giorni[nuova] = BloccoTraffico(nuova, FASCE_SOLITE, false, n.url)
+            continue
+        }
         val sua = nominate.firstOrNull() ?: uscita.takeIf { it.dayOfWeek.isoDayNumber == 7 }
         for (d in nominate) if (d !in giorni) giorni[d] = BloccoTraffico(d, FASCE_SOLITE, false, n.url)
         if (sua != null) {
